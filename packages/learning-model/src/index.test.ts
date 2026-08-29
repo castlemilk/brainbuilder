@@ -10,6 +10,8 @@ describe("learning home model", () => {
     expect(home.feed.some((bite) => bite.modes.includes("audio") && bite.modes.includes("visual"))).toBe(true);
     expect(home.paths[0]?.modules.map((module) => module.title)).toContain("Sorting");
     expect(home.playgrounds.some((game) => game.concept === "sorting" && game.interaction === "swap-bars")).toBe(true);
+    expect(home.playgrounds.some((game) => game.concept === "dynamic programming" && game.interaction === "dp-memo")).toBe(true);
+    expect(home.playgrounds.some((game) => game.concept === "graph algorithms" && game.interaction === "dijkstra-frontier")).toBe(true);
   });
 
   it("scores quiz answers with feedback and keeps streak state explicit", () => {

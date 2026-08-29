@@ -31,6 +31,12 @@ func TestServiceLearningHomeIncludesCoreSurfaces(t *testing.T) {
 	if !home.HasPlayground("sorting", "swap-bars") {
 		t.Fatalf("expected sorting swap-bars playground")
 	}
+	if !home.HasPlayground("dynamic programming", "dp-memo") {
+		t.Fatalf("expected dynamic programming memo playground")
+	}
+	if !home.HasPlayground("graph algorithms", "dijkstra-frontier") {
+		t.Fatalf("expected Dijkstra frontier playground")
+	}
 }
 
 func TestServiceScoresQuizAnswers(t *testing.T) {

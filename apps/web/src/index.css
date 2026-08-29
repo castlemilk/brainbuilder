@@ -263,7 +263,10 @@ select:focus-visible {
   }
 
   .lesson-diagram-card > p.mt-2 {
-    display: none;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
 
   .lesson-diagram-card .lesson-visual {

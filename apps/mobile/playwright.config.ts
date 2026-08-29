@@ -11,7 +11,8 @@ export default defineConfig({
     trace: "on-first-retry"
   },
   webServer: {
-    command: "npm run export:web && python3 -m http.server 5183 --directory dist/web --bind 127.0.0.1",
+    command: "task serve:mobile-web",
+    cwd: "../..",
     url: "http://127.0.0.1:5183",
     reuseExistingServer: !process.env.CI,
     timeout: 45_000

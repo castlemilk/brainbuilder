@@ -217,6 +217,22 @@ func (s *Service) LearningHome(ctx context.Context, userID string) (LearningHome
 				Description: "Follow a search path through a tree and feel why height matters.",
 				XPReward:    12,
 			},
+			{
+				ID:          "dp-memo-lab",
+				Title:       "Memoize the grid",
+				Concept:     "dynamic programming",
+				Interaction: "dp-memo",
+				Description: "Unlock each subproblem after its dependencies are solved, then watch exponential work collapse into a table.",
+				XPReward:    25,
+			},
+			{
+				ID:          "dijkstra-frontier-lab",
+				Title:       "Settle the frontier",
+				Concept:     "graph algorithms",
+				Interaction: "dijkstra-frontier",
+				Description: "Choose the cheapest tentative node, relax its neighbors, and route a weighted graph without guessing.",
+				XPReward:    30,
+			},
 		},
 		Quests: []Quest{
 			{ID: "daily-lessons", Label: "Finish 3 lessons", Completed: 2, Target: 3},

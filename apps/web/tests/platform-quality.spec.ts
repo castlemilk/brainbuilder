@@ -145,6 +145,8 @@ function visibleBlockAnchor(block: CourseBlock) {
   return block.title;
 }
 
+test.setTimeout(120_000);
+
 test("learning platform routes are navigable, responsive, accessible, and error-free", async ({ page }, testInfo) => {
   const course = buildAlgorithmsDataStructuresCourse();
   const lessonRoutes = course.units.flatMap((unit) => unit.lessons.map((lesson) => `/courses/${course.id}/lessons/${lesson.id}`));
@@ -163,8 +165,8 @@ test("algorithms course inventory contains real multimodal learning material for
   const course = buildAlgorithmsDataStructuresCourse();
   const lessons = course.units.flatMap((unit) => unit.lessons);
 
-  expect(course.units, "course has enough scaffold for a full learning path").toHaveLength(8);
-  expect(lessons, "course exposes 24 micro lessons").toHaveLength(24);
+  expect(course.units, "course has enough scaffold for a full learning path").toHaveLength(13);
+  expect(lessons, "course exposes 41 micro lessons").toHaveLength(41);
 
   for (const lesson of lessons) {
     const blockKinds = new Set(lesson.blocks.map((block) => block.kind));

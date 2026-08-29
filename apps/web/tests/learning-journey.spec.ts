@@ -45,8 +45,8 @@ test("learner can navigate the SPA, drill into topics, study, and practice", asy
   await page.getByRole("link", { name: /open algorithms & data structures course/i }).click();
   await expect(page).toHaveURL(/\/courses\/algorithms-data-structures$/);
   await expect(page.getByRole("heading", { level: 1, name: /algorithms & data structures/i })).toBeVisible();
-  await expect(page.getByText(/8 units/i)).toBeVisible();
-  await expect(page.getByText(/24 micro lessons/i)).toBeVisible();
+  await expect(page.getByText(/13 units/i)).toBeVisible();
+  await expect(page.getByText(/41 micro lessons/i)).toBeVisible();
   await expect(page.getByText(/^three$/i)).toBeVisible();
   await expect(page.getByText(/^skia$/i)).toBeVisible();
 

@@ -6,6 +6,8 @@ async function expectNoHorizontalOverflow(page: Page) {
   expect(hasHorizontalOverflow).toBe(false);
 }
 
+test.setTimeout(120_000);
+
 test("all course lesson route links open real lesson content and an interactive stage", async ({ page }) => {
   const course = buildAlgorithmsDataStructuresCourse();
   const lessons = course.units.flatMap((unit) => unit.lessons);
@@ -13,7 +15,8 @@ test("all course lesson route links open real lesson content and an interactive 
   await page.goto(`/courses/${course.id}`);
 
   for (const lesson of lessons) {
-    await page.getByRole("link", { name: lesson.title }).first().click();
+    await page.goto(`/courses/${course.id}`);
+    await page.locator(`a[href="/courses/${course.id}/lessons/${lesson.id}"]`).first().click();
     await expect(page).toHaveURL(new RegExp(`/courses/${course.id}/lessons/${lesson.id}$`));
     await expect(page.getByRole("heading", { level: 1, name: lesson.title })).toBeVisible();
     await expect(page.locator("[data-animated-stage], [data-animated-diagram]").first()).toBeVisible();

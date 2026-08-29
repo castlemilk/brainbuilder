@@ -15,12 +15,12 @@ test("course framework renders responsively with complete lesson coverage", asyn
   await page.goto("/courses/algorithms-data-structures");
 
   await expect(page.getByRole("heading", { level: 1, name: /algorithms & data structures/i })).toBeVisible();
-  await expect(page.getByText(/8 units/i)).toBeVisible();
-  await expect(page.getByText(/24 micro lessons/i)).toBeVisible();
-  await expect(page.getByText(/d3/i)).toBeVisible();
-  await expect(page.getByText(/three/i)).toBeVisible();
-  await expect(page.getByText(/skia/i)).toBeVisible();
-  await expect(page.getByText(/anime/i)).toBeVisible();
+  await expect(page.getByText(/13 units/i)).toBeVisible();
+  await expect(page.getByText(/41 micro lessons/i)).toBeVisible();
+  await expect(page.getByText("d3", { exact: true })).toBeVisible();
+  await expect(page.getByText("three", { exact: true })).toBeVisible();
+  await expect(page.getByText("skia", { exact: true })).toBeVisible();
+  await expect(page.getByText("anime", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: /binary search invariants/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /tree rotations/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /dp grid fill/i })).toBeVisible();

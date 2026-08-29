@@ -12,13 +12,15 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: "cd ../../backend && PATH=/opt/homebrew/bin:/usr/local/go/bin:$PATH BRAINBUILDER_ADDR=127.0.0.1:8091 go run ./cmd/server",
+      command: "task dev:backend:e2e",
+      cwd: "../..",
       url: "http://127.0.0.1:8091/healthz",
       reuseExistingServer: !process.env.CI,
       timeout: 30_000
     },
     {
-      command: "VITE_API_URL=http://127.0.0.1:8091 npm run dev -- --port 5173",
+      command: "task dev:web:e2e",
+      cwd: "../..",
       url: "http://127.0.0.1:5173",
       reuseExistingServer: !process.env.CI,
       timeout: 30_000

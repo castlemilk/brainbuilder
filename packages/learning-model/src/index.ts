@@ -63,7 +63,7 @@ export type Playground = {
   id: string;
   title: string;
   concept: string;
-  interaction: "swap-bars" | "trace-tree" | "fill-table";
+  interaction: "swap-bars" | "trace-tree" | "fill-table" | "dp-memo" | "dijkstra-frontier";
   description: string;
   xpReward: number;
 };
@@ -221,6 +221,22 @@ export function buildLearningHome(userId: string): LearningHome {
         interaction: "trace-tree",
         description: "Follow a search path through a tree and feel why height matters.",
         xpReward: 12
+      },
+      {
+        id: "dp-memo-lab",
+        title: "Memoize the grid",
+        concept: "dynamic programming",
+        interaction: "dp-memo",
+        description: "Unlock each subproblem after its dependencies are solved, then watch exponential work collapse into a table.",
+        xpReward: 25
+      },
+      {
+        id: "dijkstra-frontier-lab",
+        title: "Settle the frontier",
+        concept: "graph algorithms",
+        interaction: "dijkstra-frontier",
+        description: "Choose the cheapest tentative node, relax its neighbors, and route a weighted graph without guessing.",
+        xpReward: 30
       }
     ],
     quests: [

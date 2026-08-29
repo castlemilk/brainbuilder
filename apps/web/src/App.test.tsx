@@ -231,7 +231,7 @@ describe("Brainbuilder web app", () => {
 
     await user.click(screen.getByRole("button", { name: /algorithms topic/i }));
 
-    expect(await screen.findByText(/3 results for topics (space \+ algorithms|algorithms \+ space)/i)).toBeInTheDocument();
+    expect(await screen.findByText(/5 results for topics (space \+ algorithms|algorithms \+ space)/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /open algorithms 101/i })).toBeInTheDocument();
   });
 

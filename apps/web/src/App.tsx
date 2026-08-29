@@ -330,7 +330,7 @@ function App() {
     });
   }
 
-  function completeCourseLesson(courseId: string, lessonId: string) {
+  function completeCourseLesson(courseId: string, lessonId: string, rewardXp = 14) {
     const lessons = courseLessons(course);
     const lastLesson = lessons[lessons.length - 1];
     const completesCourse = lessonId === lastLesson?.id;
@@ -357,7 +357,7 @@ function App() {
         ...current,
         stats: {
           ...current.stats,
-          xp: current.stats.xp + (completesCourse ? 50 : 14),
+          xp: current.stats.xp + (completesCourse ? 50 : rewardXp),
           dailyGoalCompleted: Math.min(current.stats.dailyGoalTarget, current.stats.dailyGoalCompleted + 1)
         },
         quests: current.quests.map((quest) => (quest.id === "daily-lessons" ? { ...quest, completed: Math.min(quest.target, quest.completed + 1) } : quest))
@@ -452,8 +452,9 @@ function App() {
   return (
     <div className="app-shell">
       <a href="#main-content" className="skip-link">Skip to content</a>
-      <SideNav active={activeNav} onNavigate={navigate} apiState={apiState} />
+      <SideNav active={activeNav} onNavigate={navigate} />
       <main id="main-content" tabIndex={-1} className="mx-auto flex min-h-0 w-full max-w-[1240px] flex-col gap-5 overflow-y-auto pb-2 focus-visible:outline-none lg:overflow-visible lg:pb-0">
+        <ApiStatus state={apiState} />
         {routeContent}
       </main>
       <RightRail home={home} onNavigate={navigate} />
@@ -516,7 +517,7 @@ function renderRoute({
   onCreateCustomLearning: (draft: CustomLearningDraft) => void;
   onCompleteSignIn: (session: LearnerSession) => void;
   onEnrollCourse: (courseId: string) => void;
-  onCompleteLesson: (courseId: string, lessonId: string) => void;
+  onCompleteLesson: (courseId: string, lessonId: string, rewardXp?: number) => void;
   onAnswer: (optionId: string) => void;
   onToggleLike: (biteId: string) => void;
   onToggleSave: (bite: LearningHome["feed"][number]) => void;
@@ -677,7 +678,7 @@ function SignInPage({ session, onComplete }: { session: LearnerSession | null; o
   );
 }
 
-function SideNav({ active, onNavigate, apiState }: { active: NavId; onNavigate: Navigate; apiState: ApiState }) {
+function SideNav({ active, onNavigate }: { active: NavId; onNavigate: Navigate }) {
   return (
     <aside className="sticky top-5 hidden h-[calc(100dvh-40px)] flex-col justify-between rounded-[22px] border-2 border-ink bg-paper/80 p-4 shadow-sketch lg:flex" aria-label="Primary">
       <div>
@@ -710,9 +711,19 @@ function SideNav({ active, onNavigate, apiState }: { active: NavId; onNavigate: 
           <Flame aria-hidden="true" size={18} className="text-ember" />
           12
         </div>
-        <p className="mt-1 text-muted">{statusLabel(apiState)}</p>
+        <p className="mt-1 text-muted">day streak</p>
       </div>
     </aside>
+  );
+}
+
+function ApiStatus({ state }: { state: ApiState }) {
+  const tone = state === "offline" ? "border-ember bg-ember/10 text-ember" : state === "synced" ? "border-teal bg-teal/10 text-teal" : "border-line bg-white/55 text-muted";
+  return (
+    <div role="status" aria-live="polite" className={`flex min-h-10 items-center justify-between gap-3 rounded-2xl border px-3 py-2 text-xs font-bold ${tone}`}>
+      <span>{statusLabel(state)}</span>
+      {state === "offline" ? <span>Changes stay on this device</span> : null}
+    </div>
   );
 }
 
@@ -799,7 +810,7 @@ function Header({ home, session, onNavigate }: { home: LearningHome; session: Le
             {home.stats.dailyGoalCompleted}/{home.stats.dailyGoalTarget}
           </span>
         </div>
-        <div aria-label="Daily goal progress" className="h-3 rounded-full bg-line/60">
+        <div role="progressbar" aria-label="Daily goal progress" aria-valuemin={0} aria-valuemax={home.stats.dailyGoalTarget} aria-valuenow={home.stats.dailyGoalCompleted} className="h-3 rounded-full bg-line/60">
           <div className="h-full rounded-full bg-teal" style={{ width: `${(home.stats.dailyGoalCompleted / home.stats.dailyGoalTarget) * 100}%` }} />
         </div>
         <div className="flex items-center gap-2 text-sm text-muted">
@@ -1027,9 +1038,9 @@ function CoursePage({
   const coverage = computeCourseCoverage(course);
   const lessons = courseLessons(course);
   const firstLesson = lessons[0];
-  const firstOpenLesson = lessons.find((lessonItem) => !enrollment?.completedLessons[lessonItem.id]) ?? firstLesson;
   const completedCount = enrollment ? Object.keys(enrollment.completedLessons).length : 0;
   const complete = enrollment?.status === "complete";
+  const firstOpenLesson = complete ? undefined : lessons.find((lessonItem) => !enrollment?.completedLessons[lessonItem.id]) ?? firstLesson;
 
   return (
     <section className="grid gap-5">
@@ -1050,7 +1061,7 @@ function CoursePage({
             <p className={`text-xs font-bold uppercase tracking-widest ${complete ? "text-violet" : enrollment ? "text-teal" : "text-ember"}`}>Enrollment</p>
             <h2 className="mt-1 font-display text-3xl font-bold tracking-tight">{complete ? "Course complete" : enrollment ? "Enrolled" : "Choose this learning path"}</h2>
             <p className="mt-2 text-sm font-bold text-muted">{completedCount}/{lessons.length} lessons complete</p>
-            <div className="mt-3 h-2 w-full max-w-[280px] rounded-full bg-line/60" aria-hidden="true">
+            <div role="progressbar" aria-label="Course lesson progress" aria-valuemin={0} aria-valuemax={lessons.length} aria-valuenow={completedCount} className="mt-3 h-2 w-full max-w-[280px] rounded-full bg-line/60">
               <div className="h-full rounded-full bg-teal transition-all duration-500" style={{ width: `${lessons.length ? (completedCount / lessons.length) * 100 : 0}%` }} />
             </div>
           </div>
@@ -1069,10 +1080,10 @@ function CoursePage({
         </div>
         {complete ? <p className="celebrate mt-3 rounded-2xl border border-violet bg-violet/10 px-3 py-2 text-sm font-bold text-violet">Certificate ready — nice work. 🎉</p> : null}
       </section>
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(290px,360px)]">
-        <section className="grid gap-3" aria-label="Course units">
+      <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(290px,360px)]">
+        <section className="grid min-w-0 gap-3" aria-label="Course units">
           {course.units.map((unit, unitIndex) => (
-            <article key={unit.id} className="course-unit">
+            <article key={unit.id} className="course-unit min-w-0">
               <div className="flex gap-3">
                 <span className="course-unit-index" aria-hidden="true">{unitIndex + 1}</span>
                 <div className="min-w-0 flex-1">
@@ -1138,7 +1149,7 @@ function CourseLessonPage({
   results: Record<string, CourseCheckResult>;
   onNavigate: Navigate;
   onEnroll: (courseId: string) => void;
-  onCompleteLesson: (courseId: string, lessonId: string) => void;
+  onCompleteLesson: (courseId: string, lessonId: string, rewardXp?: number) => void;
   onAnswer: (quizId: string, optionId: string) => void;
 }) {
   const selectedLesson = findLesson(course, lessonId);
@@ -1168,8 +1179,8 @@ function CourseLessonPage({
   const primaryBlock = selectedLesson.blocks.find((block) => ["diagram", "simulation", "code-trace", "lab", "project"].includes(block.kind));
   const secondaryBlocks = primaryBlock ? selectedLesson.blocks.filter((block) => block.id !== primaryBlock.id) : selectedLesson.blocks;
 
-  function handleLabSolved() {
-    onCompleteLesson(course.id, lessonId);
+  function handleLabSolved(xp: number) {
+    onCompleteLesson(course.id, lessonId, xp);
   }
 
   return (
@@ -1201,7 +1212,7 @@ function CourseLessonPage({
         ) : null}
         {primaryBlock ? (
           <div className="min-w-0 xl:order-1">
-            <CourseBlockView block={primaryBlock} result={primaryBlock.kind === "quiz" ? results[primaryBlock.id] : undefined} onAnswer={onAnswer} onLabSolved={handleLabSolved} />
+            <CourseBlockView block={primaryBlock} result={primaryBlock.kind === "quiz" ? results[primaryBlock.id] : undefined} onAnswer={onAnswer} onLabSolved={enrollment && hasPassedCheck ? handleLabSolved : undefined} />
           </div>
         ) : null}
         <div className="min-w-0 xl:order-2">
@@ -1247,7 +1258,7 @@ function CourseLessonPage({
       </section>
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
         {secondaryBlocks.map((block) => (
-          <CourseBlockView key={block.id} block={block} result={block.kind === "quiz" ? results[block.id] : undefined} onAnswer={onAnswer} onLabSolved={handleLabSolved} />
+          <CourseBlockView key={block.id} block={block} result={block.kind === "quiz" ? results[block.id] : undefined} onAnswer={onAnswer} onLabSolved={enrollment && hasPassedCheck ? handleLabSolved : undefined} />
         ))}
       </div>
       <aside className="course-map-rail soft-panel rounded-[24px] p-4" aria-label="Course map">
@@ -1689,6 +1700,55 @@ function SimulationBlockView({ block }: { block: SimulationBlock }) {
   return <AnimatedLearningStage block={block} />;
 }
 
+function drawTreeFallback(canvas: HTMLCanvasElement, rotationStep: number) {
+  if (canvas.clientWidth === 0 && canvas.clientHeight === 0) {
+    return;
+  }
+  const context = canvas.getContext("2d");
+  if (!context) {
+    return;
+  }
+
+  const width = Math.max(canvas.clientWidth, 320);
+  const height = Math.max(canvas.clientHeight, 260);
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = width * pixelRatio;
+  canvas.height = height * pixelRatio;
+  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  context.clearRect(0, 0, width, height);
+  context.fillStyle = "#f7f1e4";
+  context.fillRect(0, 0, width, height);
+  context.strokeStyle = "#34302b";
+  context.lineWidth = 3;
+  context.lineCap = "round";
+
+  const offset = Math.max(-1, Math.min(1, rotationStep)) * 18;
+  const nodes = [
+    [width * 0.28, height * 0.62],
+    [width * 0.5 + offset, height * 0.28],
+    [width * 0.72, height * 0.62],
+    [width * 0.61, height * 0.82]
+  ];
+  for (const [from, to] of [[0, 1], [1, 2], [2, 3]] as const) {
+    context.beginPath();
+    context.moveTo(nodes[from][0], nodes[from][1]);
+    context.lineTo(nodes[to][0], nodes[to][1]);
+    context.stroke();
+  }
+  for (const [x, y] of nodes) {
+    context.beginPath();
+    context.fillStyle = "#4d9d94";
+    context.arc(x, y, 20, 0, Math.PI * 2);
+    context.fill();
+    context.stroke();
+  }
+  context.fillStyle = "#ffffff";
+  context.font = "800 14px Outfit, sans-serif";
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  nodes.forEach(([x, y], index) => context.fillText(String(index + 1), x, y));
+}
+
 function ThreeTreeRotation({ block }: { block: SimulationBlock }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [rotationStep, setRotationStep] = useState(0);
@@ -1699,6 +1759,8 @@ function ThreeTreeRotation({ block }: { block: SimulationBlock }) {
     let renderer: import("three").WebGLRenderer | null = null;
     const canvas = canvasRef.current;
     if (!canvas || typeof window.WebGLRenderingContext === "undefined") {
+      if (canvas) drawTreeFallback(canvas, rotationStep);
+      setThreeReady(false);
       return;
     }
 
@@ -1736,7 +1798,10 @@ function ThreeTreeRotation({ block }: { block: SimulationBlock }) {
         setThreeReady(true);
       })
       .catch(() => {
-        if (!cancelled) setThreeReady(false);
+        if (!cancelled) {
+          drawTreeFallback(canvas, rotationStep);
+          setThreeReady(false);
+        }
       });
 
     return () => {
@@ -1759,6 +1824,9 @@ function ThreeTreeRotation({ block }: { block: SimulationBlock }) {
         data-rotation={rotationStep}
         className="animated-lesson-diagram course-three-scene mt-4 min-h-[280px] w-full rounded-[20px] border-2 border-ink"
       />
+      <p aria-live="polite" className="mt-2 text-xs font-bold text-muted">
+        {threeReady ? "Interactive 3D scene ready." : "3D is unavailable here, so a 2D rotation view is shown instead."}
+      </p>
       <div className="mt-3 grid gap-2 rounded-2xl border border-line bg-white/55 p-3 text-sm font-bold md:grid-cols-3">
         <span>1. promote the right child</span>
         <span>2. slide the old root left</span>
@@ -1935,7 +2003,9 @@ function CodingLabView({ block, onSolved }: { block: Extract<CourseBlock, { kind
         </div>
       ) : null}
       {solved ? (
-        <p aria-live="polite" className="celebrate mt-3 rounded-2xl border-2 border-teal bg-teal/10 px-3 py-2 text-sm font-bold text-teal">Solved ✓ — you earned {block.xp} XP for this lab. 🎉</p>
+        <p aria-live="polite" className="celebrate mt-3 rounded-2xl border-2 border-teal bg-teal/10 px-3 py-2 text-sm font-bold text-teal">
+          {onSolved ? `Solved ✓ — you earned ${block.xp} XP for this lab. 🎉` : "Solved. Pass the quick check to unlock lesson completion."}
+        </p>
       ) : null}
     </article>
   );
@@ -2756,7 +2826,7 @@ function FeedPage({
     <section className="grid gap-5">
       <PageIntro eyebrow="Feed" title="Learning feed" copy="A focused stream for one lesson at a time, with audio, save state, and quick checks staying in context." />
       <div className="grid gap-5 xl:grid-cols-[230px_minmax(0,1fr)]">
-        <aside className="soft-panel rounded-[24px] p-4">
+        <aside className="order-2 soft-panel rounded-[24px] p-4 xl:order-1">
           <h2 className="font-bold">Bite queue</h2>
           <div className="mt-3 grid gap-2">
             {home.feed.map((item) => (
@@ -2776,19 +2846,21 @@ function FeedPage({
             </RouteLink>
           ) : null}
         </aside>
-        <FeedPanel
-          bite={bite}
-          quiz={quiz}
-          quizResult={quizResult}
-          quizStatus={quizStatus}
-          liked={bite ? Boolean(likedBites[bite.id]) : false}
-          saved={bite ? (savedBites[bite.id] ?? bite.saved) : false}
-          audioPlaying={audioPlaying}
-          onAnswer={onAnswer}
-          onToggleLike={() => bite && onToggleLike(bite.id)}
-          onToggleSave={() => bite && onToggleSave(bite)}
-          onToggleAudio={onToggleAudio}
-        />
+        <div className="order-1 xl:order-2">
+          <FeedPanel
+            bite={bite}
+            quiz={quiz}
+            quizResult={quizResult}
+            quizStatus={quizStatus}
+            liked={bite ? Boolean(likedBites[bite.id]) : false}
+            saved={bite ? (savedBites[bite.id] ?? bite.saved) : false}
+            audioPlaying={audioPlaying}
+            onAnswer={onAnswer}
+            onToggleLike={() => bite && onToggleLike(bite.id)}
+            onToggleSave={() => bite && onToggleSave(bite)}
+            onToggleAudio={onToggleAudio}
+          />
+        </div>
       </div>
     </section>
   );
@@ -2819,8 +2891,20 @@ function FeedPanel({
   onToggleSave: () => void;
   onToggleAudio: () => void;
 }) {
+  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSelectedOptionId(null);
+  }, [quiz?.id]);
+
   if (!bite || !quiz) {
-    return null;
+    return (
+      <section className="rounded-[26px] border-2 border-ember bg-paper/95 p-5 shadow-sketch" aria-live="polite">
+        <p className="text-sm font-bold uppercase text-ember">Feed unavailable</p>
+        <h2 className="mt-1 font-display text-3xl font-bold">No bite ready yet</h2>
+        <p className="mt-2 text-sm leading-6 text-muted">The next learning bite is not available. Check your connection or return later.</p>
+      </section>
+    );
   }
 
   return (
@@ -2866,14 +2950,18 @@ function FeedPanel({
               key={option.id}
               type="button"
               disabled={quizStatus === "checking"}
-              onClick={() => onAnswer(option.id)}
-              className="rounded-2xl border-2 border-ink bg-paper px-3 py-2 text-left font-bold transition hover:-translate-y-0.5 hover:bg-ember hover:text-white disabled:cursor-wait disabled:opacity-60"
+              aria-pressed={selectedOptionId === option.id}
+              onClick={() => {
+                setSelectedOptionId(option.id);
+                onAnswer(option.id);
+              }}
+              className={`min-h-11 rounded-2xl border-2 border-ink px-3 py-2 text-left font-bold transition hover:-translate-y-0.5 hover:bg-ember hover:text-white disabled:cursor-wait disabled:opacity-60 ${selectedOptionId === option.id ? "bg-ember text-white" : "bg-paper"}`}
             >
               {option.label}
             </button>
           ))}
         </div>
-        <div className={`mt-3 rounded-2xl border-2 p-3 text-sm font-bold ${quizResult?.correct ? "border-violet bg-violet/10 text-violet" : "border-line bg-paper text-muted"}`}>
+        <div aria-live="polite" className={`mt-3 rounded-2xl border-2 p-3 text-sm font-bold ${quizResult?.correct ? "border-violet bg-violet/10 text-violet" : quizResult ? "border-ember/30 bg-ember/10 text-ember" : "border-line bg-paper text-muted"}`}>
           {quizStatus === "checking" ? "Checking answer..." : quizResult ? (quizResult.correct ? `Nice. +${quizResult.xpAwarded} XP` : quizResult.feedback) : "Answer to keep your streak alive."}
         </div>
       </div>
@@ -2911,7 +2999,7 @@ function PlayPage({ home, labId, onNavigate }: { home: LearningHome; labId?: str
           ))}
         </nav>
       </header>
-      {playground?.interaction === "trace-tree" ? <TreeTraceGame playground={playground} /> : playground?.interaction === "fill-table" ? <FillTableGame playground={playground} /> : <SortingGame playground={playground} />}
+      {playground?.interaction === "trace-tree" ? <TreeTraceGame playground={playground} /> : playground?.interaction === "fill-table" ? <FillTableGame playground={playground} /> : playground?.interaction === "dp-memo" ? <DPMemoGame playground={playground} /> : playground?.interaction === "dijkstra-frontier" ? <DijkstraFrontierGame playground={playground} /> : <SortingGame playground={playground} />}
     </section>
   );
 }
@@ -3055,7 +3143,7 @@ function ProgressPage({
                   <span>{quest.label}</span>
                   <span>{quest.completed}/{quest.target}</span>
                 </div>
-                <div className="mt-2 h-2 rounded-full bg-line">
+                <div role="progressbar" aria-label={`${quest.label} progress`} aria-valuemin={0} aria-valuemax={quest.target} aria-valuenow={quest.completed} className="mt-2 h-2 rounded-full bg-line">
                   <div className="h-full rounded-full bg-violet" style={{ width: `${(quest.completed / quest.target) * 100}%` }} />
                 </div>
               </div>
@@ -3206,6 +3294,128 @@ function SortingGame({ playground }: { playground: LearningHome["playgrounds"][n
   );
 }
 
+function DPMemoGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const cells = [
+    ["F0", "0", "base"],
+    ["F1", "1", "base"],
+    ["F2", "1", "F0 + F1"],
+    ["F3", "2", "F1 + F2"],
+    ["F4", "3", "F2 + F3"],
+    ["F5", "5", "F3 + F4"],
+    ["F6", "8", "F4 + F5"],
+    ["F7", "13", "F5 + F6"]
+  ] as const;
+  const [unlocked, setUnlocked] = useState(2);
+  const [mistakes, setMistakes] = useState(0);
+  const [feedback, setFeedback] = useState("Base cases seeded. Choose the next cell whose dependencies are ready.");
+  const complete = unlocked === cells.length;
+
+  function chooseCell(index: number) {
+    if (index < 2) {
+      setFeedback("Those are base cases. They are already memoized.");
+      return;
+    }
+    if (index === unlocked) {
+      const next = unlocked + 1;
+      setUnlocked(next);
+      setFeedback(next === cells.length ? "Memo complete. Every subproblem was solved exactly once." : `${cells[index]?.[0]} unlocked from ${cells[index]?.[2]}. Pick the next ready state.`);
+      return;
+    }
+    setMistakes((current) => current + 1);
+    setFeedback(`Not yet. ${cells[index]?.[0]} depends on an earlier cell. Follow the frontier left to right.`);
+  }
+
+  return (
+    <section className="min-w-0 rounded-[26px] border-2 border-violet bg-paper/95 p-4 shadow-sketch md:p-5">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(260px,380px)_minmax(0,1fr)] xl:items-stretch">
+        <div className="grid min-w-0 content-between gap-4 rounded-[22px] border-2 border-ink bg-ink p-4 text-white">
+          <div>
+            <p className="text-sm font-bold uppercase text-teal">Dynamic programming</p>
+            <h2 className="mt-1 font-display text-3xl font-bold">{playground.title}</h2>
+            <p className="mt-2 text-sm leading-6 text-paper-deep">{playground.description}</p>
+          </div>
+          <div className="grid gap-2 text-sm font-bold">
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Solved</span><span>{unlocked}/{cells.length}</span></div>
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Missteps</span><span>{mistakes}</span></div>
+            <div className="rounded-2xl border-2 border-teal bg-teal px-3 py-2 text-ink">+{playground.xpReward} XP on completion</div>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-2 rounded-[22px] border-2 border-ink bg-ink p-4 sm:grid-cols-4" aria-label={`Memo table. ${unlocked} of ${cells.length} cells solved.`}>
+          {cells.map(([id, value, dependency], index) => {
+            const active = index < unlocked;
+            const next = index === unlocked && !complete;
+            return (
+              <button key={id} type="button" aria-label={`DP cell ${id}`} aria-pressed={active} onClick={() => chooseCell(index)} className={`grid min-h-28 content-center rounded-2xl border-2 p-2 text-center transition-transform hover:-translate-y-1 ${active ? "border-teal bg-teal text-ink" : next ? "border-sun bg-white/10 text-white ring-2 ring-sun/30" : "border-white/20 bg-white/10 text-white"}`}>
+                <span className="text-xs font-black uppercase">{id}</span>
+                <span className="font-display text-3xl font-bold">{active ? value : "?"}</span>
+                <span className="text-[10px] font-bold opacity-75">{dependency}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <p className={`mt-3 text-sm font-bold ${complete ? "text-teal" : "text-ember"}`} aria-live="polite">{feedback}</p>
+    </section>
+  );
+}
+
+function DijkstraFrontierGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const nodes = [
+    ["B", "2", "0 + 2"],
+    ["A", "4", "0 + 4"],
+    ["C", "5", "2 + 3"],
+    ["D", "6", "4 + 2"]
+  ] as const;
+  const order = ["B", "A", "C", "D"];
+  const [settled, setSettled] = useState(["S"]);
+  const [mistakes, setMistakes] = useState(0);
+  const [feedback, setFeedback] = useState("Start node S is settled. Choose the smallest tentative distance.");
+  const complete = settled.length === order.length + 1;
+
+  function chooseNode(node: string) {
+    const expected = order[settled.length - 1];
+    if (node !== expected) {
+      setMistakes((current) => current + 1);
+      setFeedback(`Not yet. ${expected} has the smallest known distance. Dijkstra settles the cheapest frontier node first.`);
+      return;
+    }
+    const next = [...settled, node];
+    setSettled(next);
+    setFeedback(next.length === order.length + 1 ? "Route settled. Every shortest distance is now safe to lock." : `${node} settled. Relax its outgoing edges, then choose the next cheapest node.`);
+  }
+
+  return (
+    <section className="min-w-0 rounded-[26px] border-2 border-violet bg-paper/95 p-4 shadow-sketch md:p-5">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(260px,380px)_minmax(0,1fr)] xl:items-stretch">
+        <div className="grid min-w-0 content-between gap-4 rounded-[22px] border-2 border-ink bg-ink p-4 text-white">
+          <div>
+            <p className="text-sm font-bold uppercase text-ember">Graph algorithm</p>
+            <h2 className="mt-1 font-display text-3xl font-bold">{playground.title}</h2>
+            <p className="mt-2 text-sm leading-6 text-paper-deep">{playground.description}</p>
+          </div>
+          <div className="grid gap-2 text-sm font-bold">
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Settled</span><span>{settled.length}/{order.length + 1}</span></div>
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Missteps</span><span>{mistakes}</span></div>
+            <div className="rounded-2xl border-2 border-ember bg-ember px-3 py-2 text-ink">+{playground.xpReward} XP on completion</div>
+          </div>
+        </div>
+        <div className="flex min-h-[260px] min-w-0 items-center justify-center rounded-[22px] border-2 border-ink bg-paper-deep p-4">
+          <div className="flex w-full max-w-[620px] items-center gap-2">
+            <div className="grid size-14 shrink-0 place-items-center rounded-full border-2 border-ink bg-ink text-lg font-bold text-teal">S<span className="block text-xs text-white">0</span></div>
+            <div className="h-0.5 flex-1 bg-ink/40" />
+            {nodes.map(([id, distance, note]) => {
+              const active = settled.includes(id);
+              return <button key={id} type="button" aria-label={`Settle node ${id}`} aria-pressed={active} onClick={() => chooseNode(id)} className={`grid min-h-24 w-16 shrink-0 place-items-center rounded-2xl border-2 text-center transition-transform hover:-translate-y-1 ${active ? "border-ember bg-ember text-white" : "border-ink bg-white"}`}><span className="font-display text-2xl font-bold">{id}</span><span className="font-bold">{distance}</span><span className="text-[10px] font-bold opacity-75">{note}</span></button>;
+            })}
+          </div>
+        </div>
+      </div>
+      <p className={`mt-3 text-sm font-bold ${complete ? "text-teal" : "text-ember"}`} aria-live="polite">{feedback}</p>
+      <p className="mt-1 text-sm font-bold text-muted">Settled: {settled.join(" -> ")}</p>
+    </section>
+  );
+}
+
 function TreeTraceGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
   const [path, setPath] = useState<string[]>([]);
   const [checked, setChecked] = useState(false);
@@ -3317,7 +3527,7 @@ function RightRail({ home, onNavigate }: { home: LearningHome; onNavigate: Navig
       </section>
       <section className="rounded-2xl border border-line bg-white/45 p-4">
         <h2 className="font-bold">This week</h2>
-        <div className="mt-3 h-3 rounded-full bg-line">
+        <div role="progressbar" aria-label="Weekly XP progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={68} className="mt-3 h-3 rounded-full bg-line">
           <div className="h-full w-[68%] rounded-full bg-teal" />
         </div>
         <p className="mt-2 text-sm text-muted">XP · {home.stats.xp.toLocaleString()}</p>
@@ -3408,9 +3618,10 @@ function MetricCard({ label, value, tone }: { label: string; value: string; tone
 
 function ProgressBar({ value, accent }: { value: number; accent: LearningHome["paths"][number]["accent"] }) {
   const color = accent === "violet" ? "bg-violet" : accent === "ember" ? "bg-ember" : "bg-teal";
+  const percent = Math.round(Math.max(0, Math.min(1, value)) * 100);
   return (
-    <div className="mt-4 h-3 rounded-full bg-line/70">
-      <div className={`h-full rounded-full ${color}`} style={{ width: `${value * 100}%` }} />
+    <div role="progressbar" aria-label="Path progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} className="mt-4 h-3 rounded-full bg-line/70">
+      <div className={`h-full rounded-full ${color}`} style={{ width: `${percent}%` }} />
     </div>
   );
 }
@@ -3546,7 +3757,7 @@ function topicForPath(path: LearningHome["paths"][number]) {
 }
 
 function topicForPlayground(playground: LearningHome["playgrounds"][number]) {
-  if (playground.concept === "sorting") {
+  if (playground.concept === "sorting" || playground.concept === "dynamic programming" || playground.concept.includes("algorithm")) {
     return "Algorithms";
   }
   if (playground.concept === "trees") {
@@ -3582,6 +3793,12 @@ function relatedPlaygroundForModule(home: LearningHome, module: LearningHome["pa
   }
   if (title.includes("sort")) {
     return home.playgrounds.find((playground) => playground.id === "bubble-sort-lab") ?? home.playgrounds[0];
+  }
+  if (title.includes("dynamic") || title.includes("knapsack") || title.includes("fibonacci") || title.includes("subsequence")) {
+    return home.playgrounds.find((playground) => playground.id === "dp-memo-lab") ?? home.playgrounds[0];
+  }
+  if (title.includes("dijkstra") || title.includes("graph")) {
+    return home.playgrounds.find((playground) => playground.id === "dijkstra-frontier-lab") ?? home.playgrounds[0];
   }
   return home.playgrounds[0];
 }

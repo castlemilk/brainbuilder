@@ -1,12 +1,11 @@
 import { Ionicons } from "@expo/vector-icons";
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Animated, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
+import { AccessibilityInfo, Animated, Pressable, ScrollView, StyleSheet, Text as RNText, TextInput, View, useWindowDimensions } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { buildLearningHome, quizForBite, scoreQuizAnswer, type LearningHome, type Quiz, type QuizResult } from "@brainbuilder/learning-model";
 import {
   buildAlgorithmsDataStructuresCourse,
-  buildRendererManifest,
   computeCourseCoverage,
   findLesson,
   getLessonLearningGuide,
@@ -22,19 +21,28 @@ import {
 } from "@brainbuilder/courseware";
 
 const colors = {
-  paper: "#f8f1e5",
-  paperDeep: "#ebe0cf",
-  ink: "#30261f",
-  muted: "#796c61",
-  line: "#d8cdbd",
-  ember: "#ff563c",
-  teal: "#12b7a6",
-  violet: "#7c4dff",
-  white: "#fffaf1"
+  paper: "#f3eadc",
+  paperDeep: "#e8dccb",
+  ink: "#29221d",
+  muted: "#76695f",
+  line: "#d6c8b6",
+  surface: "#fffdf8",
+  ember: "#f25d4a",
+  emberDeep: "#c84637",
+  teal: "#16b8a6",
+  tealDeep: "#08796f",
+  violet: "#7650f5",
+  violetDeep: "#5938c7",
+  white: "#fffaf1",
+  emberSoft: "#ffe1d9",
+  tealSoft: "#d7f2ec",
+  violetSoft: "#ebe5ff",
+  sun: "#ffc857"
 };
 
 type ApiState = "local" | "loading" | "synced" | "offline";
-type TabLabel = "Home" | "Browse" | "Feed" | "Play" | "Library" | "You";
+type TabLabel = "Home" | "Browse" | "Play" | "Progress";
+type CourseRoute = "catalog" | "overview" | "lesson" | "deepDive";
 const learnerObjectives = [
   {
     id: "algorithms",
@@ -66,8 +74,19 @@ type CourseEnrollment = {
 
 const learningHomePath = "/brainbuilder.learning.v1.LearningService/GetLearningHome";
 
+function Text({ allowFontScaling = true, ...props }: ComponentProps<typeof RNText>) {
+  return <RNText allowFontScaling={allowFontScaling} {...props} />;
+}
+
 function MobileApp() {
   const apiUrl = process.env.EXPO_PUBLIC_API_URL;
+  const { width } = useWindowDimensions();
+  const initialMetrics = process.env.NODE_ENV === "test"
+    ? {
+        frame: { x: 0, y: 0, width: 390, height: 844 },
+        insets: { top: 0, right: 0, bottom: 0, left: 0 }
+      }
+    : undefined;
   const [home, setHome] = useState(() => buildLearningHome("alex"));
   const [quizResults, setQuizResults] = useState<Record<string, QuizResult>>({});
   const [selectedTab, setSelectedTab] = useState<TabLabel>("Home");
@@ -81,6 +100,7 @@ function MobileApp() {
   const [session, setSession] = useState<LearnerSession | null>(null);
   const [courseEnrollment, setCourseEnrollment] = useState<CourseEnrollment | undefined>(undefined);
   const [selectedCourseLessonId, setSelectedCourseLessonId] = useState("big-o-as-shape");
+  const [courseRoute, setCourseRoute] = useState<CourseRoute>("catalog");
   const [courseResults, setCourseResults] = useState<Record<string, CourseCheckResult>>({});
   const scrollViewRef = useRef<ScrollView | null>(null);
 
@@ -160,6 +180,21 @@ function MobileApp() {
 
   function selectTab(tab: TabLabel) {
     setSelectedTab(tab);
+    if (tab === "Browse") {
+      setCourseRoute("catalog");
+    }
+    requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false }));
+  }
+
+  function openCourse() {
+    setSelectedTab("Browse");
+    setCourseRoute("overview");
+    requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false }));
+  }
+
+  function openCourseLesson(lessonId: string, route: CourseRoute = "lesson") {
+    setSelectedCourseLessonId(lessonId);
+    setCourseRoute(route);
     requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false }));
   }
 
@@ -183,44 +218,39 @@ function MobileApp() {
   }
 
   return (
-    <SafeAreaProvider
-      initialMetrics={{
-        frame: { x: 0, y: 0, width: 390, height: 844 },
-        insets: { top: 0, right: 0, bottom: 0, left: 0 }
-      }}
-    >
+    <SafeAreaProvider initialMetrics={initialMetrics}>
       <SafeAreaView style={styles.safeArea}>
         <StatusBar style="dark" />
-        <ScrollView ref={scrollViewRef} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-          <Header home={home} />
-          <DailyGoal home={home} apiState={apiState} />
-          {session ? <MobilePlanSummary session={session} /> : <MobileOnboarding onComplete={completeSignIn} />}
+        <ScrollView
+          ref={scrollViewRef}
+          contentContainerStyle={[styles.content, width >= 768 && styles.contentExpanded]}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
+          showsVerticalScrollIndicator={false}
+        >
+          {selectedTab === "Home" ? <Header home={home} /> : null}
+          {selectedTab === "Home" ? (session ? <MobilePlanSummary session={session} /> : <MobileOnboarding onComplete={completeSignIn} />) : null}
           {selectedTab === "Home" ? (
-            <>
-              <FeedCard home={home} bite={selectedBite} quiz={quiz} quizResult={quizResult} selectedBiteId={selectedBite?.id} liked={liked} saved={selectedBiteSaved} onSelectBite={setSelectedFeedBiteId} onAnswer={answerQuiz} onToggleLike={() => setLiked((value) => !value)} onToggleSave={() => selectedBite && setSavedBites((current) => ({ ...current, [selectedBite.id]: !(current[selectedBite.id] ?? selectedBite.saved) }))} />
-              <PathMap home={home} />
-              <SortingGame playground={home.playgrounds[0]} />
-            </>
+            <HomeDashboard home={home} apiState={apiState} course={course} enrollment={courseEnrollment} onBrowse={openCourse} onPlay={() => selectTab("Play")} onProgress={() => selectTab("Progress")} />
           ) : null}
           {selectedTab === "Browse" ? (
-            <>
-              <PathMap home={home} />
-              <NativeCourse course={course} selectedLessonId={selectedCourseLessonId} enrollment={courseEnrollment} results={courseResults} onSelectLesson={setSelectedCourseLessonId} onEnroll={enrollCourse} onCompleteLesson={completeCourseLesson} onAnswer={answerCourseQuiz} />
-            </>
-          ) : null}
-          {selectedTab === "Feed" ? <FeedCard home={home} bite={selectedBite} quiz={quiz} quizResult={quizResult} selectedBiteId={selectedBite?.id} liked={liked} saved={selectedBiteSaved} onSelectBite={setSelectedFeedBiteId} onAnswer={answerQuiz} onToggleLike={() => setLiked((value) => !value)} onToggleSave={() => selectedBite && setSavedBites((current) => ({ ...current, [selectedBite.id]: !(current[selectedBite.id] ?? selectedBite.saved) }))} /> : null}
-          {selectedTab === "Play" ? <NativePlayground home={home} selectedPlaygroundId={selectedPlaygroundId} onSelectPlayground={setSelectedPlaygroundId} /> : null}
-          {selectedTab === "Library" ? (
-            <NativeLibrary
-              home={home}
-              savedBites={savedBites}
-              onOpenBite={(biteId) => {
-                setSelectedFeedBiteId(biteId);
-                selectTab("Feed");
-              }}
+            <NativeCourse
+              course={course}
+              route={courseRoute}
+              selectedLessonId={selectedCourseLessonId}
+              enrollment={courseEnrollment}
+              results={courseResults}
+              onOpenCourse={() => setCourseRoute("overview")}
+              onSelectLesson={(lessonId) => openCourseLesson(lessonId)}
+              onOpenDeepDive={(lessonId) => openCourseLesson(lessonId, "deepDive")}
+              onBack={() => setCourseRoute(courseRoute === "deepDive" || courseRoute === "lesson" ? "overview" : "catalog")}
+              onEnroll={enrollCourse}
+              onCompleteLesson={completeCourseLesson}
+              onAnswer={answerCourseQuiz}
             />
           ) : null}
-          {selectedTab === "You" ? <ProgressSummary home={home} apiState={apiState} session={session} course={course} enrollment={courseEnrollment} /> : null}
+          {selectedTab === "Play" ? <NativePlayground home={home} selectedPlaygroundId={selectedPlaygroundId} onSelectPlayground={setSelectedPlaygroundId} /> : null}
+          {selectedTab === "Progress" ? <ProgressSummary home={home} apiState={apiState} session={session} course={course} enrollment={courseEnrollment} /> : null}
         </ScrollView>
         <BottomTabs selected={selectedTab} onSelect={selectTab} />
       </SafeAreaView>
@@ -231,16 +261,28 @@ function MobileApp() {
 function Header({ home }: { home: LearningHome }) {
   return (
     <View style={styles.header}>
-      <View>
-        <Text style={styles.eyebrow}>brainbuilder</Text>
-        <Text accessibilityRole="header" style={styles.title}>
-          Good morning, {home.user.name}
-        </Text>
-        <Text style={styles.subtitle}>Tiny lessons, quick checks, and games that fit between stops.</Text>
+      <View style={styles.headerTopline}>
+        <View style={styles.brandLockup}>
+          <View style={styles.brandMark}><View style={styles.brandMarkDot} /><View style={styles.brandMarkBar} /></View>
+          <Text style={styles.eyebrow}>brainbuilder</Text>
+        </View>
+        <View style={styles.streakPill}>
+          <Ionicons name="flame" size={17} color={colors.ember} />
+          <Text style={styles.streakText}>{home.stats.streakDays} day streak</Text>
+        </View>
       </View>
-      <View style={styles.streakPill}>
-        <Ionicons name="flame" size={18} color={colors.ember} />
-        <Text style={styles.streakText}>{home.stats.streakDays}</Text>
+      <View style={styles.headerCopy}>
+        <Text accessibilityRole="header" style={styles.title}>
+          Good morning,{"\n"}{home.user.name}
+        </Text>
+        <View style={styles.headerFooter}>
+          <Text style={styles.subtitle}>Tiny lessons, quick checks, and games that fit between stops.</Text>
+          <View style={styles.headerSignal}>
+            <View style={styles.signalLine} />
+            <View style={styles.signalDot} />
+            <View style={[styles.signalDot, styles.signalDotSmall]} />
+          </View>
+        </View>
       </View>
     </View>
   );
@@ -250,18 +292,93 @@ function DailyGoal({ home, apiState }: { home: LearningHome; apiState: ApiState 
   const progress = home.stats.dailyGoalCompleted / home.stats.dailyGoalTarget;
   return (
     <View style={styles.goalPanel}>
-      <View style={styles.rowBetween}>
-        <Text style={styles.panelTitle}>Daily goal</Text>
-        <Text style={styles.mutedText}>
-          {home.stats.dailyGoalCompleted}/{home.stats.dailyGoalTarget}
+      <View style={styles.goalTopline}>
+        <View>
+          <Text style={styles.goalKicker}>DAILY GOAL / TODAY'S SIGNAL</Text>
+          <Text style={styles.goalTitle}>Keep the thread alive</Text>
+        </View>
+        <Text style={styles.goalCount}>
+          {home.stats.dailyGoalCompleted}<Text style={styles.goalCountSlash}>/{home.stats.dailyGoalTarget}</Text>
         </Text>
       </View>
-      <View style={styles.progressTrack} accessibilityLabel="Daily goal progress">
-        <View style={[styles.progressFill, { width: `${progress * 100}%` }]} />
+      <View style={styles.goalProgressRow}>
+        <View style={[styles.progressTrack, styles.goalProgressTrack]} accessibilityLabel="Daily goal progress">
+          <View style={[styles.progressFill, styles.goalProgressFill, { width: `${progress * 100}%` }]} />
+        </View>
+        <Text style={styles.goalProgressLabel}>{Math.round(progress * 100)}%</Text>
       </View>
-      <Text style={styles.mutedText}>Continue: {home.paths[1]?.modules.find((module) => module.status === "current")?.title}</Text>
-      <Text style={styles.syncText}>{mobileStatusLabel(apiState)}</Text>
+      <View style={styles.goalBottomline}>
+        <Text style={styles.goalNext}>Next: {home.paths[1]?.modules.find((module) => module.status === "current")?.title}</Text>
+        <Text style={styles.goalSyncText}>{mobileStatusLabel(apiState)}</Text>
+      </View>
     </View>
+  );
+}
+
+function HomeDashboard({
+  home,
+  apiState,
+  course,
+  enrollment,
+  onBrowse,
+  onPlay,
+  onProgress
+}: {
+  home: LearningHome;
+  apiState: ApiState;
+  course: Course;
+  enrollment: CourseEnrollment | undefined;
+  onBrowse: () => void;
+  onPlay: () => void;
+  onProgress: () => void;
+}) {
+  const lessons = course.units.flatMap((unit) => unit.lessons);
+  const nextLesson = lessons.find((lesson) => !enrollment?.completedLessons[lesson.id]) ?? lessons[0];
+  const completedCount = enrollment ? Object.keys(enrollment.completedLessons).length : 0;
+
+  return (
+    <>
+      <DailyGoal home={home} apiState={apiState} />
+      <View style={[styles.card, styles.homeHeroCard]}>
+        <View style={styles.heroAtmosphere}>
+          <View style={styles.heroOrbitLarge} />
+          <View style={styles.heroOrbitSmall} />
+          <View style={styles.heroSpark} />
+        </View>
+        <View style={styles.heroTopline}>
+          <Text style={styles.heroEyebrow}>YOUR NEXT MOVE</Text>
+          <Text style={styles.heroIndex}>01 / 04</Text>
+        </View>
+        <Text style={styles.heroCardTitle}>{enrollment ? "Pick up where you left off" : "Build a skill, one lesson at a time"}</Text>
+        <Text style={styles.heroPrompt}>
+          {enrollment ? `${course.title} · ${completedCount}/${lessons.length} lessons complete` : "Browse a course, follow the sequence, then practice the idea in Play."}
+        </Text>
+        <View style={styles.nextLessonCard}>
+          <Text style={styles.nextLessonLabel}>{enrollment ? "NEXT LESSON" : "START HERE"}</Text>
+          <View style={styles.nextLessonRow}>
+            <Text style={styles.nextLessonTitle}>{nextLesson?.title}</Text>
+            <Ionicons name="arrow-up" size={21} color={colors.teal} />
+          </View>
+          <Text style={styles.nextLessonSummary}>{nextLesson?.summary}</Text>
+        </View>
+        <Pressable onPress={onBrowse} accessibilityRole="button" style={({ pressed }) => [styles.primaryAction, styles.heroAction, pressed && styles.pressed]}>
+          <Text style={styles.primaryActionText}>{enrollment ? "Continue learning" : "Browse courses"}</Text>
+          <Ionicons name="arrow-forward" size={18} color={colors.white} />
+        </Pressable>
+      </View>
+      <View style={styles.homeActionGrid}>
+        <Pressable onPress={onPlay} accessibilityRole="button" accessibilityLabel="Open Play" style={({ pressed }) => [styles.homeAction, pressed && styles.pressed]}>
+          <Ionicons name="game-controller-outline" size={23} color={colors.ember} />
+          <Text style={styles.homeActionTitle}>Train a skill</Text>
+          <Text style={styles.mutedText}>Short games, real feedback</Text>
+        </Pressable>
+        <Pressable onPress={onProgress} accessibilityRole="button" accessibilityLabel="Open Progress" style={({ pressed }) => [styles.homeAction, pressed && styles.pressed]}>
+          <Ionicons name="analytics-outline" size={23} color={colors.teal} />
+          <Text style={styles.homeActionTitle}>See progress</Text>
+          <Text style={styles.mutedText}>Your streak and course map</Text>
+        </Pressable>
+      </View>
+    </>
   );
 }
 
@@ -314,10 +431,13 @@ function MobileOnboarding({ onComplete }: { onComplete: (session: LearnerSession
   const canSubmit = name.trim().length > 0 && email.trim().length > 0;
 
   return (
-    <View style={[styles.card, styles.tealCard]}>
-      <Text style={styles.eyebrow}>New learner</Text>
-      <Text accessibilityRole="header" style={styles.cardTitle}>Build your learning plan</Text>
-      <Text style={styles.prompt}>Choose a goal and turn the app into a guided loop of lessons, checks, diagrams, and games.</Text>
+    <View style={[styles.card, styles.tealCard, styles.onboardingCard]}>
+      <View style={styles.onboardingTopline}>
+        <Text style={styles.eyebrow}>NEW LEARNER</Text>
+        <Text style={styles.onboardingStep}>STEP 01 / 02</Text>
+      </View>
+      <Text accessibilityRole="header" style={styles.onboardingTitle}>Build your learning plan</Text>
+      <Text style={styles.onboardingPrompt}>Choose a goal and turn the app into a guided loop of lessons, checks, diagrams, and games.</Text>
       <TextInput
         accessibilityLabel="Name"
         value={name}
@@ -343,6 +463,7 @@ function MobileOnboarding({ onComplete }: { onComplete: (session: LearnerSession
         style={styles.textInput}
       />
       <View style={styles.objectiveList}>
+        <Text style={styles.objectiveHeading}>What do you want to sharpen?</Text>
         {learnerObjectives.map((objective) => {
           const selected = selectedObjectives.includes(objective.id);
           return (
@@ -425,6 +546,12 @@ function FeedCard({
     setSelectedOptionId(null);
   }, [bite?.id, quiz?.id]);
 
+  useEffect(() => {
+    if (quizResult) {
+      AccessibilityInfo.announceForAccessibility(quizResult.correct ? `Correct. ${quizResult.xpAwarded} XP awarded.` : quizResult.feedback);
+    }
+  }, [quizResult]);
+
   if (!bite || !quiz) {
     return null;
   }
@@ -488,7 +615,7 @@ function FeedCard({
             <Text style={styles.answerText}>{option.label}</Text>
           </Pressable>
         ))}
-        <Text style={[styles.feedback, quizResult?.correct && styles.feedbackCorrect]}>
+        <Text accessibilityLiveRegion="polite" style={[styles.feedback, quizResult?.correct && styles.feedbackCorrect]}>
           {quizResult ? (quizResult.correct ? `Nice. +${quizResult.xpAwarded} XP` : quizResult.feedback) : "Answer to keep your streak alive."}
         </Text>
       </View>
@@ -551,9 +678,14 @@ function SortingGame({ playground }: { playground: LearningHome["playgrounds"][n
   }
 
   return (
-    <View style={[styles.card, styles.violetCard]}>
-      <Text style={styles.eyebrowViolet}>Play</Text>
-      <Text style={styles.cardTitle}>{playground.title}</Text>
+    <View style={styles.gameSurface}>
+      <View style={styles.gameSurfaceHeader}>
+        <View style={styles.gameSurfaceHeaderCopy}>
+          <Text style={styles.eyebrowEmber}>TRAINING GAME</Text>
+          <Text style={styles.cardTitle}>{playground.title}</Text>
+        </View>
+        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
+      </View>
       <Text style={styles.prompt}>{playground.description}</Text>
       <View style={styles.barsBox}>
         {bars.map((bar, index) => (
@@ -573,8 +705,135 @@ function SortingGame({ playground }: { playground: LearningHome["playgrounds"][n
       <View style={styles.rowBetween}>
         <Text style={styles.mutedText}>swaps: {swaps}</Text>
         <Text style={styles.mutedText}>compares: {compares}</Text>
-        <Text style={styles.mutedText}>+{playground.xpReward} XP</Text>
       </View>
+    </View>
+  );
+}
+
+function NativeMemoGridGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const cells = [
+    { id: "F0", value: "0", dependency: "base" },
+    { id: "F1", value: "1", dependency: "base" },
+    { id: "F2", value: "1", dependency: "F0 + F1" },
+    { id: "F3", value: "2", dependency: "F1 + F2" },
+    { id: "F4", value: "3", dependency: "F2 + F3" },
+    { id: "F5", value: "5", dependency: "F3 + F4" },
+    { id: "F6", value: "8", dependency: "F4 + F5" },
+    { id: "F7", value: "13", dependency: "F5 + F6" }
+  ];
+  const [unlocked, setUnlocked] = useState(2);
+  const [mistakes, setMistakes] = useState(0);
+  const [feedback, setFeedback] = useState("Base cases seeded. Choose the next cell whose dependencies are ready.");
+  const complete = unlocked === cells.length;
+
+  function chooseCell(index: number) {
+    if (index < 2) {
+      setFeedback("Those are base cases. They are already memoized.");
+      return;
+    }
+    if (index === unlocked) {
+      const next = unlocked + 1;
+      setUnlocked(next);
+      setFeedback(next === cells.length ? "Memo complete. Every subproblem was solved exactly once." : `${cells[index]?.id} unlocked from ${cells[index]?.dependency}. Pick the next ready state.`);
+      return;
+    }
+    setMistakes((current) => current + 1);
+    setFeedback(`Not yet. ${cells[index]?.id} depends on an earlier cell. Follow the frontier left to right.`);
+  }
+
+  return (
+    <View style={styles.gameSurface}>
+      <View style={styles.gameSurfaceHeader}>
+        <View style={styles.gameSurfaceHeaderCopy}>
+          <Text style={styles.eyebrowEmber}>DYNAMIC PROGRAMMING</Text>
+          <Text style={styles.cardTitle}>{playground.title}</Text>
+        </View>
+        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
+      </View>
+      <Text style={styles.prompt}>{playground.description}</Text>
+      <View style={styles.dpBoard} accessible accessibilityRole="image" accessibilityLabel={`Memo table. ${unlocked} of ${cells.length} cells solved.`}>
+        {cells.map((cell, index) => {
+          const active = index < unlocked;
+          const next = index === unlocked && !complete;
+          return (
+            <Pressable
+              key={cell.id}
+              onPress={() => chooseCell(index)}
+              accessibilityRole="button"
+              accessibilityLabel={`DP cell ${cell.id}`}
+              accessibilityState={{ selected: active }}
+              style={({ pressed }) => [styles.dpCell, active && styles.dpCellSolved, next && styles.dpCellNext, pressed && styles.pressed]}
+            >
+              <Text style={[styles.dpCellLabel, active && styles.dpCellLabelSolved]}>{cell.id}</Text>
+              <Text style={[styles.dpCellValue, active && styles.dpCellValueSolved]}>{active ? cell.value : "?"}</Text>
+              <Text style={[styles.dpCellDependency, active && styles.dpCellDependencySolved]}>{cell.dependency}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <View style={styles.gameScoreRow}>
+        <Text style={styles.mutedText}>Solved: {unlocked}/{cells.length}</Text>
+        <Text style={styles.mutedText}>Missteps: {mistakes}</Text>
+      </View>
+      <Text style={[styles.actionStatus, complete && styles.successStatus]}>{feedback}</Text>
+    </View>
+  );
+}
+
+function NativeDijkstraGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const nodes = [
+    { id: "B", weight: 2, note: "0 + 2" },
+    { id: "A", weight: 4, note: "0 + 4" },
+    { id: "C", weight: 5, note: "2 + 3" },
+    { id: "D", weight: 6, note: "4 + 2" }
+  ];
+  const order = ["B", "A", "C", "D"];
+  const [settled, setSettled] = useState<string[]>(["S"]);
+  const [mistakes, setMistakes] = useState(0);
+  const [feedback, setFeedback] = useState("Start node S is settled. Choose the smallest tentative distance.");
+  const complete = settled.length === order.length + 1;
+
+  function chooseNode(nodeId: string) {
+    const expected = order[settled.length - 1];
+    if (nodeId !== expected) {
+      setMistakes((current) => current + 1);
+      setFeedback(`Not yet. ${expected} has the smallest known distance. Dijkstra settles the cheapest frontier node first.`);
+      return;
+    }
+    const nextSettled = [...settled, nodeId];
+    setSettled(nextSettled);
+    setFeedback(nextSettled.length === order.length + 1 ? "Route settled. Every shortest distance is now safe to lock." : `${nodeId} settled. Relax its outgoing edges, then choose the next cheapest node.`);
+  }
+
+  return (
+    <View style={styles.gameSurface}>
+      <View style={styles.gameSurfaceHeader}>
+        <View style={styles.gameSurfaceHeaderCopy}>
+          <Text style={styles.eyebrowEmber}>GRAPH ALGORITHM</Text>
+          <Text style={styles.cardTitle}>{playground.title}</Text>
+        </View>
+        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
+      </View>
+      <Text style={styles.prompt}>{playground.description}</Text>
+      <View style={styles.frontierPath}>
+        <View style={styles.frontierStart}><Text style={styles.frontierStartLabel}>S</Text><Text style={styles.frontierDistanceStart}>0</Text></View>
+        <View style={styles.frontierLine} />
+        {nodes.map((node) => {
+          const active = settled.includes(node.id);
+          return (
+            <Pressable key={node.id} onPress={() => chooseNode(node.id)} accessibilityRole="button" accessibilityLabel={`Settle node ${node.id}`} accessibilityState={{ selected: active }} style={({ pressed }) => [styles.frontierNode, active && styles.frontierNodeSettled, pressed && styles.pressed]}>
+              <Text style={[styles.frontierNodeLabel, active && styles.frontierNodeLabelSettled]}>{node.id}</Text>
+              <Text style={[styles.frontierDistance, active && styles.frontierDistanceSettled]}>{node.weight}</Text>
+              <Text style={[styles.frontierNote, active && styles.frontierNoteSettled]}>{node.note}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <View style={styles.gameScoreRow}>
+        <Text style={styles.mutedText}>Settled: {settled.join(" -> ")}</Text>
+        <Text style={styles.mutedText}>Missteps: {mistakes}</Text>
+      </View>
+      <Text style={[styles.actionStatus, complete && styles.successStatus]}>{feedback}</Text>
     </View>
   );
 }
@@ -592,22 +851,27 @@ function NativePlayground({
 
   return (
     <>
-      <View style={[styles.card, styles.violetCard]}>
-        <Text style={styles.eyebrowViolet}>Practice arcade</Text>
-        <Text style={styles.cardTitle}>Choose a tactile lab</Text>
-        <Text style={styles.prompt}>Switch between games and keep feedback in the same mobile surface.</Text>
-        <View style={styles.lessonSelector}>
+      <View style={styles.playIntro}>
+        <View style={styles.playIntroTopline}>
+          <View style={styles.playIcon}><Ionicons name="game-controller" size={20} color={colors.ink} /></View>
+          <Text style={styles.eyebrowEmber}>PLAY / LAB</Text>
+        </View>
+        <Text style={styles.playScreenTitle}>Train the idea</Text>
+        <Text style={styles.playScreenSubtitle}>Short games turn course concepts into decisions you can feel.</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.gamePicker}>
           {home.playgrounds.map((item) => {
             const active = item.id === playground?.id;
             return (
-              <Pressable key={item.id} onPress={() => onSelectPlayground(item.id)} accessibilityRole="button" accessibilityState={{ selected: active }} style={({ pressed }) => [styles.lessonButton, active && styles.lessonButtonActive, pressed && styles.pressed]}>
-                <Text style={[styles.lessonButtonText, active && styles.lessonButtonTextActive]}>{item.title}</Text>
+              <Pressable key={item.id} onPress={() => onSelectPlayground(item.id)} accessibilityLabel={item.title} accessibilityRole="button" accessibilityState={{ selected: active }} style={({ pressed }) => [styles.gameChoice, active && styles.gameChoiceActive, pressed && styles.pressed]}>
+                <Ionicons name={item.interaction === "trace-tree" || item.interaction === "dijkstra-frontier" ? "git-network-outline" : item.interaction === "dp-memo" ? "grid-outline" : "swap-horizontal-outline"} size={22} color={active ? colors.white : colors.ember} />
+                <Text style={[styles.gameChoiceTitle, active && styles.gameChoiceTitleActive]}>{item.title}</Text>
+                <Text style={[styles.gameChoiceConcept, active && styles.gameChoiceConceptActive]}>{item.concept}</Text>
               </Pressable>
             );
           })}
-        </View>
+        </ScrollView>
       </View>
-      {playground?.interaction === "trace-tree" ? <NativeTreeTraceGame playground={playground} /> : <SortingGame playground={playground} />}
+      {playground?.interaction === "trace-tree" ? <NativeTreeTraceGame playground={playground} /> : playground?.interaction === "dp-memo" ? <NativeMemoGridGame playground={playground} /> : playground?.interaction === "dijkstra-frontier" ? <NativeDijkstraGame playground={playground} /> : <SortingGame playground={playground} />}
     </>
   );
 }
@@ -624,9 +888,14 @@ function NativeTreeTraceGame({ playground }: { playground: LearningHome["playgro
   }
 
   return (
-    <View style={[styles.card, styles.violetCard]}>
-      <Text style={styles.eyebrowViolet}>Play</Text>
-      <Text style={styles.cardTitle}>{playground.title}</Text>
+    <View style={styles.gameSurface}>
+      <View style={styles.gameSurfaceHeader}>
+        <View style={styles.gameSurfaceHeaderCopy}>
+          <Text style={styles.eyebrowEmber}>TRAINING GAME</Text>
+          <Text style={styles.cardTitle}>{playground.title}</Text>
+        </View>
+        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
+      </View>
       <Text style={styles.prompt}>{playground.description}</Text>
       <View style={styles.treePracticeBox}>
         <View style={styles.treeRow}>
@@ -709,14 +978,17 @@ function ProgressSummary({
       <Text style={styles.prompt}>
         {home.stats.streakDays} days active · {home.stats.xp.toLocaleString()} XP · {mobileStatusLabel(apiState)}
       </Text>
-      {(session || enrollment) ? (
+      {
         <View style={styles.courseProgressPanel}>
-          <Text style={styles.panelTitle}>{course.title}</Text>
+          <View style={styles.rowBetween}>
+            <Text style={styles.panelTitle}>{course.title}</Text>
+            <Text style={styles.mutedText}>{session ? "Personal plan" : "Not started"}</Text>
+          </View>
           <Text style={styles.mutedText}>{completedCount}/{lessonCount} lessons complete</Text>
           <Text style={courseComplete ? styles.syncText : styles.actionStatus}>{courseComplete ? "Course complete" : "Course in progress"}</Text>
           {courseComplete ? <Text style={styles.syncText}>Certificate ready</Text> : null}
         </View>
-      ) : null}
+      }
       {home.quests.map((quest) => (
         <View key={quest.id} style={styles.questRow}>
           <Text style={styles.moduleTitle}>{quest.label}</Text>
@@ -731,87 +1003,183 @@ function ProgressSummary({
 
 function NativeCourse({
   course,
+  route,
   selectedLessonId,
   enrollment,
   results,
+  onOpenCourse,
   onSelectLesson,
+  onOpenDeepDive,
+  onBack,
   onEnroll,
   onCompleteLesson,
   onAnswer
 }: {
   course: Course;
+  route: CourseRoute;
   selectedLessonId: string;
   enrollment: CourseEnrollment | undefined;
   results: Record<string, CourseCheckResult>;
+  onOpenCourse: () => void;
   onSelectLesson: (lessonId: string) => void;
+  onOpenDeepDive: (lessonId: string) => void;
+  onBack: () => void;
   onEnroll: () => void;
   onCompleteLesson: (lessonId: string) => void;
   onAnswer: (quizId: string, optionId: string) => void;
 }) {
   const coverage = computeCourseCoverage(course);
-  const rendererManifest = buildRendererManifest(course);
   const courseLessons = course.units.flatMap((unit) => unit.lessons);
   const selectedLesson = findLesson(course, selectedLessonId) ?? courseLessons[0];
   const lessonIndex = courseLessons.findIndex((lesson) => lesson.id === selectedLesson?.id);
   const lastLesson = courseLessons[courseLessons.length - 1];
-  const completedCount = enrollment ? Object.keys(enrollment.completedLessons).length : 0;
   const lessonComplete = Boolean(selectedLesson && enrollment?.completedLessons[selectedLesson.id]);
-  const courseComplete = enrollment?.status === "complete";
   const quizBlocks = selectedLesson?.blocks.filter((block): block is QuizBlock => block.kind === "quiz") ?? [];
   const hasPassedCheck = quizBlocks.length === 0 || quizBlocks.some((block) => results[block.id]?.correct);
   const isLastLesson = selectedLesson?.id === lastLesson?.id;
 
+  if (route === "catalog") {
+    return <CourseCatalog course={course} coverage={coverage} onOpenCourse={onOpenCourse} />;
+  }
+
+  if (route === "overview") {
+    return <CourseOverview course={course} coverage={coverage} enrollment={enrollment} onBack={onBack} onEnroll={onEnroll} onSelectLesson={onSelectLesson} />;
+  }
+
   return (
-    <View style={[styles.card, styles.tealCard]}>
-      <Text style={styles.eyebrow}>Course framework</Text>
-      <Text style={styles.cardTitle}>{course.title}</Text>
-      <Text style={styles.prompt}>{course.subtitle}</Text>
-      <View style={styles.metricGrid}>
-        <MetricPill label={`${coverage.unitCount} units`} />
-        <MetricPill label={`${coverage.lessonCount} micro lessons`} />
-        <MetricPill label={`${coverage.blockCount} blocks`} />
-        <MetricPill label={`${coverage.assessmentCount} checks`} />
+    <NativeCourseLesson
+      lesson={selectedLesson}
+      lessonNumber={lessonIndex + 1}
+      lessonCount={courseLessons.length}
+      results={results}
+      deepDive={route === "deepDive"}
+      lessonComplete={lessonComplete}
+      hasPassedCheck={hasPassedCheck}
+      completeLabel={isLastLesson ? "Complete course" : "Complete lesson"}
+      onBack={onBack}
+      onOpenDeepDive={() => selectedLesson && onOpenDeepDive(selectedLesson.id)}
+      onCompleteLesson={() => selectedLesson && onCompleteLesson(selectedLesson.id)}
+      onAnswer={onAnswer}
+    />
+  );
+}
+
+function CourseCatalog({ course, coverage, onOpenCourse }: { course: Course; coverage: ReturnType<typeof computeCourseCoverage>; onOpenCourse: () => void }) {
+  const [query, setQuery] = useState("");
+  const matches = `${course.title} ${course.subtitle} ${course.audience}`.toLowerCase().includes(query.trim().toLowerCase());
+
+  return (
+    <View style={styles.browseScreen}>
+      <View style={styles.screenIntro}>
+        <Text style={styles.eyebrow}>COURSES</Text>
+        <Text accessibilityRole="header" style={styles.screenTitle}>Find your next skill</Text>
+        <Text style={styles.screenSubtitle}>Choose a path, then move through it in order. No feed to get lost in.</Text>
       </View>
-      <View style={styles.rendererRow}>
-        {rendererManifest.map((renderer) => (
-          <View key={renderer.family} style={styles.rendererChip}>
-            <Text style={styles.rendererText}>{renderer.family}</Text>
+      <TextInput accessibilityLabel="Search courses" value={query} onChangeText={setQuery} placeholder="Search courses" placeholderTextColor={colors.muted} returnKeyType="search" style={styles.searchInput} />
+      {matches ? (
+        <Pressable onPress={onOpenCourse} accessibilityRole="button" accessibilityLabel={`Open ${course.title} course`} style={({ pressed }) => [styles.courseCatalogCard, pressed && styles.pressed]}>
+          <View style={styles.courseCardArtwork}>
+            <View style={styles.courseArtworkRail} />
+            <View style={styles.courseArtworkNode}><Text style={styles.courseArtworkNodeText}>O</Text></View>
+            <View style={[styles.courseArtworkNode, styles.courseArtworkNodeTwo]}><Text style={styles.courseArtworkNodeText}>n</Text></View>
+            <View style={[styles.courseArtworkNode, styles.courseArtworkNodeThree]}><Text style={styles.courseArtworkNodeText}>?</Text></View>
+            <Text style={styles.courseArtworkCaption}>THINK IN SYSTEMS</Text>
           </View>
-        ))}
-      </View>
-      <View style={styles.lessonSelector}>
-        {courseLessons.map((lesson) => {
-          const active = lesson.id === selectedLesson?.id;
-          return (
-            <Pressable key={lesson.id} onPress={() => onSelectLesson(lesson.id)} accessibilityRole="button" accessibilityState={{ selected: active }} style={({ pressed }) => [styles.lessonButton, active && styles.lessonButtonActive, pressed && styles.pressed]}>
-              <Text style={[styles.lessonButtonText, active && styles.lessonButtonTextActive]}>{lesson.title}</Text>
+          <View style={styles.courseCardTopline}>
+            <Text style={styles.courseCardKicker}>FEATURED PATH</Text>
+            <Text style={styles.courseCardLevel}>{course.level}</Text>
+          </View>
+          <Text style={styles.courseCatalogTitle}>{course.title}</Text>
+          <Text style={styles.courseCardPrompt}>{course.subtitle}</Text>
+          <View style={styles.courseCardMeta}>
+            <Text style={styles.courseCardMetaText}>{coverage.unitCount} units</Text>
+            <Text style={styles.courseCardMetaText}>{coverage.lessonCount} lessons</Text>
+            <Text style={styles.courseCardMetaText}>Interactive</Text>
+          </View>
+          <View style={styles.courseCardAction}>
+            <Text style={styles.courseCardActionText}>View course</Text>
+            <Ionicons name="arrow-forward" size={18} color={colors.ink} />
+          </View>
+        </Pressable>
+      ) : (
+        <View style={styles.emptyState}>
+          <Text style={styles.panelTitle}>No courses found</Text>
+          <Text style={styles.mutedText}>Try a different search.</Text>
+        </View>
+      )}
+    </View>
+  );
+}
+
+function CourseOverview({ course, coverage, enrollment, onBack, onEnroll, onSelectLesson }: { course: Course; coverage: ReturnType<typeof computeCourseCoverage>; enrollment: CourseEnrollment | undefined; onBack: () => void; onEnroll: () => void; onSelectLesson: (lessonId: string) => void }) {
+  const completedCount = enrollment ? Object.keys(enrollment.completedLessons).length : 0;
+  const progress = completedCount / coverage.lessonCount;
+
+  return (
+    <View style={styles.browseScreen}>
+      <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back to courses" style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
+        <Ionicons name="arrow-back" size={18} color={colors.ink} />
+        <Text style={styles.backButtonText}>All courses</Text>
+      </Pressable>
+      <View style={styles.courseOverviewHero}>
+        <View style={styles.overviewOrb} />
+        <Text style={styles.courseCardKicker}>COURSE PATH</Text>
+        <Text accessibilityRole="header" style={styles.courseOverviewTitle}>{course.title}</Text>
+        <Text style={styles.overviewPrompt}>{course.audience}</Text>
+        <View style={styles.courseCardMeta}>
+          <Text style={styles.courseCardMetaText}>{coverage.unitCount} units</Text>
+          <Text style={styles.courseCardMetaText}>{coverage.lessonCount} lessons</Text>
+          <Text style={styles.courseCardMetaText}>{coverage.assessmentCount} checks</Text>
+        </View>
+        <View style={styles.courseProgressSummary}>
+          <View style={styles.rowBetween}>
+            <Text style={styles.panelTitle}>{enrollment ? "Your progress" : "Ready when you are"}</Text>
+            <Text style={styles.mutedText}>{completedCount}/{coverage.lessonCount}</Text>
+          </View>
+          <View style={styles.progressTrack} accessibilityLabel="Course progress">
+            <View style={[styles.progressFill, { width: `${progress * 100}%` }]} />
+          </View>
+          {!enrollment ? (
+            <Pressable onPress={onEnroll} accessibilityRole="button" style={({ pressed }) => [styles.primaryAction, pressed && styles.pressed]}>
+              <Text style={styles.primaryActionText}>Start this course</Text>
+              <Ionicons name="arrow-forward" size={18} color={colors.white} />
             </Pressable>
-          );
-        })}
+          ) : null}
+        </View>
       </View>
-      <View style={styles.courseProgressPanel}>
-        <Text style={styles.panelTitle}>{courseComplete ? "Course complete" : enrollment ? "Enrolled" : "Choose this course"}</Text>
-        <Text style={styles.mutedText}>{completedCount}/{courseLessons.length} lessons complete</Text>
-        {!enrollment ? (
-          <Pressable onPress={onEnroll} accessibilityRole="button" style={({ pressed }) => [styles.primaryAction, pressed && styles.pressed]}>
-            <Text style={styles.primaryActionText}>Enroll in course</Text>
-          </Pressable>
-        ) : null}
-        {enrollment && !courseComplete && !lessonComplete && selectedLesson ? (
-          <Pressable
-            onPress={() => onCompleteLesson(selectedLesson.id)}
-            accessibilityRole="button"
-            accessibilityState={{ disabled: !hasPassedCheck }}
-            disabled={!hasPassedCheck}
-            style={({ pressed }) => [styles.primaryAction, !hasPassedCheck && styles.disabledAction, pressed && styles.pressed]}
-          >
-            <Text style={styles.primaryActionText}>{isLastLesson ? "Complete course" : "Complete lesson"}</Text>
-          </Pressable>
-        ) : null}
-        {lessonComplete && !courseComplete ? <Text style={styles.syncText}>Lesson complete. Next lesson {lessonIndex + 2} is ready.</Text> : null}
-        {courseComplete ? <Text style={styles.syncText}>Certificate ready</Text> : null}
+      <View style={styles.outlineHeader}>
+        <View>
+          <Text style={styles.eyebrowViolet}>COURSE OUTLINE</Text>
+          <Text style={styles.panelTitle}>Work through the path</Text>
+        </View>
+        <Text style={styles.mutedText}>In order</Text>
       </View>
-      {selectedLesson ? <NativeCourseLesson lesson={selectedLesson} results={results} onAnswer={onAnswer} /> : null}
+      {course.units.map((unit, unitIndex) => (
+        <View key={unit.id} style={styles.unitOutlineCard}>
+          <View style={styles.unitOutlineHeader}>
+            <View style={styles.unitNumber}><Text style={styles.unitNumberText}>{String(unitIndex + 1).padStart(2, "0")}</Text></View>
+            <View style={styles.unitOutlineCopy}>
+              <Text style={styles.unitOutlineTitle}>{unit.title}</Text>
+              <Text style={styles.mutedText}>{unit.lessons.length} lessons · {unit.summary}</Text>
+            </View>
+          </View>
+          {unit.lessons.map((lesson, lessonIndex) => {
+            const complete = Boolean(enrollment?.completedLessons[lesson.id]);
+            return (
+              <Pressable key={lesson.id} onPress={() => onSelectLesson(lesson.id)} accessibilityRole="button" accessibilityLabel={`${lesson.title} lesson`} style={({ pressed }) => [styles.outlineLesson, complete && styles.outlineLessonComplete, pressed && styles.pressed]}>
+                <View style={[styles.lessonStatusDot, complete && styles.lessonStatusDotComplete]}>
+                  {complete ? <Ionicons name="checkmark" size={14} color={colors.white} /> : <Text style={styles.lessonStatusNumber}>{lessonIndex + 1}</Text>}
+                </View>
+                <View style={styles.outlineLessonCopy}>
+                  <Text style={styles.outlineLessonTitle}>{lesson.title}</Text>
+                  <Text style={styles.mutedText}>{lesson.estimatedMinutes} min · {complete ? "Complete" : "Ready to learn"}</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+              </Pressable>
+            );
+          })}
+        </View>
+      ))}
     </View>
   );
 }
@@ -824,11 +1192,34 @@ function MetricPill({ label }: { label: string }) {
   );
 }
 
-function NativeCourseLesson({ lesson, results, onAnswer }: { lesson: CourseLesson; results: Record<string, CourseCheckResult>; onAnswer: (quizId: string, optionId: string) => void }) {
+function NativeCourseLesson({ lesson, lessonNumber, lessonCount, results, deepDive, lessonComplete, hasPassedCheck, completeLabel, onBack, onOpenDeepDive, onCompleteLesson, onAnswer }: { lesson: CourseLesson | undefined; lessonNumber: number; lessonCount: number; results: Record<string, CourseCheckResult>; deepDive: boolean; lessonComplete: boolean; hasPassedCheck: boolean; completeLabel: string; onBack: () => void; onOpenDeepDive: () => void; onCompleteLesson: () => void; onAnswer: (quizId: string, optionId: string) => void }) {
+  const [blockIndex, setBlockIndex] = useState(0);
+
+  useEffect(() => {
+    setBlockIndex(0);
+  }, [lesson?.id]);
+
+  if (!lesson) {
+    return null;
+  }
+
+  const currentBlock = lesson.blocks[blockIndex];
+  const atStart = blockIndex === 0;
+  const atEnd = blockIndex === lesson.blocks.length - 1;
+
   return (
-    <View style={styles.nativeLessonPanel}>
-      <Text style={styles.eyebrowViolet}>Native lesson</Text>
-      <Text style={styles.cardTitle}>{lesson.title}</Text>
+    <View style={styles.lessonPlayer}>
+      <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back to course outline" style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
+        <Ionicons name="arrow-back" size={18} color={colors.ink} />
+        <Text style={styles.backButtonText}>Course outline</Text>
+      </Pressable>
+      <View style={styles.lessonPlayerHeader}>
+        <View style={styles.lessonPlayerHeaderCopy}>
+          <Text style={styles.eyebrowViolet}>{deepDive ? "DEEP DIVE" : "STEP-BY-STEP"}</Text>
+          <Text accessibilityRole="header" style={styles.lessonPlayerTitle}>{lesson.title}</Text>
+        </View>
+        <Text style={styles.lessonNumber}>{lessonNumber}/{lessonCount}</Text>
+      </View>
       <Text style={styles.prompt}>{lesson.summary}</Text>
       <View style={styles.outcomeRow}>
         {lesson.outcomes.map((outcome) => (
@@ -837,10 +1228,42 @@ function NativeCourseLesson({ lesson, results, onAnswer }: { lesson: CourseLesso
           </View>
         ))}
       </View>
-      <NativeLessonGuide lesson={lesson} />
-      {lesson.blocks.map((block) => (
-        <NativeCourseBlock key={block.id} block={block} result={block.kind === "quiz" ? results[block.id] : undefined} onAnswer={onAnswer} />
-      ))}
+      {!deepDive ? <NativeLessonGuide lesson={lesson} /> : null}
+      <View style={styles.materialProgressHeader}>
+        <Text style={styles.panelTitle}>{deepDive ? "Concept deep dive" : "Lesson material"}</Text>
+        <Text style={styles.mutedText}>{blockIndex + 1} of {lesson.blocks.length}</Text>
+      </View>
+      <View style={styles.progressTrack} accessibilityLabel="Lesson material progress">
+        <View style={[styles.progressFill, { width: `${((blockIndex + 1) / lesson.blocks.length) * 100}%` }]} />
+      </View>
+      {currentBlock ? <NativeCourseBlock block={currentBlock} result={currentBlock.kind === "quiz" ? results[currentBlock.id] : undefined} onAnswer={onAnswer} /> : null}
+      <View style={styles.materialControls}>
+        <Pressable onPress={() => setBlockIndex((current) => Math.max(current - 1, 0))} disabled={atStart} accessibilityRole="button" accessibilityLabel="Previous material" accessibilityState={{ disabled: atStart }} style={({ pressed }) => [styles.secondaryAction, atStart && styles.disabledAction, pressed && styles.pressed]}>
+          <Ionicons name="arrow-back" size={17} color={colors.ink} />
+          <Text style={styles.secondaryActionText}>Previous</Text>
+        </Pressable>
+        <Pressable onPress={() => setBlockIndex((current) => Math.min(current + 1, lesson.blocks.length - 1))} disabled={atEnd} accessibilityRole="button" accessibilityLabel="Next material" accessibilityState={{ disabled: atEnd }} style={({ pressed }) => [styles.primaryAction, atEnd && styles.disabledAction, pressed && styles.pressed]}>
+          <Text style={styles.primaryActionText}>{atEnd ? "End of lesson" : "Next"}</Text>
+          {!atEnd ? <Ionicons name="arrow-forward" size={17} color={colors.white} /> : null}
+        </Pressable>
+      </View>
+      {!deepDive ? (
+        <Pressable onPress={onOpenDeepDive} accessibilityRole="button" accessibilityLabel="Open deep dive" style={({ pressed }) => [styles.deepDiveAction, pressed && styles.pressed]}>
+          <Ionicons name="expand-outline" size={18} color={colors.violet} />
+          <View style={styles.deepDiveCopy}>
+            <Text style={styles.deepDiveTitle}>Go deeper</Text>
+            <Text style={styles.deepDiveText}>Focus on each interactive concept without leaving the lesson.</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.violet} />
+        </Pressable>
+      ) : null}
+      {lessonComplete ? <Text style={styles.syncText}>Lesson complete. Return to the outline for your next step.</Text> : null}
+      {!lessonComplete && atEnd ? (
+        <Pressable onPress={onCompleteLesson} disabled={!hasPassedCheck} accessibilityRole="button" accessibilityState={{ disabled: !hasPassedCheck }} style={({ pressed }) => [styles.primaryAction, !hasPassedCheck && styles.disabledAction, pressed && styles.pressed]}>
+          <Text style={styles.primaryActionText}>{completeLabel}</Text>
+          <Ionicons name="checkmark" size={18} color={colors.white} />
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -1098,14 +1521,18 @@ function NativeTreeRotation({ block }: { block: SimulationBlock }) {
 
   return (
     <View style={styles.microBlock}>
-      <Text style={styles.microKind}>Three-native fallback</Text>
+      <Text style={styles.microKind}>Spatial model</Text>
       <Text style={styles.microTitle}>{block.title}</Text>
+      <Text style={styles.mutedText}>Rotate the hierarchy and watch the local shape change without changing inorder.</Text>
       <View accessible accessibilityRole="image" accessibilityLabel="Native tree rotation surface" style={styles.rotationSurface}>
-        <View style={[styles.rotationGroup, { transform: [{ rotate: `${rotationStep * 8}deg` }] }]}>
-          <View style={[styles.treeNode, styles.treeNodeRoot]} />
-          <View style={[styles.treeNode, styles.treeNodeLeft]} />
-          <View style={[styles.treeNode, styles.treeNodeRight]} />
-          <View style={[styles.treeNode, styles.treeNodeLeaf]} />
+        <View style={[styles.rotationGroup, { transform: [{ perspective: 520 }, { rotateY: `${rotationStep * 8}deg` }, { rotateZ: `${rotationStep * 2}deg` }] }]}>
+          <View style={[styles.treeEdge, styles.treeEdgeRootLeft]} />
+          <View style={[styles.treeEdge, styles.treeEdgeRootRight]} />
+          <View style={[styles.treeEdge, styles.treeEdgeRightLeaf]} />
+          <View style={[styles.treeNode, styles.treeNodeRoot]}><Text style={styles.treeNodeLabel}>8</Text></View>
+          <View style={[styles.treeNode, styles.treeNodeLeft]}><Text style={styles.treeNodeLabel}>4</Text></View>
+          <View style={[styles.treeNode, styles.treeNodeRight]}><Text style={styles.treeNodeLabel}>12</Text></View>
+          <View style={[styles.treeNode, styles.treeNodeLeaf]}><Text style={styles.treeNodeLabel}>14</Text></View>
         </View>
       </View>
       <View style={styles.actionRow}>
@@ -1127,6 +1554,12 @@ function NativeTreeRotation({ block }: { block: SimulationBlock }) {
 function NativeCourseQuiz({ block, result, onAnswer }: { block: QuizBlock; result?: CourseCheckResult; onAnswer: (quizId: string, optionId: string) => void }) {
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (result) {
+      AccessibilityInfo.announceForAccessibility(result.feedback);
+    }
+  }, [result]);
+
   return (
     <View style={styles.quizBox}>
       <Text style={styles.quizLabel}>course check</Text>
@@ -1145,7 +1578,7 @@ function NativeCourseQuiz({ block, result, onAnswer }: { block: QuizBlock; resul
           <Text style={styles.answerText}>{option.label}</Text>
         </Pressable>
       ))}
-      <Text style={[styles.feedback, result?.correct && styles.feedbackCorrect]}>{result ? result.feedback : "Choose an answer to unlock the next block."}</Text>
+      <Text accessibilityLiveRegion="polite" style={[styles.feedback, result?.correct && styles.feedbackCorrect]}>{result ? result.feedback : "Choose an answer to unlock the next block."}</Text>
     </View>
   );
 }
@@ -1490,7 +1923,7 @@ function nativeFeedbackForComponent(component: string, steps: string[]) {
 }
 
 function shortStageLabel(label: string) {
-  return label.length > 9 ? label.slice(0, 9) : label;
+  return label;
 }
 
 function IconButton({ name, label, active = false, onPress }: { name: keyof typeof Ionicons.glyphMap; label: string; active?: boolean; onPress?: () => void }) {
@@ -1502,21 +1935,21 @@ function IconButton({ name, label, active = false, onPress }: { name: keyof type
 }
 
 function BottomTabs({ selected, onSelect }: { selected: TabLabel; onSelect: (tab: TabLabel) => void }) {
+  const { width } = useWindowDimensions();
+  const expanded = width >= 768;
   const tabs: Array<{ label: TabLabel; icon: keyof typeof Ionicons.glyphMap }> = [
     { label: "Home", icon: "home-outline" },
     { label: "Browse", icon: "compass-outline" },
-    { label: "Feed", icon: "school-outline" },
     { label: "Play", icon: "game-controller-outline" },
-    { label: "Library", icon: "library-outline" },
-    { label: "You", icon: "person-outline" }
+    { label: "Progress", icon: "analytics-outline" }
   ];
 
   return (
-    <View style={styles.tabs}>
+    <View style={[styles.tabs, expanded && styles.tabsExpanded]}>
       {tabs.map((tab) => {
         const active = selected === tab.label;
         return (
-          <Pressable key={tab.label} onPress={() => onSelect(tab.label)} accessibilityLabel={`${tab.label} tab`} accessibilityRole="button" accessibilityState={{ selected: active }} style={[styles.tabButton, active && styles.tabActive]}>
+          <Pressable key={tab.label} onPress={() => onSelect(tab.label)} accessibilityLabel={`${tab.label} tab`} accessibilityRole="tab" accessibilityState={{ selected: active }} style={[styles.tabButton, expanded && styles.tabButtonExpanded, active && styles.tabActive]}>
             <Ionicons name={tab.icon} size={20} color={active ? colors.white : colors.muted} />
             <Text style={[styles.tabText, active && styles.tabTextActive]}>{tab.label}</Text>
           </Pressable>
@@ -1533,26 +1966,734 @@ const styles = StyleSheet.create({
   },
   content: {
     gap: 16,
+    padding: 18,
+    paddingBottom: 118
+  },
+  contentExpanded: {
+    paddingLeft: 116,
+    paddingRight: 32
+  },
+  browseScreen: {
+    gap: 14
+  },
+  screenIntro: {
+    gap: 7,
+    paddingHorizontal: 2
+  },
+  screenTitle: {
+    color: colors.ink,
+    fontSize: 36,
+    fontWeight: "800",
+    lineHeight: 36,
+    fontFamily: "Georgia"
+  },
+  screenSubtitle: {
+    color: colors.muted,
+    fontSize: 16,
+    lineHeight: 23,
+    maxWidth: 340
+  },
+  searchInput: {
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
+    borderRadius: 16,
+    borderWidth: 1,
+    color: colors.ink,
+    fontSize: 16,
+    minHeight: 54,
+    paddingHorizontal: 16
+  },
+  courseCatalogCard: {
+    backgroundColor: colors.ink,
+    borderColor: colors.ink,
+    borderRadius: 28,
+    borderWidth: 1,
+    gap: 16,
+    overflow: "hidden",
+    padding: 20,
+    shadowColor: colors.ink,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.16,
+    shadowRadius: 0
+  },
+  courseCardTopline: {
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  courseCardArtwork: {
+    backgroundColor: "#3b312a",
+    borderColor: "#574a40",
+    borderRadius: 22,
+    borderWidth: 1,
+    height: 142,
+    overflow: "hidden",
+    position: "relative"
+  },
+  courseArtworkRail: {
+    backgroundColor: colors.teal,
+    height: 2,
+    left: 22,
+    position: "absolute",
+    right: 20,
+    top: 70,
+    transform: [{ rotate: "-15deg" }]
+  },
+  courseArtworkNode: {
+    alignItems: "center",
+    backgroundColor: colors.ember,
+    borderColor: colors.ink,
+    borderRadius: 99,
+    borderWidth: 3,
+    height: 48,
+    justifyContent: "center",
+    left: 40,
+    position: "absolute",
+    top: 45,
+    width: 48
+  },
+  courseArtworkNodeTwo: {
+    backgroundColor: colors.teal,
+    left: 142,
+    top: 20
+  },
+  courseArtworkNodeThree: {
+    backgroundColor: colors.sun,
+    left: 224,
+    top: 77
+  },
+  courseArtworkNodeText: {
+    color: colors.ink,
+    fontFamily: "Georgia",
+    fontSize: 21,
+    fontWeight: "800"
+  },
+  courseArtworkCaption: {
+    bottom: 13,
+    color: colors.paper,
+    fontSize: 10,
+    fontWeight: "900",
+    left: 18,
+    letterSpacing: 1.5,
+    position: "absolute"
+  },
+  courseCardPrompt: {
+    color: colors.paper,
+    fontSize: 15,
+    lineHeight: 22
+  },
+  courseCardKicker: {
+    color: colors.teal,
+    fontSize: 12,
+    fontWeight: "900",
+    letterSpacing: 0,
+    textTransform: "uppercase"
+  },
+  courseCardLevel: {
+    backgroundColor: colors.teal,
+    borderColor: colors.teal,
+    borderRadius: 999,
+    borderWidth: 1,
+    color: colors.ink,
+    fontSize: 12,
+    fontWeight: "800",
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    textTransform: "capitalize"
+  },
+  courseCatalogTitle: {
+    color: colors.white,
+    fontFamily: "Georgia",
+    fontSize: 30,
+    fontWeight: "800",
+    lineHeight: 31
+  },
+  courseCardMeta: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8
+  },
+  courseCardMetaText: {
+    color: colors.paper,
+    fontSize: 13,
+    fontWeight: "800"
+  },
+  courseCardAction: {
+    alignItems: "center",
+    borderColor: "#5a4e45",
+    borderTopWidth: 1,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingTop: 14
+  },
+  courseCardActionText: {
+    color: colors.white,
+    fontSize: 15,
+    fontWeight: "900"
+  },
+  emptyState: {
+    alignItems: "center",
+    backgroundColor: colors.white,
+    borderColor: colors.line,
+    borderRadius: 18,
+    borderWidth: 1,
+    gap: 6,
+    padding: 24
+  },
+  backButton: {
+    alignItems: "center",
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    gap: 7,
+    minHeight: 44,
+    paddingHorizontal: 2
+  },
+  backButtonText: {
+    color: colors.ink,
+    fontSize: 14,
+    fontWeight: "800"
+  },
+  courseOverviewHero: {
+    backgroundColor: colors.violet,
+    borderColor: colors.violetDeep,
+    borderRadius: 28,
+    borderWidth: 1,
+    gap: 14,
+    overflow: "hidden",
+    padding: 20,
+    shadowColor: colors.violetDeep,
+    shadowOffset: { width: 0, height: 7 },
+    shadowOpacity: 0.22,
+    shadowRadius: 0
+  },
+  courseOverviewTitle: {
+    color: colors.white,
+    fontSize: 31,
+    fontWeight: "800",
+    lineHeight: 35,
+    fontFamily: "Georgia"
+  },
+  overviewOrb: {
+    backgroundColor: "#9477ff",
+    borderRadius: 99,
+    height: 110,
+    opacity: 0.55,
+    position: "absolute",
+    right: -30,
+    top: -25,
+    width: 110
+  },
+  overviewPrompt: {
+    color: colors.violetSoft,
+    fontSize: 15,
+    lineHeight: 22
+  },
+  courseProgressSummary: {
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
+    borderRadius: 16,
+    borderWidth: 1,
+    gap: 10,
+    padding: 12
+  },
+  outlineHeader: {
+    alignItems: "flex-end",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingTop: 4
+  },
+  unitOutlineCard: {
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
+    borderRadius: 20,
+    borderWidth: 1,
+    gap: 8,
+    padding: 12
+  },
+  unitOutlineHeader: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 10,
+    paddingBottom: 4
+  },
+  unitNumber: {
+    alignItems: "center",
+    backgroundColor: colors.violetDeep,
+    borderRadius: 12,
+    height: 42,
+    justifyContent: "center",
+    width: 42
+  },
+  unitNumberText: {
+    color: colors.white,
+    fontSize: 13,
+    fontWeight: "900"
+  },
+  unitOutlineCopy: {
+    flex: 1,
+    gap: 3
+  },
+  unitOutlineTitle: {
+    color: colors.ink,
+    fontSize: 17,
+    fontWeight: "900"
+  },
+  outlineLesson: {
+    alignItems: "center",
+    backgroundColor: colors.white,
+    borderColor: colors.line,
+    borderRadius: 15,
+    borderWidth: 1,
+    flexDirection: "row",
+    gap: 10,
+    minHeight: 62,
+    paddingHorizontal: 10,
+    paddingVertical: 8
+  },
+  outlineLessonComplete: {
+    backgroundColor: colors.tealSoft,
+    borderColor: colors.teal
+  },
+  lessonStatusDot: {
+    alignItems: "center",
+    backgroundColor: colors.paper,
+    borderColor: colors.line,
+    borderRadius: 999,
+    borderWidth: 1,
+    height: 30,
+    justifyContent: "center",
+    width: 30
+  },
+  lessonStatusDotComplete: {
+    backgroundColor: colors.teal,
+    borderColor: colors.teal
+  },
+  lessonStatusNumber: {
+    color: colors.muted,
+    fontSize: 12,
+    fontWeight: "800"
+  },
+  outlineLessonCopy: {
+    flex: 1,
+    gap: 3
+  },
+  outlineLessonTitle: {
+    color: colors.ink,
+    fontSize: 15,
+    fontWeight: "800"
+  },
+  lessonPlayer: {
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
+    borderRadius: 28,
+    borderWidth: 1,
+    gap: 14,
+    padding: 16
+  },
+  lessonPlayerHeader: {
+    alignItems: "flex-start",
+    flexDirection: "row",
+    gap: 10,
+    justifyContent: "space-between"
+  },
+  lessonPlayerHeaderCopy: {
+    flex: 1,
+    gap: 6
+  },
+  lessonPlayerTitle: {
+    color: colors.ink,
+    fontSize: 28,
+    fontWeight: "800",
+    lineHeight: 32,
+    fontFamily: "Georgia"
+  },
+  lessonNumber: {
+    color: colors.violet,
+    fontSize: 15,
+    fontWeight: "900"
+  },
+  materialProgressHeader: {
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  materialControls: {
+    flexDirection: "row",
+    gap: 8
+  },
+  secondaryAction: {
+    alignItems: "center",
+    backgroundColor: colors.paper,
+    borderColor: colors.line,
+    borderRadius: 14,
+    borderWidth: 1,
+    flex: 1,
+    flexDirection: "row",
+    gap: 6,
+    justifyContent: "center",
+    minHeight: 50,
+    paddingHorizontal: 10
+  },
+  secondaryActionText: {
+    color: colors.ink,
+    fontSize: 14,
+    fontWeight: "800"
+  },
+  deepDiveAction: {
+    alignItems: "center",
+    backgroundColor: colors.violetSoft,
+    borderColor: "#cfc0ff",
+    borderRadius: 16,
+    borderWidth: 1,
+    flexDirection: "row",
+    gap: 10,
+    minHeight: 64,
+    padding: 12
+  },
+  deepDiveCopy: {
+    flex: 1,
+    gap: 3
+  },
+  deepDiveTitle: {
+    color: colors.violet,
+    fontSize: 15,
+    fontWeight: "900"
+  },
+  deepDiveText: {
+    color: colors.muted,
+    fontSize: 12,
+    lineHeight: 17
+  },
+  homeHeroCard: {
+    backgroundColor: colors.ink,
+    borderColor: colors.ink,
+    borderRadius: 30,
+    minHeight: 360,
+    overflow: "hidden",
+    padding: 20,
+    shadowColor: colors.ink,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.18,
+    shadowRadius: 0
+  },
+  heroAtmosphere: {
+    height: 190,
+    position: "absolute",
+    right: -30,
+    top: -16,
+    width: 220
+  },
+  heroOrbitLarge: {
+    borderColor: colors.teal,
+    borderRadius: 999,
+    borderWidth: 2,
+    height: 188,
+    opacity: 0.48,
+    position: "absolute",
+    right: 0,
+    top: 0,
+    transform: [{ rotate: "23deg" }],
+    width: 188
+  },
+  heroOrbitSmall: {
+    backgroundColor: colors.ember,
+    borderRadius: 999,
+    height: 62,
+    opacity: 0.92,
+    position: "absolute",
+    right: 54,
+    top: 24,
+    width: 62
+  },
+  heroSpark: {
+    backgroundColor: colors.sun,
+    borderRadius: 999,
+    height: 11,
+    position: "absolute",
+    right: 30,
+    top: 108,
+    width: 11
+  },
+  heroTopline: {
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  heroEyebrow: {
+    color: colors.teal,
+    fontSize: 12,
+    fontWeight: "900",
+    letterSpacing: 1.2
+  },
+  heroIndex: {
+    color: colors.paperDeep,
+    fontSize: 12,
+    fontWeight: "900",
+    letterSpacing: 1
+  },
+  heroCardTitle: {
+    color: colors.white,
+    fontFamily: "Georgia",
+    fontSize: 30,
+    fontWeight: "800",
+    lineHeight: 33,
+    maxWidth: 285
+  },
+  heroPrompt: {
+    color: colors.paperDeep,
+    fontSize: 15,
+    lineHeight: 22,
+    maxWidth: 300
+  },
+  heroAction: {
+    backgroundColor: colors.teal,
+    borderColor: colors.teal,
+    marginTop: 2
+  },
+  nextLessonRow: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 8,
+    justifyContent: "space-between"
+  },
+  nextLessonSummary: {
+    color: colors.paperDeep,
+    fontSize: 13,
+    lineHeight: 19
+  },
+  nextLessonCard: {
+    backgroundColor: "#3a3029",
+    borderColor: "#5b4e44",
+    borderRadius: 17,
+    borderWidth: 1,
+    gap: 5,
+    padding: 13
+  },
+  nextLessonLabel: {
+    color: colors.violet,
+    fontSize: 11,
+    fontWeight: "900",
+    letterSpacing: 0,
+    textTransform: "uppercase"
+  },
+  nextLessonTitle: {
+    color: colors.white,
+    fontSize: 19,
+    fontWeight: "900"
+  },
+  homeActionGrid: {
+    flexDirection: "row",
+    gap: 10
+  },
+  homeAction: {
+    backgroundColor: colors.white,
+    borderColor: colors.line,
+    borderRadius: 22,
+    borderWidth: 1,
+    flex: 1,
+    gap: 6,
+    minHeight: 120,
+    padding: 13
+  },
+  homeActionTitle: {
+    color: colors.ink,
+    fontSize: 16,
+    fontWeight: "900"
+  },
+  playIntro: {
+    backgroundColor: colors.ember,
+    borderColor: colors.emberDeep,
+    borderRadius: 28,
+    borderWidth: 1,
+    gap: 12,
+    overflow: "hidden",
+    padding: 20,
+    shadowColor: colors.emberDeep,
+    shadowOffset: { width: 0, height: 7 },
+    shadowOpacity: 0.2,
+    shadowRadius: 0
+  },
+  playIntroTopline: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 10
+  },
+  playIcon: {
+    alignItems: "center",
+    backgroundColor: colors.sun,
+    borderRadius: 99,
+    height: 38,
+    justifyContent: "center",
+    width: 38
+  },
+  playScreenTitle: {
+    color: colors.ink,
+    fontFamily: "Georgia",
+    fontSize: 36,
+    fontWeight: "800",
+    lineHeight: 38
+  },
+  playScreenSubtitle: {
+    color: "#4a3029",
+    fontSize: 16,
+    lineHeight: 23,
+    maxWidth: 310
+  },
+  gamePicker: {
+    gap: 10,
+    paddingRight: 8
+  },
+  gameChoice: {
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
+    borderRadius: 20,
+    borderWidth: 1,
+    gap: 6,
+    minHeight: 112,
+    padding: 13,
+    width: 178
+  },
+  gameChoiceActive: {
+    backgroundColor: colors.ink,
+    borderColor: colors.ink
+  },
+  gameChoiceTitle: {
+    color: colors.ink,
+    fontSize: 15,
+    fontWeight: "900"
+  },
+  gameChoiceTitleActive: {
+    color: colors.sun
+  },
+  gameChoiceConcept: {
+    color: colors.muted,
+    fontSize: 12,
+    fontWeight: "700",
+    textTransform: "capitalize"
+  },
+  gameChoiceConceptActive: {
+    color: colors.paper
+  },
+  gameSurface: {
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
+    borderRadius: 26,
+    borderWidth: 1,
+    gap: 14,
     padding: 16,
-    paddingBottom: 180
+    shadowColor: colors.ink,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.07,
+    shadowRadius: 10
+  },
+  gameSurfaceHeader: {
+    alignItems: "flex-start",
+    flexDirection: "row",
+    gap: 10,
+    justifyContent: "space-between"
+  },
+  gameSurfaceHeaderCopy: {
+    flex: 1,
+    gap: 5
+  },
+  xpBadge: {
+    backgroundColor: colors.tealSoft,
+    borderColor: colors.teal,
+    borderRadius: 999,
+    borderWidth: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 7
+  },
+  xpBadgeText: {
+    color: colors.tealDeep,
+    fontSize: 12,
+    fontWeight: "900"
   },
   header: {
-    alignItems: "flex-start",
-    backgroundColor: colors.paper,
-    borderColor: colors.ink,
-    borderRadius: 26,
-    borderWidth: 2,
+    gap: 22,
+    paddingBottom: 4,
+    paddingHorizontal: 2,
+    paddingTop: 3
+  },
+  headerTopline: {
+    alignItems: "center",
     flexDirection: "row",
-    gap: 12,
-    justifyContent: "space-between",
-    padding: 18,
-    shadowColor: colors.ink,
-    shadowOpacity: 0.12,
-    shadowRadius: 16
+    justifyContent: "space-between"
+  },
+  brandLockup: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 8
+  },
+  brandMark: {
+    height: 24,
+    position: "relative",
+    width: 24
+  },
+  brandMarkDot: {
+    backgroundColor: colors.teal,
+    borderRadius: 99,
+    height: 13,
+    left: 0,
+    position: "absolute",
+    top: 5,
+    width: 13
+  },
+  brandMarkBar: {
+    backgroundColor: colors.ember,
+    borderRadius: 99,
+    height: 7,
+    position: "absolute",
+    right: 0,
+    top: 9,
+    transform: [{ rotate: "-35deg" }],
+    width: 16
+  },
+  headerFooter: {
+    alignItems: "flex-end",
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  headerSignal: {
+    height: 54,
+    marginBottom: 6,
+    position: "relative",
+    width: 88
+  },
+  signalLine: {
+    backgroundColor: colors.ink,
+    bottom: 12,
+    height: 2,
+    left: 4,
+    position: "absolute",
+    transform: [{ rotate: "-26deg" }],
+    width: 74
+  },
+  signalDot: {
+    backgroundColor: colors.ember,
+    borderColor: colors.paper,
+    borderRadius: 99,
+    borderWidth: 3,
+    bottom: 28,
+    height: 18,
+    position: "absolute",
+    right: 6,
+    width: 18
+  },
+  signalDotSmall: {
+    backgroundColor: colors.teal,
+    bottom: 3,
+    height: 11,
+    right: 50,
+    width: 11
+  },
+  headerCopy: {
+    flex: 1,
+    minWidth: 0
   },
   eyebrow: {
     color: colors.teal,
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: "800",
     letterSpacing: 0,
     textTransform: "uppercase"
@@ -1573,11 +2714,12 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.ink,
-    fontSize: 35,
+    fontFamily: "Georgia",
+    fontSize: 40,
     fontWeight: "800",
     letterSpacing: 0,
-    lineHeight: 38,
-    marginTop: 6
+    lineHeight: 40,
+    marginTop: 0
   },
   subtitle: {
     color: colors.muted,
@@ -1588,32 +2730,137 @@ const styles = StyleSheet.create({
   },
   streakPill: {
     alignItems: "center",
-    backgroundColor: colors.white,
-    borderColor: colors.teal,
+    backgroundColor: colors.ink,
+    borderColor: colors.ink,
     borderRadius: 999,
-    borderWidth: 2,
+    borderWidth: 1,
     flexDirection: "row",
     gap: 5,
     minHeight: 44,
     paddingHorizontal: 12
   },
   streakText: {
-    color: colors.ink,
+    color: colors.white,
+    fontSize: 12,
     fontWeight: "800"
   },
   goalPanel: {
-    backgroundColor: colors.white,
-    borderColor: colors.teal,
-    borderRadius: 22,
-    borderWidth: 2,
+    backgroundColor: colors.teal,
+    borderColor: colors.tealDeep,
+    borderRadius: 24,
+    borderWidth: 1,
     gap: 10,
-    padding: 16
+    padding: 16,
+    shadowColor: colors.tealDeep,
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.18,
+    shadowRadius: 0
+  },
+  goalTopline: {
+    alignItems: "flex-start",
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  goalKicker: {
+    color: colors.ink,
+    fontSize: 11,
+    fontWeight: "900",
+    letterSpacing: 1.2
+  },
+  goalTitle: {
+    color: colors.ink,
+    fontFamily: "Georgia",
+    fontSize: 20,
+    fontWeight: "800",
+    marginTop: 4
+  },
+  goalCount: {
+    color: colors.ink,
+    fontFamily: "Georgia",
+    fontSize: 30,
+    fontWeight: "800"
+  },
+  goalCountSlash: {
+    color: "#4b706b",
+    fontSize: 18
+  },
+  goalProgressRow: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 10
+  },
+  goalProgressLabel: {
+    color: colors.ink,
+    fontSize: 12,
+    fontWeight: "900"
+  },
+  goalProgressTrack: {
+    backgroundColor: "#68d6c9",
+    flex: 1
+  },
+  goalProgressFill: {
+    backgroundColor: colors.ink
+  },
+  goalBottomline: {
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  goalNext: {
+    color: "#2e655f",
+    flex: 1,
+    fontSize: 12,
+    fontWeight: "800"
+  },
+  goalSyncText: {
+    color: "#2e655f",
+    fontSize: 12,
+    fontWeight: "800"
+  },
+  onboardingCard: {
+    backgroundColor: colors.ink,
+    borderColor: colors.teal,
+    borderRadius: 28,
+    padding: 20,
+    shadowColor: colors.ink,
+    shadowOffset: { width: 0, height: 7 },
+    shadowOpacity: 0.18,
+    shadowRadius: 0
+  },
+  onboardingTopline: {
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  onboardingStep: {
+    color: colors.paperDeep,
+    fontSize: 11,
+    fontWeight: "900",
+    letterSpacing: 1
+  },
+  onboardingTitle: {
+    color: colors.white,
+    fontFamily: "Georgia",
+    fontSize: 30,
+    fontWeight: "800",
+    lineHeight: 33
+  },
+  onboardingPrompt: {
+    color: colors.paperDeep,
+    fontSize: 15,
+    lineHeight: 22
+  },
+  objectiveHeading: {
+    color: colors.white,
+    fontSize: 13,
+    fontWeight: "900",
+    marginBottom: 2
   },
   textInput: {
-    backgroundColor: colors.white,
-    borderColor: colors.ink,
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
     borderRadius: 16,
-    borderWidth: 2,
+    borderWidth: 1,
     color: colors.ink,
     fontSize: 16,
     fontWeight: "800",
@@ -1624,20 +2871,21 @@ const styles = StyleSheet.create({
     gap: 8
   },
   objectiveButton: {
-    backgroundColor: colors.white,
-    borderColor: colors.ink,
-    borderRadius: 18,
-    borderWidth: 2,
+    backgroundColor: "#3a3029",
+    borderColor: "#5b4e44",
+    borderRadius: 16,
+    borderWidth: 1,
     gap: 4,
     minHeight: 68,
     justifyContent: "center",
     padding: 12
   },
   objectiveButtonActive: {
-    backgroundColor: colors.violet
+    backgroundColor: colors.violet,
+    borderColor: colors.violet
   },
   objectiveTitle: {
-    color: colors.ink,
+    color: colors.white,
     fontSize: 16,
     fontWeight: "800"
   },
@@ -1645,7 +2893,7 @@ const styles = StyleSheet.create({
     color: colors.white
   },
   objectiveDescription: {
-    color: colors.muted,
+    color: colors.paperDeep,
     fontSize: 13,
     fontWeight: "600",
     lineHeight: 18
@@ -1698,20 +2946,22 @@ const styles = StyleSheet.create({
     height: "100%"
   },
   card: {
-    backgroundColor: colors.paper,
-    borderRadius: 26,
-    borderWidth: 2,
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
+    borderRadius: 22,
+    borderWidth: 1,
     gap: 12,
     padding: 16,
     shadowColor: colors.ink,
-    shadowOpacity: 0.1,
-    shadowRadius: 14
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.07,
+    shadowRadius: 10
   },
   emberCard: {
     borderColor: colors.ember
   },
   violetCard: {
-    borderColor: colors.violet
+    borderColor: "#cfc0ff"
   },
   tealCard: {
     borderColor: colors.teal
@@ -1727,13 +2977,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
     borderColor: colors.line,
     borderRadius: 16,
-    borderWidth: 2,
+    borderWidth: 1,
     minHeight: 48,
     justifyContent: "center",
     paddingHorizontal: 14
   },
   feedQueueButtonActive: {
-    backgroundColor: "#ffe0d8",
+    backgroundColor: colors.emberSoft,
     borderColor: colors.ember
   },
   feedQueueText: {
@@ -1746,10 +2996,10 @@ const styles = StyleSheet.create({
   },
   iconButton: {
     alignItems: "center",
-    backgroundColor: colors.white,
-    borderColor: colors.ink,
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
     borderRadius: 999,
-    borderWidth: 2,
+    borderWidth: 1,
     height: 46,
     justifyContent: "center",
     width: 46
@@ -1759,6 +3009,7 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     color: colors.ink,
+    fontFamily: "Georgia",
     fontSize: 27,
     fontWeight: "800",
     lineHeight: 31
@@ -1766,9 +3017,9 @@ const styles = StyleSheet.create({
   visual: {
     alignItems: "center",
     backgroundColor: colors.paperDeep,
-    borderColor: colors.ink,
-    borderRadius: 20,
-    borderWidth: 2,
+    borderColor: colors.line,
+    borderRadius: 18,
+    borderWidth: 1,
     minHeight: 220,
     justifyContent: "center",
     overflow: "hidden",
@@ -1780,10 +3031,10 @@ const styles = StyleSheet.create({
   },
   numberCell: {
     alignItems: "center",
-    backgroundColor: "#d8f4ee",
-    borderColor: colors.ink,
+    backgroundColor: colors.tealSoft,
+    borderColor: colors.line,
     borderRadius: 10,
-    borderWidth: 2,
+    borderWidth: 1,
     height: 40,
     justifyContent: "center",
     width: 38
@@ -1846,10 +3097,10 @@ const styles = StyleSheet.create({
     color: colors.teal
   },
   quizBox: {
-    backgroundColor: colors.white,
-    borderColor: colors.ink,
-    borderRadius: 20,
-    borderWidth: 2,
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
+    borderRadius: 18,
+    borderWidth: 1,
     gap: 10,
     padding: 12
   },
@@ -1871,15 +3122,15 @@ const styles = StyleSheet.create({
   },
   answerButton: {
     backgroundColor: colors.paper,
-    borderColor: colors.ink,
-    borderRadius: 16,
-    borderWidth: 2,
+    borderColor: colors.line,
+    borderRadius: 14,
+    borderWidth: 1,
     minHeight: 48,
     justifyContent: "center",
     paddingHorizontal: 14
   },
   answerButtonSelected: {
-    backgroundColor: "#ffe0d8",
+    backgroundColor: colors.emberSoft,
     borderColor: colors.ember
   },
   answerText: {
@@ -1890,12 +3141,18 @@ const styles = StyleSheet.create({
   primaryAction: {
     alignItems: "center",
     backgroundColor: colors.teal,
-    borderColor: colors.ink,
+    borderColor: colors.tealDeep,
     borderRadius: 999,
-    borderWidth: 2,
+    borderWidth: 1,
+    flexDirection: "row",
+    gap: 8,
     justifyContent: "center",
-    minHeight: 50,
-    paddingHorizontal: 16
+    minHeight: 52,
+    paddingHorizontal: 16,
+    shadowColor: colors.tealDeep,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.18,
+    shadowRadius: 0
   },
   primaryActionText: {
     color: colors.white,
@@ -1909,7 +3166,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.paper,
     borderColor: colors.line,
     borderRadius: 16,
-    borderWidth: 2,
+    borderWidth: 1,
     color: colors.muted,
     fontSize: 14,
     fontWeight: "800",
@@ -1917,7 +3174,7 @@ const styles = StyleSheet.create({
     padding: 12
   },
   feedbackCorrect: {
-    backgroundColor: "#eee7ff",
+    backgroundColor: colors.violetSoft,
     borderColor: colors.violet,
     color: colors.violet
   },
@@ -1929,9 +3186,9 @@ const styles = StyleSheet.create({
   moduleDot: {
     alignItems: "center",
     backgroundColor: colors.paper,
-    borderColor: colors.ink,
+    borderColor: colors.line,
     borderRadius: 999,
-    borderWidth: 2,
+    borderWidth: 1,
     height: 42,
     justifyContent: "center",
     width: 42
@@ -1947,14 +3204,14 @@ const styles = StyleSheet.create({
   },
   modulePanel: {
     backgroundColor: colors.white,
-    borderColor: colors.ink,
+    borderColor: colors.line,
     borderRadius: 16,
-    borderWidth: 2,
+    borderWidth: 1,
     flex: 1,
     padding: 12
   },
   moduleCurrent: {
-    backgroundColor: "#eee7ff",
+    backgroundColor: colors.violetSoft,
     borderColor: colors.violet
   },
   moduleTitle: {
@@ -1974,9 +3231,9 @@ const styles = StyleSheet.create({
   },
   savedLessonButton: {
     backgroundColor: colors.white,
-    borderColor: colors.ink,
+    borderColor: colors.line,
     borderRadius: 18,
-    borderWidth: 2,
+    borderWidth: 1,
     gap: 4,
     minHeight: 68,
     justifyContent: "center",
@@ -1992,27 +3249,166 @@ const styles = StyleSheet.create({
   barsBox: {
     alignItems: "flex-end",
     backgroundColor: colors.white,
-    borderColor: colors.ink,
+    borderColor: colors.line,
     borderRadius: 20,
-    borderWidth: 2,
+    borderWidth: 1,
     flexDirection: "row",
     gap: 12,
     height: 230,
     justifyContent: "center",
     padding: 14
   },
-  bar: {
+  dpBoard: {
+    backgroundColor: colors.ink,
     borderColor: colors.ink,
+    borderRadius: 22,
+    borderWidth: 1,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+    justifyContent: "center",
+    padding: 12
+  },
+  dpCell: {
+    backgroundColor: "#3b312a",
+    borderColor: "#66574b",
     borderRadius: 14,
-    borderWidth: 2,
+    borderWidth: 1,
+    gap: 2,
+    minHeight: 78,
+    justifyContent: "center",
+    paddingHorizontal: 5,
+    width: "22%"
+  },
+  dpCellSolved: {
+    backgroundColor: colors.teal,
+    borderColor: colors.teal
+  },
+  dpCellNext: {
+    borderColor: colors.sun,
+    borderWidth: 2
+  },
+  dpCellLabel: {
+    color: colors.paperDeep,
+    fontSize: 10,
+    fontWeight: "900",
+    textAlign: "center"
+  },
+  dpCellLabelSolved: {
+    color: colors.ink
+  },
+  dpCellValue: {
+    color: colors.white,
+    fontFamily: "Georgia",
+    fontSize: 22,
+    fontWeight: "800",
+    textAlign: "center"
+  },
+  dpCellValueSolved: {
+    color: colors.ink
+  },
+  dpCellDependency: {
+    color: colors.paperDeep,
+    fontSize: 8,
+    fontWeight: "800",
+    textAlign: "center"
+  },
+  dpCellDependencySolved: {
+    color: "#24625b"
+  },
+  gameScoreRow: {
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  frontierPath: {
+    alignItems: "center",
+    backgroundColor: colors.paperDeep,
+    borderColor: colors.line,
+    borderRadius: 22,
+    borderWidth: 1,
+    flexDirection: "row",
+    gap: 6,
+    minHeight: 150,
+    padding: 10
+  },
+  frontierStart: {
+    alignItems: "center",
+    backgroundColor: colors.ink,
+    borderRadius: 999,
+    height: 46,
+    justifyContent: "center",
+    width: 46
+  },
+  frontierStartLabel: {
+    color: colors.teal,
+    fontSize: 15,
+    fontWeight: "900"
+  },
+  frontierDistanceStart: {
+    color: colors.white,
+    fontSize: 10,
+    fontWeight: "900"
+  },
+  frontierDistance: {
+    color: colors.ink,
+    fontSize: 14,
+    fontWeight: "900"
+  },
+  frontierLine: {
+    backgroundColor: colors.ink,
+    flex: 1,
+    height: 2,
+    opacity: 0.45
+  },
+  frontierNode: {
+    alignItems: "center",
+    backgroundColor: colors.white,
+    borderColor: colors.ink,
+    borderRadius: 16,
+    borderWidth: 1,
+    gap: 1,
+    justifyContent: "center",
+    minHeight: 88,
+    paddingHorizontal: 3,
+    width: 54
+  },
+  frontierNodeSettled: {
+    backgroundColor: colors.ember,
+    borderColor: colors.emberDeep
+  },
+  frontierNodeLabel: {
+    color: colors.ink,
+    fontFamily: "Georgia",
+    fontSize: 20,
+    fontWeight: "800"
+  },
+  frontierNodeLabelSettled: {
+    color: colors.white
+  },
+  frontierDistanceSettled: {
+    color: colors.white
+  },
+  frontierNote: {
+    color: colors.muted,
+    fontSize: 8,
+    fontWeight: "800"
+  },
+  frontierNoteSettled: {
+    color: colors.paper
+  },
+  bar: {
+    borderColor: colors.line,
+    borderRadius: 14,
+    borderWidth: 1,
     minHeight: 48,
     width: 44
   },
   treePracticeBox: {
     backgroundColor: colors.white,
-    borderColor: colors.ink,
+    borderColor: colors.line,
     borderRadius: 20,
-    borderWidth: 2,
+    borderWidth: 1,
     gap: 16,
     minHeight: 230,
     justifyContent: "center",
@@ -2077,9 +3473,9 @@ const styles = StyleSheet.create({
   },
   rendererChip: {
     backgroundColor: colors.paperDeep,
-    borderColor: colors.ink,
+    borderColor: colors.line,
     borderRadius: 14,
-    borderWidth: 2,
+    borderWidth: 1,
     paddingHorizontal: 12,
     paddingVertical: 8
   },
@@ -2089,10 +3485,10 @@ const styles = StyleSheet.create({
     fontWeight: "800"
   },
   courseProgressPanel: {
-    backgroundColor: colors.white,
-    borderColor: colors.ink,
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
     borderRadius: 18,
-    borderWidth: 2,
+    borderWidth: 1,
     gap: 8,
     padding: 12
   },
@@ -2100,17 +3496,17 @@ const styles = StyleSheet.create({
     gap: 8
   },
   lessonButton: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderColor: colors.line,
     borderRadius: 16,
-    borderWidth: 2,
+    borderWidth: 1,
     minHeight: 48,
     justifyContent: "center",
     paddingHorizontal: 14
   },
   lessonButtonActive: {
     backgroundColor: colors.teal,
-    borderColor: colors.ink
+    borderColor: colors.tealDeep
   },
   lessonButtonText: {
     color: colors.ink,
@@ -2121,10 +3517,10 @@ const styles = StyleSheet.create({
     color: colors.white
   },
   nativeLessonPanel: {
-    backgroundColor: colors.white,
-    borderColor: colors.ink,
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
     borderRadius: 22,
-    borderWidth: 2,
+    borderWidth: 1,
     gap: 12,
     padding: 14
   },
@@ -2148,9 +3544,9 @@ const styles = StyleSheet.create({
   },
   lessonGuidePanel: {
     backgroundColor: colors.paper,
-    borderColor: colors.ink,
+    borderColor: colors.line,
     borderRadius: 18,
-    borderWidth: 2,
+    borderWidth: 1,
     gap: 10,
     padding: 12
   },
@@ -2185,7 +3581,7 @@ const styles = StyleSheet.create({
     lineHeight: 19
   },
   explainBackText: {
-    backgroundColor: "#eee7ff",
+    backgroundColor: colors.violetSoft,
     borderColor: colors.violet,
     borderRadius: 14,
     borderWidth: 1,
@@ -2217,9 +3613,9 @@ const styles = StyleSheet.create({
   },
   codeSnippet: {
     backgroundColor: colors.white,
-    borderColor: colors.ink,
+    borderColor: colors.line,
     borderRadius: 14,
-    borderWidth: 2,
+    borderWidth: 1,
     color: colors.ink,
     fontSize: 13,
     fontWeight: "800",
@@ -2241,16 +3637,16 @@ const styles = StyleSheet.create({
     padding: 9
   },
   tracePointActive: {
-    backgroundColor: "#eee7ff",
+    backgroundColor: colors.violetSoft,
     borderColor: colors.violet,
     color: colors.violet
   },
   nativeStageSurface: {
     alignItems: "center",
-    backgroundColor: colors.white,
-    borderColor: colors.ink,
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
     borderRadius: 18,
-    borderWidth: 2,
+    borderWidth: 1,
     minHeight: 148,
     justifyContent: "center",
     overflow: "hidden",
@@ -2273,9 +3669,9 @@ const styles = StyleSheet.create({
   nativeStageNode: {
     alignItems: "center",
     backgroundColor: colors.paper,
-    borderColor: colors.ink,
+    borderColor: colors.line,
     borderRadius: 999,
-    borderWidth: 2,
+    borderWidth: 1,
     height: 54,
     justifyContent: "center",
     width: 64
@@ -2285,8 +3681,10 @@ const styles = StyleSheet.create({
   },
   nativeStageNodeText: {
     color: colors.ink,
-    fontSize: 10,
-    fontWeight: "800"
+    fontSize: 11,
+    fontWeight: "800",
+    paddingHorizontal: 2,
+    textAlign: "center"
   },
   nativeStageNodeTextActive: {
     color: colors.white
@@ -2320,7 +3718,7 @@ const styles = StyleSheet.create({
   },
   stageChipActive: {
     backgroundColor: colors.ember,
-    borderColor: colors.ink
+    borderColor: colors.emberDeep
   },
   stageChipText: {
     color: colors.ink,
@@ -2338,9 +3736,9 @@ const styles = StyleSheet.create({
   playbackButton: {
     alignItems: "center",
     backgroundColor: colors.paper,
-    borderColor: colors.ink,
+    borderColor: colors.line,
     borderRadius: 16,
-    borderWidth: 2,
+    borderWidth: 1,
     flexDirection: "row",
     gap: 6,
     minHeight: 48,
@@ -2368,9 +3766,9 @@ const styles = StyleSheet.create({
   nativeBinaryWindow: {
     alignItems: "center",
     backgroundColor: colors.white,
-    borderColor: colors.ink,
+    borderColor: colors.line,
     borderRadius: 18,
-    borderWidth: 2,
+    borderWidth: 1,
     gap: 10,
     minHeight: 132,
     justifyContent: "center",
@@ -2381,9 +3779,9 @@ const styles = StyleSheet.create({
   },
   nativeGrid: {
     backgroundColor: colors.white,
-    borderColor: colors.ink,
+    borderColor: colors.line,
     borderRadius: 18,
-    borderWidth: 2,
+    borderWidth: 1,
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 8,
@@ -2393,9 +3791,9 @@ const styles = StyleSheet.create({
   gridCell: {
     alignItems: "center",
     backgroundColor: colors.paper,
-    borderColor: colors.ink,
+    borderColor: colors.line,
     borderRadius: 10,
-    borderWidth: 2,
+    borderWidth: 1,
     height: 34,
     justifyContent: "center",
     width: 44
@@ -2414,9 +3812,9 @@ const styles = StyleSheet.create({
   rotationSurface: {
     alignItems: "center",
     backgroundColor: colors.white,
-    borderColor: colors.ink,
+    borderColor: colors.line,
     borderRadius: 18,
-    borderWidth: 2,
+    borderWidth: 1,
     height: 200,
     justifyContent: "center",
     overflow: "hidden"
@@ -2426,11 +3824,34 @@ const styles = StyleSheet.create({
     position: "relative",
     width: 210
   },
+  treeEdge: {
+    backgroundColor: colors.line,
+    height: 2,
+    position: "absolute",
+    transformOrigin: "left center",
+    width: 72
+  },
+  treeEdgeRootLeft: {
+    left: 70,
+    top: 43,
+    transform: [{ rotate: "126deg" }]
+  },
+  treeEdgeRootRight: {
+    left: 108,
+    top: 43,
+    transform: [{ rotate: "54deg" }]
+  },
+  treeEdgeRightLeaf: {
+    left: 150,
+    top: 102,
+    transform: [{ rotate: "110deg" }],
+    width: 46
+  },
   treeNode: {
     backgroundColor: colors.violet,
-    borderColor: colors.ink,
+    borderColor: colors.violetDeep,
     borderRadius: 999,
-    borderWidth: 2,
+    borderWidth: 1,
     height: 42,
     position: "absolute",
     width: 42
@@ -2454,17 +3875,25 @@ const styles = StyleSheet.create({
     left: 116,
     top: 108
   },
+  treeNodeLabel: {
+    color: colors.ink,
+    fontSize: 13,
+    fontWeight: "900"
+  },
   actionRow: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 8
   },
   compactAction: {
-    backgroundColor: colors.paper,
-    borderColor: colors.ink,
-    borderRadius: 16,
-    borderWidth: 2,
+    alignItems: "center",
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
+    borderRadius: 14,
+    borderWidth: 1,
     flex: 1,
+    flexDirection: "row",
+    gap: 6,
     minHeight: 48,
     justifyContent: "center",
     paddingHorizontal: 12
@@ -2474,30 +3903,50 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.98 }]
   },
   tabs: {
-    backgroundColor: colors.paper,
+    backgroundColor: colors.ink,
     borderColor: colors.ink,
     borderRadius: 24,
-    borderWidth: 2,
+    borderWidth: 1,
     bottom: 12,
     flexDirection: "row",
     gap: 4,
     left: 12,
     padding: 7,
     position: "absolute",
-    right: 12
+    right: 12,
+    shadowColor: colors.ink,
+    shadowOffset: { width: 0, height: -2 },
+    shadowOpacity: 0.22,
+    shadowRadius: 12
+  },
+  tabsExpanded: {
+    bottom: 12,
+    flexDirection: "column",
+    left: 12,
+    right: undefined,
+    top: 12,
+    width: 88
   },
   tabButton: {
     alignItems: "center",
-    borderRadius: 18,
+    borderRadius: 14,
     flex: 1,
     minHeight: 58,
     justifyContent: "center"
   },
+  tabButtonExpanded: {
+    flex: 0,
+    width: 72
+  },
   tabActive: {
-    backgroundColor: colors.teal
+    backgroundColor: colors.teal,
+    shadowColor: colors.tealDeep,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.18,
+    shadowRadius: 4
   },
   tabText: {
-    color: colors.muted,
+    color: colors.paperDeep,
     fontSize: 11,
     fontWeight: "800",
     marginTop: 3

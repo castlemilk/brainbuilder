@@ -12,7 +12,8 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "dev:web": "npm run dev -w apps/web",
     "dev:mobile": "npm run start -w apps/mobile",
-    "e2e": "npm run e2e --workspaces --if-present"
+    "e2e": "npm run e2e --workspaces --if-present",
+    "extract:examples": "npm run build -w packages/example-miner && node packages/example-miner/dist/cli.js"
   },
   "overrides": {
     "xcode": {
