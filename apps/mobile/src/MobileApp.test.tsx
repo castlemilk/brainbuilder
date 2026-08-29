@@ -67,7 +67,7 @@ describe("Brainbuilder mobile app", () => {
     await fireEvent.press(app.getByLabelText("Progress tab"));
     expect(app.getByText(/alex's streak/i)).toBeTruthy();
     expect(app.getByText(/algorithms & data structures/i)).toBeTruthy();
-    expect(app.getByText(/0\/41 lessons complete/i)).toBeTruthy();
+    expect(app.getByText(/0\/45 lessons complete/i)).toBeTruthy();
     expect(app.queryByText(/course outline/i)).toBeNull();
   });
 
@@ -100,6 +100,39 @@ describe("Brainbuilder mobile app", () => {
     expect(app.getByText(/smallest known distance/i)).toBeTruthy();
     await fireEvent.press(app.getByLabelText("Settle node B"));
     expect(app.getByText(/B settled/i)).toBeTruthy();
+  });
+
+  it("teaches greedy commitment, cluster merging, and dependency peeling through advanced games", async () => {
+    const app = await render(<MobileApp />);
+
+    await fireEvent.press(app.getByLabelText("Play tab"));
+    await fireEvent.press(app.getByLabelText(/schedule the intervals/i));
+    await fireEvent.press(app.getByLabelText("Commit interval A"));
+    await fireEvent.press(app.getByLabelText("Commit interval B"));
+    expect(app.getByText(/before the committed meeting ends/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Commit interval E"));
+    expect(app.getByText(/commits to D first/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Commit interval D"));
+    await fireEvent.press(app.getByLabelText("Commit interval E"));
+    expect(app.getByText(/schedule locked/i)).toBeTruthy();
+
+    await fireEvent.press(app.getByLabelText(/merge the clusters/i));
+    await fireEvent.press(app.getByLabelText("Process edge A + B"));
+    expect(app.getByText(/components drop to four/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Process edge C + D"));
+    await fireEvent.press(app.getByLabelText("Process edge B + C"));
+    await fireEvent.press(app.getByLabelText("Process edge A + D"));
+    expect(app.getByText(/form a cycle/i)).toBeTruthy();
+
+    await fireEvent.press(app.getByLabelText(/peel the prerequisites/i));
+    await fireEvent.press(app.getByLabelText("Peel node B"));
+    expect(app.getByText(/unmet prerequisite/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Peel node A"));
+    await fireEvent.press(app.getByLabelText("Peel node B"));
+    await fireEvent.press(app.getByLabelText("Peel node C"));
+    await fireEvent.press(app.getByLabelText("Peel node D"));
+    await fireEvent.press(app.getByLabelText("Peel node E"));
+    expect(app.getByText(/order complete/i)).toBeTruthy();
   });
 
   it("hydrates learner data from the configured API", async () => {
@@ -144,6 +177,6 @@ describe("Brainbuilder mobile app", () => {
     await fireEvent.press(app.getByLabelText("Back to course outline"));
     await fireEvent.press(app.getByLabelText("Progress tab"));
 
-    expect(app.getByText(/1\/41 lessons complete/i)).toBeTruthy();
+    expect(app.getByText(/1\/45 lessons complete/i)).toBeTruthy();
   });
 });

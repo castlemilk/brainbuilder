@@ -165,8 +165,8 @@ test("algorithms course inventory contains real multimodal learning material for
   const course = buildAlgorithmsDataStructuresCourse();
   const lessons = course.units.flatMap((unit) => unit.lessons);
 
-  expect(course.units, "course has enough scaffold for a full learning path").toHaveLength(13);
-  expect(lessons, "course exposes 41 micro lessons").toHaveLength(41);
+  expect(course.units, "course has enough scaffold for a full learning path").toHaveLength(14);
+  expect(lessons, "course exposes 45 micro lessons").toHaveLength(45);
 
   for (const lesson of lessons) {
     const blockKinds = new Set(lesson.blocks.map((block) => block.kind));

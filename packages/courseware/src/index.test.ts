@@ -34,10 +34,11 @@ describe("courseware framework", () => {
       "Searching Algorithms in Practice",
       "Binary Search Trees",
       "Graphs & Dynamic Programming",
+      "Advanced Patterns Studio",
       "Coding Challenges",
       "Capstone Interview Arcade"
     ]);
-    expect(coverage.lessonCount).toBeGreaterThanOrEqual(24);
+    expect(coverage.lessonCount).toBeGreaterThanOrEqual(44);
     expect(coverage.blockKinds).toEqual(expect.arrayContaining(["text", "audio", "diagram", "simulation", "code-trace", "quiz", "lab", "reflection", "project"]));
     expect(coverage.rendererFamilies).toEqual(expect.arrayContaining(["svg", "d3", "three", "skia", "anime"]));
     expect(coverage.assessmentCount).toBeGreaterThanOrEqual(12);
@@ -60,7 +61,34 @@ describe("courseware framework", () => {
 
     expect(lesson?.title).toBe("Binary Search Invariants");
     expect(lesson?.blocks.some((block) => block.kind === "diagram" && block.renderer.family === "d3")).toBe(true);
-    expect(interactions.map((block) => block.id)).toEqual(expect.arrayContaining(["binary-search-window", "tree-rotation-3d", "dp-grid-fill"]));
+    expect(interactions.map((block) => block.id)).toEqual(expect.arrayContaining([
+      "binary-search-window",
+      "tree-rotation-3d",
+      "dp-grid-fill",
+      "greedy-intervals-rail",
+      "backtrack-decision-tree",
+      "union-find-merge",
+      "topo-peel-layers"
+    ]));
+  });
+
+  it("teaches advanced patterns with runnable coding labs", () => {
+    const course = buildAlgorithmsDataStructuresCourse();
+    const lessons = course.units.flatMap((unit) => unit.lessons);
+
+    for (const lessonId of ["greedy-intervals", "backtracking-prune", "union-find-components", "topological-order"]) {
+      const lesson = findLesson(course, lessonId);
+      expect(lesson, `${lessonId} exists`).toBeTruthy();
+      const lab = lesson?.blocks.find((block): block is Extract<CourseBlock, { kind: "lab" }> => block.kind === "lab");
+      expect(lab?.starterCode, `${lessonId} has starter code`).toBeTruthy();
+      expect(lab?.testCases?.length, `${lessonId} has runnable test cases`).toBeGreaterThanOrEqual(3);
+    }
+
+    const greedyLab = findLesson(course, "greedy-intervals")?.blocks.find((block) => block.kind === "lab");
+    expect(greedyLab && greedyLab.kind === "lab" ? greedyLab.testCases?.[0] : undefined).toEqual({
+      args: [[1, 2, 3, 5, 8], [4, 6, 7, 8, 10]],
+      expected: 3
+    });
   });
 
   it("scores embedded checks with feedback and xp for course progress", () => {

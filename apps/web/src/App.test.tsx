@@ -77,8 +77,8 @@ describe("Brainbuilder web app", () => {
 
     expect(window.location.pathname).toBe("/courses/algorithms-data-structures");
     expect(screen.getByRole("heading", { level: 1, name: /algorithms & data structures/i })).toBeInTheDocument();
-    expect(screen.getByText(/13 units/i)).toBeInTheDocument();
-    expect(screen.getByText(/41 micro lessons/i)).toBeInTheDocument();
+    expect(screen.getByText(/14 units/i)).toBeInTheDocument();
+    expect(screen.getByText(/45 micro lessons/i)).toBeInTheDocument();
     expect(screen.getByText(/d3/i)).toBeInTheDocument();
     expect(screen.getByText(/three/i)).toBeInTheDocument();
     expect(screen.getByText(/skia/i)).toBeInTheDocument();
@@ -231,7 +231,7 @@ describe("Brainbuilder web app", () => {
 
     await user.click(screen.getByRole("button", { name: /algorithms topic/i }));
 
-    expect(await screen.findByText(/5 results for topics (space \+ algorithms|algorithms \+ space)/i)).toBeInTheDocument();
+    expect(await screen.findByText(/8 results for topics (space \+ algorithms|algorithms \+ space)/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /open algorithms 101/i })).toBeInTheDocument();
   });
 

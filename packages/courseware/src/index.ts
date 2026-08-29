@@ -2,6 +2,7 @@ import { sortingLessons } from "./content/sorting";
 import { searchingLessons } from "./content/searching";
 import { treesLessons } from "./content/trees";
 import { graphsDpLessons } from "./content/graphs-dp";
+import { advancedLessons } from "./content/advanced";
 import { challengeLessons } from "./content/challenges";
 
 export type RendererFamily = "svg" | "d3" | "three" | "skia" | "anime";
@@ -978,6 +979,7 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
       "Reason about complexity with concrete growth models",
       "Select data structures by operation contract",
       "Trace searching, sorting, tree, graph, and dynamic programming algorithms",
+      "Practice greedy proofs, backtracking, union-find, and topological ordering",
       "Practice implementation choices through interactive labs"
     ],
     rendererCapabilities,
@@ -1112,6 +1114,12 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
         title: "Graphs & Dynamic Programming",
         summary: "Traverse graphs and build dynamic programming tables for classic problems.",
         lessons: graphsDpLessons
+      },
+      {
+        id: "advanced-patterns-studio",
+        title: "Advanced Patterns Studio",
+        summary: "Prove greedy exchanges, prune backtracking branches, merge disjoint sets, and peel dependency graphs.",
+        lessons: advancedLessons
       },
       {
         id: "algorithm-coding-challenges",

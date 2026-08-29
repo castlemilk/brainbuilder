@@ -12,6 +12,9 @@ describe("learning home model", () => {
     expect(home.playgrounds.some((game) => game.concept === "sorting" && game.interaction === "swap-bars")).toBe(true);
     expect(home.playgrounds.some((game) => game.concept === "dynamic programming" && game.interaction === "dp-memo")).toBe(true);
     expect(home.playgrounds.some((game) => game.concept === "graph algorithms" && game.interaction === "dijkstra-frontier")).toBe(true);
+    expect(home.playgrounds.some((game) => game.concept === "greedy algorithms" && game.interaction === "greedy-interval")).toBe(true);
+    expect(home.playgrounds.some((game) => game.concept === "union-find" && game.interaction === "union-find")).toBe(true);
+    expect(home.playgrounds.some((game) => game.concept === "topological sort" && game.interaction === "topo-peel")).toBe(true);
   });
 
   it("scores quiz answers with feedback and keeps streak state explicit", () => {

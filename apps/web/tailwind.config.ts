@@ -18,7 +18,8 @@ const config: Config = {
         line: "oklch(var(--line) / <alpha-value>)",
         ember: "oklch(var(--ember) / <alpha-value>)",
         teal: "oklch(var(--teal) / <alpha-value>)",
-        violet: "oklch(var(--violet) / <alpha-value>)"
+        violet: "oklch(var(--violet) / <alpha-value>)",
+        sun: "oklch(var(--sun) / <alpha-value>)"
       },
       boxShadow: {
         sketch: "0 18px 40px oklch(24% 0.04 64 / 0.12)"

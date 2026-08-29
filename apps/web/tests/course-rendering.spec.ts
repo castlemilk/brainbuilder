@@ -15,8 +15,8 @@ test("course framework renders responsively with complete lesson coverage", asyn
   await page.goto("/courses/algorithms-data-structures");
 
   await expect(page.getByRole("heading", { level: 1, name: /algorithms & data structures/i })).toBeVisible();
-  await expect(page.getByText(/13 units/i)).toBeVisible();
-  await expect(page.getByText(/41 micro lessons/i)).toBeVisible();
+  await expect(page.getByText(/14 units/i)).toBeVisible();
+  await expect(page.getByText(/45 micro lessons/i)).toBeVisible();
   await expect(page.getByText("d3", { exact: true })).toBeVisible();
   await expect(page.getByText("three", { exact: true })).toBeVisible();
   await expect(page.getByText("skia", { exact: true })).toBeVisible();

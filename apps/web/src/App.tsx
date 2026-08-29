@@ -1696,8 +1696,364 @@ function SimulationBlockView({ block }: { block: SimulationBlock }) {
   if (block.id === "tree-rotation-3d") {
     return <ThreeTreeRotation block={block} />;
   }
+  if (block.id === "greedy-intervals-rail") {
+    return <IntervalRailStage block={block} />;
+  }
+  if (block.id === "backtrack-decision-tree") {
+    return <BacktrackTreeStage block={block} />;
+  }
+  if (block.id === "union-find-merge") {
+    return <UnionFindMergeStage block={block} />;
+  }
+  if (block.id === "topo-peel-layers") {
+    return <TopoPeelStage block={block} />;
+  }
 
   return <AnimatedLearningStage block={block} />;
+}
+
+type AdvancedStageSpec = {
+  id: string;
+  kicker: string;
+  tone: StageTone;
+  steps: string[];
+  feedback: string[];
+  invariant: string;
+  renderVisual: (step: number) => ReactNode;
+  visualLabel: string;
+};
+
+function AdvancedTeachingStage({ block, spec }: { block: SimulationBlock; spec: AdvancedStageSpec }) {
+  const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [autoPlaying, setAutoPlaying] = useState(false);
+  const clampedStep = Math.min(step, spec.steps.length - 1);
+  const atStart = clampedStep === 0;
+  const atEnd = clampedStep === spec.steps.length - 1;
+
+  useEffect(() => {
+    if (!autoPlaying) {
+      return;
+    }
+    if (atEnd) {
+      setAutoPlaying(false);
+      return;
+    }
+    const timeout = window.setTimeout(() => {
+      setStep((current) => Math.min(current + 1, spec.steps.length - 1));
+    }, 620);
+    return () => window.clearTimeout(timeout);
+  }, [atEnd, autoPlaying, clampedStep, spec.steps.length]);
+
+  function nextStage() {
+    setPlaying(true);
+    setAutoPlaying(false);
+    setStep((current) => Math.min(current + 1, spec.steps.length - 1));
+  }
+
+  function previousStage() {
+    setPlaying(true);
+    setAutoPlaying(false);
+    setStep((current) => Math.max(current - 1, 0));
+  }
+
+  function resetStage() {
+    setPlaying(false);
+    setAutoPlaying(false);
+    setStep(0);
+  }
+
+  function toggleStagePlayback() {
+    setPlaying(true);
+    setAutoPlaying((current) => {
+      if (current) return false;
+      if (atEnd) setStep(0);
+      return true;
+    });
+  }
+
+  return (
+    <article id={block.id} className={`scroll-mt-5 rounded-[24px] border-2 bg-paper/95 p-4 shadow-sketch ${toneBorderClass(spec.tone)}`}>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className={`text-sm font-bold uppercase ${toneTextClass(spec.tone)}`}>{spec.kicker}</p>
+          <h2 className="font-display text-3xl font-bold">{block.title}</h2>
+        </div>
+        <span className="rounded-full border border-line bg-white/55 px-3 py-1 text-sm font-bold">Stage {clampedStep + 1} of {spec.steps.length}</span>
+      </div>
+      <p className="mt-2 text-sm leading-6 text-muted">{block.successCriteria}</p>
+      <svg
+        role="img"
+        aria-label={spec.visualLabel}
+        data-animated-stage={block.id}
+        data-stage-step={clampedStep}
+        data-playing={playing || autoPlaying}
+        data-invariant={spec.invariant}
+        viewBox="0 0 420 240"
+        className="animated-stage-visual lesson-visual mt-4 min-h-[230px] w-full rounded-[20px] border-2 border-ink"
+      >
+        {spec.renderVisual(clampedStep)}
+        <text x="210" y="224" textAnchor="middle" fontSize="14" fontWeight="800" fill="oklch(var(--ink))">
+          {spec.steps[clampedStep]}
+        </text>
+      </svg>
+      <p aria-live="polite" className={`mt-3 rounded-2xl border px-3 py-2 text-sm font-bold ${toneFeedbackClass(spec.tone)}`}>
+        {spec.feedback[clampedStep] ?? spec.feedback[0]}
+      </p>
+      <div className="mt-3 grid gap-2 md:grid-cols-4">
+        {spec.steps.map((stageLabel, index) => (
+          <button
+            key={`${stageLabel}-${index}`}
+            type="button"
+            aria-pressed={index === clampedStep}
+            onClick={() => {
+              setPlaying(true);
+              setAutoPlaying(false);
+              setStep(index);
+            }}
+            className={`rounded-2xl border px-3 py-2 text-left text-sm font-bold transition ${index === clampedStep ? `${toneButtonClass(spec.tone)} border-ink` : "border-line bg-white/60 text-ink hover:border-ink"}`}
+          >
+            <span className="block text-xs uppercase opacity-75">Stage {index + 1}</span>
+            {stageLabel}
+          </button>
+        ))}
+      </div>
+      <div className="mt-3 grid gap-2 sm:grid-cols-4">
+        <button type="button" aria-pressed={autoPlaying} onClick={toggleStagePlayback} className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink px-4 py-2 text-sm font-bold ${toneButtonClass(spec.tone)}`}>
+          {autoPlaying ? <CirclePause aria-hidden="true" size={18} /> : <CirclePlay aria-hidden="true" size={18} />}
+          Play stage walkthrough
+        </button>
+        <button type="button" onClick={nextStage} disabled={atEnd} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink bg-paper px-4 py-2 text-sm font-bold disabled:opacity-45">
+          <StepForward aria-hidden="true" size={18} />
+          Next stage
+        </button>
+        <button type="button" onClick={previousStage} disabled={atStart} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink bg-paper px-4 py-2 text-sm font-bold disabled:opacity-45">
+          <StepBack aria-hidden="true" size={18} />
+          Previous stage
+        </button>
+        <button type="button" onClick={resetStage} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink bg-paper px-4 py-2 text-sm font-bold">
+          <RotateCcw aria-hidden="true" size={18} />
+          Reset stage
+        </button>
+      </div>
+      <p className="mt-3 text-xs font-bold uppercase text-muted">Invariant: {spec.invariant}</p>
+    </article>
+  );
+}
+
+function IntervalRailStage({ block }: { block: SimulationBlock }) {
+  const intervals = [
+    { id: "A", start: 1, end: 4 },
+    { id: "B", start: 2, end: 6 },
+    { id: "C", start: 3, end: 7 },
+    { id: "D", start: 5, end: 8 },
+    { id: "E", start: 8, end: 10 }
+  ];
+  const spec: AdvancedStageSpec = {
+    id: block.id,
+    kicker: "Greedy rail",
+    tone: "teal",
+    invariant: "every committed interval stays compatible with the rest",
+    steps: ["Sort by finish time", "Commit A (1-4)", "Skip B (2-6)", "Skip C (3-7)", "Commit D (5-8)", "Commit E (8-10)", "Three meetings locked"],
+    feedback: [
+      "A through E now read left to right by finish time: 4, 6, 7, 8, 10.",
+      "A finishes first, so it can be exchanged into any optimal schedule. Commit it and remember time 4.",
+      "B starts at 2, before A ends at 4. It overlaps the commitment, so it is skipped — nothing later is hurt.",
+      "C starts at 3, still inside A. Skipping it costs nothing because D fits after A.",
+      "D starts at 5, at or after A's end. Commit it and move the boundary to time 8.",
+      "E starts exactly at 8, so it is compatible. Commit it and close the schedule.",
+      "A, D, E is the largest compatible set. The exchange proof guarantees no schedule beats it."
+    ],
+    renderVisual: (step) => (
+      <g>
+        {intervals.map((interval, index) => {
+          const committed = (index === 0 && step >= 1) || (index === 3 && step >= 4) || (index === 4 && step >= 5);
+          const skipped = (index === 1 && step >= 2) || (index === 2 && step >= 3);
+          const y = 42 + index * 34;
+          const x1 = 60 + interval.start * 28;
+          const x2 = 60 + interval.end * 28;
+          return (
+            <g key={interval.id}>
+              <rect data-committed={committed} data-skipped={skipped} x={x1} y={y} width={Math.max(x2 - x1, 14)} height="20" rx="9" fill={committed ? "oklch(var(--teal) / 0.78)" : skipped ? "oklch(var(--ink) / 0.14)" : "oklch(98% 0.018 85)"} stroke="oklch(var(--ink))" strokeWidth="2" />
+              <text x={(x1 + x2) / 2} y={y + 14} textAnchor="middle" fontSize="11" fontWeight="800" fill={committed ? "white" : "oklch(var(--ink))"}>{interval.id} {interval.start}-{interval.end}</text>
+            </g>
+          );
+        })}
+        {step >= 1 ? <line x1={60 + [0, 0, 0, 0, 4, 8, 8][step] * 28} y1="30" x2={60 + [0, 0, 0, 0, 4, 8, 8][step] * 28} y2="212" stroke="oklch(var(--ember))" strokeWidth="3" strokeDasharray="6 5" /> : null}
+      </g>
+    ),
+    visualLabel: "Interval rail greedy walkthrough"
+  };
+  return <AdvancedTeachingStage block={block} spec={spec} />;
+}
+
+function BacktrackTreeStage({ block }: { block: SimulationBlock }) {
+  const spec: AdvancedStageSpec = {
+    id: block.id,
+    kicker: "Decision walkthrough",
+    tone: "violet",
+    invariant: "pruned branches were already impossible, so nothing valid is lost",
+    steps: ["Start at the empty pick", "Choose 1, then 2", "Overshoot: prune +3", "Unchoose back to [1]", "Choose 3: hit the target", "Record [1,3], unchoose", "Exclude branches explored"],
+    feedback: [
+      "The subset-sum target is 4 over candidates 1, 2, 3. The empty pick sums to 0.",
+      "Include 1 (sum 1), then include 2 (sum 3). One more inclusion would test the prune.",
+      "Including 3 would push the sum to 6, past the target. The branch dies before it is explored.",
+      "Unchoose 2 to restore the shared picks list: the state is back to [1] with sum 1.",
+      "Include 3 from [1]: the sum lands exactly on 4 — a full valid subset.",
+      "Record [1,3], then unchoose 3 so the shared list is clean for the next branch.",
+      "The exclude branches replay the same loop without 1, finding [3] and nothing else new. Search closes."
+    ],
+    renderVisual: (step) => {
+      const nodes = [
+        { label: "[]", x: 210, y: 40 },
+        { label: "[1]", x: 120, y: 92 },
+        { label: "[]", x: 316, y: 92 },
+        { label: "[1,2]", x: 78, y: 144 },
+        { label: "[1,3]", x: 162, y: 144 },
+        { label: "[2]", x: 274, y: 144 },
+        { label: "[3]", x: 352, y: 144 }
+      ];
+      const edges: Array<[number, number]> = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]];
+      const activeByStep: number[][] = [[0], [0, 1, 3], [0, 1, 3], [0, 1], [0, 1, 4], [0, 1, 4], [0, 1, 2, 4, 5, 6]];
+      const active = activeByStep[Math.min(step, activeByStep.length - 1)] ?? [0];
+      const pruned = step >= 2 && step <= 3;
+      return (
+        <g>
+          {edges.map(([from, to]) => (
+            <line key={`${from}-${to}`} x1={nodes[from].x} y1={nodes[from].y + 14} x2={nodes[to].x} y2={nodes[to].y - 14} stroke={pruned && to === 5 ? "oklch(var(--ember))" : "oklch(var(--ink) / 0.25)"} strokeWidth="3" strokeLinecap="round" strokeDasharray={pruned && (to === 3 || to === 5) ? "5 4" : undefined} />
+          ))}
+          {nodes.map((node, index) => {
+            const isActive = active.includes(index);
+            const isHit = index === 4 && step >= 4;
+            return (
+              <g key={node.label + index} transform={`translate(${node.x} ${node.y})`} className={isActive ? "stage-node-active" : "stage-node-idle"} style={{ "--i": index } as CSSProperties}>
+                <rect data-active={isActive} data-hit={isHit} x="-34" y="-16" width="68" height="32" rx="11" fill={isHit ? "oklch(var(--teal))" : isActive ? "oklch(var(--violet) / 0.78)" : "oklch(98% 0.018 85)"} stroke="oklch(var(--ink))" strokeWidth="2" />
+                <text y="5" textAnchor="middle" fontSize="12" fontWeight="800" fill={isActive ? "white" : "oklch(var(--ink))"}>{node.label}</text>
+              </g>
+            );
+          })}
+          {pruned ? <text x="78" y="188" textAnchor="middle" fontSize="12" fontWeight="800" fill="oklch(var(--ember))">pruned: 3 + 3 = 6 &gt; 4</text> : null}
+        </g>
+      );
+    },
+    visualLabel: "Backtracking subset-sum decision walkthrough"
+  };
+  return <AdvancedTeachingStage block={block} spec={spec} />;
+}
+
+function UnionFindMergeStage({ block }: { block: SimulationBlock }) {
+  const spec: AdvancedStageSpec = {
+    id: block.id,
+    kicker: "Union walkthrough",
+    tone: "ember",
+    invariant: "each union merges two roots, so the component count drops by one",
+    steps: ["Five singletons", "Union A and B", "Union C and D", "Find B meets find C", "Clusters merge", "Two components remain", "Redundant edge check"],
+    feedback: [
+      "A, B, C, D, E each point at themselves: five components, five roots.",
+      "find(A) and find(B) return different roots, so B's root attaches to A. One union, one fewer component.",
+      "C and D merge the same way. Four components remain: {A,B}, {C,D}, {E}.",
+      "Edge B-C asks find on both ends: B reaches root A while C reaches root C — different roots, so a union is legal.",
+      "Root C now points at root A. The two clusters collapse into {A,B,C,D} and the count drops again.",
+      "Two components remain: the merged quartet and lone E.",
+      "Any further edge inside {A,B,C,D} would find equal roots — that redundant edge can never reduce the count."
+    ],
+    renderVisual: (step) => {
+      const nodes = [
+        { id: "A", x: 70, y: 60 },
+        { id: "B", x: 150, y: 60 },
+        { id: "C", x: 250, y: 60 },
+        { id: "D", x: 330, y: 60 },
+        { id: "E", x: 210, y: 160 }
+      ];
+      const linkGroups: number[][] = [[], [0, 1], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3]];
+      const linked = linkGroups[Math.min(step, linkGroups.length - 1)] ?? [];
+      const links: Array<[number, number]> = [[0, 1], [2, 3], [1, 2]];
+      const shownLinks = links.filter((_, index) => (step >= 5 ? true : index < Math.max(step - 0, 0)));
+      return (
+        <g>
+          {shownLinks.map(([from, to]) => (
+            <line key={`${from}-${to}`} x1={nodes[from].x} y1={nodes[from].y} x2={nodes[to].x} y2={nodes[to].y} stroke="oklch(var(--ember))" strokeWidth="4" strokeLinecap="round" />
+          ))}
+          {nodes.map((node, index) => {
+            const isRoot = index === 0 || (index === 4 && step >= 1);
+            const isActive = linked.includes(index);
+            return (
+              <g key={node.id} transform={`translate(${node.x} ${node.y})`} className={isActive ? "stage-node-active" : "stage-node-idle"} style={{ "--i": index } as CSSProperties}>
+                <circle data-root={isRoot} data-active={isActive} r="24" fill={isRoot ? "oklch(var(--ember))" : isActive ? "oklch(var(--ember) / 0.55)" : "oklch(98% 0.018 85)"} stroke="oklch(var(--ink))" strokeWidth="3" />
+                <text y="6" textAnchor="middle" fontSize="14" fontWeight="800" fill={isRoot || isActive ? "white" : "oklch(var(--ink))"}>{node.id}</text>
+              </g>
+            );
+          })}
+          {step >= 1 ? <text x="210" y="196" textAnchor="middle" fontSize="13" fontWeight="800" fill="oklch(var(--muted))">components: {[5, 4, 3, 3, 2, 2, 2][Math.min(step, 6)]}</text> : null}
+        </g>
+      );
+    },
+    visualLabel: "Union-find component merge walkthrough"
+  };
+  return <AdvancedTeachingStage block={block} spec={spec} />;
+}
+
+function TopoPeelStage({ block }: { block: SimulationBlock }) {
+  const spec: AdvancedStageSpec = {
+    id: block.id,
+    kicker: "In-degree peel",
+    tone: "teal",
+    invariant: "only zero in-degree nodes peel, so prerequisites always land first",
+    steps: ["Read the in-degrees", "Peel A", "Peel B", "Peel C", "Peel D", "Peel E", "Order complete"],
+    feedback: [
+      "A starts with in-degree 0; B, D, E carry 1 and C carries 2 unpaid prerequisites.",
+      "A is the only safe output. Subtract its edges and both B and C drop to in-degree 0.",
+      "B peels next. Its edge into D drops D to 0... not yet — C still points at D, so D waits.",
+      "C peels and its last edge into D finally frees it. Three nodes are already ordered.",
+      "D peels and unlocks E, the last dependent in the graph.",
+      "E peels. The queue is empty and every node made it out, so no cycle exists.",
+      "Order A, B, C, D, E: every edge points forward, exactly what a topological order promises."
+    ],
+    renderVisual: (step) => {
+      const nodes = [
+        { id: "A", x: 60, y: 120 },
+        { id: "B", x: 150, y: 70 },
+        { id: "C", x: 150, y: 170 },
+        { id: "D", x: 250, y: 120 },
+        { id: "E", x: 344, y: 120 }
+      ];
+      const edges: Array<[number, number]> = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]];
+      const peeledByStep: number[][] = [[], [0], [0, 1], [0, 1, 2], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]];
+      const peeled = peeledByStep[Math.min(step, peeledByStep.length - 1)] ?? [];
+      const indegrees = [
+        [0, 1, 2, 1, 1],
+        [0, 0, 1, 1, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0]
+      ][Math.min(step, 6)] ?? [0, 0, 0, 0, 0];
+      return (
+        <g>
+          {edges.map(([from, to]) => {
+            const fromPeeled = peeled.includes(from);
+            return (
+              <line key={`${from}-${to}`} x1={nodes[from].x + 20} y1={nodes[from].y} x2={nodes[to].x - 20} y2={nodes[to].y} stroke={fromPeeled ? "oklch(var(--teal))" : "oklch(var(--ink) / 0.25)"} strokeWidth="4" strokeLinecap="round" strokeDasharray={fromPeeled ? undefined : "7 5"} />
+            );
+          })}
+          {nodes.map((node, index) => {
+            const isPeeled = peeled.includes(index);
+            const isNext = !isPeeled && indegrees[index] === 0;
+            return (
+              <g key={node.id} transform={`translate(${node.x} ${node.y})`} className={isPeeled || isNext ? "stage-node-active" : "stage-node-idle"} style={{ "--i": index } as CSSProperties}>
+                <circle data-peeled={isPeeled} data-next={isNext} r="24" fill={isPeeled ? "oklch(var(--teal))" : isNext ? "oklch(var(--sun) / 0.9)" : "oklch(98% 0.018 85)"} stroke="oklch(var(--ink))" strokeWidth="3" />
+                <text y="5" textAnchor="middle" fontSize="14" fontWeight="800" fill={isPeeled || isNext ? "white" : "oklch(var(--ink))"}>{node.id}</text>
+                <text y="40" textAnchor="middle" fontSize="11" fontWeight="800" fill="oklch(var(--muted))">in {indegrees[index]}</text>
+              </g>
+            );
+          })}
+        </g>
+      );
+    },
+    visualLabel: "Topological in-degree peel walkthrough"
+  };
+  return <AdvancedTeachingStage block={block} spec={spec} />;
 }
 
 function drawTreeFallback(canvas: HTMLCanvasElement, rotationStep: number) {
@@ -2999,7 +3355,7 @@ function PlayPage({ home, labId, onNavigate }: { home: LearningHome; labId?: str
           ))}
         </nav>
       </header>
-      {playground?.interaction === "trace-tree" ? <TreeTraceGame playground={playground} /> : playground?.interaction === "fill-table" ? <FillTableGame playground={playground} /> : playground?.interaction === "dp-memo" ? <DPMemoGame playground={playground} /> : playground?.interaction === "dijkstra-frontier" ? <DijkstraFrontierGame playground={playground} /> : <SortingGame playground={playground} />}
+      {playground?.interaction === "trace-tree" ? <TreeTraceGame playground={playground} /> : playground?.interaction === "fill-table" ? <FillTableGame playground={playground} /> : playground?.interaction === "dp-memo" ? <DPMemoGame playground={playground} /> : playground?.interaction === "dijkstra-frontier" ? <DijkstraFrontierGame playground={playground} /> : playground?.interaction === "greedy-interval" ? <GreedyIntervalGame playground={playground} /> : playground?.interaction === "union-find" ? <UnionFindGame playground={playground} /> : playground?.interaction === "topo-peel" ? <TopoPeelGame playground={playground} /> : <SortingGame playground={playground} />}
     </section>
   );
 }
@@ -3416,6 +3772,234 @@ function DijkstraFrontierGame({ playground }: { playground: LearningHome["playgr
   );
 }
 
+function GreedyIntervalGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const intervals = [
+    { id: "A", label: "1-4", start: 1, end: 4 },
+    { id: "B", label: "2-6", start: 2, end: 6 },
+    { id: "C", label: "3-7", start: 3, end: 7 },
+    { id: "D", label: "5-8", start: 5, end: 8 },
+    { id: "E", label: "8-10", start: 8, end: 10 }
+  ];
+  const expectedOrder = ["A", "D", "E"];
+  const [picked, setPicked] = useState<string[]>([]);
+  const [mistakes, setMistakes] = useState(0);
+  const [feedback, setFeedback] = useState("All meetings are free. Commit the one that finishes earliest.");
+  const complete = picked.length === expectedOrder.length;
+  const lastEnd = picked.length ? intervals.find((interval) => interval.id === picked[picked.length - 1])?.end ?? 0 : 0;
+
+  function chooseInterval(id: string) {
+    const interval = intervals.find((item) => item.id === id);
+    if (!interval) {
+      return;
+    }
+    if (picked.includes(id)) {
+      setFeedback(`${id} is already committed. Choose among the remaining meetings.`);
+      return;
+    }
+    if (interval.start < lastEnd) {
+      setMistakes((current) => current + 1);
+      setFeedback(`Not yet. ${id} starts at ${interval.start}, before the committed meeting ends at ${lastEnd}. It overlaps.`);
+      return;
+    }
+    const expected = expectedOrder[picked.length];
+    if (id !== expected) {
+      setMistakes((current) => current + 1);
+      setFeedback(`${id} fits, but the earliest-finish greedy commits to ${expected} first — finishing earlier never costs room.`);
+      return;
+    }
+    const next = [...picked, id];
+    setPicked(next);
+    setFeedback(next.length === expectedOrder.length ? "Schedule locked: A, D, E. The exchange proof guarantees nothing beats it." : `${id} committed through time ${interval.end}. Choose the earliest finish among compatible meetings.`);
+  }
+
+  return (
+    <section className="min-w-0 rounded-[26px] border-2 border-violet bg-paper/95 p-4 shadow-sketch md:p-5">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(260px,380px)_minmax(0,1fr)] xl:items-stretch">
+        <div className="grid min-w-0 content-between gap-4 rounded-[22px] border-2 border-ink bg-ink p-4 text-white">
+          <div>
+            <p className="text-sm font-bold uppercase text-teal">Greedy proof</p>
+            <h2 className="mt-1 font-display text-3xl font-bold">{playground.title}</h2>
+            <p className="mt-2 text-sm leading-6 text-paper-deep">{playground.description}</p>
+          </div>
+          <div className="grid gap-2 text-sm font-bold">
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Committed</span><span>{picked.length}/{expectedOrder.length}</span></div>
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Boundary</span><span>{picked.length ? `time ${lastEnd}` : "time 0"}</span></div>
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Missteps</span><span>{mistakes}</span></div>
+            <div className="rounded-2xl border-2 border-teal bg-teal px-3 py-2 text-ink">+{playground.xpReward} XP on completion</div>
+          </div>
+        </div>
+        <div className="grid min-h-[260px] min-w-0 content-center gap-3 rounded-[22px] border-2 border-ink bg-paper-deep p-4">
+          <div className="flex flex-wrap gap-2" aria-label={`Interval schedule. ${picked.length} of ${expectedOrder.length} meetings committed.`}>
+            {intervals.map((interval) => {
+              const active = picked.includes(interval.id);
+              const overlapping = !active && interval.start < lastEnd;
+              return (
+                <button key={interval.id} type="button" aria-label={`Commit interval ${interval.id}`} aria-pressed={active} onClick={() => chooseInterval(interval.id)} className={`grid min-h-24 w-20 place-items-center rounded-2xl border-2 border-ink text-center transition-transform hover:-translate-y-1 ${active ? "border-teal bg-teal text-white" : overlapping ? "border-ink/40 bg-ink/10 text-muted" : "border-ink bg-white"}`}>
+                  <span className="font-display text-2xl font-bold">{interval.id}</span>
+                  <span className="text-sm font-bold">{interval.label}</span>
+                  <span className="text-[10px] font-bold opacity-75">{overlapping ? "overlaps" : "fits"}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-sm font-bold text-muted">Committed: {picked.length ? picked.join(" -> ") : "none"}</p>
+        </div>
+      </div>
+      <p className={`mt-3 text-sm font-bold ${complete ? "text-teal" : "text-ember"}`} aria-live="polite">{feedback}</p>
+    </section>
+  );
+}
+
+function UnionFindGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const members = ["A", "B", "C", "D", "E"];
+  const edges = [
+    { id: "AB", label: "A + B", from: "A", to: "B", note: "Root B attaches to root A. Components drop to four." },
+    { id: "BC", label: "B + C", from: "B", to: "C", note: "find(B) walks to A's root while C is still its own root — a legal union across clusters." },
+    { id: "CD", label: "C + D", from: "C", to: "D", note: "Root D attaches to C's cluster. Only E stands alone now." },
+    { id: "AD", label: "A + D", from: "A", to: "D", note: "find(A) and find(D) return the same root — this edge would form a cycle and cannot merge anything." }
+  ];
+  const [parent, setParent] = useState<Record<string, string>>({ A: "A", B: "B", C: "C", D: "D", E: "E" });
+  const [processed, setProcessed] = useState<string[]>([]);
+  const [redundant, setRedundant] = useState<string[]>([]);
+  const [feedback, setFeedback] = useState("Five singletons. Process each edge: union the roots, or flag the redundant one.");
+  const complete = processed.length === edges.length;
+
+  function find(node: string, table: Record<string, string>): string {
+    let current = node;
+    while (table[current] !== current) {
+      current = table[current] ?? current;
+    }
+    return current;
+  }
+
+  function processEdge(id: string) {
+    if (processed.includes(id)) {
+      setFeedback("That edge is already processed. Choose another.");
+      return;
+    }
+    const edge = edges.find((item) => item.id === id);
+    if (!edge) {
+      return;
+    }
+    const rootFrom = find(edge.from, parent);
+    const rootTo = find(edge.to, parent);
+    const nextProcessed = [...processed, id];
+    setProcessed(nextProcessed);
+    if (rootFrom === rootTo) {
+      setRedundant((current) => [...current, id]);
+      setFeedback(edge.note);
+    } else {
+      const nextParent: Record<string, string> = { ...parent, [rootTo]: rootFrom };
+      setParent(nextParent);
+      setFeedback(complete || nextProcessed.length === edges.length ? "All edges processed. A, B, C, D share one root, and E remains its own component." : edge.note);
+    }
+  }
+
+  const components = new Set(members.map((member) => find(member, parent))).size;
+
+  return (
+    <section className="min-w-0 rounded-[26px] border-2 border-violet bg-paper/95 p-4 shadow-sketch md:p-5">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(260px,380px)_minmax(0,1fr)] xl:items-stretch">
+        <div className="grid min-w-0 content-between gap-4 rounded-[22px] border-2 border-ink bg-ink p-4 text-white">
+          <div>
+            <p className="text-sm font-bold uppercase text-ember">Disjoint sets</p>
+            <h2 className="mt-1 font-display text-3xl font-bold">{playground.title}</h2>
+            <p className="mt-2 text-sm leading-6 text-paper-deep">{playground.description}</p>
+          </div>
+          <div className="grid gap-2 text-sm font-bold">
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Edges processed</span><span>{processed.length}/{edges.length}</span></div>
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Components</span><span>{components}</span></div>
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Roots</span><span>{members.map((member) => find(member, parent)).join(" ")}</span></div>
+            <div className="rounded-2xl border-2 border-ember bg-ember px-3 py-2 text-ink">+{playground.xpReward} XP on completion</div>
+          </div>
+        </div>
+        <div className="grid min-h-[260px] min-w-0 content-center gap-3 rounded-[22px] border-2 border-ink bg-paper-deep p-4">
+          <div className="grid gap-2 sm:grid-cols-2" aria-label={`Union-find board. ${components} components remain.`}>
+            {edges.map((edge) => {
+              const done = processed.includes(edge.id);
+              const wasRedundant = redundant.includes(edge.id);
+              return (
+                <button key={edge.id} type="button" aria-label={`Process edge ${edge.label}`} aria-pressed={done} onClick={() => processEdge(edge.id)} className={`min-h-20 rounded-2xl border-2 border-ink text-center transition-transform hover:-translate-y-1 ${done ? (wasRedundant ? "border-ember bg-ember text-white" : "border-teal bg-teal text-white") : "bg-white"}`}>
+                  <span className="block font-display text-xl font-bold">{edge.label}</span>
+                  <span className="block text-xs font-bold opacity-75">{done ? (wasRedundant ? "cycle flagged" : "unioned") : "tap to union"}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-sm font-bold text-muted">Singleton E has no edge, so it always stays its own component.</p>
+        </div>
+      </div>
+      <p className={`mt-3 text-sm font-bold ${complete ? "text-teal" : "text-ember"}`} aria-live="polite">{feedback}</p>
+    </section>
+  );
+}
+
+function TopoPeelGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const nodes = ["A", "B", "C", "D", "E"];
+  const prerequisiteEdges: Record<string, string[]> = { A: [], B: ["A"], C: ["A", "B"], D: ["C"], E: ["D"] };
+  const [peeled, setPeeled] = useState<string[]>([]);
+  const [mistakes, setMistakes] = useState(0);
+  const [feedback, setFeedback] = useState("Read the in-degrees. Only a node with zero unpaid prerequisites can peel.");
+  const complete = peeled.length === nodes.length;
+
+  function indegreeOf(node: string) {
+    return prerequisiteEdges[node]?.filter((prerequisite) => !peeled.includes(prerequisite)).length ?? 0;
+  }
+
+  function peelNode(node: string) {
+    if (peeled.includes(node)) {
+      setFeedback(`${node} already peeled. Follow the unlocked frontier.`);
+      return;
+    }
+    const remaining = indegreeOf(node);
+    if (remaining > 0) {
+      setMistakes((current) => current + 1);
+      setFeedback(`Not yet. ${node} still has ${remaining} unmet ${remaining === 1 ? "prerequisite" : "prerequisites"}. Peel a zero in-degree node.`);
+      return;
+    }
+    const next = [...peeled, node];
+    setPeeled(next);
+    setFeedback(next.length === nodes.length ? "Order complete: A, B, C, D, E. Every edge points forward." : `${node} peeled. Its dependents just lost one unpaid prerequisite.`);
+  }
+
+  return (
+    <section className="min-w-0 rounded-[26px] border-2 border-violet bg-paper/95 p-4 shadow-sketch md:p-5">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(260px,380px)_minmax(0,1fr)] xl:items-stretch">
+        <div className="grid min-w-0 content-between gap-4 rounded-[22px] border-2 border-ink bg-ink p-4 text-white">
+          <div>
+            <p className="text-sm font-bold uppercase text-ember">Dependency order</p>
+            <h2 className="mt-1 font-display text-3xl font-bold">{playground.title}</h2>
+            <p className="mt-2 text-sm leading-6 text-paper-deep">{playground.description}</p>
+          </div>
+          <div className="grid gap-2 text-sm font-bold">
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Peeled</span><span>{peeled.length}/{nodes.length}</span></div>
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Missteps</span><span>{mistakes}</span></div>
+            <div className="rounded-2xl border-2 border-ember bg-ember px-3 py-2 text-ink">+{playground.xpReward} XP on completion</div>
+          </div>
+        </div>
+        <div className="grid min-h-[260px] min-w-0 content-center gap-3 rounded-[22px] border-2 border-ink bg-paper-deep p-4">
+          <div className="flex flex-wrap justify-center gap-2" aria-label={`Dependency graph. ${peeled.length} of ${nodes.length} nodes peeled.`}>
+            {nodes.map((node) => {
+              const done = peeled.includes(node);
+              const remaining = indegreeOf(node);
+              return (
+                <button key={node} type="button" aria-label={`Peel node ${node}`} aria-pressed={done} onClick={() => peelNode(node)} className={`grid min-h-24 w-20 place-items-center rounded-2xl border-2 border-ink text-center transition-transform hover:-translate-y-1 ${done ? "border-teal bg-teal text-white" : remaining === 0 ? "border-ink bg-sun/70" : "border-ink/40 bg-ink/10 text-muted"}`}>
+                  <span className="font-display text-2xl font-bold">{node}</span>
+                  <span className="text-xs font-bold">in {remaining}</span>
+                  <span className="text-[10px] font-bold opacity-75">{done ? "peeled" : remaining === 0 ? "ready" : "waiting"}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-sm font-bold text-muted">Edges: A→B, A→C, B→C, C→D, D→E</p>
+          <p className="text-sm font-bold text-muted">Peeled: {peeled.length ? peeled.join(" -> ") : "none"}</p>
+        </div>
+      </div>
+      <p className={`mt-3 text-sm font-bold ${complete ? "text-teal" : "text-ember"}`} aria-live="polite">{feedback}</p>
+    </section>
+  );
+}
+
 function TreeTraceGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
   const [path, setPath] = useState<string[]>([]);
   const [checked, setChecked] = useState(false);
@@ -3757,7 +4341,7 @@ function topicForPath(path: LearningHome["paths"][number]) {
 }
 
 function topicForPlayground(playground: LearningHome["playgrounds"][number]) {
-  if (playground.concept === "sorting" || playground.concept === "dynamic programming" || playground.concept.includes("algorithm")) {
+  if (["sorting", "dynamic programming", "greedy algorithms", "union-find", "topological sort"].includes(playground.concept) || playground.concept.includes("algorithm")) {
     return "Algorithms";
   }
   if (playground.concept === "trees") {
@@ -3787,20 +4371,29 @@ function relatedPlaygroundForModule(home: LearningHome, module: LearningHome["pa
   if (!module) {
     return home.playgrounds[0];
   }
-  const title = module.title.toLowerCase();
-  if (title.includes("tree")) {
-    return home.playgrounds.find((playground) => playground.id === "tree-height-lab") ?? home.playgrounds[0];
-  }
-  if (title.includes("sort")) {
-    return home.playgrounds.find((playground) => playground.id === "bubble-sort-lab") ?? home.playgrounds[0];
-  }
-  if (title.includes("dynamic") || title.includes("knapsack") || title.includes("fibonacci") || title.includes("subsequence")) {
-    return home.playgrounds.find((playground) => playground.id === "dp-memo-lab") ?? home.playgrounds[0];
-  }
-  if (title.includes("dijkstra") || title.includes("graph")) {
-    return home.playgrounds.find((playground) => playground.id === "dijkstra-frontier-lab") ?? home.playgrounds[0];
-  }
-  return home.playgrounds[0];
+    const title = module.title.toLowerCase();
+    if (title.includes("tree")) {
+      return home.playgrounds.find((playground) => playground.id === "tree-height-lab") ?? home.playgrounds[0];
+    }
+    if (title.includes("sort")) {
+      return home.playgrounds.find((playground) => playground.id === "bubble-sort-lab") ?? home.playgrounds[0];
+    }
+    if (title.includes("dynamic") || title.includes("knapsack") || title.includes("fibonacci") || title.includes("subsequence")) {
+      return home.playgrounds.find((playground) => playground.id === "dp-memo-lab") ?? home.playgrounds[0];
+    }
+    if (title.includes("dijkstra") || title.includes("graph")) {
+      return home.playgrounds.find((playground) => playground.id === "dijkstra-frontier-lab") ?? home.playgrounds[0];
+    }
+    if (title.includes("greedy") || title.includes("interval")) {
+      return home.playgrounds.find((playground) => playground.id === "greedy-interval-lab") ?? home.playgrounds[0];
+    }
+    if (title.includes("union") || title.includes("disjoint") || title.includes("component")) {
+      return home.playgrounds.find((playground) => playground.id === "union-find-lab") ?? home.playgrounds[0];
+    }
+    if (title.includes("topolog") || title.includes("dependency") || title.includes("prerequisite")) {
+      return home.playgrounds.find((playground) => playground.id === "topo-peel-lab") ?? home.playgrounds[0];
+    }
+    return home.playgrounds[0];
 }
 
 function slugify(value: string) {

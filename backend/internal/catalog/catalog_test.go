@@ -37,6 +37,15 @@ func TestServiceLearningHomeIncludesCoreSurfaces(t *testing.T) {
 	if !home.HasPlayground("graph algorithms", "dijkstra-frontier") {
 		t.Fatalf("expected Dijkstra frontier playground")
 	}
+	if !home.HasPlayground("greedy algorithms", "greedy-interval") {
+		t.Fatalf("expected greedy interval scheduling playground")
+	}
+	if !home.HasPlayground("union-find", "union-find") {
+		t.Fatalf("expected union-find playground")
+	}
+	if !home.HasPlayground("topological sort", "topo-peel") {
+		t.Fatalf("expected topological peel playground")
+	}
 }
 
 func TestServiceScoresQuizAnswers(t *testing.T) {

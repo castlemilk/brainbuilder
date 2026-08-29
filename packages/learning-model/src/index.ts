@@ -63,7 +63,7 @@ export type Playground = {
   id: string;
   title: string;
   concept: string;
-  interaction: "swap-bars" | "trace-tree" | "fill-table" | "dp-memo" | "dijkstra-frontier";
+  interaction: "swap-bars" | "trace-tree" | "fill-table" | "dp-memo" | "dijkstra-frontier" | "greedy-interval" | "union-find" | "topo-peel";
   description: string;
   xpReward: number;
 };
@@ -236,6 +236,30 @@ export function buildLearningHome(userId: string): LearningHome {
         concept: "graph algorithms",
         interaction: "dijkstra-frontier",
         description: "Choose the cheapest tentative node, relax its neighbors, and route a weighted graph without guessing.",
+        xpReward: 30
+      },
+      {
+        id: "greedy-interval-lab",
+        title: "Schedule the intervals",
+        concept: "greedy algorithms",
+        interaction: "greedy-interval",
+        description: "Commit to the earliest-finishing option each round and feel why the exchange proof keeps the schedule optimal.",
+        xpReward: 25
+      },
+      {
+        id: "union-find-lab",
+        title: "Merge the clusters",
+        concept: "union-find",
+        interaction: "union-find",
+        description: "Union two components at a time, watch roots take over, and flag the redundant edge that cannot merge anything.",
+        xpReward: 25
+      },
+      {
+        id: "topo-peel-lab",
+        title: "Peel the prerequisites",
+        concept: "topological sort",
+        interaction: "topo-peel",
+        description: "Take only zero in-degree nodes, unlock their dependents, and line up a valid dependency order.",
         xpReward: 30
       }
     ],

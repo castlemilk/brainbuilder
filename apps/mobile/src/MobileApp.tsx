@@ -838,6 +838,237 @@ function NativeDijkstraGame({ playground }: { playground: LearningHome["playgrou
   );
 }
 
+function NativeGreedyIntervalGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const intervals = [
+    { id: "A", label: "1-4", start: 1, end: 4 },
+    { id: "B", label: "2-6", start: 2, end: 6 },
+    { id: "C", label: "3-7", start: 3, end: 7 },
+    { id: "D", label: "5-8", start: 5, end: 8 },
+    { id: "E", label: "8-10", start: 8, end: 10 }
+  ];
+  const expectedOrder = ["A", "D", "E"];
+  const [picked, setPicked] = useState<string[]>([]);
+  const [mistakes, setMistakes] = useState(0);
+  const [feedback, setFeedback] = useState("All meetings are free. Commit the one that finishes earliest.");
+  const complete = picked.length === expectedOrder.length;
+  const lastEnd = picked.length ? intervals.find((interval) => interval.id === picked[picked.length - 1])?.end ?? 0 : 0;
+
+  function chooseInterval(id: string) {
+    const interval = intervals.find((item) => item.id === id);
+    if (!interval) {
+      return;
+    }
+    if (picked.includes(id)) {
+      setFeedback(`${id} is already committed. Choose among the remaining meetings.`);
+      return;
+    }
+    if (interval.start < lastEnd) {
+      setMistakes((current) => current + 1);
+      setFeedback(`Not yet. ${id} starts at ${interval.start}, before the committed meeting ends at ${lastEnd}. It overlaps.`);
+      return;
+    }
+    const expected = expectedOrder[picked.length];
+    if (id !== expected) {
+      setMistakes((current) => current + 1);
+      setFeedback(`${id} fits, but the earliest-finish greedy commits to ${expected} first — finishing earlier never costs room.`);
+      return;
+    }
+    const next = [...picked, id];
+    setPicked(next);
+    setFeedback(next.length === expectedOrder.length ? "Schedule locked: A, D, E. The exchange proof guarantees nothing beats it." : `${id} committed through time ${interval.end}. Choose the earliest finish among compatible meetings.`);
+  }
+
+  return (
+    <View style={styles.gameSurface}>
+      <View style={styles.gameSurfaceHeader}>
+        <View style={styles.gameSurfaceHeaderCopy}>
+          <Text style={styles.eyebrowEmber}>GREEDY PROOF</Text>
+          <Text style={styles.cardTitle}>{playground.title}</Text>
+        </View>
+        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
+      </View>
+      <Text style={styles.prompt}>{playground.description}</Text>
+      <View style={styles.dpBoard} accessible accessibilityRole="image" accessibilityLabel={`Interval schedule. ${picked.length} of ${expectedOrder.length} meetings committed.`}>
+        {intervals.map((interval) => {
+          const active = picked.includes(interval.id);
+          const overlapping = !active && interval.start < lastEnd;
+          return (
+            <Pressable
+              key={interval.id}
+              onPress={() => chooseInterval(interval.id)}
+              accessibilityRole="button"
+              accessibilityLabel={`Commit interval ${interval.id}`}
+              accessibilityState={{ selected: active }}
+              style={({ pressed }) => [styles.dpCell, active && styles.dpCellSolved, overlapping && styles.dpCellOverlapping, pressed && styles.pressed]}
+            >
+              <Text style={[styles.dpCellLabel, active && styles.dpCellLabelSolved]}>{interval.id}</Text>
+              <Text style={[styles.dpCellValue, active && styles.dpCellValueSolved]}>{interval.label}</Text>
+              <Text style={[styles.dpCellDependency, active && styles.dpCellDependencySolved]}>{overlapping ? "overlaps" : "fits"}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <View style={styles.gameScoreRow}>
+        <Text style={styles.mutedText}>Committed: {picked.length ? picked.join(" -> ") : "none"}</Text>
+        <Text style={styles.mutedText}>Boundary: time {lastEnd}</Text>
+        <Text style={styles.mutedText}>Missteps: {mistakes}</Text>
+      </View>
+      <Text style={[styles.actionStatus, complete && styles.successStatus]}>{feedback}</Text>
+    </View>
+  );
+}
+
+function NativeUnionFindGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const members = ["A", "B", "C", "D", "E"];
+  const edges = [
+    { id: "AB", label: "A + B", from: "A", to: "B", note: "Root B attaches to root A. Components drop to four." },
+    { id: "BC", label: "B + C", from: "B", to: "C", note: "find(B) walks to A's root while C is still its own root — a legal union across clusters." },
+    { id: "CD", label: "C + D", from: "C", to: "D", note: "Root D attaches to C's cluster. Only E stands alone now." },
+    { id: "AD", label: "A + D", from: "A", to: "D", note: "find(A) and find(D) return the same root — this edge would form a cycle and cannot merge anything." }
+  ];
+  const [parent, setParent] = useState<Record<string, string>>({ A: "A", B: "B", C: "C", D: "D", E: "E" });
+  const [processed, setProcessed] = useState<string[]>([]);
+  const [redundant, setRedundant] = useState<string[]>([]);
+  const [feedback, setFeedback] = useState("Five singletons. Process each edge: union the roots, or flag the redundant one.");
+  const complete = processed.length === edges.length;
+
+  function find(node: string, table: Record<string, string>): string {
+    let current = node;
+    while (table[current] !== current) {
+      current = table[current] ?? current;
+    }
+    return current;
+  }
+
+  function processEdge(id: string) {
+    if (processed.includes(id)) {
+      setFeedback("That edge is already processed. Choose another.");
+      return;
+    }
+    const edge = edges.find((item) => item.id === id);
+    if (!edge) {
+      return;
+    }
+    const rootFrom = find(edge.from, parent);
+    const rootTo = find(edge.to, parent);
+    setProcessed((current) => [...current, id]);
+    if (rootFrom === rootTo) {
+      setRedundant((current) => [...current, id]);
+      setFeedback(edge.note);
+      return;
+    }
+    setParent({ ...parent, [rootTo]: rootFrom });
+    setFeedback(processed.length + 1 === edges.length ? "All edges processed. A, B, C, D share one root, and E remains its own component." : edge.note);
+  }
+
+  const components = new Set(members.map((member) => find(member, parent))).size;
+
+  return (
+    <View style={styles.gameSurface}>
+      <View style={styles.gameSurfaceHeader}>
+        <View style={styles.gameSurfaceHeaderCopy}>
+          <Text style={styles.eyebrowEmber}>DISJOINT SETS</Text>
+          <Text style={styles.cardTitle}>{playground.title}</Text>
+        </View>
+        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
+      </View>
+      <Text style={styles.prompt}>{playground.description}</Text>
+      <View style={styles.dpBoard} accessible accessibilityRole="image" accessibilityLabel={`Union-find board. ${components} components remain.`}>
+        {edges.map((edge) => {
+          const done = processed.includes(edge.id);
+          const wasRedundant = redundant.includes(edge.id);
+          return (
+            <Pressable
+              key={edge.id}
+              onPress={() => processEdge(edge.id)}
+              accessibilityRole="button"
+              accessibilityLabel={`Process edge ${edge.label}`}
+              accessibilityState={{ selected: done }}
+              style={({ pressed }) => [styles.dpCell, done && (wasRedundant ? styles.dpCellOverlapping : styles.dpCellSolved), pressed && styles.pressed]}
+            >
+              <Text style={[styles.dpCellLabel, done && styles.dpCellLabelSolved]}>{edge.label}</Text>
+              <Text style={[styles.dpCellValue, done && styles.dpCellValueSolved]}>{done ? (wasRedundant ? "cycle" : "union") : "+"}</Text>
+              <Text style={[styles.dpCellDependency, done && styles.dpCellDependencySolved]}>{done ? (wasRedundant ? "flagged" : "merged") : "tap to union"}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <View style={styles.gameScoreRow}>
+        <Text style={styles.mutedText}>Edges: {processed.length}/{edges.length}</Text>
+        <Text style={styles.mutedText}>Components: {components}</Text>
+      </View>
+      <Text style={[styles.actionStatus, complete && styles.successStatus]}>{feedback}</Text>
+    </View>
+  );
+}
+
+function NativeTopoPeelGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const nodes = ["A", "B", "C", "D", "E"];
+  const prerequisiteEdges: Record<string, string[]> = { A: [], B: ["A"], C: ["A", "B"], D: ["C"], E: ["D"] };
+  const [peeled, setPeeled] = useState<string[]>([]);
+  const [mistakes, setMistakes] = useState(0);
+  const [feedback, setFeedback] = useState("Read the in-degrees. Only a node with zero unpaid prerequisites can peel.");
+  const complete = peeled.length === nodes.length;
+
+  function indegreeOf(node: string) {
+    return prerequisiteEdges[node]?.filter((prerequisite) => !peeled.includes(prerequisite)).length ?? 0;
+  }
+
+  function peelNode(node: string) {
+    if (peeled.includes(node)) {
+      setFeedback(`${node} already peeled. Follow the unlocked frontier.`);
+      return;
+    }
+    const remaining = indegreeOf(node);
+    if (remaining > 0) {
+      setMistakes((current) => current + 1);
+      setFeedback(`Not yet. ${node} still has ${remaining} unmet ${remaining === 1 ? "prerequisite" : "prerequisites"}. Peel a zero in-degree node.`);
+      return;
+    }
+    const next = [...peeled, node];
+    setPeeled(next);
+    setFeedback(next.length === nodes.length ? "Order complete: A, B, C, D, E. Every edge points forward." : `${node} peeled. Its dependents just lost one unpaid prerequisite.`);
+  }
+
+  return (
+    <View style={styles.gameSurface}>
+      <View style={styles.gameSurfaceHeader}>
+        <View style={styles.gameSurfaceHeaderCopy}>
+          <Text style={styles.eyebrowEmber}>DEPENDENCY ORDER</Text>
+          <Text style={styles.cardTitle}>{playground.title}</Text>
+        </View>
+        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
+      </View>
+      <Text style={styles.prompt}>{playground.description}</Text>
+      <View style={styles.dpBoard} accessible accessibilityRole="image" accessibilityLabel={`Dependency graph. ${peeled.length} of ${nodes.length} nodes peeled.`}>
+        {nodes.map((node) => {
+          const done = peeled.includes(node);
+          const remaining = indegreeOf(node);
+          return (
+            <Pressable
+              key={node}
+              onPress={() => peelNode(node)}
+              accessibilityRole="button"
+              accessibilityLabel={`Peel node ${node}`}
+              accessibilityState={{ selected: done }}
+              style={({ pressed }) => [styles.dpCell, done && styles.dpCellSolved, !done && remaining === 0 && styles.dpCellNext, pressed && styles.pressed]}
+            >
+              <Text style={[styles.dpCellLabel, done && styles.dpCellLabelSolved]}>{node}</Text>
+              <Text style={[styles.dpCellValue, done && styles.dpCellValueSolved]}>in {remaining}</Text>
+              <Text style={[styles.dpCellDependency, done && styles.dpCellDependencySolved]}>{done ? "peeled" : remaining === 0 ? "ready" : "waiting"}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <View style={styles.gameScoreRow}>
+        <Text style={styles.mutedText}>Peeled: {peeled.length ? peeled.join(" -> ") : "none"}</Text>
+        <Text style={styles.mutedText}>Missteps: {mistakes}</Text>
+      </View>
+      <Text style={[styles.actionStatus, complete && styles.successStatus]}>{feedback}</Text>
+    </View>
+  );
+}
+
 function NativePlayground({
   home,
   selectedPlaygroundId,
@@ -863,7 +1094,7 @@ function NativePlayground({
             const active = item.id === playground?.id;
             return (
               <Pressable key={item.id} onPress={() => onSelectPlayground(item.id)} accessibilityLabel={item.title} accessibilityRole="button" accessibilityState={{ selected: active }} style={({ pressed }) => [styles.gameChoice, active && styles.gameChoiceActive, pressed && styles.pressed]}>
-                <Ionicons name={item.interaction === "trace-tree" || item.interaction === "dijkstra-frontier" ? "git-network-outline" : item.interaction === "dp-memo" ? "grid-outline" : "swap-horizontal-outline"} size={22} color={active ? colors.white : colors.ember} />
+                <Ionicons name={item.interaction === "trace-tree" || item.interaction === "dijkstra-frontier" || item.interaction === "topo-peel" ? "git-network-outline" : item.interaction === "dp-memo" || item.interaction === "union-find" ? "grid-outline" : item.interaction === "greedy-interval" ? "calendar-outline" : "swap-horizontal-outline"} size={22} color={active ? colors.white : colors.ember} />
                 <Text style={[styles.gameChoiceTitle, active && styles.gameChoiceTitleActive]}>{item.title}</Text>
                 <Text style={[styles.gameChoiceConcept, active && styles.gameChoiceConceptActive]}>{item.concept}</Text>
               </Pressable>
@@ -871,7 +1102,7 @@ function NativePlayground({
           })}
         </ScrollView>
       </View>
-      {playground?.interaction === "trace-tree" ? <NativeTreeTraceGame playground={playground} /> : playground?.interaction === "dp-memo" ? <NativeMemoGridGame playground={playground} /> : playground?.interaction === "dijkstra-frontier" ? <NativeDijkstraGame playground={playground} /> : <SortingGame playground={playground} />}
+      {playground?.interaction === "trace-tree" ? <NativeTreeTraceGame playground={playground} /> : playground?.interaction === "dp-memo" ? <NativeMemoGridGame playground={playground} /> : playground?.interaction === "dijkstra-frontier" ? <NativeDijkstraGame playground={playground} /> : playground?.interaction === "greedy-interval" ? <NativeGreedyIntervalGame playground={playground} /> : playground?.interaction === "union-find" ? <NativeUnionFindGame playground={playground} /> : playground?.interaction === "topo-peel" ? <NativeTopoPeelGame playground={playground} /> : <SortingGame playground={playground} />}
     </>
   );
 }
@@ -3287,6 +3518,10 @@ const styles = StyleSheet.create({
   dpCellNext: {
     borderColor: colors.sun,
     borderWidth: 2
+  },
+  dpCellOverlapping: {
+    backgroundColor: colors.ember,
+    borderColor: colors.emberDeep
   },
   dpCellLabel: {
     color: colors.paperDeep,
