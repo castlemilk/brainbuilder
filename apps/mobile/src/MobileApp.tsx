@@ -105,10 +105,10 @@ function Text({ allowFontScaling = true, ...props }: ComponentProps<typeof RNTex
 
 function MobileApp() {
   const apiUrl = process.env.EXPO_PUBLIC_API_URL;
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
   const colorScheme = useColorScheme();
   colors = colorScheme === "dark" ? darkColors : lightColors;
-  styles = colorScheme === "dark" ? darkStyles : lightStyles;
+  styles = getStyles(colors, fontScale);
   const initialMetrics = process.env.NODE_ENV === "test"
     ? {
         frame: { x: 0, y: 0, width: 390, height: 844 },
@@ -292,15 +292,15 @@ function Header({ home }: { home: LearningHome }) {
       <View style={styles.headerTopline}>
         <View style={styles.brandLockup}>
           <View style={styles.brandMark}><View style={styles.brandMarkDot} /><View style={styles.brandMarkBar} /></View>
-          <Text style={styles.eyebrow}>brainbuilder</Text>
+          <Text maxFontSizeMultiplier={1.2} style={styles.eyebrow}>brainbuilder</Text>
         </View>
         <View style={styles.streakPill}>
           <Ionicons name="flame" size={17} color={colors.ember} />
-          <Text style={styles.streakText}>{home.stats.streakDays} day streak</Text>
+          <Text maxFontSizeMultiplier={1.2} style={styles.streakText}>{home.stats.streakDays} day streak</Text>
         </View>
       </View>
       <View style={styles.headerCopy}>
-        <Text accessibilityRole="header" style={styles.title}>
+        <Text accessibilityRole="header" maxFontSizeMultiplier={1.2} style={styles.title}>
           Good morning,{"\n"}{home.user.name}
         </Text>
         <View style={styles.headerFooter}>
@@ -2647,8 +2647,9 @@ function IconButton({ name, label, active = false, onPress }: { name: keyof type
 }
 
 function BottomTabs({ selected, onSelect }: { selected: TabLabel; onSelect: (tab: TabLabel) => void }) {
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
   const expanded = width >= 768;
+  const largeText = fontScale >= 1.3;
   const tabs: Array<{ label: TabLabel; icon: keyof typeof Ionicons.glyphMap }> = [
     { label: "Home", icon: "home-outline" },
     { label: "Browse", icon: "compass-outline" },
@@ -2657,11 +2658,11 @@ function BottomTabs({ selected, onSelect }: { selected: TabLabel; onSelect: (tab
   ];
 
   return (
-    <View style={[styles.tabs, expanded && styles.tabsExpanded]}>
+    <View style={[styles.tabs, expanded && styles.tabsExpanded, largeText && !expanded && styles.tabsLarge]}>
       {tabs.map((tab) => {
         const active = selected === tab.label;
         return (
-          <Pressable key={tab.label} onPress={() => onSelect(tab.label)} accessibilityLabel={`${tab.label} tab`} accessibilityRole="tab" accessibilityState={{ selected: active }} style={[styles.tabButton, expanded && styles.tabButtonExpanded, active && styles.tabActive]}>
+          <Pressable key={tab.label} onPress={() => onSelect(tab.label)} accessibilityLabel={`${tab.label} tab`} accessibilityRole="tab" accessibilityState={{ selected: active }} style={[styles.tabButton, expanded && styles.tabButtonExpanded, largeText && !expanded && styles.tabButtonLarge, active && styles.tabActive]}>
             <Ionicons name={tab.icon} size={20} color={active ? colors.white : colors.muted} />
             <Text style={[styles.tabText, active && styles.tabTextActive]}>{tab.label}</Text>
           </Pressable>
@@ -2671,7 +2672,23 @@ function BottomTabs({ selected, onSelect }: { selected: TabLabel; onSelect: (tab
   );
 }
 
-function createStyles(colors: ThemeColors) {
+const styleCache = new Map<string, ReturnType<typeof createStyles>>();
+
+function getStyles(theme: ThemeColors, fontScale: number) {
+  const key = `${theme === darkColors ? "dark" : "light"}:${fontScale}`;
+  const cached = styleCache.get(key);
+  if (cached) {
+    return cached;
+  }
+
+  const nextStyles = createStyles(theme, fontScale);
+  styleCache.set(key, nextStyles);
+  return nextStyles;
+}
+
+function createStyles(colors: ThemeColors, fontScale = 1) {
+  const largeText = fontScale >= 1.3;
+
   return StyleSheet.create({
   safeArea: {
     flex: 1,
@@ -2680,7 +2697,7 @@ function createStyles(colors: ThemeColors) {
   content: {
     gap: 16,
     padding: 18,
-    paddingBottom: 118
+    paddingBottom: largeText ? 220 : 118
   },
   contentExpanded: {
     paddingLeft: 116,
@@ -3081,7 +3098,7 @@ function createStyles(colors: ThemeColors) {
     backgroundColor: colors.ink,
     borderColor: colors.ink,
     borderRadius: 30,
-    minHeight: 360,
+    minHeight: largeText ? 420 : 360,
     overflow: "hidden",
     padding: 20,
     shadowColor: colors.ink,
@@ -3128,8 +3145,9 @@ function createStyles(colors: ThemeColors) {
     width: 11
   },
   heroTopline: {
-    alignItems: "center",
-    flexDirection: "row",
+    alignItems: largeText ? "flex-start" : "center",
+    flexDirection: largeText ? "column" : "row",
+    gap: largeText ? 8 : undefined,
     justifyContent: "space-between"
   },
   heroEyebrow: {
@@ -3164,8 +3182,8 @@ function createStyles(colors: ThemeColors) {
     marginTop: 2
   },
   nextLessonRow: {
-    alignItems: "center",
-    flexDirection: "row",
+    alignItems: largeText ? "flex-start" : "center",
+    flexDirection: largeText ? "column" : "row",
     gap: 8,
     justifyContent: "space-between"
   },
@@ -3195,7 +3213,7 @@ function createStyles(colors: ThemeColors) {
     fontWeight: "900"
   },
   homeActionGrid: {
-    flexDirection: "row",
+    flexDirection: largeText ? "column" : "row",
     gap: 10
   },
   homeAction: {
@@ -3334,8 +3352,9 @@ function createStyles(colors: ThemeColors) {
     paddingTop: 3
   },
   headerTopline: {
-    alignItems: "center",
-    flexDirection: "row",
+    alignItems: largeText ? "flex-start" : "center",
+    flexDirection: largeText ? "column" : "row",
+    gap: largeText ? 14 : undefined,
     justifyContent: "space-between"
   },
   brandLockup: {
@@ -3368,15 +3387,17 @@ function createStyles(colors: ThemeColors) {
     width: 16
   },
   headerFooter: {
-    alignItems: "flex-end",
-    flexDirection: "row",
+    alignItems: largeText ? "flex-start" : "flex-end",
+    flexDirection: largeText ? "column" : "row",
+    gap: largeText ? 14 : undefined,
     justifyContent: "space-between"
   },
   headerSignal: {
     height: 54,
     marginBottom: 6,
     position: "relative",
-    width: 88
+    width: 88,
+    display: largeText ? "none" : "flex"
   },
   signalLine: {
     backgroundColor: colors.ink,
@@ -3406,7 +3427,8 @@ function createStyles(colors: ThemeColors) {
     width: 11
   },
   headerCopy: {
-    flex: 1,
+    alignSelf: largeText ? "stretch" : undefined,
+    flex: largeText ? 0 : 1,
     minWidth: 0
   },
   eyebrow: {
@@ -3436,15 +3458,15 @@ function createStyles(colors: ThemeColors) {
     fontSize: 40,
     fontWeight: "800",
     letterSpacing: 0,
-    lineHeight: 40,
+    lineHeight: largeText ? 52 : 40,
     marginTop: 0
   },
   subtitle: {
     color: colors.muted,
     fontSize: 16,
-    lineHeight: 23,
+    lineHeight: largeText ? 30 : 23,
     marginTop: 10,
-    maxWidth: 280
+    maxWidth: largeText ? undefined : 280
   },
   streakPill: {
     alignItems: "center",
@@ -3455,6 +3477,7 @@ function createStyles(colors: ThemeColors) {
     flexDirection: "row",
     gap: 5,
     minHeight: 44,
+    alignSelf: largeText ? "flex-start" : undefined,
     paddingHorizontal: 12
   },
   streakText: {
@@ -3476,7 +3499,8 @@ function createStyles(colors: ThemeColors) {
   },
   goalTopline: {
     alignItems: "flex-start",
-    flexDirection: "row",
+    flexDirection: largeText ? "column" : "row",
+    gap: largeText ? 8 : undefined,
     justifyContent: "space-between"
   },
   goalKicker: {
@@ -3521,7 +3545,8 @@ function createStyles(colors: ThemeColors) {
   },
   goalBottomline: {
     alignItems: "center",
-    flexDirection: "row",
+    flexDirection: largeText ? "column" : "row",
+    gap: largeText ? 6 : undefined,
     justifyContent: "space-between"
   },
   goalNext: {
@@ -4695,6 +4720,11 @@ function createStyles(colors: ThemeColors) {
     top: 12,
     width: 88
   },
+  tabsLarge: {
+    flexWrap: "wrap",
+    gap: 8,
+    padding: 8
+  },
   tabButton: {
     alignItems: "center",
     borderRadius: 14,
@@ -4705,6 +4735,11 @@ function createStyles(colors: ThemeColors) {
   tabButtonExpanded: {
     flex: 0,
     width: 72
+  },
+  tabButtonLarge: {
+    flex: 0,
+    minHeight: 88,
+    width: "48%"
   },
   tabActive: {
     backgroundColor: colors.teal,
