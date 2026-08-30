@@ -81,6 +81,14 @@ async function capture(page, step, actions = [], prefix = "") {
 
   const actionLog = [];
   for (const action of actions) {
+    if (typeof action === "object" && action.times) {
+      for (let i = 0; i < action.times; i += 1) {
+        await page.getByRole("button", { name: action.label }).first().click({ timeout: 6000, force: true });
+        await page.waitForTimeout(150);
+      }
+      actionLog.push(`- clicked \`${action.label}\` × ${action.times}`);
+      continue;
+    }
     const targets = typeof action === "string" ? [action] : action;
     await page.getByRole("button", { name: targets[0] }).first().click({ timeout: 6000, force: true });
     await page.waitForTimeout(220);
@@ -134,8 +142,16 @@ const interactionScript = {
   "play-greedy-interval-lab": ["Commit interval B"],
   "play-union-find-lab": ["Process edge B + C"],
   "play-topo-peel-lab": ["Peel node B"],
-  "lesson-coin-change": ["Next stage"],
-  "lesson-edit-distance": ["Next stage"],
+  "lesson-coin-change": [
+    { label: "Next stage", times: 6 },
+    "The coins must be sorted before greedy can work",
+    "Taking 4 commits to a remainder where only 1s fit, missing 3+3",
+    "Reveal hint 1/3",
+    "Reveal hint 2/3",
+    "Reveal hint 3/3",
+    "Run tests"
+  ],
+  "lesson-edit-distance": [{ label: "Next stage", times: 6 }],
   "lesson-quick-sort": ["Next stage"],
   "lesson-binary-search-invariants": ["Keep the target inside"]
 };
