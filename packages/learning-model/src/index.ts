@@ -63,7 +63,7 @@ export type Playground = {
   id: string;
   title: string;
   concept: string;
-  interaction: "swap-bars" | "trace-tree" | "fill-table" | "dp-memo" | "dijkstra-frontier" | "greedy-interval" | "union-find" | "topo-peel";
+  interaction: "swap-bars" | "trace-tree" | "fill-table" | "dp-memo" | "dijkstra-frontier" | "greedy-interval" | "union-find" | "topo-peel" | "collapse-tree" | "pick-state" | "build-recurrence";
   description: string;
   xpReward: number;
 };
@@ -230,6 +230,30 @@ export function buildLearningHome(userId: string): LearningHome {
         interaction: "dp-memo",
         description: "Unlock each subproblem after its dependencies are solved, then watch exponential work collapse into a table.",
         xpReward: 25
+      },
+      {
+        id: "collapse-tree-lab",
+        title: "Collapse the tree",
+        concept: "dynamic programming",
+        interaction: "collapse-tree",
+        description: "Pay for every repeated subproblem the naive way, then unlock the memo and watch repeats become free lookups.",
+        xpReward: 30
+      },
+      {
+        id: "state-key-lab",
+        title: "Name the state",
+        concept: "dynamic programming",
+        interaction: "pick-state",
+        description: "Pick the memo key that fully identifies each subproblem — wrong keys meet concrete counterexamples.",
+        xpReward: 25
+      },
+      {
+        id: "recurrence-builder-lab",
+        title: "Build the recurrence",
+        concept: "dynamic programming",
+        interaction: "build-recurrence",
+        description: "Assemble the take-or-skip recurrence from tiles and run it on a live knapsack table.",
+        xpReward: 30
       },
       {
         id: "dijkstra-frontier-lab",

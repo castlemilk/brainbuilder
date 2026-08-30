@@ -67,7 +67,7 @@ describe("Brainbuilder mobile app", () => {
     await fireEvent.press(app.getByLabelText("Progress tab"));
     expect(app.getByText(/alex's streak/i)).toBeTruthy();
     expect(app.getByText(/algorithms & data structures/i)).toBeTruthy();
-    expect(app.getByText(/0\/45 lessons complete/i)).toBeTruthy();
+    expect(app.getByText(/0\/47 lessons complete/i)).toBeTruthy();
     expect(app.queryByText(/course outline/i)).toBeNull();
   });
 
@@ -135,6 +135,34 @@ describe("Brainbuilder mobile app", () => {
     expect(app.getByText(/order complete/i)).toBeTruthy();
   });
 
+  it("teaches DP redundancy, state naming, and recurrence assembly through games", async () => {
+    const app = await render(<MobileApp />);
+
+    await fireEvent.press(app.getByLabelText("Play tab"));
+    await fireEvent.press(app.getByLabelText(/collapse the tree/i));
+    await fireEvent.press(app.getByLabelText("Call fib(5)"));
+    expect(app.getByText(/wait for its own children/i)).toBeTruthy();
+    await fireEvent.press(app.getAllByLabelText("Call fib(1)")[0]!);
+    expect(app.getByText(/the hard way/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Toggle the memo"));
+    expect(app.getByText(/Memo on/i)).toBeTruthy();
+
+    await fireEvent.press(app.getByLabelText(/name the state/i));
+    expect(app.getByText(/bag of capacity W/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("(remaining capacity)"));
+    expect(app.getAllByText(/Counterexample/i).length).toBeGreaterThan(0);
+    await fireEvent.press(app.getByLabelText(/\(items considered so far, remaining capacity\)/i));
+    expect(app.getByText(/both decisions/i)).toBeTruthy();
+
+    await fireEvent.press(app.getByLabelText(/build the recurrence/i));
+    await fireEvent.press(app.getByLabelText("Combine skip and take with max( ... )"));
+    await fireEvent.press(app.getByLabelText("Skip term (ignore item i) dp[i-1][w]"));
+    await fireEvent.press(app.getByLabelText("Take term reads dp[i-1][w - wt]"));
+    await fireEvent.press(app.getByLabelText("Taking adds + val"));
+    await fireEvent.press(app.getByLabelText("Run recurrence"));
+    expect(app.getByText(/Every cell matches/i)).toBeTruthy();
+  });
+
   it("hydrates learner data from the configured API", async () => {
     process.env.EXPO_PUBLIC_API_URL = "http://api.test";
     const liveHome = buildLearningHome("taylor");
@@ -177,6 +205,6 @@ describe("Brainbuilder mobile app", () => {
     await fireEvent.press(app.getByLabelText("Back to course outline"));
     await fireEvent.press(app.getByLabelText("Progress tab"));
 
-    expect(app.getByText(/1\/45 lessons complete/i)).toBeTruthy();
+    expect(app.getByText(/1\/47 lessons complete/i)).toBeTruthy();
   });
 });

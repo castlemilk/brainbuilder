@@ -46,7 +46,7 @@ test("mobile tabs keep Play and Progress as separate destinations", async ({ pag
 
   await tapTab(page, "Progress");
   await expect(page.getByText(/alex's streak/i)).toBeVisible();
-  await expect(page.getByText(/0\/45 lessons complete/i)).toBeVisible();
+  await expect(page.getByText(/0\/47 lessons complete/i)).toBeVisible();
   await expect(page.getByText(/certificate ready/i)).not.toBeVisible();
   await expectNoHorizontalOverflow(page);
 });
@@ -75,6 +75,12 @@ test("algorithm labs teach dependency order and frontier choice", async ({ page 
   await page.getByRole("button", { name: "Peel node B" }).click();
   await page.getByRole("button", { name: "Peel node C" }).click();
   await expect(page.getByText(/peeled\./i)).toBeVisible();
+
+  await page.getByRole("button", { name: /collapse the tree/i }).click();
+  await page.getByRole("button", { name: "Call fib(5)" }).click();
+  await expect(page.getByText(/wait for its own children/i)).toBeVisible();
+  await page.getByRole("button", { name: "Toggle the memo" }).click();
+  await expect(page.getByText(/Memo on/i)).toBeVisible();
 });
 
 test("mobile layout has no horizontal overflow on phone and tablet", async ({ page }) => {

@@ -838,6 +838,345 @@ function NativeDijkstraGame({ playground }: { playground: LearningHome["playgrou
   );
 }
 
+function NativeCollapseTreeGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const rows = [
+    [{ id: "n0", value: 5 }],
+    [{ id: "n1", value: 4 }, { id: "n2", value: 3 }],
+    [{ id: "n3", value: 3 }, { id: "n4", value: 2 }, { id: "n5", value: 2 }, { id: "n6", value: 1 }],
+    [{ id: "n7", value: 2 }, { id: "n8", value: 1 }, { id: "n9", value: 1 }, { id: "n10", value: 0 }, { id: "n11", value: 1 }, { id: "n12", value: 0 }],
+    [{ id: "n13", value: 1 }, { id: "n14", value: 0 }]
+  ];
+  const parentOf: Record<string, string> = {
+    n1: "n0", n2: "n0",
+    n3: "n1", n4: "n1", n5: "n2", n6: "n2",
+    n7: "n3", n8: "n3", n9: "n4", n10: "n4", n11: "n5", n12: "n5",
+    n13: "n7", n14: "n7"
+  };
+  const childrenOf: Record<string, string[]> = {};
+  for (const [child, parent] of Object.entries(parentOf)) {
+    childrenOf[parent] = [...(childrenOf[parent] ?? []), child];
+  }
+  const fibValues: Record<number, number> = { 0: 0, 1: 1, 2: 1, 3: 2, 4: 3, 5: 5 };
+  const allNodes = rows.flat();
+  const [computed, setComputed] = useState<string[]>([]);
+  const [memoOn, setMemoOn] = useState(false);
+  const [memoValues, setMemoValues] = useState<number[]>([]);
+  const [computations, setComputations] = useState(0);
+  const [memoHits, setMemoHits] = useState(0);
+  const [feedback, setFeedback] = useState("Naive mode: every call computes from scratch. Solve leaves first — a call can only return when its children have.");
+  const complete = computed.includes("n0");
+
+  function chooseNode(id: string, value: number) {
+    if (computed.includes(id)) {
+      setFeedback(`fib(${value}) is already solved here.`);
+      return;
+    }
+    if (memoOn && memoValues.includes(value)) {
+      const twins = allNodes.filter((node) => node.value === value && !computed.includes(node.id));
+      setComputed((current) => [...current, ...twins.map((node) => node.id)]);
+      setMemoHits((current) => current + twins.length);
+      setFeedback(`Memo hit: fib(${value}) came back for free. ${twins.length} ${twins.length === 1 ? "call" : "calls"} skipped the tree entirely.`);
+      return;
+    }
+    const children = childrenOf[id] ?? [];
+    const blocked = children.filter((child) => !computed.includes(child));
+    if (blocked.length) {
+      setFeedback(`Not yet. fib(${value}) must wait for its own children — recursion computes depth-first.`);
+      return;
+    }
+    setComputations((current) => current + 1);
+    if (memoOn) {
+      const twins = allNodes.filter((node) => node.value === value).map((node) => node.id);
+      setComputed((current) => [...new Set([...current, ...twins])]);
+      setMemoValues((current) => [...new Set([...current, value])]);
+      setFeedback(`Computed fib(${value}) = ${fibValues[value]} once and stored it. Every other fib(${value}) in the tree is now free.`);
+    } else {
+      setComputed((current) => [...current, id]);
+      setFeedback(`Computed fib(${value}) = ${fibValues[value]} the hard way. Every other fib(${value}) occurrence still owes its own full computation.`);
+    }
+  }
+
+  return (
+    <View style={styles.gameSurface}>
+      <View style={styles.gameSurfaceHeader}>
+        <View style={styles.gameSurfaceHeaderCopy}>
+          <Text style={styles.eyebrowEmber}>DYNAMIC PROGRAMMING</Text>
+          <Text style={styles.cardTitle}>{playground.title}</Text>
+        </View>
+        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
+      </View>
+      <Text style={styles.prompt}>{playground.description}</Text>
+      <View style={styles.dpBoard} accessible accessibilityRole="image" accessibilityLabel={`Recursion tree. ${computed.length} of ${allNodes.length} calls solved.`}>
+        {rows.map((row, rowIndex) => (
+          <View key={rowIndex} style={styles.treeWrapRow}>
+            {row.map((node) => {
+              const done = computed.includes(node.id);
+              const isMemo = memoValues.includes(node.value);
+              const children = childrenOf[node.id] ?? [];
+              const ready = (memoOn && isMemo) || children.every((child) => computed.includes(child));
+              return (
+                <Pressable
+                  key={node.id}
+                  onPress={() => chooseNode(node.id, node.value)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Call fib(${node.value})`}
+                  accessibilityState={{ selected: done }}
+                  style={({ pressed }) => [styles.dpCell, done && styles.dpCellSolved, !done && ready && styles.dpCellNext, pressed && styles.pressed]}
+                >
+                  <Text style={[styles.dpCellLabel, done && styles.dpCellLabelSolved]}>fib({node.value})</Text>
+                  <Text style={[styles.dpCellValue, done && styles.dpCellValueSolved]}>{done ? fibValues[node.value] : "?"}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        ))}
+      </View>
+      <Pressable
+        onPress={() => {
+          setMemoOn((current) => !current);
+          setFeedback(memoOn ? "Memo off — back to naive calls." : "Memo on. The first solve of any value stores it; repeats become free lookups.");
+        }}
+        accessibilityRole="button"
+        accessibilityLabel="Toggle the memo"
+        accessibilityState={{ selected: memoOn }}
+        style={({ pressed }) => [styles.hintButton, memoOn && styles.dpCellSolved, pressed && styles.pressed]}
+      >
+        <Text style={[styles.hintButtonText, memoOn && styles.dpCellLabelSolved]}>{memoOn ? "Memo unlocked" : "Unlock the memo"}</Text>
+      </Pressable>
+      <View style={styles.gameScoreRow}>
+        <Text style={styles.mutedText}>Solved: {computed.length}/{allNodes.length}</Text>
+        <Text style={styles.mutedText}>Computations: {computations}</Text>
+        <Text style={styles.mutedText}>Memo hits: {memoHits}</Text>
+      </View>
+      <Text style={[styles.actionStatus, complete && styles.successStatus]}>{complete ? `Root solved. ${computations} full computation${computations === 1 ? "" : "s"} + ${memoHits} memo hit${memoHits === 1 ? "" : "s"}.` : feedback}</Text>
+    </View>
+  );
+}
+
+function NativePickStateGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const rounds = [
+    {
+      scenario: "Pack items into a bag of capacity W, maximizing value. What state identifies one subproblem?",
+      options: [
+        { id: "items-capacity", label: "(items considered so far, remaining capacity)", correct: true, note: "Right. Two dimensions capture both decisions: which items remain eligible and how much room is left." },
+        { id: "capacity-only", label: "(remaining capacity)", correct: false, note: "Two prefixes with the same remaining capacity can hold different achievable values — state (2, cap=3) and state (4, cap=3) differ." },
+        { id: "value-only", label: "(value accumulated so far)", correct: false, note: "Same value, different remaining capacity: 6 units of value in a nearly-full bag and in an empty bag leave very different futures." }
+      ]
+    },
+    {
+      scenario: "Longest common subsequence of two strings A and B. What state identifies one subproblem?",
+      options: [
+        { id: "two-prefixes", label: "(prefix length i of A, prefix length j of B)", correct: true, note: "Right. Both walk positions matter: the answer for (i, j) reads diagonal, up, and left neighbors." },
+        { id: "one-prefix", label: "(prefix length i of A only)", correct: false, note: "LCS(A[:3], B[:2]) and LCS(A[:3], B[:9]) share i but have different answers — B's position must be in the key." },
+        { id: "matched-count", label: "(characters matched so far)", correct: false, note: "The count forgets where the matches ended; future matches depend on positions, not on the running total." }
+      ]
+    },
+    {
+      scenario: "Longest strictly increasing run ending anywhere in an array. What state identifies one subproblem?",
+      options: [
+        { id: "ending-index", label: "(index i, meaning: best run that ends at i)", correct: true, note: "Right. The run's endpoint pins down which earlier endpoints can extend it — position is the whole state." },
+        { id: "length-so-far", label: "(run length so far)", correct: false, note: "A length-3 run ending at 50 and one ending at 9 extend differently — the same length, different futures." },
+        { id: "array-sum", label: "(sum of the run so far)", correct: false, note: "Sums say nothing about which values may follow; a bigger sum can block more extensions than a smaller one." }
+      ]
+    }
+  ];
+  const [round, setRound] = useState(0);
+  const [mistakes, setMistakes] = useState(0);
+  const [feedback, setFeedback] = useState("Read the scenario, then pick the key that fully identifies the subproblem.");
+  const complete = round >= rounds.length;
+  const current = rounds[Math.min(round, rounds.length - 1)];
+
+  function chooseOption(optionId: string) {
+    const option = current.options.find((item) => item.id === optionId);
+    if (!option) {
+      return;
+    }
+    if (option.correct) {
+      const next = round + 1;
+      setRound(next);
+      setFeedback(next >= rounds.length ? "State named three times. Naming the state is half of every DP you will write." : option.note);
+    } else {
+      setMistakes((value) => value + 1);
+      setFeedback(`Counterexample: ${option.note}`);
+    }
+  }
+
+  return (
+    <View style={styles.gameSurface}>
+      <View style={styles.gameSurfaceHeader}>
+        <View style={styles.gameSurfaceHeaderCopy}>
+          <Text style={styles.eyebrowEmber}>DYNAMIC PROGRAMMING</Text>
+          <Text style={styles.cardTitle}>{playground.title}</Text>
+        </View>
+        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
+      </View>
+      <Text style={styles.prompt}>{playground.description}</Text>
+      <View style={styles.dpBoard} accessible accessibilityRole="image" accessibilityLabel={`State naming round ${Math.min(round + 1, rounds.length)} of ${rounds.length}`}>
+        {complete ? (
+          <Text style={[styles.dpCellValue, styles.dpCellValueSolved]}>All three states named. The memo key is the subproblem.</Text>
+        ) : (
+          <>
+            <Text style={styles.dpCellLabel}>{current.scenario}</Text>
+            {current.options.map((option) => (
+              <Pressable
+                key={option.id}
+                onPress={() => chooseOption(option.id)}
+                accessibilityRole="button"
+                accessibilityLabel={option.label}
+                style={({ pressed }) => [styles.gameOption, pressed && styles.pressed]}
+              >
+                <Text style={styles.gameOptionText}>{option.label}</Text>
+              </Pressable>
+            ))}
+          </>
+        )}
+      </View>
+      <View style={styles.gameScoreRow}>
+        <Text style={styles.mutedText}>Round: {Math.min(round + 1, rounds.length)}/{rounds.length}</Text>
+        <Text style={styles.mutedText}>Missteps: {mistakes}</Text>
+      </View>
+      <Text style={[styles.actionStatus, complete && styles.successStatus]}>{feedback}</Text>
+    </View>
+  );
+}
+
+function NativeRecurrenceBuilderGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const slots = [
+    {
+      id: "combine",
+      label: "Combine skip and take with",
+      choices: [
+        { id: "max", label: "max( ... )" },
+        { id: "min", label: "min( ... )" }
+      ],
+      correct: "max",
+      why: "Knapsack maximizes value, so every cell keeps the better of skipping and taking."
+    },
+    {
+      id: "skip",
+      label: "Skip term (ignore item i)",
+      choices: [
+        { id: "up", label: "dp[i-1][w]" },
+        { id: "left", label: "dp[i][w-1]" }
+      ],
+      correct: "up",
+      why: "Skipping item i leaves the same capacity with one fewer item — the row above, same column."
+    },
+    {
+      id: "take",
+      label: "Take term reads",
+      choices: [
+        { id: "up-shift", label: "dp[i-1][w - wt]" },
+        { id: "same-row", label: "dp[i][w - wt]" }
+      ],
+      correct: "up-shift",
+      why: "Taking consumes wt of capacity and removes item i from consideration — the row above, w - wt over."
+    },
+    {
+      id: "add",
+      label: "Taking adds",
+      choices: [
+        { id: "val", label: "+ val" },
+        { id: "mul-val", label: "* val" },
+        { id: "wt", label: "+ wt" }
+      ],
+      correct: "val",
+      why: "The loot is the item's value; weight is the price paid in capacity, not a reward."
+    }
+  ];
+  const referenceRow = [0, 0, 3, 4, 4, 7, 7];
+  const dp1 = [0, 0, 3, 3, 3, 3, 3];
+  const wt = 3;
+  const val = 4;
+  const [picks, setPicks] = useState<Record<string, string>>({});
+  const [ran, setRan] = useState(false);
+  const [feedback, setFeedback] = useState("Assemble the 0/1 knapsack recurrence, then run it on two items at capacity 6.");
+  const allPicked = slots.every((slot) => picks[slot.id]);
+  const computedRow: number[] = [];
+  for (let w = 0; w < 7; w += 1) {
+    const skip = picks.skip === "left" ? (w > 0 ? computedRow[w - 1] : 0) : dp1[w];
+    const takeBase = w - wt >= 0 ? (picks.take === "same-row" ? computedRow[w - wt] : dp1[w - wt]) : 0;
+    const takeRaw = picks.add === "mul-val" ? takeBase * val : picks.add === "wt" ? takeBase + wt : takeBase + val;
+    const take = wt <= w ? takeRaw : -Infinity;
+    computedRow.push(picks.combine === "min" ? Math.min(skip, take === -Infinity ? Infinity : take) : Math.max(skip, take));
+  }
+  const correct = allPicked && slots.every((slot) => picks[slot.id] === slot.correct);
+
+  function runRecurrence() {
+    setRan(true);
+    if (correct) {
+      setFeedback("Every cell matches. dp[2][6] = 7 — the second item is taken once, while the first row supplies the remaining value.");
+    } else {
+      const wrongSlots = slots.filter((slot) => picks[slot.id] !== slot.correct);
+      setFeedback(`Mismatches below. Suspicious slot: "${wrongSlots[0]?.label}" — ${wrongSlots[0]?.why ?? ""}`);
+    }
+  }
+
+  return (
+    <View style={styles.gameSurface}>
+      <View style={styles.gameSurfaceHeader}>
+        <View style={styles.gameSurfaceHeaderCopy}>
+          <Text style={styles.eyebrowEmber}>DYNAMIC PROGRAMMING</Text>
+          <Text style={styles.cardTitle}>{playground.title}</Text>
+        </View>
+        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
+      </View>
+      <Text style={styles.prompt}>{playground.description}</Text>
+      <View style={styles.dpBoard} accessible accessibilityRole="image" accessibilityLabel="Recurrence builder board">
+        {slots.map((slot) => (
+          <View key={slot.id} style={styles.treeWrapRow}>
+            <Text style={styles.dpCellLabel}>{slot.label}</Text>
+            <View style={styles.treeWrapRow}>
+              {slot.choices.map((choice) => {
+                const picked = picks[slot.id] === choice.id;
+                const showWrong = ran && picked && choice.id !== slot.correct;
+                return (
+                  <Pressable
+                    key={choice.id}
+                    onPress={() => {
+                      setRan(false);
+                      setPicks((current) => ({ ...current, [slot.id]: choice.id }));
+                    }}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${slot.label} ${choice.label}`}
+                    accessibilityState={{ selected: picked }}
+                    style={({ pressed }) => [styles.gameOption, picked && (showWrong ? styles.dpCellOverlapping : styles.dpCellSolved), pressed && styles.pressed]}
+                  >
+                    <Text style={[styles.gameOptionText, picked && (showWrong ? styles.dpCellLabel : styles.dpCellLabelSolved)]}>{choice.label}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+        ))}
+        <Pressable
+          onPress={runRecurrence}
+          disabled={!allPicked}
+          accessibilityRole="button"
+          accessibilityLabel="Run recurrence"
+          style={({ pressed }) => [styles.hintButton, !allPicked && styles.hintButtonDisabled, pressed && styles.pressed]}
+        >
+          <Text style={styles.hintButtonText}>Run recurrence</Text>
+        </Pressable>
+        <View style={styles.treeWrapRow}>
+          {computedRow.map((cell, index) => {
+            const mismatch = ran && cell !== referenceRow[index];
+            return (
+              <View key={index} style={[styles.dpCell, mismatch ? styles.dpCellOverlapping : ran && styles.dpCellSolved]}>
+                <Text style={[styles.dpCellValue, ran && styles.dpCellValueSolved]}>{ran && allPicked ? cell : "?"}</Text>
+              </View>
+            );
+          })}
+        </View>
+      </View>
+      <View style={styles.gameScoreRow}>
+        <Text style={styles.mutedText}>Items: (wt 2, val 3), (wt 3, val 4) · capacity 6</Text>
+      </View>
+      <Text style={[styles.actionStatus, correct && ran && styles.successStatus]}>{feedback}</Text>
+    </View>
+  );
+}
+
 function NativeGreedyIntervalGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
   const intervals = [
     { id: "A", label: "1-4", start: 1, end: 4 },
@@ -1094,7 +1433,7 @@ function NativePlayground({
             const active = item.id === playground?.id;
             return (
               <Pressable key={item.id} onPress={() => onSelectPlayground(item.id)} accessibilityLabel={item.title} accessibilityRole="button" accessibilityState={{ selected: active }} style={({ pressed }) => [styles.gameChoice, active && styles.gameChoiceActive, pressed && styles.pressed]}>
-                <Ionicons name={item.interaction === "trace-tree" || item.interaction === "dijkstra-frontier" || item.interaction === "topo-peel" ? "git-network-outline" : item.interaction === "dp-memo" || item.interaction === "union-find" ? "grid-outline" : item.interaction === "greedy-interval" ? "calendar-outline" : "swap-horizontal-outline"} size={22} color={active ? colors.white : colors.ember} />
+                <Ionicons name={item.interaction === "trace-tree" || item.interaction === "dijkstra-frontier" || item.interaction === "topo-peel" || item.interaction === "collapse-tree" ? "git-network-outline" : item.interaction === "dp-memo" || item.interaction === "union-find" || item.interaction === "build-recurrence" ? "grid-outline" : item.interaction === "greedy-interval" ? "calendar-outline" : item.interaction === "pick-state" ? "list-outline" : "swap-horizontal-outline"} size={22} color={active ? colors.white : colors.ember} />
                 <Text style={[styles.gameChoiceTitle, active && styles.gameChoiceTitleActive]}>{item.title}</Text>
                 <Text style={[styles.gameChoiceConcept, active && styles.gameChoiceConceptActive]}>{item.concept}</Text>
               </Pressable>
@@ -1102,7 +1441,7 @@ function NativePlayground({
           })}
         </ScrollView>
       </View>
-      {playground?.interaction === "trace-tree" ? <NativeTreeTraceGame playground={playground} /> : playground?.interaction === "dp-memo" ? <NativeMemoGridGame playground={playground} /> : playground?.interaction === "dijkstra-frontier" ? <NativeDijkstraGame playground={playground} /> : playground?.interaction === "greedy-interval" ? <NativeGreedyIntervalGame playground={playground} /> : playground?.interaction === "union-find" ? <NativeUnionFindGame playground={playground} /> : playground?.interaction === "topo-peel" ? <NativeTopoPeelGame playground={playground} /> : <SortingGame playground={playground} />}
+      {playground?.interaction === "trace-tree" ? <NativeTreeTraceGame playground={playground} /> : playground?.interaction === "dp-memo" ? <NativeMemoGridGame playground={playground} /> : playground?.interaction === "dijkstra-frontier" ? <NativeDijkstraGame playground={playground} /> : playground?.interaction === "collapse-tree" ? <NativeCollapseTreeGame playground={playground} /> : playground?.interaction === "pick-state" ? <NativePickStateGame playground={playground} /> : playground?.interaction === "build-recurrence" ? <NativeRecurrenceBuilderGame playground={playground} /> : playground?.interaction === "greedy-interval" ? <NativeGreedyIntervalGame playground={playground} /> : playground?.interaction === "union-find" ? <NativeUnionFindGame playground={playground} /> : playground?.interaction === "topo-peel" ? <NativeTopoPeelGame playground={playground} /> : <SortingGame playground={playground} />}
     </>
   );
 }
@@ -1743,8 +2082,74 @@ function NativeSimulationBlock({ block }: { block: SimulationBlock }) {
   if (block.id === "tree-rotation-3d") {
     return <NativeTreeRotation block={block} />;
   }
+  if (block.id === "coin-change-stage") {
+    return <NativeCoinChangeStage block={block} />;
+  }
+  if (block.id === "edit-distance-stage") {
+    return <NativeEditDistanceStage block={block} />;
+  }
 
   return <NativeAnimatedStage block={block} />;
+}
+
+function NativeCoinChangeStage({ block }: { block: SimulationBlock }) {
+  const values = [0, 1, 2, 2, 1, 2, 2];
+  const [filled, setFilled] = useState(0);
+  const atEnd = filled === values.length;
+
+  return (
+    <View style={styles.microBlock}>
+      <Text style={styles.microKind}>DP table</Text>
+      <Text style={styles.microTitle}>{block.title}</Text>
+      <Text style={styles.mutedText}>Coins [1, 3, 4] · each cell stores the fewest coins for its amount.</Text>
+      <View accessible accessibilityRole="image" accessibilityLabel={`Coin change table filled through amount ${filled}`} style={styles.nativeGrid}>
+        {values.map((value, amount) => (
+          <View key={amount} style={[styles.gridCell, amount < filled && styles.gridCellFilled]}>
+            <Text style={[styles.gridCellText, amount < filled && styles.gridCellTextFilled]}>{amount}: {value}</Text>
+          </View>
+        ))}
+      </View>
+      <View style={styles.actionRow}>
+        <Pressable onPress={() => setFilled((current) => Math.min(current + 1, values.length))} disabled={atEnd} accessibilityRole="button" accessibilityLabel="Fill next amount" style={({ pressed }) => [styles.compactAction, atEnd && styles.playbackButtonDisabled, pressed && styles.pressed]}>
+          <Text style={styles.answerText}>Fill next amount</Text>
+        </Pressable>
+        <Pressable onPress={() => setFilled(0)} disabled={filled === 0} accessibilityRole="button" accessibilityLabel="Reset coin table" style={({ pressed }) => [styles.compactAction, filled === 0 && styles.playbackButtonDisabled, pressed && styles.pressed]}>
+          <Text style={styles.answerText}>Reset table</Text>
+        </Pressable>
+      </View>
+      {filled > 0 ? <Text style={styles.syncText}>Amount {filled - 1} reads only smaller solved amounts.</Text> : null}
+    </View>
+  );
+}
+
+function NativeEditDistanceStage({ block }: { block: SimulationBlock }) {
+  const values = [0, 1, 2, 3, 1, 0, 1, 2, 2, 1, 1, 2, 3, 2, 2, 1];
+  const [filled, setFilled] = useState(0);
+  const atEnd = filled === values.length;
+
+  return (
+    <View style={styles.microBlock}>
+      <Text style={styles.microKind}>Alignment grid</Text>
+      <Text style={styles.microTitle}>{block.title}</Text>
+      <Text style={styles.mutedText}>Transform CAT into CUT. Matches inherit the diagonal; mismatches pay one edit.</Text>
+      <View accessible accessibilityRole="image" accessibilityLabel={`Edit distance table filled through cell ${filled} of ${values.length}`} style={styles.nativeGrid}>
+        {values.map((value, index) => (
+          <View key={index} style={[styles.gridCell, index < filled && styles.gridCellFilled]}>
+            <Text style={[styles.gridCellText, index < filled && styles.gridCellTextFilled]}>{index < filled ? value : "?"}</Text>
+          </View>
+        ))}
+      </View>
+      <View style={styles.actionRow}>
+        <Pressable onPress={() => setFilled((current) => Math.min(current + 1, values.length))} disabled={atEnd} accessibilityRole="button" accessibilityLabel="Fill next edit cell" style={({ pressed }) => [styles.compactAction, atEnd && styles.playbackButtonDisabled, pressed && styles.pressed]}>
+          <Text style={styles.answerText}>Fill next cell</Text>
+        </Pressable>
+        <Pressable onPress={() => setFilled(0)} disabled={filled === 0} accessibilityRole="button" accessibilityLabel="Reset edit table" style={({ pressed }) => [styles.compactAction, filled === 0 && styles.playbackButtonDisabled, pressed && styles.pressed]}>
+          <Text style={styles.answerText}>Reset table</Text>
+        </Pressable>
+      </View>
+      {filled > 0 ? <Text style={styles.syncText}>Cell {filled} chooses the cheapest of replace, delete, and insert.</Text> : null}
+    </View>
+  );
 }
 
 function NativeTreeRotation({ block }: { block: SimulationBlock }) {
@@ -3563,6 +3968,29 @@ const styles = StyleSheet.create({
   dpCellOverlapping: {
     backgroundColor: colors.ember,
     borderColor: colors.emberDeep
+  },
+  treeWrapRow: {
+    alignItems: "center",
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 6,
+    justifyContent: "center"
+  },
+  gameOption: {
+    backgroundColor: colors.white,
+    borderColor: colors.ink,
+    borderRadius: 14,
+    borderWidth: 1,
+    minHeight: 48,
+    justifyContent: "center",
+    paddingHorizontal: 10,
+    paddingVertical: 6
+  },
+  gameOptionText: {
+    color: colors.ink,
+    fontSize: 12,
+    fontWeight: "800",
+    textAlign: "center"
   },
   hintButton: {
     backgroundColor: colors.violet,

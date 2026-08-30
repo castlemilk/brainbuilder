@@ -35,7 +35,7 @@ describe("Brainbuilder web app", () => {
     expect(screen.getByRole("heading", { name: /browse learning/i })).toBeInTheDocument();
 
     await user.type(screen.getByRole("searchbox", { name: /search all learning/i }), "tree");
-    expect(screen.getByText(/3 results for "tree"/i)).toBeInTheDocument();
+    expect(screen.getByText(/4 results for "tree"/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole("link", { name: /open data structures/i }));
     expect(window.location.pathname).toBe("/topics/data-structures");
@@ -78,7 +78,7 @@ describe("Brainbuilder web app", () => {
     expect(window.location.pathname).toBe("/courses/algorithms-data-structures");
     expect(screen.getByRole("heading", { level: 1, name: /algorithms & data structures/i })).toBeInTheDocument();
     expect(screen.getByText(/14 units/i)).toBeInTheDocument();
-    expect(screen.getByText(/45 micro lessons/i)).toBeInTheDocument();
+    expect(screen.getByText(/47 micro lessons/i)).toBeInTheDocument();
     expect(screen.getByText(/d3/i)).toBeInTheDocument();
     expect(screen.getByText(/three/i)).toBeInTheDocument();
     expect(screen.getByText(/skia/i)).toBeInTheDocument();
@@ -189,6 +189,37 @@ describe("Brainbuilder web app", () => {
     expect(firstBar).toHaveAttribute("aria-pressed", "true");
   });
 
+  it("teaches DP redundancy, state naming, and recurrence assembly in the web arcade", async () => {
+    const user = userEvent.setup();
+
+    window.history.pushState({}, "", "/play?lab=collapse-tree-lab");
+    const collapseView = render(<App />);
+    await user.click(screen.getByRole("button", { name: "Call fib(5)" }));
+    expect(screen.getByText(/wait for its own children/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Unlock the memo" }));
+    expect(screen.getByText(/Memo on/i)).toBeInTheDocument();
+    collapseView.unmount();
+
+    window.history.pushState({}, "", "/play?lab=state-key-lab");
+    const stateView = render(<App />);
+    await user.click(screen.getByRole("button", { name: "(remaining capacity)" }));
+    expect(screen.getAllByText(/Counterexample/i).length).toBeGreaterThan(0);
+    await user.click(screen.getByRole("button", { name: "(items considered so far, remaining capacity)" }));
+    stateView.unmount();
+
+    window.history.pushState({}, "", "/play?lab=recurrence-builder-lab");
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: "max( ... )" }));
+    await user.click(screen.getByRole("button", { name: "dp[i-1][w]" }));
+    await user.click(screen.getByRole("button", { name: "dp[i][w - wt]" }));
+    await user.click(screen.getByRole("button", { name: "+ val" }));
+    await user.click(screen.getByRole("button", { name: "Run recurrence" }));
+    expect(screen.getByText(/Suspicious slot: "Take term reads"/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "dp[i-1][w - wt]" }));
+    await user.click(screen.getByRole("button", { name: "Run recurrence" }));
+    expect(screen.getByText(/Every cell matches/i)).toBeInTheDocument();
+  });
+
   it("gives immediate quiz feedback without leaving the feed", async () => {
     const user = userEvent.setup();
     window.history.pushState({}, "", "/feed");
@@ -225,7 +256,7 @@ describe("Brainbuilder web app", () => {
 
     await user.type(screen.getByRole("searchbox", { name: /search all learning/i }), "tree");
 
-    expect(screen.getByText(/3 results for "tree"/i)).toBeInTheDocument();
+    expect(screen.getByText(/4 results for "tree"/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /open data structures/i })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /open algorithms 101/i })).not.toBeInTheDocument();
 
@@ -246,7 +277,7 @@ describe("Brainbuilder web app", () => {
 
     await user.click(screen.getByRole("button", { name: /algorithms topic/i }));
 
-    expect(await screen.findByText(/8 results for topics (space \+ algorithms|algorithms \+ space)/i)).toBeInTheDocument();
+    expect(await screen.findByText(/11 results for topics (space \+ algorithms|algorithms \+ space)/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /open algorithms 101/i })).toBeInTheDocument();
   });
 

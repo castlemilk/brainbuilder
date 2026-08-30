@@ -1708,6 +1708,12 @@ function SimulationBlockView({ block }: { block: SimulationBlock }) {
   if (block.id === "topo-peel-layers") {
     return <TopoPeelStage block={block} />;
   }
+  if (block.id === "coin-change-stage") {
+    return <CoinChangeStage block={block} />;
+  }
+  if (block.id === "edit-distance-stage") {
+    return <EditDistanceStage block={block} />;
+  }
 
   return <AnimatedLearningStage block={block} />;
 }
@@ -2052,6 +2058,105 @@ function TopoPeelStage({ block }: { block: SimulationBlock }) {
       );
     },
     visualLabel: "Topological in-degree peel walkthrough"
+  };
+  return <AdvancedTeachingStage block={block} spec={spec} />;
+}
+
+function CoinChangeStage({ block }: { block: SimulationBlock }) {
+  const coins = [1, 3, 4];
+  const minCoins = [0, 1, 2, 1, 1, 2, 2];
+  const spec: AdvancedStageSpec = {
+    id: block.id,
+    kicker: "Greedy to table",
+    tone: "ember",
+    invariant: "every amount reads only smaller amounts, so one pass answers them all",
+    steps: ["Greedy grabs 4", "Greedy finishes 4+1+1", "But 3+3 = 6", "Seed minCoins[0] = 0", "Fill amounts 1 to 6", "Answer: 2 coins"],
+    feedback: [
+      "Amount 6 with coins [1,3,4]. Greedy's rule: take the biggest coin that fits — that is 4.",
+      "The remainder is 2, and only 1s fit now: 4+1+1. Three coins, and greedy is locked in.",
+      "Meanwhile 3+3 makes 6 with two coins. Greedy never reconsiders its first grab — that is the failure DP fixes.",
+      "The table over amounts starts trivially: making 0 costs 0. Every other amount is unknown.",
+      "Each amount asks every fitting coin: 1 + minCoins[a - coin]. The row settles to [0,1,2,1,1,2,2].",
+      "minCoins[6] = 2 — the 3+3 solution the table found by considering every coin, not just the biggest."
+    ],
+    renderVisual: (step) => (
+      <g>
+        {coins.map((coin, index) => {
+          const greedyPick = step <= 1 && coin === 4;
+          const betterPick = step === 2 && coin === 3;
+          const active = greedyPick || betterPick;
+          return (
+            <g key={coin} transform={`translate(${86 + index * 84} 44)`} className={active ? "stage-node-active" : "stage-node-idle"} style={{ "--i": index } as CSSProperties}>
+              <circle data-active={active} r="24" fill={active ? "oklch(var(--ember))" : "oklch(98% 0.018 85)"} stroke="oklch(var(--ink))" strokeWidth="3" />
+              <text y="6" textAnchor="middle" fontSize="15" fontWeight="800" fill={active ? "white" : "oklch(var(--ink))"}>{coin}</text>
+              <text y="42" textAnchor="middle" fontSize="10" fontWeight="800" fill="oklch(var(--muted))">coin</text>
+            </g>
+          );
+        })}
+        {step >= 2 ? <text x="210" y="106" textAnchor="middle" fontSize="13" fontWeight="800" fill="oklch(var(--teal))">greedy: 3 coins vs 3+3: 2 coins</text> : step >= 1 ? <text x="210" y="106" textAnchor="middle" fontSize="13" fontWeight="800" fill="oklch(var(--ember))">greedy holds 4+1+1</text> : null}
+        {minCoins.map((value, amount) => {
+          const show = step >= 5 || (step >= 4 && amount <= 3);
+          return (
+            <g key={amount} transform={`translate(${44 + amount * 54} 176)`}>
+              <rect data-filled={show} x="-22" y="-18" width="44" height="36" rx="9" fill={show ? "oklch(var(--ember) / 0.7)" : "oklch(98% 0.018 85)"} stroke="oklch(var(--ink))" strokeWidth="2" />
+              <text y="5" textAnchor="middle" fontSize="13" fontWeight="800" fill={show ? "white" : "oklch(var(--ink))"}>{show ? value : "?"}</text>
+              <text y="34" textAnchor="middle" fontSize="10" fontWeight="800" fill="oklch(var(--muted))">a={amount}</text>
+            </g>
+          );
+        })}
+        <text x="210" y="146" textAnchor="middle" fontSize="12" fontWeight="800" fill="oklch(var(--muted))">minCoins[a] = 1 + best(a − coin)</text>
+      </g>
+    ),
+    visualLabel: "Coin change greedy failure and DP fill walkthrough"
+  };
+  return <AdvancedTeachingStage block={block} spec={spec} />;
+}
+
+function EditDistanceStage({ block }: { block: SimulationBlock }) {
+  const top = ["k", "i", "t", "t", "e", "n"];
+  const bottom = ["s", "i", "t", "t", "i", "n", "g"];
+  const ops = ["replace", "match", "match", "match", "replace", "match", "insert"];
+  const spec: AdvancedStageSpec = {
+    id: block.id,
+    kicker: "Alignment walk",
+    tone: "teal",
+    invariant: "matching characters lock for free; every mismatch pays exactly one edit",
+    steps: ["Align both words", "i, t, t, n lock free", "k vs s — replace (1)", "e vs i — replace (2)", "Insert g (3)", "Distance: 3"],
+    feedback: [
+      "kitten above, sitting below. Walk both words with one pointer each and settle every column.",
+      "The i, t, t, n columns agree character-for-character — each lock is free and inherits the shorter prefixes' cost.",
+      "k cannot become s by locking, so pay one replace and move both pointers past the column.",
+      "e versus i is the second disagreement: one more replace, both pointers advance.",
+      "The bottom word still has g with nothing above it — pay one insert and only the bottom pointer moves.",
+      "Two replaces plus one insert: kitten becomes sitting at distance 3, exactly what dp[6][7] reports."
+    ],
+    renderVisual: (step) => (
+      <g>
+        {top.map((letter, index) => {
+          const op = ops[index];
+          const settled = (op === "match" && step >= 2) || (op === "replace" && step >= 3 + (index >= 4 ? 1 : 0));
+          return (
+            <g key={`t-${index}`} transform={`translate(${64 + index * 50} 66)`}>
+              <rect data-settled={settled} x="-17" y="-18" width="34" height="36" rx="8" fill={settled ? (op === "match" ? "oklch(var(--teal) / 0.75)" : "oklch(var(--ember) / 0.7)") : "oklch(98% 0.018 85)"} stroke="oklch(var(--ink))" strokeWidth="2" />
+              <text y="6" textAnchor="middle" fontSize="14" fontWeight="800" fill={settled ? "white" : "oklch(var(--ink))"}>{letter}</text>
+              <path d="M0 20 V50" stroke={settled ? (op === "match" ? "oklch(var(--teal))" : "oklch(var(--ember))") : "oklch(var(--ink) / 0.2)"} strokeWidth="3" strokeDasharray={op === "replace" && settled ? "5 4" : undefined} />
+            </g>
+          );
+        })}
+        {bottom.map((letter, index) => {
+          const op = ops[index];
+          const settled = (op === "match" && step >= 2) || (op === "replace" && step >= 3 + (index >= 5 ? 1 : 0)) || (op === "insert" && step >= 5);
+          return (
+            <g key={`b-${index}`} transform={`translate(${64 + index * 50} 128)`}>
+              <rect data-settled={settled} x="-17" y="-18" width="34" height="36" rx="8" fill={settled ? (op === "match" ? "oklch(var(--teal) / 0.75)" : "oklch(var(--ember) / 0.7)") : "oklch(98% 0.018 85)"} stroke="oklch(var(--ink))" strokeWidth="2" />
+              <text y="6" textAnchor="middle" fontSize="14" fontWeight="800" fill={settled ? "white" : "oklch(var(--ink))"}>{letter}</text>
+            </g>
+          );
+        })}
+        {step >= 1 ? <text x="210" y="176" textAnchor="middle" fontSize="13" fontWeight="800" fill={step >= 5 ? "oklch(var(--teal))" : "oklch(var(--muted))"}>{step >= 5 ? "distance: 3 (2 replace + 1 insert)" : step >= 3 ? "paid edits so far: " + Math.min(Math.max(step - 2, 0), 3) : "paid edits: 0"}</text> : null}
+      </g>
+    ),
+    visualLabel: "Edit distance alignment walkthrough"
   };
   return <AdvancedTeachingStage block={block} spec={spec} />;
 }
@@ -3376,7 +3481,7 @@ function PlayPage({ home, labId, onNavigate }: { home: LearningHome; labId?: str
           ))}
         </nav>
       </header>
-      {playground?.interaction === "trace-tree" ? <TreeTraceGame playground={playground} /> : playground?.interaction === "fill-table" ? <FillTableGame playground={playground} /> : playground?.interaction === "dp-memo" ? <DPMemoGame playground={playground} /> : playground?.interaction === "dijkstra-frontier" ? <DijkstraFrontierGame playground={playground} /> : playground?.interaction === "greedy-interval" ? <GreedyIntervalGame playground={playground} /> : playground?.interaction === "union-find" ? <UnionFindGame playground={playground} /> : playground?.interaction === "topo-peel" ? <TopoPeelGame playground={playground} /> : <SortingGame playground={playground} />}
+      {playground?.interaction === "trace-tree" ? <TreeTraceGame playground={playground} /> : playground?.interaction === "fill-table" ? <FillTableGame playground={playground} /> : playground?.interaction === "dp-memo" ? <DPMemoGame playground={playground} /> : playground?.interaction === "dijkstra-frontier" ? <DijkstraFrontierGame playground={playground} /> : playground?.interaction === "collapse-tree" ? <CollapseTreeGame playground={playground} /> : playground?.interaction === "pick-state" ? <PickStateGame playground={playground} /> : playground?.interaction === "build-recurrence" ? <RecurrenceBuilderGame playground={playground} /> : playground?.interaction === "greedy-interval" ? <GreedyIntervalGame playground={playground} /> : playground?.interaction === "union-find" ? <UnionFindGame playground={playground} /> : playground?.interaction === "topo-peel" ? <TopoPeelGame playground={playground} /> : <SortingGame playground={playground} />}
     </section>
   );
 }
@@ -3789,6 +3894,344 @@ function DijkstraFrontierGame({ playground }: { playground: LearningHome["playgr
       </div>
       <p className={`mt-3 text-sm font-bold ${complete ? "text-teal" : "text-ember"}`} aria-live="polite">{feedback}</p>
       <p className="mt-1 text-sm font-bold text-muted">Settled: {settled.join(" -> ")}</p>
+    </section>
+  );
+}
+
+function CollapseTreeGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const rows = [
+    [{ id: "n0", value: 5 }],
+    [{ id: "n1", value: 4 }, { id: "n2", value: 3 }],
+    [{ id: "n3", value: 3 }, { id: "n4", value: 2 }, { id: "n5", value: 2 }, { id: "n6", value: 1 }],
+    [{ id: "n7", value: 2 }, { id: "n8", value: 1 }, { id: "n9", value: 1 }, { id: "n10", value: 0 }, { id: "n11", value: 1 }, { id: "n12", value: 0 }],
+    [{ id: "n13", value: 1 }, { id: "n14", value: 0 }]
+  ];
+  const parentOf: Record<string, string | undefined> = {
+    n1: "n0", n2: "n0",
+    n3: "n1", n4: "n1", n5: "n2", n6: "n2",
+    n7: "n3", n8: "n3", n9: "n4", n10: "n4", n11: "n5", n12: "n5",
+    n13: "n7", n14: "n7"
+  };
+  const childrenOf: Record<string, string[]> = {};
+  for (const [child, parent] of Object.entries(parentOf)) {
+    if (!parent) {
+      continue;
+    }
+    childrenOf[parent] = [...(childrenOf[parent] ?? []), child];
+  }
+  const fibValues: Record<number, number> = { 0: 0, 1: 1, 2: 1, 3: 2, 4: 3, 5: 5 };
+  const allNodes = rows.flat();
+  const [computed, setComputed] = useState<string[]>([]);
+  const [memoOn, setMemoOn] = useState(false);
+  const [memoValues, setMemoValues] = useState<number[]>([]);
+  const [computations, setComputations] = useState(0);
+  const [memoHits, setMemoHits] = useState(0);
+  const [feedback, setFeedback] = useState("Naive mode: every call computes from scratch. Solve leaves first — a call can only return when its children have.");
+  const complete = computed.includes("n0");
+
+  function computeNode(id: string, value: number) {
+    const nodesLikeMe = allNodes.filter((node) => node.value === value).map((node) => node.id);
+    setComputed((current) => [...new Set([...current, ...nodesLikeMe])]);
+    setMemoValues((current) => [...new Set([...current, value])]);
+  }
+
+  function chooseNode(id: string, value: number) {
+    if (computed.includes(id)) {
+      setFeedback(`fib(${value}) is already solved here.`);
+      return;
+    }
+    if (memoOn && memoValues.includes(value)) {
+      const twins = allNodes.filter((node) => node.value === value && !computed.includes(node.id));
+      setComputed((current) => [...current, ...twins.map((node) => node.id)]);
+      setMemoHits((current) => current + twins.length);
+      setFeedback(`Memo hit: fib(${value}) came back for free. ${twins.length} ${twins.length === 1 ? "call" : "calls"} skipped the tree entirely.`);
+      return;
+    }
+    const children = childrenOf[id] ?? [];
+    const blocked = children.filter((child) => !computed.includes(child));
+    if (blocked.length) {
+      setFeedback(`Not yet. fib(${value}) must wait for its own children — recursion computes depth-first.`);
+      return;
+    }
+    setComputations((current) => current + 1);
+    if (memoOn) {
+      computeNode(id, value);
+      setFeedback(`Computed fib(${value}) = ${fibValues[value]} once and stored it. Every other fib(${value}) in the tree is now free.`);
+    } else {
+      setComputed((current) => [...current, id]);
+      setFeedback(`Computed fib(${value}) = ${fibValues[value]} the hard way. Every other fib(${value}) occurrence still owes its own full computation.`);
+    }
+  }
+
+  return (
+    <section className="min-w-0 rounded-[26px] border-2 border-violet bg-paper/95 p-4 shadow-sketch md:p-5">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(260px,380px)_minmax(0,1fr)] xl:items-stretch">
+        <div className="grid min-w-0 content-between gap-4 rounded-[22px] border-2 border-ink bg-ink p-4 text-white">
+          <div>
+            <p className="text-sm font-bold uppercase text-teal">Dynamic programming</p>
+            <h2 className="mt-1 font-display text-3xl font-bold">{playground.title}</h2>
+            <p className="mt-2 text-sm leading-6 text-paper-deep">{playground.description}</p>
+          </div>
+          <div className="grid gap-2 text-sm font-bold">
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Solved calls</span><span>{computed.length}/{allNodes.length}</span></div>
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Full computations</span><span>{computations}</span></div>
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Memo hits</span><span>{memoHits}</span></div>
+            <div className="rounded-2xl border-2 border-teal bg-teal px-3 py-2 text-ink">+{playground.xpReward} XP on completion</div>
+          </div>
+          <button
+            type="button"
+            aria-pressed={memoOn}
+            onClick={() => {
+              setMemoOn((current) => !current);
+              setFeedback(memoOn ? "Memo off — back to naive calls." : "Memo on. The first solve of any value stores it; repeats become free lookups.");
+            }}
+            className={`min-h-12 rounded-full border-2 border-ink px-4 py-2 text-sm font-bold ${memoOn ? "bg-teal text-ink" : "bg-white/10 text-white"}`}
+          >
+            {memoOn ? "Memo unlocked" : "Unlock the memo"}
+          </button>
+        </div>
+        <div className="grid min-h-[300px] min-w-0 content-center gap-3 rounded-[22px] border-2 border-ink bg-paper-deep p-4">
+          {rows.map((row, rowIndex) => (
+            <div key={rowIndex} className="flex flex-wrap justify-center gap-2" aria-label={`Recursion depth ${rowIndex}`}>
+              {row.map((node) => {
+                const done = computed.includes(node.id);
+                const isMemo = memoValues.includes(node.value);
+                const children = childrenOf[node.id] ?? [];
+                const ready = memoOn && isMemo || children.every((child) => computed.includes(child));
+                return (
+                  <button key={node.id} type="button" aria-label={`Call fib(${node.value})`} aria-pressed={done} onClick={() => chooseNode(node.id, node.value)} className={`grid min-h-16 w-16 place-items-center rounded-2xl border-2 border-ink text-center transition-transform hover:-translate-y-1 ${done ? "border-teal bg-teal text-white" : ready ? "border-ink bg-sun/70" : "border-ink/40 bg-ink/10 text-muted"}`}>
+                    <span className="text-xs font-black">fib({node.value})</span>
+                    <span className="font-display text-xl font-bold">{done ? fibValues[node.value] : "?"}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+          <p className="text-center text-sm font-bold text-muted">Naive fib(5) makes 15 calls for 6 distinct questions.</p>
+        </div>
+      </div>
+      <p className={`mt-3 text-sm font-bold ${complete ? "text-teal" : "text-ember"}`} aria-live="polite">{complete ? `Root solved. ${computations} full computation${computations === 1 ? "" : "s"} + ${memoHits} memo hit${memoHits === 1 ? "" : "s"}${computations + memoHits < 15 ? " — the memo just paid for itself." : ""}` : feedback}</p>
+    </section>
+  );
+}
+
+function PickStateGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const rounds = [
+    {
+      scenario: "Pack items into a bag of capacity W, maximizing value. What state identifies one subproblem?",
+      options: [
+        { id: "items-capacity", label: "(items considered so far, remaining capacity)", correct: true, note: "Right. Two dimensions capture both decisions: which items remain eligible and how much room is left." },
+        { id: "capacity-only", label: "(remaining capacity)", correct: false, note: "Two prefixes with the same remaining capacity can hold different achievable values — state (2, cap=3) and state (4, cap=3) differ." },
+        { id: "value-only", label: "(value accumulated so far)", correct: false, note: "Same value, different remaining capacity: 6 units of value in a nearly-full bag and in an empty bag leave very different futures." }
+      ]
+    },
+    {
+      scenario: "Longest common subsequence of two strings A and B. What state identifies one subproblem?",
+      options: [
+        { id: "two-prefixes", label: "(prefix length i of A, prefix length j of B)", correct: true, note: "Right. Both walk positions matter: the answer for (i, j) reads diagonal, up, and left neighbors." },
+        { id: "one-prefix", label: "(prefix length i of A only)", correct: false, note: "LCS(A[:3], B[:2]) and LCS(A[:3], B[:9]) share i but have different answers — B's position must be in the key." },
+        { id: "matched-count", label: "(characters matched so far)", correct: false, note: "The count forgets where the matches ended; future matches depend on positions, not on the running total." }
+      ]
+    },
+    {
+      scenario: "Longest strictly increasing run ending anywhere in an array. What state identifies one subproblem?",
+      options: [
+        { id: "ending-index", label: "(index i, meaning: best run that ends at i)", correct: true, note: "Right. The run's endpoint pins down which earlier endpoints can extend it — position is the whole state." },
+        { id: "length-so-far", label: "(run length so far)", correct: false, note: "A length-3 run ending at 50 and one ending at 9 extend differently — the same length, different futures." },
+        { id: "array-sum", label: "(sum of the run so far)", correct: false, note: "Sums say nothing about which values may follow; a bigger sum can block more extensions than a smaller one." }
+      ]
+    }
+  ];
+  const [round, setRound] = useState(0);
+  const [mistakes, setMistakes] = useState(0);
+  const [feedback, setFeedback] = useState("Read the scenario, then pick the key that fully identifies the subproblem.");
+  const complete = round >= rounds.length;
+  const current = rounds[Math.min(round, rounds.length - 1)];
+
+  function chooseOption(optionId: string) {
+    const option = current.options.find((item) => item.id === optionId);
+    if (!option) {
+      return;
+    }
+    if (option.correct) {
+      const next = round + 1;
+      setRound(next);
+      setFeedback(next >= rounds.length ? "State named three times. Naming the state is half of every DP you will write." : option.note);
+    } else {
+      setMistakes((value) => value + 1);
+      setFeedback(`Counterexample: ${option.note}`);
+    }
+  }
+
+  return (
+    <section className="min-w-0 rounded-[26px] border-2 border-violet bg-paper/95 p-4 shadow-sketch md:p-5">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(260px,380px)_minmax(0,1fr)] xl:items-stretch">
+        <div className="grid min-w-0 content-between gap-4 rounded-[22px] border-2 border-ink bg-ink p-4 text-white">
+          <div>
+            <p className="text-sm font-bold uppercase text-teal">Dynamic programming</p>
+            <h2 className="mt-1 font-display text-3xl font-bold">{playground.title}</h2>
+            <p className="mt-2 text-sm leading-6 text-paper-deep">{playground.description}</p>
+          </div>
+          <div className="grid gap-2 text-sm font-bold">
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Round</span><span>{Math.min(round + 1, rounds.length)}/{rounds.length}</span></div>
+            <div className="flex justify-between rounded-2xl border border-white/20 bg-white/10 px-3 py-2"><span>Missteps</span><span>{mistakes}</span></div>
+            <div className="rounded-2xl border-2 border-teal bg-teal px-3 py-2 text-ink">+{playground.xpReward} XP on completion</div>
+          </div>
+        </div>
+        <div className="grid min-h-[260px] min-w-0 content-center gap-3 rounded-[22px] border-2 border-ink bg-paper-deep p-4">
+          {complete ? (
+            <p className="text-center text-lg font-bold text-teal">All three states named. The memo key is the subproblem.</p>
+          ) : (
+            <>
+              <p className="text-base font-bold text-ink">{current.scenario}</p>
+              <div className="grid gap-2" aria-label={`State choice round ${round + 1}`}>
+                {current.options.map((option) => (
+                  <button key={option.id} type="button" onClick={() => chooseOption(option.id)} className="min-h-14 rounded-2xl border-2 border-ink bg-white px-4 py-2 text-left text-sm font-bold transition-transform hover:-translate-y-0.5">
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+      <p className={`mt-3 text-sm font-bold ${complete ? "text-teal" : "text-ember"}`} aria-live="polite">{feedback}</p>
+    </section>
+  );
+}
+
+function RecurrenceBuilderGame({ playground }: { playground: LearningHome["playgrounds"][number] }) {
+  const slots = [
+    {
+      id: "combine",
+      label: "Combine skip and take with",
+      choices: [
+        { id: "max", label: "max( ... )" },
+        { id: "min", label: "min( ... )" }
+      ],
+      correct: "max",
+      why: "Knapsack maximizes value, so every cell keeps the better of skipping and taking."
+    },
+    {
+      id: "skip",
+      label: "Skip term (ignore item i)",
+      choices: [
+        { id: "up", label: "dp[i-1][w]" },
+        { id: "left", label: "dp[i][w-1]" }
+      ],
+      correct: "up",
+      why: "Skipping item i leaves the same capacity with one fewer item — the row above, same column."
+    },
+    {
+      id: "take",
+      label: "Take term reads",
+      choices: [
+        { id: "up-shift", label: "dp[i-1][w - wt]" },
+        { id: "same-row", label: "dp[i][w - wt]" }
+      ],
+      correct: "up-shift",
+      why: "Taking consumes wt of capacity and removes item i from consideration — the row above, w - wt over."
+    },
+    {
+      id: "add",
+      label: "Taking adds",
+      choices: [
+        { id: "val", label: "+ val" },
+        { id: "mul-val", label: "* val" },
+        { id: "wt", label: "+ wt" }
+      ],
+      correct: "val",
+      why: "The loot is the item's value; weight is the price paid in capacity, not a reward."
+    }
+  ];
+  const referenceRow = [0, 0, 3, 4, 4, 7, 7];
+  const [picks, setPicks] = useState<Record<string, string>>({});
+  const [ran, setRan] = useState(false);
+  const [feedback, setFeedback] = useState("Assemble the 0/1 knapsack recurrence, then run it on two items at capacity 6.");
+  const dp1 = [0, 0, 3, 3, 3, 3, 3];
+  const wt = 3;
+  const val = 4;
+  const allPicked = slots.every((slot) => picks[slot.id]);
+  const computedRow: number[] = [];
+  for (let w = 0; w < 7; w += 1) {
+    const skip = picks.skip === "left" ? (w > 0 ? computedRow[w - 1] : 0) : dp1[w];
+    const takeBase = w - wt >= 0 ? (picks.take === "same-row" ? computedRow[w - wt] : dp1[w - wt]) : 0;
+    const takeRaw = picks.add === "mul-val" ? takeBase * val : picks.add === "wt" ? takeBase + wt : takeBase + val;
+    const take = wt <= w ? takeRaw : -Infinity;
+    computedRow.push(picks.combine === "min" ? Math.min(skip, take === -Infinity ? Infinity : take) : Math.max(skip, take));
+  }
+  const correct = allPicked && slots.every((slot) => picks[slot.id] === slot.correct);
+
+  function runRecurrence() {
+    setRan(true);
+    if (correct) {
+      setFeedback("Every cell matches. dp[2][6] = 7 — the second item is taken once, while the first row supplies the remaining value.");
+    } else {
+      const wrongSlots = slots.filter((slot) => picks[slot.id] !== slot.correct);
+      setFeedback(`Mismatches below. Suspicious slot: "${wrongSlots[0]?.label}" — ${wrongSlots[0] ? slots.find((slot) => slot.id === wrongSlots[0].id)?.why : ""}`);
+    }
+  }
+
+  return (
+    <section className="min-w-0 rounded-[26px] border-2 border-violet bg-paper/95 p-4 shadow-sketch md:p-5">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(260px,380px)_minmax(0,1fr)] xl:items-stretch">
+        <div className="grid min-w-0 content-between gap-4 rounded-[22px] border-2 border-ink bg-ink p-4 text-white">
+          <div>
+            <p className="text-sm font-bold uppercase text-teal">Dynamic programming</p>
+            <h2 className="mt-1 font-display text-3xl font-bold">{playground.title}</h2>
+            <p className="mt-2 text-sm leading-6 text-paper-deep">{playground.description}</p>
+          </div>
+          <div className="grid gap-2 text-sm font-bold">
+            <div className="rounded-2xl border border-white/20 bg-white/10 px-3 py-2">Items: (wt 2, val 3), (wt 3, val 4) · capacity 6</div>
+            <div className="rounded-2xl border-2 border-teal bg-teal px-3 py-2 text-ink">+{playground.xpReward} XP on completion</div>
+          </div>
+        </div>
+        <div className="grid min-w-0 content-start gap-3 rounded-[22px] border-2 border-ink bg-paper-deep p-4">
+          {slots.map((slot) => (
+            <div key={slot.id} className="grid gap-2">
+              <p className="text-sm font-bold text-ink">{slot.label}</p>
+              <div className="flex flex-wrap gap-2" aria-label={slot.label}>
+                {slot.choices.map((choice) => {
+                  const picked = picks[slot.id] === choice.id;
+                  const showWrong = ran && picked && choice.id !== slot.correct;
+                  return (
+                    <button
+                      key={choice.id}
+                      type="button"
+                      aria-pressed={picked}
+                      onClick={() => {
+                        setRan(false);
+                        setPicks((current) => ({ ...current, [slot.id]: choice.id }));
+                      }}
+                      className={`min-h-12 rounded-2xl border-2 border-ink px-4 py-2 font-mono text-sm font-bold transition-transform hover:-translate-y-0.5 ${showWrong ? "bg-ember text-white" : picked ? "bg-sun/80" : "bg-white"}`}
+                    >
+                      {choice.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+          <div className="flex flex-wrap items-center gap-3">
+            <button type="button" onClick={runRecurrence} disabled={!allPicked} className="min-h-12 rounded-full border-2 border-ink bg-ember px-5 text-sm font-bold text-white disabled:opacity-45">
+              Run recurrence
+            </button>
+            <span className="font-mono text-xs font-bold text-muted">dp[2][w] for w = 0..6</span>
+            <div className="flex gap-1" aria-label="Computed table row">
+              {computedRow.map((cell, index) => {
+                const mismatch = ran && cell !== referenceRow[index];
+                return (
+                  <span key={index} className={`grid size-10 place-items-center rounded-xl border-2 border-ink font-mono text-sm font-bold ${mismatch ? "bg-ember text-white" : ran ? "bg-teal text-white" : "bg-white"}`}>
+                    {ran && allPicked ? cell : "?"}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+          {correct && ran ? <p className="text-sm font-bold text-teal">dp[2] = [0, 0, 3, 4, 4, 7, 7] — matches the reference row.</p> : null}
+        </div>
+      </div>
+      <p className={`mt-3 text-sm font-bold ${correct && ran ? "text-teal" : "text-ember"}`} aria-live="polite">{feedback}</p>
     </section>
   );
 }

@@ -1064,6 +1064,22 @@ const lessonGuideOverrides: Record<string, Partial<LessonLearningGuide>> = {
     practicePrompt: "Fill one row by hand, saying match-vs-mismatch at each cell before looking at the rule.",
     explainBack: "Explain both recurrence branches and how backtracking recovers the actual subsequence."
   },
+  "coin-change": {
+    why: "Coin change is the most concrete DP intro: coins you can hold, and a greedy strategy that visibly fails.",
+    mentalModel: "One row over amounts: minCoins[a] is the cheapest way to make exactly a, and each cell asks every coin what it would cost.",
+    workedExample: "Coins [1,3,4], amount 6: greedy grabs 4 and limps home with 4+1+1; the table reads min(1+min[5], 1+min[3], 1+min[2]) = 2 via 3+3.",
+    commonTrap: "Filling the table right-to-left or by coin instead of by amount — every amount must read only smaller amounts.",
+    practicePrompt: "Before each cell, name the smaller amounts it reads and which coin each reading represents.",
+    explainBack: "Explain why the state is the amount alone and where greedy's commitment goes wrong."
+  },
+  "edit-distance": {
+    why: "Edit distance is the DP behind spell-check and diff — two prefixes, three operations, one cost each.",
+    mentalModel: "dp[i][j] is the distance between two prefixes; matches lock for free and mismatches pay one edit to shrink the problem.",
+    workedExample: "kitten → sitting: i, t, t, n lock for free; k→s and e→i replace (2 paid); one inserted g (3 paid).",
+    commonTrap: "Paying for matching characters or reading from the wrong neighbor — the diagonal is replace, up is delete from A, left is insert.",
+    practicePrompt: "Walk one alignment by hand, naming free locks versus paid edits before consulting the table.",
+    explainBack: "Explain what each of the three neighbors means as a physical edit."
+  },
   "challenge-two-sum": {
     why: "Two Sum is the classic space-buys-time trade: a hash map turns pair search from O(n²) into one pass.",
     mentalModel: "For each value, the question 'have I seen target − value?' is a map lookup, not a rescan.",

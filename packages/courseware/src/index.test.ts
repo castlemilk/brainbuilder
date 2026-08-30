@@ -68,7 +68,9 @@ describe("courseware framework", () => {
       "greedy-intervals-rail",
       "backtrack-decision-tree",
       "union-find-merge",
-      "topo-peel-layers"
+      "topo-peel-layers",
+      "coin-change-stage",
+      "edit-distance-stage"
     ]));
   });
 
@@ -76,7 +78,7 @@ describe("courseware framework", () => {
     const course = buildAlgorithmsDataStructuresCourse();
     const lessons = course.units.flatMap((unit) => unit.lessons);
 
-    for (const lessonId of ["greedy-intervals", "backtracking-prune", "union-find-components", "topological-order"]) {
+    for (const lessonId of ["greedy-intervals", "backtracking-prune", "union-find-components", "topological-order", "coin-change", "edit-distance"]) {
       const lesson = findLesson(course, lessonId);
       expect(lesson, `${lessonId} exists`).toBeTruthy();
       const lab = lesson?.blocks.find((block): block is Extract<CourseBlock, { kind: "lab" }> => block.kind === "lab");
@@ -113,7 +115,9 @@ describe("courseware framework", () => {
       "topological-order-lab",
       "dijkstra-lab",
       "bst-insert-lab",
-      "dp-knapsack-lab"
+      "dp-knapsack-lab",
+      "coin-change-lab",
+      "edit-distance-lab"
     ]));
     for (const lab of codingLabs) {
       expect(lab.hints?.length, `${lab.id} carries at least three hints`).toBeGreaterThanOrEqual(3);

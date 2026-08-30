@@ -34,6 +34,15 @@ func TestServiceLearningHomeIncludesCoreSurfaces(t *testing.T) {
 	if !home.HasPlayground("dynamic programming", "dp-memo") {
 		t.Fatalf("expected dynamic programming memo playground")
 	}
+	if !home.HasPlayground("dynamic programming", "collapse-tree") {
+		t.Fatalf("expected collapse-tree playground")
+	}
+	if !home.HasPlayground("dynamic programming", "pick-state") {
+		t.Fatalf("expected pick-state playground")
+	}
+	if !home.HasPlayground("dynamic programming", "build-recurrence") {
+		t.Fatalf("expected build-recurrence playground")
+	}
 	if !home.HasPlayground("graph algorithms", "dijkstra-frontier") {
 		t.Fatalf("expected Dijkstra frontier playground")
 	}

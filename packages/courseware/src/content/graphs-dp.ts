@@ -383,5 +383,183 @@ function dfs(graph: Map<string, string[]>, start: string): string[] {
         "How would you recover the actual common subsequence from the table?"
       )
     ]
+  ),
+  lesson(
+    "coin-change",
+    "DP: Coin Change",
+    "Feel why greedy coin-picking fails, then fill a one-row table that answers every amount at once.",
+    [
+      "Show a counterexample to greedy coin selection",
+      "State the min-coins recurrence"
+    ],
+    [
+      text("coin-change-read", "What it does", [
+        "Coin change asks for the fewest coins that sum to an amount.",
+        "Greedy — always take the biggest coin that fits — fails on real coin systems: for coins [1,3,4] and amount 6, greedy commits to 4+1+1 (three coins) while 3+3 needs only two.",
+        "The DP state is just the amount: minCoins[a] is the fewest coins making exactly a.",
+        "Each amount tries every coin: minCoins[a] = 1 + min(minCoins[a - coin]) over coins that fit, with minCoins[0] = 0."
+      ]),
+      simulation("coin-change-stage", "Greedy failure to DP fill", "svg", "coin-change", ["step", "play", "reset"], "Every amount reads only smaller amounts, so one left-to-right pass answers all of them."),
+      audio("coin-change-audio", "Coin change audio", "Coin change is the friendliest door into dynamic programming. Try greedy first: biggest coin that fits, repeat. Then watch it lose on coins one, three, four making six — four plus one plus one is three coins, but three plus three is two. The fix is a table over amounts: each cell asks every coin what it would cost if spent here, and keeps the cheapest.", 61),
+      codeTrace(
+        "coin-change-trace",
+        "Min-coins DP",
+        `function coinChangeMin(coins: number[], amount: number): number {
+  const dp: number[] = Array(amount + 1).fill(Infinity);
+  dp[0] = 0;
+  for (let a = 1; a <= amount; a++) {
+    for (const coin of coins) {
+      if (coin <= a && dp[a - coin] + 1 < dp[a]) dp[a] = dp[a - coin] + 1;
+    }
+  }
+  return dp[amount] === Infinity ? -1 : dp[amount];
+}`,
+        [
+          "Unreachable amounts start at Infinity; making 0 costs nothing",
+          "For each amount, try every coin that fits",
+          "Spending a coin costs one plus the best answer for the remainder",
+          "Keep the cheapest option across all coins",
+          "Infinity surviving to the end means the amount cannot be made"
+        ]
+      ),
+      quiz(
+        "coin-change-check",
+        "Why does greedy fail on coins [1,3,4] at amount 6?",
+        "opt-commit",
+        undefined,
+        {
+          options: [
+            { id: "opt-commit", label: "Taking 4 commits to a remainder where only 1s fit, missing 3+3" },
+            { id: "opt-order", label: "The coins must be sorted before greedy can work" },
+            { id: "opt-even", label: "Six is even, and even amounts always break greedy" }
+          ],
+          feedback: "Right. Greedy never reconsiders its first grab; the local best 4 forces three coins when two suffice.",
+          incorrectFeedback: "Not yet. Trace greedy's very first move — what remainder does committing to coin 4 leave, and what is the best that remainder allows?",
+          optionFeedback: {
+            "opt-order": "Sorting changes nothing: 4 still gets taken first and the same remainder appears.",
+            "opt-even": "Evenness is a coincidence here; try amount 5 (4+1 vs 3+1+1... both work) — the failure is about the committed remainder, not parity."
+          }
+        }
+      ),
+      lab(
+        "coin-change-lab",
+        "Make the amount with fewest coins",
+        "anime",
+        "coding-lab",
+        "Implement coinChangeMin(coins, amount) so it returns the fewest coins summing exactly to amount, or -1 when impossible.",
+        "Returns 2 for [1,3,4] making 6 and -1 when no combination fits.",
+        22,
+        `function coinChangeMin(coins, amount) {
+  // dp[a] = fewest coins making exactly a.
+  // Try every coin at every amount; impossible stays Infinity.
+  return 0;
+}`,
+        [
+          { args: [[1, 3, 4], 6], expected: 2 },
+          { args: [[2], 3], expected: -1 },
+          { args: [[1, 5, 10], 18], expected: 5 }
+        ],
+        [
+          "Seed dp[0] = 0 and fill the rest with Infinity so impossible amounts stay marked.",
+          "For each amount, each fitting coin offers dp[a - coin] + 1 — keep the minimum.",
+          "Translate a surviving Infinity into -1 at the end."
+        ]
+      ),
+      reflection(
+        "coin-change-reflection",
+        "Which property of a coin system makes greedy safe (think: standard currencies), and why does [1,3,4] lack it?"
+      )
+    ]
+  ),
+  lesson(
+    "edit-distance",
+    "DP: Edit Distance",
+    "Line two words up pointer-to-pointer and pay one unit per mismatch you cannot talk your way past.",
+    [
+      "Explain the three edit operations and their costs",
+      "State the recurrence for match versus mismatch"
+    ],
+    [
+      text("edit-distance-read", "What it does", [
+        "Edit distance counts the single-character edits — insert, delete, replace — that turn one word into another.",
+        "The state is a pair of prefixes: dp[i][j] is the distance between the first i characters of A and the first j characters of B.",
+        "When the current characters match, they lock together for free: dp[i][j] = dp[i-1][j-1].",
+        "On a mismatch you pay one edit and take the best of three smaller problems: replace (diagonal), delete from A (up), insert into A (left)."
+      ]),
+      simulation("edit-distance-stage", "Alignment walkthrough", "svg", "edit-distance", ["step", "play", "reset"], "Matching characters lock for free; every mismatch pays exactly one edit."),
+      audio("edit-distance-audio", "Edit distance audio", "Edit distance is spell-check's inner logic. Line the words up and walk them together. When characters agree, they lock for free and the cost is whatever the shorter prefixes cost. When they disagree, you pay one edit — replace, delete, or insert — and continue on the best smaller pair. Kitten becomes sitting in three paid moves.", 60),
+      codeTrace(
+        "edit-distance-trace",
+        "Levenshtein DP",
+        `function editDistance(a: string, b: string): number {
+  const m = a.length;
+  const n = b.length;
+  const dp: number[][] = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      if (a[i - 1] === b[j - 1]) dp[i][j] = dp[i - 1][j - 1];
+      else dp[i][j] = 1 + Math.min(dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1]);
+    }
+  }
+  return dp[m][n];
+}`,
+        [
+          "Turning a prefix into nothing costs its length (deletions)",
+          "Building from nothing costs the other length (insertions)",
+          "Matching characters inherit the diagonal unchanged",
+          "Mismatches pay one plus the best of replace, delete, insert",
+          "The final cell is the full-word distance"
+        ]
+      ),
+      quiz(
+        "edit-distance-check",
+        "When characters match at i and j, why does dp[i][j] copy the diagonal?",
+        "opt-lock",
+        undefined,
+        {
+          options: [
+            { id: "opt-lock", label: "The locked pair adds no cost, so the prefixes' cost already stands" },
+            { id: "opt-cheap", label: "Matching is cheaper than one, so it saves a fraction of an edit" },
+            { id: "opt-reset", label: "A match resets the distance to zero for the whole words" }
+          ],
+          feedback: "Right. A matching pair never needs an edit, so the answer for the longer prefixes equals the answer for both shorter ones.",
+          incorrectFeedback: "Not yet. Ask what the matching pair itself contributes in cost — and what problem remains once the pair is set aside.",
+          optionFeedback: {
+            "opt-cheap": "Edits cost whole units; a match costs zero, and zero plus the diagonal is just the diagonal.",
+            "opt-reset": "Only these two characters lock; the rest of the words keep whatever distance they already had."
+          }
+        }
+      ),
+      lab(
+        "edit-distance-lab",
+        "Count the edits between two words",
+        "anime",
+        "coding-lab",
+        "Implement editDistance(a, b) so it returns the fewest insert, delete, or replace operations turning a into b.",
+        "Returns 3 for kitten to sitting and 3 for horse to ros.",
+        24,
+        `function editDistance(a, b) {
+  // dp[i][j] = distance between the first i chars of a and first j of b.
+  // Matches copy the diagonal; mismatches pay one plus the best neighbor.
+  return 0;
+}`,
+        [
+          { args: ["kitten", "sitting"], expected: 3 },
+          { args: ["horse", "ros"], expected: 3 },
+          { args: ["", "abc"], expected: 3 }
+        ],
+        [
+          "Seed the borders: turning i characters into nothing costs i, and nothing into j costs j.",
+          "On a match, copy dp[i-1][j-1]; never pay for agreeing characters.",
+          "On a mismatch, pay 1 plus the minimum of diagonal, up, and left."
+        ]
+      ),
+      reflection(
+        "edit-distance-reflection",
+        "How would you change the recurrence if replacement cost 2 instead of 1, and which real edit would that model?"
+      )
+    ]
   )
 ];
