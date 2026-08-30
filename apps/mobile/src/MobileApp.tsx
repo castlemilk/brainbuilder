@@ -1446,6 +1446,7 @@ function NativePlayground({
             );
           })}
         </ScrollView>
+        <Text style={styles.gamePickerHint}>Swipe right for more labs.</Text>
       </View>
       {playground?.interaction === "trace-tree" ? <NativeTreeTraceGame playground={playground} /> : playground?.interaction === "dp-memo" ? <NativeMemoGridGame playground={playground} /> : playground?.interaction === "dijkstra-frontier" ? <NativeDijkstraGame playground={playground} /> : playground?.interaction === "collapse-tree" ? <NativeCollapseTreeGame playground={playground} /> : playground?.interaction === "pick-state" ? <NativePickStateGame playground={playground} /> : playground?.interaction === "build-recurrence" ? <NativeRecurrenceBuilderGame playground={playground} /> : playground?.interaction === "greedy-interval" ? <NativeGreedyIntervalGame playground={playground} /> : playground?.interaction === "union-find" ? <NativeUnionFindGame playground={playground} /> : playground?.interaction === "topo-peel" ? <NativeTopoPeelGame playground={playground} /> : <SortingGame playground={playground} />}
     </>
@@ -3225,6 +3226,11 @@ const styles = StyleSheet.create({
   gamePicker: {
     gap: 10,
     paddingRight: 8
+  },
+  gamePickerHint: {
+    color: colors.muted,
+    fontSize: 12,
+    fontWeight: "700"
   },
   gameChoice: {
     backgroundColor: colors.surface,

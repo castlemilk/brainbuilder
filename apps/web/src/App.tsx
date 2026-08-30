@@ -3480,6 +3480,7 @@ function PlayPage({ home, labId, onNavigate }: { home: LearningHome; labId?: str
             </RouteLink>
           ))}
         </nav>
+        <p className="text-xs font-bold text-muted">More labs continue to the right.</p>
       </header>
       {playground?.interaction === "trace-tree" ? <TreeTraceGame playground={playground} /> : playground?.interaction === "fill-table" ? <FillTableGame playground={playground} /> : playground?.interaction === "dp-memo" ? <DPMemoGame playground={playground} /> : playground?.interaction === "dijkstra-frontier" ? <DijkstraFrontierGame playground={playground} /> : playground?.interaction === "collapse-tree" ? <CollapseTreeGame playground={playground} /> : playground?.interaction === "pick-state" ? <PickStateGame playground={playground} /> : playground?.interaction === "build-recurrence" ? <RecurrenceBuilderGame playground={playground} /> : playground?.interaction === "greedy-interval" ? <GreedyIntervalGame playground={playground} /> : playground?.interaction === "union-find" ? <UnionFindGame playground={playground} /> : playground?.interaction === "topo-peel" ? <TopoPeelGame playground={playground} /> : <SortingGame playground={playground} />}
     </section>
