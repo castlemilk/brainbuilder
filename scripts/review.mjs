@@ -1,0 +1,160 @@
+import { chromium } from "@playwright/test";
+import { spawn } from "node:child_process";
+import { mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildLearningHome } from "@brainbuilder/learning-model";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const outDir = resolve(root, "artifacts/review");
+const baseURL = "http://127.0.0.1:5173";
+const report = [];
+const consoleErrors = [];
+const overflowScreens = [];
+
+mkdirSync(outDir, { recursive: true });
+
+function start() {
+  return new Promise((resolveReady) => {
+    const children = [];
+    const launch = (cmd, args, ready) => {
+      const child = spawn(cmd, args, { cwd: root, stdio: ["ignore", "pipe", "pipe"] });
+      children.push(child);
+      globalThis.__servers.push(child);
+      let log = "";
+      child.stdout.on("data", (d) => {
+        log += d;
+        if (ready(log)) {
+          resolveReady(children);
+        }
+      });
+      child.stderr.on("data", () => undefined);
+      child.on("exit", (code) => {
+        if (code !== 0 && !log.includes("waiting")) {
+          console.error(`server exited: ${cmd} ${code}`);
+        }
+      });
+    };
+    launch("task", ["dev:backend:e2e"], (log) => log.includes("listening on 127.0.0.1:8091"));
+    launch("task", ["dev:web:e2e"], (log) => log.includes("Local:") || log.includes("ready in"));
+  });
+}
+
+const home = buildLearningHome("reviewer");
+globalThis.__servers = [];
+const lessonIds = [
+  "binary-search-invariants",
+  "coin-change",
+  "edit-distance",
+  "dp-table-fill",
+  "dp-knapsack",
+  "quick-sort",
+  "linked-list-pointers",
+  "bst-insert",
+  "dijkstra",
+  "capstone-arcade"
+];
+const playgroundIds = home.playgrounds.map((p) => p.id);
+
+const tour = [
+  { name: "home", path: "/" },
+  { name: "browse", path: "/browse" },
+  { name: "search-tree", path: "/browse?q=tree" },
+  { name: "course", path: "/courses/algorithms-data-structures" },
+  ...lessonIds.map((id) => ({ name: `lesson-${id}`, path: `/courses/algorithms-data-structures/lessons/${id}` })),
+  { name: "play-arcade", path: "/play" },
+  ...playgroundIds.map((id) => ({ name: `play-${id}`, path: `/play?lab=${id}` })),
+  { name: "feed", path: "/feed" },
+  { name: "library", path: "/library" },
+  { name: "progress", path: "/progress" }
+];
+
+async function capture(page, step) {
+  await page.goto(`${baseURL}${step.path}`, { waitUntil: "domcontentloaded", timeout: 20000 });
+  await page.waitForTimeout(700);
+  const slug = step.name.replace(/[^a-z0-9-]/gi, "_").toLowerCase();
+  const shot = resolve(outDir, `${slug}.png`);
+  await page.screenshot({ path: shot, fullPage: false });
+
+  const snapshot = await page.locator("body").ariaSnapshot();
+  const headings = await page.locator("h1, h2, h3").evaluateAll((nodes) =>
+    nodes.slice(0, 24).map((n) => `${n.tagName} ${n.textContent.trim().replace(/\s+/g, " ").slice(0, 110)}`)
+  );
+  const bodyText = (await page.locator("body").innerText()).replace(/\n{3,}/g, "\n\n").slice(0, 2600);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+
+  if (overflow) {
+    overflowScreens.push({ name: step.name, path: step.path });
+  }
+
+  report.push(`
+## ${step.name} — ${step.path}
+
+### Headings
+${headings.map((h) => `- ${h}`).join("\n") || "(none)"}
+
+### Visible copy
+${bodyText}
+
+### Accessibility tree (abridged)
+${snapshot.slice(0, 5200)}`);
+}
+
+async function run() {
+  const servers = await start();
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+  page.on("console", (msg) => {
+    if (msg.type() === "error") consoleErrors.push(`${msg.text().slice(0, 300)}`);
+  });
+  page.on("pageerror", (err) => consoleErrors.push(`pageerror: ${err.message.slice(0, 300)}`));
+
+  for (const step of tour) {
+    try {
+      await capture(page, step);
+      console.log(`✓ ${step.name}`);
+    } catch (error) {
+      report.push(`\n## ${step.name} — ${step.path}\n\nFAILED: ${error.message.slice(0, 400)}`);
+      console.log(`✗ ${step.name}: ${error.message.slice(0, 80)}`);
+    }
+  }
+
+  writeFileSync(
+    resolve(outDir, "report.md"),
+    `# Brainbuilder Review Tour — ${new Date().toISOString()}
+${report.join("\n")}
+
+## Runtime errors
+${consoleErrors.length ? consoleErrors.map((e) => `- ${e}`).join("\n") : "(none)"}
+
+## Horizontal overflow
+${overflowScreens.length ? overflowScreens.map((o) => `- ${o.name} (${o.path})`).join("\n") : "(none)"}
+`
+  );
+
+  await browser.close();
+  for (const child of servers) {
+    try {
+      child.kill("SIGTERM");
+    } catch {
+      /* already gone */
+    }
+  }
+  setTimeout(() => process.exit(0), 500);
+  console.log(`Report: artifacts/review/report.md (${tour.length} screens)`);
+}
+
+process.on("exit", () => {
+  for (const child of (globalThis.__servers ?? [])) {
+    try {
+      child.kill("SIGKILL");
+    } catch {
+      /* noop */
+    }
+  }
+});
+
+run().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

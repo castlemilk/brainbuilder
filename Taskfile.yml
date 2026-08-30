@@ -134,6 +134,11 @@ tasks:
     cmds:
       - npm run audit -w packages/courseware
 
+  review:eyes:
+    desc: Tour every surface, capture screenshots, and write the review report
+    cmds:
+      - node scripts/review.mjs
+
   test:learning-model:
     desc: Run learning model unit tests
     cmds:
