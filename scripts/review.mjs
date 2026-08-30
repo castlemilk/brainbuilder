@@ -198,6 +198,30 @@ ${overflowScreens.length ? overflowScreens.map((o) => `- ${o.name} (${o.path})`)
 `
   );
 
+  const digest = `# Review Digest — ${new Date().toISOString()}
+
+Tour: ${tour.length} surfaces × 2 viewports (desktop 1440×960, mobile 390×844). Full evidence in report.md; screenshots in artifacts/review/.
+
+## Status
+- Runtime errors: ${consoleErrors.length ? consoleErrors.length : "none"}
+- Horizontal overflow screens: ${overflowScreens.length ? overflowScreens.length : "none"}
+
+## What to look at in the screenshots
+${
+  tour
+    .map((step) => {
+      const verb = interactionScript[step.name]?.length ? ` (interactive, ${interactionScript[step.name].length} moves)` : "";
+      return `- \`${step.name}.png\` — ${step.path}${verb}`;
+    })
+    .join("\n")
+}
+
+## Known intentional behaviors seen in this run
+- Recurrence builder keeps Run disabled until all tiles are picked.
+- Games intentionally reject premature moves with explanatory counterexamples (dp-memo F5 before F4, Dijkstra settling A before B, greedy B before A).
+`;
+  writeFileSync(resolve(outDir, "digest.md"), digest);
+
   await browser.close();
   for (const child of servers) {
     try {
@@ -207,7 +231,10 @@ ${overflowScreens.length ? overflowScreens.map((o) => `- ${o.name} (${o.path})`)
     }
   }
   setTimeout(() => process.exit(0), 500);
-  console.log(`Report: artifacts/review/report.md (${tour.length} screens)`);
+  console.log(`Report: artifacts/review/report.md (${tour.length} screens)${consoleErrors.length ? ` | ${consoleErrors.length} runtime errors` : ""}${overflowScreens.length ? ` | ${overflowScreens.length} overflow screens` : ""}`);
+  if (consoleErrors.length || overflowScreens.length) {
+    process.exitCode = 1;
+  }
 }
 
 process.on("exit", () => {
