@@ -6,7 +6,7 @@
     "description": "A warm, tactile learning instrument for focused practice in short sessions.",
     "orientation": "portrait",
     "scheme": "brainbuilder",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
     "assetBundlePatterns": ["**/*"],
     "ios": {

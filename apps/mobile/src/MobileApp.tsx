@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
-import { AccessibilityInfo, Animated, Pressable, ScrollView, StyleSheet, Text as RNText, TextInput, View, useWindowDimensions } from "react-native";
+import { AccessibilityInfo, Animated, Pressable, ScrollView, StyleSheet, Text as RNText, TextInput, View, useColorScheme, useWindowDimensions } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { buildLearningHome, quizForBite, scoreQuizAnswer, type LearningHome, type Quiz, type QuizResult } from "@brainbuilder/learning-model";
 import {
@@ -20,7 +20,7 @@ import {
   type SimulationBlock
 } from "@brainbuilder/courseware";
 
-const colors = {
+const lightColors = {
   paper: "#f3eadc",
   paperDeep: "#e8dccb",
   ink: "#29221d",
@@ -39,6 +39,31 @@ const colors = {
   violetSoft: "#ebe5ff",
   sun: "#ffc857"
 };
+
+type ThemeColors = typeof lightColors;
+
+const darkColors: ThemeColors = {
+  paper: "#1b1714",
+  paperDeep: "#2a211b",
+  ink: "#f7ecdf",
+  muted: "#cbb9aa",
+  line: "#6f5d50",
+  surface: "#241d18",
+  ember: "#ff806a",
+  emberDeep: "#dd5d49",
+  teal: "#31d4c0",
+  tealDeep: "#0d8f83",
+  violet: "#a793ff",
+  violetDeep: "#7659df",
+  white: "#302821",
+  emberSoft: "#512b25",
+  tealSoft: "#174b45",
+  violetSoft: "#382f5c",
+  sun: "#ffd36c"
+};
+
+let colors: ThemeColors = lightColors;
+let styles: ReturnType<typeof createStyles>;
 
 type ApiState = "local" | "loading" | "synced" | "offline";
 type TabLabel = "Home" | "Browse" | "Play" | "Progress";
@@ -81,6 +106,9 @@ function Text({ allowFontScaling = true, ...props }: ComponentProps<typeof RNTex
 function MobileApp() {
   const apiUrl = process.env.EXPO_PUBLIC_API_URL;
   const { width } = useWindowDimensions();
+  const colorScheme = useColorScheme();
+  colors = colorScheme === "dark" ? darkColors : lightColors;
+  styles = colorScheme === "dark" ? darkStyles : lightStyles;
   const initialMetrics = process.env.NODE_ENV === "test"
     ? {
         frame: { x: 0, y: 0, width: 390, height: 844 },
@@ -220,7 +248,7 @@ function MobileApp() {
   return (
     <SafeAreaProvider initialMetrics={initialMetrics}>
       <SafeAreaView style={styles.safeArea}>
-        <StatusBar style="dark" />
+        <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
         <ScrollView
           ref={scrollViewRef}
           contentContainerStyle={[styles.content, width >= 768 && styles.contentExpanded]}
@@ -2643,7 +2671,8 @@ function BottomTabs({ selected, onSelect }: { selected: TabLabel; onSelect: (tab
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: colors.paper
@@ -3560,7 +3589,7 @@ const styles = StyleSheet.create({
     gap: 8
   },
   objectiveButton: {
-    backgroundColor: "#3a3029",
+    backgroundColor: colors.ink,
     borderColor: "#5b4e44",
     borderRadius: 16,
     borderWidth: 1,
@@ -4693,6 +4722,11 @@ const styles = StyleSheet.create({
   tabTextActive: {
     color: colors.white
   }
-});
+  });
+}
+
+const lightStyles = createStyles(lightColors);
+const darkStyles = createStyles(darkColors);
+styles = lightStyles;
 
 export default MobileApp;
