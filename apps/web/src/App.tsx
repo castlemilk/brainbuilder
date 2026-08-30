@@ -1879,7 +1879,7 @@ function IntervalRailStage({ block }: { block: SimulationBlock }) {
             </g>
           );
         })}
-        {step >= 1 ? <line x1={60 + [0, 0, 0, 0, 4, 8, 8][step] * 28} y1="30" x2={60 + [0, 0, 0, 0, 4, 8, 8][step] * 28} y2="212" stroke="oklch(var(--ember))" strokeWidth="3" strokeDasharray="6 5" /> : null}
+        {step >= 1 ? <line x1={60 + [0, 4, 4, 4, 8, 8, 8][step] * 28} y1="30" x2={60 + [0, 4, 4, 4, 8, 8, 8][step] * 28} y2="212" stroke="oklch(var(--ember))" strokeWidth="3" strokeDasharray="6 5" /> : null}
       </g>
     ),
     visualLabel: "Interval rail greedy walkthrough"
@@ -1920,7 +1920,7 @@ function BacktrackTreeStage({ block }: { block: SimulationBlock }) {
       return (
         <g>
           {edges.map(([from, to]) => (
-            <line key={`${from}-${to}`} x1={nodes[from].x} y1={nodes[from].y + 14} x2={nodes[to].x} y2={nodes[to].y - 14} stroke={pruned && to === 5 ? "oklch(var(--ember))" : "oklch(var(--ink) / 0.25)"} strokeWidth="3" strokeLinecap="round" strokeDasharray={pruned && (to === 3 || to === 5) ? "5 4" : undefined} />
+            <line key={`${from}-${to}`} x1={nodes[from].x} y1={nodes[from].y + 14} x2={nodes[to].x} y2={nodes[to].y - 14} stroke="oklch(var(--ink) / 0.25)" strokeWidth="3" strokeLinecap="round" />
           ))}
           {nodes.map((node, index) => {
             const isActive = active.includes(index);
@@ -2001,11 +2001,11 @@ function TopoPeelStage({ block }: { block: SimulationBlock }) {
     invariant: "only zero in-degree nodes peel, so prerequisites always land first",
     steps: ["Read the in-degrees", "Peel A", "Peel B", "Peel C", "Peel D", "Peel E", "Order complete"],
     feedback: [
-      "A starts with in-degree 0; B, D, E carry 1 and C carries 2 unpaid prerequisites.",
-      "A is the only safe output. Subtract its edges and both B and C drop to in-degree 0.",
-      "B peels next. Its edge into D drops D to 0... not yet — C still points at D, so D waits.",
-      "C peels and its last edge into D finally frees it. Three nodes are already ordered.",
-      "D peels and unlocks E, the last dependent in the graph.",
+      "A starts with in-degree 0; B carries 1, C carries 2, and D and E each carry 1 unpaid prerequisite.",
+      "A is the only safe output. Subtract its edges: B drops to zero while C still waits on B.",
+      "B peels next and releases its edge into C. C finally drops to in-degree zero.",
+      "C peels and unlocks D, its only dependent in the graph.",
+      "D peels and unlocks E, the last node standing.",
       "E peels. The queue is empty and every node made it out, so no cycle exists.",
       "Order A, B, C, D, E: every edge points forward, exactly what a topological order promises."
     ],
@@ -2017,13 +2017,13 @@ function TopoPeelStage({ block }: { block: SimulationBlock }) {
         { id: "D", x: 250, y: 120 },
         { id: "E", x: 344, y: 120 }
       ];
-      const edges: Array<[number, number]> = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]];
+      const edges: Array<[number, number]> = [[0, 1], [0, 2], [1, 2], [2, 3], [3, 4]];
       const peeledByStep: number[][] = [[], [0], [0, 1], [0, 1, 2], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]];
       const peeled = peeledByStep[Math.min(step, peeledByStep.length - 1)] ?? [];
       const indegrees = [
         [0, 1, 2, 1, 1],
         [0, 0, 1, 1, 1],
-        [0, 0, 0, 0, 1],
+        [0, 0, 0, 1, 1],
         [0, 0, 0, 0, 1],
         [0, 0, 0, 0, 0],
         [0, 0, 0, 0, 0],
@@ -2264,10 +2264,12 @@ function formatValue(value: unknown): string {
 function CodingLabView({ block, onSolved }: { block: Extract<CourseBlock, { kind: "lab" }>; onSolved?: (xp: number) => void }) {
   const starter = block.starterCode ?? "";
   const testCases = block.testCases ?? [];
+  const hints = block.hints ?? [];
   const [code, setCode] = useState(starter);
   const [results, setResults] = useState<{ pass: boolean; args: unknown[]; expected: unknown; actual?: unknown; error?: string }[] | null>(null);
   const [solved, setSolved] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [revealedHints, setRevealedHints] = useState(0);
 
   function runCode() {
     setError(null);
@@ -2339,7 +2341,26 @@ function CodingLabView({ block, onSolved }: { block: Extract<CourseBlock, { kind
         <button type="button" onClick={resetCode} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink bg-paper px-5 text-sm font-bold">
           Reset code
         </button>
+        {hints.length ? (
+          <button
+            type="button"
+            onClick={() => setRevealedHints((current) => Math.min(current + 1, hints.length))}
+            disabled={revealedHints >= hints.length}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink bg-violet/10 px-5 text-sm font-bold text-violet disabled:opacity-45"
+          >
+            Reveal hint {Math.min(revealedHints + 1, hints.length)}/{hints.length}
+          </button>
+        ) : null}
       </div>
+      {revealedHints > 0 ? (
+        <ol aria-live="polite" className="mt-3 grid gap-2">
+          {hints.slice(0, revealedHints).map((hint, index) => (
+            <li key={hint} className="rounded-2xl border border-violet/50 bg-violet/10 px-3 py-2 text-sm font-bold text-violet">
+              Hint {index + 1}: {hint}
+            </li>
+          ))}
+        </ol>
+      ) : null}
       {error ? (
         <p role="alert" className="mt-3 rounded-2xl border border-ember bg-ember/10 px-3 py-2 text-sm font-bold text-ember">{error}</p>
       ) : null}
@@ -4390,7 +4411,7 @@ function relatedPlaygroundForModule(home: LearningHome, module: LearningHome["pa
     if (title.includes("union") || title.includes("disjoint") || title.includes("component")) {
       return home.playgrounds.find((playground) => playground.id === "union-find-lab") ?? home.playgrounds[0];
     }
-    if (title.includes("topolog") || title.includes("dependency") || title.includes("prerequisite")) {
+    if (title.includes("topolog") || title.includes("dependency") || title.includes("prerequisite") || title.includes("advanced")) {
       return home.playgrounds.find((playground) => playground.id === "topo-peel-lab") ?? home.playgrounds[0];
     }
     return home.playgrounds[0];

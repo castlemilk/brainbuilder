@@ -183,6 +183,7 @@ func (s *Service) LearningHome(ctx context.Context, userID string) (LearningHome
 					{ID: "searching", Title: "Searching", Status: "complete", Progress: 1},
 					{ID: "sorting", Title: "Sorting", Status: "current", Progress: 0.35},
 					{ID: "recursion", Title: "Recursion", Status: "locked"},
+					{ID: "advanced-patterns", Title: "Advanced patterns", Status: "locked"},
 				},
 			},
 			{

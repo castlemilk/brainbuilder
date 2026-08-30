@@ -82,6 +82,11 @@ describe("courseware framework", () => {
       const lab = lesson?.blocks.find((block): block is Extract<CourseBlock, { kind: "lab" }> => block.kind === "lab");
       expect(lab?.starterCode, `${lessonId} has starter code`).toBeTruthy();
       expect(lab?.testCases?.length, `${lessonId} has runnable test cases`).toBeGreaterThanOrEqual(3);
+      expect(lab?.hints?.length, `${lessonId} has progressive hints`).toBeGreaterThanOrEqual(3);
+      expect(lesson?.blocks.some((block) => block.kind === "audio"), `${lessonId} has an audio brief`).toBe(true);
+      const guide = lesson ? getLessonLearningGuide(lesson) : undefined;
+      expect(guide?.workedExample, `${lessonId} has an authored worked example`).not.toMatch(/^Use one tiny input/);
+      expect(guide?.mentalModel, `${lessonId} has an authored mental model`).not.toMatch(/^Treat /);
     }
 
     const greedyLab = findLesson(course, "greedy-intervals")?.blocks.find((block) => block.kind === "lab");
@@ -89,6 +94,28 @@ describe("courseware framework", () => {
       args: [[1, 2, 3, 5, 8], [4, 6, 7, 8, 10]],
       expected: 3
     });
+  });
+
+  it("gives every coding lab progressive hints", () => {
+    const course = buildAlgorithmsDataStructuresCourse();
+    const codingLabs = course.units
+      .flatMap((unit) => unit.lessons)
+      .flatMap((lesson) => lesson.blocks)
+      .filter((block): block is Extract<CourseBlock, { kind: "lab" }> => block.kind === "lab" && Boolean(block.starterCode));
+
+    expect(codingLabs.map((lab) => lab.id)).toEqual(expect.arrayContaining([
+      "challenge-two-sum-lab",
+      "challenge-merge-arrays-lab",
+      "challenge-bubble-impl-lab",
+      "greedy-intervals-lab",
+      "backtracking-prune-lab",
+      "union-find-components-lab",
+      "topological-order-lab"
+    ]));
+    for (const lab of codingLabs) {
+      expect(lab.hints?.length, `${lab.id} carries at least three hints`).toBeGreaterThanOrEqual(3);
+      expect(lab.hints?.every((hint) => hint.trim().length > 20), `${lab.id} hints are substantive`).toBe(true);
+    }
   });
 
   it("scores embedded checks with feedback and xp for course progress", () => {

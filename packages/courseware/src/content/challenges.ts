@@ -52,6 +52,11 @@ export const challengeLessons: CourseLesson[] = [
         { args: [[2, 7, 11, 15], 9], expected: [0, 1] },
         { args: [[3, 2, 4], 6], expected: [1, 2] },
         { args: [[3, 3], 6], expected: [0, 1] }
+      ],
+      [
+        "Scan left to right and store each value you have seen in a map from value to index.",
+        "Before storing the current value, ask the map for target minus the current value.",
+        "The complement lookup must happen before you insert the current value, or a value paired with itself fires early."
       ]
     ),
     quiz("challenge-two-sum-check", "What is the time complexity of the hash-map one-pass solution?", "opt-on", undefined, {
@@ -106,6 +111,11 @@ export const challengeLessons: CourseLesson[] = [
         { args: [[1, 3, 5], [2, 4, 6]], expected: [1, 2, 3, 4, 5, 6] },
         { args: [[], [1, 2]], expected: [1, 2] },
         { args: [[1, 2], [3, 4]], expected: [1, 2, 3, 4] }
+      ],
+      [
+        "Keep two indices, one per input array, and always compare the two values under them.",
+        "Push the smaller value and advance only that side's index.",
+        "When one side runs out, append everything left in the other side in order."
       ]
     ),
     quiz("challenge-merge-arrays-check", "What is the time complexity of the two-pointer merge?", "opt-mn", undefined, {
@@ -162,6 +172,11 @@ export const challengeLessons: CourseLesson[] = [
         { args: [[64, 34, 25, 12, 22, 11, 90]], expected: [11, 12, 22, 25, 34, 64, 90] },
         { args: [[5, 1, 4, 2, 8]], expected: [1, 2, 4, 5, 8] },
         { args: [[1]], expected: [1] }
+      ],
+      [
+        "Copy the input first so the original array survives untouched.",
+        "Walk adjacent pairs, swap when the left value is larger, and track whether any swap happened.",
+        "If a full pass makes no swaps, the array is settled — stop early."
       ]
     ),
     quiz("challenge-bubble-impl-check", "What is bubble sort's space complexity?", "opt-o1", undefined, {

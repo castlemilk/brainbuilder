@@ -1815,7 +1815,48 @@ function NativeCourseQuiz({ block, result, onAnswer }: { block: QuizBlock; resul
 }
 
 function NativeLabBlock({ block }: { block: LabBlock }) {
+  if (block.renderer.component === "coding-lab" && block.starterCode && block.testCases && block.testCases.length > 0) {
+    return <NativeCodingLabBrief block={block} />;
+  }
   return <NativeAnimatedStage block={block} />;
+}
+
+function NativeCodingLabBrief({ block }: { block: LabBlock }) {
+  const [revealedHints, setRevealedHints] = useState(0);
+  const hints = block.hints ?? [];
+  const testCases = block.testCases ?? [];
+
+  return (
+    <View style={styles.microBlock}>
+      <Text style={styles.microKind}>Coding lab · {block.xp} XP</Text>
+      <Text style={styles.microTitle}>{block.title}</Text>
+      <Text style={styles.mutedText}>{block.task}</Text>
+      <Text style={styles.codeSnippet}>{block.starterCode}</Text>
+      <Text style={styles.guideLabel}>Checklist</Text>
+      {testCases.map((testCase, index) => (
+        <Text key={index} style={styles.mutedText}>
+          {index + 1}. {JSON.stringify(testCase.args)} → {JSON.stringify(testCase.expected)}
+        </Text>
+      ))}
+      {hints.length ? (
+        <>
+          <Pressable
+            onPress={() => setRevealedHints((current) => Math.min(current + 1, hints.length))}
+            disabled={revealedHints >= hints.length}
+            accessibilityRole="button"
+            accessibilityLabel={`Reveal hint ${Math.min(revealedHints + 1, hints.length)} of ${hints.length}`}
+            style={({ pressed }) => [styles.hintButton, pressed && styles.pressed, revealedHints >= hints.length && styles.hintButtonDisabled]}
+          >
+            <Text style={styles.hintButtonText}>Reveal hint {Math.min(revealedHints + 1, hints.length)}/{hints.length}</Text>
+          </Pressable>
+          {hints.slice(0, revealedHints).map((hint, index) => (
+            <Text key={hint} style={styles.hintText}>Hint {index + 1}: {hint}</Text>
+          ))}
+        </>
+      ) : null}
+      <Text style={styles.syncText}>Open the web app to run the code against these checks.</Text>
+    </View>
+  );
 }
 
 function NativeCodeTraceBlock({ block }: { block: Extract<CourseBlock, { kind: "code-trace" }> }) {
@@ -3522,6 +3563,29 @@ const styles = StyleSheet.create({
   dpCellOverlapping: {
     backgroundColor: colors.ember,
     borderColor: colors.emberDeep
+  },
+  hintButton: {
+    backgroundColor: colors.violet,
+    borderRadius: 999,
+    minHeight: 44,
+    justifyContent: "center",
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    alignSelf: "flex-start"
+  },
+  hintButtonDisabled: {
+    opacity: 0.45
+  },
+  hintButtonText: {
+    color: colors.white,
+    fontSize: 13,
+    fontWeight: "900"
+  },
+  hintText: {
+    color: colors.violet,
+    fontSize: 13,
+    fontWeight: "800",
+    lineHeight: 19
   },
   dpCellLabel: {
     color: colors.paperDeep,

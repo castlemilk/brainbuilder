@@ -128,8 +128,23 @@ describe("Brainbuilder web app", () => {
     }
   }, 40000);
 
-  it("makes generic course stages interactive instead of renderer placeholders", async () => {
+  it("reveals progressive hints in coding labs one step at a time", async () => {
     const user = userEvent.setup();
+    window.history.pushState({}, "", "/courses/algorithms-data-structures/lessons/greedy-intervals");
+    render(<App />);
+
+    expect(screen.getByRole("button", { name: /reveal hint 1\/3/i })).toBeInTheDocument();
+    expect(screen.queryByText(/^Hint 1:/i)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /reveal hint 1\/3/i }));
+    expect(screen.getByText(/^Hint 1: Build pairs first/i)).toBeInTheDocument();
+    expect(screen.queryByText(/^Hint 2:/i)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /reveal hint 2\/3/i }));
+    expect(screen.getByText(/^Hint 2: Sort the pairs/i)).toBeInTheDocument();
+  });
+
+  it("makes generic course stages interactive instead of renderer placeholders", async () => {    const user = userEvent.setup();
     window.history.pushState({}, "", "/courses/algorithms-data-structures/lessons/hash-table-load");
     render(<App />);
 

@@ -1,4 +1,5 @@
 import {
+  audio,
   codeTrace,
   lab,
   lesson,
@@ -26,6 +27,7 @@ export const advancedLessons: CourseLesson[] = [
         "The exchange proof: any optimal schedule can be rewritten to include the earliest-finishing meeting without losing a single slot."
       ]),
       simulation("greedy-intervals-rail", "Interval rail walkthrough", "svg", "interval-rail", ["step", "play", "reset"], "Every committed interval stays compatible with the rest of the schedule."),
+      audio("greedy-intervals-audio", "Greedy intervals audio", "Interval scheduling is a proof you can hear: commit the meeting that finishes earliest, because whatever room is left after it is at least as big as the room left by any other choice. Sort by finish, walk the rail, and let the boundary time do the arguing.", 58),
       codeTrace(
         "greedy-intervals-trace",
         "Earliest-finish greedy",
@@ -80,6 +82,11 @@ export const advancedLessons: CourseLesson[] = [
           { args: [[1, 2, 3, 5, 8], [4, 6, 7, 8, 10]], expected: 3 },
           { args: [[10, 12, 20], [20, 25, 30]], expected: 2 },
           { args: [[5, 1, 9], [10, 100, 11]], expected: 1 }
+        ],
+        [
+          "Build pairs first: map each start to its end so the sort can compare finishes.",
+          "Sort the pairs by their end value, then walk them in that order.",
+          "Commit a meeting only when its start is at or after the boundary you last committed."
         ]
       ),
       reflection(
@@ -104,6 +111,7 @@ export const advancedLessons: CourseLesson[] = [
         "Good backtracking states answer two questions: what has been chosen so far, and what choices remain."
       ]),
       simulation("backtrack-decision-tree", "Subset-sum decision walkthrough", "svg", "backtrack-tree", ["step", "play", "reset"], "Every pruned branch was already impossible, so nothing valid is lost."),
+      audio("backtracking-prune-audio", "Backtracking audio", "Backtracking in one breath: choose, explore, unchoose. The choose step pushes a candidate onto the shared picks; explore recurses with the updated sum; unchoose pops it so the next branch starts clean. Pruning is the accelerator — when the partial sum already overshoots, no deeper choice can recover, so the branch dies unexplored.", 62),
       codeTrace(
         "backtracking-prune-trace",
         "Subset sum with pruning",
@@ -162,6 +170,11 @@ export const advancedLessons: CourseLesson[] = [
           { args: [[1, 2, 3], 3], expected: [[1, 2], [3]] },
           { args: [[1, 2, 3], 7], expected: [] },
           { args: [[4, 5, 9], 9], expected: [[4, 5], [9]] }
+        ],
+        [
+          "Record a copy of the picks with slice or spread — storing the live list captures later mutations.",
+          "Prune before recursing when the running sum is already greater than the target.",
+          "After the include branch returns, pop the candidate before exploring the exclude branch."
         ]
       ),
       reflection(
@@ -186,6 +199,7 @@ export const advancedLessons: CourseLesson[] = [
         "Union by rank keeps trees shallow and path compression flattens chains, making later finds nearly constant time."
       ]),
       simulation("union-find-merge", "Component merge walkthrough", "svg", "union-find", ["step", "play", "reset"], "Each union merges two roots, and the component count drops by one."),
+      audio("union-find-components-audio", "Union-find audio", "Union-find keeps a forest of parent pointers. Every element starts as its own root. Find walks pointers until it lands on a root; union compares the two roots and points one at the other. Path compression shortens every path it walks, so the more you query, the flatter the forest gets.", 60),
       codeTrace(
         "union-find-components-trace",
         "Union-Find with compression",
@@ -254,6 +268,11 @@ export const advancedLessons: CourseLesson[] = [
           { args: [5, [[0, 1], [1, 2], [3, 4]]], expected: 2 },
           { args: [4, [[0, 1], [2, 3], [1, 2]]], expected: 1 },
           { args: [6, []], expected: 6 }
+        ],
+        [
+          "Start every node as its own parent and count components as n.",
+          "Write find with the grandparent hop so paths compress as you go.",
+          "Union by changing one root's parent to the other root — never the element's parent alone."
         ]
       ),
       reflection(
@@ -278,6 +297,7 @@ export const advancedLessons: CourseLesson[] = [
         "If the queue empties before every node is output, the leftover nodes form a cycle: no valid order exists."
       ]),
       simulation("topo-peel-layers", "In-degree peel walkthrough", "svg", "topo-peel", ["step", "play", "reset"], "Only zero in-degree nodes are peeled, so every prerequisite is respected."),
+      audio("topological-order-audio", "Topological order audio", "Kahn's algorithm reads a dependency graph as a set of countdowns. Each node's in-degree counts its unpaid prerequisites. Seed a queue with every zero, output a node, and subtract its outgoing edges — any dependent that reaches zero joins the queue. If the queue dies early, the leftovers are a cycle.", 63),
       codeTrace(
         "topological-order-trace",
         "Kahn's algorithm",
@@ -341,6 +361,11 @@ export const advancedLessons: CourseLesson[] = [
           { args: [4, [[0, 1], [0, 2], [1, 3], [2, 3]]], expected: [0, 1, 2, 3] },
           { args: [2, [[0, 1], [1, 0]]], expected: [] },
           { args: [3, []], expected: [0, 1, 2] }
+        ],
+        [
+          "Build an adjacency list and an in-degree array in one pass over the edges.",
+          "Seed the queue with every node whose in-degree is already zero.",
+          "Peel with shift, decrement each dependent, and enqueue the moment a dependent hits zero — a final length check catches cycles."
         ]
       ),
       reflection(

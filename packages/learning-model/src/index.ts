@@ -187,7 +187,8 @@ export function buildLearningHome(userId: string): LearningHome {
           { id: "big-o", title: "Big-O basics", status: "complete", progress: 1 },
           { id: "searching", title: "Searching", status: "complete", progress: 1 },
           { id: "sorting", title: "Sorting", status: "current", progress: 0.35 },
-          { id: "recursion", title: "Recursion", status: "locked", progress: 0 }
+          { id: "recursion", title: "Recursion", status: "locked", progress: 0 },
+          { id: "advanced-patterns", title: "Advanced patterns", status: "locked", progress: 0 }
         ]
       },
       {

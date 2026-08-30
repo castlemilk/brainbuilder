@@ -82,6 +82,7 @@ export type LabBlock = BaseBlock & {
   xp: number;
   starterCode?: string;
   testCases?: CodingLabTestCase[];
+  hints?: string[];
 };
 
 export type ReflectionBlock = BaseBlock & {
@@ -309,7 +310,8 @@ function lab(
   successCriteria: string,
   xp = 16,
   starterCode?: string,
-  testCases?: CodingLabTestCase[]
+  testCases?: CodingLabTestCase[],
+  hints?: string[]
 ): LabBlock {
   return {
     id,
@@ -326,7 +328,8 @@ function lab(
     successCriteria,
     xp,
     starterCode,
-    testCases
+    testCases,
+    hints
   };
 }
 
@@ -904,6 +907,38 @@ const lessonGuideOverrides: Record<string, Partial<LessonLearningGuide>> = {
     commonTrap: "Skipping the seen set lets cycles turn traversal into repeated work.",
     practicePrompt: "Before visiting a node, say whether it came from queue order or stack order.",
     explainBack: "Explain why BFS finds shortest unweighted paths and DFS does not guarantee that."
+  },
+  "greedy-intervals": {
+    why: "Interval scheduling is the cleanest place to feel the difference between a greedy guess and a greedy proof.",
+    mentalModel: "Time is a shared rail. Each committed meeting closes a window; the earliest finish closes the smallest one, so the most rail stays open.",
+    workedExample: "With A(1-4), B(2-6), C(3-7), D(5-8), E(8-10), committing A then D then E schedules three meetings; any schedule holding B or C tops out at two.",
+    commonTrap: "Sorting by start time or by duration both fail: an early or short meeting can still straddle two better ones.",
+    practicePrompt: "Before each commit, say what the boundary time is and which candidates it just eliminated.",
+    explainBack: "Explain why finishing earliest, not starting earliest, is the choice the exchange proof protects."
+  },
+  "backtracking-prune": {
+    why: "Backtracking is the bridge from brute force to disciplined search: explore what a choice makes possible, then undo it.",
+    mentalModel: "The state is a pair of lists: what has been chosen and what remains. Choose, explore, unchoose — the undo is what lets one list serve every branch.",
+    workedExample: "For subset-sum 4 over [1,2,3]: choose 1, choose 2 (sum 3), watch +3 overshoot to 6 and prune, unchoose 2, choose 3 to record [1,3].",
+    commonTrap: "Recording the picks list without copying it stores a reference that later unchoose steps mutate away.",
+    practicePrompt: "At each node of the decision walk, say the current sum and which constraint would prune the next include.",
+    explainBack: "Explain what backtracking restores on unchoose and why pruning costs no valid answers."
+  },
+  "union-find-components": {
+    why: "Union-find answers connectivity questions almost for free, which is why it hides inside spanning trees, image segmentation, and cycle detection.",
+    mentalModel: "Each component is a tree of parent pointers with one root. Two elements are connected exactly when find reaches the same root.",
+    workedExample: "Union A-B then C-D makes {A,B} and {C,D}; union B-C walks B to root A and C to root C, then points C's root at A — one quartet, one root.",
+    commonTrap: "Comparing the two elements instead of their roots merges nothing and silently reports false connections.",
+    practicePrompt: "After each union, name the two roots that were compared and which one became the child.",
+    explainBack: "Explain why an edge whose endpoints already share a root is redundant and what that reveals about cycles."
+  },
+  "topological-order": {
+    why: "Topological order turns dependency graphs into a doable sequence — build orders, course schedules, task pipelines.",
+    mentalModel: "In-degree is a countdown of unmet prerequisites. A node is safe exactly when its countdown hits zero, and peeling it decrements its dependents.",
+    workedExample: "With A→B, A→C, B→C, C→D, D→E the peel reads A, B, C, D, E — C waits for both A and B, D waits for C.",
+    commonTrap: "If the queue empties while nodes remain, the leftovers form a cycle — emitting a partial order hides the real problem.",
+    practicePrompt: "Before each peel, point at every node whose countdown is still positive and name its unpaid prerequisite.",
+    explainBack: "Explain how Kahn's algorithm both produces an order and proves none exists when it stalls."
   },
   "capstone-arcade": {
     why: "The capstone tests whether the learning loop transfers to unseen problems, not whether you remember labels.",
