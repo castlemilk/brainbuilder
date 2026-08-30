@@ -65,6 +65,7 @@ export type QuizBlock = BaseBlock & {
   correctOptionId: string;
   feedback: string;
   incorrectFeedback: string;
+  optionFeedback?: Record<string, string>;
   xp: number;
   nextBlockId?: string;
 };
@@ -234,25 +235,36 @@ function quiz(
   question: string,
   correctOptionId: string,
   nextBlockId?: string,
-  overrides: Partial<Pick<QuizBlock, "question" | "options" | "feedback" | "incorrectFeedback">> = {}
+  overrides: Partial<Pick<QuizBlock, "question" | "options" | "feedback" | "incorrectFeedback" | "optionFeedback">> = {}
 ): QuizBlock {
+  const options = overrides.options ?? [
+    { id: correctOptionId, label: defaultCorrectLabel(correctOptionId) },
+    { id: "scan-left", label: "Check every earlier item again each time" },
+    { id: "memorize", label: "Trust the answer without testing the rule" }
+  ];
   return {
     id,
     title: "Quick check",
     kind: "quiz",
     modality: "practice",
     question: overrides.question ?? question,
-    options: overrides.options ?? [
-      { id: correctOptionId, label: defaultCorrectLabel(correctOptionId) },
-      { id: "scan-left", label: "Scan the structure from the left every time" },
-      { id: "memorize", label: "Memorize the answer shape without testing it" }
-    ],
+    options: rotateOptions(id, options),
     correctOptionId,
     feedback: overrides.feedback ?? defaultFeedback(id),
     incorrectFeedback: overrides.incorrectFeedback ?? "Not yet. Look for the invariant, state, or data contract that stays true across the operation.",
+    optionFeedback: overrides.optionFeedback,
     xp: id === "binary-search-check" ? 12 : 8,
     nextBlockId
   };
+}
+
+function rotateOptions(quizId: string, options: QuizOption[]): QuizOption[] {
+  let hash = 0;
+  for (const char of quizId) {
+    hash = (hash * 31 + char.charCodeAt(0)) % 997;
+  }
+  const offset = hash % options.length;
+  return [...options.slice(offset), ...options.slice(0, offset)];
 }
 
 function diagram(id: string, title: string, family: RendererFamily, component: string, prompt: string, data: Record<string, unknown>): DiagramBlock {
@@ -395,8 +407,8 @@ const conceptLessonProfiles: Record<string, ConceptLessonProfile> = {
       invariant: "complexity compares growth as input changes"
     },
     quizQuestion: "What does Big-O help you compare?",
-    correctLabel: "Name the invariant and preserve it",
-    wrongLabels: ["The exact runtime on your laptop", "The color or layout of the code"],
+    correctLabel: "How the amount of work grows as input size changes",
+    wrongLabels: ["The exact runtime on your laptop", "The number of lines of code"],
     feedback: "Right. Big-O compares how the amount of work grows as input size changes.",
     incorrectFeedback: "Not yet. Ignore machine speed and ask how the number of operations changes when n grows.",
     reflectionPrompt: "If n doubled from 1,000 to 2,000, which shape would you fear most and why?",
@@ -940,6 +952,142 @@ const lessonGuideOverrides: Record<string, Partial<LessonLearningGuide>> = {
     practicePrompt: "Before each peel, point at every node whose countdown is still positive and name its unpaid prerequisite.",
     explainBack: "Explain how Kahn's algorithm both produces an order and proves none exists when it stalls."
   },
+  "bubble-sort": {
+    why: "Bubble sort is the cleanest first sort because its invariant is visible: after pass k, the last k slots are final.",
+    mentalModel: "Each pass sweeps adjacent pairs left to right, swapping when out of order; the largest unsorted value bubbles to the end of the unknown region.",
+    workedExample: "[5,1,4,2]: compare 5,1 → swap → [1,5,4,2]; compare 5,4 → swap → [1,4,5,2]; compare 5,2 → swap → [1,4,2,5]. One pass, one settled slot.",
+    commonTrap: "Forgetting the early-exit flag makes already-sorted input cost a full n−1 passes for nothing.",
+    practicePrompt: "After each pass, point at the settled suffix and say why no future pass can touch it.",
+    explainBack: "Explain bubble sort by naming the region that becomes guaranteed after every pass."
+  },
+  "quick-sort": {
+    why: "Quick sort teaches partitioning: one well-chosen pivot settles one element into its final rank every round.",
+    mentalModel: "Partition moves everything smaller than the pivot left and larger right; the pivot lands exactly at its sorted index, then both sides repeat.",
+    workedExample: "[7,2,9,4,5] with pivot 5: smaller {2,4} go left, larger {7,9} go right → [2,4,5,7,9]. The 5 never moves again.",
+    commonTrap: "A last-element pivot on sorted input partitions 0-vs-n−1 every time, degrading to O(n²); random or median-of-three pivots avoid the trap.",
+    practicePrompt: "After each partition, state the pivot's final index and which two subranges remain.",
+    explainBack: "Explain why the pivot lands in its final position after one partition and what that promises recursively."
+  },
+  "merge-sort": {
+    why: "Merge sort is the dependable O(n log n) sort: split blindly, merge carefully, stability included.",
+    mentalModel: "Split until singletons, then merge two sorted runs by always taking the smaller head; log n levels of merging n elements each.",
+    workedExample: "[3,1] and [2,4] merge: compare 3,2 → take 2; compare 3,4 → take 3; append 4 → [2,3,4].",
+    commonTrap: "Taking from the right run on ties breaks stability — equal keys must come from the left run first.",
+    practicePrompt: "During each merge, say which head you take and why stability is preserved on ties.",
+    explainBack: "Explain merge sort as log n merge levels and prove the merge step is linear."
+  },
+  "choose-sort": {
+    why: "Choosing a sort is an engineering decision under constraints: stability, memory, and worst-case guarantees trade against each other.",
+    mentalModel: "Ask three questions: must equal keys keep order (stability), can you spend O(n) extra memory, and is a guaranteed O(n log n) required?",
+    workedExample: "Sorting invoice lines by amount where equal amounts must stay in entry order → merge sort; in-place cache-friendly integers → quick sort.",
+    commonTrap: "Reaching for quick sort by default when the requirement says stable — quick sort's swaps destroy tie order.",
+    practicePrompt: "For each scenario, answer the three questions before naming a sort.",
+    explainBack: "Explain sort selection as stability, memory, and worst-case questions, not speed folklore."
+  },
+  "linear-search": {
+    why: "Linear search is the baseline every faster method must beat, and the only method unsorted data allows.",
+    mentalModel: "Check each slot against the target in order; stop at the first hit or after the last slot.",
+    workedExample: "Find 6 in [9,3,6,1]: check 9 (no), 3 (no), 6 (hit) — three comparisons, index 2.",
+    commonTrap: "Using linear search on sorted data because the array is short 'anyway' — the sorted contract is free speed.",
+    practicePrompt: "State the number of comparisons your scan will make in the best and worst case before running it.",
+    explainBack: "Explain when linear search is not just acceptable but the only correct choice."
+  },
+  "binary-search-code": {
+    why: "Binary search converts sortedness into halving power: one comparison removes half the candidates.",
+    mentalModel: "Keep a live window [low, high] where the target can still live; each mid comparison discards the impossible half.",
+    workedExample: "Find 22 in [3,7,11,19,22,30]: mid 11 < 22 → window [19,22,30]; mid 22 → hit in two comparisons.",
+    commonTrap: "Off-by-one on window updates (low = mid instead of mid + 1) can loop forever on two-element windows.",
+    practicePrompt: "Before each comparison, say which half is being discarded and why the target cannot be there.",
+    explainBack: "Explain binary search as a promise about where the target can still live, not as guessing the middle."
+  },
+  "jump-search": {
+    why: "Jump search shows that structure lets you trade comparison counts: jump in blocks, then scan one block.",
+    mentalModel: "Jump √n steps until the block start exceeds the target, then linear-scan inside the previous block.",
+    workedExample: "Find 21 in a 16-slot array with jump 4: land on 5th slot (say 25 > 21) → scan slots 17–20 → find 21.",
+    commonTrap: "Jumping past the target and then scanning the wrong block — the scan always belongs to the last block whose start was ≤ target.",
+    practicePrompt: "Trace the jump boundaries out loud, then name the exact block that deserves the linear scan.",
+    explainBack: "Explain why √n jumps plus √n scans beats n scans, and where this shines (one-directional tape reads)."
+  },
+  "bst-insert": {
+    why: "BST insert is where comparison-as-structure becomes tangible: every insert walks one root-to-leaf path.",
+    mentalModel: "At each node go left when smaller, right when larger; attach at the first empty child slot.",
+    workedExample: "Insert 5,3,7,6: 5 is root; 3 goes left of 5; 7 goes right; 6 walks 5→7→left of 7.",
+    commonTrap: "Inserting sorted values (1,2,3,4) builds a linked list — the tree degenerates and search becomes O(n).",
+    practicePrompt: "For each insert, say the path taken and the final height before moving on.",
+    explainBack: "Explain BST insert as a search that ends at an empty slot, and why order of insertion controls height."
+  },
+  "tree-traversals": {
+    why: "Traversal order is a question about evidence: parents-first context, sorted values, or children-first teardown.",
+    mentalModel: "Preorder = parent before children; inorder = left, parent, right; postorder = children before parent; level order = by depth.",
+    workedExample: "Tree 8(4,12(10,14)): inorder reads 4,8,10,12,14 — sorted; postorder reads 4,10,14,12,8 — children always finish first.",
+    commonTrap: "Reaching for inorder when deleting nodes — teardown needs postorder or parents vanish before children.",
+    practicePrompt: "Before choosing an order, name what you need at visit time: context, sorted value, or completed children.",
+    explainBack: "Explain each traversal by the question it answers, not by the rote left-root-right chant."
+  },
+  "graph-bfs-dfs": {
+    why: "This is deliberate retrieval: you met the queue-versus-stack frontier in the Graphs unit — recall it before reading.",
+    mentalModel: "The frontier container is the algorithm: a queue spreads by distance, a stack commits to depth.",
+    workedExample: "From A with neighbors B then C: BFS visits A,B,C,D,E by layers; DFS visits A,B,D then backtracks to C,E.",
+    commonTrap: "Marking nodes visited on dequeue instead of enqueue lets cycles push the same node repeatedly.",
+    practicePrompt: "Predict the full visit order for both traversals before stepping, then check.",
+    explainBack: "Explain how one data-structure swap changes layer-by-layer spread into deep commitment."
+  },
+  "dijkstra": {
+    why: "Dijkstra is the workhorse of weighted shortest paths, and its cost is worth knowing: O((V+E) log V) with a heap.",
+    mentalModel: "A ledger of best-known distances; repeatedly settle the cheapest unsettled node and relax its outgoing edges.",
+    workedExample: "S→A(4), S→B(2), B→A(1), A→D(5): settle B(2), relax A to 3, settle A(3), settle D(8). The direct S→A(4) lost to the two-hop route.",
+    commonTrap: "Settling a node twice or relaxing into settled nodes — a settled distance is final (that is why negative edges break the algorithm).",
+    practicePrompt: "After each settlement, read the ledger out loud and name the next cheapest frontier node.",
+    explainBack: "Explain relaxation, why settled nodes never reopen, and what edge property that assumption requires."
+  },
+  "dp-fib": {
+    why: "Fibonacci is the smallest honest demo of memoization: exponential branching collapses to linear work.",
+    mentalModel: "fib(n) branches twice per call, but there are only n distinct questions — store each answer the first time it is computed.",
+    workedExample: "fib(5) calls fib(3) twice and fib(2) three times; with a memo, each is computed once: 0,1,1,2,3,5.",
+    commonTrap: "Memoizing after the recursive call instead of checking before it — the check must gate every recursion.",
+    practicePrompt: "Count the branches naive fib(6) makes, then trace the memoized version and count lookups.",
+    explainBack: "Explain why n alone is a sufficient key and where the exponential tree went."
+  },
+  "dp-knapsack": {
+    why: "Knapsack is the canonical two-dimensional DP: state is (items considered, capacity remaining).",
+    mentalModel: "dp[i][w] = best value using the first i items within capacity w; each item is a take-or-skip decision.",
+    workedExample: "Items (w2,v3),(w3,v4), capacity 5: both fit (2+3=5 weight, 3+4=7 value), so dp[2][5] = 7; at capacity 4 only one fits and dp[2][4] = 4.",
+    commonTrap: "Iterating capacity ascending with a single row while allowing repeats — that solves the unbounded variant, not 0/1.",
+    practicePrompt: "For one cell, say what skipping means, what taking means, and which two earlier cells each reads.",
+    explainBack: "Explain the state, the take-or-skip recurrence, and how to recover the chosen items from the table."
+  },
+  "dp-lcs": {
+    why: "LCS teaches the match/mismatch recurrence that reappears in edit distance and diff tools.",
+    mentalModel: "dp[i][j] is the LCS length of the two prefixes; matches extend the diagonal, mismatches inherit the best neighbor.",
+    workedExample: "LCS of \"ABCBDAB\" and \"BDCABA\": matching B…A…B or B…D…A gives length 4 — the final cell reads 4.",
+    commonTrap: "On a match, taking max(up, left) instead of diagonal+1 — a match must extend the smaller prefixes.",
+    practicePrompt: "Fill one row by hand, saying match-vs-mismatch at each cell before looking at the rule.",
+    explainBack: "Explain both recurrence branches and how backtracking recovers the actual subsequence."
+  },
+  "challenge-two-sum": {
+    why: "Two Sum is the classic space-buys-time trade: a hash map turns pair search from O(n²) into one pass.",
+    mentalModel: "For each value, the question 'have I seen target − value?' is a map lookup, not a rescan.",
+    workedExample: "[2,7,11,15], target 9: see 2, store it; see 7, ask for 9−7=2 → hit at indices [0,1].",
+    commonTrap: "Inserting the current value before the lookup pairs a value with itself when target is double the value.",
+    practicePrompt: "Trace one pass, saying the complement you ask for at each step before the map answers.",
+    explainBack: "Explain what the map remembers and why the lookup must precede the insert."
+  },
+  "challenge-merge-arrays": {
+    why: "Merging two sorted runs is the inner loop of merge sort and the heart of external sorting.",
+    mentalModel: "Two fingers, one output: always take the smaller head; ties come from the left run to stay stable.",
+    workedExample: "[1,3,5] + [2,4,6]: take 1, 2, 3, 4, 5, 6 — six takes, zero comparisons wasted.",
+    commonTrap: "Stopping when one run empties and dropping the other run's tail — the drain loop is not optional.",
+    practicePrompt: "Say which finger moves on each take and why ties belong to the left run.",
+    explainBack: "Explain why the merge is linear and where stability is decided."
+  },
+  "challenge-bubble-impl": {
+    why: "This is retrieval practice: you traced bubble sort in the Sorting unit — now rebuild it from memory, early exit included.",
+    mentalModel: "Nested sweeps with a swap flag: any pass with zero swaps proves the unknown region is empty and sorting is done.",
+    workedExample: "[5,1,4,2,8]: pass one swaps to [1,4,2,5,8]... final [1,2,4,5,8] — a later zero-swap pass stops early.",
+    commonTrap: "Mutating the input array instead of copying — callers keep a reference and see your intermediate swaps.",
+    practicePrompt: "Write the loop skeleton from memory first, then check against the trace you remember.",
+    explainBack: "Explain the early-exit flag by describing the pass that makes it fire."
+  },
   "capstone-arcade": {
     why: "The capstone tests whether the learning loop transfers to unseen problems, not whether you remember labels.",
     mentalModel: "Read constraints, name the invariant, choose the structure, trace one example, then code.",
@@ -1040,7 +1188,19 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
             text("linked-list-read", "Pointer contracts", ["A linked list node owns a value and a pointer to the next node.", "Most bugs happen when a temporary pointer is lost before the reconnect."]),
             diagram("linked-list-pointer-skia", "Skia pointer manipulative", "skia", "linked-list-rewire", "Drag nodes on native canvas and keep the chain connected.", { nodes: ["head", "current", "next"] }),
             codeTrace("linked-list-trace", "Insert after current", "current.next = new Node(value, current.next);", ["Save current", "Create node", "Point new node to old next", "Point current to new node"]),
-            quiz("linked-list-check", "What must stay reachable during insertion?", "name-invariant"),
+            quiz("linked-list-check", "What must stay reachable during insertion?", "keep-reachability", undefined, {
+              options: [
+                { id: "keep-reachability", label: "The rest of the chain from head" },
+                { id: "new-node-only", label: "Only the new node being inserted" },
+                { id: "write-order", label: "The order the two pointer updates are written" }
+              ],
+              feedback: "Right. The reconnect overwrites current.next, so the old tail must already be saved on the new node.",
+              incorrectFeedback: "Not yet. Insertion rewires one pointer, and whatever that pointer still references must be reachable somewhere first.",
+              optionFeedback: {
+                "new-node-only": "The new node is what you are adding — the risk is the nodes that already exist. What does current.next still point at when you overwrite it?",
+                "write-order": "Order matters, but reachability is the deeper contract: whichever order you choose, no existing node may become unreachable."
+              }
+            }),
             lab("linked-list-lab", "Repair the chain", "skia", "linked-list-rewire", "Reconnect a broken list without dropping a node.", "All nodes remain reachable from head.")
           ])
         ]
@@ -1055,7 +1215,19 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
             text("hash-load-read", "Buckets and pressure", ["A hash table is fast when keys spread across buckets.", "Load factor tells you when collisions become too common."]),
             simulation("hash-collision-motion", "Collision timeline", "anime", "hash-collision-timeline", ["insert", "collide", "resize"], "Learner predicts when resize happens."),
             diagram("hash-bucket-map", "Bucket map", "svg", "bucket-map", "Compare before and after resize.", { buckets: [1, 4, 2, 0, 3] }),
-            quiz("hash-table-check", "What does resizing protect?", "name-invariant", "hash-collision-motion"),
+            quiz("hash-table-check", "What does resizing protect?", "resize-protect", "hash-collision-motion", {
+              options: [
+                { id: "resize-protect", label: "Lookup speed as buckets fill with collisions" },
+                { id: "memory-protect", label: "Total memory usage" },
+                { id: "insert-order", label: "The order keys were inserted in" }
+              ],
+              feedback: "Right. More buckets spread the same keys thinner, so chains stay short and lookups stay near constant.",
+              incorrectFeedback: "Not yet. Resizing spends memory upfront so buckets do not crowd — which cost does that protect?",
+              optionFeedback: {
+                "memory-protect": "Resizing actually spends more memory. It buys speed, not savings.",
+                "insert-order": "Tables never promise insertion order; the risk of a crowded table is slow lookups."
+              }
+            }),
             lab("hash-table-lab", "Balance the buckets", "anime", "hash-collision-timeline", "Insert keys while keeping bucket pressure under control.", "No bucket exceeds the collision threshold.")
           ]),
           conceptLesson("sliding-window", "Sliding Window", "Maintain a moving window so repeated work falls away.", "name-invariant")
@@ -1072,7 +1244,19 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
             text("tree-rotation-read", "Rotation promise", ["A rotation changes height while preserving inorder order.", "The local subtree changes shape; the sorted sequence stays identical."]),
             simulation("tree-rotation-3d", "Tree rotation 3D", "three", "tree-rotation-scene", ["rotate-left", "rotate-right", "reset"], "The inorder sequence remains 1,2,3,4,5."),
             diagram("tree-rotation-fallback", "Rotation fallback", "svg", "tree-rotation-2d", "Step through the same rotation in 2D.", { before: ["1", "2", "3"], after: ["1", "3", "2"] }),
-            quiz("tree-rotation-check", "What must stay true after rotation?", "name-invariant", "tree-rotation-3d"),
+            quiz("tree-rotation-check", "What must stay true after rotation?", "inorder-kept", "tree-rotation-3d", {
+              options: [
+                { id: "inorder-kept", label: "The inorder sequence stays sorted" },
+                { id: "height-halved", label: "The tree height is cut in half" },
+                { id: "leaves-level", label: "All leaves end up at the same depth" }
+              ],
+              feedback: "Right. A rotation only reshapes local pointers; the sorted inorder walk reads identically before and after.",
+              incorrectFeedback: "Not yet. Rotations are local choreography — which global property of a search tree must survive them?",
+              optionFeedback: {
+                "height-halved": "One rotation nudges height by one; balance is rebuilt over many rotations, never in a single halving.",
+                "leaves-level": "Rotations deliberately make depths uneven — that is how height gets redistributed. Sorted order is the survivor."
+              }
+            }),
             lab("tree-rotation-lab", "Balance the subtree", "three", "tree-rotation-scene", "Rotate until the selected subtree height drops.", "Tree height decreases while sorted order remains.")
           ])
         ]
@@ -1087,7 +1271,19 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
             text("frontier-read", "Frontier discipline", ["BFS explores by distance using a queue.", "DFS explores by depth using a stack or call stack."]),
             diagram("frontier-d3", "D3 frontier graph", "d3", "frontier-graph", "Toggle queue and stack to see traversal order.", { nodes: ["A", "B", "C", "D", "E"], edges: [["A", "B"], ["A", "C"], ["B", "D"], ["C", "E"]] }),
             codeTrace("frontier-trace", "BFS loop", "while (queue.length) { visit(queue.shift()); }", ["enqueue start", "dequeue", "visit neighbors", "mark seen"]),
-            quiz("frontier-check", "Which structure gives shortest unweighted paths?", "name-invariant", "frontier-d3"),
+            quiz("frontier-check", "Which structure gives shortest unweighted paths?", "queue-layers", "frontier-d3", {
+              options: [
+                { id: "queue-layers", label: "A queue expanding by distance layers" },
+                { id: "stack-depth", label: "A stack diving depth-first" },
+                { id: "heap-order", label: "A heap ordered by node id" }
+              ],
+              feedback: "Right. The queue guarantees nearer nodes are always processed first, so first arrival is along the fewest edges.",
+              incorrectFeedback: "Not yet. Shortest unweighted paths need the frontier to expand nearest-first — which discipline does that?",
+              optionFeedback: {
+                "stack-depth": "A stack commits to one deep path before seeing shorter alternatives, so first arrival can be far from shortest.",
+                "heap-order": "Heaps order by priority, but with no weights there is nothing to prioritize — distance layering is what unweighted graphs need."
+              }
+            }),
             lab("frontier-lab", "Find the frontier", "d3", "frontier-graph", "Reach every node without revisiting one.", "Every node is visited once.")
           ]),
           conceptLesson("shortest-paths", "Shortest Paths", "Separate unweighted BFS from weighted relaxation.", "name-invariant")
@@ -1101,7 +1297,7 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
           conceptLesson("sorting-invariants", "Sorting Invariants", "Name the sorted region and the unknown region before every pass.", "name-invariant"),
           lesson("binary-search-invariants", "Binary Search Invariants", "Keep the answer inside a sorted window while cutting the work in half.", ["Maintain low and high bounds", "Explain logarithmic search"], [
             text("binary-search-read", "The window promise", ["Binary search is not about guessing the middle.", "It is about preserving the promise that the answer, if it exists, is inside the current window."]),
-            audio("binary-search-audio", "Binary search audio", "Low and high are a contract. Mid is just the question you ask to shrink that contract.", 64),
+            audio("binary-search-audio", "Binary search audio", "Low and high are a contract: everything between them is where the target may still live. Mid is just the question you ask to shrink that contract. Compare once, discard the impossible half, and the promise survives until one slot remains.", 64),
             diagram("binary-search-window", "Binary search window", "d3", "binary-search-window", "Drag the target and watch low/high shrink.", { values: [4, 8, 12, 16, 20, 24, 28], target: 20 }),
             codeTrace("binary-search-trace", "Binary search loop", "while (lo <= hi) { const mid = Math.floor((lo + hi) / 2); }", ["choose mid", "compare target", "discard impossible half", "preserve window"]),
             quiz("binary-search-check", "Why is binary search fast on sorted data?", "halve-space", "binary-search-window"),
@@ -1120,7 +1316,19 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
             text("dp-grid-read", "Cells are promises", ["Each cell stores the best answer for a smaller problem.", "The fill order matters because a cell can only use solved neighbors."]),
             diagram("dp-grid-fill", "DP grid fill", "svg", "dp-grid", "Tap cells in dependency order.", { rows: 4, columns: 5, dependencies: ["top", "left"] }),
             simulation("dp-grid-motion", "DP fill timeline", "anime", "dp-grid-timeline", ["step", "reset", "auto"], "Every highlighted cell has solved dependencies."),
-            quiz("dp-grid-check", "When is a DP cell ready?", "name-invariant", "dp-grid-fill"),
+            quiz("dp-grid-check", "When is a DP cell ready?", "deps-solved", "dp-grid-fill", {
+              options: [
+                { id: "deps-solved", label: "When every cell it depends on is solved" },
+                { id: "row-order", label: "When its row is reached left to right" },
+                { id: "any-order", label: "In any order; dependencies do not matter" }
+              ],
+              feedback: "Right. A cell stores the answer for one exact subproblem, and that answer must be built from already-solved smaller problems.",
+              incorrectFeedback: "Not yet. Fill order is not visual convenience — what must already exist before a cell can compute its value?",
+              optionFeedback: {
+                "row-order": "Most grids do fill row by row, but that is a habit, not the rule — diagonals and reversed fills work when dependencies allow.",
+                "any-order": "Reading an unsolved neighbor returns garbage; dependency order is exactly what makes dynamic programming correct."
+              }
+            }),
             lab("dp-grid-lab", "Fill the table", "svg", "dp-grid", "Complete a grid without using unsolved neighbors.", "All dependencies are satisfied.")
           ]),
           conceptLesson("greedy-choice", "Greedy Choice", "Prove a local choice is safe before trusting it.", "name-invariant")
@@ -1170,7 +1378,7 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
           conceptLesson("problem-reading", "Problem Reading", "Extract inputs, outputs, constraints, and hidden invariants before coding.", "name-invariant"),
           conceptLesson("choose-data-structure", "Choose the Data Structure", "Map desired operations to the structure that makes them natural.", "name-invariant"),
           lesson("capstone-arcade", "Capstone Arcade", "Solve a mixed set of algorithm challenges with hints, checks, and reflections.", ["Pick an approach", "Justify complexity", "Practice under timed feedback"], [
-            text("capstone-read", "Capstone loop", ["Read the problem.", "Name the invariant.", "Pick the structure.", "Trace one example.", "Only then code."]),
+            text("capstone-read", "Capstone loop", ["Read the problem and name the invariant in one sentence.", "Pick the structure the invariant points at, then trace one tiny example before writing code."]),
             lab("capstone-sort-lab", "Sorting arcade", "svg", "sorting-bars", "Sort a noisy input by choosing comparisons and swaps.", "Array is sorted with minimal unnecessary swaps.", 24),
             lab("capstone-graph-lab", "Graph route arcade", "d3", "frontier-graph", "Find the shortest unweighted route while avoiding revisits.", "Route reaches the goal with BFS frontier discipline.", 24),
             project("capstone-project", "Build an algorithm explainer", "Create a tiny explainer for one unseen problem using at least one diagram, one check, and one complexity claim.", ["Problem summary", "Invariant", "Diagram", "Quiz", "Complexity note"], 40),
@@ -1259,6 +1467,12 @@ export function validateCourse(course: Course): ValidationResult {
       if (!item.blocks.some((block) => block.kind === "quiz" || block.kind === "lab" || block.kind === "project")) {
         warnings.push(`Lesson ${item.id} has no assessment block.`);
       }
+      const guide = getLessonLearningGuide(item);
+      const fallbackGuideFields = (["workedExample", "mentalModel"] as const)
+        .filter((field) => guide[field].startsWith("Use one tiny input") || /^Treat .+ as a contract/.test(guide[field]));
+      if (fallbackGuideFields.length) {
+        warnings.push(`Lesson ${item.id} uses the template learning guide (${fallbackGuideFields.join(", ")}); author it.`);
+      }
       for (const block of item.blocks) {
         if (seenIds.has(block.id)) {
           errors.push(`Duplicate block id: ${block.id}`);
@@ -1309,7 +1523,9 @@ export function scoreCourseCheck(course: Course, quizId: string, selectedOptionI
   return {
     correct,
     xpAwarded: correct ? quizBlock.xp : 0,
-    feedback: correct ? quizBlock.feedback : quizBlock.incorrectFeedback,
+    feedback: correct
+      ? quizBlock.feedback
+      : quizBlock.optionFeedback?.[selectedOptionId] ?? quizBlock.incorrectFeedback,
     nextBlockId: quizBlock.nextBlockId
   };
 }

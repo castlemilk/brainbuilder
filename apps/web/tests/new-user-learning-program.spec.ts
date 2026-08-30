@@ -49,7 +49,7 @@ test("new learner completes the algorithms learning program lifecycle", async ({
   await page.locator("[data-animated-stage]").first().locator("xpath=ancestor::article[1]").getByRole("button", { name: /next stage/i }).click();
   await expect(page.locator("[data-animated-stage]").first()).toHaveAttribute("data-stage-step", "1");
 
-  await page.getByRole("button", { name: /name the invariant and preserve it/i }).click();
+  await page.getByRole("button", { name: /how the amount of work grows as input size changes/i }).click();
   await expect(page.getByText(/right|nice|correct|invariant/i).first()).toBeVisible();
   await page.getByRole("button", { name: /complete lesson/i }).click();
   await expect(page.getByText(/lesson complete/i)).toBeVisible();

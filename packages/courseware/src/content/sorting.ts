@@ -59,12 +59,12 @@ export const sortingLessons: CourseLesson[] = [
         undefined,
         {
           options: [
-            { id: "opt-n2", label: "O(n^2)" },
-            { id: "opt-n", label: "O(n)" },
-            { id: "opt-logn", label: "O(log n)" }
+            { id: "opt-n2", label: "O(n^2) — every adjacent pair compared across passes" },
+            { id: "opt-n", label: "O(n) — one pass when the array is already sorted" },
+            { id: "opt-logn", label: "O(log n) — halving the unknown region each pass" }
           ],
-          feedback: "Right. Roughly n^2 / 2 comparisons happen across all passes in the worst case.",
-          incorrectFeedback: "Not yet. Count the nested comparisons across every pass."
+          incorrectFeedback: "Not yet. Count the nested work: each of the n−1 passes can compare nearly n adjacent pairs in the worst case.",
+          feedback: "Right. Every pass compares adjacent pairs across the unknown region, so worst-case comparisons grow with n squared."
         }
       ),
       reflection("bubble-sort-reflection", "When would you actually choose bubble sort over a faster algorithm?")
@@ -121,12 +121,12 @@ function partition(arr: number[], low: number, high: number): number {
         undefined,
         {
           options: [
-            { id: "opt-nlogn", label: "O(n log n)" },
-            { id: "opt-n2", label: "O(n^2)" },
-            { id: "opt-n", label: "O(n)" }
+            { id: "opt-nlogn", label: "O(n log n) — balanced partitions split the work evenly" },
+            { id: "opt-n2", label: "O(n^2) — degenerate partitions peel one element at a time" },
+            { id: "opt-n", label: "O(n) — a single partition on a lucky pivot" }
           ],
-          feedback: "Right. Balanced partitions give a recursion depth of about log n with n work per level.",
-          incorrectFeedback: "Not yet. Think about balanced recursion depth times the work per level."
+          incorrectFeedback: "Not yet. Average depth is log n with n comparisons per level; ask what lopsided partitions do to that depth.",
+          feedback: "Right. Balanced partitions give log n levels of n comparisons each, so average work is n log n."
         }
       ),
       reflection("quick-sort-reflection", "Why can quick sort degrade to O(n^2), and what pivot choice prevents it?")
@@ -171,7 +171,7 @@ function merge(left: number[], right: number[]): number[] {
           "Append any remaining elements"
         ]
       ),
-      simulation("merge-sort-sim", "Merge walkthrough", "svg", "sorting-bars", ["step", "play", "reset"], "Sorted halves merge in O(n)."),
+      simulation("merge-sort-sim", "Merge walkthrough", "svg", "sorting-bars", ["step", "play", "reset"], "Each merge takes the smaller head from two sorted runs, so one level of merging costs linear work."),
       quiz(
         "merge-sort-check",
         "What extra space does merge sort require?",
@@ -184,7 +184,7 @@ function merge(left: number[], right: number[]): number[] {
             { id: "opt-ologn", label: "O(log n) stack only" }
           ],
           feedback: "Right. Merging needs a temporary array of size proportional to n.",
-          incorrectFeedback: "Not yet. The merge step copies values into a new array."
+          incorrectFeedback: "Not yet. Every level of splitting produces runs that must be copied into a new merged array — track where the output lives."
         }
       ),
       reflection("merge-sort-reflection", "Why is merge sort preferred over quick sort when stability matters?")
@@ -210,9 +210,9 @@ function merge(left: number[], right: number[]): number[] {
         undefined,
         {
           options: [
-            { id: "opt-merge", label: "Merge sort" },
-            { id: "opt-quick", label: "Quick sort" },
-            { id: "opt-bubble", label: "Bubble sort" }
+            { id: "opt-merge", label: "Merge sort — stable with guaranteed O(n log n)" },
+            { id: "opt-quick", label: "Quick sort — fast on average, not stable" },
+            { id: "opt-bubble", label: "Bubble sort — stable but quadratic in practice" }
           ],
           feedback: "Right. Merge sort is the only one of the three that is both stable and guaranteed O(n log n).",
           incorrectFeedback: "Not yet. Check stability and worst-case guarantee, not just average speed."

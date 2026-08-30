@@ -110,7 +110,10 @@ describe("courseware framework", () => {
       "greedy-intervals-lab",
       "backtracking-prune-lab",
       "union-find-components-lab",
-      "topological-order-lab"
+      "topological-order-lab",
+      "dijkstra-lab",
+      "bst-insert-lab",
+      "dp-knapsack-lab"
     ]));
     for (const lab of codingLabs) {
       expect(lab.hints?.length, `${lab.id} carries at least three hints`).toBeGreaterThanOrEqual(3);

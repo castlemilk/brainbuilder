@@ -16,15 +16,15 @@ export const graphsDpLessons: CourseLesson[] = [
   lesson(
     "graph-bfs-dfs",
     "Graph Traversal: BFS & DFS",
-    "Explore a graph with a queue (BFS, by distance) or a stack/recursion (DFS, by depth).",
+    "Review and deepen: recall the queue-versus-stack frontier you met in the Graphs unit, then verify against the trace.",
     [
-      "Explain the queue versus stack difference",
+      "Recall the queue versus stack difference before reading",
       "State what BFS guarantees on unweighted graphs"
     ],
     [
       text("graph-bfs-dfs-read", "What it does", [
-        "BFS uses a queue and visits nodes by increasing distance from the start.",
-        "DFS uses a stack or recursion and dives deep before backtracking.",
+        "You met this frontier discipline in the Graphs unit: the container decides the order of discovery. Answer the check below from memory first.",
+        "BFS uses a queue and visits nodes by increasing distance from the start; DFS uses a stack or recursion and dives deep before backtracking.",
         "Both need a visited set to avoid revisiting nodes in cycles.",
         "On unweighted graphs BFS finds the fewest-edge path."
       ]),
@@ -75,11 +75,11 @@ function dfs(graph: Map<string, string[]>, start: string): string[] {
           options: [
             { id: "opt-bfs", label: "BFS (queue, by distance)" },
             { id: "opt-dfs", label: "DFS (stack, by depth)" },
-            { id: "opt-either", label: "Either one" }
+            { id: "opt-either", label: "Either — both reach every node eventually" }
           ],
           feedback:
             "Right. Expanding by distance layer guarantees the first time you reach a node is along the fewest edges.",
-          incorrectFeedback: "Not yet. Which structure expands nearest nodes first?"
+          incorrectFeedback: "Not yet. Reaching a node eventually is not the bar — which order guarantees the first arrival is already the shortest route?"
         }
       ),
       reflection(
@@ -134,6 +134,31 @@ function dfs(graph: Map<string, string[]>, start: string): string[] {
         ]
       ),
       simulation("dijkstra-sim", "Relaxation wave", "svg", "frontier-graph", ["step", "play", "reset"], "Settled nodes never improve once chosen."),
+      lab(
+        "dijkstra-lab",
+        "Relax the edges",
+        "anime",
+        "coding-lab",
+        "Implement shortestDistances(numNodes, edges, source) so it returns the cheapest distance per node using Dijkstra, with -1 for unreachable nodes. Each edge is [from, to, weight] and directed.",
+        "Returns [0,3,1,4] for the diamond graph and -1 for unreachable nodes.",
+        24,
+        `function shortestDistances(numNodes, edges, source) {
+  // Track the best known distance per node (-1 means not reached yet).
+  // Repeatedly settle the cheapest unsettled reached node,
+  // then relax its outgoing edges.
+  return [];
+}`,
+        [
+          { args: [4, [[0, 1, 4], [0, 2, 1], [2, 1, 2], [1, 3, 1]], 0], expected: [0, 3, 1, 4] },
+          { args: [3, [], 0], expected: [0, -1, -1] },
+          { args: [2, [[0, 1, 7]], 1], expected: [-1, 0] }
+        ],
+        [
+          "Build an adjacency list of [to, weight] pairs, and keep a settled set separate from the distance array.",
+          "Pick the next node: the unsettled node with the smallest non-negative distance.",
+          "Relax each outgoing edge with dist + weight, improving the neighbor only when it is unreachable (-1) or more expensive."
+        ]
+      ),
       quiz(
         "dijkstra-check",
         "Why does Dijkstra fail with negative edge weights?",
@@ -147,7 +172,7 @@ function dfs(graph: Map<string, string[]>, start: string): string[] {
           ],
           feedback:
             "Right. Once a node is marked settled, Dijkstra never revisits it, but a negative edge could reduce its distance afterward.",
-          incorrectFeedback: "Not yet. What assumption about settled distances breaks?"
+          incorrectFeedback: "Not yet. Dijkstra locks a node's distance the moment it settles — what could a negative edge do to a locked distance afterward?"
         }
       ),
       reflection(
@@ -166,8 +191,8 @@ function dfs(graph: Map<string, string[]>, start: string): string[] {
     ],
     [
       text("dp-fib-read", "What it does", [
-        "Naive recursive Fibonacci recomputes the same subproblems exponentially.",
-        "Memoization stores each solved subproblem (here, just n) the first time it is computed.",
+        "Review: the Recursion to Memo lesson in the DP & Greedy unit named the memo key. Here you watch that key pay off on Fibonacci — predict the cost before reading.",
+        "Naive recursive Fibonacci recomputes the same subproblems exponentially; memoization stores each solved subproblem (here, just n) the first time it is computed.",
         "Later calls reuse the stored answer instead of branching again.",
         "Cost drops from exponential to O(n) time and O(n) space."
       ]),
@@ -203,7 +228,7 @@ function dfs(graph: Map<string, string[]>, start: string): string[] {
           ],
           feedback:
             "Right. Each subproblem is solved once, so the work is linear in n.",
-          incorrectFeedback: "Not yet. Each unique subproblem is computed how many times?"
+          incorrectFeedback: "Not yet. Count how many times each distinct question fib(k) gets answered — with a memo, that count is exactly one."
         }
       ),
       reflection(
@@ -253,6 +278,30 @@ function dfs(graph: Map<string, string[]>, start: string): string[] {
         ]
       ),
       simulation("dp-knapsack-sim", "Knapsack table", "svg", "dp-grid-fill", ["step", "play", "reset"], "The last cell holds the optimum value."),
+      lab(
+        "dp-knapsack-lab",
+        "Fill the knapsack table",
+        "anime",
+        "coding-lab",
+        "Implement knapsack(weights, values, capacity) so it returns the maximum value achievable without exceeding the capacity. Each item may be taken at most once.",
+        "Returns 7 for two items that both fit at capacity 5 and 0 when nothing fits.",
+        24,
+        `function knapsack(weights, values, capacity) {
+  // dp[i][w] = best value using the first i items within capacity w.
+  // Each item is a take-or-skip decision against the row above.
+  return 0;
+}`,
+        [
+          { args: [[2, 3, 4, 5], [3, 4, 5, 6], 5], expected: 7 },
+          { args: [[1, 1, 1], [10, 20, 30], 2], expected: 50 },
+          { args: [[5], [10], 3], expected: 0 }
+        ],
+        [
+          "Build a (n+1) by (capacity+1) table of zeros; row i means the first i items are considered.",
+          "For each cell, skipping reads dp[i-1][w]; taking reads dp[i-1][w - weights[i-1]] + values[i-1] when the item fits.",
+          "Take the max of skip and take, and answer with dp[n][capacity]."
+        ]
+      ),
       quiz(
         "dp-knapsack-check",
         "What does dp[i][w] represent?",
@@ -266,7 +315,7 @@ function dfs(graph: Map<string, string[]>, start: string): string[] {
           ],
           feedback:
             "Right. The state is the optimal value for a prefix of items under a capacity bound.",
-          incorrectFeedback: "Not yet. What two things does the state capture?"
+          incorrectFeedback: "Not yet. The state must pin down both halves of the decision: how many items are on the table and how much room is left."
         }
       ),
       reflection(
@@ -322,11 +371,11 @@ function dfs(graph: Map<string, string[]>, start: string): string[] {
           options: [
             { id: "opt-diag", label: "dp[i-1][j-1] + 1" },
             { id: "opt-max", label: "max(dp[i-1][j], dp[i][j-1])" },
-            { id: "opt-zero", label: "0" }
+            { id: "opt-zero", label: "0 — the match resets the count" }
           ],
           feedback:
             "Right. A matching character extends the LCS found in the smaller prefixes by one.",
-          incorrectFeedback: "Not yet. Which previous cell grows when they match?"
+          incorrectFeedback: "Not yet. On a match, the shared character extends an answer that already exists — which earlier cell holds that shorter common subsequence?"
         }
       ),
       reflection(

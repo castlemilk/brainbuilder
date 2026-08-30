@@ -44,7 +44,7 @@ export const searchingLessons: CourseLesson[] = [
         { id: "opt-stable", label: "It is a stable sort" }
       ],
       feedback: "Right. Linear search needs no ordering and only constant extra space.",
-      incorrectFeedback: "Not yet. Think about what preprocessing (or lack of it) linear search requires."
+        incorrectFeedback: "Not yet. Binary search needs the sorted contract; linear search is the method that skips preprocessing entirely."
     }),
     reflection("linear-search-reflection", "Why is linear search still used despite O(n) cost?")
   ]),
@@ -84,7 +84,7 @@ export const searchingLessons: CourseLesson[] = [
         { id: "opt-stable", label: "To keep equal elements ordered" }
       ],
       feedback: "Right. Sorted order is what guarantees the discarded half can never hold the target.",
-      incorrectFeedback: "Not yet. The discard step relies on ordering."
+        incorrectFeedback: "Not yet. Ordering is what proves the target cannot be in the discarded half — without it the cut is a guess."
     }),
     reflection("binary-search-code-reflection", "What breaks if you forget to move low or high and only compare the midpoint?")
   ]),
@@ -124,12 +124,12 @@ export const searchingLessons: CourseLesson[] = [
     quiz("jump-search-check", "What is jump search's time complexity?", "opt-sqrt", undefined, {
       question: "What is jump search's time complexity?",
       options: [
-        { id: "opt-sqrt", label: "O(sqrt n)" },
-        { id: "opt-logn", label: "O(log n)" },
-        { id: "opt-n", label: "O(n)" }
+        { id: "opt-sqrt", label: "O(sqrt n) — √n jumps plus at most √n scans" },
+        { id: "opt-logn", label: "O(log n) — halving the range every step" },
+        { id: "opt-n", label: "O(n) — checking every element once" }
       ],
-      feedback: "Right. Jumps of size sqrt(n) plus a linear scan of one block give O(sqrt n).",
-      incorrectFeedback: "Not yet. It is faster than linear but slower than binary search."
+      incorrectFeedback: "Not yet. Size the jumps to the array length: √n block hops plus a √n linear scan inside one block beats linear but loses to halving.",
+      feedback: "Right. The block size balances the two costs: about √n jumps forward and at most √n steps scanning one block."
     }),
     reflection("jump-search-reflection", "When might jump search beat binary search in practice?")
   ])

@@ -383,7 +383,7 @@ describe("Brainbuilder web app", () => {
 
     expect(window.location.pathname).toBe("/courses/algorithms-data-structures/lessons/big-o-as-shape");
     expect(screen.getByText(/0\/\d+ lessons complete/i)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /name the invariant and preserve it/i }));
+    await user.click(screen.getByRole("button", { name: /how the amount of work grows as input size changes/i }));
     await user.click(screen.getByRole("button", { name: /complete lesson/i }));
 
     expect(screen.getByText(/lesson complete/i)).toBeInTheDocument();

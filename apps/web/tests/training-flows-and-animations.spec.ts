@@ -75,7 +75,7 @@ test("binary search lesson training flow covers diagram, trace, quiz, and lab fe
   await expect(traceStage).toHaveAttribute("data-stage-step", "1");
   await expect(page.getByText(/trace state 2/i)).toBeVisible();
 
-  const wrongAnswer = page.getByRole("button", { name: /scan the structure from the left every time/i });
+  const wrongAnswer = page.getByRole("button", { name: /check every earlier item again each time/i });
   await wrongAnswer.click();
   await expect(wrongAnswer).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText(/not yet.*invariant/i)).toBeVisible();
@@ -120,7 +120,8 @@ test("every course quiz check accepts correct answers and shows incorrect feedba
       const wrongButton = page.getByRole("button", { name: wrongOption!.label }).first();
       await wrongButton.click();
       await expect(wrongButton).toHaveAttribute("aria-pressed", "true");
-      await expect(page.getByText(quiz.incorrectFeedback).first()).toBeVisible();
+      const expectedWrongFeedback = quiz.optionFeedback?.[wrongOption!.id] ?? quiz.incorrectFeedback;
+      await expect(page.getByText(expectedWrongFeedback).first()).toBeVisible();
 
       const correctButton = page.getByRole("button", { name: correctOption!.label }).first();
       await correctButton.click();

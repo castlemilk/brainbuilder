@@ -63,11 +63,11 @@ export const challengeLessons: CourseLesson[] = [
       question: "What is the time complexity of the hash-map one-pass solution?",
       options: [
         { id: "opt-on", label: "O(n) time, O(n) space" },
-        { id: "opt-n2", label: "O(n^2) time" },
-        { id: "opt-logn", label: "O(log n) time" }
+        { id: "opt-n2", label: "Nested loops over all pairs: O(n^2) time" },
+        { id: "opt-logn", label: "Halving candidates each step: O(log n) time" }
       ],
       feedback: "Right. One pass plus O(1) average map lookups, at the cost of O(n) extra space.",
-      incorrectFeedback: "Not yet. How many times do we scan the array?"
+      incorrectFeedback: "Not yet. The map remembers every value you pass, so the array is scanned exactly once — where would nested scanning come from?"
     }),
     reflection("challenge-two-sum-reflection", "Why does a hash map beat the nested-loop brute force here?")
   ]),
@@ -122,38 +122,33 @@ export const challengeLessons: CourseLesson[] = [
       question: "What is the time complexity of the two-pointer merge?",
       options: [
         { id: "opt-mn", label: "O(m + n)" },
-        { id: "opt-nlogn", label: "O(n log n)" },
+        { id: "opt-nlogn", label: "Concatenate then re-sort everything: O(n log n)" },
         { id: "opt-n", label: "O(n) where n is the larger array" }
       ],
       feedback: "Right. Each element from both arrays is visited exactly once.",
-      incorrectFeedback: "Not yet. How many total elements are processed?"
+      incorrectFeedback: "Not yet. Both inputs are already sorted — count the total elements both fingers will ever walk, not the comparisons a resort would need."
     }),
     reflection("challenge-merge-arrays-reflection", "How would you merge in place to avoid the extra array?")
   ]),
-  lesson("challenge-bubble-impl", "Challenge: Implement Bubble Sort", "Write bubble sort to sort an array in ascending order.", ["Implement the nested comparison and swap", "Add the early-exit optimization"], [
+  lesson("challenge-bubble-impl", "Challenge: Bubble Sort From Memory", "Rebuild bubble sort from memory — you traced it in the Sorting unit; retrieval practice beats re-reading the trace.", ["Reconstruct the nested sweep without the reference", "Add the early-exit optimization"], [
     text("challenge-bubble-impl-read", "Problem", [
+      "This is deliberate retrieval: you watched bubble sort run in the Sorting Algorithms unit. Rebuild it here without scrolling back.",
       "Implement bubble sort that sorts an integer array in ascending order.",
       "Constraints: 1 <= array.length <= 1000.",
-      "Example: [64, 34, 25, 12, 22, 11, 90] becomes [11, 12, 22, 25, 34, 64, 90].",
-      "Hint: after each pass the largest unsorted element is in place; stop early if a pass makes no swaps."
+      "Example: [64, 34, 25, 12, 22, 11, 90] becomes [11, 12, 22, 25, 34, 64, 90]."
     ]),
-    codeTrace("challenge-bubble-impl-trace", "Reference bubble sort", `function bubbleSort(arr: number[]): number[] {
+    codeTrace("challenge-bubble-impl-trace", "Pass skeleton", `function bubbleSort(arr) {
   const a = [...arr];
-  const n = a.length;
-  for (let i = 0; i < n - 1; i++) {
-    let swapped = false;
-    for (let j = 0; j < n - i - 1; j++) {
-      if (a[j] > a[j + 1]) { [a[j], a[j + 1]] = [a[j + 1], a[j]]; swapped = true; }
-    }
-    if (!swapped) break;
-  }
+  // pass promise: after pass i, the last i slots are settled
+  // compare each adjacent pair
+  // swap when the left value is larger, and remember a swap happened
+  // stop when a full pass swaps nothing
   return a;
 }`, [
-      "Copy the array to avoid mutating input",
-      "Outer loop runs at most n-1 passes",
-      "Inner loop compares adjacent pairs",
-      "Swap when left is greater than right",
-      "Break early if a pass made no swaps"
+      "Copy the array so the caller's reference stays untouched",
+      "Each pass grows the settled suffix by one slot",
+      "Adjacent comparisons drive every swap",
+      "A pass with zero swaps proves the rest is sorted"
     ]),
     lab(
       "challenge-bubble-impl-lab",
@@ -183,11 +178,11 @@ export const challengeLessons: CourseLesson[] = [
       question: "What is bubble sort's space complexity?",
       options: [
         { id: "opt-o1", label: "O(1) in place" },
-        { id: "opt-on", label: "O(n) auxiliary" },
-        { id: "opt-logn", label: "O(log n)" }
+        { id: "opt-on", label: "O(n) auxiliary — a second output array" },
+        { id: "opt-logn", label: "O(log n) — stack depth from recursion" }
       ],
       feedback: "Right. Only a few scalar variables are needed; it sorts in place.",
-      incorrectFeedback: "Not yet. Does it allocate a second array?"
+      incorrectFeedback: "Not yet. Adjacent swaps never move a value farther than one slot — ask whether any step needs new storage beyond the swap variables."
     }),
     reflection("challenge-bubble-impl-reflection", "Why does the inner loop bound shrink by i each pass?")
   ])

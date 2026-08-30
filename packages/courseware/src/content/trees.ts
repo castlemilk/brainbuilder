@@ -71,6 +71,31 @@ class BST {
         ]
       ),
       simulation("bst-insert-sim", "BST insert walk", "svg", "heap-bst-tree", ["step", "play", "reset"], "Insert and search cost follow the tree height."),
+      lab(
+        "bst-insert-lab",
+        "Walk the search path",
+        "anime",
+        "coding-lab",
+        "Implement searchPath(values, target): insert values into an empty BST in order, then return the array of node values visited while searching for target. Stop on a hit or when the next child slot is empty.",
+        "Returns [8,12,10] for the demo tree searching 10, and stops at [8,12,14] when 15 is absent.",
+        22,
+        `function searchPath(values, target) {
+  // Insert every value into a BST of { value, left, right } nodes.
+  // Then walk from the root, collecting each visited value,
+  // until the target is found or the next child is empty.
+  return [];
+}`,
+        [
+          { args: [[8, 4, 12, 10, 14, 2], 10], expected: [8, 12, 10] },
+          { args: [[8, 4, 12, 10, 14, 2], 2], expected: [8, 4, 2] },
+          { args: [[8, 4, 12, 10, 14, 2], 15], expected: [8, 12, 14] }
+        ],
+        [
+          "Insert first: at each node go left when the new value is smaller, right otherwise, and attach at the first empty child.",
+          "Searching and inserting walk the same way — compare against node.value to choose left or right.",
+          "Push each visited node's value before moving; return the moment target equals node.value or the child slot is empty."
+        ]
+      ),
       quiz(
         "bst-insert-check",
         "What is the time complexity of BST search in a balanced tree?",
@@ -79,8 +104,8 @@ class BST {
         {
           options: [
             { id: "opt-logn", label: "O(log n) by height" },
-            { id: "opt-n", label: "O(n) always" },
-            { id: "opt-1", label: "O(1) direct" }
+            { id: "opt-n", label: "O(n) always — even when the tree is balanced" },
+            { id: "opt-1", label: "O(1) — jumps straight to the value" }
           ],
           feedback: "Right. In a balanced tree the height is about log n, so each step halves the remaining subtree.",
           incorrectFeedback: "Not yet. Cost follows the tree height, not the node count directly."
@@ -95,16 +120,16 @@ class BST {
   lesson(
     "tree-traversals",
     "Tree Traversals",
-    "Visit nodes in different orders to answer different questions about a tree.",
+    "Review and deepen: recall the four orders you met in Trees & Heaps, then apply them to teardown and serialization.",
     [
-      "Name the four traversal orders",
-      "Say what inorder produces for a BST"
+      "Recall the four traversal orders before reading",
+      "Choose the right order for teardown and rebuild"
     ],
     [
       text("tree-traversals-read", "What it does", [
+        "You named these four orders in the Trees & Heaps unit — try the check below from memory before reading further.",
         "Inorder visits left, then root, then right; for a BST this yields sorted order.",
-        "Preorder visits root first, useful for copying a tree's structure.",
-        "Postorder visits children before the root, useful for deleting a tree.",
+        "Preorder visits root first, useful for copying a tree; postorder visits children before the root, useful for deleting one.",
         "Level order visits by distance from the root using a queue (breadth-first)."
       ]),
       codeTrace(
@@ -150,17 +175,21 @@ function levelOrder(root: TreeNode | null): number[][] {
       simulation("tree-traversals-sim", "Traversal orders", "svg", "heap-tree-walk", ["step", "play", "reset"], "Inorder yields sorted order for a BST."),
       quiz(
         "tree-traversals-check",
-        "Which traversal prints a BST's values in sorted order?",
-        "opt-inorder",
+        "Which traversal should you use to delete every node of a tree safely?",
+        "opt-post",
         undefined,
         {
           options: [
-            { id: "opt-inorder", label: "Inorder (left, root, right)" },
-            { id: "opt-pre", label: "Preorder (root, left, right)" },
-            { id: "opt-post", label: "Postorder (left, right, root)" }
+            { id: "opt-post", label: "Postorder: children before parent" },
+            { id: "opt-pre", label: "Preorder: parent before children" },
+            { id: "opt-in", label: "Inorder: left, parent, right" }
           ],
-          feedback: "Right. Visiting left then root then right walks a BST in ascending order.",
-          incorrectFeedback: "Not yet. Which order respects the BST ordering rule?"
+          feedback: "Right. A node may only be freed once its children are done, and postorder guarantees exactly that.",
+          incorrectFeedback: "Not yet. Deleting a parent first orphans its children — which order guarantees children finish first?",
+          optionFeedback: {
+            "opt-pre": "Preorder frees the parent first, losing the pointers to its children before they are freed.",
+            "opt-in": "Inorder frees the left child, then the parent — the right child's pointer dies with the parent before it is visited."
+          }
         }
       ),
       reflection(

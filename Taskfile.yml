@@ -129,6 +129,11 @@ tasks:
     cmds:
       - npm run test -w packages/courseware
 
+  course:audit:
+    desc: Run the deterministic course material audit
+    cmds:
+      - npm run audit -w packages/courseware
+
   test:learning-model:
     desc: Run learning model unit tests
     cmds:
