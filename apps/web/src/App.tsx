@@ -3712,6 +3712,7 @@ function SortingGame({ playground }: { playground: LearningHome["playgrounds"][n
   const [bars, setBars] = useState([42, 74, 56, 96, 34]);
   const [selected, setSelected] = useState<number[]>([]);
   const [swaps, setSwaps] = useState(0);
+  const [announcement, setAnnouncement] = useState("Pick a bar to compare. Swap two out-of-order bars and watch the sequence settle.");
   const compares = useMemo(() => Math.max(swaps + 2, 3), [swaps]);
 
   if (!playground) {
@@ -3731,10 +3732,14 @@ function SortingGame({ playground }: { playground: LearningHome["playgrounds"][n
         return copy;
       });
       setSwaps((value) => value + 1);
+      setAnnouncement(`Swapped bar ${(next[0] ?? 0) + 1} and bar ${(next[1] ?? 0) + 1}. The taller bar keeps its place; your job is making big values sink right.`);
       setSelected([]);
       return;
     }
     setSelected(next);
+    if (next.length === 1) {
+      setAnnouncement(`Bar ${(next[0] ?? 0) + 1} selected — pick a partner to compare.`);
+    }
   }
 
   return (
@@ -3772,6 +3777,7 @@ function SortingGame({ playground }: { playground: LearningHome["playgrounds"][n
           ))}
         </div>
       </div>
+      <p className="mt-3 text-sm font-bold text-muted" aria-live="polite">{announcement}</p>
     </div>
   );
 }
@@ -4499,9 +4505,9 @@ function TreeTraceGame({ playground }: { playground: LearningHome["playgrounds"]
         <button type="button" onClick={() => setChecked(true)} className="rounded-full border-2 border-ink bg-paper px-4 py-2 text-sm font-bold" aria-label="Check traced tree path">
           Check path
         </button>
-        <span className="text-sm font-bold text-muted">Selected: {path.length ? path.join(" -> ") : "none"}</span>
+        <span className="text-sm font-bold text-muted" aria-live="polite">Selected: {path.length ? path.join(" -> ") : "none"}</span>
       </div>
-      {checked ? <p className={`mt-2 text-sm font-bold ${solved ? "text-teal" : "text-ember"}`}>{solved ? "That path has height 3." : "Trace 8 -> 12 -> 14 to feel the longest path."}</p> : null}
+      {checked ? <p className={`mt-2 text-sm font-bold ${solved ? "text-teal" : "text-ember"}`} aria-live="polite">{solved ? "That path has height 3." : "Trace 8 -> 12 -> 14 to feel the longest path."}</p> : null}
     </div>
   );
 }

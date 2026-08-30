@@ -69,12 +69,33 @@ const tour = [
   { name: "progress", path: "/progress" }
 ];
 
-async function capture(page, step) {
+async function capture(page, step, actions = []) {
   await page.goto(`${baseURL}${step.path}`, { waitUntil: "domcontentloaded", timeout: 20000 });
   await page.waitForTimeout(700);
   const slug = step.name.replace(/[^a-z0-9-]/gi, "_").toLowerCase();
   const shot = resolve(outDir, `${slug}.png`);
   await page.screenshot({ path: shot, fullPage: false });
+
+  const fullShot = resolve(outDir, `${slug}-full.png`);
+  await page.screenshot({ path: fullShot, fullPage: true });
+
+  const actionLog = [];
+  for (const action of actions) {
+    const targets = typeof action === "string" ? [action] : action;
+    await page.getByRole("button", { name: targets[0] }).first().click({ timeout: 6000, force: true });
+    await page.waitForTimeout(220);
+    try {
+      const feedback = (await page.locator("section [aria-live], article [aria-live]").last().innerText()).slice(0, 220);
+      actionLog.push(`- clicked \`${targets[0]}\` → \`${feedback}\``);
+    } catch {
+      actionLog.push(`- clicked \`${targets[0]}\` (no section-level aria-live feedback)`);
+    }
+  }
+  if (actionLog.length) {
+    const postShot = resolve(outDir, `${slug}-after.png`);
+    await page.screenshot({ path: postShot, fullPage: false });
+    report.push(`\n### Post-interaction capture: ${slug}-after.png\n${actionLog.join("\n")}\n`);
+  }
 
   const snapshot = await page.locator("body").ariaSnapshot();
   const headings = await page.locator("h1, h2, h3").evaluateAll((nodes) =>
@@ -87,6 +108,8 @@ async function capture(page, step) {
     overflowScreens.push({ name: step.name, path: step.path });
   }
 
+  const a11ySubset = snapshot.split("\n").slice(0, 140).join("\n");
+
   report.push(`
 ## ${step.name} — ${step.path}
 
@@ -97,7 +120,7 @@ ${headings.map((h) => `- ${h}`).join("\n") || "(none)"}
 ${bodyText}
 
 ### Accessibility tree (abridged)
-${snapshot.slice(0, 5200)}`);
+${a11ySubset}`);
 }
 
 async function run() {
@@ -109,10 +132,28 @@ async function run() {
   });
   page.on("pageerror", (err) => consoleErrors.push(`pageerror: ${err.message.slice(0, 300)}`));
 
-  for (const step of tour) {
+  const interactionScript = {
+  "play-bubble-sort-lab": ["Select bar 1", "Select bar 2"],
+  "play-tree-height-lab": ["8", "12", "14", "Check traced tree path"],
+  "play-dp-memo-lab": ["DP cell F2", "DP cell F3", "DP cell F5", "DP cell F7"],
+  "play-collapse-tree-lab": ["Call fib(5)", "Unlock the memo"],
+  "play-state-key-lab": ["(remaining capacity)"],
+  "play-recurrence-builder-lab": ["max( ... )", "dp[i-1][w]", "dp[i-1][w - wt]", "+ val", "Run recurrence"],
+  "play-dijkstra-frontier-lab": ["Settle node A"],
+  "play-greedy-interval-lab": ["Commit interval B"],
+  "play-union-find-lab": ["Process edge B + C"],
+  "play-topo-peel-lab": ["Peel node B"],
+  "lesson-coin-change": ["Next stage"],
+  "lesson-edit-distance": ["Next stage"],
+  "lesson-quick-sort": ["Next stage"],
+  "lesson-binary-search-invariants": ["Keep the target inside"]
+};
+
+for (const step of tour) {
     try {
-      await capture(page, step);
-      console.log(`✓ ${step.name}`);
+      const actions = interactionScript[step.name] ?? [];
+      await capture(page, step, actions);
+      console.log(`✓ ${step.name}${actions.length ? ` (${actions.length} interactions)` : ""}`);
     } catch (error) {
       report.push(`\n## ${step.name} — ${step.path}\n\nFAILED: ${error.message.slice(0, 400)}`);
       console.log(`✗ ${step.name}: ${error.message.slice(0, 80)}`);

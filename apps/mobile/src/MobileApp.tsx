@@ -652,6 +652,7 @@ function SortingGame({ playground }: { playground: LearningHome["playgrounds"][n
   const [bars, setBars] = useState([42, 74, 56, 96, 34]);
   const [selected, setSelected] = useState<number[]>([]);
   const [swaps, setSwaps] = useState(0);
+  const [announcement, setAnnouncement] = useState("Pick a bar to compare. Swap two out-of-order bars and watch the sequence settle.");
   const compares = useMemo(() => Math.max(swaps + 2, 3), [swaps]);
 
   if (!playground) {
@@ -671,10 +672,14 @@ function SortingGame({ playground }: { playground: LearningHome["playgrounds"][n
         return copy;
       });
       setSwaps((value) => value + 1);
+      setAnnouncement(`Swapped bar ${(next[0] ?? 0) + 1} and bar ${(next[1] ?? 0) + 1}. The taller bar keeps its place; your job is making big values sink right.`);
       setSelected([]);
       return;
     }
     setSelected(next);
+    if (next.length === 1) {
+      setAnnouncement(`Bar ${(next[0] ?? 0) + 1} selected — pick a partner to compare.`);
+    }
   }
 
   return (
@@ -706,6 +711,7 @@ function SortingGame({ playground }: { playground: LearningHome["playgrounds"][n
         <Text style={styles.mutedText}>swaps: {swaps}</Text>
         <Text style={styles.mutedText}>compares: {compares}</Text>
       </View>
+      <Text accessibilityLiveRegion="polite" style={styles.actionStatus}>{announcement}</Text>
     </View>
   );
 }
@@ -1484,9 +1490,9 @@ function NativeTreeTraceGame({ playground }: { playground: LearningHome["playgro
         <Pressable onPress={() => setChecked(true)} accessibilityRole="button" style={({ pressed }) => [styles.compactAction, pressed && styles.pressed]}>
           <Text style={styles.answerText}>Check path</Text>
         </Pressable>
-        <Text style={styles.mutedText}>Selected: {path.length ? path.join(" -> ") : "none"}</Text>
+        <Text accessibilityLiveRegion="polite" style={styles.mutedText}>Selected: {path.length ? path.join(" -> ") : "none"}</Text>
       </View>
-      {checked ? <Text style={[styles.actionStatus, solved && styles.successStatus]}>{solved ? "That path has height 3." : "Trace 8 -> 12 -> 14 to feel the longest path."}</Text> : null}
+      {checked ? <Text accessibilityLiveRegion="polite" style={[styles.actionStatus, solved && styles.successStatus]}>{solved ? "That path has height 3." : "Trace 8 -> 12 -> 14 to feel the longest path."}</Text> : null}
       <Text style={styles.mutedText}>+{playground.xpReward} XP</Text>
     </View>
   );
