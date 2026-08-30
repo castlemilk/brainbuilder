@@ -28,6 +28,7 @@ export const treesLessons: CourseLesson[] = [
         "To search, follow the same rule and stop when the value matches or a null child is reached.",
         "Search and insert both take time proportional to the tree height."
       ]),
+      audio("bst-insert-audio", "BST insert audio", "A search tree is a decision path. At every node, one comparison decides the next hop: smaller goes left, larger goes right, until an empty child becomes the new node's home. Search follows the identical route. Both finish in time proportional to the height — balanced is fast, lopsided is a linked list in disguise.", 57),
       codeTrace(
         "bst-insert-trace",
         "BST insert and search",
@@ -132,6 +133,7 @@ class BST {
         "Preorder visits root first, useful for copying a tree; postorder visits children before the root, useful for deleting one.",
         "Level order visits by distance from the root using a queue (breadth-first)."
       ]),
+      audio("tree-traversals-audio", "Tree traversals audio", "Traversals are just questions about order. Inorder: left, root, right — on a search tree the answer comes out sorted. Preorder prints the root before its children, handy for rebuilding a copy. Postorder finishes children first, which is the safe way to delete. Level order walks by distance with a queue.", 56),
       codeTrace(
         "tree-traversals-trace",
         "Traversal implementations",

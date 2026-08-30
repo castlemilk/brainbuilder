@@ -25,6 +25,7 @@ export const sortingLessons: CourseLesson[] = [
         "The largest unsorted value bubbles to its final position at the end of the pass.",
         "An early-exit optimization stops once a full pass makes no swaps."
       ]),
+      audio("bubble-sort-audio", "Bubble sort audio", "Bubble sort is the simplest swap machine. Each pass walks adjacent pairs and swaps whenever the left value is bigger, so the largest unsorted value bubbles to the end. The pass boundary shrinks by one each time. The early exit is the trick: a pass with zero swaps proves the array is already sorted, so stop.", 57),
       codeTrace(
         "bubble-sort-trace",
         "Bubble sort implementation",
@@ -82,6 +83,7 @@ export const sortingLessons: CourseLesson[] = [
         "It recursively sorts the left and right subarrays.",
         "Pivot choice matters: a bad pivot (e.g. always the last element on sorted input) causes worst-case behavior."
       ]),
+      audio("quick-sort-audio", "Quick sort audio", "Quick sort works by placement. Pick a pivot, swap everything smaller to its left and larger to its right, and the pivot is finished forever. Then recurse on both sides, never touching the placed pivot again. The catch is the pivot pick: a bad one splits lopsidedly, and the whole idea degrades to quadratic.", 55),
       codeTrace(
         "quick-sort-trace",
         "Quick sort implementation",
@@ -144,6 +146,7 @@ function partition(arr: number[], low: number, high: number): number {
         "The merge step walks both halves and emits the smaller front element.",
         "It is stable and needs extra space proportional to the input."
       ]),
+      audio("merge-sort-audio", "Merge sort audio", "Merge sort is divide, conquer, then combine. Split the array in half until each piece holds one element — those are sorted by definition. Then merge pairs: two fingers, one output, always take the smaller head. Each level of merging walks the whole array, and there are log of n levels, so the total stays linearithmic.", 55),
       codeTrace(
         "merge-sort-trace",
         "Merge sort implementation",
@@ -202,6 +205,7 @@ function merge(left: number[], right: number[]): number[] {
         "Merge sort is stable with guaranteed O(n log n) but needs O(n) extra space.",
         "When memory is tight and average speed matters, quick sort; when stability or guaranteed worst case matters, merge sort."
       ]),
+      audio("choose-sort-audio", "Choosing sorts audio", "Choosing a sort is a tradeoff argument, not a popularity contest. Merge sort promises stable, guaranteed linearithmic work but rents memory per level. Quick sort sorts in place and is fast on average, yet unstable and pivot-sensitive. Bubble sort is a teaching tool: simple, stable, quadratic. Match the constraint you cannot bend.", 56),
       simulation("choose-sort-sim", "Pick the right sort", "svg", "sorting-bars", ["step", "play", "reset"], "Match the sort to stability, space, and speed."),
       quiz(
         "choose-sort-check",

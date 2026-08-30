@@ -28,6 +28,7 @@ export const graphsDpLessons: CourseLesson[] = [
         "Both need a visited set to avoid revisiting nodes in cycles.",
         "On unweighted graphs BFS finds the fewest-edge path."
       ]),
+      audio("graph-bfs-dfs-audio", "Graph BFS and DFS audio", "When a graph must be searched, the container writes the story. A queue tells breadth-first to visit by distance layers, so the first time you reach a node it is by the fewest edges. A stack tells depth-first to chase one branch to its end before backtracking. Both stories need a visited set, or cycles will loop forever.", 60),
       codeTrace(
         "graph-bfs-dfs-trace",
         "BFS and DFS",
@@ -103,6 +104,7 @@ function dfs(graph: Map<string, string[]>, start: string): string[] {
         "Relaxation updates a neighbor's distance when a shorter route is found.",
         "It is invalid with negative edge weights (use Bellman-Ford instead)."
       ]),
+      audio("dijkstra-audio", "Dijkstra audio", "Dijkstra is a rumor mill that always believes the nearest source. Every node holds a distance estimate: start is zero, everyone else is infinity. Repeat: take the unvisited node with the smallest estimate, lock it, and relax its edges — if a neighbor can get here cheaper through you, update it. Locked nodes never change again.", 59),
       codeTrace(
         "dijkstra-trace",
         "Dijkstra implementation",
@@ -196,6 +198,7 @@ function dfs(graph: Map<string, string[]>, start: string): string[] {
         "Later calls reuse the stored answer instead of branching again.",
         "Cost drops from exponential to O(n) time and O(n) space."
       ]),
+      audio("dp-fib-audio", "Memoized Fibonacci audio", "Fibonacci is the perfect memoization demo because the recursion tree asks the same question everywhere. Naive fib five computes fib three twice and fib two three times. Memoization is a notebook: the first time a value is solved, write it down; every later call reads the notebook instead of respawning the whole branch. Exponential collapses to linear.", 58),
       codeTrace(
         "dp-fib-trace",
         "Memoized Fibonacci",
@@ -252,6 +255,7 @@ function dfs(graph: Map<string, string[]>, start: string): string[] {
         "You take the max of those two choices.",
         "Filling row by row and reading the last cell gives the optimum."
       ]),
+      audio("dp-knapsack-audio", "Knapsack audio", "Knapsack cells are decisions recorded. Every cell asks one question: for this many items and this much capacity, what is the best value? Skip the newest item and copy the row above; or take it and add its value to the best answer in the lighter column. Every cell keeps the better of the two, and the last cell is the answer.", 57),
       codeTrace(
         "dp-knapsack-trace",
         "Knapsack DP",
@@ -339,6 +343,7 @@ function dfs(graph: Map<string, string[]>, start: string): string[] {
         "If they differ, dp[i][j] = max(dp[i-1][j], dp[i][j-1]).",
         "The final cell holds the length; the sequence is recovered by backtracking."
       ]),
+      audio("dp-lcs-audio", "LCS audio", "Longest common subsequence is a match-or-keep-best walk. The cell at row i, column j compares the i-th character of the first string with the j-th of the second. Equal characters finish the smaller prefix and add one. Different characters keep whichever prefix pairing already did better. The table breathes: matches lock, mismatches inherit maxima.", 56),
       codeTrace(
         "dp-lcs-trace",
         "LCS DP",

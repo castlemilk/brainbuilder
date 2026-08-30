@@ -1202,6 +1202,7 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
           conceptLesson("two-pointers", "Two Pointers", "Move two cursors through a sequence while preserving a boundary invariant.", "name-invariant"),
           lesson("linked-list-pointers", "Linked List Pointers", "Feel why pointer rewiring is cheap and random access is expensive.", ["Rewire next pointers safely", "Compare arrays and linked lists"], [
             text("linked-list-read", "Pointer contracts", ["A linked list node owns a value and a pointer to the next node.", "Most bugs happen when a temporary pointer is lost before the reconnect."]),
+            audio("linked-list-audio", "Linked list audio", "A linked list is a chain of promises: each node points to the next. Reading index twenty means walking twenty pointers, but inserting after the current node rewires one next pointer. The rule that prevents lost pieces: save the current next first, attach the new node to it, then point the current node at the new node.", 62),
             diagram("linked-list-pointer-skia", "Skia pointer manipulative", "skia", "linked-list-rewire", "Drag nodes on native canvas and keep the chain connected.", { nodes: ["head", "current", "next"] }),
             codeTrace("linked-list-trace", "Insert after current", "current.next = new Node(value, current.next);", ["Save current", "Create node", "Point new node to old next", "Point current to new node"]),
             quiz("linked-list-check", "What must stay reachable during insertion?", "keep-reachability", undefined, {
@@ -1229,6 +1230,7 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
           conceptLesson("stack-queue-contracts", "Stack and Queue Contracts", "Choose last-in-first-out or first-in-first-out by the story of the problem.", "name-invariant"),
           lesson("hash-table-load", "Hash Table Load", "Watch collisions, resizing, and lookup cost as motion instead of mystery.", ["Explain load factor", "Predict resize pressure"], [
             text("hash-load-read", "Buckets and pressure", ["A hash table is fast when keys spread across buckets.", "Load factor tells you when collisions become too common."]),
+            audio("hash-load-audio", "Hash table audio", "A hash table earns constant-time lookup by spreading keys across buckets. The load factor is keys divided by buckets: when one bucket doubles up, lookups inside that bucket cost more. Resize doubles the buckets and rehashes every key, and the spread starts fresh.", 56),
             simulation("hash-collision-motion", "Collision timeline", "anime", "hash-collision-timeline", ["insert", "collide", "resize"], "Learner predicts when resize happens."),
             diagram("hash-bucket-map", "Bucket map", "svg", "bucket-map", "Compare before and after resize.", { buckets: [1, 4, 2, 0, 3] }),
             quiz("hash-table-check", "What does resizing protect?", "resize-protect", "hash-collision-motion", {
@@ -1258,6 +1260,7 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
           conceptLesson("heap-invariants", "Heap Invariants", "Keep the best item at the root without fully sorting everything.", "name-invariant"),
           lesson("tree-rotations", "Tree Rotations", "Rotate a tree in 3D space and keep inorder order intact.", ["Rotate without losing sorted order", "Explain balance as height control"], [
             text("tree-rotation-read", "Rotation promise", ["A rotation changes height while preserving inorder order.", "The local subtree changes shape; the sorted sequence stays identical."]),
+            audio("tree-rotation-audio", "Tree rotations audio", "Rotations fix balance without breaking search. A left rotation lifts the right child and drops the old root to the left; the middle subtree reconnects where its values still sit between the two roots. Inorder never changes, so every lookup keeps answering correctly after the shape shifts.", 56),
             simulation("tree-rotation-3d", "Tree rotation 3D", "three", "tree-rotation-scene", ["rotate-left", "rotate-right", "reset"], "The inorder sequence remains 1,2,3,4,5."),
             diagram("tree-rotation-fallback", "Rotation fallback", "svg", "tree-rotation-2d", "Step through the same rotation in 2D.", { before: ["1", "2", "3"], after: ["1", "3", "2"] }),
             quiz("tree-rotation-check", "What must stay true after rotation?", "inorder-kept", "tree-rotation-3d", {
@@ -1285,6 +1288,7 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
           conceptLesson("graph-representations", "Graph Representations", "Pick adjacency lists or matrices by density and query shape.", "name-invariant"),
           lesson("bfs-dfs-frontiers", "BFS and DFS Frontiers", "Watch the frontier expand as a data structure choice.", ["Use queue for BFS", "Use stack or recursion for DFS"], [
             text("frontier-read", "Frontier discipline", ["BFS explores by distance using a queue.", "DFS explores by depth using a stack or call stack."]),
+            audio("frontier-audio", "Graph frontiers audio", "Both searches draw the same picture: a frontier of discovered but unvisited nodes. A queue explores by distance layers, so BFS finds shortest hops. A stack explores by depth first, so DFS dives one branch to the end before backtracking. The data structure is the traversal order.", 55),
             diagram("frontier-d3", "D3 frontier graph", "d3", "frontier-graph", "Toggle queue and stack to see traversal order.", { nodes: ["A", "B", "C", "D", "E"], edges: [["A", "B"], ["A", "C"], ["B", "D"], ["C", "E"]] }),
             codeTrace("frontier-trace", "BFS loop", "while (queue.length) { visit(queue.shift()); }", ["enqueue start", "dequeue", "visit neighbors", "mark seen"]),
             quiz("frontier-check", "Which structure gives shortest unweighted paths?", "queue-layers", "frontier-d3", {
@@ -1330,6 +1334,7 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
           conceptLesson("recursion-to-memo", "Recursion to Memo", "Cache answers when branches ask the same question again.", "name-invariant"),
           lesson("dp-table-fill", "DP Grid Fill", "Fill a table by dependency order and feel why direction matters.", ["Identify subproblem state", "Fill cells only after dependencies"], [
             text("dp-grid-read", "Cells are promises", ["Each cell stores the best answer for a smaller problem.", "The fill order matters because a cell can only use solved neighbors."]),
+            audio("dp-grid-audio", "DP grid fill audio", "Every cell in a dynamic programming table is a promise: it stores the best answer for one exact subproblem. The rule is dependency order — fill a cell only when the cells it reads from are already solved. Base cases go first, then each new cell borrows from its solved neighbors until the final answer sits on top of the chain.", 57),
             diagram("dp-grid-fill", "DP grid fill", "svg", "dp-grid", "Tap cells in dependency order.", { rows: 4, columns: 5, dependencies: ["top", "left"] }),
             simulation("dp-grid-motion", "DP fill timeline", "anime", "dp-grid-timeline", ["step", "reset", "auto"], "Every highlighted cell has solved dependencies."),
             quiz("dp-grid-check", "When is a DP cell ready?", "deps-solved", "dp-grid-fill", {
@@ -1395,6 +1400,7 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
           conceptLesson("choose-data-structure", "Choose the Data Structure", "Map desired operations to the structure that makes them natural.", "name-invariant"),
           lesson("capstone-arcade", "Capstone Arcade", "Solve a mixed set of algorithm challenges with hints, checks, and reflections.", ["Pick an approach", "Justify complexity", "Practice under timed feedback"], [
             text("capstone-read", "Capstone loop", ["Read the problem and name the invariant in one sentence.", "Pick the structure the invariant points at, then trace one tiny example before writing code."]),
+            audio("capstone-audio", "Capstone arcade audio", "The capstone is retrieval under pressure. For every challenge, run the loop you practiced: read the constraints, name the invariant in one sentence, pick the structure that serves it, trace one tiny example, and only then write code. The fastest debugging is the invariant named before the first line.", 57),
             lab("capstone-sort-lab", "Sorting arcade", "svg", "sorting-bars", "Sort a noisy input by choosing comparisons and swaps.", "Array is sorted with minimal unnecessary swaps.", 24),
             lab("capstone-graph-lab", "Graph route arcade", "d3", "frontier-graph", "Find the shortest unweighted route while avoiding revisits.", "Route reaches the goal with BFS frontier discipline.", 24),
             project("capstone-project", "Build an algorithm explainer", "Create a tiny explainer for one unseen problem using at least one diagram, one check, and one complexity claim.", ["Problem summary", "Invariant", "Diagram", "Quiz", "Complexity note"], 40),

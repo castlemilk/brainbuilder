@@ -23,6 +23,7 @@ export const searchingLessons: CourseLesson[] = [
       "It works on unsorted data and needs no preprocessing.",
       "Best case is O(1) (first element); worst and average are O(n)."
     ]),
+    audio("linear-search-audio", "Linear search audio", "Linear search asks each element in turn: are you the target? It works on any data, sorted or not, with zero setup, and it always finds the first match. The price is the walk itself: in the worst case every element gets questioned before the answer is no.", 51),
     codeTrace("linear-search-trace", "Linear search implementation", `function linearSearch(arr: number[], target: number): number {
   for (let i = 0; i < arr.length; i++) {
     if (arr[i] === target) return i;
@@ -58,6 +59,7 @@ export const searchingLessons: CourseLesson[] = [
       "The low and high bounds name the only places the target can still be.",
       "Each comparison removes half the remaining candidates, giving O(log n)."
     ]),
+    audio("binary-search-code-audio", "Binary search code audio", "Binary search is a contract between low, high, and sortedness. Mid divides the window in half; one comparison against the target tells you which half can still hold it, and you discard the other. The loop owns one promise: the answer, when it exists, stays inside the window, until one element remains.", 56),
     codeTrace("binary-search-code-trace", "Binary search implementation", `function binarySearch(arr: number[], target: number): number {
   let low = 0;
   let high = arr.length - 1;
@@ -98,6 +100,7 @@ export const searchingLessons: CourseLesson[] = [
       "It then linear-scans backward to the previous jump point.",
       "Time is O(sqrt(n)): between linear O(n) and binary O(log n)."
     ]),
+    audio("jump-search-audio", "Jump search audio", "Jump search splits the difference between linear and binary. Take jumps of roughly the square root of n, and hop forward until the next block starts above the target. Then walk backward one block, linearly. The math works out: each block costs a scan, so the total stays about the square root of n.", 55),
     codeTrace("jump-search-trace", "Jump search implementation", `function jumpSearch(arr: number[], target: number): number {
   const n = arr.length;
   const step = Math.floor(Math.sqrt(n));

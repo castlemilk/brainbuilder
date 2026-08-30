@@ -20,6 +20,7 @@ export const challengeLessons: CourseLesson[] = [
       "Example: nums = [2, 7, 11, 15], target = 9 returns [0, 1].",
       "A brute force checks every pair in O(n^2); a hash map does it in one pass."
     ]),
+    audio("challenge-two-sum-audio", "Two Sum audio", "Two Sum is the poster child for space buying time. Walking the array, every value raises one question: have I already seen its complement? A hash map answers that by lookup instead of rescan. The order matters: check the map first, then record the current value, so a value never pairs with itself.", 56),
     codeTrace("challenge-two-sum-trace", "Optimal two-sum", `function twoSum(nums: number[], target: number): number[] {
   const seen = new Map<number, number>();
   for (let i = 0; i < nums.length; i++) {
@@ -78,6 +79,7 @@ export const challengeLessons: CourseLesson[] = [
       "Example: [1, 3, 5] and [2, 4, 6] become [1, 2, 3, 4, 5, 6].",
       "This is the core operation inside merge sort."
     ]),
+    audio("challenge-merge-arrays-audio", "Merge arrays audio", "Merging two sorted runs is the inner loop of merge sort, and it runs on two fingers. Point at each array's front, take the smaller value, and advance that finger. When one run empties, the other drains in order. That is linear work and the reason merge sort can promise linearithmic performance.", 55),
     codeTrace("challenge-merge-arrays-trace", "Two-pointer merge", `function mergeSortedArrays(a: number[], b: number[]): number[] {
   const result: number[] = [];
   let i = 0, j = 0;
@@ -137,6 +139,7 @@ export const challengeLessons: CourseLesson[] = [
       "Constraints: 1 <= array.length <= 1000.",
       "Example: [64, 34, 25, 12, 22, 11, 90] becomes [11, 12, 22, 25, 34, 64, 90]."
     ]),
+    audio("challenge-bubble-impl-audio", "Bubble sort retrieval audio", "Reconstructing an algorithm you traced is the strongest review. Bubble sort's skeleton: an outer pass walks left to right, and each full pass settles the largest unsorted value at the end. Adjacent pairs swap when out of order, and a flag remembers whether anything moved. A clean pass proves the work is done.", 57),
     codeTrace("challenge-bubble-impl-trace", "Pass skeleton", `function bubbleSort(arr) {
   const a = [...arr];
   // pass promise: after pass i, the last i slots are settled
