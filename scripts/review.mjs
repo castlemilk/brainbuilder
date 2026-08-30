@@ -79,6 +79,22 @@ async function capture(page, step, actions = [], prefix = "") {
   const fullShot = resolve(outDir, `${slug}-full.png`);
   await page.screenshot({ path: fullShot, fullPage: true });
 
+  const scrollSurface = page.locator("main");
+  const scrollInfo = await scrollSurface.evaluate((element) => ({
+    clientHeight: element.clientHeight,
+    scrollHeight: element.scrollHeight
+  }));
+  const scrollStep = Math.max(scrollInfo.clientHeight - 80, 1);
+  const segmentCount = Math.max(1, Math.ceil((scrollInfo.scrollHeight - scrollInfo.clientHeight) / scrollStep) + 1);
+  for (let index = 0; index < segmentCount; index += 1) {
+    const top = Math.min(index * scrollStep, scrollInfo.scrollHeight - scrollInfo.clientHeight);
+    await scrollSurface.evaluate((element, scrollTop) => element.scrollTo({ top: scrollTop, behavior: "instant" }), top);
+    await page.waitForTimeout(80);
+    await page.screenshot({ path: resolve(outDir, `${slug}-scroll-${String(index + 1).padStart(2, "0")}.png`), fullPage: false });
+  }
+  await scrollSurface.evaluate((element) => element.scrollTo({ top: 0, behavior: "instant" }));
+  report.push(`\n### Scroll capture\n- ${segmentCount} viewport segments captured for \`${slug}\` (scroll surface: ${scrollInfo.scrollHeight}px).`);
+
   const actionLog = [];
   for (const action of actions) {
     if (typeof action === "object" && action.times) {
