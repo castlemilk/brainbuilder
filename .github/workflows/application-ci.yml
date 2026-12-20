@@ -15,7 +15,7 @@ concurrency:
 jobs:
   application-checks:
     name: Application checks
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, cuttlefish, isolated, linux]
     timeout-minutes: 15
     env:
       CI: "true"
