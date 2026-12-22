@@ -31,7 +31,8 @@
     "videos:transcribe": "python3 scripts/transcribe-coding-videos.py",
     "videos:comfy:start": "python3 scripts/start-comfy-stt.py",
     "design:tokens": "node scripts/design-system.mjs",
-    "design:check": "node scripts/design-system.mjs --check"
+    "design:check": "node scripts/design-system.mjs --check && node scripts/brand-assets.mjs --check",
+    "design:logo": "node scripts/brand-assets.mjs"
   },
   "overrides": {
     "xcode": {

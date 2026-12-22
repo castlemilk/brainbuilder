@@ -1,3 +1,4 @@
+import "./catalogue.css";
 import { useId, useState } from "react";
 import { ArrowLeft, ArrowRight, Download } from "lucide-react";
 import { foundation, lessonSteps, predictionReference as prediction, referenceArtwork } from "@brainbuilder/design-system";

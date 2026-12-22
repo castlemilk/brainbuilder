@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "e2e": "playwright test",
-    "e2e:scroll": "playwright test --config playwright.scroll.config.ts"
+    "e2e:scroll": "playwright test --config playwright.scroll.config.ts",
+    "build:design-book": "vite build --config vite.design.config.ts"
   },
   "dependencies": {
     "@brainbuilder/courseware": "^0.1.0",

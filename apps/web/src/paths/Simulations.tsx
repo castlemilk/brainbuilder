@@ -520,7 +520,7 @@ function drawTreeFallback(canvas: HTMLCanvasElement, rotationStep: number) {
     context.stroke();
   }
   context.fillStyle = "#ffffff";
-  context.font = "800 14px Outfit, sans-serif";
+  context.font = "800 14px Onest, sans-serif";
   context.textAlign = "center";
   context.textBaseline = "middle";
   nodes.forEach(([x, y], index) => context.fillText(String(index + 1), x, y));

@@ -9,10 +9,10 @@ const out=path.join(root,"packages/design-system/assets/reference-v1");
 const tokens=JSON.parse(fs.readFileSync(path.join(root,"packages/design-system/src/tokens.json"),"utf8"));
 fs.mkdirSync(out,{recursive:true});
 const escape=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;");
-const fonts=[['Display','Fraunces-Variable.ttf'],['Body','Outfit-Variable.ttf']].map(([name,file])=>`@font-face{font-family:${name};src:url(data:font/ttf;base64,${fs.readFileSync(path.join(root,'apps/web/public/fonts',file)).toString('base64')})}`).join('');
+const fonts=[['Display','Fraunces-Variable.ttf'],['Body','Outfit-Variable.ttf']].map(([name,file])=>`@font-face{font-family:${name};src:url(data:font/ttf;base64,${fs.readFileSync(path.join(root,'packages/design-system/assets/reference-v1',file)).toString('base64')})}`).join('');
 const text=(x,y,s,size=24,fill=tokens.color.light.ink,family="Body",weight=400)=>`<text x="${x}" y="${y}" fill="${fill}" font-family="${family}" font-size="${size}" font-weight="${weight}">${escape(s)}</text>`;
 const rect=(x,y,w,h,fill,r=0,stroke="none")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`;
-const fontLicenses=["Fraunces-OFL.txt","Outfit-OFL.txt"].map(file=>fs.readFileSync(path.join(root,"apps/web/public/fonts",file),"utf8")).join("\n\n");
+const fontLicenses=["Fraunces-OFL.txt","Outfit-OFL.txt"].map(file=>fs.readFileSync(path.join(root,"packages/design-system/assets/reference-v1",file),"utf8")).join("\n\n");
 const svg=(title,body)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1200" viewBox="0 0 1680 1200" role="img" aria-labelledby="title"><title id="title">${escape(title)}</title><metadata id="font-licenses">${escape(fontLicenses)}</metadata><style>${fonts}</style>${body}</svg>`;
 
 let body=rect(0,0,1680,1200,tokens.color.light.canvas)+text(64,92,"Type, space and semantic color",46,tokens.color.light.ink,"Display",600)+text(64,136,"Brainbuilder · Reference sheet · Existing shared tokens",23,tokens.color.light.muted);
@@ -50,7 +50,6 @@ for(const [index,mode] of ['light','dark'].entries()){
  body+=text(x+32,1100,"Assessment follows an explicit Check answer action.",21,t.muted);
 }
 fs.writeFileSync(path.join(out,"component-states.svg"),svg("Brainbuilder answer selection and feedback states",body));
-for(const file of ["Fraunces-OFL.txt","Outfit-OFL.txt"])fs.copyFileSync(path.join(root,"apps/web/public/fonts",file),path.join(out,file));
 const descriptions={
  "README.md":{role:"asset usage and platform guidance"},
  "Fraunces-OFL.txt":{role:"embedded display font license"},

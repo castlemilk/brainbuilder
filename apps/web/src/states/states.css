@@ -127,3 +127,5 @@
   .screen-state h1 { font-size: 30px; }
   .state-actions .bb-button--primary { width: 100%; }
 }
+
+.state-notice .bb-button--quiet { justify-self: start; }

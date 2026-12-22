@@ -1,0 +1,71 @@
+.bb-part-image { display: block; max-width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+
+.bb-lamp { display: inline-flex; align-items: center; gap: 7px; font: 700 var(--bb-type-caption-size)/1.4 var(--bb-font-body); color: inherit; }
+.bb-lamp svg { flex-shrink: 0; }
+
+.bb-tube { display: inline-flex; align-items: center; gap: 5px; padding: 5px 7px; border-radius: 99px; background: rgb(255 255 255 / 0.18); box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.6), inset 0 5px 0 rgb(255 255 255 / 0.14); max-width: 100%; }
+.bb-tube i { width: 15px; height: 15px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.65); transition: background-color var(--bb-motion-fast), scale var(--bb-motion-settle) var(--bb-motion-snap); }
+.bb-tube i[data-place="done"] { background: var(--bb-bench-flow); box-shadow: inset -2px -3px 0 rgb(0 0 0 / 0.12); }
+.bb-tube i[data-place="now"] { background: var(--bb-bench-go); scale: 1.25; box-shadow: inset -2px -3px 0 rgb(0 0 0 / 0.14), inset 2px 2px 0 rgb(255 255 255 / 0.4); }
+.bb-on-surface .bb-tube { background: var(--bb-selection); box-shadow: inset 0 0 0 2px var(--bb-boundary); }
+.bb-on-surface .bb-tube i[data-place="ahead"] { box-shadow: inset 0 0 0 2px var(--bb-boundary); }
+
+.bb-dial { display: grid; justify-items: center; gap: 2px; width: 136px; text-align: center; font-family: var(--bb-font-body); }
+.bb-dial-face { position: relative; width: 128px; height: 128px; padding: 6px; border-radius: 32px; background: var(--bb-surface); box-shadow: 0 var(--bb-depth-key) 0 var(--bb-casing-edge), inset 0 0 0 2px var(--bb-line); margin-bottom: 12px; color: var(--bb-ink); }
+.bb-dial-face svg { display: block; width: 100%; height: 100%; }
+.bb-dial-knob { transform-origin: 60px 60px; transition: transform var(--bb-motion-fast) var(--bb-motion-ease); }
+.bb-dial-edge { fill: var(--bb-bench-go-edge); }
+.bb-dial-top { fill: var(--bb-bench-go); }
+.bb-dial[data-tone="flow"] .bb-dial-edge { fill: var(--bb-bench-flow-edge); }
+.bb-dial[data-tone="flow"] .bb-dial-top { fill: var(--bb-bench-flow); }
+.bb-dial input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; }
+.bb-dial input:active { cursor: grabbing; }
+.bb-dial-face:has(input:focus-visible) { outline: var(--bb-control-focus-width) solid var(--bb-action); outline-offset: var(--bb-control-focus-offset); }
+.bb-dial label { font-weight: 700; font-size: var(--bb-type-caption-size); line-height: 1.35; }
+.bb-dial output { font: 700 22px/1.3 var(--bb-font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.bb-dial[data-disabled] { opacity: 0.6; }
+.bb-dial[data-disabled] input { cursor: default; }
+
+.bb-casings { border: 0; padding: 0; margin: 0; min-width: 0; }
+.bb-casings legend { padding: 0; margin-bottom: 10px; font: 700 var(--bb-type-label-size)/1.4 var(--bb-font-body); }
+.bb-casings > div { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.bb-casings label { position: relative; display: grid; justify-items: center; gap: 6px; min-width: 52px; font: 600 var(--bb-type-caption-size)/1.3 var(--bb-font-body); cursor: pointer; }
+.bb-casings input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bb-casings span { width: 46px; height: 46px; border-radius: 15px; background: var(--casing); box-shadow: 0 4px 0 color-mix(in srgb, var(--casing), #101538 26%), inset 0 0 0 2px rgb(16 21 56 / 0.16); transition: translate var(--bb-motion-press); }
+.bb-casings input:checked + span { translate: 0 3px; box-shadow: 0 1px 0 color-mix(in srgb, var(--casing), #101538 26%), inset 0 0 0 4px var(--bb-bench-ink), inset 0 0 0 6px var(--bb-bench-flow); }
+.bb-casings input:focus-visible + span { outline: var(--bb-control-focus-width) solid var(--bb-action); outline-offset: 4px; }
+
+.bb-shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 36px 0; margin: 0; padding: 0; list-style: none; }
+.bb-shelf-tile { display: grid; grid-template-rows: auto 1fr; color: var(--bb-ink); text-decoration: none; min-width: 0; }
+.bb-shelf-stand { position: relative; display: grid; place-items: end center; padding: 0 14px; height: 158px; border-bottom: 14px solid var(--bb-surface); box-shadow: 0 5px 0 var(--bb-casing-edge); }
+.bb-shelf-stand::after { content: ""; position: absolute; bottom: -10px; left: 50%; width: 46px; height: 6px; border-radius: 3px; translate: -50% 0; background: var(--casing); box-shadow: 0 0 0 1.5px rgb(16 21 56 / 0.35); }
+.bb-shelf-stand img { max-height: 150px; width: auto; transition: translate var(--bb-motion-settle) var(--bb-motion-snap); }
+a.bb-shelf-tile:hover .bb-shelf-stand img { translate: 0 -7px; }
+.bb-shelf-tile[data-state="boxed"] img { filter: brightness(0) saturate(100%); opacity: 0.16; }
+.bb-shelf-tile[data-state="drifting"] img { rotate: -4deg; transform-origin: 50% 100%; }
+.bb-shelf-words { display: grid; align-content: start; gap: 3px; padding: 16px 10px 0 14px; }
+.bb-shelf-words strong { font: 700 var(--bb-type-label-size)/1.35 var(--bb-font-body); }
+.bb-shelf-words small { font-size: var(--bb-type-caption-size); line-height: 1.45; color: var(--bb-muted); }
+
+.bb-bench-card { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 8px 32px; padding: 40px 32px 40px 44px; border-radius: var(--bb-radius-machine); background: var(--bb-bench-field); color: var(--bb-bench-on-field); overflow: hidden; }
+.bb-bench-card h2 { margin: 0 0 12px; font: 700 clamp(25px, 3.1vw, 38px)/1.14 var(--bb-font-display); letter-spacing: -0.035em; word-spacing: 0.12em; text-wrap: balance; }
+.bb-bench-card p { margin: 0 0 20px; max-width: 38ch; font-size: 18px; line-height: 1.55; }
+.bb-bench-words { display: grid; justify-items: start; }
+.bb-bench-words .bb-tube { margin-bottom: 24px; }
+.bb-bench-card :focus-visible { outline-color: var(--bb-bench-flow); }
+.bb-bench-card .bb-part-image { justify-self: center; width: min(100%, 360px); }
+
+.bb-part-box { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 16px; width: 100%; padding: 12px 20px 12px 14px; border: 0; border-radius: var(--bb-radius-panel); background: var(--bb-surface); color: var(--bb-ink); text-align: start; text-decoration: none; box-shadow: 0 var(--bb-depth-key) 0 var(--bb-casing-edge); cursor: pointer; transition: translate var(--bb-motion-press), box-shadow var(--bb-motion-press); }
+.bb-part-box strong { display: block; font: 700 var(--bb-type-label-size)/1.35 var(--bb-font-body); }
+.bb-part-box small { color: var(--bb-muted); font-size: var(--bb-type-caption-size); }
+.bb-part-box:hover { background: color-mix(in srgb, var(--bb-surface), var(--bb-selection) 50%); }
+.bb-part-box:active { translate: 0 4px; box-shadow: 0 var(--bb-depth-press) 0 var(--bb-casing-edge); }
+
+@media (max-width: 700px) {
+  .bb-bench-card { grid-template-columns: minmax(0, 1fr); padding: 26px 22px 28px; border-radius: 26px; }
+  .bb-bench-card .bb-part-image { order: -1; width: min(66%, 240px); }
+  .bb-bench-card p { font-size: 17px; }
+  .bb-bench-words .bb-button { width: 100%; }
+  .bb-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .bb-dial-knob, .bb-tube i, .bb-part-box, .bb-casings span, .bb-shelf-stand img { transition: none; } }
