@@ -55,3 +55,41 @@ jobs:
         run: |
           go vet ./...
           go test -count=1 ./...
+
+  scrolling-browser-checks:
+    name: Scrolling lessons on desktop and mobile
+    if: >-
+      (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.head.repo.fork && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)))
+    runs-on: [self-hosted, cuttlefish, isolated, linux]
+    timeout-minutes: 15
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --fund=false
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Exercise scrolling lessons
+        working-directory: apps/web
+        run: npx playwright test --config playwright.scroll.config.ts
+
+      - name: Preserve browser test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrolling-learning-browser-results
+          path: |
+            apps/web/playwright-report-scroll/
+            apps/web/test-results/scrolling-learning/
+          retention-days: 14
