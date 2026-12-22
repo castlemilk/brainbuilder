@@ -1,3 +1,4 @@
+import { redKey, redKeyInk } from "../design/learning-theme";
 import { Image } from "react-native";
 import { AnswerGroup, LessonPosition } from "../design/reference-components";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -140,7 +141,7 @@ export function NativeDynamicProgrammingCourse({ initialLessonId, onClose, onPra
       setNotice(message); AccessibilityInfo.announceForAccessibility(message);
     });
   }
-  const button = (label: string, onPress: () => void, options: { disabled?: boolean; selected?: boolean; primary?: boolean; quiet?: boolean; accessibilityLabel?: string } = {}) => <Pressable key={label} accessibilityRole="button" accessibilityLabel={options.accessibilityLabel ?? label} accessibilityState={{ disabled: !!options.disabled, selected: !!options.selected }} disabled={options.disabled} onPress={onPress} style={({ pressed }) => [styles.button, options.quiet && styles.quietButton, options.selected && styles.selectedButton, options.primary && styles.primaryButton, options.disabled && styles.disabled, pressed && styles.pressed]}><Text style={[styles.buttonText, options.primary && { color: palette.onAction }]}>{label}</Text></Pressable>;
+  const button = (label: string, onPress: () => void, options: { disabled?: boolean; selected?: boolean; primary?: boolean; quiet?: boolean; accessibilityLabel?: string } = {}) => <Pressable key={label} accessibilityRole="button" accessibilityLabel={options.accessibilityLabel ?? label} accessibilityState={{ disabled: !!options.disabled, selected: !!options.selected }} disabled={options.disabled} onPress={onPress} style={({ pressed }) => [styles.button, options.quiet && styles.quietButton, options.selected && styles.selectedButton, options.primary && styles.primaryButton, options.disabled && styles.disabled, pressed && styles.pressed]}><Text style={[styles.buttonText, options.primary && { color: redKeyInk }]}>{label}</Text></Pressable>;
   const completed = dynamicProgrammingLessons.filter(item => data.workshops[item.id] && dpWorkshopComplete(item, data.workshops[item.id])).length;
   const nextRecommended = dynamicProgrammingLessons.find(item => !data.workshops[item.id] || !dpWorkshopComplete(item, data.workshops[item.id]));
 
@@ -209,7 +210,7 @@ function makeStyles(palette: Palette, displayFont?: string, fontScale = 1) {
     actions: { flexDirection: "row", flexWrap: "wrap", gap: 10 }, choices: { gap: 10 },
     button: { minHeight: 48, justifyContent: "center", paddingHorizontal: 16, paddingVertical: 12, borderRadius: 12, borderWidth: 1, borderColor: palette.boundary, backgroundColor: palette.surface },
     quietButton: { alignSelf: "flex-start", backgroundColor: "transparent", borderWidth: 0, paddingHorizontal: 0 },
-    buttonText: { color: palette.ink, fontSize: 17, lineHeight: 24, fontWeight: "600", flexShrink: 1 }, selectedButton: { backgroundColor: palette.selected, borderColor: palette.accent, borderWidth: 2 }, primaryButton: { minHeight: 52, backgroundColor: palette.accent, borderColor: palette.accent }, disabled: { opacity: 0.5 }, pressed: { opacity: 0.75 },
+    buttonText: { color: palette.ink, fontSize: 17, lineHeight: 24, fontWeight: "600", flexShrink: 1 }, selectedButton: { backgroundColor: palette.selected, borderColor: palette.accent, borderWidth: 2 }, primaryButton: { minHeight: 52, ...redKey }, disabled: { opacity: 0.5 }, pressed: { opacity: 0.75 },
     notice: { color: palette.error, fontSize: 16, lineHeight: 24 }, feedback: { fontSize: 17, lineHeight: 26, fontWeight: "600" },
     field: { gap: 8 }, input: { minHeight: 48, borderWidth: 1, borderColor: palette.line, borderRadius: 10, padding: 12, backgroundColor: palette.paper, color: palette.ink, fontSize: 18 },
     rowTitle: { color:palette.ink,fontSize:17,lineHeight:26,fontWeight:"600" },

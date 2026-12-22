@@ -1,3 +1,4 @@
+import { redKey, redKeyInk } from "../design/learning-theme";
 import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -12,7 +13,7 @@ export function NativeSettings({ view, onView, onHome, onProfile, onInterests, o
   const styles = useMemo(() => makeStyles(theme, displayFont), [theme, displayFont]);
   const { preferences, notice, ready } = usePreferences();
   return <View style={styles.screen}>
-    <Pressable accessibilityRole="button" accessibilityLabel={view === "preferences" ? "Back to settings" : "Home"} onPress={view === "preferences" ? () => onView("settings") : onHome} style={styles.back}><Ionicons name="arrow-back" size={18} color={theme.action} /><Text style={styles.link}>{view === "preferences" ? "Settings" : "Home"}</Text></Pressable>
+    <Pressable accessibilityRole="button" accessibilityLabel={view === "preferences" ? "Back to settings" : "Back to the bench"} onPress={view === "preferences" ? () => onView("settings") : onHome} style={styles.back}><Ionicons name="arrow-back" size={18} color={theme.action} /><Text style={styles.link}>{view === "preferences" ? "Settings" : "Back to the bench"}</Text></Pressable>
     {view === "preferences" ? ready ? <AnimationPreferences styles={styles} theme={theme} onCancel={() => onView("settings")} /> : <NativeScreenState kind="loading" {...screenStates.preferencesLoading}/> : <>
       <Text accessibilityRole="header" style={styles.title}>Settings</Text><Text style={styles.body}>Make Brainbuilder work for you.</Text>
       <View style={styles.section}><Text accessibilityRole="header" style={styles.heading}>Learning</Text>
@@ -42,5 +43,5 @@ function AnimationPreferences({ styles, theme, onCancel }: { styles: ReturnType<
 function makeStyles(c: LearningTheme, font?: string) { return StyleSheet.create({
   screen:{ width:"100%", maxWidth:760, alignSelf:"center", gap:20 }, back:{ minHeight:48, flexDirection:"row", alignItems:"center", gap:8, alignSelf:"flex-start", paddingVertical:8 },
   title:{ color:c.ink,fontFamily:font,fontSize:32,lineHeight:39,fontWeight:"600" }, heading:{ color:c.ink,fontFamily:font,fontSize:24,lineHeight:31,fontWeight:"600" }, body:{ color:c.muted,fontSize:17,lineHeight:26 },note:{ color:c.muted,fontSize:15,lineHeight:23 },label:{ color:c.ink,fontSize:17,lineHeight:26,fontWeight:"600" },link:{ color:c.action,fontSize:17,lineHeight:26 },
-  section:{ borderTopWidth:1,borderTopColor:c.divider,paddingTop:24,gap:16 }, row:{ minHeight:76,paddingVertical:16,borderBottomWidth:1,borderBottomColor:c.divider,flexDirection:"row",alignItems:"center",gap:16 },copy:{ flex:1,gap:6 }, options:{ gap:12 },option:{ flexDirection:"row",alignItems:"flex-start",gap:14,padding:18,borderWidth:1,borderColor:c.boundary,borderRadius:12,backgroundColor:c.surface },selected:{ backgroundColor:c.selection,borderColor:c.action },primary:{ minHeight:52,padding:14,borderRadius:12,backgroundColor:c.action,alignItems:"center",justifyContent:"center" },primaryText:{ color:c.onAction,fontSize:17,lineHeight:26,fontWeight:"600" },notice:{ color:c.ink,backgroundColor:c.selection,padding:16,borderRadius:12,fontSize:16,lineHeight:25 },disabled:{ opacity:.5 },
+  section:{ borderTopWidth:1,borderTopColor:c.divider,paddingTop:24,gap:16 }, row:{ minHeight:76,paddingVertical:16,borderBottomWidth:1,borderBottomColor:c.divider,flexDirection:"row",alignItems:"center",gap:16 },copy:{ flex:1,gap:6 }, options:{ gap:12 },option:{ flexDirection:"row",alignItems:"flex-start",gap:14,padding:18,borderWidth:1,borderColor:c.boundary,borderRadius:12,backgroundColor:c.surface },selected:{ backgroundColor:c.selection,borderColor:c.action },primary:{ minHeight:52,padding:14,...redKey,alignItems:"center",justifyContent:"center" },primaryText:{ color:redKeyInk,fontSize:17,lineHeight:26,fontWeight:"600" },notice:{ color:c.ink,backgroundColor:c.selection,padding:16,borderRadius:12,fontSize:16,lineHeight:25 },disabled:{ opacity:.5 },
 }); }

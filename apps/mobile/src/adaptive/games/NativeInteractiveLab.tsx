@@ -1,3 +1,4 @@
+import { redKey, redKeyInk } from "../../design/learning-theme";
 import { useReducedMotion } from "../../settings/Preferences";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import {
@@ -375,8 +376,8 @@ function makeStyles(c: ReturnType<typeof useLabAppearance>["colors"], displayFon
       justifyContent: "center",
     },
     utility: { minHeight: touch, borderColor: c.boundary },
-    primary: { backgroundColor: c.action },
-    primaryText: { color: c.actionText },
+    primary: { ...redKey },
+    primaryText: { color: redKeyInk },
     actionText: {
       color: c.action,
       fontSize: 16,

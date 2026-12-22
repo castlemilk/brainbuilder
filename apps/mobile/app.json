@@ -3,7 +3,7 @@
     "name": "Brainbuilder",
     "slug": "brainbuilder",
     "version": "1.0",
-    "description": "A warm, tactile learning instrument for focused practice in short sessions.",
+    "description": "Build a mind one machine at a time, and keep every machine you make.",
     "orientation": "portrait",
     "scheme": "brainbuilder",
     "userInterfaceStyle": "automatic",
@@ -21,7 +21,7 @@
       "package": "com.brainbuilder.app",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#f8f1e5",
+        "backgroundColor": "#2340FF",
         "foregroundImage": "./assets/icon.png"
       }
     }

@@ -1,3 +1,4 @@
+import { redKey, redKeyInk } from "./learning-theme";
 import { useMemo, useRef, type RefObject } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, TextInput, View, useWindowDimensions, type StyleProp, type TextInputProps, type ViewStyle } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -11,7 +12,7 @@ export { AnswerGroup, LessonPosition } from "./reference-components";
 export function Button({ label, onPress, variant = "primary", loading = false, disabled = false, direction, style }: { label: string; onPress: () => void; variant?: ActionVariant; loading?: boolean; disabled?: boolean; direction?: "back" | "forward"; style?: StyleProp<ViewStyle> }) {
   const { theme } = useLearningAppearance();
   const s = useMemo(() => learningStyles(theme), [theme]);
-  const quiet = variant === "quiet", foreground = variant === "primary" ? theme.onAction : theme.action;
+  const quiet = variant === "quiet", foreground = variant === "primary" ? redKeyInk : theme.action;
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: disabled || loading, busy: loading }} disabled={disabled || loading} onPress={onPress} style={({ pressed }) => [s.action, variant === "primary" ? s.primary : quiet ? s.quiet : s.control, style, (pressed || disabled || loading) && s.pressed]}>
     {direction === "back" && <Ionicons name="arrow-back" size={18} color={foreground} />}
     {loading && <ActivityIndicator color={foreground} accessible={false} />}
@@ -52,8 +53,8 @@ export function learningStyles(t: LearningTheme, font?: string, scale = 1) {
     strong: { color: t.ink, fontSize: type.body.size, lineHeight: type.body.line, fontWeight: "600", flexShrink: 1 },
     action: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.md, maxWidth: "100%" },
     actionText: { fontSize: type.label.size, lineHeight: type.label.line, flexShrink: 1, textAlign: "center" },
-    primary: { minHeight: control.primaryMinHeight, backgroundColor: t.action, borderRadius: radius.control, paddingHorizontal: 20, paddingVertical: 14, justifyContent: "center", alignItems: "center" },
-    primaryText: { color: t.onAction, fontWeight: "600", fontSize: type.label.size, lineHeight: type.label.line },
+    primary: { minHeight: control.primaryMinHeight, ...redKey, paddingHorizontal: 20, paddingVertical: 14, justifyContent: "center", alignItems: "center" },
+    primaryText: { color: redKeyInk, fontWeight: "600", fontSize: type.label.size, lineHeight: type.label.line },
     quiet: { minHeight: control.minHeight, flexDirection: "row", alignItems: "center", justifyContent: "flex-start", gap: 10, paddingVertical: 10 },
     link: { color: t.action, fontSize: type.body.size, lineHeight: type.label.line, flexShrink: 1 },
     wrap: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },

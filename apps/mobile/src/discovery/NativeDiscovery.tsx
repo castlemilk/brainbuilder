@@ -1,3 +1,4 @@
+import { redKey, redKeyInk } from "../design/learning-theme";
 import { useLearningAppearance } from "../design/learning-theme";
 import { ConceptArtwork } from "../components/ConceptArtwork";
 import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
@@ -1036,8 +1037,8 @@ function makeStyles(c: { paper: string; surface: string; ink: string; muted: str
     quietButtonText: { color: c.action, textDecorationLine: "underline" },
     selectedButton: { backgroundColor: c.soft, borderColor: c.action },
     selectedButtonText: { color: c.action },
-    primary: { backgroundColor: c.action, borderColor: c.action },
-    primaryText: { color: c.onAction },
+    primary: { ...redKey, },
+    primaryText: { color: redKeyInk },
     takeaway: {
       fontSize: 18,
       lineHeight: 28,

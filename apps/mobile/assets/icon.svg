@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <rect width="1024" height="1024" fill="#f8f1e5"/>
-  <path d="M132 156h760v712H132z" fill="#ebe0cf" stroke="#30261f" stroke-width="28"/>
-  <circle cx="512" cy="512" r="264" fill="#f8f1e5" stroke="#30261f" stroke-width="28"/>
-  <path d="M430 326v372h116c104 0 164-44 164-118 0-49-30-84-82-100 39-18 60-49 60-91 0-61-49-103-145-103zm82 70h28c39 0 64 14 64 44 0 31-25 47-69 47h-23zm0 161h39c49 0 78 18 78 54 0 38-31 57-86 57h-31z" fill="#12b7a6"/>
-  <circle cx="214" cy="214" r="30" fill="#ff563c" stroke="#30261f" stroke-width="14"/>
-  <circle cx="810" cy="810" r="30" fill="#7c4dff" stroke="#30261f" stroke-width="14"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Brainbuilder"><rect width="128" height="128" rx="0" fill="#2340FF"/><g transform="translate(26.399999999999995 25.599999999999994) scale(0.8)"><rect x="10" y="4" width="22" height="88" rx="8" fill="#FFFFFF"/><path d="M38.5 39.6A29 29 0 1 1 38.5 81.4zM57.5 42a18.5 18.5 0 1 0 0 37a18.5 18.5 0 0 0 0-37z" fill="#FFC800" fill-rule="evenodd" stroke="#FFC800" stroke-width="5" stroke-linejoin="round"/><circle cx="57.5" cy="60.5" r="12" fill="#FF4B2E"/></g></svg>

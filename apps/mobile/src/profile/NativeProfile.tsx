@@ -1,3 +1,4 @@
+import { redKey, redKeyInk } from "../design/learning-theme";
 import { NativeStateNotice } from "../states/NativeScreenState";
 import { TextField } from "../design/components";
 import { useMemo, useRef, useState } from "react";
@@ -17,7 +18,7 @@ export function NativeProfile({ profile, notice, onSave, onHome, onTop, onLearn,
   const [saving, setSaving] = useState(false);
   async function save(next: LearnerProfile) { setEditing(true); setSaving(true); try { await onSave(next); setEditing(false); } finally { setSaving(false); } }
   return <View style={styles.screen}>
-    <Pressable accessibilityRole="button" accessibilityLabel="Home" disabled={saving} onPress={onHome} style={styles.back}><Ionicons name="arrow-back" size={18} color={theme.action} /><Text style={styles.link}>Home</Text></Pressable>
+    <Pressable accessibilityRole="button" accessibilityLabel="Back to the bench" disabled={saving} onPress={onHome} style={styles.back}><Ionicons name="arrow-back" size={18} color={theme.action} /><Text style={styles.link}>Back to the bench</Text></Pressable>
     {!profile || editing ? <ProfileForm profile={profile} saving={saving} onSave={save} onCancel={profile ? () => { setEditing(false); onTop(); } : onHome} styles={styles} theme={theme} /> : <>
       <Text accessibilityRole="header" style={styles.title}>Your profile</Text>
       <Text style={styles.body}>Keep your details and learning goals up to date.</Text>
@@ -29,7 +30,7 @@ export function NativeProfile({ profile, notice, onSave, onHome, onTop, onLearn,
         {learnerObjectives.filter(goal => profile.objectiveIds.includes(goal.id)).map(goal => <View key={goal.id} style={styles.goalSummary}><Ionicons name="checkmark-circle-outline" size={22} color={theme.action} /><Text style={styles.goalTitle}>{goal.label}</Text></View>)}
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel="Edit profile" onPress={() => { setEditing(true); onTop(); }} style={styles.secondary}><Text style={styles.actionText}>Edit profile</Text><Ionicons name="create-outline" size={20} color={theme.action} /></Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel="Continue learning" onPress={onLearn} style={styles.primary}><Text style={styles.primaryText}>Continue learning</Text><Ionicons name="arrow-forward" size={20} color={theme.onAction} /></Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel="Continue learning" onPress={onLearn} style={styles.primary}><Text style={styles.primaryText}>Continue learning</Text><Ionicons name="arrow-forward" size={20} color={redKeyInk} /></Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel="View progress" onPress={onProgress} style={styles.secondary}><Text style={styles.actionText}>View progress</Text><Ionicons name="stats-chart-outline" size={20} color={theme.action} /></Pressable>
     </>}
     {notice && !(editing && notice === "Profile saved on this device.") ? <NativeStateNotice error={notice !== "Profile saved on this device."}>{notice}</NativeStateNotice> : null}
@@ -79,7 +80,7 @@ function makeStyles(c: LearningTheme, font?: string, scale = 1) { return StyleSh
   identity: { flexDirection: "row", alignItems: "center", gap: 18, paddingVertical: 20, borderBottomWidth: 1, borderBottomColor: c.divider }, identityCopy: { flex: 1, gap: 8 },
   initial: { width: 64, height: 64, borderRadius: 12, backgroundColor: c.selection, alignItems: "center", justifyContent: "center" }, initialText: { color: c.action, fontFamily: font, fontSize: 28, lineHeight: 36 },
   name: { color: c.ink, fontFamily: font, fontSize: 28, lineHeight: 36 }, goalSummary: { flexDirection: "row", gap: 12, alignItems: "flex-start", paddingVertical: 8 },
-  primary: { minHeight: 52, padding: 14, borderRadius: 12, backgroundColor: c.action, flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 12 }, primaryText: { color: c.onAction, fontSize: 17, lineHeight: 26, fontWeight: "600", flexShrink: 1 },
+  primary: { minHeight: 52, padding: 14, ...redKey, flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 12 }, primaryText: { color: redKeyInk, fontSize: 17, lineHeight: 26, fontWeight: "600", flexShrink: 1 },
   secondary: { minHeight: 48, padding: 14, borderWidth: 1, borderColor: c.boundary, borderRadius: 12, flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 12 }, actionText: { color: c.action, fontSize: 17, lineHeight: 26, flexShrink: 1 },
  disabled: { opacity: .5 }, pressed: { opacity: .75 },
 }); }

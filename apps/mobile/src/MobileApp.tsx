@@ -1,3 +1,8 @@
+import { LearningText as Text } from "./components/LearningText";
+import { headingFont } from "./design/fonts";
+import { foundation } from "@brainbuilder/design-system";
+import type { LearningTheme } from "./design/learning-theme";
+import { redKey, redKeyInk } from "./design/learning-theme";
 import { Image } from "react-native";
 import { CourseCheck } from "./design/CourseCheck";
 import { LessonPosition } from "./design/reference-components";
@@ -19,7 +24,12 @@ import { NativeLearningRecords } from "./records/NativeLearningRecords";
 import { useLearningAppearance, learningLight, learningDark } from "./design/learning-theme";
 import { makeCourseStyles } from "./design/course-styles";
 import { ConceptArtwork } from "./components/ConceptArtwork";
-import { NativeToday } from "./today/NativeToday";
+import { NativeBench, type GoTo } from "./workshop/NativeBench";
+import { NativeBuild } from "./workshop/NativeBuild";
+import { NativeExplore, type ExplorePlace } from "./workshop/NativeExplore";
+import { NativeRetune, NativeShelf, NativeShelfMachine } from "./workshop/NativeShelf";
+import { Key } from "./workshop/parts";
+import type { MachineId } from "@brainbuilder/learning-model";
 import { todaySession } from "@brainbuilder/learning-model";
 import { LearningArtwork } from "./components/LearningArtwork";
 import { artworkForSubject, codingProblems, codingProblemForLab, type QuickGameId, type WorldId } from "@brainbuilder/learning-model";
@@ -29,7 +39,7 @@ import { NativeExplorationWorld } from "./worlds";
 import { Ionicons } from "@expo/vector-icons";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
-import { AccessibilityInfo, Animated, Linking, Platform, Pressable, ScrollView, StyleSheet, Text as RNText, TextInput, View, useColorScheme, useWindowDimensions } from "react-native";
+import { AccessibilityInfo, Animated, Linking, Platform, Pressable, ScrollView, StyleSheet, TextInput, View, useColorScheme, useWindowDimensions } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { buildBinarySearchTrace, buildLearningHome, quizForBite, scoreQuizAnswer, type LearningHome, type Quiz, type QuizResult } from "@brainbuilder/learning-model";
 import {
@@ -63,62 +73,41 @@ import { NativePlayHub, NativeLabPicker } from "./practice/NativePlayHub";
 import { NativeDynamicProgrammingCourse, NativeDynamicProgrammingLaunch } from "./dp/NativeDynamicProgrammingCourse";
 import { NativeLessonIntuition } from "./intuition/NativeIntuitionWorkshop";
 
-const lightColors = {
-  paper: "#F6F1E7",
-  paperDeep: "#e8dccb",
-  ink: "#29221d",
-  muted: "#76695f",
-  line: "#d6c8b6",
-  surface: "#fffdf8",
-  ember: "#f25d4a",
-  emberDeep: "#c84637",
-  teal: "#16b8a6",
-  tealDeep: "#08796f",
-  violet: "#7650f5",
-  violetDeep: "#5938c7",
-  white: "#fffaf1",
-  emberSoft: "#ffe1d9",
-  tealSoft: "#d7f2ec",
-  violetSoft: "#ebe5ff",
-  sun: "#ffc857"
-};
-
+/** Older names for the shared colours, so every screen in this file follows the design system. */
+const paint = (theme: LearningTheme, dark: boolean) => ({
+  paper: theme.canvas,
+  paperDeep: theme.selection,
+  ink: theme.ink,
+  muted: theme.muted,
+  line: theme.divider,
+  surface: theme.surface,
+  ember: foundation.bench.go,
+  emberDeep: theme.danger,
+  teal: theme.action,
+  tealDeep: theme.action,
+  violet: dark ? "#C9B8FF" : "#6A3DE8",
+  violetDeep: dark ? "#C9B8FF" : "#5228C4",
+  white: theme.onAction,
+  emberSoft: theme.dangerSurface,
+  tealSoft: theme.selection,
+  violetSoft: dark ? "#352A66" : "#EBE4FF",
+  sun: foundation.bench.flow
+});
+const lightColors = paint(learningLight, false);
 type ThemeColors = typeof lightColors;
-
-const darkColors: ThemeColors = {
-  paper: "#151C19",
-  paperDeep: "#2a211b",
-  ink: "#f7ecdf",
-  muted: "#cbb9aa",
-  line: "#6f5d50",
-  surface: "#241d18",
-  ember: "#ff806a",
-  emberDeep: "#dd5d49",
-  teal: "#31d4c0",
-  tealDeep: "#0d8f83",
-  violet: "#a793ff",
-  violetDeep: "#7659df",
-  white: "#302821",
-  emberSoft: "#512b25",
-  tealSoft: "#174b45",
-  violetSoft: "#382f5c",
-  sun: "#ffd36c"
-};
+const darkColors: ThemeColors = paint(learningDark, true);
 
 let colors: ThemeColors = lightColors;
 let styles: ReturnType<typeof createStyles>;
 
 type ApiState = "local" | "loading" | "synced" | "offline";
-type TabLabel = "Home" | "For you" | "Learn" | "Browse" | "Play" | "Progress";
+/** The three tabs, then the places that live inside Explore. */
+type TabLabel = "Bench" | "Shelf" | "Explore" | "For you" | "Learn" | "Browse" | "Play" | "Progress";
+type MachineScreen = { view: "build" | "machine" | "retune"; id: MachineId };
 type PlayDestination = { game: QuickGameId } | { world: WorldId };
 type CourseRoute = "catalog" | "overview" | "lesson" | "deepDive";
 const learningHomePath = "/brainbuilder.learning.v1.LearningService/GetLearningHome";
 
-function Text({ allowFontScaling = true, ...props }: ComponentProps<typeof RNText>) {
-  const { fontScale } = useWindowDimensions();
-  // Refresh native text measurements after Dynamic Type changes without resetting lesson state.
-  return <RNText key={fontScale} allowFontScaling={allowFontScaling} {...props} />;
-}
 
 function MobileAppContent() {
   const apiUrl = process.env.EXPO_PUBLIC_API_URL;
@@ -140,7 +129,9 @@ function MobileAppContent() {
   const [plannedSession,setPlannedSession]=useState<{ids:string[];location:StudyPlanLocation;reviewLocation?:ReviewQueueLocation}>();
   const [discoverLessonId, setDiscoverLessonId] = useState<string>();
   const [learningView, setLearningView] = useState<"learn" | "games" | "material">("learn");
-  const [selectedTab, setSelectedTab] = useState<TabLabel>("Home");
+  const [selectedTab, setSelectedTab] = useState<TabLabel>("Bench");
+  const [machineScreen, setMachineScreen] = useState<MachineScreen>();
+  const [lessonFromBench, setLessonFromBench] = useState(false);
   const [codingPracticeOpen, setCodingPracticeOpen] = useState(false);
   const [codingProblemId, setCodingProblemId] = useState<string>();
   const [codingReturnToDP, setCodingReturnToDP] = useState(false);
@@ -160,7 +151,7 @@ function MobileAppContent() {
   function openSettings(view: "settings" | "preferences" | "notifications" | "reminders" | "help" = "settings") { setSettingsView(view); setProfileOpen(false); requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false })); }
   const [profileReady, setProfileReady] = useState(false);
   const profileVisible = useRef(false);
-  profileVisible.current = profileOpen && selectedTab === "Home";
+  profileVisible.current = profileOpen && selectedTab === "Bench";
   const [profileNotice, setProfileNotice] = useState("");
   useEffect(() => { let active = true; void loadNativeProfile().then(({ profile, notice }) => { if (active) { setSession(profile); setProfileNotice(notice); setProfileReady(true); } }); return () => { active = false; }; }, []);
   const [courseEnrollment, setCourseEnrollment] = useState<CourseEnrollment | undefined>(undefined);
@@ -299,6 +290,8 @@ function MobileAppContent() {
     setCodingReturnToDP(false);
     setDynamicProgrammingOpen(false);
     if (tab !== "Learn") { setLessonFromFeed(false); setDiscoverLessonId(undefined); setLearningView("learn"); }
+    setLessonFromBench(false);
+    setMachineScreen(undefined);
     setSelectedTab(tab);
     if (tab === "Browse") {
       setCourseRoute("catalog");
@@ -358,6 +351,25 @@ function MobileAppContent() {
     setCourseEnrollment(current => completeEnrollmentLesson(course, current, lessonId).enrollment);
   }
 
+  function openMachine(screen: MachineScreen) {
+    selectTab("Shelf");
+    setMachineScreen(screen);
+  }
+  const go: GoTo = {
+    build: (id) => { const from = selectedTab; openMachine({ view: "build", id }); if (from === "Bench") setSelectedTab("Bench"); },
+    machine: (id) => openMachine({ view: "machine", id }),
+    retune: (id) => openMachine({ view: "retune", id }),
+    shelf: () => selectTab("Shelf"),
+    lesson: (id) => { setDiscoverLessonId(id); selectTab("Learn"); setLessonFromBench(true); },
+  };
+  function openPlace(place: ExplorePlace) {
+    if (place === "course") openCourse();
+    else if (place === "dynamic-programming") openDynamicProgramming();
+    else if (place === "coding") openCodingPractice();
+    else selectTab(place);
+  }
+
+  const insideExplore = (selectedTab === "Browse" && courseRoute === "catalog" && !browsePathId) || (selectedTab === "Play" && !playDestination) || (selectedTab === "Progress" && !plannedSession);
   const gameId = playDestination && "game" in playDestination ? playDestination.game : undefined;
   const worldId = playDestination && "world" in playDestination ? playDestination.world : undefined;
 
@@ -366,7 +378,10 @@ function MobileAppContent() {
       <SafeAreaView style={styles.safeArea}>
         <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
         {/* Keep the scene outside the scroll view so it owns the entire safe area and touch gestures. */}
-        {gameId === "fort" ? <NativeFort onBack={() => selectPlay()} /> : <>
+        {gameId === "fort" ? <NativeFort onBack={() => selectPlay()} />
+          : machineScreen?.view === "build" ? <NativeBuild key={machineScreen.id} machineId={machineScreen.id} onBench={() => selectTab("Bench")} onShelf={(id) => openMachine({ view: "machine", id })} />
+          : machineScreen?.view === "machine" && !codingPracticeOpen ? <NativeShelfMachine key={machineScreen.id} machineId={machineScreen.id} go={go} onClose={() => selectTab("Shelf")} onLesson={(id) => { selectTab("Browse"); openCourseLesson(id); }} onPractice={openCodingPractice} />
+          : <>
         {dynamicProgrammingOpen ? <NativeDynamicProgrammingCourse initialLessonId={dynamicProgrammingLessonId} navigationInset={width >= 768 ? 112 : 0} onClose={() => setDynamicProgrammingOpen(false)} onPractice={(problemId, lessonId) => { setDynamicProgrammingLessonId(lessonId); openCodingPractice(problemId); }} /> : codingPracticeOpen ? <NativeCodingPractice apiUrl={apiUrl || "https://brainbuilder.apps.deephost.benebsworth.com"} navigationInset={width >= 768 ? 112 : 0} initialProblemId={codingProblemId} lessons={courseLessons} onClose={closeCodingPractice} onCourse={() => { setCodingPracticeOpen(false); openCourse(); }} onDynamicProgramming={openDynamicProgramming} onLesson={lessonId => { setCodingPracticeOpen(false); openCourseLesson(lessonId); }} /> : selectedTab === "For you" ? <NativeDiscovery initialLocation={discoveryLocation} onLocationChange={setDiscoveryLocation} onCourses={openCourse} onLesson={lesson => { if (lesson.lessonId) { setLessonFromFeed(true); setDiscoverLessonId(lesson.lessonId); selectTab("Learn"); } else { openCourseLesson(lesson.id); } }} /> : <ScrollView
           ref={scrollViewRef}
           style={styles.scrollView}
@@ -375,17 +390,14 @@ function MobileAppContent() {
           keyboardDismissMode="interactive"
           showsVerticalScrollIndicator={largeText}
         >
-          {selectedTab === "Home" ? settingsView ? settingsView === "help" ? <NativeHelp onSettings={()=>openSettings()} onTop={()=>requestAnimationFrame(()=>scrollViewRef.current?.scrollTo({y:0,animated:false}))} onDestination={target=>{if(target==="reminders")openSettings("reminders");else if(target==="motion")openSettings("preferences");else if(target==="settings")openSettings();else selectTab(target==="browse"?"Browse":"Progress");}} /> : settingsView === "notifications" || settingsView === "reminders" ? <NativeNotifications reminders={settingsView === "reminders"} onView={openSettings} onSettings={()=>openSettings()} onLearn={()=>{setDiscoverLessonId(todaySession.lessonId);selectTab("Learn");}} /> : <NativeSettings view={settingsView} onHelp={()=>openSettings("help")} onNotifications={()=>openSettings("notifications")} onView={openSettings} onHome={() => setSettingsView(null)} onProfile={() => { setSettingsView(null); openProfile(); }} onInterests={() => { setDiscoveryLocation({ mode: "for-you", interests: true }); selectTab("For you"); }} /> : profileOpen ? profileReady ? <NativeProfile onSettings={() => openSettings()} profile={session} notice={profileNotice} onSave={completeSignIn} onTop={() => requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false }))} onHome={() => { setProfileOpen(false); scrollViewRef.current?.scrollTo({ y: 0, animated: false }); }} onLearn={() => { setDiscoverLessonId(todaySession.lessonId); selectTab("Learn"); }} onProgress={() => selectTab("Progress")} /> : <NativeScreenState kind="loading" {...screenStates.profileLoading}/> : <>
-            <NativeToday key={`today-${fontScale}`} name={session?.name ?? home.user.name} courseTitle={course.title}
-              onStart={() => { setDiscoverLessonId(todaySession.lessonId); selectTab("Learn"); }}
-              onChooseSession={() => { setDiscoverLessonId(undefined); selectTab("Learn"); }}
-              onCourse={openCourse} onDynamicProgramming={() => openDynamicProgramming()}
-              onCoding={() => openCodingPractice()} onDiscover={() => selectTab("For you")}
-              onProfile={openProfile} />
+          {selectedTab === "Bench" ? settingsView ? settingsView === "help" ? <NativeHelp onSettings={()=>openSettings()} onTop={()=>requestAnimationFrame(()=>scrollViewRef.current?.scrollTo({y:0,animated:false}))} onDestination={target=>{if(target==="reminders")openSettings("reminders");else if(target==="motion")openSettings("preferences");else if(target==="settings")openSettings();else selectTab(target==="browse"?"Browse":"Progress");}} /> : settingsView === "notifications" || settingsView === "reminders" ? <NativeNotifications reminders={settingsView === "reminders"} onView={openSettings} onSettings={()=>openSettings()} onLearn={()=>{setDiscoverLessonId(todaySession.lessonId);selectTab("Learn");}} /> : <NativeSettings view={settingsView} onHelp={()=>openSettings("help")} onNotifications={()=>openSettings("notifications")} onView={openSettings} onHome={() => setSettingsView(null)} onProfile={() => { setSettingsView(null); openProfile(); }} onInterests={() => { setDiscoveryLocation({ mode: "for-you", interests: true }); selectTab("For you"); }} /> : profileOpen ? profileReady ? <NativeProfile onSettings={() => openSettings()} profile={session} notice={profileNotice} onSave={completeSignIn} onTop={() => requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false }))} onHome={() => { setProfileOpen(false); scrollViewRef.current?.scrollTo({ y: 0, animated: false }); }} onLearn={() => { setDiscoverLessonId(todaySession.lessonId); selectTab("Learn"); }} onProgress={() => selectTab("Progress")} /> : <NativeScreenState kind="loading" {...screenStates.profileLoading}/> : <>
+            <NativeBench name={session?.name ?? (apiState === "synced" ? home.user.name : undefined)} go={go} onProfile={openProfile} onSettings={() => openSettings()} />
             {apiState !== "local" ? <Text accessibilityRole="text" accessibilityLiveRegion="polite" style={styles.mutedText}>{mobileStatusLabel(apiState)}</Text> : null}
-            <Pressable accessibilityRole="button" onPress={openProfile} style={styles.backButton}><Text style={styles.backButtonText}>{session ? "Your profile" : "Set up my plan"}</Text></Pressable>
           </> : null}
-          {selectedTab === "Learn" ? <NativeMicroLearning onTop={()=>scrollViewRef.current?.scrollTo({y:0,animated:false})} key={discoverLessonId ?? learningView} initialView={learningView} initialLessonId={discoverLessonId} initialLessonIds={plannedSession?.ids} onBack={() => { if(plannedSession){const previous=plannedSession;selectTab("Progress");setPlannedSession({...previous,ids:[]});}else selectTab(lessonFromBrowse ? "Browse" : lessonFromFeed ? "For you" : "Home");}} backLabel={plannedSession?.reviewLocation?"Back to review queue":plannedSession?"Back to study plans":lessonFromBrowse ? "Back to browse" : lessonFromFeed ? discoveryLocation.mode === "for-you" ? "Back to For you" : "Back to feed" : "Home"} /> : null}
+          {selectedTab === "Shelf" ? machineScreen?.view === "retune" ? <NativeRetune key={machineScreen.id} machineId={machineScreen.id} onBench={() => selectTab("Bench")} onMachine={() => openMachine({ view: "machine", id: machineScreen.id })} /> : <NativeShelf go={go} /> : null}
+          {selectedTab === "Explore" ? <NativeExplore course={course} onOpen={openPlace} /> : null}
+          {insideExplore ? <Key kind="quiet" label="Back to Explore" onPress={() => selectTab("Explore")} style={{ alignSelf: "flex-start" }} /> : null}
+          {selectedTab === "Learn" ? <NativeMicroLearning onTop={()=>scrollViewRef.current?.scrollTo({y:0,animated:false})} key={discoverLessonId ?? learningView} initialView={learningView} initialLessonId={discoverLessonId} initialLessonIds={plannedSession?.ids} onBack={() => { if(plannedSession){const previous=plannedSession;selectTab("Progress");setPlannedSession({...previous,ids:[]});}else selectTab(lessonFromBrowse ? "Browse" : lessonFromFeed ? "For you" : lessonFromBench ? "Bench" : "Explore");}} backLabel={plannedSession?.reviewLocation?"Back to review queue":plannedSession?"Back to study plans":lessonFromBrowse ? "Back to browse" : lessonFromFeed ? discoveryLocation.mode === "for-you" ? "Back to For you" : "Back to feed" : lessonFromBench ? "Back to the bench" : "Back to Explore"} /> : null}
           {selectedTab === "Learn" && !discoverLessonId && !plannedSession ? <><NativeCodingLaunch onStart={() => openCodingPractice()} /><NativeDynamicProgrammingLaunch onStart={() => openDynamicProgramming()} /></> : null}
           {selectedTab === "Browse" ? <>
             {courseRoute === "catalog" ? <NativeBrowse profile={session} home={home} course={course} state={browseState} onChange={setBrowseState} onOpen={openBrowseItem} path={home.paths.find(path => path.id === browsePathId)} onBack={() => { setBrowsePathId(undefined); requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false })); }} /> : <NativeCourse
@@ -415,7 +427,7 @@ function MobileAppContent() {
               <NativePlayground home={home} selectedPlaygroundId={selectedPlaygroundId} onSelectPlayground={setSelectedPlaygroundId} />
             </>
           ) : null}
-          {selectedTab === "Progress" ? <NativeLearningRecords initialReviewLocation={plannedSession?.reviewLocation} onCloseReviews={()=>setPlannedSession(undefined)} onStartReview={(ids,reviewLocation)=>{selectTab("Learn");setDiscoverLessonId(undefined);setLearningView("learn");setLessonFromFeed(false);setPlannedSession({ids,location:{view:"plan"},reviewLocation});}} initialPlanLocation={plannedSession?.reviewLocation?undefined:plannedSession?.location} onClosePlans={()=>setPlannedSession(undefined)} onStartPlan={(ids,location)=>{selectTab("Learn");setDiscoverLessonId(undefined);setLearningView("learn");setLessonFromFeed(false);setPlannedSession({ids,location});}} onTop={()=>scrollViewRef.current?.scrollTo({y:0,animated:false})} onHelp={()=>{selectTab("Home");openSettings("help");}} courseNotice={courseStorageNotice || getCourseProgressNotice(courseEnrollment) || ""} course={{ title: course.title, total: courseLessons.length, completed: courseLessons.filter(lesson => courseEnrollment?.completedLessons[lesson.id]).length }} onCourse={openCourse} onLesson={id => { setDiscoverLessonId(id); setLearningView("learn"); selectTab("Learn"); }} onMaterial={() => { setDiscoverLessonId(undefined); setLearningView("material"); selectTab("Learn"); }} /> : null}
+          {selectedTab === "Progress" ? <NativeLearningRecords initialReviewLocation={plannedSession?.reviewLocation} onCloseReviews={()=>setPlannedSession(undefined)} onStartReview={(ids,reviewLocation)=>{selectTab("Learn");setDiscoverLessonId(undefined);setLearningView("learn");setLessonFromFeed(false);setPlannedSession({ids,location:{view:"plan"},reviewLocation});}} initialPlanLocation={plannedSession?.reviewLocation?undefined:plannedSession?.location} onClosePlans={()=>setPlannedSession(undefined)} onStartPlan={(ids,location)=>{selectTab("Learn");setDiscoverLessonId(undefined);setLearningView("learn");setLessonFromFeed(false);setPlannedSession({ids,location});}} onTop={()=>scrollViewRef.current?.scrollTo({y:0,animated:false})} onHelp={()=>{selectTab("Bench");openSettings("help");}} courseNotice={courseStorageNotice || getCourseProgressNotice(courseEnrollment) || ""} course={{ title: course.title, total: courseLessons.length, completed: courseLessons.filter(lesson => courseEnrollment?.completedLessons[lesson.id]).length }} onCourse={openCourse} onLesson={id => { setDiscoverLessonId(id); setLearningView("learn"); selectTab("Learn"); }} onMaterial={() => { setDiscoverLessonId(undefined); setLearningView("material"); selectTab("Learn"); }} /> : null}
         </ScrollView>}
         <BottomTabs key={`${fontScale}:${selectedTab === "For you" ? "discovery" : "page"}`} largeText={largeText} selected={selectedTab} onSelect={selectTab} />
         </>}
@@ -1490,7 +1502,7 @@ function CourseOverview({ course, coverage, enrollment, onBack, onEnroll, onSele
         {getCourseProgressNotice(enrollment) && <Text style={styles.mutedText}>{getCourseProgressNotice(enrollment)}</Text>}
         <Text style={styles.courseProgressText}>{completedCount}/{coverage.lessonCount} lessons complete</Text>
         <Pressable onPress={continueCourse} accessibilityRole="button" accessibilityLabel={!enrollment ? "Start this course" : complete ? "Review this course" : "Continue learning"} style={({ pressed }) => [styles.coursePrimary, pressed && styles.pressed]}>
-          <Text style={styles.coursePrimaryText}>{!enrollment ? "Start this course" : complete ? "Review this course" : "Continue learning"}</Text><Ionicons name="arrow-forward" size={20} color={theme.onAction} />
+          <Text style={styles.coursePrimaryText}>{!enrollment ? "Start this course" : complete ? "Review this course" : "Continue learning"}</Text><Ionicons name="arrow-forward" size={20} color={redKeyInk} />
         </Pressable>
         {nextLesson ? <Text style={styles.courseProgressText}>{complete ? "Review" : "Next"}: {nextLesson.title} · About {nextLesson.estimatedMinutes} min</Text> : null}
       </View>
@@ -1591,7 +1603,7 @@ function NativeCourseLesson({ course, lesson, lessonNumber, lessonCount, results
         </Pressable>
         <Pressable onPress={() => setBlockIndex((current) => Math.min(current + 1, lesson.blocks.length - 1))} disabled={atEnd} accessibilityRole="button" accessibilityLabel="Next material" accessibilityState={{ disabled: atEnd }} style={({ pressed }) => [styles.coursePrimary, styles.courseControl, atEnd && styles.disabledAction, pressed && styles.pressed]}>
           <Text style={styles.coursePrimaryText}>{atEnd ? "End of lesson" : "Next"}</Text>
-          {!atEnd ? <Ionicons name="arrow-forward" size={17} color={theme.onAction} /> : null}
+          {!atEnd ? <Ionicons name="arrow-forward" size={17} color={redKeyInk} /> : null}
         </Pressable>
       </View>
       {!deepDive ? <NativeLessonGuide lesson={lesson} /> : null}
@@ -1610,7 +1622,7 @@ function NativeCourseLesson({ course, lesson, lessonNumber, lessonCount, results
       {!lessonComplete && atEnd ? (
         <Pressable onPress={onCompleteLesson} disabled={!hasPassedCheck} accessibilityRole="button" accessibilityLabel={completeLabel} accessibilityState={{ disabled: !hasPassedCheck }} style={({ pressed }) => [styles.primaryAction, !hasPassedCheck && styles.disabledAction, pressed && styles.pressed]}>
           <Text style={styles.primaryActionText}>{completeLabel}</Text>
-          <Ionicons name="checkmark" size={18} color={theme.onAction} />
+          <Ionicons name="checkmark" size={18} color={redKeyInk} />
         </Pressable>
       ) : null}
       {!lessonComplete && !hasPassedCheck && atEnd ? <Text style={styles.mutedText}>Pass every lesson check to unlock completion.</Text> : null}
@@ -2389,21 +2401,19 @@ function BottomTabs({ largeText, selected, onSelect }: { largeText: boolean; sel
   const { width } = useWindowDimensions();
   const expanded = width >= 768;
   const tabs: Array<{ label: TabLabel; icon: keyof typeof Ionicons.glyphMap }> = [
-    { label: "Home", icon: "home-outline" },
-    { label: "For you", icon: "compass-outline" },
-    { label: "Learn", icon: "bulb-outline" },
-    { label: "Browse", icon: "layers-outline" },
-    { label: "Play", icon: "game-controller-outline" },
-    { label: "Progress", icon: "analytics-outline" }
+    { label: "Bench", icon: "construct" },
+    { label: "Shelf", icon: "albums" },
+    { label: "Explore", icon: "compass" }
   ];
+  const current = tabs.some((tab) => tab.label === selected) ? selected : "Explore";
 
   return (
     <View style={[styles.tabs, expanded && styles.tabsExpanded, largeText && !expanded && styles.tabsLarge]}>
       {tabs.map((tab) => {
-        const active = selected === tab.label;
+        const active = current === tab.label;
         return (
           <Pressable key={tab.label} onPress={() => onSelect(tab.label)} accessibilityLabel={`${tab.label} tab`} accessibilityRole="tab" accessibilityState={{ selected: active }} style={[styles.tabButton, expanded && styles.tabButtonExpanded, largeText && !expanded && styles.tabButtonLarge, active && styles.tabActive]}>
-            <Ionicons name={tab.icon} size={20} color={active ? (colors === darkColors ? "#8BD4C4" : "#006B63") : colors.muted} />
+            <Ionicons name={tab.icon} size={20} color={active ? (colors.teal) : colors.muted} />
             <Text allowFontScaling={false} style={[styles.tabText, active && styles.tabTextActive]}>{tab.label}</Text>
           </Pressable>
         );
@@ -2461,7 +2471,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
     fontSize: 36,
     fontWeight: "800",
     lineHeight: 36,
-    fontFamily: "Georgia"
+    fontFamily: headingFont
   },
   screenSubtitle: {
     color: colors.muted,
@@ -2498,8 +2508,8 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
     justifyContent: "space-between"
   },
   courseCardArtwork: {
-    backgroundColor: "#3b312a",
-    borderColor: "#574a40",
+    backgroundColor: "#232A5C",
+    borderColor: "#3A4380",
     borderRadius: 22,
     borderWidth: 1,
     height: 142,
@@ -2540,7 +2550,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
   },
   courseArtworkNodeText: {
     color: colors.ink,
-    fontFamily: "Georgia",
+    fontFamily: headingFont,
     fontSize: 21,
     fontWeight: "800"
   },
@@ -2579,7 +2589,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
   },
   courseCatalogTitle: {
     color: colors.white,
-    fontFamily: "Georgia",
+    fontFamily: headingFont,
     fontSize: 30,
     fontWeight: "800",
     lineHeight: 31
@@ -2596,7 +2606,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
   },
   courseCardAction: {
     alignItems: "center",
-    borderColor: "#5a4e45",
+    borderColor: "#3A4380",
     borderTopWidth: 1,
     flexDirection: "row",
     justifyContent: "space-between",
@@ -2647,10 +2657,10 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
     fontSize: 31,
     fontWeight: "800",
     lineHeight: 35,
-    fontFamily: "Georgia"
+    fontFamily: headingFont
   },
   overviewOrb: {
-    backgroundColor: "#9477ff",
+    backgroundColor: colors.violet,
     borderRadius: 99,
     height: 110,
     opacity: 0.55,
@@ -2781,7 +2791,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
     fontSize: 28,
     fontWeight: "800",
     lineHeight: 32,
-    fontFamily: "Georgia"
+    fontFamily: headingFont
   },
   lessonNumber: {
     color: colors.violet,
@@ -2818,7 +2828,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
   deepDiveAction: {
     alignItems: "center",
     backgroundColor: colors.violetSoft,
-    borderColor: "#cfc0ff",
+    borderColor: colors.violetSoft,
     borderRadius: 16,
     borderWidth: 1,
     flexDirection: "row",
@@ -2910,7 +2920,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
   },
   heroCardTitle: {
     color: colors.white,
-    fontFamily: "Georgia",
+    fontFamily: headingFont,
     fontSize: 30,
     fontWeight: "800",
     lineHeight: 33,
@@ -2939,8 +2949,8 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
     lineHeight: 19
   },
   nextLessonCard: {
-    backgroundColor: "#3a3029",
-    borderColor: "#5b4e44",
+    backgroundColor: "#232A5C",
+    borderColor: "#3A4380",
     borderRadius: 17,
     borderWidth: 1,
     gap: 5,
@@ -3108,7 +3118,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
   },
   title: {
     color: colors.ink,
-    fontFamily: "Georgia",
+    fontFamily: headingFont,
     fontSize: 40,
     fontWeight: "800",
     letterSpacing: 0,
@@ -3165,19 +3175,19 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
   },
   goalTitle: {
     color: colors.ink,
-    fontFamily: "Georgia",
+    fontFamily: headingFont,
     fontSize: 20,
     fontWeight: "800",
     marginTop: 4
   },
   goalCount: {
     color: colors.ink,
-    fontFamily: "Georgia",
+    fontFamily: headingFont,
     fontSize: 30,
     fontWeight: "800"
   },
   goalCountSlash: {
-    color: "#4b706b",
+    color: colors.tealDeep,
     fontSize: 18
   },
   goalProgressRow: {
@@ -3191,7 +3201,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
     fontWeight: "900"
   },
   goalProgressTrack: {
-    backgroundColor: "#68d6c9",
+    backgroundColor: colors.sun,
     flex: 1
   },
   goalProgressFill: {
@@ -3204,13 +3214,13 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
     justifyContent: "space-between"
   },
   goalNext: {
-    color: "#2e655f",
+    color: colors.tealDeep,
     flex: 1,
     fontSize: 12,
     fontWeight: "800"
   },
   goalSyncText: {
-    color: "#2e655f",
+    color: colors.tealDeep,
     fontSize: 12,
     fontWeight: "800"
   },
@@ -3238,7 +3248,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
   },
   onboardingTitle: {
     color: colors.white,
-    fontFamily: "Georgia",
+    fontFamily: headingFont,
     fontSize: 30,
     fontWeight: "800",
     lineHeight: 33
@@ -3275,7 +3285,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
   },
   objectiveButton: {
     backgroundColor: colors.ink,
-    borderColor: "#5b4e44",
+    borderColor: "#3A4380",
     borderRadius: 16,
     borderWidth: 1,
     gap: 4,
@@ -3364,7 +3374,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
     borderColor: colors.ember
   },
   violetCard: {
-    borderColor: "#cfc0ff"
+    borderColor: colors.violetSoft
   },
   tealCard: {
     borderColor: colors.teal
@@ -3412,7 +3422,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
   },
   cardTitle: {
     color: colors.ink,
-    fontFamily: "Georgia",
+    fontFamily: headingFont,
     fontSize: 27,
     fontWeight: "800",
     lineHeight: 31
@@ -3673,8 +3683,8 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
     padding: 12
   },
   dpCell: {
-    backgroundColor: "#3b312a",
-    borderColor: "#66574b",
+    backgroundColor: "#232A5C",
+    borderColor: "#3A4380",
     borderRadius: 14,
     borderWidth: 1,
     gap: 2,
@@ -3752,7 +3762,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
   },
   dpCellValue: {
     color: colors.white,
-    fontFamily: "Georgia",
+    fontFamily: headingFont,
     fontSize: 22,
     fontWeight: "800",
     textAlign: "center"
@@ -3767,7 +3777,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
     textAlign: "center"
   },
   dpCellDependencySolved: {
-    color: "#24625b"
+    color: colors.tealDeep
   },
   gameScoreRow: {
     alignItems: "center",
@@ -3832,7 +3842,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
   },
   frontierNodeLabel: {
     color: colors.ink,
-    fontFamily: "Georgia",
+    fontFamily: headingFont,
     fontSize: 20,
     fontWeight: "800"
   },
@@ -4357,7 +4367,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
   },
   tabs: {
     backgroundColor: colors.paper,
-    borderColor: isDark ? "#405247" : "#D9D7CA",
+    borderColor: colors.line,
     borderTopWidth: 1,
     flexDirection: "row",
     gap: 2,
@@ -4397,7 +4407,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
     width: "48%"
   },
   tabActive: {
-    backgroundColor: isDark ? "#23483F" : "#E5EEE7",
+    backgroundColor: colors.tealSoft,
     borderRadius: 12
   },
   tabText: {
@@ -4407,7 +4417,7 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
     marginTop: 3
   },
   tabTextActive: {
-    color: isDark ? "#8BD4C4" : "#006B63"
+    color: colors.teal
   }
   });
   const lessonChrome = lessonSurface ? {
@@ -4444,8 +4454,8 @@ function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, 
     deepDiveAction: { ...base.deepDiveAction, backgroundColor: learning.selection, borderColor: learning.divider, borderRadius: 12 },
     deepDiveTitle: { color: learning.action, fontSize: 17, lineHeight: 25, fontWeight: "600" as const },
     deepDiveText: { color: learning.muted, fontSize: 15, lineHeight: 23 },
-    primaryAction: { ...base.primaryAction, backgroundColor: learning.action, borderColor: learning.action, borderRadius: 12, minHeight: 52 },
-    primaryActionText: { color: learning.onAction, fontSize: 17, lineHeight: 25, fontWeight: "600" as const },
+    primaryAction: { ...base.primaryAction, ...redKey, minHeight: 52 },
+    primaryActionText: { color: redKeyInk, fontSize: 17, lineHeight: 25, fontWeight: "600" as const },
     courseMaterialControls: { flexDirection: largeText ? "column" as const : "row" as const, gap: 12 },
   } : {};
   return { ...base, ...makeCourseStyles(learning, displayFont, fontScale), ...lessonChrome, gameSurface: { ...base.gameSurface, backgroundColor: learning.surface, borderColor: learning.divider, borderRadius: 18, shadowOpacity: 0 }, successStatus: { color: learning.action } };

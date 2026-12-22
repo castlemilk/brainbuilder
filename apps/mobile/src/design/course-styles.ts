@@ -1,3 +1,4 @@
+import { redKey, redKeyInk } from "./learning-theme";
 import { StyleSheet } from "react-native";
 import type { LearningTheme } from "./learning-theme";
 
@@ -18,8 +19,8 @@ export function makeCourseStyles(c: LearningTheme, displayFont?: string, fontSca
     overviewPrompt: { color: c.muted, fontSize: 17, lineHeight: 25 },
     courseProgressSummary: { gap: 12, borderTopWidth: 1, borderColor: c.divider, paddingTop: 16 },
     courseProgressText: { color: c.muted, fontSize: 15, lineHeight: 23 },
-    coursePrimary: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, minHeight: 52, paddingHorizontal: 18, paddingVertical: 14, backgroundColor: c.action, borderRadius: 12 },
-    coursePrimaryText: { color: c.onAction, fontSize: 17, lineHeight: 24, fontWeight: "600", flexShrink: 1 },
+    coursePrimary: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, minHeight: 52, paddingHorizontal: 18, paddingVertical: 14, ...redKey, },
+    coursePrimaryText: { color: redKeyInk, fontSize: 17, lineHeight: 24, fontWeight: "600", flexShrink: 1 },
     courseOutlineIntro: { gap: 6, paddingTop: 12 },
     courseSectionTitle: { color: c.ink, fontFamily: displayFont, fontSize: fontScale>=1.3?20:24, lineHeight: fontScale>=1.3?28:32, fontWeight: "600" },
     courseSectionCopy: { color: c.muted, fontSize: 16, lineHeight: 24 },

@@ -4,6 +4,8 @@ import { buildAlgorithmsDataStructuresCourse } from "@brainbuilder/courseware";
 import * as courseware from "@brainbuilder/courseware";
 import { buildLearningHome, codingProblems, quickGames } from "@brainbuilder/learning-model";
 import MobileApp from "./MobileApp";
+import { emptyWorkshop, finishMachine } from "@brainbuilder/learning-model";
+import { changeWorkshop, forgetWorkshop, loadWorkshop } from "./workshop/storage";
 import FortScene from "./games/FortScene";
 import { loadNativeProfile, saveNativeProfile } from "./profile/storage";
 
@@ -15,8 +17,17 @@ jest.mock("./adaptive/storage", () => ({ loadNativeLearning: jest.fn().mockImple
 
 jest.mock("./dp/storage", () => ({ ...jest.requireActual("./dp/storage"), loadNativeDP: jest.fn().mockImplementation(async () => ({ state: { version: 1, workshops: {}, drafts: {}, tracePositions: {} } })), saveNativeDP: jest.fn().mockResolvedValue(undefined) }));
 
+/** Bench is a tab. Everything else is a place inside Explore. */
+const places = { Browse: "Search everything", Play: "Games and worlds", Progress: "Progress", Learn: "Short lessons", "For you": "Open For you feed" } as const;
+async function visit(app: Awaited<ReturnType<typeof render>>, place: keyof typeof places | "Home" | "Explore") {
+  if (place === "Home") return fireEvent.press(app.getByLabelText("Bench tab"));
+  await fireEvent.press(app.getByLabelText("Explore tab"));
+  if (place !== "Explore") await fireEvent.press(app.getByLabelText(places[place]));
+}
+
 describe("Brainbuilder mobile app", () => {
   beforeEach(() => {
+    forgetWorkshop();
     (loadNativePreferences as jest.Mock).mockResolvedValue({ preferences: { version: 1, motion: "system" }, notice: "" });
     (saveNativePreferences as jest.Mock).mockResolvedValue(undefined);
     (loadNativeProfile as jest.Mock).mockResolvedValue({ profile: null, notice: "" });
@@ -29,7 +40,7 @@ describe("Brainbuilder mobile app", () => {
 
   it("starts a chosen study plan in Learn and returns with its choices intact", async () => {
     const app=await render(<MobileApp/>);
-    await fireEvent.press(app.getByLabelText("Progress tab"));
+    await visit(app, "Progress");
     await waitFor(()=>expect(app.getByLabelText("Study plans and recommendations")).toBeTruthy());
     await fireEvent.press(app.getByLabelText("Study plans and recommendations"));
     await waitFor(()=>expect(app.getByLabelText("10 min")).toBeTruthy());
@@ -43,7 +54,7 @@ describe("Brainbuilder mobile app", () => {
     await fireEvent.press(app.getByLabelText("Back to study plans"));
     await waitFor(()=>expect(app.getByLabelText("10 min").props.accessibilityState.selected).toBe(true));
     await fireEvent.press(app.getByLabelText("Back to progress"));
-    await fireEvent.press(app.getByLabelText("Learn tab"));
+    await visit(app, "Learn");
     await waitFor(()=>expect(app.getByRole("header",{name:"Next steps"})).toBeTruthy());
     expect(app.queryByText("Idea 1 of 4")).toBeNull();
   });
@@ -62,31 +73,30 @@ describe("Brainbuilder mobile app", () => {
     await fireEvent.press(app.getByLabelText("Cancel changes"));expect(app.getByText("Inbox")).toBeTruthy();
   });
 
-  it("keeps home focused on the next learning action", async () => {
+  it("opens on the bench with one machine to build next", async () => {
     const app = await render(<MobileApp />);
-
-    expect(app.getByText(/a little time/i)).toBeTruthy();
-    expect(app.getByRole("button", { name: "Start this session" })).toBeTruthy();
-    expect(app.getByText("Keep exploring")).toBeTruthy();
+    await waitFor(() => expect(app.getByRole("button", { name: "Open the first box" })).toBeTruthy());
+    expect(app.getByRole("header", { name: "The line" })).toBeTruthy();
     expect(app.queryByText(/build your learning plan/i)).toBeNull();
-    expect(app.queryByText(/why binary search is o\(log n\)/i)).toBeNull();
     expect(app.queryByText(/sort it: bubble sort/i)).toBeNull();
   });
 
-  it("starts the featured session directly without launch cards above the lesson", async () => {
+  it("starts a machine from the bench and keeps the place when it's left", async () => {
     const app = await render(<MobileApp />);
-    await fireEvent.press(app.getByRole("button", { name: "Start this session" }));
-    await waitFor(() => expect(app.getByText("The idea")).toBeTruthy());
-    expect(app.getByText("Cut the search in half")).toBeTruthy();
-    expect(app.queryByLabelText("Open coding practice")).toBeNull();
-    await fireEvent.press(app.getByLabelText("Home tab"));
-    expect(app.getByText("Keep exploring")).toBeTruthy();
+    await waitFor(() => expect(app.getByRole("button", { name: "Open the first box" })).toBeTruthy());
+    await fireEvent.press(app.getByRole("button", { name: "Open the first box" }));
+    expect(app.queryByLabelText("Bench tab")).toBeNull();
+    await fireEvent.press(app.getByRole("button", { name: "Run five peaches" }));
+    await waitFor(() => expect(app.getByRole("button", { name: "Next" })).toBeTruthy());
+    await fireEvent.press(app.getByRole("button", { name: "Next" }));
+    await fireEvent.press(app.getByLabelText("Leave this machine. Your place is kept."));
+    expect(app.getByRole("button", { name: "Carry on" })).toBeTruthy();
   });
 
-  it("opens native coding practice from Home, Learn, Browse, and Play and returns to the originating screen", async () => {
+  it("opens native coding practice from Explore, Learn, Browse, and Play and returns to the originating screen", async () => {
     const app = await render(<MobileApp />);
-    for (const tab of ["Home", "Learn", "Browse", "Play"]) {
-      await fireEvent.press(app.getByLabelText(`${tab} tab`));
+    for (const tab of ["Explore", "Learn", "Browse", "Play"] as const) {
+      await visit(app, tab);
       await fireEvent.press(app.getByLabelText("Open coding practice"));
       await waitFor(() => expect(app.getByLabelText("Search coding problems")).toBeTruthy());
       expect(app.getByText("Coding problems")).toBeTruthy();
@@ -98,7 +108,7 @@ describe("Brainbuilder mobile app", () => {
   it("opens each quick game without the labs and returns to Play", async () => {
     (loadNativePreferences as jest.Mock).mockResolvedValue({ preferences: { version: 1, motion: "reduced" }, notice: "" });
     const app = await render(<MobileApp />);
-    await fireEvent.press(app.getByLabelText("Play tab"));
+    await visit(app, "Play");
     for (const { id, title } of quickGames) {
       await fireEvent.press(app.getByLabelText(`Play ${title}`));
       expect(app.queryByText("Practice labs")).toBeNull();
@@ -115,14 +125,14 @@ describe("Brainbuilder mobile app", () => {
       expect(app.getByText("Quick games")).toBeTruthy();
     }
     await fireEvent.press(app.getByLabelText("Play Island links"));
-    await fireEvent.press(app.getByLabelText("Home tab"));
-    await fireEvent.press(app.getByLabelText("Play tab"));
+    await visit(app, "Home");
+    await visit(app, "Play");
     expect(app.getByText("Quick games")).toBeTruthy();
   });
 
   it("opens and leaves an exploration world through the Play tab", async () => {
     const app = await render(<MobileApp />);
-    await fireEvent.press(app.getByLabelText("Play tab"));
+    await visit(app, "Play");
     await fireEvent.press(app.getByLabelText("Explore A watershed in motion"));
     expect(app.getByText("A watershed in motion")).toBeTruthy();
     expect(app.queryByText(/sort it: bubble sort/i)).toBeNull();
@@ -132,17 +142,17 @@ describe("Brainbuilder mobile app", () => {
     expect(app.getAllByText(/sort it: bubble sort/i).length).toBeGreaterThan(0);
   });
 
-  it("opens the dedicated DP path from Home, Learn and Browse and leaves without completing the main course", async () => {
+  it("opens the dedicated DP path from Explore, Learn and Browse and leaves without completing the main course", async () => {
     const app = await render(<MobileApp />);
-    for (const tab of ["Home", "Learn", "Browse"]) {
-      await fireEvent.press(app.getByLabelText(`${tab} tab`));
+    for (const tab of ["Explore", "Learn", "Browse"] as const) {
+      await visit(app, tab);
       await fireEvent.press(app.getByLabelText("Open Dynamic programming course"));
       await waitFor(() => expect(app.getByText("Build the answer from smaller answers")).toBeTruthy());
       expect(app.getByText("16 lessons · 48 challenges · 0 lessons completed")).toBeTruthy();
       await fireEvent.press(app.getByRole("button", { name: "Close dynamic programming" }));
       expect(app.getByLabelText("Open Dynamic programming course")).toBeTruthy();
     }
-    await fireEvent.press(app.getByLabelText("Progress tab"));
+    await visit(app, "Progress");
     expect(app.getByText(`0 of ${buildAlgorithmsDataStructuresCourse().units.flatMap(unit => unit.lessons).length} lessons complete`)).toBeTruthy();
   });
 
@@ -150,6 +160,7 @@ describe("Brainbuilder mobile app", () => {
     const lesson = courseware.dynamicProgrammingLessons.find(item => item.practiceProblemIds.length)!;
     const problem = codingProblems.find(item => item.id === lesson.practiceProblemIds[0])!;
     const app = await render(<MobileApp />);
+    await visit(app, "Explore");
     await fireEvent.press(app.getByLabelText("Open Dynamic programming course"));
     await waitFor(() => expect(app.getByLabelText(`Open DP lesson ${lesson.title}`)).toBeTruthy());
     await fireEvent.press(app.getByLabelText(`Open DP lesson ${lesson.title}`));
@@ -166,7 +177,7 @@ describe("Brainbuilder mobile app", () => {
   });
 
   it("retains browse search and filters through a path and a lesson", async () => {
-    const app = await render(<MobileApp />); await fireEvent.press(app.getByLabelText("Browse tab"));
+    const app = await render(<MobileApp />); await visit(app, "Browse");
     await fireEvent.changeText(app.getByLabelText("Search all learning"), "tree");
     await fireEvent.press(app.getByLabelText("Paths")); await fireEvent.press(app.getByLabelText("Open Data Structures"));
     expect(app.getByText("Modules")).toBeTruthy(); await fireEvent.press(app.getByLabelText("Back to browse"));
@@ -183,7 +194,7 @@ describe("Brainbuilder mobile app", () => {
   it("takes a learner from course discovery to a guided lesson", async () => {
     const app = await render(<MobileApp />);
 
-    await fireEvent.press(app.getByLabelText("Browse tab"));
+    await visit(app, "Browse");
     expect(app.getByRole("header", { name: "Browse" })).toBeTruthy();
     expect(app.queryByText(/build your learning plan/i)).toBeNull();
     expect(app.getByLabelText(/open algorithms & data structures course/i)).toBeTruthy();
@@ -209,7 +220,7 @@ describe("Brainbuilder mobile app", () => {
   it("opens the course from the home next-lesson card", async () => {
     const app = await render(<MobileApp />);
 
-    await fireEvent.press(app.getByText("Set up my plan"));
+    await fireEvent.press(app.getByLabelText("Open profile"));
     await fireEvent.changeText(app.getByLabelText("Name"), "Alex");
     await fireEvent.changeText(app.getByLabelText("Email"), "alex@example.com");
     await fireEvent.press(app.getByLabelText("Build learning plan"));
@@ -233,7 +244,7 @@ describe("Brainbuilder mobile app", () => {
     await fireEvent.press(app.getByLabelText("Interview prep objective"));
     await fireEvent.press(app.getByLabelText("Build learning plan"));
     await waitFor(() => expect(saveNativeProfile).toHaveBeenLastCalledWith({ name: "Jordan", email: "jordan@example.com", objectiveIds: ["algorithms", "interview"] }));
-    await fireEvent.press(app.getByLabelText("Home tab"));
+    await visit(app, "Home");
     await fireEvent.press(app.getByLabelText("Open profile"));
     expect(app.getByText("Your profile")).toBeTruthy();
     await fireEvent.press(app.getByRole("button", { name: "Edit profile" }));
@@ -248,8 +259,9 @@ describe("Brainbuilder mobile app", () => {
     const saved = (saveNativeProfile as jest.Mock).mock.calls.at(-1)![0];
     await app.unmount();
     (loadNativeProfile as jest.Mock).mockResolvedValue({ profile: saved, notice: "" });
+    changeWorkshop(() => finishMachine(emptyWorkshop(), "peach-sorter", {}));
     const restored = await render(<MobileApp />);
-    await waitFor(() => expect(restored.getByText(/welcome back, jordan lee/i)).toBeTruthy());
+    await waitFor(() => expect(restored.getByText(/jordan lee’s bench/i)).toBeTruthy());
   });
 
   it("keeps a failed-save warning visible while editing the visit-only profile", async () => {
@@ -292,7 +304,7 @@ describe("Brainbuilder mobile app", () => {
 
   it("opens the matching native coding workspace from a course coding lab", async () => {
     const app = await render(<MobileApp />);
-    await fireEvent.press(app.getByLabelText("Browse tab"));
+    await visit(app, "Browse");
     await fireEvent.press(app.getByLabelText(/open algorithms & data structures course/i));
     await fireEvent.press(app.getByText("Challenge: Two Sum"));
     for (let index = 0; index < 3; index++) await fireEvent.press(app.getByLabelText("Next material"));
@@ -306,7 +318,7 @@ describe("Brainbuilder mobile app", () => {
 
   it("maps a BST lab to its exact workspace when several problems link to the same lesson", async () => {
     const app = await render(<MobileApp />);
-    await fireEvent.press(app.getByLabelText("Browse tab"));
+    await visit(app, "Browse");
     await fireEvent.press(app.getByLabelText(/open algorithms & data structures course/i));
     await fireEvent.press(app.getByText("Binary Search Tree: Insert & Search"));
     for (let index = 0; index < 4; index++) await fireEvent.press(app.getByLabelText("Next material"));
@@ -320,7 +332,7 @@ describe("Brainbuilder mobile app", () => {
   it("steps through material and opens a focused deep dive", async () => {
     const app = await render(<MobileApp />);
 
-    await fireEvent.press(app.getByLabelText("Browse tab"));
+    await visit(app, "Browse");
     await fireEvent.press(app.getByLabelText(/open algorithms & data structures course/i));
     await fireEvent.press(app.getByText("Binary Search Invariants"));
 
@@ -344,7 +356,7 @@ describe("Brainbuilder mobile app", () => {
   it("keeps progress separate from course material", async () => {
     const app = await render(<MobileApp />);
 
-    await fireEvent.press(app.getByLabelText("Progress tab"));
+    await visit(app, "Progress");
     await waitFor(()=>expect(app.getByText(/your first session starts the story/i)).toBeTruthy());
     expect(app.getByText(/algorithms & data structures/i)).toBeTruthy();
     expect(app.getByText(new RegExp(`0 of ${buildAlgorithmsDataStructuresCourse().units.flatMap(unit => unit.lessons).length} lessons complete`, "i"))).toBeTruthy();
@@ -354,7 +366,7 @@ describe("Brainbuilder mobile app", () => {
   it("keeps Play focused on skill-training games", async () => {
     const app = await render(<MobileApp />);
 
-    await fireEvent.press(app.getByLabelText("Play tab"));
+    await visit(app, "Play");
     expect(app.getByRole("header", { name: "Play" })).toBeTruthy();
     await fireEvent.press(app.getByLabelText("Choose a practice lab"));
     expect(app.getAllByText(/sort it: bubble sort/i).length).toBeGreaterThan(0);
@@ -369,7 +381,7 @@ describe("Brainbuilder mobile app", () => {
   it("teaches DP dependency order and Dijkstra frontier choice through games", async () => {
     const app = await render(<MobileApp />);
 
-    await fireEvent.press(app.getByLabelText("Play tab"));
+    await visit(app, "Play");
     await fireEvent.press(app.getByLabelText("Choose a practice lab"));
     await fireEvent.press(app.getByLabelText(/memoize the grid/i));
     expect(app.getByText(/base cases seeded/i)).toBeTruthy();
@@ -389,7 +401,7 @@ describe("Brainbuilder mobile app", () => {
   it("teaches greedy commitment, cluster merging, and dependency peeling through advanced games", async () => {
     const app = await render(<MobileApp />);
 
-    await fireEvent.press(app.getByLabelText("Play tab"));
+    await visit(app, "Play");
     await fireEvent.press(app.getByLabelText("Choose a practice lab"));
     await fireEvent.press(app.getByLabelText(/schedule the intervals/i));
     await fireEvent.press(app.getByLabelText("Commit interval A"));
@@ -425,7 +437,7 @@ describe("Brainbuilder mobile app", () => {
   it("teaches DP redundancy, state naming, and recurrence assembly through games", async () => {
     const app = await render(<MobileApp />);
 
-    await fireEvent.press(app.getByLabelText("Play tab"));
+    await visit(app, "Play");
     await fireEvent.press(app.getByLabelText("Choose a practice lab"));
     await fireEvent.press(app.getByLabelText(/collapse the tree/i));
     await fireEvent.press(app.getByLabelText("Call fib(5)"));
@@ -454,6 +466,8 @@ describe("Brainbuilder mobile app", () => {
   });
 
   it("hydrates learner data from the configured API", async () => {
+    await loadWorkshop();
+    changeWorkshop(() => finishMachine(emptyWorkshop(), "peach-sorter", {}));
     process.env.EXPO_PUBLIC_API_URL = "http://api.test";
     const liveHome = buildLearningHome("taylor");
     liveHome.user.name = "Taylor";
@@ -468,7 +482,7 @@ describe("Brainbuilder mobile app", () => {
 
     expect(app.getByText(/syncing live learning data/i)).toBeTruthy();
     resolveFetch({ ok: true, json: async () => liveHome } as Response);
-    await waitFor(() => expect(app.getByText(/welcome back, taylor/i)).toBeTruthy());
+    await waitFor(() => expect(app.getByText(/taylor’s bench/i)).toBeTruthy());
     expect(app.getByText(/synced to api/i)).toBeTruthy();
   });
 
@@ -476,7 +490,7 @@ describe("Brainbuilder mobile app", () => {
     const app = await render(<MobileApp />);
     const course = buildAlgorithmsDataStructuresCourse();
 
-    await fireEvent.press(app.getByLabelText("Browse tab"));
+    await visit(app, "Browse");
     await fireEvent.press(app.getByLabelText(/open algorithms & data structures course/i));
     await fireEvent.press(app.getByText("Start this course"));
 
@@ -496,13 +510,14 @@ describe("Brainbuilder mobile app", () => {
     await fireEvent.press(app.getByRole("button", { name: "Continue learning" }));
     const next = course.units.flatMap(unit => unit.lessons)[1]!;
     expect(app.getByRole("header", { name: next.title })).toBeTruthy();
-    await fireEvent.press(app.getByLabelText("Progress tab"));
+    await visit(app, "Progress");
 
     expect(app.getByText(new RegExp(`1 of ${course.units.flatMap(unit => unit.lessons).length} lessons complete`, "i"))).toBeTruthy();
   });
 
   it("opens the ordered foundations from a coding exercise and returns to practice without solving it", async () => {
     const app = await render(<MobileApp />);
+    await visit(app, "Explore");
     await fireEvent.press(app.getByLabelText("Open coding practice"));
     await waitFor(() => expect(app.getByLabelText("Open Find a Target Pair")).toBeTruthy());
     await fireEvent.press(app.getByLabelText("Open Find a Target Pair"));
@@ -532,7 +547,7 @@ describe("Brainbuilder mobile app", () => {
     ];
     jest.spyOn(courseware, "buildAlgorithmsDataStructuresCourse").mockReturnValue(course);
     const app = await render(<MobileApp />);
-    await fireEvent.press(app.getByLabelText("Browse tab"));
+    await visit(app, "Browse");
     await fireEvent.press(app.getByLabelText(/open algorithms & data structures course/i));
     await fireEvent.press(app.getByText("Start this course"));
     expect(app.getByText("First teaching paragraph.")).toBeTruthy();
@@ -551,7 +566,7 @@ describe("Brainbuilder mobile app", () => {
     await fireEvent.press(app.getByLabelText("Next material"));
     expect(app.getByRole("button", { name: "Complete lesson" }).props.accessibilityState.disabled).toBe(false);
     await fireEvent.press(app.getByRole("button", { name: "Complete lesson" }));
-    await fireEvent.press(app.getByLabelText("Progress tab"));
+    await visit(app, "Progress");
     expect(app.getByText(new RegExp(`1 of ${course.units.flatMap(unit => unit.lessons).length} lessons complete`, "i"))).toBeTruthy();
   });
 });

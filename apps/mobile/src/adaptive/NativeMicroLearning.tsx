@@ -1,3 +1,5 @@
+import { LearningText as Text } from "../components/LearningText";
+import { redKey, redKeyInk } from "../design/learning-theme";
 import { resolvePlanIdeas } from "@brainbuilder/learning-model";
 import { NativeSessionCompletion, NativeSessionReflection } from "./NativeSessionReview";
 import { reviewStatus, sessionReviewCopy, type SessionResult } from "@brainbuilder/learning-model";
@@ -8,8 +10,8 @@ import { labForLesson, labDetails } from "@brainbuilder/learning-model";
 import { LearningArtwork } from "../components/LearningArtwork";
 import { artworkForLesson } from "@brainbuilder/learning-model";
 import { Ionicons } from "@expo/vector-icons";
-import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
-import { AccessibilityInfo, Linking, Pressable, ScrollView, Share, StyleSheet, Text as RNText, TextInput, View, useWindowDimensions } from "react-native";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AccessibilityInfo, Linking, Pressable, ScrollView, Share, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
 import { buildMaterialPrompt, emptyAdaptiveState, gameLabel, isGameCorrect, microLessons, parseLearningMaterial, recommendLessons, recordMicroLesson, sessionLength, shuffled, type Confidence, type MicroGame, type MicroLesson } from "@brainbuilder/learning-model";
 import { loadNativeLearning, saveNativeLearning, type NativeLearningData } from "./storage";
 
@@ -20,7 +22,6 @@ function useTheme() {
   const color = useMemo(() => ({ paper: theme.canvas, surface: theme.surface, ink: theme.ink, muted: theme.muted, line: theme.boundary, divider: theme.divider, action: theme.action, soft: theme.selection, example: theme.selection, onAction: theme.onAction }), [theme]);
   return { color, styles: useMemo(() => makeStyles(color, displayFont, fontScale), [color, displayFont, fontScale]) };
 }
-function Text(props: ComponentProps<typeof RNText>) { const { fontScale } = useWindowDimensions(); return <RNText key={fontScale} {...props} />; }
 function Action({ label, onPress, disabled = false, primary = false, quiet = false }: { label: string; onPress: () => void; disabled?: boolean; primary?: boolean; quiet?: boolean }) { const { styles } = useTheme(); return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={({ pressed }) => [styles.action, quiet && styles.quietAction, primary && styles.primary, (disabled || pressed) && { opacity: .6 }]}><Text style={[styles.actionText, primary && styles.primaryText]}>{label}</Text></Pressable>; }
 
 export function NativeMicroLaunch({ onStart }: { onStart: () => void }) {
@@ -28,7 +29,7 @@ export function NativeMicroLaunch({ onStart }: { onStart: () => void }) {
   return <View style={styles.panel}><LearningArtwork art="discovery-atlas" /><View style={styles.inline}><Ionicons name="sparkles-outline" size={24} color={color.action} /><Text style={styles.heading}>Make an idea stick.</Text></View><Text style={styles.body}>A short explanation, three ways to play, and a review when you need it.</Text><Action label="Start a micro session" primary onPress={onStart} /><Text style={styles.meta}>Software engineering · Science · Design · History</Text></View>;
 }
 
-export function NativeMicroLearning({ initialView = "learn", initialLessonId, initialLessonIds, onBack, backLabel = "Home", onTop }: { initialView?: "learn" | "games" | "material"; initialLessonId?: string; initialLessonIds?: string[]; onBack?: () => void; backLabel?: string; onTop?:()=>void }) {
+export function NativeMicroLearning({ initialView = "learn", initialLessonId, initialLessonIds, onBack, backLabel = "Back to Explore", onTop }: { initialView?: "learn" | "games" | "material"; initialLessonId?: string; initialLessonIds?: string[]; onBack?: () => void; backLabel?: string; onTop?:()=>void }) {
   const { styles, color } = useTheme(); const { width, fontScale } = useWindowDimensions();
   const [data, setData] = useState<NativeLearningData>({ state: emptyAdaptiveState(), custom: [] });
   const [ready, setReady] = useState(false); const [storageError, setStorageError] = useState("");
@@ -118,7 +119,7 @@ function makeStyles(c: Theme, displayFont?: string, fontScale = 1) { return Styl
   strong: { color: c.ink, fontWeight: "700", fontSize: 16, lineHeight: 24 },
   meta: { color: c.muted, fontSize: 14, lineHeight: 22 },
   action: { minHeight: 52, paddingVertical: 13, paddingHorizontal: 16, borderWidth: 1, borderColor: c.line, borderRadius: 12, justifyContent: "center", alignItems: "center" },
-  primary: { backgroundColor: c.action, borderColor: c.action }, primaryText: { color: c.onAction }, actionText: { color: c.ink, fontSize: 16, fontWeight: "600", textAlign: "center", lineHeight: 23 },
+  primary: { ...redKey }, primaryText: { color: redKeyInk }, actionText: { color: c.ink, fontSize: 16, fontWeight: "600", textAlign: "center", lineHeight: 23 },
   inline: { flexDirection: "row", alignItems: "center", gap: 10 }, between: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10 },
   stack: { gap: 16 }, wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 }, subjects: { gap: 8, paddingBottom: 10 },
   chip: { minHeight: 44, paddingVertical: 11, paddingHorizontal: 13, borderRadius: 12, borderWidth: 1, borderColor: c.line, justifyContent: "center" },

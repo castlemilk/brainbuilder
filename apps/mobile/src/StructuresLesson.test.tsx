@@ -29,6 +29,14 @@ function testCourse() {
   return { course, lesson, diagram };
 }
 
+/** Bench is a tab. Everything else is a place inside Explore. */
+const places = { Browse: "Search everything", Play: "Games and worlds", Progress: "Progress", Learn: "Short lessons", "For you": "Open For you feed" } as const;
+async function visit(app: Awaited<ReturnType<typeof render>>, place: keyof typeof places | "Home") {
+  if (place === "Home") return fireEvent.press(app.getByLabelText("Bench tab"));
+  await fireEvent.press(app.getByLabelText("Explore tab"));
+  await fireEvent.press(app.getByLabelText(places[place]));
+}
+
 describe("Portable structure lessons on native", () => {
   afterEach(() => { jest.restoreAllMocks(); });
 
@@ -37,7 +45,7 @@ describe("Portable structure lessons on native", () => {
     const lesson = courseware.findLesson(course, id)!;
     const diagram = lesson.blocks.find((block): block is DiagramBlock => block.kind === "diagram")!;
     const app = await render(<MobileApp />);
-    await fireEvent.press(app.getByLabelText("Browse tab"));
+    await visit(app, "Browse");
     await fireEvent.press(app.getByLabelText(/open algorithms & data structures course/i));
     await fireEvent.press(app.getByText(lesson.title));
     await fireEvent.press(app.getByLabelText("Next material"));
@@ -57,7 +65,7 @@ describe("Portable structure lessons on native", () => {
     const { course, lesson, diagram } = testCourse();
     jest.spyOn(courseware, "buildAlgorithmsDataStructuresCourse").mockReturnValue(course);
     const app = await render(<MobileApp />);
-    await fireEvent.press(app.getByLabelText("Browse tab"));
+    await visit(app, "Browse");
     await fireEvent.press(app.getByLabelText(/open algorithms & data structures course/i));
     await fireEvent.press(app.getByText("Start this course"));
     await fireEvent.press(app.getByText(lesson.title));
@@ -89,7 +97,7 @@ describe("Portable structure lessons on native", () => {
     await fireEvent.press(app.getByLabelText("Next material"));
     expect(app.getByRole("button", { name: "Complete lesson" }).props.accessibilityState.disabled).toBe(false);
     await fireEvent.press(app.getByRole("button", { name: "Complete lesson" }));
-    await fireEvent.press(app.getByLabelText("Progress tab"));
+    await visit(app, "Progress");
     await waitFor(() => expect(app.getByText(`1 of ${course.units.flatMap(unit => unit.lessons).length} lessons complete`)).toBeTruthy());
   });
 });

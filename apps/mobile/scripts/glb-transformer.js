@@ -6,8 +6,9 @@ const expo = require(unstable_transformerPath);
 module.exports = {
   ...expo,
   transform(config, projectRoot, filename, data, options) {
-    if (filename.endsWith(".glb")) {
-      const url = `data:model/gltf-binary;base64,${data.toString("base64")}`;
+    const type = filename.endsWith(".glb") ? "model/gltf-binary" : filename.endsWith(".woff2") ? "font/woff2" : undefined;
+    if (type) {
+      const url = `data:${type};base64,${data.toString("base64")}`;
       data = Buffer.from(`module.exports = "${url}";`);
     }
     return expo.transform(config, projectRoot, filename, data, options);

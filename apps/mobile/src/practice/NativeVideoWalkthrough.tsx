@@ -1,5 +1,6 @@
+import { LearningText as Text } from "../components/LearningText";
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, View } from "react-native";
 import { codingVideoAssetUrl, formatVideoTimestamp, type CodingSolutionVideo } from "@brainbuilder/learning-model";
 
 type Colors = { ink: string; muted: string; line: string; accent: string; surface: string; error: string };

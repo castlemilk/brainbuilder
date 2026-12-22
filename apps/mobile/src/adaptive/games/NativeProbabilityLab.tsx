@@ -1,3 +1,4 @@
+import { redKey, redKeyInk } from "../../design/learning-theme";
 import { useEffect, useMemo, useReducer, useRef } from "react";
 import {
   AccessibilityInfo,
@@ -448,7 +449,7 @@ function makeStyles(c: Palette, displayFont?: string, large = false, fontScale =
       alignItems: "center",
       justifyContent: "center",
     },
-    primary: { backgroundColor: c.action },
+    primary: { ...redKey },
     actionText: {
       color: c.action,
       fontSize: 16,
@@ -456,7 +457,7 @@ function makeStyles(c: Palette, displayFont?: string, large = false, fontScale =
       fontWeight: "600",
       textAlign: "center",
     },
-    primaryText: { color: c.actionText },
+    primaryText: { color: redKeyInk },
     notice: {
       color: c.ink,
       backgroundColor: c.surface,

@@ -1,3 +1,4 @@
+import { redKey, redKeyInk } from "../design/learning-theme";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AccessibilityInfo, Pressable, StyleSheet, View } from "react-native";
 import {
@@ -63,7 +64,7 @@ export function NativeIntuitionWorkshop({ topic }: { topic: IntuitionTopic }) {
       AccessibilityInfo.announceForAccessibility(`Stage ${next.currentPuzzle + 1}: ${upcoming.title}. ${upcoming.prompt}`);
     } else if (next.feedback && (action.type === "check" || next.feedback !== previous.feedback)) AccessibilityInfo.announceForAccessibility(next.feedback);
   }
-  const button = (label: string, onPress: () => void, options: { disabled?: boolean; selected?: boolean; primary?: boolean; accessibilityLabel?: string } = {}) => <Pressable key={label} accessibilityRole="button" accessibilityLabel={options.accessibilityLabel ?? label} accessibilityState={{ disabled: !!options.disabled, selected: !!options.selected }} disabled={options.disabled} onPress={onPress} style={({ pressed }) => [styles.button, options.selected && styles.selected, options.primary && styles.primary, options.disabled && styles.disabled, pressed && styles.pressed]}><Text style={[styles.buttonText, options.primary && { color: palette.onAction }]}>{label}</Text></Pressable>;
+  const button = (label: string, onPress: () => void, options: { disabled?: boolean; selected?: boolean; primary?: boolean; accessibilityLabel?: string } = {}) => <Pressable key={label} accessibilityRole="button" accessibilityLabel={options.accessibilityLabel ?? label} accessibilityState={{ disabled: !!options.disabled, selected: !!options.selected }} disabled={options.disabled} onPress={onPress} style={({ pressed }) => [styles.button, options.selected && styles.selected, options.primary && styles.primary, options.disabled && styles.disabled, pressed && styles.pressed]}><Text style={[styles.buttonText, options.primary && { color: redKeyInk }]}>{label}</Text></Pressable>;
 
   return <View style={styles.panel}>
     <Text accessibilityRole="header" style={styles.title}>{topic.title}</Text>
@@ -122,7 +123,7 @@ function makeStyles(palette: { surface: string; ink: string; muted: string; line
     actions: { gap: 8 },
     button: { minHeight: 48, borderRadius: 10, borderWidth: 1, borderColor: palette.boundary, paddingHorizontal: 14, paddingVertical: 12, justifyContent: "center", backgroundColor: palette.surface },
     buttonText: { color: palette.accent, fontSize: 16, fontWeight: "700" },
-    primary: { minHeight: 52, backgroundColor: palette.accent, borderColor: palette.accent },
+    primary: { minHeight: 52, ...redKey },
     selected: { backgroundColor: palette.selected, borderColor: palette.accent, borderWidth: 2 },
     disabled: { opacity: 0.55 },
     pressed: { opacity: 0.75 },
