@@ -85,11 +85,10 @@
 
 /* ---------- bench ---------- */
 .bb-bench, .bb-shelf-page, .bb-owned, .bb-explore { display: grid; gap: 44px; padding-block-end: 40px; font-size: var(--bb-type-body-size); line-height: 1.55; }
-:where(.bb-bench, .bb-shelf-page, .bb-owned, .bb-explore, .bb-retune) :where(h1, h2, h3) { margin: 0; font-family: var(--bb-font-display); font-weight: 700; letter-spacing: -0.035em; word-spacing: 0.12em; text-wrap: balance; }
-/* Low specificity, so a card or panel inside can set its own. */
-:where(.bb-bench, .bb-shelf-page, .bb-owned, .bb-explore) h2 { font-size: var(--bb-type-heading-size); line-height: 1.3; }
+:is(.bb-bench, .bb-shelf-page, .bb-owned, .bb-explore, .bb-retune) :is(h1, h2, h3):not(.bb-bench-card *, .bb-levels *) { margin: 0; font-family: var(--bb-font-display); font-weight: 700; letter-spacing: -0.035em; word-spacing: 0.12em; text-wrap: balance; }
+:is(.bb-bench, .bb-shelf-page, .bb-owned, .bb-explore) h2:not(.bb-bench-card *, .bb-levels *) { font-size: var(--bb-type-heading-size); line-height: 1.3; }
 .bb-bench-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-block-end: -16px; }
-.bb-bench-head h1 { font-size: clamp(24px, 3vw, 34px); line-height: 1.22; }
+.bb-bench-head h1:not(.bb-bench-card *) { font-size: clamp(24px, 3vw, 34px); line-height: 1.22; }
 .bb-bench-head nav { display: flex; gap: 8px; }
 .bb-bench-head nav a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: var(--bb-surface); color: var(--bb-ink); box-shadow: 0 4px 0 var(--bb-casing-edge); }
 .bb-bench-main { display: grid; gap: 24px; }
@@ -103,7 +102,7 @@
 /* The line: one marble tube running through every machine in a chapter. */
 .bb-line > p { margin: 8px 0 0; max-width: 60ch; color: var(--bb-muted); }
 .bb-chapter { display: grid; gap: 8px 40px; padding-block: 34px 8px; }
-.bb-chapter h3 { font-size: 20px; line-height: 1.3; }
+.bb-chapter h3:not(.bb-bench-card *) { font-size: 20px; line-height: 1.3; }
 .bb-chapter > div p { margin: 6px 0 0; max-width: 46ch; text-wrap: pretty; }
 .bb-chapter ol { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; }
 .bb-chapter li { position: relative; min-width: 0; }
@@ -167,7 +166,7 @@
   .bb-owned-panel { max-height: 640px; overflow-y: auto; }
 }
 .bb-retune { display: grid; gap: 24px; justify-items: start; width: 100%; max-width: 600px; margin-inline: auto; padding-block: 12px 48px; }
-.bb-retune h1 { font-size: clamp(25px, 3vw, 34px); line-height: 1.22; }
+.bb-retune h1:not(.bb-bench-card *) { font-size: clamp(25px, 3vw, 34px); line-height: 1.22; }
 .bb-retune h1:focus { outline: none; }
 .bb-retune > p { margin: 0; }
 .bb-retune .bb-ask { width: 100%; }

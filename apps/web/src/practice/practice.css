@@ -170,7 +170,7 @@
 
 .practice-video { margin-block: 28px; border-top: 1px solid var(--bb-line); }
 .practice-video .practice-video-meta { color: var(--bb-muted); font-size: var(--bb-type-caption-size); }
-.practice-video-player { display: block; width: 100%; aspect-ratio: 16 / 9; background: #192824; border-radius: var(--bb-radius-inner); }
+.practice-video-player { display: block; width: 100%; aspect-ratio: 16 / 9; background: #101538; border-radius: var(--bb-radius-inner); }
 .practice-video-links { display: flex; gap: 8px 20px; flex-wrap: wrap; margin-top: 8px; }
 .practice-video-links a { display: inline-flex; align-items: center; min-height: var(--bb-control-min-height); color: var(--bb-action); text-decoration: underline; text-underline-offset: 3px; }
 .practice-video h4 { font-weight: 600; margin: 20px 0 8px; }

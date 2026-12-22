@@ -126,7 +126,7 @@ export const selfTuner = define<TunerState, TunerAction>({
   },
   controls: (state): Control<TunerAction>[] => state.waiting
     ? [{ kind: "button", id: "up", label: "Turn them up", action: { type: "nudge", way: "up" }, main: true }, { kind: "button", id: "down", label: "Turn them down", action: { type: "nudge", way: "down" }, main: true }]
-    : [{ kind: "button", id: "next", label: "Next peach", action: { type: "next" }, main: true }, { kind: "button", id: "lap", label: "One whole lap", action: { type: "lap" }, main: true }, { kind: "button", id: "finish", label: "Keep going until it’s right", action: { type: "finish" }, main: true }],
+    : [{ kind: "button", id: "next", label: "Next peach", action: { type: "next" }, main: true }, { kind: "button", id: "lap", label: "One whole lap", action: { type: "lap" } }, { kind: "button", id: "finish", label: "Keep going until it’s right", action: { type: "finish" }, main: true }],
   read: (state) => [
     { label: "Dials", items: [{ text: `Red ${state.red}`, tone: "now" }, { text: `Soft ${state.soft}`, tone: "now" }, { text: `${state.blocks} blocks`, tone: "plain" }] },
     ...(state.results.length ? [judged(state.results)] : []),

@@ -1,0 +1,41 @@
+/* Courses, practice, games and records keep their own layouts. Their main keys and chosen options look like every other one here. */
+.app-shell :is(
+  .micro-workspace .micro-button.primary,
+  .practice-primary,
+  .worlds-page :is(.world-primary-button, .world-card-cta, .world-action-button-contextual),
+  .course-lesson-view :is(button, a):is(.bg-teal, .bg-violet, .bg-ember)
+) {
+  background: var(--bb-bench-go);
+  border-color: transparent;
+  border-radius: var(--bb-radius-control);
+  color: var(--bb-bench-on-go);
+  font-weight: 700;
+  box-shadow: 0 var(--bb-depth-key) 0 var(--bb-bench-go-edge);
+  transition: translate var(--bb-motion-press), box-shadow var(--bb-motion-press), background-color var(--bb-motion-fast);
+}
+.app-shell :is(
+  .micro-workspace .micro-button.primary,
+  .practice-primary,
+  .worlds-page :is(.world-primary-button, .world-card-cta, .world-action-button-contextual),
+  .course-lesson-view :is(button, a):is(.bg-teal, .bg-violet, .bg-ember)
+):not(:disabled) {
+  &:hover { background: var(--bb-bench-go-hover); color: var(--bb-bench-on-go); }
+  &:active { translate: 0 4px; box-shadow: 0 var(--bb-depth-press) 0 var(--bb-bench-go-edge); }
+}
+.app-shell :is(
+  .micro-duration button[aria-pressed="true"],
+  .stream-card .bb-choices button[aria-pressed="true"],
+  .dp-challenge-levels button[aria-pressed="true"],
+  .dp-code-languages button[aria-pressed="true"],
+  .practice-mobile-panes button[aria-pressed="true"],
+  .shelf-options button[aria-pressed="true"]
+) {
+  background: var(--bb-bench-flow);
+  border-color: transparent;
+  color: var(--bb-bench-on-flow);
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--bb-bench-flow-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell :is(.micro-button.primary, .practice-primary) { transition: none; }
+}

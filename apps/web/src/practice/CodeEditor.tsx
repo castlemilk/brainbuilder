@@ -29,11 +29,11 @@ export function CodeEditor({ value, language, label, onChange, onRun, onSubmit, 
         extensions: [basicSetup, languageConfig.current.of(config.language === "python" ? python() : javascript()),
           EditorView.lineWrapping,
           syntaxHighlighting(HighlightStyle.define([
-            { tag: tags.keyword, color: "#D8BBF5" },
-            { tag: [tags.string, tags.regexp], color: "#C6DDA2" },
-            { tag: [tags.number, tags.bool, tags.null], color: "#F2CD99" },
-            { tag: tags.comment, color: "#AFC3B8", fontStyle: "italic" },
-            { tag: [tags.function(tags.variableName), tags.definition(tags.variableName)], color: "#8BD4C4" },
+            { tag: tags.keyword, color: "#C9B8FF" },
+            { tag: [tags.string, tags.regexp], color: "#9FE8C0" },
+            { tag: [tags.number, tags.bool, tags.null], color: "#FFD95C" },
+            { tag: tags.comment, color: "#A6AEDC", fontStyle: "italic" },
+            { tag: [tags.function(tags.variableName), tags.definition(tags.variableName)], color: "#8FB4FF" },
           ])),
           EditorView.contentAttributes.of({ "aria-label": config.label, "aria-multiline": "true", "spellcheck": "false", "autocapitalize": "off", "autocorrect": "off" }),
           EditorState.readOnly.of(config.readOnly),
@@ -44,17 +44,17 @@ export function CodeEditor({ value, language, label, onChange, onRun, onSubmit, 
             if (update.docChanged) callbacks.current.onChange(update.state.doc.toString());
           }),
           EditorView.theme({
-            "&": { backgroundColor: "#192824", color: "#ecf5ef", fontSize: "1rem", maxHeight: "min(560px, 65dvh)" },
+            "&": { backgroundColor: "#101538", color: "#F2F4FF", fontSize: "1rem", maxHeight: "min(560px, 65dvh)" },
             ".cm-scroller": { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", overflow: "auto" },
-            ".cm-content": { padding: "16px 0", minHeight: "min(320px, 48dvh)", caretColor: "#8bd4c4" },
+            ".cm-content": { padding: "16px 0", minHeight: "min(320px, 48dvh)", caretColor: "#FFC800" },
             ".cm-line": { padding: "0 12px" },
-            ".cm-gutters": { backgroundColor: "#192824", color: "#afc3b8", border: "none", padding: "0 4px" },
-            ".cm-activeLine, .cm-activeLineGutter": { backgroundColor: "#23483f" },
+            ".cm-gutters": { backgroundColor: "#101538", color: "#A6AEDC", border: "none", padding: "0 4px" },
+            ".cm-activeLine, .cm-activeLineGutter": { backgroundColor: "#1E2762" },
             "&.cm-focused": { outline: "none" },
-            "&.cm-focused .cm-selectionBackground, .cm-selectionBackground": { backgroundColor: "#405a50" },
-            ".cm-content ::selection, .cm-content::selection": { backgroundColor: "#405a50", color: "#ecf5ef" },
-            ".cm-cursor": { borderLeftColor: "#8bd4c4" },
-            ".cm-tooltip": { backgroundColor: "#1d2823", borderColor: "#819181", color: "#ecf5ef" }
+            "&.cm-focused .cm-selectionBackground, .cm-selectionBackground": { backgroundColor: "#3A49A8" },
+            ".cm-content ::selection, .cm-content::selection": { backgroundColor: "#3A49A8", color: "#F2F4FF" },
+            ".cm-cursor": { borderLeftColor: "#FFC800" },
+            ".cm-tooltip": { backgroundColor: "#171D4B", borderColor: "#7E8ACF", color: "#F2F4FF" }
           }, { dark: true })]
       })
     });

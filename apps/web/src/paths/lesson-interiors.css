@@ -12,7 +12,7 @@
 }
 .studio-shell .course-lesson-view {
   --lesson-teal: var(--bb-action);
-  --lesson-ember: color-mix(in srgb, oklch(var(--ember)) 50%, var(--bb-ink));
+  --lesson-ember: color-mix(in srgb, oklch(var(--ember)) 72%, var(--bb-ink));
   --lesson-violet: color-mix(in srgb, oklch(var(--violet)) 60%, var(--bb-ink));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
