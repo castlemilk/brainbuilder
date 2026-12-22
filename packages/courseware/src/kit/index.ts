@@ -11,3 +11,4 @@ export { algorithmWords } from "./courses/algorithm-words";
 export { findingThingsFast, whereTheRainGoes };
 export const kitCourses: readonly KitCourse[] = [findingThingsFast, whereTheRainGoes];
 export const kitCourse = (id: string) => kitCourses.find((course) => course.id === id);
+export * from "./guide";

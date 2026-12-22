@@ -5,7 +5,7 @@ const hour = 3_600_000, day = 24 * hour, noon = new Date(2026, 11, 22, 12).getTi
 const subjects = ["Science", "Design", "History", "Software engineering"];
 const news: TrayCard[] = Array.from({ length: 16 }, (_, i) => ({ id: `n${i}`, kind: i % 2 ? "quick" : "hook", title: `New ${i}`, subject: subjects[i % 4] }));
 const taste: TrayCard = { id: "t1", kind: "taste", title: "Which?" }, carry: TrayCard = { id: "c1", kind: "carry", title: "Half built" };
-const keep = (n: number): TrayCard => ({ id: `k${n}`, kind: "keep", title: `Keep ${n}`, from: "Put it in order", since: n });
+const keep = (n: number): TrayCard => ({ id: `k${n}`, kind: "keep", title: `Keep ${n}`, from: n === 1 ? "Put it in order" : `Lesson ${n}`, since: n });
 const plain = { tastes: { likes: [], less: [] }, seen: [], visit: "today" as const, day: "2026-12-22" };
 const kinds = (picks: { id: string }[]) => picks.map((pick) => pick.id[0]).join("");
 
@@ -40,6 +40,10 @@ describe("the tray", () => {
     const picks = fillTray([...news, taste, carry, keep(3), keep(1), keep(2)], plain);
     expect(kinds(picks)).toBe("nktkc");
     expect(picks[1]).toEqual({ id: "k1", why: "From Put it in order, to see if it stuck" });
+  });
+  it("never brings back two ideas from the same lesson at once", () => {
+    const again = { ...keep(1), id: "again" };
+    expect(fillTray([...news, keep(1), again], plain).filter((pick) => ["k1", "again"].includes(pick.id))).toHaveLength(1);
   });
   it("brings back one thing after a long gap, however much is waiting", () => {
     const picks = fillTray([...news, carry, ...Array.from({ length: 30 }, (_, i) => keep(i))], { ...plain, visit: "away" });

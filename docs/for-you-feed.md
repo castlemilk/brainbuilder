@@ -1,6 +1,31 @@
-# For you discovery
+# For you
 
-For you is the main `/feed` entry on web and the For you native tab. Home links directly to it. Explore (`/feed?view=discover`) retains strict subject filtering. Courses (`/feed?view=courses`) and course links retain authored order and explicit opt-in review.
+`/feed` opens on **today's five**: five small things to play, picked for one person, with a reason on each card and an end. `/feed?view=more` is the longer stream described further down.
+
+## Today's five
+
+- `packages/learning-model/src/tray.ts` picks the cards. It has no page code in it and no randomness: the same person gets the same five all day.
+- `apps/web/src/tray/sources.ts` says what could go on it. New things come from the course kit's hooks and the short lessons. Things that come back are course ideas that are due, machines that have drifted and words somebody opened. One card carries on with something half done.
+- At most two cards bring something back, and only one after two weeks away. One card in the five comes from outside what somebody has picked.
+- There's no interests form to start. While there's little to go on, one card asks which of two questions they'd rather have answered. That adds a subject to the same interests the Interests page shows. "Less like this" takes one away.
+- Saved under `brainbuilder.tray.v1`. Changing interests deals the unplayed cards again.
+
+## Arriving
+
+`packages/learning-model/src/visits.ts` works out what kind of visit it is. A visit ends after four hours away.
+
+| Visit | What the bench does | Why |
+| --- | --- | --- |
+| Nothing done yet | One machine to build and one question to guess at | Making something beats choosing something |
+| Same day | The next step, today's five, the line | |
+| Another day | One question from last time, first | A day later is when recalling something helps it stick |
+| Two weeks or more | "Nothing's been lost", one easy question, one machine to retune, and the rest can wait | A pile of overdue things is a reason to leave |
+
+Nothing counts missed days.
+
+## The longer stream
+
+This is `/feed?view=more` on the web and the For you tab in the phone app. Explore (`/feed?view=discover`) retains strict subject filtering. Courses (`/feed?view=courses`) and course links retain authored order and explicit opt-in review.
 
 Learners choose subjects and/or individual course collections, including imported material. They may skip setup or reopen Your interests. Applying interests starts a fresh mix. Cancel preserves the active feed. More/Less from this course is one replaceable, reversible vote per collection; feedback affects future batches, preserving delivered cards and their positions.
 

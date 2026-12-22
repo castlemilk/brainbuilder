@@ -159,3 +159,44 @@
 }
 @media (max-width: 420px) { .bk-screens { grid-template-columns: repeat(3, 326px); } .bk-roles > div { padding: 20px; } }
 @media (prefers-reduced-motion: reduce) { .bk * { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+
+/* courses, diagrams and arriving */
+.bk-anatomy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 48px; align-items: center; }
+.bk-anatomy ol { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; counter-reset: part; }
+.bk-anatomy li { counter-increment: part; padding-inline-start: 58px; position: relative; }
+.bk-anatomy li::before { content: counter(part); position: absolute; left: 0; top: 2px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--bb-bench-flow); color: var(--bb-bench-ink); font: 700 18px/1 var(--bb-font-body); }
+.bk-anatomy strong { font-size: 19px; }
+.bk-anatomy-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 28px; padding: 32px; border-radius: var(--bb-radius-machine); background: var(--bb-bench-field); color: #fff; }
+.bk-anatomy-top .bb-tube { grid-column: 1 / -1; }
+.bk-anatomy-top h3 { font: 700 clamp(24px, 3vw, 38px)/1.12 var(--bb-font-display); letter-spacing: -0.035em; word-spacing: 0.12em; }
+.bk-anatomy-top p { margin-top: 10px; max-width: 30ch; }
+.bk-picker { display: grid; gap: 20px; }
+.bk-pieces { display: flex; flex-wrap: wrap; gap: 8px; }
+.bk-pieces button { min-height: 48px; padding: 8px 18px; border: 0; border-radius: var(--bb-radius-control); background: var(--bb-surface); color: var(--bb-ink); font: 700 17px/1.3 var(--bb-font-body); cursor: pointer; }
+.bk-pieces button:hover { background: var(--bb-selection); }
+.bk-pieces button[aria-pressed="true"] { background: var(--bb-bench-flow); color: var(--bb-bench-ink); box-shadow: 0 4px 0 var(--bb-bench-flow-edge); }
+.bk-piece { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 2.6fr); gap: 20px 48px; align-items: start; min-height: 520px; padding-top: 16px; }
+.bk-piece-words { display: grid; gap: 24px; position: sticky; top: 24px; }
+.bk-piece-words h3 { margin-bottom: 10px; font: 700 26px/1.2 var(--bb-font-display); letter-spacing: -0.035em; word-spacing: 0.12em; }
+.bk-piece-words p span { display: block; margin-top: 10px; color: var(--bb-muted); }
+.ck-lesson.bk-shown { min-height: 0; padding: 0; background: none; }
+.bk-shown .ck-section { margin: 0; }
+.bk-terms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 48px; font-size: 19px; line-height: 1.6; }
+.bk-terms ul { display: grid; gap: 10px; margin: 0; padding-inline-start: 1.2em; font-size: 17px; }
+.bk-toys { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 24px 14px; margin-top: 28px; justify-items: center; align-items: center; }
+.bk-toys img { width: min(112px, 100%); height: auto; aspect-ratio: 1; object-fit: contain; }
+.bk-arrivals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px; margin: 0; padding: 0; list-style: none; }
+.bk-arrivals img { width: 132px; height: 132px; object-fit: contain; }
+.bk-arrivals h3 { margin: 12px 0 8px; font-size: 19px; }
+.bk-arrivals p + p { margin-top: 10px; color: var(--bb-muted); }
+.bk-five { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px 48px; align-items: start; }
+.bk-five > div:first-child { display: grid; gap: 20px; }
+.bk-five dl { display: grid; margin: 0; }
+.bk-five dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 4px 16px; padding-block: 11px; border-bottom: 2px solid var(--bb-line); }
+.bk-five dt { font-weight: 700; } .bk-five dd { margin: 0; }
+@media (max-width: 900px) {
+  .bk-anatomy, .bk-piece, .bk-terms, .bk-five { grid-template-columns: minmax(0, 1fr); }
+  .bk-piece-words { position: static; }
+  .bk-arrivals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) { .bk-arrivals { grid-template-columns: minmax(0, 1fr); } .bk-anatomy-top { padding: 24px; } }

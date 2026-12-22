@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answer, asks, birthdayRoom, dueKeeps, hooks, keepAnswered, kitCourse, metWords, courseFaults, coursesAreReadable, courseStanding, drawerFor, emptyCourses, evenings, figureIn, findingThingsFast, finishLesson, firstYes, halve, kitCourses, lessonKey, linkTerms, meetWord, mostLooks, openSection, pieces, plain, readCourses, startOf, storm, whereTheRainGoes, wordsIn, type Block } from ".";
+import { answer, asks, birthdayRoom, dueKeeps, hooks, keepAnswered, kitCourse, metWords, courseFaults, coursesAreReadable, courseStanding, drawerFor, emptyCourses, evenings, figureIn, findingThingsFast, finishLesson, firstYes, halve, kitCourses, lessonKey, linkTerms, meetWord, mostLooks, openSection, pieces, plain, readCourses, startOf, storm, whereTheRainGoes, wordsIn, blockGuide, exampleBlock, exampleFigure, figureGuide, type Block, type BlockKind, type Figure } from ".";
 
 const blocks = kitCourses.flatMap((course) => course.lessons.flatMap((lesson) => lesson.sections.flatMap((section) => section.blocks)));
 const find = <K extends Block["kind"]>(kind: K, id: string) => blocks.find((block) => block.kind === kind && "id" in block && block.id === id) as Extract<Block, { kind: K }>;
@@ -110,4 +110,9 @@ describe("progress", () => {
     expect(coursesAreReadable(JSON.parse(JSON.stringify(courses)))).toBe(true);
     expect(readCourses({ version: 1, lessons: [], words: [] })).toEqual(emptyCourses());
   });
+});
+
+it("has a working example of every piece and every kind of drawing", () => {
+  const missing = [...Object.keys(blockGuide).filter((kind) => !kitCourses.some((course) => exampleBlock(course, kind as BlockKind))), ...Object.keys(figureGuide).filter((kind) => !kitCourses.some((course) => exampleFigure(course, kind as Figure["kind"])))];
+  expect(missing).toEqual([]);
 });

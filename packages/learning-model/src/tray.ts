@@ -40,7 +40,7 @@ export function fillTray(cards: readonly TrayCard[], { tastes, seen, visit, day,
   const back = mixed(cards.filter((card) => known.includes(card.kind)), seed).sort((a, b) => Number(a.kind === "word") - Number(b.kind === "word") || (a.since ?? Infinity) - (b.since ?? Infinity));
   const returning = back.filter((card) => !(card.kind === "word" && age.has(card.id) && seen.length - age.get(card.id)! < 20))
     // Two from the same lesson would feel like a test.
-    .filter((card, i, all) => card.kind === "retune" || all.findIndex((one) => one.from === card.from) === i).slice(0, visit === "away" ? 1 : 2)
+    .filter((card, i, all) => !card.from || all.findIndex((one) => one.from === card.from) === i).slice(0, visit === "away" ? 1 : 2)
     .map((card) => ({ id: card.id, why: card.kind === "retune" ? "This one’s drifted a little" : card.kind === "word" ? `A word you met in ${card.from}` : `From ${card.from}, to see if it stuck` }));
 
   const carrying = cards.filter((card) => card.kind === "carry").slice(0, 1).map((card) => ({ id: card.id, why: "You’re part way through this" }));

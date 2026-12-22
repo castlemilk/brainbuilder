@@ -69,6 +69,7 @@
 .ck-cells [data-mark="now"] .ck-cell { background: var(--bb-bench-flow); box-shadow: 0 5px 0 var(--bb-bench-flow-edge); translate: 0 -10px; }
 .ck-cells [data-mark="keep"] .ck-cell { background: #A9C4FF; box-shadow: 0 5px 0 #6E8DE0; }
 .ck-cells [data-mark="good"] .ck-cell { background: #A9EBCB; color: #08402B; box-shadow: 0 5px 0 #52B78B; translate: 0 -10px; }
+.ck-cells small + .ck-cell { translate: none !important; }
 .ck-cells [data-mark="bad"] .ck-cell { background: var(--bb-bench-go); color: var(--bb-bench-on-go); box-shadow: 0 5px 0 var(--bb-bench-go-edge); }
 .ck-cells [data-mark="gone"] .ck-cell { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.42); opacity: 0.62; }
 .ck-pointers { display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 58px; padding-top: 10px; }
@@ -119,6 +120,8 @@
 .ck-node[data-picture] strong { padding: 3px 11px; border-radius: 10px; background: #C3CCFA; color: #101538; }
 .ck-node[data-picture][data-lit] strong { background: #fff; }
 .ck-link { position: absolute; z-index: 1; padding: 2px 9px; border-radius: 9px; background: #172BC4; color: #fff; font: 600 14px/1.35 var(--bb-font-body); translate: -50% 13px; text-align: center; }
+/* On a phone the step says it, and there isn’t room to say it twice. */
+@media (max-width: 520px) { .ck-link { display: none; } }
 .ck-link[data-on] { background: var(--bb-bench-flow); color: #101538; }
 
 .ck-figure[data-kind="picture"] { padding: 14px; }

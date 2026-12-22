@@ -12,6 +12,10 @@ The system keeps the learning material and the next useful action visible. It co
 
 Further [elevated direction studies](explorations/elevated-v1/README.md) explore an evergreen daylight/dark pair. The approved direction now has a bounded [Elements and motion workshop](elements.md), with [component/motion boards and provenance](explorations/elements-v1/README.md). These boards guide exploration; the live components and shared tokens remain implementation authority.
 
+## Courses and arriving
+
+The course kit is part of the system: [writing a course](../course-kit.md) covers the pieces, diagrams and word cards, and [For you](../for-you-feed.md) covers today’s five and how the bench greets each kind of visit. The design book shows all of it working.
+
 ## Source of truth
 
 `packages/design-system/src/tokens.json` owns semantic colors, spacing, radii, typography, control geometry, layout and motion. TypeScript exports the same object for native. `npm run design:tokens` generates the web CSS; `npm run design:check` checks parity, text contrast in both appearances and control boundary contrast. Never edit generated CSS by hand.
