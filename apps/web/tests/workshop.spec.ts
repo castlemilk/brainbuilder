@@ -4,7 +4,7 @@ test("a machine can be tuned, left half-built and picked up again", async ({ pag
   test.setTimeout(90_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("link", { name: "Open the first box" }).click();
+  await page.getByRole("link", { name: "Build the first machine" }).click();
   await page.getByRole("button", { name: "Run five peaches" }).click();
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByRole("slider", { name: "Softness counts" }).fill("1");

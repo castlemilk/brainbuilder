@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openLesson, pick } from "./navigation";
 import { buildAlgorithmsDataStructuresCourse, computeCourseCoverage } from "@brainbuilder/courseware";
 
 async function expectNoHorizontalOverflow(page: Page) {
@@ -42,6 +43,7 @@ test("course framework renders responsively with complete lesson coverage", asyn
 
 test("course renderer surfaces stay live, interactive, and nonblank", async ({ page }) => {
   await page.goto("/courses/algorithms-data-structures/lessons/binary-search-invariants");
+  await openLesson(page);
 
   const d3Diagram = page.getByRole("img", { name: /d3 binary search window/i });
   await expect(d3Diagram).toBeVisible();
@@ -50,15 +52,11 @@ test("course renderer surfaces stay live, interactive, and nonblank", async ({ p
   await expect(page.locator("svg[aria-label='D3 binary search window'] circle[data-active='true']")).toHaveCount(7);
   await page.getByRole("button", { name: /next search step/i }).click();
   await expect(page.locator("svg[aria-label='D3 binary search window'] circle[data-active='true']")).toHaveCount(3);
-  const answer = page.getByRole("radio", { name: /keep the target inside/i });
-  const check = page.getByRole("article").filter({ has: answer });
-  await answer.check();
-  await expect(answer).toBeChecked();
-  await check.getByRole("button", { name: "Check answer" }).click();
-  await expect(check.getByRole("status")).toHaveText(/right.*remaining sorted window/i);
+  await pick(page.locator("#binary-search-check"), "Keep the target inside", true, "remaining sorted window");
   await expectNoHorizontalOverflow(page);
 
   await page.goto("/courses/algorithms-data-structures/lessons/tree-rotations");
+  await openLesson(page);
   const threeCanvas = page.getByRole("img", { name: /three tree rotation scene/i });
   await expect(threeCanvas).toBeVisible();
   const canvasDataUrlLength = await page.locator("canvas[data-renderer='three']").evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL("image/png").length);
@@ -68,6 +66,7 @@ test("course renderer surfaces stay live, interactive, and nonblank", async ({ p
   await expectNoHorizontalOverflow(page);
 
   await page.goto("/courses/algorithms-data-structures/lessons/dp-table-fill");
+  await openLesson(page);
   await expect(page.getByRole("img", { name: /dp grid fill/i })).toBeVisible();
   await expect(page.locator("svg[aria-label='DP grid fill'] rect")).toHaveCount(20);
   await page.getByRole("button", { name: /fill next cell/i }).click();
@@ -79,12 +78,13 @@ test("course renderer surfaces stay live, interactive, and nonblank", async ({ p
 
 test("algorithm lessons teach with animated, worked diagrams instead of static placeholders", async ({ page }) => {
   await page.goto("/courses/algorithms-data-structures/lessons/binary-search-invariants");
+  await openLesson(page);
 
-  await expect(page.getByRole("heading", { name: /plain-english model/i })).toBeVisible();
-  await expect(page.getByText(/binary search only works because the answer is never allowed to leave the active window/i)).toBeVisible();
-  await expect(page.getByRole("heading", { name: /worked example/i })).toBeVisible();
-  await expect(page.getByText(/we compare against 16, discard the left half, then keep 20 inside the remaining window/i)).toBeVisible();
-  await expect(page.getByRole("heading", { name: /mistake to avoid/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The idea" })).toBeVisible();
+  await expect(page.locator(".ck-lesson")).toContainText(/only works because the answer is never allowed to leave the active window/i);
+  await expect(page.getByRole("heading", { name: "An example, start to finish" })).toBeVisible();
+  await expect(page.locator(".ck-lesson")).toContainText(/we compare against 16, discard the left half, then keep 20 inside the remaining window/i);
+  await expect(page.getByRole("heading", { name: "Easy to get wrong" })).toBeVisible();
 
   const animatedDiagram = page.locator("[data-animated-diagram='binary-search']");
   await expect(animatedDiagram).toBeVisible();
@@ -99,7 +99,8 @@ test("algorithm lessons teach with animated, worked diagrams instead of static p
   await expect(page.getByText(/compare the middle: 16/i)).toBeVisible();
 
   await page.goto("/courses/algorithms-data-structures/lessons/tree-rotations");
-  await expect(page.getByRole("heading", { name: /what rotation preserves/i })).toBeVisible();
+  await openLesson(page);
+  await expect(page.getByRole("heading", { name: "The idea" })).toBeVisible();
   await page.getByRole("button", { name: /rotate left/i }).click();
   await expect(page.locator("[data-animated-diagram='tree-rotation']")).toHaveAttribute("data-rotation", "1");
   await expect(page.getByText(/rotation applied.*sorted order still reads 1, 2, 3, 4, 5/i)).toBeVisible();
@@ -107,7 +108,8 @@ test("algorithm lessons teach with animated, worked diagrams instead of static p
   await expect(page.locator("[data-animated-diagram='tree-rotation']")).toHaveAttribute("data-rotation", "0");
 
   await page.goto("/courses/algorithms-data-structures/lessons/dp-table-fill");
-  await expect(page.getByRole("heading", { name: /dependency rule/i })).toBeVisible();
+  await openLesson(page);
+  await expect(page.getByRole("heading", { name: "The idea" })).toBeVisible();
   await expect(page.getByRole("button", { name: /back one cell/i })).toBeVisible();
   await expect(page.getByRole("button", { name: /reset grid/i })).toBeVisible();
   await page.getByRole("button", { name: /play fill wave/i }).click();
@@ -121,6 +123,7 @@ test("algorithm lessons teach with animated, worked diagrams instead of static p
 
 test("generic animated stages expose semantic state and feedback", async ({ page }) => {
   await page.goto("/courses/algorithms-data-structures/lessons/hash-table-load");
+  await openLesson(page);
 
   const hashStage = page.locator("[data-animated-stage='hash-collision-motion']");
   await expect(hashStage).toBeVisible();

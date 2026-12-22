@@ -1,22 +1,8 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { buildAlgorithmsDataStructuresCourse, type QuizBlock } from "@brainbuilder/courseware";
-import { navigateTo } from "./navigation";
+import { navigateTo, openLesson, pick } from "./navigation";
 
 const course = buildAlgorithmsDataStructuresCourse();
-
-async function checkAnswer(article: Locator, label: string, result: "correct" | "incorrect", feedback: string | RegExp) {
-  const option = article.getByRole("radio", { name: label, exact: true });
-  const check = article.getByRole("button", { name: "Check answer" });
-  const status = article.getByRole("status");
-  await expect(check).toBeDisabled();
-  await option.check();
-  await expect(option).toBeChecked();
-  await expect(status).toHaveAttribute("data-result", "pending");
-  await check.click();
-  await expect(status).toHaveAttribute("data-result", result);
-  await expect(status).toBeVisible();
-  await expect(status).toHaveText(feedback);
-}
 
 async function expectNoHorizontalOverflow(page: Page) {
   const overflow = await page.evaluate(() => {
@@ -51,6 +37,8 @@ test("feed training flow retains earned XP separately from recorded practice", a
   await expect(page.getByText("No practice yet")).toBeVisible();
   await expect(page.getByText(/0 of \d+ lessons complete/)).toBeVisible();
   await expectNoHorizontalOverflow(page);
+  // Progress is inside Explore, so it's two steps back.
+  await page.goBack();
   await page.goBack();
   await expect(page).toHaveURL("/feed?bite=binary-search-bite");
   await expect(page.getByText(/nice.*10 xp/i)).toBeVisible();
@@ -58,9 +46,10 @@ test("feed training flow retains earned XP separately from recorded practice", a
 
 test("binary search lesson training flow covers diagram, trace, quiz, and lab feedback", async ({ page }) => {
   await page.goto("/courses/algorithms-data-structures/lessons/binary-search-invariants");
+  await openLesson(page);
 
-  await expect(page.getByRole("heading", { name: /plain-english model/i })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /worked example/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The idea" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "An example, start to finish" })).toBeVisible();
 
   const searchDiagram = page.locator("[data-animated-diagram='binary-search']");
   await expect(searchDiagram).toHaveAttribute("data-step", "0");
@@ -90,9 +79,9 @@ test("binary search lesson training flow covers diagram, trace, quiz, and lab fe
   await expect(traceStage).toHaveAttribute("data-stage-step", "1");
   await expect(page.getByText(/trace state 2/i)).toBeVisible();
 
-  const quiz = page.locator("article#binary-search-check");
-  await checkAnswer(quiz, "Check every earlier item again each time", "incorrect", /not yet.*invariant/i);
-  await checkAnswer(quiz, "Keep the target inside the remaining sorted window", "correct", /right.*remaining sorted window/i);
+  const quiz = page.locator("#binary-search-check");
+  await pick(quiz, "Check every earlier item again each time", false, /invariant/i);
+  await pick(quiz, "Keep the target inside the remaining sorted window", true, /remaining sorted window/i);
 
   const labStage = page.locator("[data-animated-stage='binary-search-lab']");
   await expect(labStage).toHaveAttribute("data-stage-step", "0");
@@ -119,15 +108,16 @@ for (const unit of course.units) {
     test.setTimeout(120_000);
     for (const { lesson, quizzes } of lessonsWithQuizzes) {
       await page.goto(`/courses/${course.id}/lessons/${lesson.id}`);
+      await openLesson(page);
       await expect(page.getByRole("heading", { level: 1, name: lesson.title, exact: true })).toBeVisible();
 
       for (const quiz of quizzes) {
-        const article = page.locator(`article[id="${quiz.id}"]`);
+        const article = page.locator(`[id="${quiz.id}"]`);
         const wrong = quiz.options.find(option => option.id !== quiz.correctOptionId);
         const correct = quiz.options.find(option => option.id === quiz.correctOptionId);
         if (!wrong || !correct) throw new Error(`${quiz.id} needs both a correct and an incorrect option`);
-        await checkAnswer(article, wrong.label, "incorrect", quiz.optionFeedback?.[wrong.id] ?? quiz.incorrectFeedback);
-        await checkAnswer(article, correct.label, "correct", quiz.feedback);
+        await pick(article, wrong.label, false, quiz.optionFeedback?.[wrong.id] ?? quiz.incorrectFeedback);
+        await pick(article, correct.label, true, quiz.feedback);
       }
 
       await expectNoHorizontalOverflow(page);
@@ -139,6 +129,7 @@ test("all animation families preserve teaching state under reduced motion", asyn
   await page.emulateMedia({ reducedMotion: "reduce" });
 
   await page.goto("/courses/algorithms-data-structures/lessons/binary-search-invariants");
+  await openLesson(page);
   const diagram = page.locator("[data-animated-diagram='binary-search']");
   const reducedDuration = await diagram.evaluate((element) => getComputedStyle(element).animationDuration);
   expect(durationToMs(reducedDuration)).toBeLessThanOrEqual(1);
@@ -153,12 +144,14 @@ test("all animation families preserve teaching state under reduced motion", asyn
   await expect(traceStage).toHaveAttribute("data-stage-step", "1");
 
   await page.goto("/courses/algorithms-data-structures/lessons/dp-table-fill");
+  await openLesson(page);
   await page.getByRole("button", { name: /play fill wave/i }).click();
   await expect(page.locator("[data-animated-diagram='dp-grid']")).toHaveAttribute("data-wave", "1");
   await expect(page.locator("svg[aria-label='DP grid fill'] rect[data-filled='true']")).toHaveCount(5);
   await expect(page.getByText(/dependencies satisfied for 5 cells/i)).toBeVisible();
 
   await page.goto("/courses/algorithms-data-structures/lessons/tree-rotations");
+  await openLesson(page);
   await expect(page.getByRole("img", { name: /three tree rotation scene/i })).toBeVisible();
   const canvas = page.locator("canvas[data-renderer='three']");
   await expect.poll(() => canvas.evaluate(node => (node as HTMLCanvasElement).toDataURL("image/png").length)).toBeGreaterThan(1000);
@@ -167,6 +160,7 @@ test("all animation families preserve teaching state under reduced motion", asyn
   await expect(page.getByText(/inorder preserved/i)).toBeVisible();
 
   await page.goto("/courses/algorithms-data-structures/lessons/hash-table-load");
+  await openLesson(page);
   const animeStage = page.locator("[data-animated-stage='hash-collision-motion']");
   await page.locator("article#hash-collision-motion").getByRole("button", { name: /^next stage$/i }).click();
   await expect(animeStage).toHaveAttribute("data-stage-step", "1");
@@ -175,39 +169,19 @@ test("all animation families preserve teaching state under reduced motion", asyn
   await expectNoHorizontalOverflow(page);
 });
 
-test("mobile course lesson prioritises its interactive model and keeps animations in viewport", async ({ page }, testInfo) => {
+test("a lesson opens on its idea, one part at a time, and its model fits a phone", async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes("mobile"), "mobile layout gate only applies to mobile project");
 
   await page.goto("/courses/algorithms-data-structures/lessons/binary-search-invariants");
   await expect(page.getByRole("heading", { level: 1, name: /binary search invariants/i })).toBeVisible();
-  await expect(page.getByRole("img", { name: /d3 binary search window/i })).toBeVisible();
-
-  const layout = await page.evaluate(() => {
-    const teaching = document.querySelector("section[aria-label='Lesson teaching notes']")?.getBoundingClientRect();
-    const guide = document.querySelector("details.lesson-guide");
-    const firstAnimation = document.querySelector("[data-animated-stage], [data-animated-diagram]")?.getBoundingClientRect();
-    const main = document.querySelector("main");
-    return {
-      guideCollapsed: Boolean(guide && !guide.hasAttribute("open")),
-      learningContentStartsInViewport: Boolean(firstAnimation && firstAnimation.top < window.innerHeight),
-      modelBeforeNotes: Boolean(firstAnimation && teaching && firstAnimation.top < teaching.top),
-      animationFitsViewportWidth: Boolean(firstAnimation && firstAnimation.left >= 0 && firstAnimation.right <= window.innerWidth + 1),
-      mainOverflow: Boolean(main && main.scrollWidth > main.clientWidth + 1),
-      htmlOverflow: document.documentElement.scrollWidth > window.innerWidth + 1
-    };
-  });
-
-  expect(layout).toEqual({
-    guideCollapsed: true,
-    learningContentStartsInViewport: true,
-    modelBeforeNotes: true,
-    animationFitsViewportWidth: true,
-    mainOverflow: false,
-    htmlOverflow: false
-  });
-
-  await page.locator("[data-animated-diagram='binary-search']").scrollIntoViewIfNeeded();
-  await expect(page.locator("[data-animated-diagram='binary-search']")).toBeVisible();
+  await expect(page.locator(".ck-section")).toHaveCount(1);
+  await page.getByRole("button", { name: "Keep going" }).click();
+  const diagram = page.locator("[data-animated-diagram='binary-search']");
+  await expect(page.getByRole("heading", { name: "See it move" })).toBeFocused();
+  const box = (await diagram.boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
   await page.getByRole("button", { name: /next search step/i }).click();
-  await expect(page.locator("[data-animated-diagram='binary-search']")).toHaveAttribute("data-step", "1");
+  await expect(diagram).toHaveAttribute("data-step", "1");
+  await expectNoHorizontalOverflow(page);
 });

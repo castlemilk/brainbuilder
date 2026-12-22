@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { navigateTo } from "./navigation";
+import { navigateTo, openLesson, pick } from "./navigation";
 
 async function openCatalog(page: Page) {
   await navigateTo(page, "For you");
@@ -12,7 +12,7 @@ test("learner can navigate the SPA, drill into topics, study, and practice", asy
   await page.goto("/");
 
   await expect(page.getByRole("heading", { name: "There’s an empty head on the bench", level: 1 })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Open the first box" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Build the first machine" })).toBeVisible();
 
   if (testInfo.project.name.includes("desktop")) {
     await expect(page.getByText("Synced to API")).toBeVisible();
@@ -55,29 +55,30 @@ test("learner can navigate the SPA, drill into topics, study, and practice", asy
 
   await page.getByRole("link", { name: /binary search invariants/i }).click();
   await expect(page).toHaveURL(/\/courses\/algorithms-data-structures\/lessons\/binary-search-invariants$/);
+  await openLesson(page);
   await expect(page.getByRole("img", { name: /d3 binary search window/i })).toBeVisible();
   await page.getByRole("button", { name: /next search step/i }).click();
-  const answer = page.getByRole("radio", { name: /keep the target inside/i });
-  await answer.check();
-  await page.getByRole("article").filter({ has: answer }).getByRole("button", { name: "Check answer" }).click();
-  await expect(page.getByText(/right.*remaining sorted window/i)).toBeVisible();
+  await pick(page.locator("#binary-search-check"), "Keep the target inside", true, "remaining sorted window");
 
-  await page.getByRole("link", { name: "Course outline" }).click();
+  await page.getByRole("link", { name: /^Back to Algorithms/ }).click();
   await outline.getByText("Trees & Heaps", { exact: true }).click();
   await outline.getByRole("link", { name: /tree rotations/i }).click();
   await expect(page).toHaveURL(/\/courses\/algorithms-data-structures\/lessons\/tree-rotations$/);
+  await openLesson(page);
   await expect(page.getByRole("img", { name: /three tree rotation scene/i })).toBeVisible();
   await page.getByRole("button", { name: /rotate left/i }).click();
   await expect(page.getByText(/inorder preserved/i)).toBeVisible();
   const threeCanvasHasPixels = await page.locator("canvas[data-renderer='three']").evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL("image/png").length > 1000);
   expect(threeCanvasHasPixels).toBe(true);
 
-  await page.getByRole("link", { name: "Course outline" }).click();
+  await page.getByRole("link", { name: /^Back to Algorithms/ }).click();
   await outline.getByText("Dynamic Programming & Greedy Strategy", { exact: true }).click();
   await outline.getByRole("link", { name: /dp grid fill/i }).click();
+  await openLesson(page);
   await expect(page.getByRole("img", { name: /dp grid fill/i })).toBeVisible();
   await page.getByRole("button", { name: /fill next cell/i }).click();
   await expect(page.getByText(/dependencies satisfied/i)).toBeVisible();
+  await page.getByRole("link", { name: /^Back to Algorithms/ }).click();
 
   await openCatalog(page);
   await page.getByRole("searchbox", { name: /search all learning/i }).fill("tree");

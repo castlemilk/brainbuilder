@@ -1,4 +1,5 @@
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
+import { openLesson } from "./navigation";
 import { buildAlgorithmsDataStructuresCourse, computeCourseCoverage, getTechniqueLesson, type CourseBlock } from "@brainbuilder/courseware";
 
 const course = buildAlgorithmsDataStructuresCourse();
@@ -195,16 +196,20 @@ for (const unit of course.units) {
         await expectRouteQuality(page, `/courses/${course.id}/lessons/${lesson.id}`, testInfo);
         await expect(page.getByRole("heading", { level: 1, name: lesson.title, exact: true })).toBeVisible();
         await expect(page.getByText(lesson.summary, { exact: true }).first()).toBeVisible();
+        await openLesson(page);
         await expect(page.locator("[data-animated-stage], [data-animated-diagram]").first()).toBeVisible();
         if (getTechniqueLesson(lesson.id)) {
           await expect(page.getByRole("region", { name: "JavaScript pattern source" })).toBeVisible();
           await expect(page.getByRole("region", { name: "Python pattern source" })).toBeVisible();
-        } else {
-          await expect(page.getByRole("region", { name: "Lesson teaching notes" })).toBeVisible();
         }
         for (const block of lesson.blocks) {
-          const article = page.locator(`article[id="${block.id}"]`);
           const anchor = visibleBlockAnchor(block);
+          // Reading, scripts and questions are drawn by the course kit. Their words can have cards in the middle of them.
+          if (["text", "audio", "quiz"].includes(block.kind)) {
+            await expect(page.locator(".ck-lesson"), `${lesson.title} renders ${anchor}`).toContainText(block.kind === "text" ? block.body[0].replace(/[`*]/g, "") : block.kind === "audio" ? block.script : anchor);
+            continue;
+          }
+          const article = page.locator(`article[id="${block.id}"]`);
           await expect(article.getByText(anchor, { exact: true }).first(), `${lesson.title} renders ${anchor}`).toBeVisible();
         }
       });

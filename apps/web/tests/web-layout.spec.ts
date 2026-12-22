@@ -5,11 +5,12 @@ const paths = [
   "/learn",
   "/learn?lesson=binary-search-window&start=1",
   "/feed",
+  "/feed?view=more",
   "/feed?bite=trees-bite",
   "/browse",
   "/topics/data-structures",
   "/courses/algorithms-data-structures",
-  "/courses/algorithms-data-structures/lessons/big-o-as-shape",
+  "/courses/finding-things-fast",
   "/courses/dynamic-programming",
   "/play",
   "/play?lab=dijkstra-frontier-lab",
@@ -124,8 +125,8 @@ test("a long path name and its selected module reflow on narrow screens", async 
   await expect(page.getByText(/Lesson 3 of 4/)).toBeVisible();
 });
 
-test("For you only changes ideas when the learner asks", async ({ page }) => {
-  await page.goto("/feed");
+test("the longer For you stream only changes ideas when the learner asks", async ({ page }) => {
+  await page.goto("/feed?view=more");
   const reader = page.getByRole("region", { name: "Learning discovery stream" });
   const article = reader.getByRole("article");
   const title = article.getByRole("heading", { level: 2 });

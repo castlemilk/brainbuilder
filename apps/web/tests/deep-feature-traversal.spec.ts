@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { buildAlgorithmsDataStructuresCourse, getTechniqueLesson } from "@brainbuilder/courseware";
+import { openLesson } from "./navigation";
+import { buildAlgorithmsDataStructuresCourse } from "@brainbuilder/courseware";
 
 const course = buildAlgorithmsDataStructuresCourse();
 
@@ -21,11 +22,11 @@ for (const unit of course.units) {
       await section.locator(`a[href="${path}"]`).click();
       await expect(page).toHaveURL(path);
       await expect(page.getByRole("heading", { level: 1, name: lesson.title, exact: true })).toBeVisible();
+      await openLesson(page);
       await expect(page.locator("[data-animated-stage], [data-animated-diagram]").first()).toBeVisible();
-      const teaching = getTechniqueLesson(lesson.id) ? "Recognize the technique" : "Plain-English model";
-      await expect(page.getByRole("heading", { name: teaching, exact: true })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "The idea", exact: true })).toBeVisible();
       await expectNoHorizontalOverflow(page);
-      await page.getByRole("link", { name: "Course outline", exact: true }).click();
+      await page.getByRole("link", { name: `Back to ${course.title}. Your place is kept.` }).click();
       await expect(outline).toBeVisible();
     }
   });
@@ -64,6 +65,7 @@ for (const unit of course.units) {
     test.setTimeout(120_000);
     for (const lesson of unit.lessons) {
       await page.goto(`/courses/${course.id}/lessons/${lesson.id}`);
+      await openLesson(page);
       await expect(page.getByRole("heading", { level: 1, name: lesson.title, exact: true })).toBeVisible();
       await expect(page.locator("[data-animated-stage], [data-animated-diagram]").first()).toBeVisible();
       const articles = page.locator("article:has([data-animated-stage])");
