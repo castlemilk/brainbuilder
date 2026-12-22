@@ -20,7 +20,7 @@ afterEach(() => {
   sessionStorage.clear();
   history.replaceState({}, "", "/");
 });
-function openFeed(url = "/feed") {
+function openFeed(url = "/feed?view=more") {
   history.replaceState({}, "", url);
   return render(
     <StrictMode>
@@ -68,11 +68,11 @@ it("shows one idea immediately and never advances or loads more from layout even
 
 it("opens interests only on request, saves the choice and announces a single vote", async () => {
   const user = userEvent.setup();
-  const view = openFeed("/feed?interests=1");
+  const view = openFeed("/feed?view=more&interests=1");
   expect(document.querySelectorAll("article")).toHaveLength(0);
   await user.click(screen.getByRole("checkbox", { name: "Science" }));
-  await user.click(button("Build my feed"));
-  expect(location.search).toBe("");
+  await user.click(button("Save my picks"));
+  expect(location.search).toBe("?view=more");
   expect(button(/Your interests/)).toHaveFocus();
   expect(saved().interests).toEqual(["subject:Science"]);
   const first = current();
@@ -121,9 +121,9 @@ it.each(["{broken", '{"version":2}'])(
 it("keeps visit-only interests and feedback on return without replacing a damaged record", async () => {
   const user = userEvent.setup();
   localStorage.setItem(feedProfileKey, "{damaged");
-  const view = openFeed("/feed?interests=1");
+  const view = openFeed("/feed?view=more&interests=1");
   await user.click(screen.getByRole("checkbox", { name: "Science" }));
-  await user.click(button("Build my feed"));
+  await user.click(button("Save my picks"));
   await user.click(button("Idea options"));
   await user.click(button("More from this course"));
   const first = current();
@@ -175,14 +175,14 @@ it("does not undo another tab’s choices when a view arrives before the storage
 
 it("retains edits in an open picker alongside new interests from another tab", async () => {
   const user = userEvent.setup();
-  openFeed("/feed?interests=1");
+  openFeed("/feed?view=more&interests=1");
   await user.click(screen.getByRole("checkbox", { name: "Science" }));
   const other = { ...emptyFeedProfile(), configured: true, interests: ["subject:History"] };
   localStorage.setItem(feedProfileKey, JSON.stringify(other));
   fireEvent(window, new StorageEvent("storage", { key: feedProfileKey }));
   expect(screen.getByRole("checkbox", { name: "History" })).toBeChecked();
   expect(screen.getByRole("checkbox", { name: "Science" })).toBeChecked();
-  await user.click(button("Build my feed"));
+  await user.click(button("Save my picks"));
   expect(saved().interests.sort()).toEqual(["subject:History", "subject:Science"]);
 });
 
@@ -211,9 +211,9 @@ it("reports unavailable storage and keeps the reader usable", async () => {
   vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
     throw new Error("Unavailable");
   });
-  openFeed("/feed?interests=1");
+  openFeed("/feed?view=more&interests=1");
   await user.click(screen.getByRole("checkbox", { name: "Science" }));
-  await user.click(button("Build my feed"));
+  await user.click(button("Save my picks"));
   expect(screen.getByText(/browser could not save/)).toHaveAttribute("role", "status");
   expect(current()).toMatch(/water/);
   await user.click(button("Next idea"));

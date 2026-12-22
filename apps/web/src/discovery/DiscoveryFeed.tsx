@@ -1,5 +1,4 @@
 import { feedLessonPath } from "./lesson-origin";
-import { ConceptArtwork } from "../components/ConceptArtwork";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -12,6 +11,8 @@ import {
   Layers,
   X,
 } from "lucide-react";
+import { kitCourses } from "@brainbuilder/courseware/kit";
+import { CoursePicture } from "../design/course";
 import { buildAlgorithmsDataStructuresCourse, type Course } from "@brainbuilder/courseware";
 import {
   forYouSession,
@@ -37,6 +38,8 @@ import { useLearningStore } from "../adaptive/store";
 import { MicroGamePlayer } from "../adaptive/AdaptiveLearning";
 import { StoryPlayer } from "./StoryPlayer";
 import { InterestPicker, useFeedProfile, type SaveProfile } from "./ForYouPreferences";
+import { dealTrayAgain } from "../tray/store";
+import { TrayPage } from "../tray/TrayPage";
 import "./discovery.css";
 import { ActionLink, ChoiceGroup } from "../design/components";
 import { useCarousel } from "./useCarousel";
@@ -53,7 +56,8 @@ export function DiscoveryFeed({
   course?: Course;
 }) {
   const { lessons, state } = useLearningStore();
-  const { profile, save, notice } = useFeedProfile();
+  const feed = useFeedProfile();
+  const { profile, save, notice } = feed;
   // The shell handles sidebar links and Back. In-page filters replace the
   // current URL without a popstate event, so refresh this view on replacement.
   const query = new URLSearchParams(window.location.search);
@@ -76,6 +80,8 @@ export function DiscoveryFeed({
   const course = catalogue ? undefined : courses.find((item) => item.id === query.get("course"));
   const selected = course?.id;
   const mode = catalogue ? "courses" : course || query.get("view") === "discover" ? "discover" : "for-you";
+  // Five things and then it's finished. The endless version is still there for anybody who wants to keep going.
+  const more = mode === "for-you" && query.get("view") === "more";
   const topic = query.get("subject");
   const subject = mode === "discover" && !course && topic && subjects.includes(topic) ? topic : "All subjects";
   const picking = mode === "for-you" && query.get("interests") === "1";
@@ -126,7 +132,7 @@ export function DiscoveryFeed({
           {mode === "for-you" && !picking && (
             <button
               ref={interestButton}
-              onClick={() => show({ interests: "1" })}
+              onClick={() => show(more ? { view: "more", interests: "1" } : { interests: "1" })}
               aria-label="Your interests"
               title="Your interests"
             >
@@ -157,12 +163,27 @@ export function DiscoveryFeed({
           profile={profile}
           onSave={(edit) => {
             save(edit);
-            show();
+            dealTrayAgain(edit(profile), lessons);
+            show(more ? { view: "more" } : {});
           }}
-          onCancel={() => show()}
+          onCancel={() => show(more ? { view: "more" } : {})}
         />
+      ) : mode === "for-you" && !more ? (
+        <TrayPage feed={feed} onNavigate={onNavigate} />
       ) : catalogue ? (
         <div className="stream-courses">
+          {kitCourses.map((item) => (
+            <article key={item.id}>
+              <button onClick={() => onNavigate(`/courses/${item.id}`)} aria-label={`Open ${item.title}`}>
+                <CoursePicture picture={item.picture} size={64} />
+                <span>
+                  <strong>{item.title}</strong>
+                  <small>{item.lessons.length} lessons</small>
+                </span>
+                <ChevronRight aria-hidden="true" size={18} />
+              </button>
+            </article>
+          ))}
           {courses.map((item) => (
             <article key={item.id}>
               <button onClick={() => choose(item)} aria-label={`Explore ${item.title}`}>
@@ -468,11 +489,7 @@ function StreamCard({
       </div>
       <div className="feed-card-intro">
         <h2>{lesson.title}</h2>
-        {lesson.lessonId === "binary-search-window" ? (
-          <ConceptArtwork art="selection" className="feed-card-art" priority />
-        ) : (
-          <LearningArtwork art={lesson.art} variant="cover" className="feed-card-art" priority />
-        )}
+        <LearningArtwork art={lesson.art} variant="cover" className="feed-card-art" priority />
       </div>
       {formats.length > 1 && (
         <ChoiceGroup

@@ -1,7 +1,7 @@
-import { answer, courseStanding, finishLesson, kitCourse, lessonKey, meetWord, openSection, sayBack, type KitCourse, type KitLesson } from "@brainbuilder/courseware/kit";
+import { termsIn, wordsIn, answer, courseStanding, finishLesson, kitCourse, lessonKey, meetWord, openSection, sayBack, type KitCourse, type KitLesson } from "@brainbuilder/courseware/kit";
 import { machine as findMachine } from "@brainbuilder/learning-model";
 import { ArrowRight, Check } from "lucide-react";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { MissingPage } from "../components/RouteContent";
 import { RouteLink } from "../components/RouteLink";
 import { ActionLink } from "../design/components";
@@ -14,6 +14,9 @@ import "./courses.css";
 const minutes = (count: number) => (count === 1 ? "1 minute" : `${count} minutes`);
 const stateWords = { ahead: "", open: "Half read", done: "Done" } as const;
 const metIn = (words: readonly string[], course: string) => new Set(words.flatMap((word) => (word.startsWith(`${course}/`) ? [word.slice(course.length + 1)] : [])));
+
+/** The first word in a lesson that has a card behind it. */
+const firstTerm = (lesson: KitLesson) => lesson.sections.flatMap((section) => section.blocks.flatMap((block) => wordsIn(block).flatMap(termsIn)))[0];
 
 /** A course at a glance: what you'll be able to do, and the way there. */
 export function KitCoursePage({ course, onNavigate }: { course: KitCourse; onNavigate: Navigate }) {
@@ -60,9 +63,11 @@ function Lesson({ course, lesson, onNavigate }: { course: KitCourse; lesson: Kit
     if (section >= lesson.sections.length && !record?.doneAt) countToday();
   }
   useEffect(() => { changeCourses((all) => openSection(all, key, 0)); }, [key]);
+  // Said once, in the first lesson anybody opens, and it goes when they try it.
+  const [firstEver] = useState(() => courses.words.length === 0 && Object.keys(courses.lessons).every((one) => one === key) && !record?.doneAt);
   const next = course.lessons[course.lessons.indexOf(lesson) + 1];
   return <CourseProvider value={surroundings}><LessonPlayer title={lesson.title} promise={`By the end you can ${lesson.promise}.`} picture={lesson.picture && <CoursePicture picture={lesson.picture} size={260} eager />}
-    back={{ href: `/courses/${course.id}`, label: `Back to ${course.title}. Your place is kept.` }} opened={record?.doneAt ? 0 : (record?.section ?? 0)} onOpen={open} terms={course.terms} met={met} onNavigate={onNavigate}
+    back={{ href: `/courses/${course.id}`, label: `Back to ${course.title}. Your place is kept.` }} notice={firstEver && courses.words.length === 0 && <p className="ck-first">Underlined words open a small card. Try <Rich>{`[[${firstTerm(lesson)}|${surroundings.terms.get(firstTerm(lesson))?.word}]]`}</Rich>.</p>} opened={record?.doneAt ? 0 : (record?.section ?? 0)} onOpen={open} terms={course.terms} met={met} onNavigate={onNavigate}
     sections={lesson.sections.map((section) => ({ id: section.id, title: section.title, content: <Blocks blocks={section.blocks} /> }))}
     ending={<div className="ck-finish"><CoursePicture picture="apprentice-reading" size={230} /><div><h2 tabIndex={-1}>{lesson.keeps.length === 1 ? "One thing to keep" : `${["", "", "Two", "Three", "Four"][lesson.keeps.length]} things to keep`}</h2>
       <ul>{lesson.keeps.map((keep) => <li key={keep.id}><Rich>{keep.idea}</Rich></li>)}</ul><p>{lesson.keeps.length === 1 ? "It’ll" : "They’ll"} turn up again in a day or two as a quick question, so you don’t have to write anything down.</p>

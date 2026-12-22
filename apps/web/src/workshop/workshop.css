@@ -89,6 +89,7 @@
 :is(.bb-bench, .bb-shelf-page, .bb-owned, .bb-explore) h2:not(.bb-bench-card *, .bb-levels *) { font-size: var(--bb-type-heading-size); line-height: 1.3; }
 .bb-bench-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-block-end: -16px; }
 .bb-bench-head h1:not(.bb-bench-card *) { font-size: clamp(24px, 3vw, 34px); line-height: 1.22; }
+.bb-bench-head:has(nav) { flex-wrap: nowrap; align-items: start; }
 .bb-bench-head nav { display: flex; gap: 8px; }
 .bb-bench-head nav a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: var(--bb-surface); color: var(--bb-ink); box-shadow: 0 4px 0 var(--bb-casing-edge); }
 .bb-bench-main { display: grid; gap: 24px; }
@@ -97,7 +98,37 @@
 .bb-mind form { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .bb-mind .bb-field { flex: 1 1 150px; margin: 0; }
 .bb-bench-minute > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; margin-top: 18px; }
-.bb-quick-art { width: 84px; height: 84px; border-radius: 18px; object-fit: cover; }
+.bb-bench-minute > p { margin: 14px 0 0; color: var(--bb-muted); }
+.bb-bench-head > div > p { margin: 8px 0 0; text-wrap: pretty; }
+
+/* the very first visit */
+.bb-hello { display: grid; justify-items: center; gap: 8px 48px; padding-block: 12px 8px; text-align: center; }
+.bb-hello { position: relative; }
+.bb-hello nav { position: absolute; top: 0; right: 0; display: grid; gap: 12px; }
+.bb-hello nav a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: var(--bb-surface); color: var(--bb-ink); box-shadow: 0 4px 0 var(--bb-casing-edge); }
+.bb-hello h1:not(.bb-bench-card *) { font-size: clamp(27px, 4vw, 44px); line-height: 1.16; text-wrap: balance; }
+.bb-hello p { margin: 16px auto 24px; max-width: 42ch; font-size: 19px; text-wrap: pretty; }
+.bb-hello small { display: block; margin-top: 18px; color: var(--bb-muted); font-size: var(--bb-type-caption-size); }
+.bb-hello .bb-apprentice { width: clamp(150px, 26vw, 260px); height: auto; }
+.bb-taste > div { display: grid; gap: 18px 40px; margin-top: 20px; }
+.bb-taste > div > img { width: 140px; height: auto; justify-self: center; }
+.bb-taste-more { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 26px 0 0; }
+
+/* one question from last time */
+.bb-warm { padding: 24px 30px 30px; border-radius: 28px; background: var(--bb-surface); box-shadow: 0 var(--bb-depth-casing) 0 var(--bb-casing-edge); }
+.bb-warm header { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 14px; }
+.bb-warm header h2:not(.bb-bench-card *) { font-size: 20px; }
+.bb-warm header p { margin: 0; color: var(--bb-muted); font-size: var(--bb-type-caption-size); }
+.bb-warm header button { margin-inline-start: auto; }
+@media (max-width: 560px) { .bb-warm { padding: 18px 18px 24px; } .bb-warm header { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .bb-warm header p { grid-area: 2 / 1; } }
+@media (min-width: 800px) {
+  .bb-hello { grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; text-align: start; padding-block: 36px 24px; }
+  .bb-hello p { margin-inline: 0; }
+  .bb-hello nav { display: none; }
+  .bb-taste > div { grid-template-columns: 200px minmax(0, 1fr); align-items: center; }
+  .bb-taste > div > img { width: 200px; }
+  .bb-warm .ck-choices > div { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+}
 
 /* The line: one marble tube running through every machine in a chapter. */
 .bb-line > p { margin: 8px 0 0; max-width: 60ch; color: var(--bb-muted); }

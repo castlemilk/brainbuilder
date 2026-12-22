@@ -19,6 +19,7 @@ import { ProfilePage } from "./profile/ProfilePage";
 import { loadWebProfile, saveWebProfile } from "./profile/storage";
 import { LearningRecords } from "./records/LearningRecords";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { followVisits, startVisit } from "./tray/visit";
 import { buildAlgorithmsDataStructuresCourse, getCourseProgressNotice } from "@brainbuilder/courseware";
 import { fetchLearningHome } from "./lib/api";
 import { AdaptiveLearning } from "./adaptive/AdaptiveLearning";
@@ -85,6 +86,9 @@ function AppContent() {
     onAward: (xp) => awardProgress(xp, "quiz-check"),
     onOffline: () => setApiState(apiUrl ? "offline" : "local"),
   });
+  // Before anything's drawn, so the first page already knows whether somebody's new, back or been away.
+  useState(startVisit);
+  useEffect(followVisits, []);
   useEffect(() => {
     if (!apiUrl) {
       return;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answer, asks, courseFaults, coursesAreReadable, courseStanding, drawerFor, emptyCourses, evenings, figureIn, findingThingsFast, finishLesson, firstYes, halve, kitCourses, lessonKey, linkTerms, meetWord, mostLooks, openSection, pieces, plain, readCourses, startOf, storm, whereTheRainGoes, wordsIn, type Block } from ".";
+import { answer, asks, birthdayRoom, dueKeeps, hooks, keepAnswered, kitCourse, metWords, courseFaults, coursesAreReadable, courseStanding, drawerFor, emptyCourses, evenings, figureIn, findingThingsFast, finishLesson, firstYes, halve, kitCourses, lessonKey, linkTerms, meetWord, mostLooks, openSection, pieces, plain, readCourses, startOf, storm, whereTheRainGoes, wordsIn, type Block } from ".";
 
 const blocks = kitCourses.flatMap((course) => course.lessons.flatMap((lesson) => lesson.sections.flatMap((section) => section.blocks)));
 const find = <K extends Block["kind"]>(kind: K, id: string) => blocks.find((block) => block.kind === kind && "id" in block && block.id === id) as Extract<Block, { kind: K }>;
@@ -54,6 +54,35 @@ describe("numbers the lessons quote", () => {
     expect(peak(80).ranOff).toBeGreaterThan(peak(5).ranOff);
     expect(find("model", "storm").says(startOf(find("model", "storm")))).toMatch(/% of the rain runs off/);
   });
+});
+
+describe("small things for the tray", () => {
+  it("stands alone, leads somewhere real and gets its sums right", () => {
+    expect(birthdayRoom()).toBe(23);
+    expect(2 ** 20).toBe(1_048_576);
+    expect(new Set(hooks.map((hook) => hook.id)).size).toBe(hooks.length);
+    for (const hook of hooks) {
+      if ("course" in hook.more) { const { course, lesson } = hook.more; expect(kitCourse(course)?.lessons.some((one) => one.id === lesson), hook.id).toBe(true); }
+      if (hook.block.kind === "check") expect(hook.block.choices.filter((choice) => choice.right)).toHaveLength(1);
+      if (hook.block.kind === "guess") expect(hook.block.start).not.toBe(hook.block.answer);
+      for (const words of wordsIn(hook.block)) expect(words, "no word cards: there's no course around it").not.toMatch(/\[\[|—/);
+    }
+  });
+});
+
+describe("ideas that come back", () => {
+  it("comes back the next day, then further apart, and sooner after a slip", () => {
+    const key = lessonKey(findingThingsFast.id, "put-it-in-order"), day = 86_400_000;
+    let courses = finishLesson(emptyCourses(), key, 0);
+    expect(dueKeeps(courses, kitCourses, day / 2)).toEqual([]);
+    const [one, two] = dueKeeps(courses, kitCourses, day);
+    expect([one.lesson.title, two.keep.id]).toEqual(["Put it in order", "doubling-one"]);
+    courses = keepAnswered(keepAnswered(courses, one.id, true, day), two.id, false, day);
+    expect(dueKeeps(courses, kitCourses, 2 * day).map((due) => due.id)).toEqual([two.id]);
+    expect(dueKeeps(courses, kitCourses, 4 * day)).toHaveLength(2);
+    expect(coursesAreReadable(courses)).toBe(true);
+  });
+  it("knows which words somebody has met", () => expect(metWords(meetWord(meetWord(emptyCourses(), "finding-things-fast", "hash"), "gone", "x"), kitCourses).map((met) => met.term.word)).toEqual(["hash"]));
 });
 
 describe("words", () => {

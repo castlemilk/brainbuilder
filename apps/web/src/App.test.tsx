@@ -38,20 +38,21 @@ describe("Brainbuilder web app", () => {
   it("leads with the next machine and keeps the courses and practice one step away in Explore", async () => {
     const user = userEvent.setup();
     render(<App />);
-    expect(screen.getByRole("link", { name: "Open the first box" })).toHaveAttribute("href", "/build/peach-sorter");
-    expect(screen.getByRole("link", { name: /^Cut the search in half/ })).toHaveAttribute("href", "/learn?lesson=binary-search-window&start=1");
+    expect(screen.getByRole("link", { name: "Build the first machine" })).toHaveAttribute("href", "/build/peach-sorter");
     await user.click(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Explore" }));
     expect(window.location.pathname).toBe("/explore");
     const main = within(screen.getByRole("main"));
+    expect(main.getByRole("link", { name: /^Finding things fast/ })).toHaveAttribute("href", "/courses/finding-things-fast");
     expect(main.getByRole("link", { name: /^Algorithms & Data Structures/ })).toHaveAttribute("href", "/courses/algorithms-data-structures");
     expect(main.getByRole("link", { name: /^Coding practice/ })).toHaveAttribute("href", "/practice");
     expect(screen.queryByText(/diamond league/i)).not.toBeInTheDocument();
   });
 
-  it("starts the featured session in its actual lesson", async () => {
+  it("starts a short lesson from its own link", async () => {
     const user = userEvent.setup();
+    window.history.replaceState({}, "", "/browse?q=Cut+the+search+in+half");
     render(<App />);
-    await user.click(screen.getByRole("link", { name: /^Cut the search in half/ }));
+    await user.click(screen.getByRole("link", { name: "Open Cut the search in half" }));
     expect(screen.getByRole("heading", { name: "Cut the search in half" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /try it in a game/i })).toBeInTheDocument();
   });

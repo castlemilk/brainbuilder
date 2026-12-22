@@ -111,7 +111,7 @@ it("keeps filtering if a browser declines a history write", async () => {
     throw new DOMException("Too many calls", "SecurityError");
   });
   await user.click(screen.getByRole("button", { name: "Courses" }));
-  expect(screen.getAllByRole("link")).toHaveLength(2);
+  expect(screen.getAllByRole("link")).toHaveLength(4);
   replace.mockRestore();
   await user.type(screen.getByRole("searchbox"), "test");
   expect(new URLSearchParams(location.search).get("kind")).toBe("course");

@@ -1,6 +1,6 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { adaptiveStorageKey, deeper, emptyWorkshop, finishMachine, machines, codingProblems, recordMicroLesson, emptyAdaptiveState, workshopStorageKey, type MachineId, type Workshop } from "@brainbuilder/learning-model";
+import { adaptiveStorageKey, deeper, emptyWorkshop, finishMachine, machines, codingProblems, recordMicroLesson, emptyAdaptiveState, trayKey, workshopStorageKey, type MachineId, type Workshop } from "@brainbuilder/learning-model";
 import { buildAlgorithmsDataStructuresCourse, findLesson } from "@brainbuilder/courseware";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
@@ -19,8 +19,8 @@ describe("the bench", () => {
   it("starts with an empty head and one thing to do", () => {
     open("/");
     expect(screen.getByRole("heading", { level: 1, name: "There’s an empty head on the bench" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Open the first box" })).toHaveAttribute("href", "/build/peach-sorter");
-    expect(screen.getAllByRole("listitem").filter((item) => item.dataset.state === "boxed")).toHaveLength(12);
+    expect(screen.getByRole("link", { name: "Build the first machine" })).toHaveAttribute("href", "/build/peach-sorter");
+    expect(document.querySelectorAll("[data-state=boxed]")).toHaveLength(0);
     expect(document.title).toBe("Your bench — Brainbuilder");
   });
   it("offers to carry on, says what the apprentice can do and leads with whatever's drifting", async () => {
@@ -35,17 +35,17 @@ describe("the bench", () => {
     await user.click(screen.getByRole("link", { name: /Retune Teach it to choose/ }));
     expect(window.location.pathname).toBe("/shelf/peach-sorter/retune");
   });
-  it("suggests an idea that hasn't been practised, and one that's due comes back first", () => {
-    localStorage.setItem(adaptiveStorageKey, JSON.stringify(recordMicroLesson(emptyAdaptiveState(), "binary-search-window", 1, "confident")));
-    open("/");
-    expect(screen.queryByRole("link", { name: /^Cut the search in half/ })).toBeNull();
-    act(() => { localStorage.setItem(adaptiveStorageKey, JSON.stringify(recordMicroLesson(emptyAdaptiveState(), "binary-search-window", 1, "okay", Date.now() - 9 * day))); window.dispatchEvent(new Event("storage")); });
-    expect(screen.getByRole("link", { name: /^Cut the search in half.*Ready to go over again/ })).toBeInTheDocument();
+  it("puts a short lesson that's due on the tray", () => {
+    localStorage.setItem(adaptiveStorageKey, JSON.stringify(recordMicroLesson(emptyAdaptiveState(), "binary-search-window", 1, "okay", Date.now() - 9 * day)));
+    const view = open("/");
+    expect(screen.getByRole("link", { name: /Today’s five/ })).toHaveAttribute("href", "/feed");
+    view.unmount();
+    expect(JSON.parse(localStorage.getItem(trayKey)!).cards).toContainEqual({ id: "due:binary-search-window", why: "From “Cut the search in half”, to see if it stuck" });
   });
   it("keeps saved work it can't read, and says so", () => {
     open("/", { version: 9, machines: "from the future" });
-    expect(screen.getByRole("link", { name: "Open the first box" })).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Existing data is preserved");
+    expect(screen.getByRole("link", { name: "Build the first machine" })).toBeInTheDocument();
+    expect(screen.getByText(/Existing data is preserved/).closest("[role=status]")).not.toBeNull();
     expect(localStorage.getItem(workshopStorageKey)).toContain("from the future");
   });
 });

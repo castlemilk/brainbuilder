@@ -6,6 +6,7 @@ export * from "./words";
 export * from "./progress";
 export * from "./figures";
 export * from "./check";
+export * from "./hooks";
 export { algorithmWords } from "./courses/algorithm-words";
 export { findingThingsFast, whereTheRainGoes };
 export const kitCourses: readonly KitCourse[] = [findingThingsFast, whereTheRainGoes];

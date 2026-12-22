@@ -271,8 +271,8 @@ describe("mixed stream", () => {
     const user = userEvent.setup();
     render(<DiscoveryFeed onNavigate={vi.fn()} />);
     await user.click(screen.getByRole("button", { name: "Courses" }));
-    const article = screen.getAllByRole("article")[0];
-    await user.click(within(article).getByRole("button", { name: /Explore Software engineering/ }));
+    expect(screen.getByRole("button", { name: "Open Finding things fast" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Explore Software engineering/ }));
     expect(screen.getByRole("button", { name: "All courses" })).toBeInTheDocument();
   });
 });

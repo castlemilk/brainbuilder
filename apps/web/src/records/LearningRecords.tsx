@@ -14,7 +14,7 @@ import {
 import { learningRecord, microLessons, screenStates, type LearningHome } from "@brainbuilder/learning-model";
 import { getSavedLessons, setSavedLessons, useLearningStore } from "../adaptive/store";
 import { ScreenState, StateNotice } from "../states/ScreenState";
-import { ConceptArtwork } from "../components/ConceptArtwork";
+import { LearningArtwork } from "../components/LearningArtwork";
 import { bitePath } from "../lib/topic-resources";
 import { RecordLink, useRecordTime } from "./RecordPage";
 import "./records.css";
@@ -196,7 +196,7 @@ export function LearningRecords({ view, course, feed = [], paths = [], onNavigat
                 onAction: () => onNavigate("/learn"),
               }}
             >
-              <ConceptArtwork art={progress ? "selection" : "bookmark"} className="records-art" priority />
+              <LearningArtwork art={progress ? "growing-understanding" : "saved-library"} className="records-art" priority />
             </ScreenState>
           ) : progress ? (
             <>

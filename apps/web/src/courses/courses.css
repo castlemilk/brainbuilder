@@ -79,3 +79,4 @@
 .ck-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding-block: 10px; border-top: 2px solid var(--bb-line); color: var(--bb-ink); font-weight: 700; text-decoration: none; }
 .ck-list a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .ck-list small { display: block; font-weight: 400; font-size: 16px; color: var(--bb-muted); }
+.ck-first { width: fit-content; margin: 30px auto -26px; padding: 12px 20px; border-radius: 16px; background: var(--bb-surface); }
