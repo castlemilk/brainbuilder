@@ -1,0 +1,29 @@
+{
+  "id": "dp-knapsack--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "mit-knapsack"
+  ],
+  "objective": "Define a prefix-of-items and capacity state.",
+  "status": "draft",
+  "content": {
+    "title": "Choose the dependency row",
+    "question": "For a once-only item of weight 3 and value 8, what is the take candidate at capacity 7 in row i?",
+    "explanation": "Rows count how many items are available. The current item is item i-1.",
+    "answer": "Taking the item spends 3 units of capacity. The remainder uses only earlier items: 8 + value[i-1][7-3]."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "For a once-only item of weight 3 and value 8, what is the take candidate at capacity 7 in row i?",
+      "options": [
+        "8 + value[i-1][4].",
+        "8 + value[i][4].",
+        "8 + value[i-1][7]."
+      ],
+      "answer": 0,
+      "explanation": "The remainder uses only earlier items: 8 + value[i-1][7-3]."
+    }
+  ]
+}

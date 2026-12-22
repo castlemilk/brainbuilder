@@ -1,0 +1,199 @@
+{
+  "lessons": [
+    {
+      "id": "sample-sorted-search",
+      "subject": "Software engineering",
+      "title": "Keep the possible half",
+      "idea": "In a sorted list, values to the left of an item are no larger than that item. Compare the middle value with the target. When the target is larger, the middle and every smaller value can be excluded from the search.",
+      "example": "Find 8 in [2, 4, 6, 8, 10]. The middle value is 6. Since 8 is larger than 6, keep [8, 10]. The left middle of this smaller window is 8: found.",
+      "takeaway": "Discard a half only when sorted order proves it cannot contain the target.",
+      "games": [
+        {
+          "kind": "choice",
+          "prompt": "Find 8 in [2, 4, 6, 8, 10]. The middle is 6. Which candidates can you discard?",
+          "options": [
+            "2, 4, and 6",
+            "8 and 10",
+            "Only 10"
+          ],
+          "answer": 0,
+          "explanation": "The target 8 is larger than 6. Sorted order proves that 2, 4, and 6 are too small, so [8, 10] remains."
+        },
+        {
+          "kind": "match",
+          "prompt": "Connect each search idea to its role.",
+          "pairs": [
+            {
+              "term": "Sorted order",
+              "meaning": "Justifies excluding a half"
+            },
+            {
+              "term": "Search window",
+              "meaning": "Tracks the remaining candidates"
+            },
+            {
+              "term": "Middle value",
+              "meaning": "Provides the next comparison"
+            }
+          ],
+          "explanation": "The sorted order supports the decision, the window records what remains possible, and the middle value is compared next."
+        },
+        {
+          "kind": "order",
+          "prompt": "Order this one search step from the current window to the next window.",
+          "items": [
+            "Identify the current search window",
+            "Choose its middle value",
+            "Compare the middle with the target",
+            "Discard the half proven impossible"
+          ],
+          "explanation": "Choose a middle within the current window, compare it with the target, then narrow the window using sorted order."
+        }
+      ],
+      "presentation": {
+        "slides": [
+          {
+            "title": "Sorted order gives you evidence",
+            "body": "The list is [2, 4, 6, 8, 10]. Every value left of 6 is no larger than 6."
+          },
+          {
+            "title": "Compare before discarding",
+            "body": "The target is 8. The middle value is 6. Because 8 is larger, 2, 4, and 6 cannot be the target. Keep [8, 10]."
+          },
+          {
+            "title": "Keep the target possible",
+            "body": "Repeat with the smaller window. Its left middle is 8, so the target is found. The rule is to exclude only candidates the comparison proves impossible."
+          }
+        ],
+        "story": {
+          "version": 1,
+          "id": "sample-sorted-search-story",
+          "revision": 1,
+          "title": "Which half is still possible?",
+          "entry": "compare",
+          "scenes": [
+            {
+              "id": "compare",
+              "kind": "explain",
+              "title": "Compare the middle",
+              "durationMs": 12000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "Find 8 in the sorted list [2, 4, 6, 8, 10]. The middle value is 6.",
+                  "visual": {
+                    "kind": "steps",
+                    "items": [
+                      "2",
+                      "4",
+                      "6",
+                      "8",
+                      "10"
+                    ],
+                    "emphasis": 2
+                  }
+                },
+                {
+                  "atMs": 6000,
+                  "caption": "The target 8 is larger than the middle 6. Which values does sorted order prove are too small?",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "Target: 8",
+                      "Middle: 6",
+                      "8 is larger than 6"
+                    ],
+                    "emphasis": 2
+                  }
+                }
+              ],
+              "next": "choose-half"
+            },
+            {
+              "id": "choose-half",
+              "kind": "checkpoint",
+              "title": "Keep the possible candidates",
+              "prompt": "After comparing 6 with the target 8, which window should remain?",
+              "options": [
+                {
+                  "id": "keep-right",
+                  "label": "Keep [8, 10]",
+                  "feedback": "Yes. Values 2, 4, and 6 are too small, so only 8 and 10 remain possible.",
+                  "correct": true,
+                  "next": "finish"
+                },
+                {
+                  "id": "keep-left",
+                  "label": "Keep [2, 4]",
+                  "feedback": "That would discard the target 8. Keep the values larger than 6.",
+                  "correct": false,
+                  "next": "reframe"
+                }
+              ]
+            },
+            {
+              "id": "reframe",
+              "kind": "explain",
+              "title": "Notice what would be lost",
+              "durationMs": 10000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "The target is 8. Keeping [2, 4] would remove 8 from consideration. Since 8 is greater than 6, keep [8, 10].",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "Target: 8",
+                      "Discard 2, 4, and 6",
+                      "Keep 8 and 10"
+                    ],
+                    "emphasis": 2
+                  }
+                }
+              ],
+              "next": "finish"
+            },
+            {
+              "id": "finish",
+              "kind": "explain",
+              "title": "The smaller window",
+              "durationMs": 10000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "The window is now [8, 10]. Using the left middle for two candidates, compare 8 with the target 8: found.",
+                  "visual": {
+                    "kind": "steps",
+                    "items": [
+                      "8",
+                      "10"
+                    ],
+                    "emphasis": 0
+                  }
+                },
+                {
+                  "atMs": 5000,
+                  "caption": "Sorted order let the comparison exclude impossible candidates while retaining the target.",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "Discard only what the comparison proves impossible."
+                    ],
+                    "emphasis": 0
+                  }
+                }
+              ],
+              "next": null
+            }
+          ]
+        }
+      },
+      "course": {
+        "id": "search-foundations",
+        "title": "Search foundations",
+        "summary": "Use sorted order to keep the target possible and explain each search decision.",
+        "position": 1
+      }
+    }
+  ]
+}

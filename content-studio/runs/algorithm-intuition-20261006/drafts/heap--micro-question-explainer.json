@@ -1,0 +1,16 @@
+{
+  "id": "heap--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "objective": "Find the min-heap root, choose the next local sift-up comparison and evict the correct boundary when maintaining the largest k values.",
+  "sourceIds": [
+    "princeton-pq"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Heaps: keep the next winner at the top",
+    "question": "How does heaps: keep the next winner at the top turn a familiar idea into a useful algorithm?",
+    "explanation": "Imagine a little tournament. Each parent must have a score no bigger than its children, so the smallest score wins the top spot. When a new smaller score arrives at the bottom, it challenges its parent and climbs. You can see the next winner quickly without sorting every player into a single line.\nA min-heap is a complete binary tree stored in an array. Parent values are at most their children's values; sibling order is unrestricted. Sift-up compares a new item with its parent. To keep the largest k values, use a min-heap of k winners: its smallest winner is the admission boundary.",
+    "answer": "A heap makes one extreme easy to access. Keeping the largest k means protecting the winners with a minimum boundary at the root. The heap is partially ordered, not a sorted array or a binary search tree. The left child need not be smaller than the right. A top-k heap's root is the smallest of the retained winners, not the smallest value in the entire stream."
+  }
+}

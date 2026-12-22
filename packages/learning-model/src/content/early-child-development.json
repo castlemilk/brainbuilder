@@ -1,0 +1,724 @@
+{
+  "lessons": [
+    {
+      "id": "ecd-notice-the-whole-child",
+      "subject": "Child development",
+      "title": "More than a ball game",
+      "idea": "In this fictional play moment, rolling uses movement, watching the result involves thinking, asking communicates, and sharing a turn involves a relationship. These are connected ways of describing one experience. You do not need to turn each area into a separate drill. A single observation also cannot tell you a child’s overall developmental level.",
+      "example": "A child rolls a ball, watches where it goes and asks you for another turn. Is this only movement practice?",
+      "takeaway": "No. One ball game can involve movement, thinking, communication and social-emotional experience together. Describe what you see through several lenses, without treating a single moment as a developmental score.",
+      "games": [
+        {
+          "kind": "choice",
+          "prompt": "Guided practice: Rae fits two large blocks together, says “look”, then smiles when you join. Which account best fits this observation?",
+          "options": [
+            "It only involves hand movement",
+            "Several areas can be involved in the same moment",
+            "It proves Rae is ahead of other children"
+          ],
+          "answer": 1,
+          "explanation": "Moving the blocks, communicating “look” and sharing attention can involve different, connected areas. One observation neither isolates a single area nor establishes a rank or developmental assessment."
+        },
+        {
+          "kind": "match",
+          "prompt": "Connect each descriptive lens to its focus. These lenses may overlap in real play.",
+          "pairs": [
+            {
+              "term": "Movement lens",
+              "meaning": "How the body and hands are used"
+            },
+            {
+              "term": "Communication lens",
+              "meaning": "How a message is expressed or understood"
+            },
+            {
+              "term": "Thinking lens",
+              "meaning": "How attention or problem solving is involved"
+            }
+          ],
+          "explanation": "The terms describe what you are attending to, not mutually exclusive categories for a child. A movement can also communicate a request."
+        },
+        {
+          "kind": "order",
+          "prompt": "Build this evidence-based explanation: start with the observation, interpret it through several lenses, then state the limit of that interpretation.",
+          "items": [
+            "Rae fits blocks together and says “look” to a caregiver",
+            "The moment includes hand movement, communication and shared attention",
+            "This describes one moment; it does not establish Rae’s overall development"
+          ],
+          "explanation": "The observation is the evidence. The interpretation connects it to multiple areas; the final limit prevents that interpretation becoming a diagnosis or rank. This is a scaffold for reasoning, not a sequence of child milestones."
+        }
+      ],
+      "presentation": {
+        "explainer": {
+          "question": "A child rolls a ball, watches where it goes and asks you for another turn. Is this only movement practice?",
+          "explanation": "In this fictional play moment, rolling uses movement, watching the result involves thinking, asking communicates, and sharing a turn involves a relationship. These are connected ways of describing one experience. You do not need to turn each area into a separate drill. A single observation also cannot tell you a child’s overall developmental level.",
+          "answer": "No. One ball game can involve movement, thinking, communication and social-emotional experience together. Describe what you see through several lenses, without treating a single moment as a developmental score."
+        }
+      },
+      "course": {
+        "id": "early-child-development",
+        "title": "Small moments, growing minds",
+        "summary": "An introduction for parents and caregivers, birth to five: notice connected development, respond to cues, share books and play, support feelings, and seek help when concerned.",
+        "position": 1
+      }
+    },
+    {
+      "id": "ecd-return-a-childs-cue",
+      "subject": "Child development",
+      "title": "The bus at the window",
+      "idea": "A child can start an exchange with a point, a look or a sound. Joining that interest and leaving space makes it a two-way moment. Follow the next cue, including a signal to finish. In this example, Noor points to a bus and Ari chooses how to respond.",
+      "example": "How can Ari follow Noor’s interest at the window without deciding what Noor must do next?",
+      "takeaway": "Return the interest the child shows, then leave room for their contribution. A look, movement or sound can count as a turn. When the child signals a change or finish, let the exchange change or end. These adult choices leave space for connection; they do not guarantee a particular child response.",
+      "games": [
+        {
+          "kind": "choice",
+          "prompt": "Fictional case: Lea points at a bird and looks toward Sam. Which adult turn follows that interest and leaves room without requiring a spoken answer?",
+          "options": [
+            "Sam says “A bird!” and pauses for Lea’s turn.",
+            "Sam waits for Lea to repeat “bird” correctly before continuing.",
+            "Sam immediately starts naming several unrelated animals."
+          ],
+          "answer": 0,
+          "explanation": "“A bird!” acknowledges Lea’s focus, and the pause leaves room for a look, movement, sound or new cue. Requiring the word treats speech as the only acceptable contribution; Lea’s pointing and look already count as cues. Naming unrelated animals takes the adult away from the focus Lea supplied. No response from Lea is guaranteed."
+        },
+        {
+          "kind": "match",
+          "prompt": "Match each detail of a fictional bus exchange to the role it plays. These are descriptions of adult understanding, not a test of a child’s development.",
+          "pairs": [
+            {
+              "term": "The child points at the bus.",
+              "meaning": "An interest the adult can notice and follow."
+            },
+            {
+              "term": "The adult says “A bus!”",
+              "meaning": "An acknowledgement of the same focus."
+            },
+            {
+              "term": "The adult leaves space after speaking.",
+              "meaning": "Room for the child’s contribution without prescribing it."
+            },
+            {
+              "term": "The child signals they want to finish.",
+              "meaning": "A cue to respect an ending rather than insist on another turn."
+            }
+          ],
+          "explanation": "Noticing identifies the child’s focus; acknowledging returns it; leaving space keeps the next contribution open. A signal to finish is also meaningful. It is not an instruction to press for a spoken response, and none of these details establishes a developmental score."
+        },
+        {
+          "kind": "order",
+          "prompt": "Rebuild this specified fictional exchange: Amir first notices pointing, responds to that focus, then leaves space. After that, the child signals they want to finish and Amir lets it end. Order these recorded moments; this is not a required parenting protocol.",
+          "items": [
+            "Amir noticed the child pointing at a bus.",
+            "Amir acknowledged that focus: “A bus!”",
+            "Amir left room for the child’s next turn.",
+            "The child signalled that they wanted to finish.",
+            "Amir let the bus exchange end."
+          ],
+          "explanation": "The case supplies this chronology: cue, adult acknowledgement, open turn, new cue, adult ending. Responding before the recorded cue or ending before the recorded signal would change this fictional account. The useful principle is to follow the cue that is present; real exchanges need not follow this exact sequence or produce the same child response."
+        }
+      ],
+      "presentation": {
+        "explainer": {
+          "question": "How can Ari follow Noor’s interest at the window without deciding what Noor must do next?",
+          "explanation": "A child can start an exchange with a point, a look or a sound. Joining that interest and leaving space makes it a two-way moment. Follow the next cue, including a signal to finish. In this example, Noor points to a bus and Ari chooses how to respond.",
+          "answer": "Return the interest the child shows, then leave room for their contribution. A look, movement or sound can count as a turn. When the child signals a change or finish, let the exchange change or end. These adult choices leave space for connection; they do not guarantee a particular child response."
+        },
+        "story": {
+          "version": 1,
+          "id": "return-a-childs-cue-story",
+          "revision": 2,
+          "title": "The bus at the window",
+          "entry": "notice",
+          "scenes": [
+            {
+              "id": "notice",
+              "kind": "explain",
+              "title": "What has caught Noor’s attention?",
+              "durationMs": 1000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "In this fictional moment, Noor points at a bus outside and looks toward Ari. What could Ari do next?",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "Noor points at the bus.",
+                      "Noor looks toward Ari."
+                    ],
+                    "emphasis": 1
+                  }
+                }
+              ],
+              "next": "first-turn"
+            },
+            {
+              "id": "first-turn",
+              "kind": "checkpoint",
+              "title": "Choose Ari’s next turn",
+              "prompt": "Which response joins Noor’s interest and leaves room for a contribution?",
+              "options": [
+                {
+                  "id": "join",
+                  "label": "Ari says “A bus!” and leaves a turn open.",
+                  "correct": true,
+                  "feedback": "This acknowledges the focus Noor supplied. Leaving room allows a contribution without requiring Noor to repeat the word.",
+                  "next": "new-cue"
+                },
+                {
+                  "id": "require-word",
+                  "label": "Ari asks Noor to say “bus” correctly before continuing.",
+                  "correct": false,
+                  "feedback": "This makes a spoken performance the price of the next turn. The pointing and look already began an exchange; Ari can respond to those cues.",
+                  "next": "reframe"
+                },
+                {
+                  "id": "teach-more",
+                  "label": "Ari starts listing other vehicles to add more information.",
+                  "correct": false,
+                  "feedback": "Extra information may move away from the interest Noor just showed. For this goal, first acknowledge that focus and leave Noor some room.",
+                  "next": "reframe"
+                }
+              ]
+            },
+            {
+              "id": "reframe",
+              "kind": "explain",
+              "title": "Return the cue already offered",
+              "durationMs": 1000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "Ari can acknowledge the bus without demanding a word or taking over with a list. “A bus!” and space for another turn is one possible response.",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "Join the bus interest.",
+                      "Leave the next turn open."
+                    ],
+                    "emphasis": 1
+                  }
+                }
+              ],
+              "next": "new-cue"
+            },
+            {
+              "id": "new-cue",
+              "kind": "explain",
+              "title": "Now the cue changes",
+              "durationMs": 1000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "Later in this example, Noor turns away and signals that they want to finish. Ari has a new cue to respond to.",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "Noor signals: this moment is finished."
+                    ],
+                    "emphasis": 0
+                  }
+                }
+              ],
+              "next": "finish-choice"
+            },
+            {
+              "id": "finish-choice",
+              "kind": "checkpoint",
+              "title": "Respond to the new cue",
+              "prompt": "Noor has signalled they want to finish. What fits that cue?",
+              "options": [
+                {
+                  "id": "let-end",
+                  "label": "Ari lets the bus exchange end.",
+                  "correct": true,
+                  "feedback": "A cue to finish matters too. Ari does not need to obtain one more word or gesture to make the exchange count.",
+                  "next": "answer"
+                },
+                {
+                  "id": "one-more",
+                  "label": "Ari repeats the question until Noor gives one more response.",
+                  "correct": false,
+                  "feedback": "This prioritises completing Ari’s script over the cue Noor is giving now. Leaving room includes respecting a signal to end.",
+                  "next": "ending-reframe"
+                }
+              ]
+            },
+            {
+              "id": "ending-reframe",
+              "kind": "explain",
+              "title": "A break is a valid direction",
+              "durationMs": 1000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "For this case, Noor’s signal is to finish. Ari can stop asking for another turn and let the exchange end. An ordinary moment does not need a perfect ending or a particular child response.",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "Let the current cue guide the adult turn."
+                    ],
+                    "emphasis": 0
+                  }
+                }
+              ],
+              "next": "answer"
+            },
+            {
+              "id": "answer",
+              "kind": "explain",
+              "title": "What makes these turns responsive?",
+              "durationMs": 1000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "Return the interest the child shows, then leave room for their contribution. A look, movement or sound can count as a turn. When the child signals a change or finish, let the exchange change or end. These adult choices leave space for connection; they do not guarantee a particular child response.",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "Shared interest",
+                      "Room to contribute or finish"
+                    ],
+                    "emphasis": 1
+                  }
+                }
+              ],
+              "next": null
+            }
+          ]
+        }
+      },
+      "course": {
+        "id": "early-child-development",
+        "title": "Small moments, growing minds",
+        "summary": "An introduction for parents and caregivers, birth to five: notice connected development, respond to cues, share books and play, support feelings, and seek help when concerned.",
+        "position": 2
+      }
+    },
+    {
+      "id": "ecd-share-a-book",
+      "subject": "Child development",
+      "title": "The cat matters more than the next page",
+      "idea": "Maya is attending to the cat. Stay with that picture, offer a short comment and leave a turn. Sharing the book means responding to her interest as well as offering words; finishing the printed text need not be the goal. If Maya later signals that she wants to finish, follow that new cue.",
+      "example": "Maya points to the cat again. That is a reason to stay with the picture for now, rather than treating the printed page order as the goal. The caregiver says, “The cat is hiding.” This adds words to the picture Maya chose, without making her repeat a word to continue. The adult pauses instead of immediately asking another question. A look, point, sound or words could be a response; none is a required result. If Maya shows she wants to finish, the adult can close the book. A useful exchange does not depend on completing every page.",
+      "takeaway": "Stay with Maya’s cat picture, add a short related comment and leave room for her turn. Follow her next cue, including an end cue. She can contribute through a look, point, sound or words; the book does not need to be finished.",
+      "games": [
+        {
+          "kind": "choice",
+          "prompt": "Fictional scene: a child taps a moon picture, looks at you and says nothing. Which response follows that contribution without requiring a word?",
+          "options": [
+            "“Tell me moon before we go on.”",
+            "“A moon in the sky.” Then leave room for their turn.",
+            "Read the rest of the page before acknowledging the tap."
+          ],
+          "answer": 1,
+          "explanation": "Commenting on the moon follows the child’s focus without setting a spoken-answer condition. Requiring “moon” turns the exchange into a test; finishing the printed text first makes the page order more important than this cue. A look, gesture or sound can be a turn."
+        },
+        {
+          "kind": "match",
+          "prompt": "Match each fictional cue to the adult response that addresses its specific content. These are examples, not scripts every child must follow.",
+          "pairs": [
+            {
+              "term": "The child points to a pictured apple.",
+              "meaning": "Notice the apple and add a short comment about it."
+            },
+            {
+              "term": "The child says the pictured bus is like Grandma’s bus.",
+              "meaning": "Acknowledge that familiar connection and leave room to add more."
+            },
+            {
+              "term": "The child closes the book and says “All done.”",
+              "meaning": "Acknowledge the ending and put the book aside."
+            }
+          ],
+          "explanation": "Each response follows a different contribution: a pictured object, a connection the child made, or a clear end cue. No correct word or finished book is required. Other responsive wording can also fit these moments."
+        },
+        {
+          "kind": "order",
+          "prompt": "Rebuild this fictional exchange as narrated: the child points to a duck; the adult says “A duck in the water”; the child says “Quack”; the adult replies “Quack!” Order the stated events, not a rule for all reading.",
+          "items": [
+            "The child points to the duck.",
+            "The adult says, “A duck in the water.”",
+            "The child says, “Quack.”",
+            "The adult replies, “Quack!”"
+          ],
+          "explanation": "The order follows the supplied episode: point → adult comment → child sound → adult reply. The adult’s reply follows the child’s sound. This illustrates turns going both ways; it does not require another child to speak or reproduce this sequence."
+        }
+      ],
+      "presentation": {
+        "explainer": {
+          "question": "In this fictional scene, Maya keeps pointing to the cat picture while her caregiver is ready to turn the page. What could the caregiver do?",
+          "explanation": "Maya is attending to the cat. Stay with that picture, offer a short comment and leave a turn. Sharing the book means responding to her interest as well as offering words; finishing the printed text need not be the goal. If Maya later signals that she wants to finish, follow that new cue.",
+          "steps": [
+            {
+              "title": "Notice the shared focus",
+              "body": "Maya points to the cat again. That is a reason to stay with the picture for now, rather than treating the printed page order as the goal."
+            },
+            {
+              "title": "Offer a connected turn",
+              "body": "The caregiver says, “The cat is hiding.” This adds words to the picture Maya chose, without making her repeat a word to continue."
+            },
+            {
+              "title": "Leave room",
+              "body": "The adult pauses instead of immediately asking another question. A look, point, sound or words could be a response; none is a required result."
+            },
+            {
+              "title": "Keep the ending flexible",
+              "body": "If Maya shows she wants to finish, the adult can close the book. A useful exchange does not depend on completing every page."
+            }
+          ],
+          "answer": "Stay with Maya’s cat picture, add a short related comment and leave room for her turn. Follow her next cue, including an end cue. She can contribute through a look, point, sound or words; the book does not need to be finished."
+        }
+      },
+      "course": {
+        "id": "early-child-development",
+        "title": "Small moments, growing minds",
+        "summary": "An introduction for parents and caregivers, birth to five: notice connected development, respond to cues, share books and play, support feelings, and seek help when concerned.",
+        "position": 3
+      }
+    },
+    {
+      "id": "ecd-support-play",
+      "subject": "Child development",
+      "title": "Watch, hint, or do the whole thing?",
+      "idea": "Compare the adult actions against two criteria: does the response address the request, and does it leave the child an active search? A relevant clue addresses “Give me a hint” while leaving a place to investigate. Revealing the toy completes the search instead. Quietly watching can fit a child who is happily exploring without help, but the cue in this example is a request for assistance. If the child asks to finish or the activity is unsuitable, end or adapt it instead of insisting the child find the toy.",
+      "example": "In a safe hiding game, a child asks for a hint. How is offering a clue different from immediately revealing the hidden toy?",
+      "takeaway": "For a child asking for a hint, offer a relevant clue and leave the search available. Watch when help is not wanted, and adjust when more support or an ending is needed. The cue and safe activity determine the useful amount of help.",
+      "games": [
+        {
+          "kind": "choice",
+          "prompt": "Fictional safe play: a child asks for a hint to find a large soft toy hidden behind a blue cushion. They want to keep searching. Which response offers help while leaving a search?",
+          "options": [
+            "“Try looking near the blue cushion.” Then leave room.",
+            "Immediately lift out the toy and end the search.",
+            "Say they must find it without any help."
+          ],
+          "answer": 0,
+          "explanation": "A location clue addresses the request while leaving the child something to investigate. Revealing the toy completes this search for them; refusing all help ignores the stated cue. A hint creates an opportunity, not a promise that the child will find the toy."
+        },
+        {
+          "kind": "match",
+          "prompt": "Connect each explicit cue in safe play with the response that fits it. Wording can vary; match the amount of help.",
+          "pairs": [
+            {
+              "term": "“I want to try this myself,” while the child can continue safely.",
+              "meaning": "Leave room for the attempt and stay available."
+            },
+            {
+              "term": "“Please give me one hint; I still want to find it.”",
+              "meaning": "Offer a relevant clue that leaves something to investigate."
+            },
+            {
+              "term": "“I want to stop this game now.”",
+              "meaning": "Acknowledge the ending and let the activity finish."
+            }
+          ],
+          "explanation": "The cues distinguish room for an independent attempt, a specific request for help and a wish to stop. The useful support changes with the cue; making every child continue alone or receive the same help would miss that distinction."
+        },
+        {
+          "kind": "order",
+          "prompt": "Rebuild this fictional episode: an adult hides a toy; the child then asks for a hint; the adult points near the blue cushion; the child then looks there. Order the narrated events, not advice for all play.",
+          "items": [
+            "The adult hides the toy.",
+            "The child asks for a hint.",
+            "The adult points near the blue cushion.",
+            "The child looks near the cushion."
+          ],
+          "explanation": "The stated history fixes this order: hide → request → hint → next look. The adult’s clue follows a request, and the child retains the search action. Other play can unfold differently; this is guided reconstruction of one fictional episode, not a required response or guaranteed result."
+        }
+      ],
+      "presentation": {
+        "explainer": {
+          "question": "In a safe hiding game, a child asks for a hint. How is offering a clue different from immediately revealing the hidden toy?",
+          "explanation": "Compare the adult actions against two criteria: does the response address the request, and does it leave the child an active search? A relevant clue addresses “Give me a hint” while leaving a place to investigate. Revealing the toy completes the search instead. Quietly watching can fit a child who is happily exploring without help, but the cue in this example is a request for assistance. If the child asks to finish or the activity is unsuitable, end or adapt it instead of insisting the child find the toy.",
+          "answer": "For a child asking for a hint, offer a relevant clue and leave the search available. Watch when help is not wanted, and adjust when more support or an ending is needed. The cue and safe activity determine the useful amount of help."
+        },
+        "slides": [
+          {
+            "title": "What is the child asking for?",
+            "body": "Fictional setup: a safe hiding game uses an appropriate large soft toy. The child asks, “Give me a hint.” A clue responds to that request. Watching without a response leaves the request unanswered; revealing the toy gives the entire solution."
+          },
+          {
+            "title": "What remains for the child?",
+            "body": "A clue: there is still a place to investigate. Revealing the toy: that search is complete. Both are adult actions; the useful distinction is how much of this requested task remains with the child."
+          },
+          {
+            "title": "Let the cue set the help",
+            "body": "For a child asking for a hint, offer a relevant clue and leave the search available. Watch when help is not wanted, and adjust when more support or an ending is needed. The cue and safe activity determine the useful amount of help."
+          }
+        ]
+      },
+      "course": {
+        "id": "early-child-development",
+        "title": "Small moments, growing minds",
+        "summary": "An introduction for parents and caregivers, birth to five: notice connected development, respond to cues, share books and play, support feelings, and seek help when concerned.",
+        "position": 4
+      }
+    },
+    {
+      "id": "ecd-support-big-feelings",
+      "subject": "Child development",
+      "title": "The tower falls",
+      "idea": "Young children can need help managing strong feelings. In this fictional situation, keep people safe, stay nearby and use a few calm words: “That fell. You’re upset. I won’t let the block hit anyone.” Offer comfort in a way the child accepts. A longer conversation about rebuilding can wait until they are ready to engage. Acknowledging a feeling does not remove a safety boundary.",
+      "example": "A toddler’s tower falls. They cry and reach to throw a block. What can you do before explaining how to rebuild?",
+      "takeaway": "Offer calm support while keeping a safe boundary; save problem solving for when the child can engage. “You’re upset, and I won’t let the block hit anyone.” Comfort can be offered without forcing touch. The child may still be upset; there is no promised settling time.",
+      "games": [
+        {
+          "kind": "choice",
+          "prompt": "Guided practice: a toddler cries when drawing time ends and lifts a crayon towards another child. Which response addresses both the feeling and safety?",
+          "options": [
+            "Prevent the crayon from hurting anyone and calmly acknowledge the disappointment",
+            "Let them throw it because the disappointment is valid",
+            "Require them to name the feeling correctly before offering help"
+          ],
+          "answer": 0,
+          "explanation": "Keep the boundary and recognise the disappointment together. Allowing harm confuses accepting a feeling with allowing every action. Requiring the right word makes support conditional on a skill they may not manage while distressed."
+        },
+        {
+          "kind": "match",
+          "prompt": "Match each part of a caregiver response to its main job.",
+          "pairs": [
+            {
+              "term": "“You wanted more drawing time.”",
+              "meaning": "Recognise what is upsetting the child"
+            },
+            {
+              "term": "“I won’t let the crayon hit anyone.”",
+              "meaning": "Maintain a safety boundary"
+            },
+            {
+              "term": "Later: “Would you like to save this drawing?”",
+              "meaning": "Offer a next step when the child can participate"
+            }
+          ],
+          "explanation": "Recognition, safety and a later next step address different needs. The wording is an example, not a script every child must accept."
+        },
+        {
+          "kind": "order",
+          "prompt": "In this fictional case the safety risk comes first and the child later asks to draw again. Order support before the later teaching opportunity.",
+          "items": [
+            "Notice the lifted crayon and prevent it from hurting anyone",
+            "Stay nearby and acknowledge the disappointment while maintaining the limit",
+            "When the child later asks to draw again, discuss a next step"
+          ],
+          "explanation": "The stated risk requires immediate attention; calm support fits the ongoing distress. The supplied later cue creates the chance to discuss what follows. Safety and reassurance can overlap; this scenario’s order is not a timed or universal calming protocol."
+        }
+      ],
+      "presentation": {
+        "explainer": {
+          "question": "A toddler’s tower falls. They cry and reach to throw a block. What can you do before explaining how to rebuild?",
+          "explanation": "Young children can need help managing strong feelings. In this fictional situation, keep people safe, stay nearby and use a few calm words: “That fell. You’re upset. I won’t let the block hit anyone.” Offer comfort in a way the child accepts. A longer conversation about rebuilding can wait until they are ready to engage. Acknowledging a feeling does not remove a safety boundary.",
+          "answer": "Offer calm support while keeping a safe boundary; save problem solving for when the child can engage. “You’re upset, and I won’t let the block hit anyone.” Comfort can be offered without forcing touch. The child may still be upset; there is no promised settling time."
+        },
+        "story": {
+          "version": 1,
+          "id": "ecd-fallen-tower-story",
+          "revision": 1,
+          "title": "The tower falls",
+          "entry": "setup",
+          "scenes": [
+            {
+              "id": "setup",
+              "kind": "explain",
+              "title": "A difficult moment",
+              "durationMs": 12000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "Fictional scene: a toddler’s tower falls. They cry and reach to throw a block. Other people are close by. You can respond to the feeling and keep them safe.",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "The tower fell",
+                      "The child is upset",
+                      "A block could hurt someone"
+                    ],
+                    "emphasis": 0
+                  }
+                }
+              ],
+              "next": "decision"
+            },
+            {
+              "id": "decision",
+              "kind": "checkpoint",
+              "title": "Choose your next response",
+              "prompt": "Which response fits the child’s distress and the safety concern?",
+              "options": [
+                {
+                  "id": "support",
+                  "label": "Move loose blocks away, stay nearby and acknowledge the frustration",
+                  "feedback": "This addresses both needs: preventing harm and offering support. Use brief calm words and offer comfort without forcing touch. The child may still need time and help.",
+                  "correct": true,
+                  "next": "ready"
+                },
+                {
+                  "id": "explain",
+                  "label": "Ask them to explain why the tower fell before offering comfort",
+                  "feedback": "That asks an overwhelmed toddler to do the problem solving first. Keep people safe and offer support now; discussion can wait until they can participate.",
+                  "correct": false,
+                  "next": "repair"
+                },
+                {
+                  "id": "allow",
+                  "label": "Let them throw the block so the feeling is fully expressed",
+                  "feedback": "Accepting a feeling does not mean allowing harm. Keep the safety boundary while recognising that the child is upset.",
+                  "correct": false,
+                  "next": "repair"
+                }
+              ]
+            },
+            {
+              "id": "repair",
+              "kind": "explain",
+              "title": "Feeling and action are different",
+              "durationMs": 12000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "You can say “That was frustrating” while moving loose blocks away. Offer nearby support. Requiring a perfect explanation or allowing harm does not help with this moment’s two needs.",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "Acknowledge frustration",
+                      "Prevent harm",
+                      "Offer calm support"
+                    ],
+                    "emphasis": 0
+                  }
+                }
+              ],
+              "next": "ready"
+            },
+            {
+              "id": "ready",
+              "kind": "explain",
+              "title": "A possible later moment",
+              "durationMs": 12000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "For this example, assume the child later asks to build again. Now you can offer a small choice. This later response is part of the fictional case, not a guaranteed effect. If they remain overwhelmed, continue support.",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "Read the child’s current cues",
+                      "Offer a choice when they can participate"
+                    ],
+                    "emphasis": 0
+                  }
+                }
+              ],
+              "next": "answer"
+            },
+            {
+              "id": "answer",
+              "kind": "explain",
+              "title": "Support first; teaching follows readiness",
+              "durationMs": 12000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "Offer calm support while keeping a safe boundary; save problem solving for when the child can engage. “You’re upset, and I won’t let the block hit anyone.” Comfort can be offered without forcing touch. The child may still be upset; there is no promised settling time.",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "A feeling can be accepted",
+                      "A safety limit can remain",
+                      "No fixed time to calm"
+                    ],
+                    "emphasis": 0
+                  }
+                }
+              ],
+              "next": null
+            }
+          ]
+        }
+      },
+      "course": {
+        "id": "early-child-development",
+        "title": "Small moments, growing minds",
+        "summary": "An introduction for parents and caregivers, birth to five: notice connected development, respond to cues, share books and play, support feelings, and seek help when concerned.",
+        "position": 5
+      }
+    },
+    {
+      "id": "ecd-notice-and-seek-support",
+      "subject": "Child development",
+      "title": "Notes or formal screening?",
+      "idea": "Mara is worried about a change in their child. Compare the same three features. Purpose: everyday observation notices what a child does and changes over time; formal screening considers whether further evaluation is needed. Method: families and other caregivers observe ordinary life; formal screening uses research-based tools with trained professionals. What the information means: notes and milestone checklists can describe a concern but do not replace validated screening tools or establish a diagnosis. A screening process can help consider further evaluation. Both concern development, but they are not interchangeable. Mara can raise the concern with a GP or child-health professional now and ask about screening. A lost skill is also a reason for a timely conversation; neither situation requires first collecting more observations.",
+      "example": "In this fictional case, Mara has everyday notes and a milestone checklist. Are those formal screening, and should a concern wait?",
+      "takeaway": "Mara’s notes and milestone checklist are not formal screening. Observations describe everyday changes; formal screening uses research-based tools with trained professionals to consider further evaluation. Mara can contact a GP or child-health professional now and ask about screening. A concern or lost skill should not wait for more notes or a completed checklist.",
+      "games": [
+        {
+          "kind": "choice",
+          "prompt": "Fictional case: Tali’s child has lost a familiar skill. Tali is concerned but has no completed checklist. What next step fits?",
+          "options": [
+            "Wait until there are more observations before contacting a professional.",
+            "Use a milestone checklist to establish what condition caused the change.",
+            "Contact a GP or child-health professional now and ask about screening."
+          ],
+          "answer": 2,
+          "explanation": "Contact a professional now. A concern or loss of a previously acquired skill is a reason for a timely conversation. More observations and a completed checklist are not prerequisites. A milestone checklist cannot establish the cause or replace validated screening."
+        },
+        {
+          "kind": "match",
+          "prompt": "Match each description to its role. These are different kinds of information or action.",
+          "pairs": [
+            {
+              "term": "A caregiver notices a familiar gesture has stopped.",
+              "meaning": "Everyday observation: describing a change."
+            },
+            {
+              "term": "A trained professional uses a research-based tool to consider further evaluation.",
+              "meaning": "Formal developmental screening."
+            },
+            {
+              "term": "A caregiver contacts a GP about a concern and asks about screening.",
+              "meaning": "Seeking a professional conversation."
+            }
+          ],
+          "explanation": "Observation describes everyday changes. Formal screening uses a research-based tool with a trained professional to consider further evaluation. Contacting a professional begins a conversation about a concern; it does not require a completed checklist or more observations first."
+        },
+        {
+          "kind": "order",
+          "prompt": "Reconstruct this fictional call opening in the specified order: reason for calling → concrete change → request for help. This is message-writing practice, not a clinical protocol; no notes or checklist must be completed before calling.",
+          "items": [
+            "“I’m calling because I’m concerned about my child’s development.”",
+            "“My child used to wave goodbye and has stopped.”",
+            "“Can we discuss this change and whether screening is needed?”"
+          ],
+          "explanation": "The required order follows the stated message structure: concern, observed change, request. It gives the professional a concrete example and a clear request. Real conversations can begin in different ways; this sequence is not a requirement for seeking support, and there is no need to collect more observations before making contact."
+        }
+      ],
+      "presentation": {
+        "explainer": {
+          "question": "In this fictional case, Mara has everyday notes and a milestone checklist. Are those formal screening, and should a concern wait?",
+          "explanation": "Mara is worried about a change in their child. Compare the same three features. Purpose: everyday observation notices what a child does and changes over time; formal screening considers whether further evaluation is needed. Method: families and other caregivers observe ordinary life; formal screening uses research-based tools with trained professionals. What the information means: notes and milestone checklists can describe a concern but do not replace validated screening tools or establish a diagnosis. A screening process can help consider further evaluation. Both concern development, but they are not interchangeable. Mara can raise the concern with a GP or child-health professional now and ask about screening. A lost skill is also a reason for a timely conversation; neither situation requires first collecting more observations.",
+          "answer": "Mara’s notes and milestone checklist are not formal screening. Observations describe everyday changes; formal screening uses research-based tools with trained professionals to consider further evaluation. Mara can contact a GP or child-health professional now and ask about screening. A concern or lost skill should not wait for more notes or a completed checklist."
+        },
+        "slides": [
+          {
+            "title": "Compare their purpose",
+            "body": "Everyday observations: notice what a child does and changes over time.\n\nFormal screening: consider whether further evaluation is needed.\n\nBoth concern development; they answer different questions."
+          },
+          {
+            "title": "Compare how they work",
+            "body": "Everyday observations: families and other caregivers notice ordinary moments. Notes or milestone checklists do not replace a validated screening tool.\n\nFormal screening: a trained professional uses a research-based tool."
+          },
+          {
+            "title": "Apply the distinction to Mara",
+            "body": "Mara’s notes and milestone checklist are not formal screening. Observations describe everyday changes; formal screening uses research-based tools with trained professionals to consider further evaluation. Mara can contact a GP or child-health professional now and ask about screening. A concern or lost skill should not wait for more notes or a completed checklist."
+          }
+        ]
+      },
+      "course": {
+        "id": "early-child-development",
+        "title": "Small moments, growing minds",
+        "summary": "An introduction for parents and caregivers, birth to five: notice connected development, respond to cues, share books and play, support feelings, and seek help when concerned.",
+        "position": 6
+      }
+    }
+  ]
+}

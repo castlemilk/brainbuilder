@@ -1,236 +1,249 @@
 ---
 name: Brainbuilder
-description: A warm, tactile learning instrument for focused practice in short sessions.
+description: A focused learning workspace in paper, sage and teal.
 colors:
-  paper: "oklch(96% 0.023 86)"
-  paper-deep: "oklch(91% 0.035 80)"
-  surface: "oklch(98% 0.018 85)"
-  surface-strong: "oklch(99% 0.014 85)"
-  ink: "oklch(22% 0.035 62)"
-  muted: "oklch(43% 0.035 68)"
-  line: "oklch(72% 0.035 78)"
-  ember: "oklch(64% 0.19 38)"
-  teal: "oklch(62% 0.13 178)"
-  violet: "oklch(58% 0.2 292)"
-  ring: "oklch(60% 0.17 38)"
-  white: "#ffffff"
+  canvas: "#F6F1E7"
+  surface: "#FFFCF7"
+  ink: "#252820"
+  muted: "#5B625B"
+  divider: "#D9D7CA"
+  boundary: "#768073"
+  selection: "#E5EEE7"
+  action: "#006B63"
+  on-action: "#FFFCF7"
+  danger: "#8C2F1D"
+  danger-surface: "#FAE3DB"
+  success: "#174B45"
+  success-surface: "#E5EEE7"
+  dark-canvas: "#151C19"
+  dark-surface: "#1D2823"
+  dark-ink: "#EDF0E7"
+  dark-muted: "#C8D1C5"
+  dark-divider: "#405247"
+  dark-boundary: "#819181"
+  dark-selection: "#23483F"
+  dark-action: "#8BD4C4"
+  dark-on-action: "#102D27"
+  dark-danger: "#FFD4C8"
+  dark-danger-surface: "#512B25"
+  dark-success: "#C8F1E6"
+  dark-success-surface: "#23483F"
 typography:
   display:
-    fontFamily: "Fraunces, Outfit, serif"
-    fontSize: "clamp(2.25rem, 5vw, 3.75rem)"
-    fontWeight: 700
-    lineHeight: 0.95
-    letterSpacing: "normal"
-  headline:
-    fontFamily: "Fraunces, Outfit, serif"
-    fontSize: "1.875rem"
-    fontWeight: 700
-    lineHeight: 1
-  title:
-    fontFamily: "Fraunces, Outfit, serif"
-    fontSize: "1.5rem"
-    fontWeight: 700
-    lineHeight: 1.1
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "34px"
+    fontWeight: 600
+    lineHeight: "43px"
+  heading:
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "24px"
+    fontWeight: 600
+    lineHeight: "32px"
+  row:
+    fontFamily: "Outfit, sans-serif"
+    fontSize: "20px"
+    fontWeight: 600
+    lineHeight: "28px"
   body:
-    fontFamily: "Outfit, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1rem"
+    fontFamily: "Outfit, sans-serif"
+    fontSize: "17px"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: "27px"
   label:
-    fontFamily: "Outfit, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "normal"
+    fontFamily: "Outfit, sans-serif"
+    fontSize: "17px"
+    fontWeight: 600
+    lineHeight: "26px"
+  caption:
+    fontFamily: "Outfit, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: "24px"
 rounded:
-  sm: "10px"
-  md: "16px"
-  lg: "20px"
-  xl: "22px"
-  2xl: "24px"
-  card: "26px"
-  hero: "28px"
-  pill: "999px"
+  small: "4px"
+  inner: "9px"
+  control: "12px"
+  panel: "16px"
 spacing:
+  xs: "4px"
   sm: "8px"
   md: "12px"
   lg: "16px"
-  xl: "20px"
-  2xl: "24px"
+  xl: "24px"
+  section: "32px"
+  page: "48px"
 components:
   button-primary:
-    backgroundColor: "{colors.teal}"
-    textColor: "{colors.white}"
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.on-action}"
     typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "12px 20px"
-    height: "48px"
+    rounded: "{rounded.control}"
+    padding: "14px 20px"
   button-secondary:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.action}"
     typography: "{typography.label}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.control}"
     padding: "10px 16px"
-    height: "44px"
-  card:
-    backgroundColor: "{colors.paper}"
+  button-quiet:
+    textColor: "{colors.action}"
+    rounded: "{rounded.control}"
+    padding: "10px 0"
+  field:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.card}"
-    padding: "16px"
-  input:
-    backgroundColor: "{colors.white}"
+    typography: "{typography.body}"
+    rounded: "{rounded.control}"
+    padding: "12px"
+  session-panel:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    padding: "12px 16px"
-    height: "48px"
-  chip:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "6px 12px"
-  nav-active:
-    backgroundColor: "{colors.teal}"
-    textColor: "{colors.white}"
-    typography: "{typography.label}"
-    rounded: "{rounded.md}"
-    padding: "8px 12px"
-  progress-track:
-    backgroundColor: "{colors.line}"
-    rounded: "{rounded.pill}"
-    height: "10px"
+    rounded: "{rounded.panel}"
+    padding: "24px"
 ---
 
 # Design System: Brainbuilder
 
 ## Overview
 
-**Creative North Star: "The Learning Sketchbook"**
+**Creative North Star: "The focused learning workspace"**
 
-Brainbuilder is a warm, active learning instrument. It combines paper-like surfaces, dark ink outlines, vivid annotation colors, and strong display typography so serious study feels approachable without becoming childish or static. The interface should feel ready to mark up, press, test, and revisit rather than passively browse.
+Brainbuilder keeps the learning material and the next useful action visible. Its warm paper and sage fields, teal actions, serif headings and flat divided collections give serious learning an approachable daily rhythm. Use one bounded surface for a focused task and let collections remain rows.
 
-The system is compact and tactile for short sessions, but it has enough structure for deep guided paths. Web uses a sketchbook canvas with a three-column desktop shell and a single-column mobile flow; native mobile carries the same visual language into thumb-friendly cards and a fixed bottom tab bar. Controls are crisp, high-contrast, and visibly interactive. The product should feel like an active learning instrument, not a marketing page.
+This records the shipped shared system for web and native. `packages/design-system/src/tokens.json` is the implementation authority; this frontmatter is its portable reference. `npm run design:tokens` generates web CSS, while TypeScript exports the same values to native. The component workshops render production primitives. The app remains in incremental migration; older teaching/game layouts and the inherited custom native navigation are not new system rules.
 
 **Key Characteristics:**
-- Warm paper and quiet tonal surfaces.
-- Dark ink outlines with restrained teal, ember, and violet annotations.
-- Fraunces display type paired with practical Outfit body type.
-- Rounded, pressable surfaces with clear state changes.
-- Quick feedback motion that yields to reduced-motion preferences.
+
+- Content and the next decision lead.
+- Semantic colors work in both appearances.
+- Controls wrap and grow with text.
+- Real state, recovery and learning records determine copy.
+
+The system replaces the prior append record with the user's authorized global reconciliation. Immutable prior documents and their SHA-256 provenance are in [history](docs/design-system/README.md#history). Practical imports, contribution rules, adoption and source snapshots are in the [system guide](docs/design-system/README.md).
 
 ## Colors
 
-The palette is a warm paper field marked by dark ink, with three functional accent colors that separate progress, action, and focus without turning the interface into a rainbow.
+Paper and sage support reading; teal marks interaction. The frontmatter includes light roles and their `dark-` counterparts; generated CSS and native appearance selection choose the matching set together.
 
 ### Primary
-- **Signal Teal** (`{colors.teal}`): Primary actions, active navigation, progress fills, successful sync, and learning states that indicate forward movement.
-- **Margin Ember** (`{colors.ember}`): Immediate action, attention, next-bite content, offline/error status, and energetic prompts.
-- **Focus Violet** (`{colors.violet}`): Objectives, practice, completion, selected learning concepts, and reflective feedback.
+
+- **Action teal / on-action:** primary actions, links, selected routes, focus and caret. Always pair action backgrounds with on-action content.
+- **Sage selection:** selected choices and restrained inset navigation ground; preserve the explicit selected state.
+
+### Secondary
+
+- **Danger / danger-surface:** failure notices, invalid boundaries and validation summaries.
+- **Success / success-surface:** recovered and status notices. An error announcement must also visibly use the danger pair.
 
 ### Neutral
-- **Warm Paper** (`{colors.paper}`): The main page canvas and default card surface.
-- **Paper Deep** (`{colors.paper-deep}`): Visual boards and recessed learning surfaces that need separation from the page.
-- **Quiet Surface** (`{colors.surface}`): Soft panels, lesson containers, and low-contrast secondary surfaces.
-- **Strong Surface** (`{colors.surface-strong}`): Bright card interiors and content blocks that need a clean reading field.
-- **Ink** (`{colors.ink}`): Primary text, structural borders, diagrams, and the visual anchor of the system.
-- **Muted Ink** (`{colors.muted}`): Supporting copy, captions, metadata, and lower-emphasis status text.
-- **Warm Line** (`{colors.line}`): Dividers, progress tracks, quiet borders, and unselected states.
-- **Focus Ring** (`{colors.ring}`): The consistent visible keyboard and focus-within indicator.
-- **White** (`{colors.white}`): High-contrast text on accent fills and bright input interiors.
 
-**The Rarity of Ink Rule.** Use ink for structure and legibility, not as a decorative fill. Accent colors should identify meaning or state, not merely add variety.
+- **Canvas / surface:** page ground and focused task/input ground.
+- **Ink / muted:** primary content and supporting copy; muted is still readable text.
+- **Divider / boundary:** content separation versus an identifiable interactive edge. Use boundary for inputs and outlined choices.
+
+**The Meaning Before Color Rule.** Use semantic roles, including paired danger and success surfaces; do not infer meaning from a green or red literal. A content divider is not an interactive boundary.
 
 ## Typography
 
-**Display Font:** Fraunces (with Outfit and serif fallbacks)
-**Body Font:** Outfit (with ui-sans-serif and system-ui fallbacks)
-**Label/Mono Font:** Outfit for labels; ui-monospace, SFMono-Regular, Menlo, Consolas for code surfaces.
+**Display Font:** self-hosted Fraunces with Georgia/serif fallback on web; native uses the existing Fraunces font-loading chain.
+**Body Font:** self-hosted Outfit on web; platform body text on native.
 
-**Character:** Fraunces gives headings a curious, editorial study-note character while Outfit keeps controls, body copy, and metadata direct and highly readable. Display type is bold and compact; body type is open enough for focused reading on small screens.
+The serif marks page and section hierarchy. Body, row titles, labels and supporting text remain straightforward and readable. The frontmatter records the shared base ramp: display, heading, row, body, label and caption. Web prose is limited to 65ch. Do not copy the workshop's larger specimen title into product screens.
 
-### Hierarchy
-- **Display** (700, 2.25rem to 3.75rem, 0.95 line-height): Page titles, course titles, and the main learning invitation.
-- **Headline** (700, 1.875rem, 1 line-height): Card and section headings that establish the next learning action.
-- **Title** (700, 1.5rem, 1.1 line-height): Supporting panels, lesson blocks, and compact content titles.
-- **Body** (400, 1rem, 1.5 line-height): Explanations, prompts, and learning content. Keep reading measure around 58 to 68ch when the layout permits.
-- **Label** (700, 0.875rem, 1.25 line-height, normal tracking): Buttons, eyebrows, status labels, metadata, and compact navigation. Uppercase is reserved for short eyebrows and category labels.
+Native page titles fit the platform at 32/40; their base becomes 22/30 at fontScale ≥1.3, while section headings become 20/28. These bases still receive full system scaling. `LearningText` refreshes text measurement at live font-size changes without remounting the state owner. Controlled SearchField/TextField inputs are keyed at the input boundary for remeasurement; query and validation stay with the stable consumer. Never add `maxFontSizeMultiplier` or disable scaling to repair layout.
 
-**The Two-Voice Rule.** Let Fraunces announce the learning idea; let Outfit carry the action and explanation. Do not use display type for long-form body copy or dense controls.
+**The Text Has Room Rule.** Keep native text scaling uncapped. Grow and wrap controls rather than clipping labels or remounting learning-state owners.
 
 ## Layout
 
-The spatial model is a compact learning workspace rather than a landing-page hero. The main content is capped at 1240px and organized with a 5px gap rhythm in the web application, expanding into a 160px navigation rail, flexible content column, and 220px utility rail at the 1040px desktop breakpoint. Cards commonly use 16px to 24px internal padding and 12px to 20px gaps.
+Use the shared spacing ramp. Place compact spacing within a control, a full row interval between collection items, and section spacing before a new heading. Shared layout tokens provide a 760-unit reading width, 1080-unit workspace and 520-unit field width; current web utility pages retain a 900px maximum and 65ch prose. These are maxima, not a reason to stretch content.
 
-Below 1040px, web collapses to a single-column flow with a bottom navigation treatment. At 767px and below, lesson guides and flow steps become horizontal, scroll-snap rows; preview copy is clamped so the next action remains visible. Native mobile uses 16px page padding, 16px vertical rhythm, safe-area insets, and a fixed bottom tab bar with generous touch targets. The default button minimum is 44px, with primary actions commonly reaching 48px or 50px.
-
-**The Short-Session Rule.** Preserve the next useful action in the first viewport. On narrow screens, reduce preview density and convert secondary collections to horizontal rails rather than shrinking controls below comfortable touch size.
+Quiet and standard targets have a 48-unit minimum; primary targets have a 52-unit minimum. Use minimum height, never a fixed height that clips wrapping text. Native dimensions are density-independent units. Choices wrap. Web utility headings reduce at 639px, route pairs stack at 380px, and narrow primary actions fill available width. Native paired routes stack at larger system text. The workshop's 900px navigation breakpoint belongs to the reference layout.
 
 ## Elevation & Depth
 
-Depth is tonal with ink lift. Warm paper establishes the canvas, white and near-white surfaces create reading layers, and dark outlines make cards and learning boards feel physical. Shadows are restrained and offset enough to suggest a sketchbook stack, not a floating dashboard. Borders carry more structural weight than shadows; use lift to clarify cards, boards, and state changes.
+The shared system uses flat tonal layers and fine dividers; it introduces no shadow token. A focused session surface may have a fine divider edge. Supporting controls communicate interaction through semantic color, explicit selection, pressed feedback and visible focus.
 
-### Shadow Vocabulary
-- **Sketch card lift** (`0 18px 40px oklch(24% 0.04 64 / 0.12)`): Default web elevation for primary cards and workspace panels.
-- **Learning board lift** (`5px 6px 0 oklch(var(--ink) / 0.1)`): Compact offset lift for interactive visual boards and lesson flow surfaces.
-- **Soft panel edge** (`0 1px 0 oklch(var(--ink) / 0.08)`): Barely-there separation for guide cards and repeated content blocks.
-- **Native card lift** (`shadowOpacity: 0.1-0.12`, `shadowRadius: 14-16`): Mobile equivalent of the sketchbook stack where platform shadow APIs replace CSS shadows.
+The Elements workshop makes one local material exception: eight numbered teaching tiles use soft depth to distinguish the learning object from its flat controls. Web uses `0 3px 6px rgb(0 0 0 / .12)`; native uses black, vertical offset 3, opacity .12, radius 4 and Android elevation 2. This is a prototype-specific teaching treatment, not a global elevation token or a panel recipe.
 
-**The Tonal-First Rule.** Establish depth with paper, surface, and line tokens before adding a shadow. A shadow should clarify a surface or interaction, never compensate for weak grouping.
+**The Flat Collections Rule.** Separate repeated content with dividers. Reserve a bounded panel for a focused task; do not nest panel stacks or add hard offset shadows.
 
 ## Shapes
 
-The form language is rounded, outlined, and pressable. Large workspace cards use 24px to 28px corners; regular cards and lesson panels use 20px to 24px; inputs and compact controls use 16px to 20px. Pills are reserved for actions, chips, progress, and status. Structural borders are usually 2px ink or accent; quiet supporting borders are 1px to 1.5px line.
-
-Circular markers, progress tracks, and icon actions use fully rounded geometry. Learning diagrams use the same outlined vocabulary as the surrounding cards so visualizations feel native to the system rather than embedded widgets.
+Use small corners for details, inset corners for tab faces, control corners for inputs/actions and panel corners for a focused task. Their exact values live in the frontmatter. Outlined controls use the shared one-unit boundary. Avoid turning every row into a rounded container. Existing teaching geometry remains local to its lesson rather than becoming a new primitive.
 
 ## Components
 
-### Buttons
-- **Character:** Tactile and confident, with a clear press target and unmistakable state.
-- **Primary:** Teal fill, white text, 2px ink border, pill shape, and 48px minimum height with compact horizontal padding.
-- **Secondary / Ghost:** Paper fill with ink border and ink text; hover may tint toward the relevant accent without changing the control's shape.
-- **Hover / Focus:** Hover shifts background toward the semantic accent or lifts the control slightly. Focus uses a 3px ring with 3px offset. Active states use a small downward press or scale response.
-- **Disabled:** Preserve the geometry and label while reducing opacity to 50%; do not hide disabled actions that explain the next step.
+### Actions and navigation
 
-### Chips
-- **Style:** Paper or near-white fill, pill geometry, and a quiet line or ink border. Use accent text/background tint for selected, objective, outcome, and status variants.
-- **State:** Selected chips use teal, ember, or violet according to meaning and switch to white text when the accent becomes a solid fill.
+`Button` has primary, secondary and quiet variants. Primary is filled action/on-action; secondary uses a surface and boundary; quiet is an underlined action on web. Busy preserves its label, blocks repeat activation and exposes busy state; disabled remains named. Native uses Pressable and growing LearningText.
 
-### Cards / Containers
-- **Corner Style:** 24px to 28px for primary panels; 16px to 22px for nested blocks.
-- **Background:** Paper for default content, surface or strong surface for nested reading areas, paper-deep for visual boards.
-- **Shadow Strategy:** Use sketch card lift on primary web panels and restrained platform shadows on native cards; quiet blocks may use border-only separation.
-- **Border:** 2px ink for structural cards; 2px semantic accent for highlighted sections; 1px to 1.5px line for repeated supporting items.
-- **Internal Padding:** 16px by default, 20px to 24px for desktop panels, and 12px to 14px for dense mobile lesson blocks.
+Web `ActionLink` retains a real href, modified clicks and new-tab behavior. Use it for destinations and Button for commands. Route tabs are links with `aria-current`; ChoiceGroup is a selected value rather than route navigation. The inherited six-destination native shell is remaining platform migration work, not a model for new navigation.
 
-### Inputs / Fields
-- **Style:** Bright paper/white interior, 2px ink border, 16px to 20px radius, bold readable text, and at least 48px height.
-- **Focus:** A 3px ring with 3px offset; search fields also use a focus-within ring around the complete field.
-- **Error / Disabled:** Keep error and offline states visible in the layout; disabled fields retain their border and geometry while reducing contrast.
+### Choices and fields
 
-### Navigation
-- **Desktop:** A sticky, outlined left rail with the Brainbuilder wordmark in display type and compact stacked links. Active links use a teal fill and white text; inactive links remain ink or muted with a light accent hover tint.
-- **Mobile:** A fixed, safe-area-aware bottom tab bar uses five evenly distributed touch targets. The active tab is a teal rounded surface; inactive tabs use muted icons and labels.
-- **Utility:** Streak, sync, and progress indicators are compact pills or soft panels adjacent to the primary workspace, never competing with the current learning action.
+ChoiceGroup wraps without shrinking text and exposes pressed/selected state. Web Arrow keys, Home and End move focus and selection together, skipping disabled choices; native choices are named buttons with selected states.
 
-### Learning Visuals
-Interactive diagrams, simulations, code traces, and sorting/tree surfaces use paper-deep or white framed boards with ink outlines and semantic accent states. Animation communicates entry, search, progression, or completion; the visual must remain understandable when motion is reduced.
+SearchField and TextField keep visible labels and associated description/error. The consumer owns values, validation, fetching and submission. Search clear restores input focus. Web SearchField supports controlled or uncontrolled queries and optional explicit submission without owning a form. Native inputs stay controlled across measurement changes; TextField `invalid` can mark a field for a caller-owned summary, while `error` also renders its message.
+
+### Study selections and supporting hints
+
+`TaskCheck` is a checkbox selection, not evidence of learning or completion. Keep its label readable and its optional detail visible; never strike through the selected label. A 24-unit, small-corner check sits beside a flat divided row with a 48-unit minimum target. It supports controlled `checked` or local `defaultChecked` state and reports `onCheckedChange`; the owner decides what selection means and whether to persist it.
+
+`HintDisclosure` keeps read-only reasoning beside the concept in flat divided rows, with 52-unit minimum triggers. Stable item ids identify title/content pairs. It supports single or multiple open items, controlled `openIds` or local `defaultOpen`, and `onOpenChange`. `collapsible={false}` prevents closing the current item in single mode; it does not require an initially open item. Web provides button/region relationships and hides closed panels from interaction; native exposes expanded buttons and hides closed content from accessibility.
+
+Both controls are exported from each platform's `design/components.tsx`. They are currently adopted only by the Elements workshop. [API and usage](docs/design-system/elements.md) records the platform differences; this addition does not migrate existing learner flows.
+
+### Answers and lesson position
+
+`AnswerGroup` presents one controlled answer: a named fieldset of real radio inputs on web and a named radio group with checked/disabled radio choices on native. Bounded, growing choice rows use surface/boundary at rest and selection/action when chosen; web retains a visible whole-row focus outline. The owner supplies `value` and `onChange` and owns assessment. `hideLabel` removes the repeated visible group heading while retaining its accessible name. Web supports `describedBy`; native option descriptions use `accessibilityHint`, with no web id-association API. Both platforms export the components from `design/components.tsx`.
+
+`LessonPosition` exposes a named determinate position on both platforms: HTML progress with an ordered current-step list on web, and a native progressbar with named current-step text. Its zero-based `current` becomes a one-based displayed position; it never means completion or mastery. `compact` keeps the current name and position without listing every step. Real web courses use course location; native lessons use material location. Empty steps render nothing.
+
+`CourseCheck` on each platform keeps selection as a local draft. Only explicit **Check answer** calls the existing course scorer; a changed selection hides stale feedback until checked. Assessment results, rewards and the all-checks completion gate stay with their existing owners. Native preserves the assessed-feedback announcement. DP workshops already submit explicitly and now share AnswerGroup; their saved state is unchanged. The [course adoption guide](docs/design-system/course-adoption-v1/README.md) records the integrated scope beyond the illustrative [reference library](docs/design-system/reference-v1/README.md).
+
+Course outlines use flat whole-row lesson destinations, an explicit next lesson and the shared connected-study artwork. Web lesson/DP chrome scopes legacy color expressions to semantic roles without changing global tokens. Authored DP tables retain values, scrolling and written cell roles: current cells pair action/on-action; dependencies pair selection/ink. Teaching renderers and global navigation retain their existing owners.
+
+### Teaching-object prototype
+
+`SearchWindowStudy` is a controlled workshop prototype, exported from each platform's `ElementsWorkshop.tsx`, rather than a general lesson renderer. The owner retains its index across surrounding appearance, text and section changes. Four states keep the same eight sorted values in order, compare 8, 12 and 14, then report target 14 at index 6 after three comparisons. Back/Next/reset are real local actions and write no learning records. Narrow and larger-text layouts wrap the array while preserving its reading order.
+
+### Content and states
+
+PageHeader/Section preserve heading hierarchy; LearningRow and shared page patterns use divided content, route links and local-data notes. Native `learningStyles` gives content owners equivalent rhythm. ScreenState/NativeScreenState cover loading, empty and error with real recovery; accessibility-hidden skeletons do not invent totals. StateNotice/NativeStateNotice pair danger colors for failure and success colors for recovery while retaining alert/status announcements and real actions.
+
+**The State Tells the Truth Rule.** Explain what was saved, what is unavailable and the real recovery action. Do not turn example data into learner progress or marketing proof.
+
+### Focus, motion and imagery
+
+Web focus is an explicit three-unit action outline with separation from the control (normally four units; existing recovery actions use three). Preserve focus through keyboard choices and clear actions. Standard feedback is 160ms and settling is 240ms with exponential ease-out. The Elements study uses these existing values for check feedback, disclosure settling and a bounded four-unit midpoint lift. Native hint content appears immediately; only its chevron settles. No new animation dependency, autoplay or loop is introduced.
+
+Reduced motion removes transitions, midpoint lift and spinner rotation while preserving the same values, selection, expanded content, explanations and actions. System or app reduction wins over the workshop preview, which can only further reduce motion. Web controls have no `reduceMotion` prop: use the preference provider/root reduction policy and OS media query; the workshop adds its local reduction scope. Native controls also accept `reduceMotion`, ORed with their shared preference hook. Do not delay content entry.
+
+Keep Lucide on web and Ionicons on native. Hide decorative icons and name icon-only actions. `ConceptArtwork` and `LearningArtwork` remain the authored imagery entry points. The built-in imagegen [direction study](docs/design-system/direction-v1.png) and [exact prompt/provenance](docs/design-system/direction-v1.json) guide the shared palette and composition; they are not an approved comp or a runtime asset. Generated estimates, marketing claims, gloss and oversized artboard type are not product rules.
+
+The evergreen [Elements and motion boards](docs/design-system/explorations/elements-v1/README.md) extend the approved direction as research. Generated pair-sum prose, grid/node labels and an incorrect midpoint highlight were rejected as teaching content. Comparison reveal and the boards’ generated grid/node object treatments remain research. Existing authored dynamic-programming tables are implemented teaching content, not generated artwork; course adoption preserves their values and explicit current/dependency roles.
+
+The shared [reference asset pack](packages/design-system/assets/reference-v1/README.md) supplies two transparent editorial PNGs and portable style/state sheets. Keep these objects contained with their original aspect ratio; use them as supporting metaphors, with essential meaning in text or authored diagrams. The reference composition board is exploratory: generated answer prose, invented source titles, botanical artwork, eyebrow labels and serif controls are not system rules. Choice card group and Progress indicator source/briefs inform the shared answer and position contracts, implemented with platform semantics. The [course application study](docs/design-system/course-adoption-v1/README.md) guides the adopted reading/assessment composition only; its invented statuses, serif controls and inconsistent DP seed/index prose are excluded. Course and DP outlines reuse the unchanged connected-study PNG decoratively, with teaching meaning in authored content.
+
+Gamma Button and Search field source/full briefs inform the production behaviors. Elastic segment informs keyboard selection; its decorative stretching trail is omitted in favor of wrapping controls. Task check and Disclosure stack inform the new selections/hints; Guided steps informs bounded step continuity. [Source snapshots and adaptation notes](docs/design-system/README.md#gamma-provenance) retain catalogue status separately from this app's validation; do not invent a license for external references.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use warm paper as the grounding surface and reserve accents for meaningful learning states.
-- **Do** pair Fraunces headings with Outfit controls and body copy.
-- **Do** use 2px ink or semantic borders to make cards feel tangible.
-- **Do** keep touch targets at least 44px and preserve visible focus with the ring token.
-- **Do** turn dense mobile collections into horizontal snap-scrolling rails when needed.
-- **Do** make diagrams, quizzes, progress, and buttons reflect real state and real actions.
-- **Do** honor `prefers-reduced-motion` by collapsing animation and transition durations.
+
+- **Do** use shared semantic tokens and regenerate CSS after changing the source.
+- **Do** keep one primary action per local decision area and distinguish navigation from commands and choices.
+- **Do** verify both appearances, keyboard focus, narrow web and native large text when changing a shared component.
+- **Do** keep native state owners stable and inputs controlled across text-size remeasurement.
+- **Do** retain learning terminology, real records, authored diagrams and existing artwork provenance.
 
 ### Don't:
-- **Don't** turn Brainbuilder into a glossy marketing page or a childish game surface.
-- **Don't** use accent colors as decoration without a semantic role.
-- **Don't** replace the paper-and-ink structure with generic flat white dashboard cards.
-- **Don't** hide critical actions or learning progress on mobile.
-- **Don't** use display type for dense paragraphs, labels, or code.
-- **Don't** rely on motion alone to communicate search, completion, selection, or error state.
+
+- **Don't** add a feature-local color, radius, shadow, type role or animation without a concrete need.
+- **Don't** replace a useful teaching diagram with an emoji, icon tile or decorative generated illustration.
+- **Don't** use fixed control heights or capped native font scaling to make a layout fit.
+- **Don't** claim hardware, screen-reader, Android-runtime or all-surface conformity from Simulator and export evidence.
+- **Don't** fabricate mastery, totals, sync status, testimonials or learning outcomes.
+
+Not canonized: older bright teaching/game palettes, hard offset shadows and feature-specific layouts are inherited migration work; the custom native navigation is a platform limitation. This record does not claim those features were rewritten or that every surface meets platform conventions.

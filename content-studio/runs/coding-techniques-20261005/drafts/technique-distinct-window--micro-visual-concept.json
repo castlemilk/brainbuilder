@@ -1,0 +1,11 @@
+{
+  "id": "technique-distinct-window--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Update a nondecreasing left boundary after repeated characters.",
+  "status": "skipped",
+  "reason": "The exact states for when must a sliding window’s left edge move? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (After processing right, text[left..right] contains no repeated characters and left never decreases. last[c] stores c’s most recent processed index; best stores the largest valid window length already encountered.)."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "technique-trie-prefix--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-trie"
+  ],
+  "objective": "Build a trie that deduplicates words without losing prefix words.",
+  "status": "skipped",
+  "reason": "The learner can step through where does the shared prefix end and a complete word begin? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

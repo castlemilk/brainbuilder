@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="title desc">
+  <title id="title">Six counters in a bag, three blue</title>
+  <desc id="desc">A bag contains six distinguishable counters: R1, R2, B1, B2, B3 and Y1. B1, B2 and B3 are blue. The probability of blue is three favourable counters out of six total, or one half.</desc>
+  <rect width="760" height="300" fill="#f7f4ee"/>
+  <text x="32" y="42" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#24323d">One draw from a uniformly mixed bag</text>
+  <path d="M40 72 Q150 50 260 72 L242 264 Q150 286 58 264 Z" fill="#e7ded0" stroke="#24323d" stroke-width="4"/>
+  <g font-family="Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="700">
+    <circle cx="96" cy="126" r="29" fill="#df786d" stroke="#24323d" stroke-width="3"/><text x="96" y="132" fill="#24323d">R1</text>
+    <circle cx="168" cy="116" r="29" fill="#df786d" stroke="#24323d" stroke-width="3"/><text x="168" y="122" fill="#24323d">R2</text>
+    <circle cx="224" cy="154" r="29" fill="#3f8fc4" stroke="#24323d" stroke-width="3"/><text x="224" y="160" fill="white">B1</text>
+    <circle cx="103" cy="202" r="29" fill="#3f8fc4" stroke="#24323d" stroke-width="3"/><text x="103" y="208" fill="white">B2</text>
+    <circle cx="177" cy="202" r="29" fill="#3f8fc4" stroke="#24323d" stroke-width="3"/><text x="177" y="208" fill="white">B3</text>
+    <circle cx="221" cy="236" r="22" fill="#e2b647" stroke="#24323d" stroke-width="3"/><text x="221" y="242" fill="#24323d">Y1</text>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#24323d">
+    <text x="330" y="104" font-size="22" font-weight="700">Event: draw blue</text>
+    <text x="330" y="146" font-size="20">Favourable outcomes: 3</text>
+    <text x="330" y="182" font-size="20">Total outcomes: 6</text>
+    <line x1="330" y1="201" x2="620" y2="201" stroke="#24323d" stroke-width="2"/>
+    <text x="330" y="242" font-size="25" font-weight="700">P(blue) = 3/6 = 1/2</text>
+  </g>
+</svg>

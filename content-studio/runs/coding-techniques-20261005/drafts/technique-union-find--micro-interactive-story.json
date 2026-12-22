@@ -1,0 +1,12 @@
+{
+  "id": "technique-union-find--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-union-find"
+  ],
+  "objective": "Distinguish a parent link from an original graph edge.",
+  "status": "skipped",
+  "reason": "The learner can step through when does an edge merge two components rather than close a cycle? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

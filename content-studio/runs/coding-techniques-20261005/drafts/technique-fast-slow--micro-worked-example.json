@@ -1,0 +1,34 @@
+{
+  "id": "technique-fast-slow--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Find the middle by following links rather than using array length.",
+  "status": "draft",
+  "content": {
+    "title": "Why does a two-speed walk find the second middle?",
+    "question": "What does secondMiddle return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [{\"values\":[8,9,10,11],\"next\":[3,2,null,1],\"head\":0}]. After t complete iterations, slow has moved t links and fast has moved 2t links. Continue only if fast and its successor both exist. For an even chain of length 2m, m iterations make fast null and place slow at zero-based position m, the second middle. For an odd chain of length 2m+1, m iterations leave fast at the final node and slow at position m, the unique middle. A null head needs no special movement. This assumes the reachable chain is acyclic; a cycle never supplies an end. After each iteration, fast has traversed twice as many links as slow. The next two-link fast move occurs only when both intermediate nodes are valid.",
+    "answer": "Result: 1. After each iteration, fast has traversed twice as many links as slow. The next two-link fast move occurs only when both intermediate nodes are valid.",
+    "steps": [
+      {
+        "title": "Ignore storage order",
+        "body": "Teaching input: values=[8,9,10,11], next=[3,2,null,1], head=0. Reachable order is 0→3→1→2→null, four nodes. Start slow=fast=0."
+      },
+      {
+        "title": "Advance at different speeds",
+        "body": "Iteration 1: slow follows 0→3, fast follows 0→3→1. Thus slow=3,fast=1."
+      },
+      {
+        "title": "Stop at the chain end",
+        "body": "Iteration 2: slow follows 3→1, fast follows 1→2→null. Now slow=1,fast=null; the loop stops."
+      },
+      {
+        "title": "Interpret the chosen middle",
+        "body": "Reachable positions are [0,3,1,2]. The two middle positions are nodes 3 and 1; return node index 1, the second middle. Returning its value 9 would violate the node-index output contract."
+      }
+    ]
+  }
+}

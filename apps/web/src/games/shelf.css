@@ -1,0 +1,104 @@
+.shelf-studio, .shelf-controls { display: grid; gap: 20px; justify-items: center; }
+.shelf-studio { container: shelf / inline-size; grid-template-columns: minmax(0, 1fr); }
+.can-shelf {
+  width: min(100%, 592px);
+  position: relative;
+  user-select: none;
+}
+.can-display { position: relative; aspect-ratio: 2.05; }
+.can-prints, .can-captions, .can-picks { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.can-prints { height: 100%; }
+.can-picks { position: absolute; inset: 0; }
+.can-shelf:has(.can-picks) { padding-bottom: 40px; }
+.can-picks button {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+  color: var(--bb-action);
+  border: 2px solid transparent;
+  border-radius: var(--bb-radius-control);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.can-picks button:hover { border-color: var(--bb-action); }
+.can-wrap { display: grid; place-items: center; position: relative; }
+.can-wrap::before {
+  content: "";
+  position: absolute;
+  bottom: 1%;
+  width: 95%;
+  height: 8%;
+  background: radial-gradient(ellipse, #4b312560 0, #693c1c00 70%);
+}
+.can-label {
+  width: 69%;
+  aspect-ratio: .548;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14% 14% 16% 16% / 8%;
+  border-block: 5px solid #bcb8aa;
+}
+.can-label svg { width: auto; height: 100%; max-width: none; margin-left: 50%; transform: translateX(-50%); }
+.can-label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#130c0640,#ffffff38 18%,transparent 42%,#21090012 66%,#15090244 91%,#fff2);
+}
+.can-display canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.can-display[data-ready="true"] canvas { opacity: 1; }
+.can-display[data-ready="true"] .can-label { visibility: hidden; }
+.can-captions { text-align: center; color: var(--bb-muted); font-size: 15px; margin-top: 4px; }
+.can-captions strong { font-weight: 600; color: var(--bb-action); }
+.can-captions span::first-letter { text-transform: uppercase; }
+.can-turn { position: absolute; right: -44px; top: 0; width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--bb-radius-control); color: var(--bb-action); }
+.can-turn:is(:hover,[aria-pressed="true"]) { background: var(--bb-selection); }
+.shelf-controls { width: min(100%, 724px); grid-template-columns: minmax(0,1fr) auto; gap: 12px 24px; }
+.shelf-controls .bb-button { grid-area: 1 / 2; align-self: center; min-width: 144px; }
+.shelf-controls:has(.shelf-options + .shelf-options) .bb-button { grid-row: 1 / 3; }
+.shelf-options { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.shelf-options button {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  border: 1px solid var(--bb-boundary);
+  border-radius: var(--bb-radius-control);
+  font-size: 16px;
+}
+.shelf-options button:hover { background: var(--bb-selection); }
+.shelf-options button[aria-pressed="true"] {
+  color: var(--bb-action);
+  background: var(--bb-selection);
+  font-weight: 600;
+  outline: 2px solid var(--bb-action);
+  outline-offset: -2px;
+}
+.shelf-options button:focus-visible { outline-offset: 3px; }
+.shelf-options i { width: 18px; height: 18px; border-radius: 50%; }
+@container shelf (max-width: 45rem) {
+  .shelf-controls { grid-template-columns: minmax(0,1fr); }
+  .can-turn { position: static; display: flex; align-items: center; gap: 8px; margin: 8px auto 0; width: auto; height: auto; min-height: 48px; padding: 8px 16px; }
+  .can-turn span { display: inline; }
+  .shelf-controls .bb-button, .shelf-controls:has(.shelf-options + .shelf-options) .bb-button { grid-area: auto; width: 100%; }
+}
+@container shelf (min-width: 45.01rem) {
+  .can-turn span { display: none; }
+}
+@container shelf (max-width: 37rem) {
+  .shelf-options button { gap: 4px; font-size: 15px; }
+  .shelf-options { gap: 6px; }
+  .shelf-options [aria-pressed] svg:last-child:not(:first-child) { display: none; }
+  .shelf-options button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px; }
+  .can-captions { font-size: 14px; }
+}
+@container shelf (max-width: 30rem) {
+  .shelf-options button { flex-direction: column; gap: 4px; padding-block: 8px; min-height: 58px; }
+}
+@container shelf (max-width: 20rem) {
+  .shelf-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shelf-options button { flex-direction: row; gap: 8px; min-height: 48px; }
+}

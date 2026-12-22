@@ -1,0 +1,68 @@
+{
+  "id": "chance-and-counts--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-equally-likely", "authoring-checks"],
+  "objective": "Calculate a probability from favourable and total equally likely outcomes in a simple bag model.",
+  "content": {
+    "title": "Choose the right count",
+    "question": "A mixed bag has R1, R2, B1, B2, B3 and Y1. Which counts build P(blue)?",
+    "explanation": "Each distinguishable counter is an equally likely outcome. The learner must identify the event's favourable counters and the complete set of possible counters before dividing. The final route checks that both counts belong to the same bag.",
+    "answer": "Use 3 favourable blue counters over 6 total counters: P(blue)=3/6=1/2. The numerator names the event; the denominator is every equally likely counter in the sample space."
+  },
+  "story": {
+    "version": 1,
+    "id": "chance-and-counts-bag-story",
+    "revision": 1,
+    "title": "Build a probability from the bag",
+    "entry": "show-bag",
+    "scenes": [
+      {
+        "id": "show-bag",
+        "kind": "explain",
+        "title": "Start with the counters",
+        "durationMs": 6000,
+        "beats": [
+          {"atMs": 0, "caption": "The well-mixed bag contains R1, R2, B1, B2, B3 and Y1. Each distinguishable counter is one equally likely outcome.", "visual": {"kind": "statement", "items": ["R1", "R2", "B1", "B2", "B3", "Y1"], "emphasis": 0}},
+          {"atMs": 2000, "caption": "The question is 'draw blue'. Keep the event visible while counting: B1, B2 and B3 satisfy it.", "visual": {"kind": "steps", "items": ["Event: blue", "Favourable: B1, B2, B3", "Favourable count: 3"], "emphasis": 1}},
+          {"atMs": 4000, "caption": "Now choose the denominator from the same bag. Every one of the six counters can be drawn next.", "visual": {"kind": "steps", "items": ["Favourable count: 3", "Total count: 6", "Divide after both counts"], "emphasis": 1}}
+        ],
+        "next": "choose-counts"
+      },
+      {
+        "id": "choose-counts",
+        "kind": "checkpoint",
+        "title": "Which fraction fits?",
+        "prompt": "Which expression uses the favourable blue count over the total equally likely count?",
+        "options": [
+          {"id": "three-over-six", "label": "3/6: three blue counters over six total", "feedback": "Correct. The numerator counts B1, B2 and B3; the denominator counts every counter in the bag.", "correct": true, "next": "finish-counts"},
+          {"id": "six-over-three", "label": "6/3: all counters over the blue counters", "feedback": "This reverses the roles. A probability of the event uses favourable outcomes over total outcomes.", "correct": false, "next": "repair-counts"},
+          {"id": "two-over-six", "label": "2/6: the red counters over the total", "feedback": "This counts a different event. Red is not the event asked about; three blue counters are favourable.", "correct": false, "next": "repair-counts"}
+        ]
+      },
+      {
+        "id": "repair-counts",
+        "kind": "explain",
+        "title": "Return to the event",
+        "durationMs": 4000,
+        "beats": [
+          {"atMs": 0, "caption": "Read the question again: the event is blue. Circle B1, B2 and B3, not the red pair.", "visual": {"kind": "steps", "items": ["Question: draw blue", "B1", "B2", "B3"], "emphasis": 0}},
+          {"atMs": 2000, "caption": "Three favourable counters remain inside a six-counter bag. Put the event count first and the complete bag count second.", "visual": {"kind": "statement", "items": ["3 favourable", "6 total", "P(blue)=3/6"], "emphasis": 2}}
+        ],
+        "next": "finish-counts"
+      },
+      {
+        "id": "finish-counts",
+        "kind": "explain",
+        "title": "The probability",
+        "durationMs": 4000,
+        "beats": [
+          {"atMs": 0, "caption": "The blue event has 3 favourable outcomes among 6 equally likely outcomes.", "visual": {"kind": "statement", "items": ["favourable = 3", "total = 6", "P(blue) = 3/6"], "emphasis": 2}},
+          {"atMs": 2000, "caption": "Simplify 3/6 by dividing numerator and denominator by 3: the probability is 1/2, or 50%.", "visual": {"kind": "steps", "items": ["3/6", "divide by 3", "1/2 = 50%"], "emphasis": 2}}
+        ],
+        "next": null
+      }
+    ]
+  }
+}

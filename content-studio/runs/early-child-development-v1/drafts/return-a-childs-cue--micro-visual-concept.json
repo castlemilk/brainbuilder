@@ -1,0 +1,24 @@
+{
+  "id": "return-a-childs-cue--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "harvard-serve-return",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Choose a responsive next turn that follows a young child's cue and leaves room for their response or a break.",
+  "content": {
+    "title": "Leave the child’s side of the exchange open",
+    "question": "In the diagram, why does the adult’s response lead to an open turn rather than one required reply?",
+    "explanation": "This original diagram depicts a fictional window moment. Read the two concrete contributions first: a child points at a bus; an adult acknowledges that focus with “A bus!” The lower area deliberately shows possibilities rather than a single expected result. A look, movement or sound can contribute to the exchange. A signal to change or finish should be respected too.\n\nThe arrows show the relationship between noticing, responding and leaving room; they are not a developmental timeline, required parenting protocol or prediction of what a particular child will do. The insight is that the adult can return the cue without writing the child’s next turn for them.",
+    "answer": "The adult returns the child’s interest and leaves space for the child to contribute in their own way or signal a change or break. The diagram’s open ending matters: a responsive exchange does not require one particular word, gesture or outcome."
+  },
+  "media": {
+    "status": "ready",
+    "path": "assets/child-cue-open-turn.svg",
+    "alt": "A fictional exchange: a child points at a passing bus; an adult says “A bus!” and shares that focus. An open next-turn area lists a look, movement or sound as possible contributions and says to respect signals for a change or a break. No particular child response is required.",
+    "caption": "Notice the open ending. The adult acknowledges the same interest and leaves room for a contribution or a signal to finish. Original explanatory diagram; no age norm or child outcome is implied.",
+    "brief": "Teaching role: relationship. This image helps the learner notice that returning a cue does not prescribe the child’s reply. Exact text and arrows are authored SVG on warm paper with ink and teal. Use the full uncropped image; equivalent explanation is provided in the accompanying text. This is an illustration of a fictional exchange, not documentary evidence."
+  }
+}

@@ -4,6 +4,8 @@ import { treesLessons } from "./content/trees";
 import { graphsDpLessons } from "./content/graphs-dp";
 import { advancedLessons } from "./content/advanced";
 import { challengeLessons } from "./content/challenges";
+import { buildTechniqueUnits, planTechniqueLessons } from "./techniques";
+export * from "./intuition";
 
 export type RendererFamily = "svg" | "d3" | "three" | "skia" | "anime";
 export type ContentModality = "read" | "listen" | "watch" | "interact" | "practice" | "reflect";
@@ -48,7 +50,7 @@ export type SimulationBlock = BaseBlock & {
 
 export type CodeTraceBlock = BaseBlock & {
   kind: "code-trace";
-  language: "typescript" | "python" | "go";
+  language: "typescript" | "javascript" | "python" | "go";
   code: string;
   tracePoints: string[];
 };
@@ -116,6 +118,15 @@ export type CourseLesson = {
   estimatedMinutes: number;
   outcomes: string[];
   blocks: CourseBlock[];
+  prerequisites?: string[];
+  learningGuide?: LessonLearningGuide;
+  sources?: { id: string; title: string; url: string; section: string; scope: string }[];
+  explainer?: {
+    question: string;
+    explanation: string;
+    steps?: { title: string; body: string }[];
+    answer: string;
+  };
 };
 
 export type CourseUnit = {
@@ -367,14 +378,15 @@ function project(id: string, title: string, brief: string, deliverables: string[
   };
 }
 
-function lesson(id: string, title: string, summary: string, outcomes: string[], blocks: CourseBlock[], estimatedMinutes = 9): CourseLesson {
+function lesson(id: string, title: string, summary: string, outcomes: string[], blocks: CourseBlock[], estimatedMinutes = 9, explainer?: CourseLesson["explainer"]): CourseLesson {
   return {
     id,
     title,
     summary,
     estimatedMinutes,
     outcomes,
-    blocks
+    blocks,
+    ...(explainer ? { explainer } : {})
   };
 }
 
@@ -985,12 +997,12 @@ const lessonGuideOverrides: Record<string, Partial<LessonLearningGuide>> = {
     explainBack: "Explain sort selection as stability, memory, and worst-case questions, not speed folklore."
   },
   "linear-search": {
-    why: "Linear search is the baseline every faster method must beat, and the only method unsorted data allows.",
+    why: "Linear search gives you a direct lookup without sorting or building an index, useful for small collections and one-off searches in unsorted data.",
     mentalModel: "Check each slot against the target in order; stop at the first hit or after the last slot.",
     workedExample: "Find 6 in [9,3,6,1]: check 9 (no), 3 (no), 6 (hit) — three comparisons, index 2.",
-    commonTrap: "Using linear search on sorted data because the array is short 'anyway' — the sorted contract is free speed.",
+    commonTrap: "Assuming you must sort before a one-off lookup. Include preprocessing costs when comparing methods; for repeated lookups, an index may be worthwhile.",
     practicePrompt: "State the number of comparisons your scan will make in the best and worst case before running it.",
-    explainBack: "Explain when linear search is not just acceptable but the only correct choice."
+    explainBack: "Explain when a direct scan is a practical choice and when repeated lookups might justify preprocessing."
   },
   "binary-search-code": {
     why: "Binary search converts sortedness into halving power: one comparison removes half the candidates.",
@@ -1129,7 +1141,8 @@ export function getLessonLearningGuide(lesson: CourseLesson): LessonLearningGuid
   return {
     ...fallback,
     ...(conceptLessonProfiles[lesson.id]?.guide ?? {}),
-    ...(lessonGuideOverrides[lesson.id] ?? {})
+    ...(lessonGuideOverrides[lesson.id] ?? {}),
+    ...(lesson.learningGuide ?? {})
   };
 }
 
@@ -1171,7 +1184,7 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
   return {
     id: "algorithms-data-structures",
     title: "Algorithms & Data Structures",
-    subtitle: "A complete path from mental models to tactile interview practice.",
+    subtitle: "Foundations, worked techniques, and a learning path for every coding exercise.",
     audience: "Learners who want durable algorithm intuition through micro lessons, visualizations, checks, and games.",
     level: "beginner",
     outcomes: [
@@ -1391,6 +1404,7 @@ export function buildAlgorithmsDataStructuresCourse(): Course {
         summary: "Apply the algorithms in interview-style challenges with checks and labs.",
         lessons: challengeLessons
       },
+      ...buildTechniqueUnits(),
       {
         id: "capstone-interview-arcade",
         title: "Capstone Interview Arcade",
@@ -1517,6 +1531,15 @@ export function validateCourse(course: Course): ValidationResult {
 export function findLesson(course: Course, lessonId: string): CourseLesson | undefined {
   return course.units.flatMap((unit) => unit.lessons).find((item) => item.id === lessonId);
 }
+
+/** An ordered, bounded prerequisite path; opening it does not complete any lesson. */
+export function techniqueLearningPlan(problemId: string): CourseLesson[] {
+  return planTechniqueLessons(problemId, buildAlgorithmsDataStructuresCourse());
+}
+
+export { techniqueLessons, techniqueSources, getTechniqueLesson, getProblemTechniqueIds, techniqueProblemIds } from "./techniques";
+export type { TechniqueLesson } from "./technique-types";
+export * from "./dynamic-programming";
 
 export function findInteractiveBlocks(course: Course): Array<DiagramBlock | SimulationBlock | CodeTraceBlock | LabBlock | ProjectBlock> {
   return course.units

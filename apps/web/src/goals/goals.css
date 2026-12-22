@@ -1,0 +1,67 @@
+.daily-goals-page .daily-goal-record {
+  color: var(--bb-ink);
+  font-weight: 600;
+  margin-block: var(--bb-space-md);
+}
+.daily-goal-today { margin-bottom: var(--bb-space-lg); }
+.daily-goal-today .record-meter { margin-block: var(--bb-space-lg); }
+.daily-goals-page .daily-goal-status {
+  color: var(--bb-action);
+  margin-bottom: var(--bb-space-md);
+}
+.daily-goal-row {
+  border-bottom: 1px solid var(--bb-line);
+}
+.daily-goal-row strong {
+  color: var(--bb-ink);
+  font-weight: 600;
+}
+.daily-goal-options {
+  max-width: var(--bb-layout-field-width);
+  min-width: 0;
+  margin-bottom: var(--bb-space-xl);
+}
+.daily-goal-options legend {
+  font: 600 var(--bb-type-heading-size)/1.35 var(--bb-font-display);
+  margin-bottom: var(--bb-space-lg);
+}
+.daily-goal-options label {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-lg);
+  min-height: var(--bb-control-min-height);
+  padding: var(--bb-space-lg);
+  border-bottom: 1px solid var(--bb-line);
+  cursor: pointer;
+}
+.daily-goal-options label:has(:checked) {
+  background: var(--bb-selection);
+  font-weight: 600;
+}
+.daily-goal-options input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--bb-action);
+  flex-shrink: 0;
+}
+.learning-week li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bb-space-xl);
+  padding-block: var(--bb-space-md);
+  border-bottom: 1px solid var(--bb-line);
+  color: var(--bb-muted);
+}
+.learning-week li > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-sm);
+}
+.learning-week .day-practiced { color: var(--bb-action); }
+@container records (max-width: 32rem) {
+  .daily-goal-row { align-items: flex-start; flex-wrap: wrap; }
+  .learning-week li {
+    display: grid;
+    gap: var(--bb-space-xs);
+  }
+}

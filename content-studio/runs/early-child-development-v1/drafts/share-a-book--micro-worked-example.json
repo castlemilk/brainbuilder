@@ -1,0 +1,35 @@
+{
+  "id": "share-a-book--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "rcn-shared-reading",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Turn a shared-book moment into a two-way exchange by following the child's interest and responding without requiring a correct spoken answer.",
+  "content": {
+    "title": "The cat matters more than the next page",
+    "question": "In this fictional scene, Maya keeps pointing to the cat picture while her caregiver is ready to turn the page. What could the caregiver do?",
+    "explanation": "Maya is attending to the cat. Stay with that picture, offer a short comment and leave a turn. Sharing the book means responding to her interest as well as offering words; finishing the printed text need not be the goal. If Maya later signals that she wants to finish, follow that new cue.",
+    "steps": [
+      {
+        "title": "Notice the shared focus",
+        "body": "Maya points to the cat again. That is a reason to stay with the picture for now, rather than treating the printed page order as the goal."
+      },
+      {
+        "title": "Offer a connected turn",
+        "body": "The caregiver says, “The cat is hiding.” This adds words to the picture Maya chose, without making her repeat a word to continue."
+      },
+      {
+        "title": "Leave room",
+        "body": "The adult pauses instead of immediately asking another question. A look, point, sound or words could be a response; none is a required result."
+      },
+      {
+        "title": "Keep the ending flexible",
+        "body": "If Maya shows she wants to finish, the adult can close the book. A useful exchange does not depend on completing every page."
+      }
+    ],
+    "answer": "Stay with Maya’s cat picture, add a short related comment and leave room for her turn. Follow her next cue, including an end cue. She can contribute through a look, point, sound or words; the book does not need to be finished."
+  }
+}

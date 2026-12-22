@@ -1,0 +1,12 @@
+{
+  "id": "technique-sorting-partition--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-sorting"
+  ],
+  "objective": "Explain the progress invariant of bubble, merge, and quick sorting.",
+  "status": "skipped",
+  "reason": "The exact states for what becomes permanently ordered after a sorting step? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (During partition, indices before i are ≤ pivot and indices after j are ≥ pivot. When i>j, only the two smaller child intervals need further sorting.)."
+}

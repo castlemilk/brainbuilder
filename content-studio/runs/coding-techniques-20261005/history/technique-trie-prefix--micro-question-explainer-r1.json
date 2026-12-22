@@ -1,0 +1,17 @@
+{
+  "id": "technique-trie-prefix--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-trie"
+  ],
+  "objective": "Build a trie that deduplicates words without losing prefix words.",
+  "status": "draft",
+  "content": {
+    "title": "Where does the shared prefix end and a complete word begin?",
+    "question": "What does trieSuggestions return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[\"to\",\"tea\",\"ten\",\"tea\",\"\",\"team\"],\"te\",3]. Insert each lowercase ASCII word by creating or following one child per character, then mark the final node terminal. Repeated insertion sets the same flag and therefore does not emit duplicate words. To query, follow prefix characters; a missing edge means no word matches. From the matching node, emit a terminal word before its descendants because a string precedes its longer extensions lexicographically. Visit child letters in sorted ASCII order and stop at limit. Empty words mark the root terminal; an empty prefix starts at the root. A trie reduces the part of the dictionary visited by a prefix query, but building it still reads the whole supplied dictionary and materializing outputs still costs their character lengths. Each node represents exactly the character path from the root. Its terminal flag means that complete word exists. During collection, sorted child visits and terminal-first emission produce distinct matching words in lexicographic order.",
+    "answer": "Result: [\"tea\",\"team\",\"ten\"]. Each node represents exactly the character path from the root. Its terminal flag means that complete word exists. During collection, sorted child visits and terminal-first emission produce distinct matching words in lexicographic order."
+  }
+}

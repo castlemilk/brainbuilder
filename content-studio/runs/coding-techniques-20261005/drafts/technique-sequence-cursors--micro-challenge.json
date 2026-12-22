@@ -1,0 +1,35 @@
+{
+  "id": "technique-sequence-cursors--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Merge two sorted runs without sorting again.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Which cursor can safely move next?",
+    "question": "While merging [2,5] and [2,3], both unused heads equal 2. Which action preserves all input occurrences?",
+    "explanation": "Both 2s are real occurrences. Advancing one cursor leaves the other occurrence available for the next comparison.",
+    "answer": "Emit one 2, advance one cursor, and compare the remaining heads.. Both 2s are real occurrences. Advancing one cursor leaves the other occurrence available for the next comparison."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "While merging [2,5] and [2,3], both unused heads equal 2. Which action preserves all input occurrences?",
+      "options": [
+        "Emit one 2, advance one cursor, and compare the remaining heads.",
+        "Emit one 2 and advance both cursors.",
+        "Emit 5 next because the left head was chosen first."
+      ],
+      "answer": 0,
+      "explanation": "Both 2s are real occurrences. Advancing one cursor leaves the other occurrence available for the next comparison."
+    }
+  ],
+  "feedback": {
+    "a": "Both 2s are real occurrences. Advancing one cursor leaves the other occurrence available for the next comparison.",
+    "b": "That discards one occurrence. Advancing both belongs to a distinct-union specification, not a merge retaining duplicates.",
+    "c": "The right head 2 remains smaller than 5. Recompare the heads after every cursor movement."
+  }
+}

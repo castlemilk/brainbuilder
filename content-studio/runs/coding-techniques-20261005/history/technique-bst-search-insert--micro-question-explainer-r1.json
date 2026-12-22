@@ -1,0 +1,17 @@
+{
+  "id": "technique-bst-search-insert--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-bst"
+  ],
+  "objective": "Use the whole-subtree BST contract to justify branch elimination.",
+  "status": "draft",
+  "content": {
+    "title": "Which branch can a BST comparison rule out?",
+    "question": "What does orderedInsert return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [{\"value\":6,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":{\"value\":10,\"left\":null,\"right\":null}},4]. If target is smaller than the current value, the entire right subtree is too large to contain it; choose left. Insert uses the same descent until a null child can become a new leaf, returning the original node for an equal value. For a new tree representation, construct replacement nodes along that path and reuse untouched subtrees. Closest-value search also follows one path: after considering the current value, every value on the discarded side is at least as far from target as that current boundary value. Compare absolute distance first and smaller value on an equal distance. Tree height controls descent cost; an unbalanced tree may be a length-n chain, and ordered repeated insertion can take O(n²) overall. The current subtree is the only one that can contain target or improve on the considered boundary along the chosen side. During immutable insertion, only the search path changes; all other subtree positions and values are preserved.",
+    "answer": "Result: {\"value\":6,\"left\":{\"value\":2,\"left\":null,\"right\":{\"value\":4,\"left\":null,\"right\":null}},\"right\":{\"value\":10,\"left\":null,\"right\":null}}. The current subtree is the only one that can contain target or improve on the considered boundary along the chosen side. During immutable insertion, only the search path changes; all other subtree positions and values are preserved."
+  }
+}

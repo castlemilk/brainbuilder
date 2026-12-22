@@ -1,0 +1,167 @@
+{
+  "catalog": {
+    "slug": "search-field",
+    "name": "Search field",
+    "category": "Inputs",
+    "summary": "A labeled native search input with focus-preserving clear and an optional explicit submit action.",
+    "sourceFile": "SearchField.tsx",
+    "status": "New",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "—",
+        "description": "Visible name for the native search input."
+      },
+      {
+        "name": "value / defaultValue",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Controlled or initial search text."
+      },
+      {
+        "name": "onChange",
+        "type": "(value: string) => void",
+        "default": "—",
+        "description": "Receives native edits and an empty string after clear."
+      },
+      {
+        "name": "onSearch",
+        "type": "(value: string) => void",
+        "default": "—",
+        "description": "Adds an explicit search action and handles Enter when provided."
+      },
+      {
+        "name": "description / error",
+        "type": "string",
+        "default": "—",
+        "description": "Associated instructions or consumer-owned validation feedback."
+      },
+      {
+        "name": "Native input attributes",
+        "type": "InputHTMLAttributes<HTMLInputElement>",
+        "default": "—",
+        "description": "Name, required, disabled, readOnly, placeholder and native event attributes."
+      }
+    ],
+    "notes": [
+      "The native search input supports a visible label, optional instructions and a clear action. Clearing returns focus to the input and updates controlled consumers with an empty string.",
+      "With onSearch, Enter and the explicit action request the same search. Without it, Enter retains the surrounding form’s normal submit behavior.",
+      "The component does not fetch or filter data. The live demo filters catalogue entries locally and shows the last explicit submission so both editing and submission are observable.",
+      "Disabled blocks the field and its actions. ReadOnly prevents editing and clearing while allowing the existing query to be searched. Original Gamma layout and token styling; no decorative animation or remote service is involved."
+    ]
+  },
+  "source": "\"use client\";\n\nimport { useId, useRef, useState, type InputHTMLAttributes } from \"react\";\nimport { Search, X } from \"lucide-react\";\n\nexport type SearchFieldProps = Omit<\n  InputHTMLAttributes<HTMLInputElement>,\n  \"type\" | \"value\" | \"defaultValue\" | \"onChange\" | \"children\"\n> & {\n  label: string;\n  description?: string;\n  error?: string;\n  value?: string;\n  defaultValue?: string;\n  onChange?: (value: string) => void;\n  onSearch?: (value: string) => void;\n};\n\n/** A labelled native search input that composes inside the consumer's form. */\nexport function SearchField({\n  label,\n  description,\n  error,\n  value,\n  defaultValue = \"\",\n  onChange,\n  onSearch,\n  disabled = false,\n  readOnly = false,\n  id,\n  className = \"\",\n  onKeyDown,\n  ...inputProps\n}: SearchFieldProps) {\n  const generatedId = useId();\n  const inputId = id ?? generatedId;\n  const inputRef = useRef<HTMLInputElement>(null);\n  const [internalValue, setInternalValue] = useState(defaultValue);\n  const query = value ?? internalValue;\n  const messageId = `${inputId}-message`;\n\n  function update(next: string) {\n    if (value === undefined) setInternalValue(next);\n    onChange?.(next);\n  }\n\n  function submit() {\n    if (!disabled && inputRef.current?.reportValidity()) onSearch?.(query);\n  }\n\n  return (\n    <div\n      className={`search-field ${className}`}\n      data-disabled={disabled}\n      data-error={Boolean(error)}\n    >\n      <label htmlFor={inputId}>{label}</label>\n      <div className=\"search-field-control\">\n        <Search size={16} className=\"search-field-icon\" aria-hidden=\"true\" />\n        <input\n          autoComplete=\"off\"\n          {...inputProps}\n          ref={inputRef}\n          id={inputId}\n          type=\"search\"\n          value={query}\n          disabled={disabled}\n          readOnly={readOnly}\n          aria-invalid={error ? true : inputProps[\"aria-invalid\"]}\n          aria-describedby={\n            [\n              inputProps[\"aria-describedby\"],\n              error || description ? messageId : \"\",\n            ]\n              .filter(Boolean)\n              .join(\" \") || undefined\n          }\n          onChange={(event) => update(event.currentTarget.value)}\n          onKeyDown={(event) => {\n            onKeyDown?.(event);\n            if (\n              !event.defaultPrevented &&\n              event.key === \"Enter\" &&\n              !event.nativeEvent.isComposing &&\n              onSearch\n            ) {\n              event.preventDefault();\n              submit();\n            }\n          }}\n        />\n        {query && (\n          <button\n            type=\"button\"\n            className=\"search-field-clear\"\n            aria-label={`Clear ${label.toLowerCase()}`}\n            disabled={disabled || readOnly}\n            onClick={() => {\n              update(\"\");\n              inputRef.current?.focus();\n            }}\n          >\n            <X size={14} aria-hidden=\"true\" />\n          </button>\n        )}\n        {onSearch && (\n          <button\n            type=\"button\"\n            className=\"search-field-submit\"\n            disabled={disabled}\n            onClick={submit}\n          >\n            Search\n          </button>\n        )}\n      </div>\n      {(error || description) && (\n        <p\n          id={messageId}\n          className=\"search-field-message\"\n          role={error ? \"status\" : undefined}\n        >\n          {error || description}\n        </p>\n      )}\n    </div>\n  );\n}\n",
+  "example": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { useState } from \"react\";\nimport { SearchField } from \"@/components\";\nimport \"./example.css\";\n\nconst references = [\"Motion\", \"Accessibility\", \"Typography\", \"Navigation\", \"Inputs\"];\n\nexport default function Example(): ReactElement {\n  const [query, setQuery] = useState(\"\");\n  const [submitted, setSubmitted] = useState(\"\");\n  const matches = references.filter((reference) => reference.toLowerCase().includes(query.toLowerCase()));\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-stack\">\n        <SearchField label=\"Find a reference\" name=\"query\" value={query} onChange={setQuery} onSearch={setSubmitted} description=\"Filter the list or submit the current search.\" />\n        {matches.length ? <ul>{matches.map((reference) => <li key={reference}>{reference}</li>)}</ul> : <p className=\"gamma-example-caption\">No matching references.</p>}\n        <p className=\"gamma-example-caption\">{submitted ? \"Last search: \" + submitted : \"No search submitted yet.\"}</p>\n      </div>\n    </main>\n  );\n}\n",
+  "references": [
+    {
+      "label": "Original",
+      "url": "/components/search-field",
+      "role": "Original Gamma behavior, markup and token styles; no external component source or assets imported"
+    },
+    {
+      "label": "MDN HTML",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/search",
+      "role": "Native search input labeling, value and form behavior"
+    }
+  ],
+  "brief": {
+    "slug": "search-field",
+    "name": "Search field",
+    "category": "Inputs",
+    "status": "New",
+    "summary": "A labeled native search input with focus-preserving clear and an optional explicit submit action.",
+    "bestFor": "Choose Search field when the interface needs a labeled native search input with focus-preserving clear and an optional explicit submit action.",
+    "avoidWhen": "Avoid it when the value is not user-editable or when one clear action is enough.",
+    "keywords": [
+      "search-field",
+      "Search field",
+      "Inputs",
+      "A labeled native search input with focus-preserving clear and an optional explicit submit action.",
+      "label",
+      "value / defaultValue",
+      "onChange",
+      "onSearch",
+      "description / error",
+      "Native input attributes",
+      "Search is a query surface: a clear label, a visible clear action, and results that update without hiding the query."
+    ],
+    "pairsWith": [
+      "Inline edit",
+      "Range slider",
+      "Tag input"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "—",
+        "description": "Visible name for the native search input."
+      },
+      {
+        "name": "value / defaultValue",
+        "type": "string",
+        "default": "\"\"",
+        "description": "Controlled or initial search text."
+      },
+      {
+        "name": "onChange",
+        "type": "(value: string) => void",
+        "default": "—",
+        "description": "Receives native edits and an empty string after clear."
+      },
+      {
+        "name": "onSearch",
+        "type": "(value: string) => void",
+        "default": "—",
+        "description": "Adds an explicit search action and handles Enter when provided."
+      },
+      {
+        "name": "description / error",
+        "type": "string",
+        "default": "—",
+        "description": "Associated instructions or consumer-owned validation feedback."
+      },
+      {
+        "name": "Native input attributes",
+        "type": "InputHTMLAttributes<HTMLInputElement>",
+        "default": "—",
+        "description": "Name, required, disabled, readOnly, placeholder and native event attributes."
+      }
+    ],
+    "notes": [
+      "The native search input supports a visible label, optional instructions and a clear action. Clearing returns focus to the input and updates controlled consumers with an empty string.",
+      "With onSearch, Enter and the explicit action request the same search. Without it, Enter retains the surrounding form’s normal submit behavior.",
+      "The component does not fetch or filter data. The live demo filters catalogue entries locally and shows the last explicit submission so both editing and submission are observable.",
+      "Disabled blocks the field and its actions. ReadOnly prevents editing and clearing while allowing the existing query to be searched. Original Gamma layout and token styling; no decorative animation or remote service is involved."
+    ],
+    "usage": {
+      "filename": "Example.tsx",
+      "language": "typescript",
+      "styling": "css",
+      "code": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { useState } from \"react\";\nimport { SearchField } from \"@/components\";\nimport \"./example.css\";\n\nconst references = [\"Motion\", \"Accessibility\", \"Typography\", \"Navigation\", \"Inputs\"];\n\nexport default function Example(): ReactElement {\n  const [query, setQuery] = useState(\"\");\n  const [submitted, setSubmitted] = useState(\"\");\n  const matches = references.filter((reference) => reference.toLowerCase().includes(query.toLowerCase()));\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-stack\">\n        <SearchField label=\"Find a reference\" name=\"query\" value={query} onChange={setQuery} onSearch={setSubmitted} description=\"Filter the list or submit the current search.\" />\n        {matches.length ? <ul>{matches.map((reference) => <li key={reference}>{reference}</li>)}</ul> : <p className=\"gamma-example-caption\">No matching references.</p>}\n        <p className=\"gamma-example-caption\">{submitted ? \"Last search: \" + submitted : \"No search submitted yet.\"}</p>\n      </div>\n    </main>\n  );\n}\n"
+    },
+    "designSystem": "gamma",
+    "references": [
+      {
+        "label": "Original",
+        "url": "/components/search-field",
+        "role": "Original Gamma behavior, markup and token styles; no external component source or assets imported"
+      },
+      {
+        "label": "MDN HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/search",
+        "role": "Native search input labeling, value and form behavior"
+      }
+    ],
+    "validation": {
+      "state": "validated",
+      "loop": "pass",
+      "score": 96.3,
+      "openFeedback": 0,
+      "designReview": "pass",
+      "evidenceGate": true
+    },
+    "markdown": "# Search field\n\nA labeled native search input with focus-preserving clear and an optional explicit submit action.\n\n**Category:** Inputs · **Status:** New · **Default system:** gamma\n\n## Choose it when\n\nChoose Search field when the interface needs a labeled native search input with focus-preserving clear and an optional explicit submit action.\n\n## Avoid it when\n\nAvoid it when the value is not user-editable or when one clear action is enough.\n\n## Pairs with\n\n- Inline edit\n- Range slider\n- Tag input\n\n## Usage\n\n```tsx\n\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { useState } from \"react\";\nimport { SearchField } from \"@/components\";\nimport \"./example.css\";\n\nconst references = [\"Motion\", \"Accessibility\", \"Typography\", \"Navigation\", \"Inputs\"];\n\nexport default function Example(): ReactElement {\n  const [query, setQuery] = useState(\"\");\n  const [submitted, setSubmitted] = useState(\"\");\n  const matches = references.filter((reference) => reference.toLowerCase().includes(query.toLowerCase()));\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-stack\">\n        <SearchField label=\"Find a reference\" name=\"query\" value={query} onChange={setQuery} onSearch={setSubmitted} description=\"Filter the list or submit the current search.\" />\n        {matches.length ? <ul>{matches.map((reference) => <li key={reference}>{reference}</li>)}</ul> : <p className=\"gamma-example-caption\">No matching references.</p>}\n        <p className=\"gamma-example-caption\">{submitted ? \"Last search: \" + submitted : \"No search submitted yet.\"}</p>\n      </div>\n    </main>\n  );\n}\n```\n\n## Props\n\n- `label` · string · default — — Visible name for the native search input.\n- `value / defaultValue` · string · default \"\" — Controlled or initial search text.\n- `onChange` · (value: string) => void · default — — Receives native edits and an empty string after clear.\n- `onSearch` · (value: string) => void · default — — Adds an explicit search action and handles Enter when provided.\n- `description / error` · string · default — — Associated instructions or consumer-owned validation feedback.\n- `Native input attributes` · InputHTMLAttributes<HTMLInputElement> · default — — Name, required, disabled, readOnly, placeholder and native event attributes.\n\n## Behavior and accessibility\n\n- The native search input supports a visible label, optional instructions and a clear action. Clearing returns focus to the input and updates controlled consumers with an empty string.\n- With onSearch, Enter and the explicit action request the same search. Without it, Enter retains the surrounding form’s normal submit behavior.\n- The component does not fetch or filter data. The live demo filters catalogue entries locally and shows the last explicit submission so both editing and submission are observable.\n- Disabled blocks the field and its actions. ReadOnly prevents editing and clearing while allowing the existing query to be searched. Original Gamma layout and token styling; no decorative animation or remote service is involved.\n\n### Design intent\n\nSearch is a query surface: a clear label, a visible clear action, and results that update without hiding the query.\n\n## Evidence\n\n- State: validated\n- Validation loop: pass\n- Reproduction score: 96.3/100\n- Design review: pass\n- Open feedback: 0\n\n### References\n\n- [Original](/components/search-field) — Original Gamma behavior, markup and token styles; no external component source or assets imported\n- [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/search) — Native search input labeling, value and form behavior\n"
+  }
+}

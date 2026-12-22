@@ -1,0 +1,35 @@
+{
+  "id": "technique-two-stack-queue--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Simulate FIFO reads with two LIFO stacks.",
+  "status": "draft",
+  "content": {
+    "title": "When may a queue safely reverse its incoming stack?",
+    "question": "What does fifoFromStacks return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[[\"enqueue\",2],[\"enqueue\",5],[\"peek\"],[\"enqueue\",9],[\"dequeue\"],[\"dequeue\"],[\"dequeue\"]]]. Popping all incoming items onto an empty outgoing stack reverses their order, putting the oldest arrival on top. While outgoing still has items, they are older than every incoming item, so transferring again would bury those older items below newer ones. Defer transfer until outgoing empties. Each item is pushed into incoming once, moved to outgoing once, and eventually popped once. That bounds the total stack work over q operations by O(q), although the operation that performs a large transfer can take linear time. Outgoing items leave from top to bottom before any incoming items. Within incoming, arrival order runs bottom to top; within outgoing, future dequeue order runs top to bottom.",
+    "answer": "Result: [null,null,2,null,2,5,9]. Outgoing items leave from top to bottom before any incoming items. Within incoming, arrival order runs bottom to top; within outgoing, future dequeue order runs top to bottom.",
+    "steps": [
+      {
+        "title": "Accumulate arrivals",
+        "body": "Teaching operations begin enqueue(2), enqueue(5), peek. Incoming becomes [2,5] bottom-to-top; outgoing is empty. Each enqueue returns null."
+      },
+      {
+        "title": "Transfer only when needed",
+        "body": "For peek, move 5 then 2 from incoming to outgoing. Outgoing=[5,2], so top 2 is oldest. Peek returns 2 without removal."
+      },
+      {
+        "title": "Keep newer arrivals separate",
+        "body": "Enqueue(9) leaves incoming=[9], outgoing=[5,2]. Dequeue returns 2, then dequeue returns 5. Transferring 9 earlier would wrongly let it leave first."
+      },
+      {
+        "title": "Transfer after exhaustion",
+        "body": "Now outgoing is empty. The final dequeue transfers 9 and returns it. Results for enqueue,enqueue,peek,enqueue,dequeue,dequeue,dequeue are [null,null,2,null,2,5,9]."
+      }
+    ]
+  }
+}

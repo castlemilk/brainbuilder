@@ -1,0 +1,14 @@
+{
+  "id": "sample-variation--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-long-run", "openstax-sample-proportion", "authoring-checks"],
+  "objective": "Distinguish a model probability from an observed sample proportion and explain why a finite sample need not match the model exactly.",
+  "content": {
+    "title": "Model or record?",
+    "question": "The bag model says P(blue)=3/6=0.5. Ten replacement draws contain 4 blue counters. Is 0.4 a new model probability?",
+    "explanation": "The model probability is fixed by the bag: before each replacement draw, 3 of 6 counters are blue, so p=0.5. The ten results are a finite sample. Its observed sample proportion is blue results divided by draws: 4/10=0.4. That record is different from the model, but not evidence that the bag instantly changed. Random samples can land above or below the model; across many repeated samples, proportions tend to stabilise around the model as sample size grows, with no guarantee for each particular sample.",
+    "answer": "0.4 is the observed sample proportion for those ten draws, while the model probability remains 0.5. A finite sample need not equal the model. With more independent replacement draws, observed proportions tend to settle nearer 0.5 overall, but any one run can still differ."
+  }
+}

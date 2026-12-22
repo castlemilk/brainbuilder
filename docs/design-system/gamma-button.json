@@ -1,0 +1,123 @@
+{
+  "catalog": {
+    "slug": "button",
+    "name": "Button",
+    "category": "Inputs",
+    "summary": "A clear action primitive with visual variants, sizes, and a busy state.",
+    "sourceFile": "GammaButton.tsx",
+    "status": "Stable",
+    "props": [
+      {
+        "name": "variant",
+        "type": "primary | secondary | quiet",
+        "default": "primary",
+        "description": "Visual priority of the action."
+      },
+      {
+        "name": "size",
+        "type": "sm | md",
+        "default": "md",
+        "description": "Control height and spacing."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables repeat activation and displays progress."
+      }
+    ],
+    "notes": [
+      "Use one primary action in each local decision area.",
+      "Busy state preserves button width."
+    ]
+  },
+  "source": "import type { ButtonHTMLAttributes } from \"react\";\n\nexport interface GammaButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: \"primary\" | \"secondary\" | \"quiet\";\n  size?: \"sm\" | \"md\";\n  loading?: boolean;\n}\n\nexport function GammaButton({\n  variant = \"primary\",\n  size = \"md\",\n  loading = false,\n  children,\n  disabled,\n  className = \"\",\n  ...props\n}: GammaButtonProps) {\n  return (\n    <button\n      className={`gamma-button gamma-button-${variant} gamma-button-${size} ${className}`}\n      disabled={disabled || loading}\n      aria-busy={loading}\n      {...props}\n    >\n      {loading && <span className=\"button-spinner\" aria-hidden=\"true\" />}\n      {children}\n    </button>\n  );\n}\n",
+  "example": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { GammaButton } from \"@/components\";\nimport \"./example.css\";\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-row\">\n        <GammaButton onClick={() => console.info(\"Saved\")}>Save changes</GammaButton>\n        <GammaButton variant=\"secondary\">Cancel</GammaButton>\n        <GammaButton variant=\"quiet\">Learn more</GammaButton>\n      </div>\n    </main>\n  );\n}\n",
+  "references": [
+    {
+      "label": "shadcn/ui",
+      "url": "https://ui.shadcn.com/",
+      "role": "Primitive approach"
+    },
+    {
+      "label": "Amicro",
+      "url": "https://github.com/Subhan-code/Amicro--Micro-transitions-",
+      "role": "Motion reference"
+    }
+  ],
+  "brief": {
+    "slug": "button",
+    "name": "Button",
+    "category": "Inputs",
+    "status": "Stable",
+    "summary": "A clear action primitive with visual variants, sizes, and a busy state.",
+    "bestFor": "Choose Button when the interface needs a clear action primitive with visual variants, sizes, and a busy state.",
+    "avoidWhen": "Avoid it when the value is not user-editable or when one clear action is enough.",
+    "keywords": [
+      "button",
+      "Button",
+      "Inputs",
+      "A clear action primitive with visual variants, sizes, and a busy state.",
+      "variant",
+      "size",
+      "loading"
+    ],
+    "pairsWith": [
+      "Quick command",
+      "Magnetic button",
+      "OTP input"
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "primary | secondary | quiet",
+        "default": "primary",
+        "description": "Visual priority of the action."
+      },
+      {
+        "name": "size",
+        "type": "sm | md",
+        "default": "md",
+        "description": "Control height and spacing."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables repeat activation and displays progress."
+      }
+    ],
+    "notes": [
+      "Use one primary action in each local decision area.",
+      "Busy state preserves button width."
+    ],
+    "usage": {
+      "filename": "Example.tsx",
+      "language": "typescript",
+      "styling": "css",
+      "code": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { GammaButton } from \"@/components\";\nimport \"./example.css\";\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-row\">\n        <GammaButton onClick={() => console.info(\"Saved\")}>Save changes</GammaButton>\n        <GammaButton variant=\"secondary\">Cancel</GammaButton>\n        <GammaButton variant=\"quiet\">Learn more</GammaButton>\n      </div>\n    </main>\n  );\n}\n"
+    },
+    "designSystem": "gamma",
+    "references": [
+      {
+        "label": "shadcn/ui",
+        "url": "https://ui.shadcn.com/",
+        "role": "Primitive approach"
+      },
+      {
+        "label": "Amicro",
+        "url": "https://github.com/Subhan-code/Amicro--Micro-transitions-",
+        "role": "Motion reference"
+      }
+    ],
+    "validation": {
+      "state": "catalogued",
+      "loop": "catalogued",
+      "score": null,
+      "openFeedback": 0,
+      "designReview": "missing",
+      "evidenceGate": false
+    },
+    "markdown": "# Button\n\nA clear action primitive with visual variants, sizes, and a busy state.\n\n**Category:** Inputs · **Status:** Stable · **Default system:** gamma\n\n## Choose it when\n\nChoose Button when the interface needs a clear action primitive with visual variants, sizes, and a busy state.\n\n## Avoid it when\n\nAvoid it when the value is not user-editable or when one clear action is enough.\n\n## Pairs with\n\n- Quick command\n- Magnetic button\n- OTP input\n\n## Usage\n\n```tsx\n\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { GammaButton } from \"@/components\";\nimport \"./example.css\";\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-row\">\n        <GammaButton onClick={() => console.info(\"Saved\")}>Save changes</GammaButton>\n        <GammaButton variant=\"secondary\">Cancel</GammaButton>\n        <GammaButton variant=\"quiet\">Learn more</GammaButton>\n      </div>\n    </main>\n  );\n}\n```\n\n## Props\n\n- `variant` · primary | secondary | quiet · default primary — Visual priority of the action.\n- `size` · sm | md · default md — Control height and spacing.\n- `loading` · boolean · default false — Disables repeat activation and displays progress.\n\n## Behavior and accessibility\n\n- Use one primary action in each local decision area.\n- Busy state preserves button width.\n\n## Evidence\n\n- State: catalogued\n- Validation loop: catalogued\n- Reproduction score: not scored\n- Design review: missing\n- Open feedback: 0\n\n### References\n\n- [shadcn/ui](https://ui.shadcn.com/) — Primitive approach\n- [Amicro](https://github.com/Subhan-code/Amicro--Micro-transitions-) — Motion reference\n"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "share-a-book--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "rcn-shared-reading",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Turn a shared-book moment into a two-way exchange by following the child's interest and responding without requiring a correct spoken answer.",
+  "content": {
+    "title": "Does a point count as a turn?",
+    "question": "Your child points at a bus in a book but says nothing. How can you share the story without asking for a correct word?",
+    "explanation": "A shared book can be a conversation about pictures; you do not have to read every printed word. A point shows a possible focus for your response. You might say, “A bus! We saw one outside,” then leave room for a look, gesture, sound or words. The child does not need to repeat “bus” to contribute. If the child is no longer enjoying the book, you can stop or try a story or song another time. Use the language you feel comfortable sharing.",
+    "answer": "Follow the point: comment on the bus and leave a turn for the child. Gestures, looks and sounds can be contributions too. Shared reading is an exchange, not a requirement to name the picture or finish the book."
+  }
+}

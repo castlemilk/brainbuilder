@@ -1,0 +1,34 @@
+{
+  "id": "technique-fast-slow--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Find the middle by following links rather than using array length.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Why does a two-speed walk find the second middle?",
+    "question": "For the acyclic chain 4→0→7→2→null, which node index does the second-middle rule return?",
+    "explanation": "After two iterations, fast reaches null and slow reaches the third reachable node, index 7.",
+    "answer": "7.. After two iterations, fast reaches null and slow reaches the third reachable node, index 7."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "For the acyclic chain 4→0→7→2→null, which node index does the second-middle rule return?",
+      "options": [
+        "7.",
+        "0.",
+        "2."
+      ],
+      "answer": 0,
+      "explanation": "After two iterations, fast reaches null and slow reaches the third reachable node, index 7."
+    }
+  ],
+  "feedback": {
+    "a": "After two iterations, fast reaches null and slow reaches the third reachable node, index 7.",
+    "b": "0 is the first middle. The stated guard and equal starting cursors choose the second middle of four nodes.",
+    "c": "2 is the final node, reached by a one-speed walk to the end rather than the coordinated middle walk."
+  }
+}

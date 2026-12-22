@@ -1,0 +1,12 @@
+{
+  "id": "red-black--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "objective": "Locate the node where each left-leaning insertion repair applies and explain how the repair preserves search-tree order.",
+  "sourceIds": [
+    "princeton-balanced",
+    "princeton-red-black-code"
+  ],
+  "status": "skipped",
+  "reason": "The Red-black trees: keep an ordered bookshelf short learner changes a selection on a concrete board, receives causal remediation and can reveal a worked solution before explicitly checking it. Three distinct cases already expose the consequences. A separate branching character story would repeat these same decisions and make the real mechanism harder to locate; the selected challenge remains a complete playable activity."
+}

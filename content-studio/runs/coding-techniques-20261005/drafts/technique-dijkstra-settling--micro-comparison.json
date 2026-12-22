@@ -1,0 +1,13 @@
+{
+  "id": "technique-dijkstra-settling--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-shortest-paths",
+    "princeton-pq"
+  ],
+  "objective": "Distinguish tentative relaxation from final settlement.",
+  "status": "skipped",
+  "reason": "The objective applies when can a tentative distance become final? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A vertex first discovered at cost 7 may improve before settlement.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

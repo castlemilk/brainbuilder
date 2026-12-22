@@ -1,0 +1,35 @@
+{
+  "id": "technique-paired-prefix-dp--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Interpret state (i,j) as a pair of prefix lengths.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Do two prefixes need a shared subsequence or a set of edits?",
+    "question": "Compare empty string '' with 'dog'. What are LCS length and unit-cost edit distance?",
+    "explanation": "No character is shared with an empty string. Three insertions are required to construct 'dog'.",
+    "answer": "LCS 0, edit distance 3. No character is shared with an empty string. Three insertions are required to construct 'dog'."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Compare empty string '' with 'dog'. What are LCS length and unit-cost edit distance?",
+      "options": [
+        "LCS 0, edit distance 3",
+        "Both 0",
+        "Both 3"
+      ],
+      "answer": 0,
+      "explanation": "No character is shared with an empty string. Three insertions are required to construct 'dog'."
+    }
+  ],
+  "feedback": {
+    "borders": "No character is shared with an empty string. Three insertions are required to construct 'dog'.",
+    "zeros": "That uses the LCS border for edit distance. Transforming an empty string still requires inserting each target character.",
+    "threes": "Length 3 belongs to the target, not a shared subsequence. Empty input shares no characters."
+  }
+}

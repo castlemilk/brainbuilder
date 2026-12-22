@@ -1,0 +1,22 @@
+{
+  "id": "dp-lcs--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 3,
+  "sourceIds": [
+    "mit-dp-prefixes"
+  ],
+  "objective": "Distinguish subsequence from contiguous substring.",
+  "status": "draft",
+  "content": {
+    "title": "How do two prefixes share a subsequence?",
+    "question": "How can skipping a character preserve a subsequence when contiguous matching would fail?",
+    "explanation": "length[i][j] is the longest common subsequence length of a[0:i] and b[0:j]. These are prefix lengths, not character positions. On a mismatch, the final two characters cannot be the same selected subsequence element, so at least one must be skipped. On a match, an optimal common subsequence can include that matching pair, extending the best smaller two-prefix answer by one. CAB and ACB end in B. The diagonal smaller-prefix value is 1, so the final length is 2. Both AB and CB are valid common subsequences.",
+    "answer": "A subsequence permits gaps while preserving order, so a mismatch can skip the final character of either prefix and retain the larger result. A match extends the diagonal by one. A contiguous substring cannot retain characters across such a gap and therefore needs a different state and transition."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-lcs.svg",
+    "alt": "Original strings a = CAB, b = ACB; labels are prefixes. Rows [\"∅\",\"C\",\"CA\",\"CAB\"], columns [\"∅\",\"A\",\"AC\",\"ACB\"], values [[0,0,0,0],[0,0,1,1],[0,1,1,1],[0,1,1,2]]. CAB and ACB end in B. The diagonal smaller-prefix value is 1, so the final length is 2. Both AB and CB are valid common subsequences.",
+    "caption": "CAB and ACB end in B. The diagonal smaller-prefix value is 1, so the final length is 2. Both AB and CB are valid common subsequences."
+  }
+}

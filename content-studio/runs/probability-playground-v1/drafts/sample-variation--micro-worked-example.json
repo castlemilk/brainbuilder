@@ -1,0 +1,28 @@
+{
+  "id": "sample-variation--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-long-run", "openstax-sample-proportion", "psu-sampling-distributions", "authoring-checks"],
+  "objective": "Distinguish a model probability from an observed sample proportion and explain why a finite sample need not match the model exactly.",
+  "content": {
+    "title": "Two numbers describe two things",
+    "question": "The model has 3 blue of 6 counters, but ten replacement draws contain 4 blue results. What should you report?",
+    "explanation": "Keep the model and the record separate. The model describes the bag before any draw. The sample proportion describes this particular finite run. Both can be calculated from counts, but they answer different questions.",
+    "steps": [
+      {
+        "title": "Calculate the model",
+        "body": "Before each replacement draw, 3 of 6 counters are blue. The model probability is p=3/6=0.5."
+      },
+      {
+        "title": "Calculate the observed proportion",
+        "body": "The run contains 4 blue results among 10 draws. Its observed sample proportion is p-hat=4/10=0.4."
+      },
+      {
+        "title": "Interpret the difference",
+        "body": "The observed 0.4 is below the model 0.5 by 0.1, but that is possible in a finite random run. More independent draws tend to make proportions less variable around the model; no fixed run is guaranteed to be closer."
+      }
+    ],
+    "answer": "Report p=0.5 as the model probability and p-hat=0.4 as the observed proportion in this ten-draw sample. A finite sample can differ above or below its model. Repeated larger samples tend to stabilise around p, but 'tends' does not promise that every larger sample is closer."
+  }
+}

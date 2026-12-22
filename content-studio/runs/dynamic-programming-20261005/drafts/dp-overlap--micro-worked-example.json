@@ -1,0 +1,34 @@
+{
+  "id": "dp-overlap--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Recognize repeated subproblems in a recursion tree.",
+  "status": "draft",
+  "content": {
+    "title": "Why does recursion repeat the same work?",
+    "question": "What does uncachedFib return for the constructed teaching input, and why?",
+    "explanation": "Input: [6]. F(k) is the k-th Fibonacci value under F(0) = 0 and F(1) = 1. Calls with the same k ask the same question. F(k) = F(k-1) + F(k-2) for k >= 2. F(0) = 0 and F(1) = 1; these differ from the stair-route base because they define a different sequence.",
+    "steps": [
+      {
+        "title": "Fix the two bases",
+        "body": "The convention is F(0) = 0 and F(1) = 1. The board tracks distinct answers, not the number of calls."
+      },
+      {
+        "title": "Solve one repeated kind of request",
+        "body": "F(2) = 1. In the naive call tree for F(6), F(2) is evaluated five separate times despite always returning this value."
+      },
+      {
+        "title": "Spot the overlap",
+        "body": "F(4) = F(3) + F(2) = 3. It is requested from both the F(5) branch and the root F(6) branch. Repeated requests have one state key: 4."
+      },
+      {
+        "title": "Compare tree work to state work",
+        "body": "The result is F(6) = 8. There are only seven distinct keys, 0 through 6, but the uncached implementation makes 25 total calls."
+      }
+    ],
+    "answer": "Verified result: 8. Every call F(k) returns the same value for a fixed k; without a cache, that fact does not prevent recomputing it."
+  }
+}

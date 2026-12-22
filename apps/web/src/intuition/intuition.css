@@ -1,0 +1,93 @@
+.intuition-workshop {
+  min-width: 0;
+  padding-top: var(--bb-space-xl);
+  border-top: 1px solid var(--bb-line);
+  color: var(--bb-ink);
+  font: 400 1.0625rem/1.6 var(--bb-font-body);
+  overflow-wrap: anywhere;
+}
+.intuition-workshop h2 { font: 600 1.5rem/1.32 var(--bb-font-display); }
+.intuition-workshop h3 { font: 600 1.25rem/1.4 var(--bb-font-body); }
+.intuition-workshop h4, .intuition-board figcaption { font-weight: 600; }
+.intuition-workshop p { max-width: 65ch; }
+.intuition-eyebrow, .intuition-evidence, .intuition-storage, .intuition-progress p,
+.intuition-selection-instruction, .intuition-controls span, .intuition-relationships {
+  color: var(--bb-muted);
+  font-size: .9375rem;
+}
+.intuition-eyebrow { margin-bottom: var(--bb-space-xs); }
+.intuition-analogy { display: grid; gap: var(--bb-space-md); margin-top: var(--bb-space-lg); }
+.intuition-bridge { padding: var(--bb-space-lg); border-radius: var(--bb-radius-control); background: var(--bb-selection); }
+.intuition-limit { font-size: 1rem; color: var(--bb-muted); }
+.intuition-play { margin-top: var(--bb-space-xl); }
+.intuition-controls, .intuition-help-controls, .intuition-rounds, .intuition-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bb-space-md);
+  align-items: center;
+}
+.intuition-rounds { margin-block: var(--bb-space-lg); }
+.intuition-rounds button, .intuition-tile {
+  min-height: var(--bb-control-min-height);
+  max-width: 100%;
+  border: 1px solid var(--bb-boundary);
+  border-radius: var(--bb-radius-control);
+  padding: 10px 14px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+  background: var(--bb-surface);
+  color: var(--bb-ink);
+}
+.intuition-workshop button[aria-pressed=true] { background: var(--bb-selection); border-color: var(--bb-action); }
+.intuition-rounds button:disabled { opacity: .65; }
+.intuition-workshop button:hover:not(:disabled) { border-color: var(--bb-action); }
+.intuition-prompt, .intuition-relationships, .intuition-help-copy, .intuition-help-controls { margin-top: var(--bb-space-md); }
+.intuition-board {
+  margin-block: var(--bb-space-lg);
+  padding: var(--bb-space-lg);
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius-panel);
+  background: var(--bb-surface);
+}
+.intuition-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--bb-space-md);
+  margin-top: var(--bb-space-lg);
+}
+.intuition-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-xs);
+  min-width: 0;
+  padding: var(--bb-space-md);
+}
+.intuition-tile strong { font-weight: 600; }
+.intuition-tile small, .intuition-tile-state { font-size: .9375rem; font-weight: 400; color: var(--bb-muted); }
+.intuition-tile-state { margin-top: auto; color: var(--bb-action); }
+.intuition-tile[aria-pressed=true] .intuition-tile-state { font-weight: 600; }
+.intuition-relationships ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.intuition-metric { margin-top: var(--bb-space-md); font-size: 1rem; font-weight: 600; }
+.intuition-help, .intuition-next, .intuition-evidence, .intuition-storage, .intuition-explanation { margin-top: var(--bb-space-lg); }
+.intuition-feedback, .intuition-completion, .intuition-storage[data-error=true] {
+  margin-top: var(--bb-space-lg);
+  padding: var(--bb-space-lg);
+  border-radius: var(--bb-radius-control);
+  background: var(--bb-surface);
+}
+.intuition-feedback[data-result=incorrect], .intuition-storage[data-error=true] {
+  color: var(--bb-danger);
+  background: var(--bb-danger-surface);
+}
+.intuition-feedback[data-result=correct], .intuition-completion {
+  color: var(--bb-success);
+  background: var(--bb-success-surface);
+}
+.intuition-explanation { border-left: 3px solid var(--bb-action); padding-left: var(--bb-space-lg); }
+.intuition-explanation p, .intuition-completion p { margin-top: var(--bb-space-sm); }
+@media (max-width: 639px) {
+  .intuition-board { padding: var(--bb-space-md); }
+  .intuition-rounds button, .intuition-workshop .bb-button { width: 100%; }
+  .intuition-tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+}

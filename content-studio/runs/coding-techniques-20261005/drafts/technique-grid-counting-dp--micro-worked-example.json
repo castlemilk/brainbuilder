@@ -1,0 +1,35 @@
+{
+  "id": "technique-grid-counting-dp--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Derive route counts from the final move.",
+  "status": "draft",
+  "content": {
+    "title": "Why does a blocked cell erase every route through it?",
+    "question": "What does countedGridRoutes return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[[0,0,0],[0,1,0],[0,0,0]]]. A route to a free cell arrives either from directly above or directly left. The two final moves are disjoint, so add their counts. A blocked cell admits no route and must become zero even if a top predecessor had paths. In row-major order, dp[c] still contains the top count before assignment, while dp[c−1] contains the updated left count. Seed dp[0]=1 as the empty route at the start; if the start is blocked, its first update correctly clears that seed. During a row, entries before c describe the current row; entries at c and after it still describe the previous row. The update combines the correct top and left counts or resets the current blocked cell.",
+    "answer": "Result: 2. During a row, entries before c describe the current row; entries at c and after it still describe the previous row. The update combines the correct top and left counts or resets the current blocked cell.",
+    "steps": [
+      {
+        "title": "Initialize a teaching grid",
+        "body": "Grid [[0,0,0],[0,1,0],[0,0,0]] uses 1 for blocked and permits only right/down moves. Before row 0, dp=[1,0,0]. This convention differs from island grids, where 1 means land."
+      },
+      {
+        "title": "Fill the first row",
+        "body": "Row 0 is free, so left-to-right updates produce [1,1,1]. Each cell has exactly one route along the top edge."
+      },
+      {
+        "title": "Erase a blocked predecessor",
+        "body": "At row 1, column 0 stays 1; blocked column 1 resets to 0; column 2 combines top 1 and left 0, leaving 1. The row is [1,0,1]. Retaining the center's old 1 would count illegal paths."
+      },
+      {
+        "title": "Reach the destination",
+        "body": "The final free row becomes [1,1,2]. There are exactly two routes, around opposite sides of the center. A blocked destination always resets the last count to 0; empty dimensions also return 0."
+      }
+    ]
+  }
+}

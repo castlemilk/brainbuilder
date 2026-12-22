@@ -1,0 +1,17 @@
+{
+  "id": "technique-hash-membership--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash"
+  ],
+  "objective": "Find a target pair while preserving earliest-index tie rules.",
+  "status": "draft",
+  "content": {
+    "title": "What must a lookup table remember?",
+    "question": "What must a lookup table remember?",
+    "explanation": "For a target pair ending at j, only earlier positions are legal partners. Looking up target-values[j] before recording position j avoids pairing an element with itself. Scanning j in order guarantees the smallest ending index; retaining the first index for each value guarantees the smallest starting index for that ending. For consecutive chains, a set removes duplicate occurrences, and only a value whose predecessor is absent starts a scan. Every chain is then walked once, rather than starting a new scan from every member. Hash operations are expected constant time under ordinary hash-table assumptions; this is not an unconditional worst-case guarantee.",
+    "answer": "Trade stored membership for repeated scanning, keeping exactly the history required by the output contract. Before checking position j, the map contains the earliest index of every distinct value strictly before j. For chain scans, a start has no predecessor, so each distinct value belongs to exactly one scanned chain."
+  }
+}

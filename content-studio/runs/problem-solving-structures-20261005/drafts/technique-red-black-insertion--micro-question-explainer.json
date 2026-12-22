@@ -1,0 +1,19 @@
+{
+  "id": "technique-red-black-insertion--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "princeton-balanced",
+    "princeton-red-black-code",
+    "princeton-hash",
+    "princeton-pq"
+  ],
+  "objective": "Interpret a red link as the two-key node of a 2–3 search tree.",
+  "status": "draft",
+  "content": {
+    "title": "How do red links keep an ordered tree short?",
+    "question": "How do red links keep an ordered tree short?",
+    "explanation": "Choose a balanced search tree for changing keys that must remain ordered, especially neighbor or range queries. A hash table suits exact-key membership; a heap suits repeatedly taking the smallest or largest key. Their operations answer different questions. This lesson implements a left-leaning red-black (LLRB) set with insertion, membership and sorted traversal; deletion and augmented rank/select need additional algorithms. An ordinary BST can become a chain when sorted keys arrive. In this LLRB variant, one left red link joins two keys into a conceptual 2–3-tree node. Contracting red links leaves a tree whose root-to-null paths have the same black height. Red links cannot be consecutive, so an actual path has at most about twice as many links as the contracted path. This gives logarithmic height and logarithmic worst-case search and insertion. A node’s red field describes its incoming link, not a separate ordering rule. Null links are black and the public root is black. The left-leaning restriction belongs to this variant; general red-black trees may allow right red links.",
+    "answer": "Red left links join two keys into conceptual 2–3-tree nodes. Equal black height keeps that contracted tree balanced, and the ban on consecutive reds limits how much each path can expand. Rotations preserve key order while transferring link colors; color splits restore the representation after insertion. These rules keep search and insertion logarithmic. This lesson's left-leaning insertion repairs do not implement deletion."
+  }
+}

@@ -1,0 +1,617 @@
+{
+  "version": 1,
+  "reviewer": "micro-content-review",
+  "runDigest": "f320229cfe846a256696dd60e0a53acb685d436c93af83df92edef513b9728ae",
+  "decisions": [
+    {
+      "taskId": "dfs-bfs--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Rooms, directed doors and the ripple map explicitly to vertices, edges and equal-edge BFS layers; paused DFS frames preserve a neighbor order without promising a shortest route. The conclusion directly resolves the mechanism and preserves its limiting conditions.",
+      "evidence": [
+        "Checked evidence: princeton-graph, princeton-bfs-paths, princeton-dfs-frames; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual raw topic has a substantive analogy, formal bridge, explicit analogy limit and transferable answer, all preserved by the host assembly."
+      ]
+    },
+    {
+      "taskId": "dfs-bfs--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The constructed guided input, three reasoned steps and explicit final selection agree with the separately solved board. Selected-object labels use “and”, so they do not imply sum aggregation where min or max is required.",
+      "evidence": [
+        "Checked evidence: princeton-graph, princeton-bfs-paths, princeton-dfs-frames; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "FIFO after S,A is [B,C,D]; next is B.",
+        "Worked result remains available through explicit help or after checking, without animation or an unavailable recording."
+      ]
+    },
+    {
+      "taskId": "dfs-bfs--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped because the selected challenge already exposes this exact relationship in labeled selectable tiles, numerical state and explicit connections with a complete native text equivalent; another static asset would duplicate the bounded objective. The revised reason makes no unsupported claim that a legacy formal lesson has a diagram.",
+      "evidence": [
+        "Rooms, directed doors and the ripple map explicitly to vertices, edges and equal-edge BFS layers; paused DFS frames preserve a neighbor order without promising a shortest route.",
+        "Checked evidence: princeton-graph, princeton-bfs-paths, princeton-dfs-frames; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; FIFO after S,A is [B,C,D]; next is B."
+      ]
+    },
+    {
+      "taskId": "dfs-bfs--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because the everyday/formal correspondence and conditions that change the result are already adjacent in the approved explainer, and the changed cases exercise that distinction. A separate alternative-method entry would repeat this supplement’s bounded mechanism rather than add a new shared-operation choice.",
+      "evidence": [
+        "Rooms, directed doors and the ripple map explicitly to vertices, edges and equal-edge BFS layers; paused DFS frames preserve a neighbor order without promising a shortest route.",
+        "Checked evidence: princeton-graph, princeton-bfs-paths, princeton-dfs-frames; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; FIFO after S,A is [B,C,D]; next is B."
+      ]
+    },
+    {
+      "taskId": "dfs-bfs--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the learner already commits meaningful board decisions, receives error remediation and can reveal a worked solution in three distinct cases. A second branching character narrative would repeat those consequences; no missing story or recording is represented as complete.",
+      "evidence": [
+        "Rooms, directed doors and the ripple map explicitly to vertices, edges and equal-edge BFS layers; paused DFS frames preserve a neighbor order without promising a shortest route.",
+        "Checked evidence: princeton-graph, princeton-bfs-paths, princeton-dfs-frames; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; FIFO after S,A is [B,C,D]; next is B."
+      ]
+    },
+    {
+      "taskId": "dfs-bfs--micro-challenge",
+      "verdict": "approved",
+      "reason": "All three guided/application/transfer decisions have unique accepted selections under their stated rules; the explanations resolve each result and identify plausible errors. Help/reveal is recorded separately from a clean first attempt, and optional completion does not solve a runner exercise or course checkpoint.",
+      "evidence": [
+        "Checked evidence: princeton-graph, princeton-bfs-paths, princeton-dfs-frames; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "FIFO after S,A is [B,C,D]; next is B.",
+        "Active A frame tries C before D; S's B remains suspended.",
+        "Distances {\"s\":0,\"a\":1,\"b\":1,\"c\":2,\"d\":2,\"e\":2}; E→S cannot replace S's 0.",
+        "Every selectable subset was compared with the independently solved set. All 30 actual boards passed wrong/check, hint/reveal without unlock, restart, remount, assisted finish, independent finish and duplicate-check preservation."
+      ]
+    },
+    {
+      "taskId": "red-black--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The clipped bookshelf maps to the left-leaning 2–3 representation and local repairs while explicitly limiting colors, temporary insertion states and deletion scope. The conclusion directly resolves the mechanism and preserves its limiting conditions.",
+      "evidence": [
+        "Checked evidence: princeton-balanced, princeton-red-black-code; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual raw topic has a substantive analogy, formal bridge, explicit analogy limit and transferable answer, all preserved by the host assembly."
+      ]
+    },
+    {
+      "taskId": "red-black--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The constructed guided input, three reasoned steps and explicit final selection agree with the separately solved board. Selected-object labels use “and”, so they do not imply sum aggregation where min or max is required.",
+      "evidence": [
+        "Checked evidence: princeton-balanced, princeton-red-black-code; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Rotate at 8: inorder [8,12], root 12B/left8R; every NIL path black count2.",
+        "Worked result remains available through explicit help or after checking, without animation or an unavailable recording."
+      ]
+    },
+    {
+      "taskId": "red-black--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped because the selected challenge already exposes this exact relationship in labeled selectable tiles, numerical state and explicit connections with a complete native text equivalent; another static asset would duplicate the bounded objective. The revised reason makes no unsupported claim that a legacy formal lesson has a diagram.",
+      "evidence": [
+        "The clipped bookshelf maps to the left-leaning 2–3 representation and local repairs while explicitly limiting colors, temporary insertion states and deletion scope.",
+        "Checked evidence: princeton-balanced, princeton-red-black-code; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Rotate at 8: inorder [8,12], root 12B/left8R; every NIL path black count2."
+      ]
+    },
+    {
+      "taskId": "red-black--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because the everyday/formal correspondence and conditions that change the result are already adjacent in the approved explainer, and the changed cases exercise that distinction. A separate alternative-method entry would repeat this supplement’s bounded mechanism rather than add a new shared-operation choice.",
+      "evidence": [
+        "The clipped bookshelf maps to the left-leaning 2–3 representation and local repairs while explicitly limiting colors, temporary insertion states and deletion scope.",
+        "Checked evidence: princeton-balanced, princeton-red-black-code; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Rotate at 8: inorder [8,12], root 12B/left8R; every NIL path black count2."
+      ]
+    },
+    {
+      "taskId": "red-black--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the learner already commits meaningful board decisions, receives error remediation and can reveal a worked solution in three distinct cases. A second branching character narrative would repeat those consequences; no missing story or recording is represented as complete.",
+      "evidence": [
+        "The clipped bookshelf maps to the left-leaning 2–3 representation and local repairs while explicitly limiting colors, temporary insertion states and deletion scope.",
+        "Checked evidence: princeton-balanced, princeton-red-black-code; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Rotate at 8: inorder [8,12], root 12B/left8R; every NIL path black count2."
+      ]
+    },
+    {
+      "taskId": "red-black--micro-challenge",
+      "verdict": "approved",
+      "reason": "All three guided/application/transfer decisions have unique accepted selections under their stated rules; the explanations resolve each result and identify plausible errors. Help/reveal is recorded separately from a clean first attempt, and optional completion does not solve a runner exercise or course checkpoint.",
+      "evidence": [
+        "Checked evidence: princeton-balanced, princeton-red-black-code; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Rotate at 8: inorder [8,12], root 12B/left8R; every NIL path black count2.",
+        "Rotate at 30, then split 20: inorder [10,20,30], all three black; NIL path count3.",
+        "Split at20 gives40B/left20R/right60B, children10B/30B; all6 NIL paths black count3.",
+        "Every selectable subset was compared with the independently solved set. All 30 actual boards passed wrong/check, hint/reveal without unlock, restart, remount, assisted finish, independent finish and duplicate-check preservation."
+      ]
+    },
+    {
+      "taskId": "knapsack--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The backpack notebook explains take/skip state reuse with integer weights, at-most capacity and one copy; splitting, unlimited reuse and exact-weight semantics are explicit changes of problem. The conclusion directly resolves the mechanism and preserves its limiting conditions.",
+      "evidence": [
+        "Checked evidence: mit-algorithms, mit-knapsack; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual raw topic has a substantive analogy, formal bridge, explicit analogy limit and transferable answer, all preserved by the host assembly."
+      ]
+    },
+    {
+      "taskId": "knapsack--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The constructed guided input, three reasoned steps and explicit final selection agree with the separately solved board. Selected-object labels use “and”, so they do not imply sum aggregation where min or max is required.",
+      "evidence": [
+        "Checked evidence: mit-algorithms, mit-knapsack; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "All8 subsets checked; unique optimum value7, weight5; legal [{\"ids\":[],\"weight\":0,\"value\":0},{\"ids\":[\"art\"],\"weight\":2,\"value\":3},{\"ids\":[\"water\"],\"weight\":3,\"value\":4},{\"ids\":[\"art\",\"water\"],\"weight\":5,\"value\":7},{\"ids\":[\"blanket\"],\"weight\":4,\"value\":5}].",
+        "Worked result remains available through explicit help or after checking, without animation or an unavailable recording."
+      ]
+    },
+    {
+      "taskId": "knapsack--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped because the selected challenge already exposes this exact relationship in labeled selectable tiles, numerical state and explicit connections with a complete native text equivalent; another static asset would duplicate the bounded objective. The revised reason makes no unsupported claim that a legacy formal lesson has a diagram.",
+      "evidence": [
+        "The backpack notebook explains take/skip state reuse with integer weights, at-most capacity and one copy; splitting, unlimited reuse and exact-weight semantics are explicit changes of problem.",
+        "Checked evidence: mit-algorithms, mit-knapsack; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; All8 subsets checked; unique optimum value7, weight5; legal [{\"ids\":[],\"weight\":0,\"value\":0},{\"ids\":[\"art\"],\"weight\":2,\"value\":3},{\"ids\":[\"water\"],\"weight\":3,\"value\":4},{\"ids\":[\"art\",\"water\"],\"weight\":5,\"value\":7},{\"ids\":[\"blanket\"],\"weight\":4,\"value\":5}]."
+      ]
+    },
+    {
+      "taskId": "knapsack--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because the everyday/formal correspondence and conditions that change the result are already adjacent in the approved explainer, and the changed cases exercise that distinction. A separate alternative-method entry would repeat this supplement’s bounded mechanism rather than add a new shared-operation choice.",
+      "evidence": [
+        "The backpack notebook explains take/skip state reuse with integer weights, at-most capacity and one copy; splitting, unlimited reuse and exact-weight semantics are explicit changes of problem.",
+        "Checked evidence: mit-algorithms, mit-knapsack; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; All8 subsets checked; unique optimum value7, weight5; legal [{\"ids\":[],\"weight\":0,\"value\":0},{\"ids\":[\"art\"],\"weight\":2,\"value\":3},{\"ids\":[\"water\"],\"weight\":3,\"value\":4},{\"ids\":[\"art\",\"water\"],\"weight\":5,\"value\":7},{\"ids\":[\"blanket\"],\"weight\":4,\"value\":5}]."
+      ]
+    },
+    {
+      "taskId": "knapsack--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the learner already commits meaningful board decisions, receives error remediation and can reveal a worked solution in three distinct cases. A second branching character narrative would repeat those consequences; no missing story or recording is represented as complete.",
+      "evidence": [
+        "The backpack notebook explains take/skip state reuse with integer weights, at-most capacity and one copy; splitting, unlimited reuse and exact-weight semantics are explicit changes of problem.",
+        "Checked evidence: mit-algorithms, mit-knapsack; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; All8 subsets checked; unique optimum value7, weight5; legal [{\"ids\":[],\"weight\":0,\"value\":0},{\"ids\":[\"art\"],\"weight\":2,\"value\":3},{\"ids\":[\"water\"],\"weight\":3,\"value\":4},{\"ids\":[\"art\",\"water\"],\"weight\":5,\"value\":7},{\"ids\":[\"blanket\"],\"weight\":4,\"value\":5}]."
+      ]
+    },
+    {
+      "taskId": "knapsack--micro-challenge",
+      "verdict": "approved",
+      "reason": "All three guided/application/transfer decisions have unique accepted selections under their stated rules; the explanations resolve each result and identify plausible errors. Help/reveal is recorded separately from a clean first attempt, and optional completion does not solve a runner exercise or course checkpoint.",
+      "evidence": [
+        "Checked evidence: mit-algorithms, mit-knapsack; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "All8 subsets checked; unique optimum value7, weight5; legal [{\"ids\":[],\"weight\":0,\"value\":0},{\"ids\":[\"art\"],\"weight\":2,\"value\":3},{\"ids\":[\"water\"],\"weight\":3,\"value\":4},{\"ids\":[\"art\",\"water\"],\"weight\":5,\"value\":7},{\"ids\":[\"blanket\"],\"weight\":4,\"value\":5}].",
+        "All8 subsets checked; unique optimum value12, weight5; legal [{\"ids\":[],\"weight\":0,\"value\":0},{\"ids\":[\"compass\"],\"weight\":1,\"value\":3},{\"ids\":[\"coat\"],\"weight\":3,\"value\":7},{\"ids\":[\"compass\",\"coat\"],\"weight\":4,\"value\":10},{\"ids\":[\"tent\"],\"weight\":4,\"value\":9},{\"ids\":[\"compass\",\"tent\"],\"weight\":5,\"value\":12}].",
+        "max(old[4]=0, old[2]=0+5)=5; current[2]+5 would illegally produce10.",
+        "Every selectable subset was compared with the independently solved set. All 30 actual boards passed wrong/check, hint/reveal without unlock, restart, remount, assisted finish, independent finish and duplicate-check preservation."
+      ]
+    },
+    {
+      "taskId": "heap--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The tournament explains parent/child partial order and the minimum boundary of a largest-k winner set without implying sorted siblings or the stream’s global minimum. The conclusion directly resolves the mechanism and preserves its limiting conditions.",
+      "evidence": [
+        "Checked evidence: princeton-pq; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual raw topic has a substantive analogy, formal bridge, explicit analogy limit and transferable answer, all preserved by the host assembly."
+      ]
+    },
+    {
+      "taskId": "heap--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The constructed guided input, three reasoned steps and explicit final selection agree with the separately solved board. Selected-object labels use “and”, so they do not imply sum aggregation where min or max is required.",
+      "evidence": [
+        "Checked evidence: princeton-pq; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Valid heap [2,5,4,9,7] removes root2; sibling5 preceding4 is permitted.",
+        "Worked result remains available through explicit help or after checking, without animation or an unavailable recording."
+      ]
+    },
+    {
+      "taskId": "heap--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped because the selected challenge already exposes this exact relationship in labeled selectable tiles, numerical state and explicit connections with a complete native text equivalent; another static asset would duplicate the bounded objective. The revised reason makes no unsupported claim that a legacy formal lesson has a diagram.",
+      "evidence": [
+        "The tournament explains parent/child partial order and the minimum boundary of a largest-k winner set without implying sorted siblings or the stream’s global minimum.",
+        "Checked evidence: princeton-pq; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Valid heap [2,5,4,9,7] removes root2; sibling5 preceding4 is permitted."
+      ]
+    },
+    {
+      "taskId": "heap--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because the everyday/formal correspondence and conditions that change the result are already adjacent in the approved explainer, and the changed cases exercise that distinction. A separate alternative-method entry would repeat this supplement’s bounded mechanism rather than add a new shared-operation choice.",
+      "evidence": [
+        "The tournament explains parent/child partial order and the minimum boundary of a largest-k winner set without implying sorted siblings or the stream’s global minimum.",
+        "Checked evidence: princeton-pq; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Valid heap [2,5,4,9,7] removes root2; sibling5 preceding4 is permitted."
+      ]
+    },
+    {
+      "taskId": "heap--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the learner already commits meaningful board decisions, receives error remediation and can reveal a worked solution in three distinct cases. A second branching character narrative would repeat those consequences; no missing story or recording is represented as complete.",
+      "evidence": [
+        "The tournament explains parent/child partial order and the minimum boundary of a largest-k winner set without implying sorted siblings or the stream’s global minimum.",
+        "Checked evidence: princeton-pq; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Valid heap [2,5,4,9,7] removes root2; sibling5 preceding4 is permitted."
+      ]
+    },
+    {
+      "taskId": "heap--micro-challenge",
+      "verdict": "approved",
+      "reason": "All three guided/application/transfer decisions have unique accepted selections under their stated rules; the explanations resolve each result and identify plausible errors. Help/reveal is recorded separately from a clean first attempt, and optional completion does not solve a runner exercise or course checkpoint.",
+      "evidence": [
+        "Checked evidence: princeton-pq; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Valid heap [2,5,4,9,7] removes root2; sibling5 preceding4 is permitted.",
+        "At new position5, parent position2/value4 swaps first; final heap [1,5,2,9,7,4].",
+        "Largest3 of [6,10,8,9] are10,9,8; old6 must leave. New boundary8.",
+        "Every selectable subset was compared with the independently solved set. All 30 actual boards passed wrong/check, hint/reveal without unlock, restart, remount, assisted finish, independent finish and duplicate-check preservation."
+      ]
+    },
+    {
+      "taskId": "trie--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Letter signposts and finish flags map to one-character edges, prefix subtrees and terminal membership, including a shorter word that has longer descendants. The conclusion directly resolves the mechanism and preserves its limiting conditions.",
+      "evidence": [
+        "Checked evidence: princeton-trie; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual raw topic has a substantive analogy, formal bridge, explicit analogy limit and transferable answer, all preserved by the host assembly."
+      ]
+    },
+    {
+      "taskId": "trie--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The constructed guided input, three reasoned steps and explicit final selection agree with the separately solved board. Selected-object labels use “and”, so they do not imply sum aggregation where min or max is required.",
+      "evidence": [
+        "Checked evidence: princeton-trie; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Edges c then a stop at nonterminal ca, before terminals car/cat.",
+        "Worked result remains available through explicit help or after checking, without animation or an unavailable recording."
+      ]
+    },
+    {
+      "taskId": "trie--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped because the selected challenge already exposes this exact relationship in labeled selectable tiles, numerical state and explicit connections with a complete native text equivalent; another static asset would duplicate the bounded objective. The revised reason makes no unsupported claim that a legacy formal lesson has a diagram.",
+      "evidence": [
+        "Letter signposts and finish flags map to one-character edges, prefix subtrees and terminal membership, including a shorter word that has longer descendants.",
+        "Checked evidence: princeton-trie; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Edges c then a stop at nonterminal ca, before terminals car/cat."
+      ]
+    },
+    {
+      "taskId": "trie--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because the everyday/formal correspondence and conditions that change the result are already adjacent in the approved explainer, and the changed cases exercise that distinction. A separate alternative-method entry would repeat this supplement’s bounded mechanism rather than add a new shared-operation choice.",
+      "evidence": [
+        "Letter signposts and finish flags map to one-character edges, prefix subtrees and terminal membership, including a shorter word that has longer descendants.",
+        "Checked evidence: princeton-trie; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Edges c then a stop at nonterminal ca, before terminals car/cat."
+      ]
+    },
+    {
+      "taskId": "trie--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the learner already commits meaningful board decisions, receives error remediation and can reveal a worked solution in three distinct cases. A second branching character narrative would repeat those consequences; no missing story or recording is represented as complete.",
+      "evidence": [
+        "Letter signposts and finish flags map to one-character edges, prefix subtrees and terminal membership, including a shorter word that has longer descendants.",
+        "Checked evidence: princeton-trie; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Edges c then a stop at nonterminal ca, before terminals car/cat."
+      ]
+    },
+    {
+      "taskId": "trie--micro-challenge",
+      "verdict": "approved",
+      "reason": "All three guided/application/transfer decisions have unique accepted selections under their stated rules; the explanations resolve each result and identify plausible errors. Help/reveal is recorded separately from a clean first attempt, and optional completion does not solve a runner exercise or course checkpoint.",
+      "evidence": [
+        "Checked evidence: princeton-trie; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Edges c then a stop at nonterminal ca, before terminals car/cat.",
+        "Terminal an plus subtree terminals ant/ante; bat belongs to another branch.",
+        "Existing a,p,p edges reach app; only its terminal flag changes, preserving apple/apt.",
+        "Every selectable subset was compared with the independently solved set. All 30 actual boards passed wrong/check, hint/reveal without unlock, restart, remount, assisted finish, independent finish and duplicate-check preservation."
+      ]
+    },
+    {
+      "taskId": "union-find--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Clubs explain representative equivalence and merges; the bridge distinguishes parent-pointer shortcuts from graph roads and restricts claims to added undirected edges. The conclusion directly resolves the mechanism and preserves its limiting conditions.",
+      "evidence": [
+        "Checked evidence: princeton-union-find; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual raw topic has a substantive analogy, formal bridge, explicit analogy limit and transferable answer, all preserved by the host assembly."
+      ]
+    },
+    {
+      "taskId": "union-find--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The constructed guided input, three reasoned steps and explicit final selection agree with the separately solved board. Selected-object labels use “and”, so they do not imply sum aggregation where min or max is required.",
+      "evidence": [
+        "Checked evidence: princeton-union-find; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Endpoints B,C occupy {A,B} and {C}; successful union reduces3 components to2.",
+        "Worked result remains available through explicit help or after checking, without animation or an unavailable recording."
+      ]
+    },
+    {
+      "taskId": "union-find--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped because the selected challenge already exposes this exact relationship in labeled selectable tiles, numerical state and explicit connections with a complete native text equivalent; another static asset would duplicate the bounded objective. The revised reason makes no unsupported claim that a legacy formal lesson has a diagram.",
+      "evidence": [
+        "Clubs explain representative equivalence and merges; the bridge distinguishes parent-pointer shortcuts from graph roads and restricts claims to added undirected edges.",
+        "Checked evidence: princeton-union-find; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Endpoints B,C occupy {A,B} and {C}; successful union reduces3 components to2."
+      ]
+    },
+    {
+      "taskId": "union-find--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because the everyday/formal correspondence and conditions that change the result are already adjacent in the approved explainer, and the changed cases exercise that distinction. A separate alternative-method entry would repeat this supplement’s bounded mechanism rather than add a new shared-operation choice.",
+      "evidence": [
+        "Clubs explain representative equivalence and merges; the bridge distinguishes parent-pointer shortcuts from graph roads and restricts claims to added undirected edges.",
+        "Checked evidence: princeton-union-find; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Endpoints B,C occupy {A,B} and {C}; successful union reduces3 components to2."
+      ]
+    },
+    {
+      "taskId": "union-find--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the learner already commits meaningful board decisions, receives error remediation and can reveal a worked solution in three distinct cases. A second branching character narrative would repeat those consequences; no missing story or recording is represented as complete.",
+      "evidence": [
+        "Clubs explain representative equivalence and merges; the bridge distinguishes parent-pointer shortcuts from graph roads and restricts claims to added undirected edges.",
+        "Checked evidence: princeton-union-find; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Endpoints B,C occupy {A,B} and {C}; successful union reduces3 components to2."
+      ]
+    },
+    {
+      "taskId": "union-find--micro-challenge",
+      "verdict": "approved",
+      "reason": "All three guided/application/transfer decisions have unique accepted selections under their stated rules; the explanations resolve each result and identify plausible errors. Help/reveal is recorded separately from a clean first attempt, and optional completion does not solve a runner exercise or course checkpoint.",
+      "evidence": [
+        "Checked evidence: princeton-union-find; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Endpoints B,C occupy {A,B} and {C}; successful union reduces3 components to2.",
+        "Only A↔C has equal component representatives; alternative A↔E or B↔G merges components.",
+        "First assignment is parent[A]=parent[B]=C; the representative stays D.",
+        "Every selectable subset was compared with the independently solved set. All 30 actual boards passed wrong/check, hint/reveal without unlock, restart, remount, assisted finish, independent finish and duplicate-check preservation."
+      ]
+    },
+    {
+      "taskId": "segment-tree--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Labeled boxes map to interval minima, disjoint exact covers and ancestor repair with explicit half-open bounds and minimum rather than additive aggregation. The conclusion directly resolves the mechanism and preserves its limiting conditions.",
+      "evidence": [
+        "Checked evidence: cmu-range-queries; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual raw topic has a substantive analogy, formal bridge, explicit analogy limit and transferable answer, all preserved by the host assembly."
+      ]
+    },
+    {
+      "taskId": "segment-tree--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The constructed guided input, three reasoned steps and explicit final selection agree with the separately solved board. Selected-object labels use “and”, so they do not imply sum aggregation where min or max is required.",
+      "evidence": [
+        "Checked evidence: cmu-range-queries; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "All128 selectable subsets checked; unique fewest exact disjoint cover uses2 blocks, min=3.",
+        "Worked result remains available through explicit help or after checking, without animation or an unavailable recording."
+      ]
+    },
+    {
+      "taskId": "segment-tree--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped because the selected challenge already exposes this exact relationship in labeled selectable tiles, numerical state and explicit connections with a complete native text equivalent; another static asset would duplicate the bounded objective. The revised reason makes no unsupported claim that a legacy formal lesson has a diagram.",
+      "evidence": [
+        "Labeled boxes map to interval minima, disjoint exact covers and ancestor repair with explicit half-open bounds and minimum rather than additive aggregation.",
+        "Checked evidence: cmu-range-queries; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; All128 selectable subsets checked; unique fewest exact disjoint cover uses2 blocks, min=3."
+      ]
+    },
+    {
+      "taskId": "segment-tree--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because the everyday/formal correspondence and conditions that change the result are already adjacent in the approved explainer, and the changed cases exercise that distinction. A separate alternative-method entry would repeat this supplement’s bounded mechanism rather than add a new shared-operation choice.",
+      "evidence": [
+        "Labeled boxes map to interval minima, disjoint exact covers and ancestor repair with explicit half-open bounds and minimum rather than additive aggregation.",
+        "Checked evidence: cmu-range-queries; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; All128 selectable subsets checked; unique fewest exact disjoint cover uses2 blocks, min=3."
+      ]
+    },
+    {
+      "taskId": "segment-tree--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the learner already commits meaningful board decisions, receives error remediation and can reveal a worked solution in three distinct cases. A second branching character narrative would repeat those consequences; no missing story or recording is represented as complete.",
+      "evidence": [
+        "Labeled boxes map to interval minima, disjoint exact covers and ancestor repair with explicit half-open bounds and minimum rather than additive aggregation.",
+        "Checked evidence: cmu-range-queries; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; All128 selectable subsets checked; unique fewest exact disjoint cover uses2 blocks, min=3."
+      ]
+    },
+    {
+      "taskId": "segment-tree--micro-challenge",
+      "verdict": "approved",
+      "reason": "All three guided/application/transfer decisions have unique accepted selections under their stated rules; the explanations resolve each result and identify plausible errors. Help/reveal is recorded separately from a clean first attempt, and optional completion does not solve a runner exercise or course checkpoint.",
+      "evidence": [
+        "Checked evidence: cmu-range-queries; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "All128 selectable subsets checked; unique fewest exact disjoint cover uses2 blocks, min=3.",
+        "All4096 selectable subsets checked; unique fewest exact disjoint cover uses3 blocks, min=3.",
+        "Containing intervals recompute to r04=2,r02=8,r12=10; root remains2 but is checked.",
+        "Every selectable subset was compared with the independently solved set. All 30 actual boards passed wrong/check, hint/reveal without unlock, restart, remount, assisted finish, independent finish and duplicate-check preservation."
+      ]
+    },
+    {
+      "taskId": "fenwick--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Receipt bundles explain disjoint prefix decomposition and containing update blocks; one-based positions, lowbit traversal, assignment delta and globally overlapping stored bundles are explicit. The conclusion directly resolves the mechanism and preserves its limiting conditions.",
+      "evidence": [
+        "Checked evidence: fenwick-original; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual raw topic has a substantive analogy, formal bridge, explicit analogy limit and transferable answer, all preserved by the host assembly."
+      ]
+    },
+    {
+      "taskId": "fenwick--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The constructed guided input, three reasoned steps and explicit final selection agree with the separately solved board. Selected-object labels use “and”, so they do not imply sum aggregation where min or max is required.",
+      "evidence": [
+        "Checked evidence: fenwick-original; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Arithmetic divisibility block lengths givet6→t4→0; disjoint sum21.",
+        "Worked result remains available through explicit help or after checking, without animation or an unavailable recording."
+      ]
+    },
+    {
+      "taskId": "fenwick--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped because the selected challenge already exposes this exact relationship in labeled selectable tiles, numerical state and explicit connections with a complete native text equivalent; another static asset would duplicate the bounded objective. The revised reason makes no unsupported claim that a legacy formal lesson has a diagram.",
+      "evidence": [
+        "Receipt bundles explain disjoint prefix decomposition and containing update blocks; one-based positions, lowbit traversal, assignment delta and globally overlapping stored bundles are explicit.",
+        "Checked evidence: fenwick-original; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Arithmetic divisibility block lengths givet6→t4→0; disjoint sum21."
+      ]
+    },
+    {
+      "taskId": "fenwick--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because the everyday/formal correspondence and conditions that change the result are already adjacent in the approved explainer, and the changed cases exercise that distinction. A separate alternative-method entry would repeat this supplement’s bounded mechanism rather than add a new shared-operation choice.",
+      "evidence": [
+        "Receipt bundles explain disjoint prefix decomposition and containing update blocks; one-based positions, lowbit traversal, assignment delta and globally overlapping stored bundles are explicit.",
+        "Checked evidence: fenwick-original; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Arithmetic divisibility block lengths givet6→t4→0; disjoint sum21."
+      ]
+    },
+    {
+      "taskId": "fenwick--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the learner already commits meaningful board decisions, receives error remediation and can reveal a worked solution in three distinct cases. A second branching character narrative would repeat those consequences; no missing story or recording is represented as complete.",
+      "evidence": [
+        "Receipt bundles explain disjoint prefix decomposition and containing update blocks; one-based positions, lowbit traversal, assignment delta and globally overlapping stored bundles are explicit.",
+        "Checked evidence: fenwick-original; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Arithmetic divisibility block lengths givet6→t4→0; disjoint sum21."
+      ]
+    },
+    {
+      "taskId": "fenwick--micro-challenge",
+      "verdict": "approved",
+      "reason": "All three guided/application/transfer decisions have unique accepted selections under their stated rules; the explanations resolve each result and identify plausible errors. Help/reveal is recorded separately from a clean first attempt, and optional completion does not solve a runner exercise or course checkpoint.",
+      "evidence": [
+        "Checked evidence: fenwick-original; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Arithmetic divisibility block lengths givet6→t4→0; disjoint sum21.",
+        "Arithmetic divisibility block lengths givet7→t6→t4→0; disjoint sum28.",
+        "Update3→4→8→16 (stop); add9−4=5; new entries {\"t3\":9,\"t4\":15,\"t8\":41}.",
+        "Every selectable subset was compared with the independently solved set. All 30 actual boards passed wrong/check, hint/reveal without unlock, restart, remount, assisted finish, independent finish and duplicate-check preservation."
+      ]
+    },
+    {
+      "taskId": "monotonic-stack--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Waiting notes map to unresolved indices, strict greater comparisons and top-suffix pops; equal temperatures and resolved notes are treated separately. The conclusion directly resolves the mechanism and preserves its limiting conditions.",
+      "evidence": [
+        "Checked evidence: princeton-basics, public-catalog; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual raw topic has a substantive analogy, formal bridge, explicit analogy limit and transferable answer, all preserved by the host assembly."
+      ]
+    },
+    {
+      "taskId": "monotonic-stack--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The constructed guided input, three reasoned steps and explicit final selection agree with the separately solved board. Selected-object labels use “and”, so they do not imply sum aggregation where min or max is required.",
+      "evidence": [
+        "Checked evidence: princeton-basics, public-catalog; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Direct next-warmer scan settles d1:wait1; stop at earlier greater temperature.",
+        "Worked result remains available through explicit help or after checking, without animation or an unavailable recording."
+      ]
+    },
+    {
+      "taskId": "monotonic-stack--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped because the selected challenge already exposes this exact relationship in labeled selectable tiles, numerical state and explicit connections with a complete native text equivalent; another static asset would duplicate the bounded objective. The revised reason makes no unsupported claim that a legacy formal lesson has a diagram.",
+      "evidence": [
+        "Waiting notes map to unresolved indices, strict greater comparisons and top-suffix pops; equal temperatures and resolved notes are treated separately.",
+        "Checked evidence: princeton-basics, public-catalog; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Direct next-warmer scan settles d1:wait1; stop at earlier greater temperature."
+      ]
+    },
+    {
+      "taskId": "monotonic-stack--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because the everyday/formal correspondence and conditions that change the result are already adjacent in the approved explainer, and the changed cases exercise that distinction. A separate alternative-method entry would repeat this supplement’s bounded mechanism rather than add a new shared-operation choice.",
+      "evidence": [
+        "Waiting notes map to unresolved indices, strict greater comparisons and top-suffix pops; equal temperatures and resolved notes are treated separately.",
+        "Checked evidence: princeton-basics, public-catalog; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Direct next-warmer scan settles d1:wait1; stop at earlier greater temperature."
+      ]
+    },
+    {
+      "taskId": "monotonic-stack--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the learner already commits meaningful board decisions, receives error remediation and can reveal a worked solution in three distinct cases. A second branching character narrative would repeat those consequences; no missing story or recording is represented as complete.",
+      "evidence": [
+        "Waiting notes map to unresolved indices, strict greater comparisons and top-suffix pops; equal temperatures and resolved notes are treated separately.",
+        "Checked evidence: princeton-basics, public-catalog; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Direct next-warmer scan settles d1:wait1; stop at earlier greater temperature."
+      ]
+    },
+    {
+      "taskId": "monotonic-stack--micro-challenge",
+      "verdict": "approved",
+      "reason": "All three guided/application/transfer decisions have unique accepted selections under their stated rules; the explanations resolve each result and identify plausible errors. Help/reveal is recorded separately from a clean first attempt, and optional completion does not solve a runner exercise or course checkpoint.",
+      "evidence": [
+        "Checked evidence: princeton-basics, public-catalog; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Direct next-warmer scan settles d1:wait1; stop at earlier greater temperature.",
+        "Direct next-warmer scan settles d1:wait3,d2:wait2,d3:wait1; stop at earlier greater temperature.",
+        "Brute first-warmer search leaves indices0,3,4 unresolved; equal76 does not settle76;1,2 were already resolved at3.",
+        "Every selectable subset was compared with the independently solved set. All 30 actual boards passed wrong/check, hint/reveal without unlock, restart, remount, assisted finish, independent finish and duplicate-check preservation."
+      ]
+    },
+    {
+      "taskId": "lru--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The limited book desk maps to a resident recency list, refresh on hit/write and tail eviction, while misses, overwrites and policy-versus-future-optimality are bounded. The conclusion directly resolves the mechanism and preserves its limiting conditions.",
+      "evidence": [
+        "Checked evidence: public-catalog, mit-lru, princeton-basics, princeton-hash, ecma-map; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual raw topic has a substantive analogy, formal bridge, explicit analogy limit and transferable answer, all preserved by the host assembly."
+      ]
+    },
+    {
+      "taskId": "lru--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The constructed guided input, three reasoned steps and explicit final selection agree with the separately solved board. Selected-object labels use “and”, so they do not imply sum aggregation where min or max is required.",
+      "evidence": [
+        "Checked evidence: public-catalog, mit-lru, princeton-basics, princeton-hash, ecma-map; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Independent resident-order policy ends[B,A]; evicts[C], with misses ignored and overwrites counted once.",
+        "Worked result remains available through explicit help or after checking, without animation or an unavailable recording."
+      ]
+    },
+    {
+      "taskId": "lru--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped because the selected challenge already exposes this exact relationship in labeled selectable tiles, numerical state and explicit connections with a complete native text equivalent; another static asset would duplicate the bounded objective. The revised reason makes no unsupported claim that a legacy formal lesson has a diagram.",
+      "evidence": [
+        "The limited book desk maps to a resident recency list, refresh on hit/write and tail eviction, while misses, overwrites and policy-versus-future-optimality are bounded.",
+        "Checked evidence: public-catalog, mit-lru, princeton-basics, princeton-hash, ecma-map; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Independent resident-order policy ends[B,A]; evicts[C], with misses ignored and overwrites counted once."
+      ]
+    },
+    {
+      "taskId": "lru--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because the everyday/formal correspondence and conditions that change the result are already adjacent in the approved explainer, and the changed cases exercise that distinction. A separate alternative-method entry would repeat this supplement’s bounded mechanism rather than add a new shared-operation choice.",
+      "evidence": [
+        "The limited book desk maps to a resident recency list, refresh on hit/write and tail eviction, while misses, overwrites and policy-versus-future-optimality are bounded.",
+        "Checked evidence: public-catalog, mit-lru, princeton-basics, princeton-hash, ecma-map; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Independent resident-order policy ends[B,A]; evicts[C], with misses ignored and overwrites counted once."
+      ]
+    },
+    {
+      "taskId": "lru--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the learner already commits meaningful board decisions, receives error remediation and can reveal a worked solution in three distinct cases. A second branching character narrative would repeat those consequences; no missing story or recording is represented as complete.",
+      "evidence": [
+        "The limited book desk maps to a resident recency list, refresh on hit/write and tail eviction, while misses, overwrites and policy-versus-future-optimality are bounded.",
+        "Checked evidence: public-catalog, mit-lru, princeton-basics, princeton-hash, ecma-map; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Actual three-board host remains playable without timed media; Independent resident-order policy ends[B,A]; evicts[C], with misses ignored and overwrites counted once."
+      ]
+    },
+    {
+      "taskId": "lru--micro-challenge",
+      "verdict": "approved",
+      "reason": "All three guided/application/transfer decisions have unique accepted selections under their stated rules; the explanations resolve each result and identify plausible errors. Help/reveal is recorded separately from a clean first attempt, and optional completion does not solve a runner exercise or course checkpoint.",
+      "evidence": [
+        "Checked evidence: public-catalog, mit-lru, princeton-basics, princeton-hash, ecma-map; original constructed cases separately recalculated by scripts/review-algorithm-intuition.mjs.",
+        "Independent resident-order policy ends[B,A]; evicts[C], with misses ignored and overwrites counted once.",
+        "Independent resident-order policy ends[E,A,D]; evicts[B], with misses ignored and overwrites counted once.",
+        "Independent resident-order policy ends[D,A,B]; evicts[C], with misses ignored and overwrites counted once.",
+        "Every selectable subset was compared with the independently solved set. All 30 actual boards passed wrong/check, hint/reveal without unlock, restart, remount, assisted finish, independent finish and duplicate-check preservation."
+      ]
+    }
+  ]
+}

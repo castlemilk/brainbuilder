@@ -1,0 +1,15 @@
+{
+  "mode": "Built-in image_gen",
+  "modelVariant": "Not exposed by tool",
+  "prompt": "Use case: illustration-story\nAsset type: editorial course cover for Brainbuilder, an adult microlearning app; topic early child development from birth to five.\nPrimary request: a warm, beautifully composed gouache and textured paper illustration of an ordinary shared-learning moment. A caring adult and a preschool-aged child sit comfortably on a floor rug, both looking at a simple open picture book; the child points at a picture and the adult attends to the same page, listening. One large rounded wooden play block nearby, nothing elaborate. An everyday diverse family moment, relaxed and imperfect, not staged perfection.\nStyle: sophisticated editorial picture-book illustration for an adult audience, hand-painted subtle grain, restrained warm ivory, dark ink, muted teal, ochre and terracotta palette matching a learning sketchbook.\nComposition: landscape 3:2, close relational grouping centered, comfortable negative space around figures; both faces, pointing hand, and open book kept inside central square crop. No text in image; printed page shows a simple bird shape, no legible lettering.\nConstraints: anatomically coherent hands, safe seated posture, no milestones, progress charts, brain imagery, badges, numbered steps, screens, logos or watermarks. The image illustrates shared attention, not a developmental test or factual medical evidence. Quiet natural light, uncluttered room.",
+  "original": "shared-attention-original.png",
+  "role": "Illustrative course context: a caregiver and child attend to the same book. Not a teaching diagram, clinical evidence or documentary photograph.",
+  "inspection": "Both people attend to the same book; child points; seated posture and hands coherent; no text, numbers or assessment cues. Central interaction survives landscape and square cover crops.",
+  "derivatives": [
+    "apps/web/public/images/art/child-development-v1-320.webp",
+    "apps/web/public/images/art/child-development-v1-960.webp",
+    "apps/mobile/assets/learning-art/child-development-v1.png"
+  ],
+  "processing": "Resized and encoded only, preserving the generated composition.",
+  "accessibility": "Cover is decorative in app; adjacent lesson copy explains shared attention. Full course reader uses descriptive alt text."
+}

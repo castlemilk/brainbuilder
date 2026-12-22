@@ -1,10 +1,7 @@
 import {
   audio,
   codeTrace,
-  diagram,
-  lab,
   lesson,
-  project,
   quiz,
   reflection,
   simulation,
@@ -48,7 +45,16 @@ export const searchingLessons: CourseLesson[] = [
         incorrectFeedback: "Not yet. Binary search needs the sorted contract; linear search is the method that skips preprocessing entirely."
     }),
     reflection("linear-search-reflection", "Why is linear search still used despite O(n) cost?")
-  ]),
+  ], 9, {
+    question: "When is linear search the right tool?",
+    explanation: "For a one-off lookup in an unsorted array, you can scan directly without sorting or building an index. Check each item from the start and stop at the first match. If none matches, return -1. Try finding 6 in [9, 3, 6, 1].",
+    steps: [
+      { title: "Check index 0 · value 9", body: "9 is not 6. Move to the next item. One comparison so far." },
+      { title: "Check index 1 · value 3", body: "3 is not 6. Keep scanning in order. Two comparisons so far." },
+      { title: "Check index 2 · value 6", body: "6 matches the target. Return index 2 after three comparisons. The final item, 1, is never checked." }
+    ],
+    answer: "Use linear search for a small collection or a one-off lookup in unsorted data when preprocessing is not worth the cost. It needs no sorting and uses O(1) extra space. A match at the start takes O(1) time; the worst case takes O(n) because every item may be checked. For many repeated lookups, consider building an index; for an already sorted array, binary search can reduce comparisons."
+  }),
   lesson("binary-search-code", "Binary Search", "On sorted data, repeatedly halve the search range using the midpoint.", [
     "Explain why the range always contains the answer",
     "State the time complexity"

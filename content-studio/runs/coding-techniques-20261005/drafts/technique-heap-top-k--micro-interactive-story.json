@@ -1,0 +1,12 @@
+{
+  "id": "technique-heap-top-k--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-pq"
+  ],
+  "objective": "Implement sift-up and sift-down on an array-based binary heap.",
+  "status": "skipped",
+  "reason": "The learner can step through why should the largest-k heap expose its smallest member? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

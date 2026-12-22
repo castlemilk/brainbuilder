@@ -1,0 +1,12 @@
+{
+  "id": "technique-bst-search-insert--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-bst"
+  ],
+  "objective": "Use the whole-subtree BST contract to justify branch elimination.",
+  "status": "skipped",
+  "reason": "The learner can step through which branch can a bst comparison rule out? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

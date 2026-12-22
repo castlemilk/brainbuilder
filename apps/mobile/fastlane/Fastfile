@@ -1,0 +1,58 @@
+require "json"
+
+default_platform(:ios)
+
+APP_CONFIG = JSON.parse(File.read(File.expand_path("../app.json", __dir__)))['expo']
+BUNDLE_ID = APP_CONFIG.fetch('ios').fetch('bundleIdentifier')
+TEAM_ID = "WFTX6CN23F"
+PROFILE_NAME = "Brainbuilder AppStore (local)"
+ASC_APP_ID = "6806099768"
+MOBILE_ROOT = File.expand_path("..", __dir__)
+PROFILE_SCRIPT = File.expand_path("../../../scripts/asc-profile.mjs", __dir__)
+
+platform :ios do
+  private_lane :connect_api_key do
+    app_store_connect_api_key(
+      key_id: ENV.fetch("APP_STORE_CONNECT_API_KEY_ID"),
+      issuer_id: ENV.fetch("APP_STORE_CONNECT_API_ISSUER_ID"),
+      key_filepath: ENV.fetch("APP_STORE_CONNECT_API_PRIVATE_KEY_PATH"),
+      duration: 1200,
+      in_house: false
+    )
+  end
+
+  desc "Create and install the App Store provisioning profile"
+  lane :profile do
+    sh("node", PROFILE_SCRIPT)
+  end
+
+  desc "Build locally and upload Brainbuilder to TestFlight"
+  lane :release do
+    profile
+    build_app(
+      workspace: File.join(MOBILE_ROOT, "ios/Brainbuilder.xcworkspace"),
+      scheme: "Brainbuilder",
+      configuration: "Release",
+      clean: true,
+      export_method: "app-store",
+      output_directory: File.join(MOBILE_ROOT, "build/ios-export"),
+      output_name: "Brainbuilder.ipa",
+      export_options: {
+        method: "app-store",
+        signingStyle: "manual",
+        teamID: TEAM_ID,
+        provisioningProfiles: { BUNDLE_ID => PROFILE_NAME }
+      },
+      xcargs: "DEVELOPMENT_TEAM=#{TEAM_ID} CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY='Apple Distribution' PROVISIONING_PROFILE_SPECIFIER='#{PROFILE_NAME}' EXTRA_PACKAGER_ARGS=--reset-cache"
+    )
+    upload_to_testflight(
+      api_key: connect_api_key,
+      app_identifier: BUNDLE_ID,
+      apple_id: ASC_APP_ID,
+      app_platform: "ios",
+      ipa: lane_context[SharedValues::IPA_OUTPUT_PATH],
+      skip_waiting_for_build_processing: true,
+      distribute_external: false
+    )
+  end
+end

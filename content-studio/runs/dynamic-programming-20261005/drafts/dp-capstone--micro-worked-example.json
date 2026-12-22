@@ -1,0 +1,35 @@
+{
+  "id": "dp-capstone--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-prefixes",
+    "mit-dp-costs"
+  ],
+  "objective": "Select state information from a changed objective.",
+  "status": "draft",
+  "content": {
+    "title": "How do you derive the method when the objective changes?",
+    "question": "What does minimumWords return for the constructed teaching input, and why?",
+    "explanation": "Input: [\"bluebirdblue\",[\"blue\",\"bird\",\"bluebird\"]]. count[end] is the fewest nonempty dictionary words whose concatenation is text[0:end]; infinity means the prefix cannot be segmented. count[end] = min(1 + count[start]) over reachable start < end for which text[start:end] is a dictionary word. count[0] = 0 words. Other prefixes start unreachable. Return -1 if the full text remains unreachable.",
+    "steps": [
+      {
+        "title": "Choose a numeric output state",
+        "body": "Original text is \"bluebirdblue\" with dictionary [\"blue\",\"bird\",\"bluebird\"]. The empty prefix requires zero words, not the boolean true."
+      },
+      {
+        "title": "First complete dictionary prefix",
+        "body": "\"blue\" spans [0,4), so count[4] = 1 + count[0] = 1."
+      },
+      {
+        "title": "Keep searching after a feasible candidate",
+        "body": "\"blue\" + \"bird\" uses 2 words, but \"bluebird\" uses 1. Testing all boundaries gives count[8] = 1."
+      },
+      {
+        "title": "Combine the best earlier prefix",
+        "body": "The final \"blue\" spans [8,12). It extends count[8] = 1 to count[12] = 2. Return 2 for \"bluebird\" + \"blue\"."
+      }
+    ],
+    "answer": "Verified result: 2. After evaluating end, every processed prefix has its true minimum word count or is correctly unreachable."
+  }
+}

@@ -1,0 +1,707 @@
+{
+  "problemId": "pair-indices",
+  "title": "Find a Target Pair",
+  "language": "javascript",
+  "src": "/videos/pair-indices/walkthrough.mp4",
+  "watchUrl": "/videos/pair-indices/index.html",
+  "poster": "/videos/pair-indices/poster.jpg",
+  "captions": "/videos/pair-indices/captions.vtt",
+  "transcript": "/videos/pair-indices/transcript.md",
+  "durationSeconds": 293.708,
+  "chapters": [
+    {
+      "id": "contract",
+      "title": "Which matching pair should we return?",
+      "startSeconds": 0.0,
+      "endSeconds": 34.893,
+      "narration": "Imagine scanning eight, three, five, three while looking for a total of six. The answer uses the two threes, but why should the algorithm choose these positions, and how do we avoid checking every combination? We will build the exact twoSum function from the public exercise. It accepts an integer array and an integer target. Return two different indices, with the smaller index first. The chosen pair must have the smallest ending index, then the smallest starting index. If no pair exists, return an empty array. These ordering rules are part of correctness, not optional presentation."
+    },
+    {
+      "id": "baseline",
+      "title": "Replace repeated scans with one lookup",
+      "startSeconds": 34.893,
+      "endSeconds": 66.705,
+      "narration": "A simple solution considers each ending position in increasing order and scans earlier positions from left to right. That would respect both tie rules. But it repeatedly asks whether a needed value appeared earlier. On a long input, the number of pairs grows quadratically. Instead, ask one focused question: what value would complete the target at the current position? Subtract the current value from the target. A map can tell us whether that complement has appeared. We exchange extra memory for an expected constant-time lookup, so we can make one pass through the array."
+    },
+    {
+      "id": "invariant",
+      "title": "Keep the earliest index of each past value",
+      "startSeconds": 66.705,
+      "endSeconds": 99.158,
+      "narration": "Here is the invariant that makes the map useful. Just before processing position j, seen contains only values strictly to its left, and each stored value points to its earliest index. The empty map satisfies this before the first iteration. The loop then computes the complement and checks the existing map. If there is a match, both positions are different automatically. Because j moves from left to right, the first match has the smallest possible ending index. Because we keep the first occurrence of each value, its starting index is the smallest possible one too."
+    },
+    {
+      "id": "trace-first",
+      "title": "Trace positions zero through two",
+      "startSeconds": 99.158,
+      "endSeconds": 126.579,
+      "narration": "Let's trace the supplied example exactly. At index zero, the value is eight and its complement is negative two. The map is empty, so we record eight at index zero. At index one, the value is three and the complement is three. We have not seen a three yet, so we record it at index one. At index two, the value is five and the complement is one. There is no one in the map, so we record five at index two. No earlier ending position could produce the required sum."
+    },
+    {
+      "id": "trace-match",
+      "title": "The second three finds the first three",
+      "startSeconds": 126.579,
+      "endSeconds": 157.192,
+      "narration": "At index three, the value is three again, so the complement is three. The map already associates three with index one. Return one, three immediately. The two values sum to six, and the indices are in increasing order. Notice what we did not do: overwrite the earlier three, sort the input, or keep searching for a later pair. Overwriting would risk losing the smallest starting index. Sorting would change the positions we are required to return. Continuing after this match would work against the smallest-ending-index rule."
+    },
+    {
+      "id": "ordering",
+      "title": "Why lookup must happen before insertion",
+      "startSeconds": 157.192,
+      "endSeconds": 190.889,
+      "narration": "The second public example is two, two with target four. At index zero, the map does not contain two, so we record it and continue. At index one, lookup finds the two at index zero, giving zero, one. If we inserted before checking, a lone two could incorrectly match itself. The conditional insertion also matters: seen.has prevents later duplicates from replacing the original index. Finally, if the loop finishes without a match, the empty array is the contract's no-solution result. An empty input and a single-element input naturally take that path."
+    },
+    {
+      "id": "python",
+      "title": "The same invariant in Python",
+      "startSeconds": 190.889,
+      "endSeconds": 223.603,
+      "narration": "In the supplied Python version, a dictionary replaces the JavaScript Map. enumerate supplies both the index and the value. Membership testing checks the complement before storing the current value, and the second membership test preserves the earliest occurrence. The return is still a list of indices or an empty list. The syntax changes, but the proof does not: the dictionary contains exactly the earliest positions to the left. Negative integers need no special branch, since subtraction and dictionary keys already support them under the stated integer constraints."
+    },
+    {
+      "id": "testing",
+      "title": "Use examples to check the contract",
+      "startSeconds": 223.603,
+      "endSeconds": 258.368,
+      "narration": "When implementing this exercise, run the two public examples and compare the exact returned indices, not just whether their values add up. The expected results are one, three and zero, one. Also reason about empty input, one element, missing complements, duplicates, negative values, and competing pairs. Those are contract considerations; this narration is not reporting a test execution. In the practice editor, use Run for visible examples and Submit for the full grading suite. Only the actual runner response can establish that your current code passed those checks."
+    },
+    {
+      "id": "cost-and-recap",
+      "title": "One pass, with a precise guarantee",
+      "startSeconds": 258.368,
+      "endSeconds": 293.691,
+      "narration": "For n values, the reference performs at most n iterations and uses expected constant-time map operations. Its expected runtime is linear, and its extra space is linear in the number of distinct values visited. It leaves the input order intact. The key idea is to make past information directly searchable without losing the tie rules. Before you move on, pause and explain why replacing the first stored index with a later duplicate could change the answer. Then try the exercise yourself: compute a complement, check before inserting, preserve the earliest index, and return on the first match."
+    }
+  ],
+  "sourceHash": "2ea0ae46fcd0544be063e286e40d8a0595d859e232ff21e91816242e57296b90",
+  "scriptHash": "d7e523c8b22591662d79246c6525c4bedbb7ba7cff3c07d7d658b1ca78774f96",
+  "mediaHash": "a9504fcecca06e5b179c49b85996de5b04d0ddc785c04fade6faf63916778dbc",
+  "production": {
+    "renderer": "Pillow + FFmpeg",
+    "narration": "macOS Samantha synthetic speech",
+    "speechRate": 155,
+    "comfyUsed": false,
+    "transcription": {
+      "workflow": "comfyui-local",
+      "sourceAudioHash": "4a45d91a4b36879b2823a89f668193d678b22d646983a079851d691178359445",
+      "promptId": "6c67f040-26bc-4e6a-a0c7-ed265e748326",
+      "workflowHash": "5371f045dbbc7fd9011505577bf6a7c671ca4afad2a3e9ec263050792334cde8",
+      "comfyuiVersion": "0.38.0",
+      "engine": "mlx-whisper",
+      "model": {
+        "name": "mlx-community/whisper-small.en-mlx",
+        "revision": "52a88bf6e98b114a210c21bb83e22d6e1505cb73"
+      },
+      "elapsedSeconds": 4.896,
+      "scriptComparison": {
+        "normalization": "Lowercase alphanumeric words; punctuation ignored; spoken numbers are not rewritten",
+        "referenceWordCount": 832,
+        "recognizedWordCount": 830,
+        "wordEdits": 54,
+        "wordErrorRate": 0.0649
+      }
+    }
+  },
+  "audioTranscript": {
+    "src": "/videos/pair-indices/audio-transcript.txt",
+    "json": "/videos/pair-indices/audio-transcript.json",
+    "captions": "/videos/pair-indices/audio-captions.vtt",
+    "srt": "/videos/pair-indices/audio-captions.srt",
+    "engine": "mlx-whisper",
+    "model": "mlx-community/whisper-small.en-mlx",
+    "language": "en",
+    "durationSeconds": 293.69075,
+    "sourceMediaHash": "a9504fcecca06e5b179c49b85996de5b04d0ddc785c04fade6faf63916778dbc",
+    "reviewed": false,
+    "segments": [
+      {
+        "id": 1,
+        "startSeconds": 0.0,
+        "endSeconds": 5.78,
+        "text": "Imagine scanning 8, 3, 5, 3 while looking for a total of 6. The answer uses"
+      },
+      {
+        "id": 2,
+        "startSeconds": 5.78,
+        "endSeconds": 6.84,
+        "text": "the two 3's."
+      },
+      {
+        "id": 3,
+        "startSeconds": 7.04,
+        "endSeconds": 11.46,
+        "text": "But why should the algorithm choose these positions? And how do we avoid checking"
+      },
+      {
+        "id": 4,
+        "startSeconds": 11.46,
+        "endSeconds": 11.8,
+        "text": "every"
+      },
+      {
+        "id": 5,
+        "startSeconds": 11.8,
+        "endSeconds": 16.16,
+        "text": "combination? We will build the exact twoSum function from the public exercise."
+      },
+      {
+        "id": 6,
+        "startSeconds": 16.64,
+        "endSeconds": 20.72,
+        "text": "It accepts an integer array and an integer target. Return two different indices."
+      },
+      {
+        "id": 7,
+        "startSeconds": 21.16,
+        "endSeconds": 25.52,
+        "text": "With the smaller index first, the chosen pair must have the smallest ending index,"
+      },
+      {
+        "id": 8,
+        "startSeconds": 25.52,
+        "endSeconds": 27.5,
+        "text": "Then the smallest starting index."
+      },
+      {
+        "id": 9,
+        "startSeconds": 27.92,
+        "endSeconds": 30.46,
+        "text": "If no pair exists, return an empty array."
+      },
+      {
+        "id": 10,
+        "startSeconds": 30.8,
+        "endSeconds": 34.46,
+        "text": "These ordering rules are part of correctness, not optional presentation."
+      },
+      {
+        "id": 11,
+        "startSeconds": 34.92,
+        "endSeconds": 38.92,
+        "text": "A simple solution considers each ending position in increasing order and scans"
+      },
+      {
+        "id": 12,
+        "startSeconds": 38.92,
+        "endSeconds": 40.86,
+        "text": "earlier positions from left to right."
+      },
+      {
+        "id": 13,
+        "startSeconds": 41.02,
+        "endSeconds": 42.7,
+        "text": "That would respect both tie rules."
+      },
+      {
+        "id": 14,
+        "startSeconds": 43.0,
+        "endSeconds": 46.08,
+        "text": "But it repeatedly asks whether a needed value appeared earlier."
+      },
+      {
+        "id": 15,
+        "startSeconds": 46.32,
+        "endSeconds": 49.3,
+        "text": "On a long input, the number of pairs grows quadratically."
+      },
+      {
+        "id": 16,
+        "startSeconds": 49.66,
+        "endSeconds": 51.9,
+        "text": "Instead, ask one focused question."
+      },
+      {
+        "id": 17,
+        "startSeconds": 51.9,
+        "endSeconds": 54.92,
+        "text": "What value would complete the target at the current position?"
+      },
+      {
+        "id": 18,
+        "startSeconds": 55.26,
+        "endSeconds": 57.36,
+        "text": "Subtract the current value from the target."
+      },
+      {
+        "id": 19,
+        "startSeconds": 57.64,
+        "endSeconds": 60.26,
+        "text": "A map can tell us whether that complement has appeared."
+      },
+      {
+        "id": 20,
+        "startSeconds": 60.58,
+        "endSeconds": 64.08,
+        "text": "We exchange extra memory for an expected constant time lookup,"
+      },
+      {
+        "id": 21,
+        "startSeconds": 64.38,
+        "endSeconds": 66.4,
+        "text": "so we can make one pass through the array."
+      },
+      {
+        "id": 22,
+        "startSeconds": 66.74,
+        "endSeconds": 69.08,
+        "text": "Here is the invariant that makes the map useful."
+      },
+      {
+        "id": 23,
+        "startSeconds": 69.42,
+        "endSeconds": 74.42,
+        "text": "Just before processing position j, scene contains only values strictly to its left,"
+      },
+      {
+        "id": 24,
+        "startSeconds": 74.7,
+        "endSeconds": 77.72,
+        "text": "and each stored value points to its earliest index."
+      },
+      {
+        "id": 25,
+        "startSeconds": 78.1,
+        "endSeconds": 80.96,
+        "text": "The empty map satisfies this before the first iteration."
+      },
+      {
+        "id": 26,
+        "startSeconds": 81.9,
+        "endSeconds": 86.14,
+        "text": "computes the complement and checks the existing map. If there is a match, both"
+      },
+      {
+        "id": 27,
+        "startSeconds": 86.14,
+        "endSeconds": 86.9,
+        "text": "positions are"
+      },
+      {
+        "id": 28,
+        "startSeconds": 86.9,
+        "endSeconds": 91.34,
+        "text": "different automatically. Because J moves from left to right, the first match has the"
+      },
+      {
+        "id": 29,
+        "startSeconds": 91.34,
+        "endSeconds": 91.72,
+        "text": "smallest"
+      },
+      {
+        "id": 30,
+        "startSeconds": 91.72,
+        "endSeconds": 96.26,
+        "text": "possible ending index. Because we keep the first occurrence of each value, its"
+      },
+      {
+        "id": 31,
+        "startSeconds": 96.26,
+        "endSeconds": 96.64,
+        "text": "starting"
+      },
+      {
+        "id": 32,
+        "startSeconds": 96.64,
+        "endSeconds": 101.9,
+        "text": "index is the smallest possible one too. Let's trace the supplied example exactly. At"
+      },
+      {
+        "id": 33,
+        "startSeconds": 101.9,
+        "endSeconds": 102.62,
+        "text": "index 0,"
+      },
+      {
+        "id": 34,
+        "startSeconds": 102.9,
+        "endSeconds": 107.94,
+        "text": "the value is 8 and its complement is negative 2. The map is empty, so we record 8"
+      },
+      {
+        "id": 35,
+        "startSeconds": 107.94,
+        "endSeconds": 108.86,
+        "text": "at index 0."
+      },
+      {
+        "id": 36,
+        "startSeconds": 108.86,
+        "endSeconds": 112.3,
+        "text": "At index 1, the value is 3 and the complement is 3."
+      },
+      {
+        "id": 37,
+        "startSeconds": 112.5,
+        "endSeconds": 113.98,
+        "text": "We have not seen a 3 yet."
+      },
+      {
+        "id": 38,
+        "startSeconds": 114.42,
+        "endSeconds": 115.98,
+        "text": "So we record it at index 1."
+      },
+      {
+        "id": 39,
+        "startSeconds": 116.2,
+        "endSeconds": 119.44,
+        "text": "At index 2, the value is 5 and the complement is 1."
+      },
+      {
+        "id": 40,
+        "startSeconds": 119.68,
+        "endSeconds": 120.86,
+        "text": "There is no 1 in the map."
+      },
+      {
+        "id": 41,
+        "startSeconds": 121.14,
+        "endSeconds": 123.02,
+        "text": "So we record 5 at index 2."
+      },
+      {
+        "id": 42,
+        "startSeconds": 123.26,
+        "endSeconds": 126.26,
+        "text": "No earlier ending position could produce the required sum."
+      },
+      {
+        "id": 43,
+        "startSeconds": 126.58,
+        "endSeconds": 128.86,
+        "text": "At index 3, the value is 3 again."
+      },
+      {
+        "id": 44,
+        "startSeconds": 129.18,
+        "endSeconds": 130.58,
+        "text": "So the complement is 3."
+      },
+      {
+        "id": 45,
+        "startSeconds": 130.8,
+        "endSeconds": 133.46,
+        "text": "The map already associates 3 with index 1."
+      },
+      {
+        "id": 46,
+        "startSeconds": 133.74,
+        "endSeconds": 135.42,
+        "text": "Return 1, 3 immediately."
+      },
+      {
+        "id": 47,
+        "startSeconds": 135.42,
+        "endSeconds": 139.5,
+        "text": "The two values sum to 6, and the indices are in increasing order."
+      },
+      {
+        "id": 48,
+        "startSeconds": 139.92,
+        "endSeconds": 141.26,
+        "text": "Notice what we did not do."
+      },
+      {
+        "id": 49,
+        "startSeconds": 141.52,
+        "endSeconds": 146.46,
+        "text": "Overwrite the earlier 3, sort the input, or keep searching for a later pair."
+      },
+      {
+        "id": 50,
+        "startSeconds": 146.7,
+        "endSeconds": 149.58,
+        "text": "Overwriting would risk losing the smallest starting index."
+      },
+      {
+        "id": 51,
+        "startSeconds": 149.9,
+        "endSeconds": 152.84,
+        "text": "Sorting would change the positions we are required to return."
+      },
+      {
+        "id": 52,
+        "startSeconds": 153.16,
+        "endSeconds": 156.96,
+        "text": "Continuing after this match would work against the smallest ending index rule."
+      },
+      {
+        "id": 53,
+        "startSeconds": 157.22,
+        "endSeconds": 159.1,
+        "text": "The second public example is 2."
+      },
+      {
+        "id": 54,
+        "startSeconds": 159.38,
+        "endSeconds": 160.5,
+        "text": "2 with target 4."
+      },
+      {
+        "id": 55,
+        "startSeconds": 160.7,
+        "endSeconds": 163.5,
+        "text": "At index 0, the map does not contain 2."
+      },
+      {
+        "id": 56,
+        "startSeconds": 163.5,
+        "endSeconds": 165.26,
+        "text": "So we record it and continue."
+      },
+      {
+        "id": 57,
+        "startSeconds": 165.66,
+        "endSeconds": 170.28,
+        "text": "At index 1, lookup finds the 2 at index 0, giving 0, 1."
+      },
+      {
+        "id": 58,
+        "startSeconds": 170.58,
+        "endSeconds": 174.58,
+        "text": "If we insert it before checking, a lone 2 could incorrectly match itself."
+      },
+      {
+        "id": 59,
+        "startSeconds": 174.88,
+        "endSeconds": 176.86,
+        "text": "The conditional insertion also matters."
+      },
+      {
+        "id": 60,
+        "startSeconds": 177.34,
+        "endSeconds": 180.92,
+        "text": "Scene has prevents later duplicates from replacing the original index."
+      },
+      {
+        "id": 61,
+        "startSeconds": 181.36,
+        "endSeconds": 185.86,
+        "text": "Finally, if the loop finishes without a match, the empty array is the contract's no"
+      },
+      {
+        "id": 62,
+        "startSeconds": 185.86,
+        "endSeconds": 186.74,
+        "text": "solution result."
+      },
+      {
+        "id": 63,
+        "startSeconds": 187.04,
+        "endSeconds": 190.6,
+        "text": "An empty input and a single element input naturally take that path."
+      },
+      {
+        "id": 64,
+        "startSeconds": 190.6,
+        "endSeconds": 195.28,
+        "text": "In the supplied Python version, a dictionary replaces the JavaScript map."
+      },
+      {
+        "id": 65,
+        "startSeconds": 195.48,
+        "endSeconds": 197.96,
+        "text": "Enumerate supplies both the index and the value."
+      },
+      {
+        "id": 66,
+        "startSeconds": 198.3,
+        "endSeconds": 201.92,
+        "text": "Membership testing checks the complement before storing the current value,"
+      },
+      {
+        "id": 67,
+        "startSeconds": 202.14,
+        "endSeconds": 205.5,
+        "text": "and the second membership test preserves the earliest occurrence."
+      },
+      {
+        "id": 68,
+        "startSeconds": 205.9,
+        "endSeconds": 208.64,
+        "text": "The return is still a list of indices or an empty list."
+      },
+      {
+        "id": 69,
+        "startSeconds": 208.94,
+        "endSeconds": 211.42,
+        "text": "The syntax changes, but the proof does not."
+      },
+      {
+        "id": 70,
+        "startSeconds": 211.74,
+        "endSeconds": 215.4,
+        "text": "The dictionary contains exactly the earliest positions to the left."
+      },
+      {
+        "id": 71,
+        "startSeconds": 215.96,
+        "endSeconds": 217.82,
+        "text": "Negative integers need no special branch."
+      },
+      {
+        "id": 72,
+        "startSeconds": 217.82,
+        "endSeconds": 222.46,
+        "text": "Since subtraction and dictionary keys already support them under the stated integer"
+      },
+      {
+        "id": 73,
+        "startSeconds": 222.46,
+        "endSeconds": 223.18,
+        "text": "constraints,"
+      },
+      {
+        "id": 74,
+        "startSeconds": 223.66,
+        "endSeconds": 228.28,
+        "text": "when implementing this exercise, run the two public examples and compare the exact"
+      },
+      {
+        "id": 75,
+        "startSeconds": 228.28,
+        "endSeconds": 229.22,
+        "text": "returned indices,"
+      },
+      {
+        "id": 76,
+        "startSeconds": 229.64,
+        "endSeconds": 231.78,
+        "text": "not just whether their values add up."
+      },
+      {
+        "id": 77,
+        "startSeconds": 231.98,
+        "endSeconds": 235.2,
+        "text": "The expected results are 1, 3 and 0, 1."
+      },
+      {
+        "id": 78,
+        "startSeconds": 235.7,
+        "endSeconds": 241.02,
+        "text": "Also reason about empty input, 1 element, missing complements, duplicates, negative"
+      },
+      {
+        "id": 79,
+        "startSeconds": 241.02,
+        "endSeconds": 243.02,
+        "text": "values, and competing pairs."
+      },
+      {
+        "id": 80,
+        "startSeconds": 243.36,
+        "endSeconds": 244.98,
+        "text": "Those are contract considerations."
+      },
+      {
+        "id": 81,
+        "startSeconds": 244.98,
+        "endSeconds": 248.08,
+        "text": "This narration is not reporting a test execution."
+      },
+      {
+        "id": 82,
+        "startSeconds": 248.44,
+        "endSeconds": 252.8,
+        "text": "In the practice editor, use run for visible examples and submit for the full grading"
+      },
+      {
+        "id": 83,
+        "startSeconds": 252.8,
+        "endSeconds": 253.24,
+        "text": "suite."
+      },
+      {
+        "id": 84,
+        "startSeconds": 253.54,
+        "endSeconds": 257.64,
+        "text": "Only the actual runner response can establish that your current code passed those"
+      },
+      {
+        "id": 85,
+        "startSeconds": 257.64,
+        "endSeconds": 258.06,
+        "text": "checks."
+      },
+      {
+        "id": 86,
+        "startSeconds": 258.42,
+        "endSeconds": 263.32,
+        "text": "For n values, the reference performs at most n iterations and uses expected constant"
+      },
+      {
+        "id": 87,
+        "startSeconds": 263.32,
+        "endSeconds": 263.98,
+        "text": "time map operations."
+      },
+      {
+        "id": 88,
+        "startSeconds": 264.96,
+        "endSeconds": 269.32,
+        "text": "Its expected runtime is linear, and its extra space is linear in the number of"
+      },
+      {
+        "id": 89,
+        "startSeconds": 269.32,
+        "endSeconds": 270.6,
+        "text": "distinct values visited."
+      },
+      {
+        "id": 90,
+        "startSeconds": 270.6,
+        "endSeconds": 272.54,
+        "text": "It leaves the input order intact."
+      },
+      {
+        "id": 91,
+        "startSeconds": 272.9,
+        "endSeconds": 277.24,
+        "text": "The key idea is to make past information directly searchable without losing the tie"
+      },
+      {
+        "id": 92,
+        "startSeconds": 277.24,
+        "endSeconds": 277.6,
+        "text": "rules."
+      },
+      {
+        "id": 93,
+        "startSeconds": 278.12,
+        "endSeconds": 282.38,
+        "text": "Before you move on, pause and explain why replacing the first stored index with a"
+      },
+      {
+        "id": 94,
+        "startSeconds": 282.38,
+        "endSeconds": 284.62,
+        "text": "later duplicate could change the answer."
+      },
+      {
+        "id": 95,
+        "startSeconds": 284.94,
+        "endSeconds": 286.6,
+        "text": "Then try the exercise yourself."
+      },
+      {
+        "id": 96,
+        "startSeconds": 287.0,
+        "endSeconds": 287.92,
+        "text": "Compute a complement."
+      },
+      {
+        "id": 97,
+        "startSeconds": 288.3,
+        "endSeconds": 289.46,
+        "text": "Check before inserting."
+      },
+      {
+        "id": 98,
+        "startSeconds": 289.8,
+        "endSeconds": 293.34,
+        "text": "Preserve the earliest index and return on the first match."
+      }
+    ]
+  }
+}

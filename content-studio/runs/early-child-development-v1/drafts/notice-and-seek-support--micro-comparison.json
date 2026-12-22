@@ -1,0 +1,32 @@
+{
+  "id": "notice-and-seek-support--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 3,
+  "status": "draft",
+  "sourceIds": [
+    "cdc-monitoring-screening",
+    "cdc-milestone-limits",
+    "rcn-development-domains"
+  ],
+  "objective": "Distinguish everyday developmental observations from formal screening and choose a timely professional conversation when concerned or when a child loses a skill.",
+  "content": {
+    "title": "Notes or formal screening?",
+    "question": "In this fictional case, Mara has everyday notes and a milestone checklist. Are those formal screening, and should a concern wait?",
+    "explanation": "Mara is worried about a change in their child. Compare the same three features. Purpose: everyday observation notices what a child does and changes over time; formal screening considers whether further evaluation is needed. Method: families and other caregivers observe ordinary life; formal screening uses research-based tools with trained professionals. What the information means: notes and milestone checklists can describe a concern but do not replace validated screening tools or establish a diagnosis. A screening process can help consider further evaluation. Both concern development, but they are not interchangeable. Mara can raise the concern with a GP or child-health professional now and ask about screening. A lost skill is also a reason for a timely conversation; neither situation requires first collecting more observations.",
+    "answer": "Mara’s notes and milestone checklist are not formal screening. Observations describe everyday changes; formal screening uses research-based tools with trained professionals to consider further evaluation. Mara can contact a GP or child-health professional now and ask about screening. A concern or lost skill should not wait for more notes or a completed checklist."
+  },
+  "slides": [
+    {
+      "title": "Compare their purpose",
+      "body": "Everyday observations: notice what a child does and changes over time.\n\nFormal screening: consider whether further evaluation is needed.\n\nBoth concern development; they answer different questions."
+    },
+    {
+      "title": "Compare how they work",
+      "body": "Everyday observations: families and other caregivers notice ordinary moments. Notes or milestone checklists do not replace a validated screening tool.\n\nFormal screening: a trained professional uses a research-based tool."
+    },
+    {
+      "title": "Apply the distinction to Mara",
+      "body": "Mara’s notes and milestone checklist are not formal screening. Observations describe everyday changes; formal screening uses research-based tools with trained professionals to consider further evaluation. Mara can contact a GP or child-health professional now and ask about screening. A concern or lost skill should not wait for more notes or a completed checklist."
+    }
+  ]
+}

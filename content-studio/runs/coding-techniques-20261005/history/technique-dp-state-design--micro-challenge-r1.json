@@ -1,0 +1,35 @@
+{
+  "id": "technique-dp-state-design--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Give a precise meaning to each table entry.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: What must a subproblem remember?",
+    "question": "For ways[i] counting 1-step/2-step sequences, why is ways[0]=1 instead of 0?",
+    "explanation": "It supplies the valid starting state. Without it, ways[1] would wrongly receive zero paths.",
+    "answer": "There is one empty sequence before any moves. It supplies the valid starting state. Without it, ways[1] would wrongly receive zero paths."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "For ways[i] counting 1-step/2-step sequences, why is ways[0]=1 instead of 0?",
+      "options": [
+        "There is one empty sequence before any moves",
+        "It means one move has already happened",
+        "Every DP table must start with 1"
+      ],
+      "answer": 0,
+      "explanation": "It supplies the valid starting state. Without it, ways[1] would wrongly receive zero paths."
+    }
+  ],
+  "feedback": {
+    "empty": "It supplies the valid starting state. Without it, ways[1] would wrongly receive zero paths.",
+    "move": "Index 0 means no distance traveled. The count 1 refers to the empty sequence, not a move.",
+    "always": "Base cases follow state meaning. Fibonacci starts F(0)=0; shortest costs and feasible prefixes use different initial values."
+  }
+}

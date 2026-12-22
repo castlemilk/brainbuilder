@@ -1,0 +1,35 @@
+{
+  "id": "technique-rotated-search--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Identify a sorted half around the midpoint.",
+  "status": "draft",
+  "content": {
+    "title": "Which half stays ordered after a rotation?",
+    "question": "What does rotatedMatch return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[9,12,15,2,4,6,8],4]. With at most one break and distinct values, values[lo]≤values[mid] certifies that the left half is ordered. Keep it only if values[lo]≤target<values[mid]; otherwise discard it. If the left half is not ordered, the right half is, and values[mid]<target≤values[hi] decides whether to keep that side. Midpoint equality is handled before choosing a half. Without distinct values, equal endpoints can hide the break, requiring extra shrinking and sometimes linear time. If the target exists, its index remains in the inclusive interval [lo,hi]. Every eliminated half is ruled out by a verified sorted-range comparison.",
+    "answer": "Result: 4. If the target exists, its index remains in the inclusive interval [lo,hi]. Every eliminated half is ruled out by a verified sorted-range comparison.",
+    "steps": [
+      {
+        "title": "Inspect a rotated teaching input",
+        "body": "Input [9,12,15,2,4,6,8], target 4. Initially lo=0, hi=6, mid=3 has value 2. Left endpoints 9 and 2 are out of order, so the right half [2,4,6,8] is sorted."
+      },
+      {
+        "title": "Keep the plausible ordered half",
+        "body": "Since 2<4≤8, retain indices 4–6 with lo=4. Mid=5 holds 6; the left half [4,6] is ordered and 4≤target<6, so set hi=4."
+      },
+      {
+        "title": "Resolve equality",
+        "body": "Mid=4 holds 4, so return the original rotated-array index 4. The answer is an index in the supplied array, not the index 1 that 4 would have in a sorted copy."
+      },
+      {
+        "title": "Check failure and duplicates",
+        "body": "For absent target 5, ordered bounds still eliminate halves until lo>hi, returning -1. If values were [1,1,1,0,1], equality of endpoints would not identify the break reliably; the exercise's distinct-value condition avoids this ambiguity."
+      }
+    ]
+  }
+}

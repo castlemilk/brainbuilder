@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "reviewer": "micro-content-review",
+  "runDigest": "02b90750148b0d1549122500be2bb40c4ed3a1f4dc8a5fdaff7a69d4f0fb784b",
+  "decisions": [
+    {
+      "taskId": "technique-dfs-bfs-choice--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The revised answer directly identifies BFS’s two-edge minimum-hop route and limits that guarantee to equal-cost traversal.",
+      "evidence": [
+        "Princeton §4.1 BFS/DFS, BreadthFirstPaths.bfs/pathTo, NonrecursiveDFS traversal loop, §4.4 Dijkstra nonnegative-cost condition.",
+        "BFS [0,2,5] versus DFS [0,1,3,4,5]; queue distance layers preserve shortest hops."
+      ]
+    },
+    {
+      "taskId": "technique-dfs-bfs-choice--micro-worked-example",
+      "verdict": "approved",
+      "reason": "All pending queues, suspended frames, parent arrays and both reconstructed routes were independently reproduced in JavaScript and Python.",
+      "evidence": [
+        "Princeton §4.1 BFS/DFS, BreadthFirstPaths.bfs/pathTo, NonrecursiveDFS traversal loop, §4.4 Dijkstra nonnegative-cost condition.",
+        "4,858 graph cases per language, including exhaustive directed three-vertex graphs/all source-target pairs and changed neighbor orders; source=target/unreachable/cycles checked."
+      ]
+    },
+    {
+      "taskId": "technique-dfs-bfs-choice--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual revised SVG has seven directed edges, an isolated vertex and clearly directed BFS/DFS routes; caption and alt text describe the same topology.",
+      "evidence": [
+        "Princeton §4.1 BFS/DFS, BreadthFirstPaths.bfs/pathTo, NonrecursiveDFS traversal loop, §4.4 Dijkstra nonnegative-cost condition.",
+        "Media SVG line/node labels and endpoints checked; desktop rendered diagram inspected; cycle is 5→1; BFS has two edges, DFS four."
+      ]
+    },
+    {
+      "taskId": "technique-dfs-bfs-choice--micro-comparison",
+      "verdict": "approved",
+      "reason": "The comparison aligns route guarantees, first-discovery parent behavior and actual memory state, with a conditional algorithm choice.",
+      "evidence": [
+        "Princeton §4.1 BFS/DFS, BreadthFirstPaths.bfs/pathTo, NonrecursiveDFS traversal loop, §4.4 Dijkstra nonnegative-cost condition.",
+        "Visited/parent arrays and retained queue are O(V); frame DFS is not claimed automatically cheaper; weighted 9 versus 1+1 rejects the minimum-hop shortcut."
+      ]
+    },
+    {
+      "taskId": "technique-dfs-bfs-choice--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A second narrative would repeat the existing exact frontier walkthrough and its guided/application/transfer decisions without adding a distinct learning consequence.",
+      "evidence": [
+        "Princeton §4.1 BFS/DFS, BreadthFirstPaths.bfs/pathTo, NonrecursiveDFS traversal loop, §4.4 Dijkstra nonnegative-cost condition.",
+        "The compiled lesson already preserves full steps, both patterns, a topology diagram and three assessed questions; no missing recording is represented as complete."
+      ]
+    },
+    {
+      "taskId": "technique-dfs-bfs-choice--micro-challenge",
+      "verdict": "approved",
+      "reason": "All three questions resolve to the independently solved guided, changed-case and transfer results; distractor feedback names each misconception.",
+      "evidence": [
+        "Princeton §4.1 BFS/DFS, BreadthFirstPaths.bfs/pathTo, NonrecursiveDFS traversal loop, §4.4 Dijkstra nonnegative-cost condition.",
+        "Answers fifo, different, weighted: pending [2,3]/parent[3]=1; BFS [0,2], DFS [0,1,3,2]; cost 2 beats 9. Actual scorer checked for every option."
+      ]
+    },
+    {
+      "taskId": "technique-red-black-insertion--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The revised resolution connects red-link contraction, equal black height and the ban on consecutive reds to logarithmic height; the LLRB insertion scope is explicit.",
+      "evidence": [
+        "Princeton §3.3 2–3 encoding/color representation/rotations; RedBlackBST.put, rotateLeft, rotateRight, flipColors and structural checks; §3.4 hash model; §2.4 heap operations.",
+        "Incoming-link color, black root/NIL, stronger left-leaning rules and separate deletion needs agree with the primary implementation."
+      ]
+    },
+    {
+      "taskId": "technique-red-black-insertion--micro-worked-example",
+      "verdict": "approved",
+      "reason": "Every completed insertion state and duplicate-set result matches both executable language patterns and independent structural certification.",
+      "evidence": [
+        "Princeton §3.3 2–3 encoding/color representation/rotations; RedBlackBST.put, rotateLeft, rotateRight, flipColors and structural checks; §3.4 hash model; §2.4 heap operations.",
+        "5,298 insertion sequences and 53,252 completed insertion prefixes per language; all 5,040 seven-key permutations, ascending/descending, alternating and duplicate keys. Final root 27B, inorder [10,20,25,27,30], black height 3."
+      ]
+    },
+    {
+      "taskId": "technique-red-black-insertion--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual revised SVG and inspected desktop view show all five keys and six black NIL terminals; the red 27→20 relation is labeled rather than conveyed only by color.",
+      "evidence": [
+        "Princeton §3.3 2–3 encoding/color representation/rotations; RedBlackBST.put, rotateLeft, rotateRight, flipColors and structural checks; §3.4 hash model; §2.4 heap operations.",
+        "Enumerated all six diagram root-to-NIL paths: each has three black entries including root/NIL. Phone viewport uses horizontal scrolling plus the complete text relation list."
+      ]
+    },
+    {
+      "taskId": "technique-red-black-insertion--micro-comparison",
+      "verdict": "approved",
+      "reason": "Ordered tree, hash table and heap are compared against the same changing-key workload and distinguish worst-case guarantees from expected hashing assumptions.",
+      "evidence": [
+        "Princeton §3.3 2–3 encoding/color representation/rotations; RedBlackBST.put, rotateLeft, rotateRight, flipColors and structural checks; §3.4 hash model; §2.4 heap operations.",
+        "Predecessor/range operations require suitable ordered-tree methods; these are explicitly outside the insertion-only demonstration API. Heap extreme access does not supply arbitrary predecessor."
+      ]
+    },
+    {
+      "taskId": "technique-red-black-insertion--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Insertion consequences are already supplied as a seven-step exact return trace and explicit repair questions; adding a second branch story would duplicate that teaching route.",
+      "evidence": [
+        "Princeton §3.3 2–3 encoding/color representation/rotations; RedBlackBST.put, rotateLeft, rotateRight, flipColors and structural checks; §3.4 hash model; §2.4 heap operations.",
+        "All temporary repair states and the final tree remain available through manually paced code-trace steps and text; deletion/recorded media are not promised."
+      ]
+    },
+    {
+      "taskId": "technique-red-black-insertion--micro-challenge",
+      "verdict": "approved",
+      "reason": "The repair prediction, fresh insertion sequence and operation-selection question each have one valid answer under the stated LLRB rules.",
+      "evidence": [
+        "Princeton §3.3 2–3 encoding/color representation/rotations; RedBlackBST.put, rotateLeft, rotateRight, flipColors and structural checks; §3.4 hash model; §2.4 heap operations.",
+        "Answers left, split, ordered: 8B/right12R rotates to12B/left8R; [9,7,5] ends7B/5B/9B; predecessor plus sorted range requires ordered methods. Actual scorer checked for every option."
+      ]
+    },
+    {
+      "taskId": "technique-segment-tree--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The revised answer states the stored minimum, disjoint query cover and recomputed ancestors, then conditions the choice on the requested operations.",
+      "evidence": [
+        "CMU 15-451 Spring2024 Lecture8 §§8.2–8.3 and8.5.1, printed pp.86–90,92–93; existing reviewed local Fenwick implementation for its stated build/update comparison.",
+        "The original [1,9,4]/[1,9,7] counterexample proves identical prefix minima do not determine the interior minimum; min needs no subtraction inverse."
+      ]
+    },
+    {
+      "taskId": "technique-segment-tree--micro-worked-example",
+      "verdict": "approved",
+      "reason": "Leaf padding, bottom-up minima, selected half-open query blocks and both increase/decrease repair paths agree with executable patterns and a direct-scan oracle.",
+      "evidence": [
+        "CMU 15-451 Spring2024 Lecture8 §§8.2–8.3 and8.5.1, printed pp.86–90,92–93; existing reviewed local Fenwick implementation for its stated build/update comparison.",
+        "1,173 operation batches with 513,631 assignments/queries per language. Exhaustive small arrays, empty/singleton/all half-open intervals, repeated sets, positive/negative values and random mixed streams passed."
+      ]
+    },
+    {
+      "taskId": "technique-segment-tree--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The included SVG is an exact labeled four-value teaching tree, and its caption explicitly distinguishes it from the padded five-value worked case.",
+      "evidence": [
+        "CMU 15-451 Spring2024 Lecture8 §§8.2–8.3 and8.5.1, printed pp.86–90,92–93; existing reviewed local Fenwick implementation for its stated build/update comparison.",
+        "Leaves [8,3,6,2], child aggregates3/2, root2; seven nodes/six edges checked and desktop rendered image inspected; text equivalent retains every aggregate and interval."
+      ]
+    },
+    {
+      "taskId": "technique-segment-tree--micro-comparison",
+      "verdict": "approved",
+      "reason": "Fixed prefixes, taught sum Fenwick and range-min segment trees are compared under explicit aggregate/update assumptions and actual implementation costs.",
+      "evidence": [
+        "CMU 15-451 Spring2024 Lecture8 §§8.2–8.3 and8.5.1, printed pp.86–90,92–93; existing reviewed local Fenwick implementation for its stated build/update comparison.",
+        "Static sums O(n) build/O(1) query; preceding Fenwick builds by repeated adds; padded segment build is linear and arbitrary point assignments recompute one ancestor path."
+      ]
+    },
+    {
+      "taskId": "technique-segment-tree--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The repair trace already exposes the useful consequence of both increasing and decreasing a leaf, with changed-case checks and remedial feedback; another story would repeat it.",
+      "evidence": [
+        "CMU 15-451 Spring2024 Lecture8 §§8.2–8.3 and8.5.1, printed pp.86–90,92–93; existing reviewed local Fenwick implementation for its stated build/update comparison.",
+        "The host retains all query blocks and boundary explanations; range updates/lazy propagation remain an explicit further extension rather than missing promised functionality."
+      ]
+    },
+    {
+      "taskId": "technique-segment-tree--micro-challenge",
+      "verdict": "approved",
+      "reason": "The guided ancestor update, changed half-open range and static-sum transfer answers were calculated independently; feedback explains old-minimum and excluded-endpoint errors.",
+      "evidence": [
+        "CMU 15-451 Spring2024 Lecture8 §§8.2–8.3 and8.5.1, printed pp.86–90,92–93; existing reviewed local Fenwick implementation for its stated build/update comparison.",
+        "Answers repair, four, prefix: after index3=9 node5=6/root3; [5,6,4,8] over[1,3) gives4; fixed sums permit prefix subtraction. Actual scorer checked for every option."
+      ]
+    }
+  ]
+}

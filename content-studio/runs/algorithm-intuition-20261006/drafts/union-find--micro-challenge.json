@@ -1,0 +1,154 @@
+{
+  "id": "union-find--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 2,
+  "objective": "Distinguish a merge from a redundant edge and trace one path-halving shortcut without confusing parent pointers with roads.",
+  "sourceIds": [
+    "princeton-union-find"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Three decisions: Union-find: merge clubs without rebuilding the map",
+    "question": "Current components are {A,B}, {C}, {D,E}. New undirected road B↔C arrives. Select the TWO existing components that merge.",
+    "explanation": "Select actual board objects in three increasingly demanding cases. Commit an answer before feedback. A hint or worked answer stays recorded through restart; success records only this bounded decision practice.",
+    "answer": "Merge only the two clubs the road joins: {A, B} and {C}. find(B)=A and find(C)=C differ. A size-based union can point C's root to A, giving one component {A,B,C} while {D,E} remains separate. Exactly one successful merge decreases the count by one.\nSpot the road that makes no new club: A ↔ C. The endpoints A and C have the same representative root. Adding their edge closes an undirected cycle within that component and performs no union. The count remains 3; the other proposed edges each merge two distinct roots.\nTake a parent shortcut, not a new road: C. parent[parent[A]]=parent[B]=C, so assign A→C and continue from C. C already points to D, so its halving assignment leaves that parent unchanged. find still returns D. The shortcut preserves component membership without describing a traversable graph route."
+  },
+  "games": [
+    {
+      "kind": "intuition-board",
+      "id": "union-join-clubs",
+      "title": "Merge only the two clubs the road joins",
+      "level": "guided",
+      "prompt": "Current components are {A,B}, {C}, {D,E}. New undirected road B↔C arrives. Select the TWO existing components that merge.",
+      "hint": "Find the component containing each endpoint. The D,E club has no endpoint on the new road.",
+      "success": "{A,B} joins {C}, producing {A,B,C}. Component count drops from three to two.",
+      "misconception": "The endpoints B and C belong to different components, so both of those components participate. {D,E} is unrelated; selecting only one component cannot describe the merge.",
+      "board": {
+        "caption": "Before the new road: three disjoint components. B↔C is the only new edge.",
+        "tiles": [
+          {
+            "id": "ab",
+            "label": "{A, B}",
+            "detail": "Root A · size 2"
+          },
+          {
+            "id": "c",
+            "label": "{C}",
+            "detail": "Root C · size 1"
+          },
+          {
+            "id": "de",
+            "label": "{D, E}",
+            "detail": "Root D · size 2"
+          }
+        ],
+        "edges": [
+          {
+            "from": "ab",
+            "to": "c",
+            "label": "New road B↔C"
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "ab",
+        "c"
+      ],
+      "explanation": "find(B)=A and find(C)=C differ. A size-based union can point C's root to A, giving one component {A,B,C} while {D,E} remains separate. Exactly one successful merge decreases the count by one."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "union-redundant-road",
+      "title": "Spot the road that makes no new club",
+      "level": "apply",
+      "prompt": "Current components are {A,B,C,D}, {E,F}, {G}. Each tile is a possible single new undirected road. Select the ONE road whose endpoints already share a component, so the component count would stay three.",
+      "hint": "Compare component membership of the two endpoints, even if no direct road between them has been drawn.",
+      "success": "A↔C is redundant for connectivity. They already belong to one component.",
+      "misconception": "A↔E joins the first two components, and B↔G joins the first and third, so either would reduce the count. A↔C stays inside one existing component; an indirect path is enough for equal roots.",
+      "board": {
+        "caption": "Component membership: {A,B,C,D}, {E,F}, {G}. These are alternative new roads, not roads processed together.",
+        "tiles": [
+          {
+            "id": "ac",
+            "label": "A ↔ C",
+            "detail": "A in {A,B,C,D}; C in {A,B,C,D}"
+          },
+          {
+            "id": "ae",
+            "label": "A ↔ E",
+            "detail": "A in {A,B,C,D}; E in {E,F}"
+          },
+          {
+            "id": "bg",
+            "label": "B ↔ G",
+            "detail": "B in {A,B,C,D}; G alone"
+          }
+        ]
+      },
+      "selection": "single",
+      "answer": [
+        "ac"
+      ],
+      "explanation": "The endpoints A and C have the same representative root. Adding their edge closes an undirected cycle within that component and performs no union. The count remains 3; the other proposed edges each merge two distinct roots."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "union-path-halving",
+      "title": "Take a parent shortcut, not a new road",
+      "level": "transfer",
+      "prompt": "The displayed arrows are INTERNAL parent pointers, not roads. Start find(A) on A→B→C→D, where D points to itself. Path halving first sets parent[A] = parent[parent[A]]. Select the ONE node that becomes A's parent after this first step.",
+      "hint": "A's parent is B. B's parent is C. This step skips one parent; it does not jump straight to the final root D.",
+      "success": "A's new parent is C. The membership root is still D.",
+      "misconception": "D is the final representative but not the result of this first halving assignment. B is the old parent. A→C is an internal shortcut and need not correspond to any original road.",
+      "board": {
+        "caption": "Prepared parent forest: parent[A]=B, parent[B]=C, parent[C]=D, parent[D]=D. This board isolates one path-halving step, independent of union balancing.",
+        "tiles": [
+          {
+            "id": "a",
+            "label": "A",
+            "detail": "Parent B"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "detail": "Parent C"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "detail": "Parent D"
+          },
+          {
+            "id": "d",
+            "label": "D",
+            "detail": "Root · parent D"
+          }
+        ],
+        "edges": [
+          {
+            "from": "a",
+            "to": "b",
+            "label": "parent"
+          },
+          {
+            "from": "b",
+            "to": "c",
+            "label": "parent"
+          },
+          {
+            "from": "c",
+            "to": "d",
+            "label": "parent"
+          }
+        ]
+      },
+      "selection": "single",
+      "answer": [
+        "c"
+      ],
+      "explanation": "parent[parent[A]]=parent[B]=C, so assign A→C and continue from C. C already points to D, so its halving assignment leaves that parent unchanged. find still returns D. The shortcut preserves component membership without describing a traversable graph route."
+    }
+  ],
+  "hostContract": "IntuitionPuzzle serializable selection-board contract, not a MicroGame import. Actual board manipulation and exact-set evaluation are preserved in assembly and shared rules; no artificial choice/match/order trio is fabricated."
+}

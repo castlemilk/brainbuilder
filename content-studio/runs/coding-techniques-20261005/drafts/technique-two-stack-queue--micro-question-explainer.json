@@ -1,0 +1,17 @@
+{
+  "id": "technique-two-stack-queue--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Simulate FIFO reads with two LIFO stacks.",
+  "status": "draft",
+  "content": {
+    "title": "When may a queue safely reverse its incoming stack?",
+    "question": "When may a queue safely reverse its incoming stack?",
+    "explanation": "Popping all incoming items onto an empty outgoing stack reverses their order, putting the oldest arrival on top. While outgoing still has items, they are older than every incoming item, so transferring again would bury those older items below newer ones. Defer transfer until outgoing empties. Each item is pushed into incoming once, moved to outgoing once, and eventually popped once. That bounds the total stack work over q operations by O(q), although the operation that performs a large transfer can take linear time.",
+    "answer": "Reverse incoming arrivals only when the outgoing stack is empty, preserving FIFO with amortized constant work. Outgoing items leave from top to bottom before any incoming items. Within incoming, arrival order runs bottom to top; within outgoing, future dequeue order runs top to bottom."
+  }
+}

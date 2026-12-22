@@ -1,0 +1,68 @@
+{
+  "id": "independent-draws--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-replacement", "authoring-checks"],
+  "objective": "Explain why replacing and remixing a drawn counter leaves the next-draw probability unchanged, even after a streak.",
+  "content": {
+    "title": "A streak at the mixing table",
+    "question": "After blue, blue, blue, what is the next blue chance when every counter was returned?",
+    "explanation": "The story separates the outcome record from the bag state. The learner predicts from the state just before the next draw: returning and remixing restores three blue counters among six total. The wrong branch names the streak misconception and then shows the unchanged state.",
+    "answer": "The next blue chance is still 3/6=1/2. Returning and remixing restores the same bag, so the previous blue streak does not affect the next-draw probability."
+  },
+  "story": {
+    "version": 1,
+    "id": "independent-draws-streak-story",
+    "revision": 1,
+    "title": "The streak and the same bag",
+    "entry": "streak-record",
+    "scenes": [
+      {
+        "id": "streak-record",
+        "kind": "explain",
+        "title": "Record what happened",
+        "durationMs": 6000,
+        "beats": [
+          {"atMs": 0, "caption": "The bag starts with B1, B2, B3, R1, R2 and Y1. Blue is 3 of 6 before a draw.", "visual": {"kind": "statement", "items": ["3 blue", "3 non-blue", "6 total", "P(blue)=3/6"], "emphasis": 0}},
+          {"atMs": 2000, "caption": "The first three results are blue, blue, blue. Each drawn counter goes back into the bag before the next draw.", "visual": {"kind": "steps", "items": ["draw 1: blue", "draw 2: blue", "draw 3: blue", "return after each"], "emphasis": 3}},
+          {"atMs": 4000, "caption": "Before draw four, look at the counters—not only the streak written in the record.", "visual": {"kind": "statement", "items": ["What happened: B, B, B", "What remains: the original six", "Predict draw four"], "emphasis": 1}}
+        ],
+        "next": "predict-next"
+      },
+      {
+        "id": "predict-next",
+        "kind": "checkpoint",
+        "title": "Predict draw four",
+        "prompt": "After the returned blue streak, what is P(blue) on draw four?",
+        "options": [
+          {"id": "same-half", "label": "3/6 = 1/2: the same as before", "feedback": "Correct. All six counters, including all three blue counters, are back in the remixed bag.", "correct": true, "next": "finish-streak"},
+          {"id": "blue-due", "label": "0/6: blue is due to stop", "feedback": "A streak does not create a rule that forces the next result. Returned counters keep the same model probability.", "correct": false, "next": "repair-streak"},
+          {"id": "streak-tilt", "label": "4/6: the streak makes blue more likely", "feedback": "The record has three blue results, but no blue counter was added. The bag still has three blue among six.", "correct": false, "next": "repair-streak"}
+        ]
+      },
+      {
+        "id": "repair-streak",
+        "kind": "explain",
+        "title": "Inspect the bag state",
+        "durationMs": 4000,
+        "beats": [
+          {"atMs": 0, "caption": "A result is not a missing counter. After each return, B1, B2 and B3 are all available again.", "visual": {"kind": "steps", "items": ["B1 available", "B2 available", "B3 available", "all returned"], "emphasis": 3}},
+          {"atMs": 2000, "caption": "The next draw again has 3 favourable counters out of 6. The streak is evidence about the record, not a change to this bag model.", "visual": {"kind": "statement", "items": ["3 blue", "6 total", "P(blue next)=3/6"], "emphasis": 2}}
+        ],
+        "next": "finish-streak"
+      },
+      {
+        "id": "finish-streak",
+        "kind": "explain",
+        "title": "Replacement preserves the chance",
+        "durationMs": 4000,
+        "beats": [
+          {"atMs": 0, "caption": "Returning and remixing restores the same sample space before every draw.", "visual": {"kind": "statement", "items": ["same six counters", "same three blue", "same next-draw fraction"], "emphasis": 2}},
+          {"atMs": 2000, "caption": "So P(blue on draw four | blue, blue, blue) = 3/6 = 1/2. A streak can occur without changing the next chance.", "visual": {"kind": "steps", "items": ["blue streak", "return + remix", "3/6 = 1/2"], "emphasis": 2}}
+        ],
+        "next": null
+      }
+    ]
+  }
+}

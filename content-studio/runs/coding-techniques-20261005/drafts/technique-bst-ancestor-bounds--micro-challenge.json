@@ -1,0 +1,35 @@
+{
+  "id": "technique-bst-ancestor-bounds--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-bst"
+  ],
+  "objective": "Propagate allowed value intervals down both children.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Why can a child pass its parent’s test but fail the BST?",
+    "question": "Root 10 has left child 4 whose right child is 12. Which interval must that 12 satisfy?",
+    "explanation": "Going left from 10 retains upper bound 10; going right from 4 adds lower bound 4. Value 12 fails the ancestor upper bound.",
+    "answer": "4 < value < 10.. Going left from 10 retains upper bound 10; going right from 4 adds lower bound 4. Value 12 fails the ancestor upper bound."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Root 10 has left child 4 whose right child is 12. Which interval must that 12 satisfy?",
+      "options": [
+        "4 < value < 10.",
+        "value > 4 only.",
+        "value < 4 only."
+      ],
+      "answer": 0,
+      "explanation": "Going left from 10 retains upper bound 10; going right from 4 adds lower bound 4. Value 12 fails the ancestor upper bound."
+    }
+  ],
+  "feedback": {
+    "a": "Going left from 10 retains upper bound 10; going right from 4 adds lower bound 4. Value 12 fails the ancestor upper bound.",
+    "b": "That checks the immediate parent and drops the root’s upper bound, allowing an invalid descendant.",
+    "c": "The node is on 4’s right side, so 4 is a lower bound, not an upper bound."
+  }
+}

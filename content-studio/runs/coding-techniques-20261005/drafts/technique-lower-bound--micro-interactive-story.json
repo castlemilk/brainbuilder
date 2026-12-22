@@ -1,0 +1,12 @@
+{
+  "id": "technique-lower-bound--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Maintain a lower-bound invariant over [lo,hi).",
+  "status": "skipped",
+  "reason": "The learner can step through how do you find the first match, including duplicates? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

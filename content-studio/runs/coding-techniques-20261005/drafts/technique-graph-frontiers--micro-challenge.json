@@ -1,0 +1,35 @@
+{
+  "id": "technique-graph-frontiers--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-graph"
+  ],
+  "objective": "Build directed adjacency lists without inventing reverse edges.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Which frontier finds the fewest hops?",
+    "question": "Directed edges are 0→2, 2→1 and 0→1. BFS starts at 0. What distance belongs to vertex 1?",
+    "explanation": "The direct edge puts 1 in distance layer 1. The later path through 2 has two hops and cannot improve it.",
+    "answer": "1, because 0 discovers 1 in the first layer. The direct edge puts 1 in distance layer 1. The later path through 2 has two hops and cannot improve it."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Directed edges are 0→2, 2→1 and 0→1. BFS starts at 0. What distance belongs to vertex 1?",
+      "options": [
+        "1, because 0 discovers 1 in the first layer",
+        "2, because 2 can reach 1",
+        "0, because 1 is reachable"
+      ],
+      "answer": 0,
+      "explanation": "The direct edge puts 1 in distance layer 1. The later path through 2 has two hops and cannot improve it."
+    }
+  ],
+  "feedback": {
+    "one": "The direct edge puts 1 in distance layer 1. The later path through 2 has two hops and cannot improve it.",
+    "two": "A possible path is not necessarily shortest. The direct 0→1 edge has just one hop.",
+    "zero": "Distance 0 belongs only to the source. Reachability and distance are different facts."
+  }
+}

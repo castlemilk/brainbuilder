@@ -1,0 +1,35 @@
+{
+  "id": "technique-sorting-partition--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-sorting"
+  ],
+  "objective": "Explain the progress invariant of bubble, merge, and quick sorting.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: What becomes permanently ordered after a sorting step?",
+    "question": "A quicksort partition ends with left values ≤ pivot and right values ≥ pivot. Is the whole interval necessarily sorted?",
+    "explanation": "Partition establishes the cross-boundary order only. Values inside either child can still be inverted.",
+    "answer": "No; each child interval still needs sorting. Partition establishes the cross-boundary order only. Values inside either child can still be inverted."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "A quicksort partition ends with left values ≤ pivot and right values ≥ pivot. Is the whole interval necessarily sorted?",
+      "options": [
+        "No; each child interval still needs sorting",
+        "Yes; pivot comparisons establish every pair's order",
+        "Yes, if the pivot was selected at the midpoint"
+      ],
+      "answer": 0,
+      "explanation": "Partition establishes the cross-boundary order only. Values inside either child can still be inverted."
+    }
+  ],
+  "feedback": {
+    "children": "Partition establishes the cross-boundary order only. Values inside either child can still be inverted.",
+    "done": "Two values on the same side were not necessarily compared. A partition is progress, not completion.",
+    "pivot": "The pivot's starting index does not sort either side or guarantee balanced values."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "support-big-feelings--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "rcn-support-strong-feelings",
+    "rcn-regulation-develops"
+  ],
+  "objective": "Respond to a young child's big feelings with calm support and a safe boundary before trying to teach a new solution.",
+  "content": {
+    "title": "A tower falls. Now what?",
+    "question": "How can a caregiver keep a limit without requiring an upset toddler to solve the problem immediately?",
+    "explanation": "Young children can need help managing strong feelings. In this fictional situation, keep people safe, stay nearby and use a few calm words: “That fell. You’re upset. I won’t let the block hit anyone.” Offer comfort in a way the child accepts. A longer conversation about rebuilding can wait until they are ready to engage. Acknowledging a feeling does not remove a safety boundary.",
+    "answer": "Offer calm support while keeping a safe boundary; save problem solving for when the child can engage. “You’re upset, and I won’t let the block hit anyone.” Comfort can be offered without forcing touch. The child may still be upset; there is no promised settling time.",
+    "steps": [
+      {
+        "title": "Attend to safety",
+        "body": "Fictional setup: a toddler cries after a tower falls and reaches for a block to throw. The caregiver moves the loose blocks out of reach and stays nearby. This example is about ordinary distress, not an emergency."
+      },
+      {
+        "title": "Make room for the feeling",
+        "body": "The caregiver says, “You wanted it to stay up. That’s upsetting.” They offer to sit close without insisting on a hug. The limit on throwing remains."
+      },
+      {
+        "title": "Wait for a usable teaching moment",
+        "body": "In the supplied case, the child later asks for the blocks again. That is a cue to offer a small rebuilding choice. If the child remains overwhelmed, continue support instead of requiring an explanation."
+      }
+    ]
+  }
+}

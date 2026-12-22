@@ -1,0 +1,17 @@
+{
+  "id": "technique-sorting-partition--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-sorting"
+  ],
+  "objective": "Explain the progress invariant of bubble, merge, and quick sorting.",
+  "status": "draft",
+  "content": {
+    "title": "What becomes permanently ordered after a sorting step?",
+    "question": "What becomes permanently ordered after a sorting step?",
+    "explanation": "Bubble sort swaps adjacent inversions; one full pass moves the largest remaining value to the end, fixing a suffix. Merge sort recursively sorts halves, then chooses the smaller exposed head: its emitted prefix is sorted and no unchosen value is smaller. Quicksort instead partitions before sorting children. The two-pointer partition here makes all values in the left child ≤ pivot and all in the right child ≥ pivot; it need not put a particular pivot occurrence in its final position. Recursively sorting those children completes the order.",
+    "answer": "During partition, indices before i are ≤ pivot and indices after j are ≥ pivot. When i>j, only the two smaller child intervals need further sorting."
+  }
+}

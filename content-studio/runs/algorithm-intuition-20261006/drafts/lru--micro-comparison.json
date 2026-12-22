@@ -1,0 +1,15 @@
+{
+  "id": "lru--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 2,
+  "objective": "Track successful reads, misses and overwrites to identify the true least-recent resident and final cache membership.",
+  "sourceIds": [
+    "public-catalog",
+    "mit-lru",
+    "princeton-basics",
+    "princeton-hash",
+    "ecma-map"
+  ],
+  "status": "skipped",
+  "reason": "The bounded objective here is to track successful reads, misses and overwrites to identify the true least-recent resident and final cache membership.. Its everyday/formal correspondence and exact boundary already appear together in the selected explainer; the changed-board cases test conditions rather than declare a universal winner. A second comparison would duplicate that same distinction instead of add a new shared-operation decision."
+}

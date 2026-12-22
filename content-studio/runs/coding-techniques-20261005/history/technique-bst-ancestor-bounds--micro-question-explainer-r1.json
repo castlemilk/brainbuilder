@@ -1,0 +1,17 @@
+{
+  "id": "technique-bst-ancestor-bounds--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-bst"
+  ],
+  "objective": "Propagate allowed value intervals down both children.",
+  "status": "draft",
+  "content": {
+    "title": "Why can a child pass its parent’s test but fail the BST?",
+    "question": "What does obeysAncestorBounds return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [{\"value\":8,\"left\":{\"value\":3,\"left\":null,\"right\":{\"value\":9,\"left\":null,\"right\":null}},\"right\":{\"value\":12,\"left\":null,\"right\":null}}]. A left descent introduces an upper bound equal to the parent, but it keeps any existing lower bound. A right descent introduces a lower bound and keeps the upper bound. Therefore a node is valid only if lower<value<upper, and both children recursively satisfy their narrowed intervals. Keeping bounds from all ancestors catches values that are locally plausible but lie on the wrong side of an earlier branch. Strict inequalities reject duplicates anywhere in the tree. Null contains no value to violate an interval, so it returns true. Every call receives the intersection of all ancestor constraints as an open interval (lower,upper). A valid subtree contains only values inside that interval and respects newly narrowed child intervals.",
+    "answer": "Result: false. Every call receives the intersection of all ancestor constraints as an open interval (lower,upper). A valid subtree contains only values inside that interval and respects newly narrowed child intervals."
+  }
+}

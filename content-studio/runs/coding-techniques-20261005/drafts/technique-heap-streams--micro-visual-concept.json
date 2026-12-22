@@ -1,0 +1,12 @@
+{
+  "id": "technique-heap-streams--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-pq"
+  ],
+  "objective": "Represent heap candidates with value, stream index, and item index.",
+  "status": "skipped",
+  "reason": "The exact states for why is one head per sorted stream enough? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (The heap contains exactly one current head from each nonexhausted stream. Output is the sorted prefix of all input occurrences, and each stream position before its head has been emitted exactly once.)."
+}

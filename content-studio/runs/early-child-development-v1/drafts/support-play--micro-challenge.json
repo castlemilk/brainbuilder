@@ -1,0 +1,61 @@
+{
+  "id": "support-play--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "unicef-play-small-hint",
+    "harvard-play-scaffolding",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Choose a small, responsive amount of help during safe play while leaving the child an active role in exploring.",
+  "content": {
+    "title": "Leave something to discover",
+    "question": "Which amount of help fits the child’s cue in these safe, fictional play moments?",
+    "explanation": "A child may want room to try, a clue for one difficult part, or an ending. Match your support to that cue. A relevant hint leaves something to investigate; doing the entire task leaves less of that attempt for the child. Each situation below uses materials and play suited to the child’s abilities and safety.",
+    "answer": "Match help to the cue and keep an active part available: offer a requested clue, leave room when help is not wanted, and accept an ending. Adjust the amount of help as the child’s request and ability to manage change."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Fictional safe play: a child asks for a hint to find a large soft toy hidden behind a blue cushion. They want to keep searching. Which response offers help while leaving a search?",
+      "options": [
+        "“Try looking near the blue cushion.” Then leave room.",
+        "Immediately lift out the toy and end the search.",
+        "Say they must find it without any help."
+      ],
+      "answer": 0,
+      "explanation": "A location clue addresses the request while leaving the child something to investigate. Revealing the toy completes this search for them; refusing all help ignores the stated cue. A hint creates an opportunity, not a promise that the child will find the toy."
+    },
+    {
+      "kind": "match",
+      "prompt": "Connect each explicit cue in safe play with the response that fits it. Wording can vary; match the amount of help.",
+      "pairs": [
+        {
+          "term": "“I want to try this myself,” while the child can continue safely.",
+          "meaning": "Leave room for the attempt and stay available."
+        },
+        {
+          "term": "“Please give me one hint; I still want to find it.”",
+          "meaning": "Offer a relevant clue that leaves something to investigate."
+        },
+        {
+          "term": "“I want to stop this game now.”",
+          "meaning": "Acknowledge the ending and let the activity finish."
+        }
+      ],
+      "explanation": "The cues distinguish room for an independent attempt, a specific request for help and a wish to stop. The useful support changes with the cue; making every child continue alone or receive the same help would miss that distinction."
+    },
+    {
+      "kind": "order",
+      "prompt": "Rebuild this fictional episode: an adult hides a toy; the child then asks for a hint; the adult points near the blue cushion; the child then looks there. Order the narrated events, not advice for all play.",
+      "items": [
+        "The adult hides the toy.",
+        "The child asks for a hint.",
+        "The adult points near the blue cushion.",
+        "The child looks near the cushion."
+      ],
+      "explanation": "The stated history fixes this order: hide → request → hint → next look. The adult’s clue follows a request, and the child retains the search action. Other play can unfold differently; this is guided reconstruction of one fictional episode, not a required response or guaranteed result."
+    }
+  ]
+}

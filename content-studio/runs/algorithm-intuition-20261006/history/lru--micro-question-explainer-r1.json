@@ -1,0 +1,19 @@
+{
+  "id": "lru--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "objective": "Track successful reads, misses and overwrites to identify the true least-recent resident and final cache membership.",
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics",
+    "princeton-hash",
+    "ecma-map"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "LRU caches: keep the recently used books handy",
+    "question": "How does lru caches: keep the recently used books handy turn a familiar idea into a useful algorithm?",
+    "explanation": "Your desk holds only a few books. Each time you successfully use a book, move it to the front. If you bring in another book when the desk is full, put away the one you have ignored longest at the back. A failed search for a book that is not on the desk does not move the books already there.\nA key lookup finds a resident entry; a recency list orders residents from most recently touched to least recently touched. A successful get or a put moves that entry to the front. A miss changes no recency. Inserting a new key beyond capacity evicts the tail; updating an existing key does not add another resident.",
+    "answer": "Refresh on a hit or write, preserve order on a miss, and evict the least-recent resident only when a new key exceeds capacity. Recent use is a policy, not proof that a book will be needed next. This is LRU, not insertion-order FIFO or least-frequently-used caching. The policy needs both a lookup structure and a recency structure; this board game traces policy rather than measuring lookup performance."
+  }
+}

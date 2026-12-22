@@ -1,0 +1,12 @@
+{
+  "id": "technique-backtracking-undo--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Trace include and exclude branches for a subset.",
+  "status": "skipped",
+  "reason": "The exact states for how do you explore a choice without leaking it into the next branch? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (At visit(i,total), path contains only chosen items before index i, its sum is total, and all items from i onward remain undecided. Returning restores exactly the caller's path.)."
+}

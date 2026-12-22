@@ -1,0 +1,290 @@
+{
+  "id": "trie--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 2,
+  "objective": "Locate a prefix node, select terminal words in its subtree and distinguish creating a path from marking a word ending.",
+  "sourceIds": [
+    "princeton-trie"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Three decisions: Tries: walk along shared letter paths",
+    "question": "The trie stores car, cat and dog. Follow the prefix 'ca' from the root. Select the ONE node where the prefix walk stops, before collecting any completions.",
+    "explanation": "Select actual board objects in three increasingly demanding cases. Commit an answer before feedback. A hint or worked answer stays recorded through restart; success records only this bounded decision practice.",
+    "answer": "Stop after reading the requested prefix: ca. Reading c→a reaches ca, a nonterminal prefix node. Its subtree contains terminals car and cat. Requiring a terminal flag before accepting the prefix would incorrectly reject a perfectly valid prefix search.\nA shorter word can be a completion too: an ★ and ant ★ and ante ★. The prefix node an is itself terminal, so an is a result. Continue through child t to terminal ant, then child e to terminal ante. The root, a, b and ba are not complete words here; terminal bat does not start with an.\nAdd a word without adding letter nodes: app. Reuse the root→a→ap→app path and set app's terminal flag. No new character node is needed. There are now three complete stored words, app, apple and apt, with the longer apple branch unchanged."
+  },
+  "games": [
+    {
+      "kind": "intuition-board",
+      "id": "trie-prefix-stop",
+      "title": "Stop after reading the requested prefix",
+      "level": "guided",
+      "prompt": "The trie stores car, cat and dog. Follow the prefix 'ca' from the root. Select the ONE node where the prefix walk stops, before collecting any completions.",
+      "hint": "Read c, then a. Stop there even though ca is not itself one of the stored words.",
+      "success": "The ca node is the shared starting point for car and cat.",
+      "misconception": "car and cat are complete words below the requested prefix, not the stop point for reading ca. c stops one character early, and the dog branch does not match c at all.",
+      "board": {
+        "caption": "A star means a complete stored word. Each edge reads the labeled character.",
+        "tiles": [
+          {
+            "id": "root",
+            "label": "Root",
+            "detail": "Empty prefix"
+          },
+          {
+            "id": "c",
+            "label": "c"
+          },
+          {
+            "id": "ca",
+            "label": "ca"
+          },
+          {
+            "id": "car",
+            "label": "car ★",
+            "detail": "Terminal"
+          },
+          {
+            "id": "cat",
+            "label": "cat ★",
+            "detail": "Terminal"
+          },
+          {
+            "id": "d",
+            "label": "d"
+          },
+          {
+            "id": "do",
+            "label": "do"
+          },
+          {
+            "id": "dog",
+            "label": "dog ★",
+            "detail": "Terminal"
+          }
+        ],
+        "edges": [
+          {
+            "from": "root",
+            "to": "c",
+            "label": "c"
+          },
+          {
+            "from": "c",
+            "to": "ca",
+            "label": "a"
+          },
+          {
+            "from": "ca",
+            "to": "car",
+            "label": "r"
+          },
+          {
+            "from": "ca",
+            "to": "cat",
+            "label": "t"
+          },
+          {
+            "from": "root",
+            "to": "d",
+            "label": "d"
+          },
+          {
+            "from": "d",
+            "to": "do",
+            "label": "o"
+          },
+          {
+            "from": "do",
+            "to": "dog",
+            "label": "g"
+          }
+        ]
+      },
+      "selection": "single",
+      "answer": [
+        "ca"
+      ],
+      "explanation": "Reading c→a reaches ca, a nonterminal prefix node. Its subtree contains terminals car and cat. Requiring a terminal flag before accepting the prefix would incorrectly reject a perfectly valid prefix search."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "trie-prefix-terminals",
+      "title": "A shorter word can be a completion too",
+      "level": "apply",
+      "prompt": "The trie stores an, ant, ante and bat. Select ALL terminal nodes that complete prefix 'an', including a stored word that equals the prefix itself.",
+      "hint": "Begin at an. Include its own finish flag and every finish flag below it; ignore the separate b branch.",
+      "success": "an, ant and ante all match. Being a full word does not stop an from having children.",
+      "misconception": "A prefix match may equal the whole stored word, so an must be included. Internal a is not terminal, and bat lies outside the an subtree. Include ant and ante as well as an.",
+      "board": {
+        "caption": "Stored words have a star. an and ant are terminal nodes with children.",
+        "tiles": [
+          {
+            "id": "root",
+            "label": "Root"
+          },
+          {
+            "id": "a",
+            "label": "a"
+          },
+          {
+            "id": "an",
+            "label": "an ★",
+            "detail": "Terminal"
+          },
+          {
+            "id": "ant",
+            "label": "ant ★",
+            "detail": "Terminal"
+          },
+          {
+            "id": "ante",
+            "label": "ante ★",
+            "detail": "Terminal"
+          },
+          {
+            "id": "b",
+            "label": "b"
+          },
+          {
+            "id": "ba",
+            "label": "ba"
+          },
+          {
+            "id": "bat",
+            "label": "bat ★",
+            "detail": "Terminal"
+          }
+        ],
+        "edges": [
+          {
+            "from": "root",
+            "to": "a",
+            "label": "a"
+          },
+          {
+            "from": "a",
+            "to": "an",
+            "label": "n"
+          },
+          {
+            "from": "an",
+            "to": "ant",
+            "label": "t"
+          },
+          {
+            "from": "ant",
+            "to": "ante",
+            "label": "e"
+          },
+          {
+            "from": "root",
+            "to": "b",
+            "label": "b"
+          },
+          {
+            "from": "b",
+            "to": "ba",
+            "label": "a"
+          },
+          {
+            "from": "ba",
+            "to": "bat",
+            "label": "t"
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "an",
+        "ant",
+        "ante"
+      ],
+      "explanation": "The prefix node an is itself terminal, so an is a result. Continue through child t to terminal ant, then child e to terminal ante. The root, a, b and ba are not complete words here; terminal bat does not start with an."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "trie-add-finish-flag",
+      "title": "Add a word without adding letter nodes",
+      "level": "transfer",
+      "prompt": "The existing trie stores apple and apt. Insert the new word 'app'. Every needed letter edge already exists. Select the ONE existing node that must gain a terminal flag.",
+      "hint": "Read exactly a, p, p. The end of apple is farther along the same branch, but it does not already mark the shorter word app.",
+      "success": "Mark app terminal. apple and apt keep their existing terminal flags and paths.",
+      "misconception": "A path through app already exists, but its presence alone does not make app a complete word. Marking ap would add the wrong shorter word, while apple is already terminal and ends two letters later.",
+      "board": {
+        "caption": "Before insertion: only apple and apt are terminal. The app node already exists as a prefix of apple.",
+        "tiles": [
+          {
+            "id": "root",
+            "label": "Root"
+          },
+          {
+            "id": "a",
+            "label": "a"
+          },
+          {
+            "id": "ap",
+            "label": "ap"
+          },
+          {
+            "id": "app",
+            "label": "app",
+            "detail": "No terminal flag yet"
+          },
+          {
+            "id": "appl",
+            "label": "appl"
+          },
+          {
+            "id": "apple",
+            "label": "apple ★",
+            "detail": "Terminal"
+          },
+          {
+            "id": "apt",
+            "label": "apt ★",
+            "detail": "Terminal"
+          }
+        ],
+        "edges": [
+          {
+            "from": "root",
+            "to": "a",
+            "label": "a"
+          },
+          {
+            "from": "a",
+            "to": "ap",
+            "label": "p"
+          },
+          {
+            "from": "ap",
+            "to": "app",
+            "label": "p"
+          },
+          {
+            "from": "app",
+            "to": "appl",
+            "label": "l"
+          },
+          {
+            "from": "appl",
+            "to": "apple",
+            "label": "e"
+          },
+          {
+            "from": "ap",
+            "to": "apt",
+            "label": "t"
+          }
+        ]
+      },
+      "selection": "single",
+      "answer": [
+        "app"
+      ],
+      "explanation": "Reuse the root→a→ap→app path and set app's terminal flag. No new character node is needed. There are now three complete stored words, app, apple and apt, with the longer apple branch unchanged."
+    }
+  ],
+  "hostContract": "IntuitionPuzzle serializable selection-board contract, not a MicroGame import. Actual board manipulation and exact-set evaluation are preserved in assembly and shared rules; no artificial choice/match/order trio is fabricated."
+}

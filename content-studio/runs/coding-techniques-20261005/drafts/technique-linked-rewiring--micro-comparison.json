@@ -1,0 +1,12 @@
+{
+  "id": "technique-linked-rewiring--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Reverse a reachable linked chain with three cursors.",
+  "status": "skipped",
+  "reason": "The objective applies which link must be saved before reversing an edge? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Reversing values or reversing the whole next array does not reverse the chain.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

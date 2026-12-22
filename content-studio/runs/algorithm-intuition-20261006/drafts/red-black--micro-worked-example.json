@@ -1,0 +1,31 @@
+{
+  "id": "red-black--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "objective": "Locate the node where each left-leaning insertion repair applies and explain how the repair preserves search-tree order.",
+  "sourceIds": [
+    "princeton-balanced",
+    "princeton-red-black-code"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Turn a right-leaning clip to the left",
+    "question": "Insertion has produced 8 black with a right child 12 red and no left child. The next repair is a LEFT rotation. Select the ONE node at which to perform that rotation.",
+    "explanation": "Temporary subtree: 8 black →right 12 red. All omitted children are black null links. This is an original constructed teaching case.",
+    "steps": [
+      {
+        "title": "Read the exact board",
+        "body": "8 black: Local root; 12 red: Right child of 8"
+      },
+      {
+        "title": "Apply the rule",
+        "body": "Rotate at the parent of the right red child. The child is promoted, while the old parent moves below it."
+      },
+      {
+        "title": "Check the result",
+        "body": "Promote 12, let 12 inherit 8's black incoming color, and make lowered 8 red. The finished local order is still 8,12; the red link now leans left. Null children keep the same black-height contribution."
+      }
+    ],
+    "answer": "8 black. Promote 12, let 12 inherit 8's black incoming color, and make lowered 8 red. The finished local order is still 8,12; the red link now leans left. Null children keep the same black-height contribution."
+  }
+}

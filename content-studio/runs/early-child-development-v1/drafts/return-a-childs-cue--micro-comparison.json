@@ -1,0 +1,31 @@
+{
+  "id": "return-a-childs-cue--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "harvard-serve-return",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Choose a responsive next turn that follows a young child's cue and leaves room for their response or a break.",
+  "content": {
+    "title": "An invitation or a word test?",
+    "question": "A child points at a bus. How do “A bus!” followed by space and “Say bus first” differ as adult turns?",
+    "explanation": "Both fictional responses use the same relevant word. Compare them on the same two questions: does the adult acknowledge the child’s focus, and what room remains for the child’s contribution?\n\n“A bus!” followed by space shares the focus without specifying what must come back. A look, movement, sound or new cue can guide the exchange.\n\n“Say bus first” also refers to the bus, but makes a particular spoken performance the condition for continuing. It can overlook the pointing or looking that already began the exchange. For this goal of returning a cue, the open invitation fits better.\n\nThe condition can change: if the child signals that they want to finish, another bus comment is not required. Letting the moment end responds to the current cue. These examples are choices to consider, not rules that every ordinary interaction must follow perfectly.",
+    "answer": "For returning the child’s cue, “A bus!” followed by room for a turn fits better than requiring “bus” back. It acknowledges the interest without treating speech as the only contribution. If the child signals a change or a break, follow that new cue instead of insisting on another turn."
+  },
+  "slides": [
+    {
+      "title": "Same word, different invitation",
+      "body": "A child points at a bus. Both “A bus!” and “Say bus first” refer to that interest. The important difference is what the adult requires next."
+    },
+    {
+      "title": "What room remains?",
+      "body": "“A bus!” followed by space leaves several ways to contribute: a look, movement, sound or words. “Say bus first” makes a particular spoken response the condition for continuing."
+    },
+    {
+      "title": "Follow the current cue",
+      "body": "For returning the child’s cue, “A bus!” followed by room for a turn fits better than requiring “bus” back. It acknowledges the interest without treating speech as the only contribution. If the child signals a change or a break, follow that new cue instead of insisting on another turn."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "technique-monotonic-stack--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Maintain a stack of indices rather than values.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Which unresolved readings can this warmer day settle?",
+    "question": "For [5,5,6], which answers follow the strictly-greater rule?",
+    "explanation": "The equal 5 does not settle the first 5. The later 6 settles indices 0 and 1 at distances 2 and 1.",
+    "answer": "[2,1,0].. The equal 5 does not settle the first 5. The later 6 settles indices 0 and 1 at distances 2 and 1."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "For [5,5,6], which answers follow the strictly-greater rule?",
+      "options": [
+        "[2,1,0].",
+        "[1,1,0].",
+        "[2,0,0]."
+      ],
+      "answer": 0,
+      "explanation": "The equal 5 does not settle the first 5. The later 6 settles indices 0 and 1 at distances 2 and 1."
+    }
+  ],
+  "feedback": {
+    "a": "The equal 5 does not settle the first 5. The later 6 settles indices 0 and 1 at distances 2 and 1.",
+    "b": "The first answer 1 treats equal 5 as greater, violating the strict comparison.",
+    "c": "The second 5 also has the later 6 as its first greater reading, at distance 1."
+  }
+}

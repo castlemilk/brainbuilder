@@ -1,0 +1,11 @@
+{
+  "id": "dp-ending-here--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define an endpoint-constrained state.",
+  "status": "skipped",
+  "reason": "The dp-ending-here trace already changes exact labelled states under Previous/Next, and its three challenges expose prediction, remediation, help and continuation. A second story would repeat those state changes and branch consequences; the selected table/workshop host supplies the relevant interaction and a reachable explained solution."
+}

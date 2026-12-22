@@ -1,0 +1,20 @@
+{
+  "id": "without-replacement--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-replacement", "openstax-equally-likely", "authoring-checks"],
+  "objective": "Update the next-draw probability when a known counter is removed without replacement.",
+  "content": {
+    "title": "Watch both counts change",
+    "question": "When known blue B1 is set aside, which counts in the probability fraction change?",
+    "explanation": "The before-and-after diagram keeps the counter identity visible. B1 is a favourable counter, so removing it changes the numerator from 3 to 2. Removing any counter changes the total from 6 to 5. The next blue probability is therefore 2/5, not the original 3/6.",
+    "answer": "Both counts update: two blue counters remain and five counters remain in total. The next probability is 2/5=40% because B1 was a known favourable counter removed without replacement."
+  },
+  "media": {
+    "status": "ready",
+    "path": "assets/without-replacement-update.svg",
+    "alt": "The original six-counter bag has three blue counters. B1 is crossed out and set aside. The remaining bag contains B2, B3, R1, R2 and Y1: two blue among five total, labelled P(blue next)=2/5.",
+    "caption": "Removing a known blue counter lowers both the favourable count and the total count."
+  }
+}

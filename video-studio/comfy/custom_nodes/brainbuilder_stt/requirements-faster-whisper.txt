@@ -1,0 +1,2 @@
+# Portable CPU int8 / CUDA backend. CUDA needs cuBLAS 12 and cuDNN 9.
+faster-whisper==1.2.1

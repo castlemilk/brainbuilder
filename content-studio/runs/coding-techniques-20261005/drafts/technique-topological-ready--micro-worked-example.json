@@ -1,0 +1,35 @@
+{
+  "id": "technique-topological-ready--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-directed"
+  ],
+  "objective": "Interpret a→b as a prerequisite of b.",
+  "status": "draft",
+  "content": {
+    "title": "What makes a dependency safe to run?",
+    "question": "What does readyOrder return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [5,[[0,2],[1,2],[2,3]]]. Indegree counts incoming dependencies. A zero-indegree vertex has no remaining prerequisite, so it is safe to schedule. Removing its outgoing edges can make other vertices ready. If a nonempty remainder has no ready vertex, following prerequisites within the finite remainder eventually repeats a vertex: a directed cycle blocks completion. Different ready-vertex orders can all be valid; deterministic output requires a specified queue policy. For every unprocessed vertex, degree equals incoming edges from unprocessed vertices. Queue entries have reached degree zero, and each vertex enters once.",
+    "answer": "Result: [0,1,4,2,3]. For every unprocessed vertex, degree equals incoming edges from unprocessed vertices. Queue entries have reached degree zero, and each vertex enters once.",
+    "steps": [
+      {
+        "title": "Count incoming edges",
+        "body": "Teaching edges 0→2, 1→2, 2→3 over vertices 0–4 give indegrees [0,0,2,1,0]. Vertex 4 is isolated and still belongs in the answer."
+      },
+      {
+        "title": "Seed a deterministic ready queue",
+        "body": "Scanning IDs in ascending order initializes [0,1,4]. Processing 0 lowers degree[2] from 2 to 1, so 2 is not ready yet."
+      },
+      {
+        "title": "Unlock downstream work",
+        "body": "Processing 1 lowers degree[2] to 0 and appends 2. Process isolated 4, then 2; processing 2 unlocks 3. The queue records [0,1,4,2,3]."
+      },
+      {
+        "title": "Check the stopping proof",
+        "body": "Five of five vertices were processed, so the checked answer is [0,1,4,2,3]. With edges 0→1 and 1→0, neither can start; the processed count is smaller than V, so return [] under the exercise contract rather than a partial schedule."
+      }
+    ]
+  }
+}

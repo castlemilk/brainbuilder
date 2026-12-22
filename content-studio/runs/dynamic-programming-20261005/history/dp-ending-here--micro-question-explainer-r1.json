@@ -1,0 +1,16 @@
+{
+  "id": "dp-ending-here--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define an endpoint-constrained state.",
+  "status": "draft",
+  "content": {
+    "title": "Why is ending here different from best so far?",
+    "question": "Why is ending here different from best so far?",
+    "explanation": "Any nonempty segment ending at i either contains only values[i], or extends a segment ending at i-1. Choosing the best of those two possibilities is exhaustive. A separate maximum keeps good segments after they stop being extendable. State: end[i] is the maximum sum of a nonempty contiguous segment ending exactly at i. best[i] is the maximum of end[0] through end[i]. Recurrence: end[i] = max(values[i], end[i-1] + values[i]); best[i] = max(best[i-1], end[i]). Base: For a nonempty input, end[0] = best[0] = values[0]. This lesson returns 0 for an empty array by explicit convention. Order: Scan left to right. Keep the previous ending sum and the overall best.",
+    "answer": "Choose between extending a segment and starting a new one, then keep a separate overall maximum. After processing i, ending is the best segment ending at i and best is the best nonempty segment anywhere in the processed prefix."
+  }
+}

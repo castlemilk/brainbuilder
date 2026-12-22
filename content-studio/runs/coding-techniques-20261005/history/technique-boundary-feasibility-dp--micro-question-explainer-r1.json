@@ -1,0 +1,17 @@
+{
+  "id": "technique-boundary-feasibility-dp--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Represent an empty prefix as reachable boundary 0.",
+  "status": "draft",
+  "content": {
+    "title": "Which string boundaries can a complete word chain reach?",
+    "question": "What does reachableWords return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [\"cars\",[\"car\",\"ca\",\"rs\"]]. Let reachable[i] mean that text[0…i) can be fully split into dictionary words. At any reachable boundary i, a matching word of length L makes boundary i+L reachable. Words have positive length, so all transitions move forward and the same word may be reused. Unreachable boundaries cannot start valid word chains, even if a local word matches there. Only reachable[text.length] answers the whole problem; reaching some earlier boundary is not enough. Every true boundary has a complete dictionary-word chain from 0. Processing boundaries in ascending order ensures all ways to reach a boundary are considered before using it to extend further.",
+    "answer": "Result: true. Every true boundary has a complete dictionary-word chain from 0. Processing boundaries in ascending order ensures all ways to reach a boundary are considered before using it to extend further."
+  }
+}

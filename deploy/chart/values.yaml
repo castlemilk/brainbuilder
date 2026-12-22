@@ -1,0 +1,19 @@
+apiImage: ghcr.io/castlemilk/brainbuilder-api:local
+runnerImage: ghcr.io/castlemilk/brainbuilder-runner:local
+webImage: ghcr.io/castlemilk/brainbuilder-web:local
+executionNamespace: brainbuilder-execution
+# Set to a configured gVisor/Kata RuntimeClass when available. Standard hardened
+# containers share the host kernel; this value never installs a runtime.
+runtimeClass: ""
+imagePullSecret: ""
+trustedCatalogSecret: brainbuilder-trusted-catalog
+isolation:
+  create: true
+gateway:
+  enabled: true
+  hostname: brainbuilder.apps.deephost.benebsworth.com
+  name: paprika
+  namespace: envoy-gateway-system
+  sectionName: https
+web:
+  enabled: true

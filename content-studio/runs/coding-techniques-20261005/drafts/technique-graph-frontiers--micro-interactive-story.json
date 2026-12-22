@@ -1,0 +1,12 @@
+{
+  "id": "technique-graph-frontiers--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-graph"
+  ],
+  "objective": "Build directed adjacency lists without inventing reverse edges.",
+  "status": "skipped",
+  "reason": "The learner can step through which frontier finds the fewest hops? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "technique-greedy-exchange--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-greedy"
+  ],
+  "objective": "Apply the half-open meeting compatibility rule.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Why does the earliest finishing meeting leave the most room?",
+    "question": "Meetings [2,4] and [4,6] both have equal value. Under start≥previousEnd, may a schedule accept both?",
+    "explanation": "Equality is compatible under the stated rule. Accepting the first leaves the second eligible.",
+    "answer": "Yes; the second starts exactly at finish 4. Equality is compatible under the stated rule. Accepting the first leaves the second eligible."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Meetings [2,4] and [4,6] both have equal value. Under start≥previousEnd, may a schedule accept both?",
+      "options": [
+        "Yes; the second starts exactly at finish 4",
+        "No; sharing time 4 always counts as overlap",
+        "Only the later one because it finishes later"
+      ],
+      "answer": 0,
+      "explanation": "Equality is compatible under the stated rule. Accepting the first leaves the second eligible."
+    }
+  ],
+  "feedback": {
+    "both": "Equality is compatible under the stated rule. Accepting the first leaves the second eligible.",
+    "one": "That assumes closed intervals. This contract permits touching endpoints, like half-open [start,end) meetings.",
+    "later": "Later finish offers less room, not more. Both are compatible, so rejecting the first reduces the count unnecessarily."
+  }
+}

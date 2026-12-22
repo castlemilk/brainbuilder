@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "prebuild": "node ../../scripts/export-coding-techniques.mjs && node ../../scripts/export-dynamic-programming.mjs && cd ../.. && node scripts/export-algorithm-intuition.mjs",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -p tsconfig.json && vite build",
     "test": "vitest run",
@@ -13,11 +14,21 @@
   "dependencies": {
     "@brainbuilder/courseware": "^0.1.0",
     "@brainbuilder/learning-model": "0.1.0",
+    "@codemirror/commands": "^6.11.1",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.12.4",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.43.13",
+    "@lezer/highlight": "^1.2.5",
+    "animejs": "^4.5.0",
     "clsx": "^2.1.1",
+    "codemirror": "^6.0.2",
     "lucide-react": "^0.468.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
-    "three": "^0.185.1"
+    "three": "^0.185.1",
+    "@brainbuilder/design-system": "0.1.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.54.0",

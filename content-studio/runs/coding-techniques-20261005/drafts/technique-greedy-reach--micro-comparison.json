@@ -1,0 +1,12 @@
+{
+  "id": "technique-greedy-reach--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Explain the continuous reachable-prefix invariant.",
+  "status": "skipped",
+  "reason": "The objective applies why can reachability forget which jump reached a position? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A zero is not automatically failure if another reachable index can jump over it.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

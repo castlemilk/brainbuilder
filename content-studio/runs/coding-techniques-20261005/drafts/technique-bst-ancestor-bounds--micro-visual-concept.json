@@ -1,0 +1,12 @@
+{
+  "id": "technique-bst-ancestor-bounds--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-bst"
+  ],
+  "objective": "Propagate allowed value intervals down both children.",
+  "status": "skipped",
+  "reason": "The exact states for why can a child pass its parent’s test but fail the bst? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Every call receives the intersection of all ancestor constraints as an open interval (lower,upper). A valid subtree contains only values inside that interval and respects newly narrowed child intervals.)."
+}

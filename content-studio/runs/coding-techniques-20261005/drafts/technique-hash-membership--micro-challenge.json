@@ -1,0 +1,35 @@
+{
+  "id": "technique-hash-membership--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash"
+  ],
+  "objective": "Find a target pair while preserving earliest-index tie rules.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: What must a lookup table remember?",
+    "question": "For values=[3,3,7] and target=10, what map state before j=2 preserves the required tie rule?",
+    "explanation": "Both earlier 3s can pair with 7, but smallest i is 0. Keep the first recorded index.",
+    "answer": "3 maps to index 0.. Both earlier 3s can pair with 7, but smallest i is 0. Keep the first recorded index."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "For values=[3,3,7] and target=10, what map state before j=2 preserves the required tie rule?",
+      "options": [
+        "3 maps to index 0.",
+        "3 maps to index 1.",
+        "7 maps to index 2 already."
+      ],
+      "answer": 0,
+      "explanation": "Both earlier 3s can pair with 7, but smallest i is 0. Keep the first recorded index."
+    }
+  ],
+  "feedback": {
+    "a": "Both earlier 3s can pair with 7, but smallest i is 0. Keep the first recorded index.",
+    "b": "Overwriting with the later index returns [1,2], violating the earliest-start tie rule.",
+    "c": "The map must describe strictly earlier positions before the lookup; recording the current position early permits self-pairs in other inputs."
+  }
+}

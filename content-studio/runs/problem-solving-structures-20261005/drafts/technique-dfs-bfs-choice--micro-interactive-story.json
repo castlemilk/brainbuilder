@@ -1,0 +1,14 @@
+{
+  "id": "technique-dfs-bfs-choice--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 2,
+  "sourceIds": [
+    "princeton-graph",
+    "princeton-bfs-paths",
+    "princeton-dfs-frames",
+    "princeton-shortest-paths"
+  ],
+  "objective": "Explain why BFS's first parent gives a fewest-edge route when edges have equal cost.",
+  "status": "skipped",
+  "reason": "The technique-dfs-bfs-choice mechanism is already exposed as exact manually stepped states, a topology diagram, aligned comparisons and guided, changed-case and transfer checks with remediation. A second branching narrative would repeat these same consequences rather than reveal a distinct decision; the portable CourseLesson host retains the full explanation and requires every graded check for completion."
+}

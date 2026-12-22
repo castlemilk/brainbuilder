@@ -1,0 +1,34 @@
+{
+  "id": "dp-memoization--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Distinguish a missing result from a zero result.",
+  "status": "draft",
+  "content": {
+    "title": "How do you reuse an answer safely?",
+    "question": "What does memoFib return for the constructed teaching input, and why?",
+    "explanation": "Input: [7]. memo[k] stores F(k) after it has been fully solved. An absent key means not solved yet, while zero is a legitimate saved value. On a cache hit return memo[k]. Otherwise solve F(k-1) and F(k-2), add them, save the completed result, then return it. Seed memo[0] = 0 and memo[1] = 1. Use a membership test, not a truthiness test.",
+    "steps": [
+      {
+        "title": "Separate zero from missing",
+        "body": "The cache already contains keys 0 and 1. F(0) = 0 is a stored answer even though zero is falsy in JavaScript."
+      },
+      {
+        "title": "Save only after solving",
+        "body": "The first F(2) request reads both bases, obtains 1, and saves it. Any later F(2) request returns this stored value."
+      },
+      {
+        "title": "Reuse the overlapping branch",
+        "body": "After F(3) is complete, F(4) reads stored F(3) and F(2). It saves 3; there is no second recursive expansion of F(2)."
+      },
+      {
+        "title": "Return the requested state",
+        "body": "F(7) reads saved F(6) = 8 and F(5) = 5 and saves 13. All keys 0 through 7 are now complete."
+      }
+    ],
+    "answer": "Verified result: 13. Every key present in memo maps to the correct completed Fibonacci value; every absent key remains unsolved."
+  }
+}

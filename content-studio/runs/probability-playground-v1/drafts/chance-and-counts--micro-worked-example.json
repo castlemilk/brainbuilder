@@ -1,0 +1,28 @@
+{
+  "id": "chance-and-counts--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-equally-likely", "authoring-checks"],
+  "objective": "Calculate a probability from favourable and total equally likely outcomes in a simple bag model.",
+  "content": {
+    "title": "Count the bag before you divide",
+    "question": "A well-mixed bag contains R1, R2, B1, B2, B3 and Y1. What is the probability of drawing a blue counter?",
+    "explanation": "The counters are distinguishable and the bag is mixed, so each of the six counters is one equally likely outcome. We need the blue event and its total sample space before calculating.",
+    "steps": [
+      {
+        "title": "Name the event",
+        "body": "The event is 'draw blue'. The favourable outcomes are B1, B2 and B3, so the favourable count is 3."
+      },
+      {
+        "title": "Count every outcome",
+        "body": "The bag contains R1, R2, B1, B2, B3 and Y1: six counters in total. The total equally likely count is 6."
+      },
+      {
+        "title": "Form the ratio",
+        "body": "Use favourable divided by total: P(blue) = 3/6. Divide both numbers by 3 to simplify the fraction to 1/2."
+      }
+    ],
+    "answer": "P(blue) = 3/6 = 1/2 = 50%. The transferable rule is to count the equally likely outcomes that satisfy the event, count all equally likely outcomes, then divide. The counters—not just the colour labels—are the outcomes."
+  }
+}

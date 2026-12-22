@@ -1,0 +1,8 @@
+{
+  "mode": "built-in image_gen",
+  "prompt": "Use case: stylized-concept\nAsset type: transparent course-path cover illustration for Brainbuilder native and web.\nPrimary request: Extend the reference illustration's material family with an isolated construction showing a learning path through connected structures. Three matte ivory architectural frames stand on a low sage foundation; the first is a simple open rectangular frame, the middle reveals a small branching inner structure, and the last is a taller open frame. A single deep teal connecting span passes through the frames. This is a conceptual learning-path illustration, not a technical algorithm diagram.\nReference role: use the supplied selection sculpture for consistent matte ivory board thickness, sage support, deep teal active relationship, shallow three-quarter perspective and soft upper-left lighting. Change the subject to connected open structures; do not copy the five-plane subject.\nComposition: landscape 3:2 canvas, full object centered, clean silhouette, tight but comfortable transparent margin, readable at 280px wide. Soft contact shadow only, no glow or haze.\nPalette: ivory #FFFCF7, sage #BACBB6, deep teal #006B63.\nConstraints: genuine transparent alpha, no backdrop, no text, no labels, numbers, arrows, logos, UI, watermark, plants or decorative objects. Keep the structure simple and purposeful.",
+  "created": "2026-11-12",
+  "role": "decorative course-path cover",
+  "sourceReference": "selection-window-v1.png",
+  "approved": true
+}

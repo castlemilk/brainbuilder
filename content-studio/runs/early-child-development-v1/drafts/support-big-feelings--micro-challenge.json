@@ -1,0 +1,59 @@
+{
+  "id": "support-big-feelings--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "rcn-support-strong-feelings",
+    "rcn-regulation-develops"
+  ],
+  "objective": "Respond to a young child's big feelings with calm support and a safe boundary before trying to teach a new solution.",
+  "content": {
+    "title": "Keep the limit, support the feeling",
+    "question": "Can you recognise disappointment and still prevent a thrown crayon from hurting someone?",
+    "explanation": "Separate the feeling from the unsafe action. Acknowledge what the child wanted, keep the safety boundary, and wait for readiness before discussing a longer solution.",
+    "answer": "Yes. Acknowledge the disappointment while preventing the crayon from hurting anyone. Offer nearby support without requiring a correct feeling word, and discuss the next step when the child can participate. Recognising a feeling does not mean allowing harm."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Guided practice: a toddler cries when drawing time ends and lifts a crayon towards another child. Which response addresses both the feeling and safety?",
+      "options": [
+        "Prevent the crayon from hurting anyone and calmly acknowledge the disappointment",
+        "Let them throw it because the disappointment is valid",
+        "Require them to name the feeling correctly before offering help"
+      ],
+      "answer": 0,
+      "explanation": "Keep the boundary and recognise the disappointment together. Allowing harm confuses accepting a feeling with allowing every action. Requiring the right word makes support conditional on a skill they may not manage while distressed."
+    },
+    {
+      "kind": "match",
+      "prompt": "Match each part of a caregiver response to its main job.",
+      "pairs": [
+        {
+          "term": "“You wanted more drawing time.”",
+          "meaning": "Recognise what is upsetting the child"
+        },
+        {
+          "term": "“I won’t let the crayon hit anyone.”",
+          "meaning": "Maintain a safety boundary"
+        },
+        {
+          "term": "Later: “Would you like to save this drawing?”",
+          "meaning": "Offer a next step when the child can participate"
+        }
+      ],
+      "explanation": "Recognition, safety and a later next step address different needs. The wording is an example, not a script every child must accept."
+    },
+    {
+      "kind": "order",
+      "prompt": "In this fictional case the safety risk comes first and the child later asks to draw again. Order support before the later teaching opportunity.",
+      "items": [
+        "Notice the lifted crayon and prevent it from hurting anyone",
+        "Stay nearby and acknowledge the disappointment while maintaining the limit",
+        "When the child later asks to draw again, discuss a next step"
+      ],
+      "explanation": "The stated risk requires immediate attention; calm support fits the ongoing distress. The supplied later cue creates the chance to discuss what follows. Safety and reassurance can overlap; this scenario’s order is not a timed or universal calming protocol."
+    }
+  ]
+}

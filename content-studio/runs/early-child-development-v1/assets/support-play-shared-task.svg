@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="680" viewBox="0 0 420 680" role="img" aria-labelledby="title desc">
+<title id="title">One task, two different roles</title><desc id="desc">Fictional safe block play. The child asks for help with a wobbly base. The adult offers to steady that base while the child keeps choosing and trying the next block. Help can change with the child’s next cue; this is one example, not a required routine.</desc>
+<rect width="420" height="680" rx="24" fill="#fbf5e8"/>
+<g font-family="Arial, sans-serif" fill="#173d37">
+<text x="24" y="38" font-size="14" font-weight="700">A FICTIONAL PLAY EXAMPLE</text>
+<text x="24" y="78" font-size="26" font-weight="700">One task,</text><text x="24" y="111" font-size="26" font-weight="700">two different roles</text>
+<text x="24" y="151" font-size="18">“Can you hold the bottom?”</text>
+<rect x="24" y="182" width="372" height="113" rx="16" fill="#f5d7a5"/>
+<text x="44" y="216" font-size="16" font-weight="700">ADULT SUPPORT</text><text x="44" y="251" font-size="23">Offer to steady</text><text x="44" y="280" font-size="23">the moving base.</text>
+<path d="M210 302V332" fill="none" stroke="#254b45" stroke-width="2"/>
+<circle cx="210" cy="318" r="7" fill="#173d37"/>
+<rect x="24" y="340" width="372" height="119" rx="16" fill="#e4eed5"/>
+<text x="44" y="376" font-size="16" font-weight="700">CHILD’S ACTIVE PART</text><text x="44" y="411" font-size="23">Choose and try</text><text x="44" y="441" font-size="23">the next block.</text>
+<rect x="24" y="487" width="372" height="115" rx="16" fill="#ffffff" stroke="#a8b9a1"/>
+<text x="44" y="520" font-size="18" font-weight="700">Let support change</text><text x="44" y="550" font-size="18">Step back as the child is ready</text><text x="44" y="577" font-size="18">to manage more of the task.</text>
+<text x="24" y="639" font-size="16">Adapt the objects, help and ending</text><text x="24" y="661" font-size="16">to the child and safe play.</text>
+</g></svg>

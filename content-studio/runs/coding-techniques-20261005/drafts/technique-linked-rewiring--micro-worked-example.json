@@ -1,0 +1,35 @@
+{
+  "id": "technique-linked-rewiring--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Reverse a reachable linked chain with three cursors.",
+  "status": "draft",
+  "content": {
+    "title": "Which link must be saved before reversing an edge?",
+    "question": "What does reverseReachable return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [{\"values\":[10,20,30,99],\"next\":[2,null,1,3],\"head\":0}]. Changing current.next to previous would destroy the only known path to the unprocessed suffix unless the old successor is saved first. Keep previous at the head of the reversed prefix and current at the head of the remaining suffix; save after=next[current], flip the current edge, then advance both cursors. The supplied representation requires a new values/next result, so copy both arrays before editing. Follow only the reachable chain: unreachable nodes and their next pointers are not part of the reversal. An acyclic reachable chain is required for this loop to terminate. At each iteration, previous heads the reversed already-processed prefix and current heads the untouched remaining suffix. The saved after pointer connects to that suffix before any edge is overwritten.",
+    "answer": "Result: {\"values\":[10,20,30,99],\"next\":[null,2,0,3],\"head\":1}. At each iteration, previous heads the reversed already-processed prefix and current heads the untouched remaining suffix. The saved after pointer connects to that suffix before any edge is overwritten.",
+    "steps": [
+      {
+        "title": "Follow links rather than indices",
+        "body": "Teaching input: values=[10,20,30,99], next=[2,null,1,3], head=0. Reachable order is 0→2→1→null. Node 3 is unreachable and self-linked; it must remain untouched."
+      },
+      {
+        "title": "Reverse the first reachable edge",
+        "body": "Save after=next[0]=2; set next[0]=null. Move previous=0,current=2. Reversed prefix is 0→null; suffix is 2→1→null."
+      },
+      {
+        "title": "Keep the suffix before each write",
+        "body": "At node 2 save after=1, set next[2]=0, then advance. At node 1 save null, set next[1]=2, then current becomes null."
+      },
+      {
+        "title": "Return the new head and preserve the rest",
+        "body": "Result: values unchanged, next=[null,2,0,3], head=1. Reachable order is 1→2→0→null. Unreachable next[3]=3 and the caller’s original arrays stay unchanged."
+      }
+    ]
+  }
+}

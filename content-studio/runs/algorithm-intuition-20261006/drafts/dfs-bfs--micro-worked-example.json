@@ -1,0 +1,32 @@
+{
+  "id": "dfs-bfs--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "objective": "Use the frontier rule to predict the next visit and distinguish a depth-first branch from a breadth-first distance layer.",
+  "sourceIds": [
+    "princeton-graph",
+    "princeton-bfs-paths",
+    "princeton-dfs-frames"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Let the oldest waiting room go first",
+    "question": "BFS already expanded S, then A. Its pending queue is [B, C, D], oldest on the left. A has just added D behind the rooms already waiting. Select the ONE room expanded next.",
+    "explanation": "Directed graph. Expanded: S, A. Pending from oldest to newest: B, C, D. This is an original constructed teaching case.",
+    "steps": [
+      {
+        "title": "Read the exact board",
+        "body": "S: Already expanded; A: Already expanded; B: First in queue; C: Second in queue; D: Third in queue"
+      },
+      {
+        "title": "Apply the rule",
+        "body": "Treat the queue like a checkout line. A new arrival joins the back; it does not jump ahead of B."
+      },
+      {
+        "title": "Check the result",
+        "body": "Expanding S queued A, B, C. Expanding A removed A and appended D, leaving B, C, D. Removing the front gives B. DFS could continue toward D, but that is a different frontier rule."
+      }
+    ],
+    "answer": "B. Expanding S queued A, B, C. Expanding A removed A and appended D, leaving B, C, D. Removing the front gives B. DFS could continue toward D, but that is a different frontier rule."
+  }
+}

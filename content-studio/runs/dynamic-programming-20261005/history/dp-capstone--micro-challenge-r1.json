@@ -1,0 +1,30 @@
+{
+  "id": "dp-capstone--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-prefixes",
+    "mit-dp-costs"
+  ],
+  "objective": "Select state information from a changed objective.",
+  "status": "draft",
+  "content": {
+    "title": "Match the state to the new question",
+    "question": "A learner replaces minimum word counts by boolean reachability. What information is lost?",
+    "explanation": "The required output is the smallest number of words. A prefix can have both short and long segmentations.",
+    "answer": "Boolean reachability merges every feasible segmentation into true. A minimum-count state must preserve the quantity used to rank those feasible solutions."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "A learner replaces minimum word counts by boolean reachability. What information is lost?",
+      "options": [
+        "How many words are needed by the best segmentation.",
+        "Whether the text has characters.",
+        "The positions of every possible prefix boundary."
+      ],
+      "answer": 0,
+      "explanation": "A minimum-count state must preserve the quantity used to rank those feasible solutions."
+    }
+  ]
+}

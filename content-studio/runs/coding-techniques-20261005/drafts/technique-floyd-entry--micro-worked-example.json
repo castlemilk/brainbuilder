@@ -1,0 +1,34 @@
+{
+  "id": "technique-floyd-entry--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Distinguish node identity from repeated payload values.",
+  "status": "draft",
+  "content": {
+    "title": "Why is the collision not necessarily the cycle entrance?",
+    "question": "What does cycleEntrance return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [{\"values\":[5,5,5,5,5],\"next\":[1,2,3,4,2],\"head\":0}]. Inside a cycle of length λ, fast gains one link per iteration relative to slow, so they eventually collide. If slow has traveled d links at collision, fast has traveled 2d; their distance difference d is a multiple of λ. Let μ be the head-to-entrance length. The collision position is (d-μ) modulo λ after the entrance. Moving from that collision another μ links therefore returns to the entrance, because d is a multiple of λ. A cursor reset to the head also reaches the entrance after μ links. Advance both one link at a time: their first common node is the entrance. If fast reaches null first, the chain has no reachable cycle. Detection uses node identity with two speeds. After resetting one cursor to the head, both move one link per step; they converge at the cycle entrance because the collision distance traveled by slow is a multiple of the cycle length.",
+    "answer": "Result: 2. Detection uses node identity with two speeds. After resetting one cursor to the head, both move one link per step; they converge at the cycle entrance because the collision distance traveled by slow is a multiple of the cycle length.",
+    "steps": [
+      {
+        "title": "Detect with two speeds",
+        "body": "Teaching chain: 0→1→2→3→4→2. The prefix length μ=2 and cycle length λ=3. Start slow=fast=0. Iteration 1 gives slow=1,fast=2; iteration 2 gives slow=2,fast=4."
+      },
+      {
+        "title": "Observe the collision",
+        "body": "Iteration 3 gives slow=3,fast=3. This collision is at node 3, while the entrance is node 2. Slow traveled d=3, a multiple of λ=3."
+      },
+      {
+        "title": "Reset and use equal speeds",
+        "body": "Reset entry=0; keep slow=3. One equal-speed step gives entry=1,slow=4. A second gives entry=2,slow=2."
+      },
+      {
+        "title": "Return identity, not a payload",
+        "body": "Return node index 2. Values can all be 5 without changing this result; a separate acyclic 0→1→null with two values of 5 still returns null."
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "support-play--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "unicef-play-small-hint",
+    "harvard-play-scaffolding",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Choose a small, responsive amount of help during safe play while leaving the child an active role in exploring.",
+  "content": {
+    "title": "One task, two different roles",
+    "question": "When an adult steadies a wobbly block base, what can remain the child’s part of the play?",
+    "explanation": "In this fictional example, the child can handle the large blocks and asks for help with a wobbly base. The objects and activity are suitable for this child’s safe supervised play. The adult offers to steady the base; choosing and trying the next block can remain the child’s part. The diagram separates support from the whole task. It is one example, not the amount of help every child needs. Adults can step back as a child becomes ready to manage more, or adapt when a different cue appears.",
+    "answer": "The adult can support one tricky part while the child keeps an active role: here, steady the base and leave choosing and trying the next block to the child. Change the help as the child’s cue and ability to manage change."
+  },
+  "media": {
+    "status": "ready",
+    "path": "assets/support-play-shared-task.svg",
+    "alt": "Fictional safe block-play example. The child asks for help with a wobbly base. Two connected areas show the adult offering to steady the base and the child retaining the choice and attempt with the next block. Support can decrease as the child is ready to manage more; the activity can also change or finish.",
+    "caption": "Help can cover one tricky part without taking over the whole task. The amount of support follows the child and the activity, not a fixed formula."
+  }
+}

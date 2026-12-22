@@ -1,0 +1,286 @@
+{
+  "id": "segment-tree--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 2,
+  "objective": "Select a minimal disjoint cover of a range and identify exactly which stored intervals a point assignment must recompute.",
+  "sourceIds": [
+    "cmu-range-queries"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Three decisions: Segment trees: answer from labeled boxes",
+    "question": "Values are [8,3,6,2]. Query minimum on [1,3): indices 1 and 2 only. Select the FEWEST available disjoint node intervals that cover this range exactly. No selected interval may include an outside index.",
+    "explanation": "Select actual board objects in three increasingly demanding cases. Commit an answer before feedback. A hint or worked answer stays recorded through restart; success records only this bounded decision practice.",
+    "answer": "Cover the middle without borrowing neighbors: [1,2) · min 3 and [2,3) · min 6. The exact disjoint cover is [1,2) plus [2,3). Read minima 3 and 6 and combine them as min(3,6)=3. The overall minimum 2 belongs to excluded index 3, so the whole-row summary is not an answer to this query.\nUse large labels where they fit: [2,4) · min 4 and [4,6) · min 3 and [6,7) · min 8. The selected intervals partition indices 2,3,4,5,6 without overlap. Their minima are 4,3,8, so min(4,3,8)=3. No available length-four block fits; the last index 6 needs its own leaf because [6,8) would include excluded index 7.\nRepair the changed box's whole label path: [1,2) · old min 3 and [0,2) · old min 3 and [0,4) · old min 2. The leaf becomes 10; its parent becomes min(8,10)=8; the root becomes min(8,2)=2. The right subtree and sibling leaf remain valid. Replacing every ancestor with 10 would discard siblings; leaving the old parent minimum 3 would retain a value that no longer exists."
+  },
+  "games": [
+    {
+      "kind": "intuition-board",
+      "id": "segment-exact-cover",
+      "title": "Cover the middle without borrowing neighbors",
+      "level": "guided",
+      "prompt": "Values are [8,3,6,2]. Query minimum on [1,3): indices 1 and 2 only. Select the FEWEST available disjoint node intervals that cover this range exactly. No selected interval may include an outside index.",
+      "hint": "Both length-two halves include an unwanted neighbor. The two middle leaves are the exact cover.",
+      "success": "[1,2) and [2,3) cover exactly the middle two indices. Their combined minimum is 3.",
+      "misconception": "[0,2), [2,4) and [0,4) include indices outside the query. Combining an ancestor with its descendant also overlaps. Use the two contained leaves, and remember index 3 is excluded.",
+      "board": {
+        "caption": "Each label shows its half-open interval and stored minimum. Values by index: 0→8, 1→3, 2→6, 3→2.",
+        "tiles": [
+          {
+            "id": "r04",
+            "label": "[0,4) · min 2"
+          },
+          {
+            "id": "r02",
+            "label": "[0,2) · min 3"
+          },
+          {
+            "id": "r24",
+            "label": "[2,4) · min 2"
+          },
+          {
+            "id": "r01",
+            "label": "[0,1) · min 8"
+          },
+          {
+            "id": "r12",
+            "label": "[1,2) · min 3"
+          },
+          {
+            "id": "r23",
+            "label": "[2,3) · min 6"
+          },
+          {
+            "id": "r34",
+            "label": "[3,4) · min 2"
+          }
+        ],
+        "edges": [
+          {
+            "from": "r04",
+            "to": "r02"
+          },
+          {
+            "from": "r04",
+            "to": "r24"
+          },
+          {
+            "from": "r02",
+            "to": "r01"
+          },
+          {
+            "from": "r02",
+            "to": "r12"
+          },
+          {
+            "from": "r24",
+            "to": "r23"
+          },
+          {
+            "from": "r24",
+            "to": "r34"
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "r12",
+        "r23"
+      ],
+      "explanation": "The exact disjoint cover is [1,2) plus [2,3). Read minima 3 and 6 and combine them as min(3,6)=3. The overall minimum 2 belongs to excluded index 3, so the whole-row summary is not an answer to this query."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "segment-larger-cover",
+      "title": "Use large labels where they fit",
+      "level": "apply",
+      "prompt": "Values are [7,2,9,4,6,3,8,5]. Query [2,7). Select the FEWEST available disjoint node intervals that cover it exactly. Use a larger contained block instead of its individual leaves when possible.",
+      "hint": "Split the requested five indices into the pair 2–3, the pair 4–5, and the single index 6.",
+      "success": "[2,4), [4,6) and [6,7) are the unique three-block minimum cover. The range minimum is 3.",
+      "misconception": "[0,4), [4,8), [6,8) or the root includes an outside index. Leaves can cover the range but use more blocks than necessary. Selecting a block alongside its descendants double-covers positions.",
+      "board": {
+        "caption": "Half-open intervals. Leaves 0 and 1 are omitted because they are outside the query; all other shown blocks are selectable.",
+        "tiles": [
+          {
+            "id": "r08",
+            "label": "[0,8) · min 2"
+          },
+          {
+            "id": "r04",
+            "label": "[0,4) · min 2"
+          },
+          {
+            "id": "r48",
+            "label": "[4,8) · min 3"
+          },
+          {
+            "id": "r24",
+            "label": "[2,4) · min 4"
+          },
+          {
+            "id": "r46",
+            "label": "[4,6) · min 3"
+          },
+          {
+            "id": "r68",
+            "label": "[6,8) · min 5"
+          },
+          {
+            "id": "r23",
+            "label": "[2,3) · min 9"
+          },
+          {
+            "id": "r34",
+            "label": "[3,4) · min 4"
+          },
+          {
+            "id": "r45",
+            "label": "[4,5) · min 6"
+          },
+          {
+            "id": "r56",
+            "label": "[5,6) · min 3"
+          },
+          {
+            "id": "r67",
+            "label": "[6,7) · min 8"
+          },
+          {
+            "id": "r78",
+            "label": "[7,8) · min 5"
+          }
+        ],
+        "edges": [
+          {
+            "from": "r08",
+            "to": "r04"
+          },
+          {
+            "from": "r08",
+            "to": "r48"
+          },
+          {
+            "from": "r04",
+            "to": "r24"
+          },
+          {
+            "from": "r48",
+            "to": "r46"
+          },
+          {
+            "from": "r48",
+            "to": "r68"
+          },
+          {
+            "from": "r24",
+            "to": "r23"
+          },
+          {
+            "from": "r24",
+            "to": "r34"
+          },
+          {
+            "from": "r46",
+            "to": "r45"
+          },
+          {
+            "from": "r46",
+            "to": "r56"
+          },
+          {
+            "from": "r68",
+            "to": "r67"
+          },
+          {
+            "from": "r68",
+            "to": "r78"
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "r24",
+        "r46",
+        "r67"
+      ],
+      "explanation": "The selected intervals partition indices 2,3,4,5,6 without overlap. Their minima are 4,3,8, so min(4,3,8)=3. No available length-four block fits; the last index 6 needs its own leaf because [6,8) would include excluded index 7."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "segment-update-ancestors",
+      "title": "Repair the changed box's whole label path",
+      "level": "transfer",
+      "prompt": "Start with [8,3,6,2], then assign index 1 the value 10. Select ALL stored nodes whose intervals contain index 1 and must be recomputed, INCLUDING the changed leaf. Include a node even if its minimum will end up unchanged.",
+      "hint": "Begin at [1,2), then follow its parents [0,2) and [0,4). The other half does not contain index 1.",
+      "success": "Recompute [1,2), [0,2) and [0,4). The root stays 2 after checking its newly repaired child.",
+      "misconception": "Changing a leaf affects every containing ancestor, not its unrelated siblings. The root must be recomputed even though index 3 still keeps its minimum at 2. The sibling leaf [0,1) and right half do not contain index 1.",
+      "board": {
+        "caption": "Old stored minima before assignment: values [8,3,6,2]. The update is index 1: 3→10.",
+        "tiles": [
+          {
+            "id": "r04",
+            "label": "[0,4) · old min 2"
+          },
+          {
+            "id": "r02",
+            "label": "[0,2) · old min 3"
+          },
+          {
+            "id": "r24",
+            "label": "[2,4) · old min 2"
+          },
+          {
+            "id": "r01",
+            "label": "[0,1) · old min 8"
+          },
+          {
+            "id": "r12",
+            "label": "[1,2) · old min 3"
+          },
+          {
+            "id": "r23",
+            "label": "[2,3) · old min 6"
+          },
+          {
+            "id": "r34",
+            "label": "[3,4) · old min 2"
+          }
+        ],
+        "edges": [
+          {
+            "from": "r04",
+            "to": "r02"
+          },
+          {
+            "from": "r04",
+            "to": "r24"
+          },
+          {
+            "from": "r02",
+            "to": "r01"
+          },
+          {
+            "from": "r02",
+            "to": "r12"
+          },
+          {
+            "from": "r24",
+            "to": "r23"
+          },
+          {
+            "from": "r24",
+            "to": "r34"
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "r12",
+        "r02",
+        "r04"
+      ],
+      "explanation": "The leaf becomes 10; its parent becomes min(8,10)=8; the root becomes min(8,2)=2. The right subtree and sibling leaf remain valid. Replacing every ancestor with 10 would discard siblings; leaving the old parent minimum 3 would retain a value that no longer exists."
+    }
+  ],
+  "hostContract": "IntuitionPuzzle serializable selection-board contract, not a MicroGame import. Actual board manipulation and exact-set evaluation are preserved in assembly and shared rules; no artificial choice/match/order trio is fabricated."
+}

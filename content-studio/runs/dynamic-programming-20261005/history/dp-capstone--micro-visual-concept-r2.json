@@ -1,0 +1,23 @@
+{
+  "id": "dp-capstone--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 2,
+  "sourceIds": [
+    "mit-dp-prefixes",
+    "mit-dp-costs"
+  ],
+  "objective": "Select state information from a changed objective.",
+  "status": "draft",
+  "content": {
+    "title": "How do you derive the method when the objective changes?",
+    "question": "How can a new DP problem be derived from its state, base, transitions and dependency order?",
+    "explanation": "count[end] is the fewest nonempty dictionary words whose concatenation is text[0:end]; infinity means the prefix cannot be segmented. Any segmentation ends with a dictionary word. Removing it leaves a smaller prefix whose minimum word count is reusable. Adding one accounts for the final word, and taking the minimum selects the best boundary. This combines prefix states with exact-target minima; it does not require memorizing a new template. The final \"blue\" spans [8,12). It extends count[8] = 1 to count[12] = 2. Return 2 for \"bluebird\" + \"blue\".",
+    "answer": "Turn boolean segmentation into minimum word count, then test the state, recurrence, order, and output contract. After evaluating end, every processed prefix has its true minimum word count or is correctly unreachable."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-capstone.svg",
+    "alt": "Minimum words for exclusive prefixes of bluebirdblue. Rows [\"count\"], columns [\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\"], values [[0,\"∞\",\"∞\",\"∞\",1,\"∞\",\"∞\",\"∞\",1,\"∞\",\"∞\",\"∞\",2]]. The final \"blue\" spans [8,12). It extends count[8] = 1 to count[12] = 2. Return 2 for \"bluebird\" + \"blue\".",
+    "caption": "The final \"blue\" spans [8,12). It extends count[8] = 1 to count[12] = 2. Return 2 for \"bluebird\" + \"blue\"."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "1": {"class_type": "LoadAudio", "inputs": {"audio": "{{source_audio}}"}},
+  "2": {
+    "class_type": "BrainbuilderTranscribeAudio",
+    "inputs": {
+      "audio": ["1", 0],
+      "engine": "{{engine}}",
+      "model_path": "{{model_path}}",
+      "language": "{{language}}",
+      "glossary": "{{glossary}}",
+      "device": "{{device}}",
+      "compute_type": "{{compute_type}}"
+    }
+  },
+  "3": {"class_type": "BrainbuilderSaveTranscript", "inputs": {"transcript_json": ["2", 0], "filename_prefix": "{{output_prefix}}"}}
+}

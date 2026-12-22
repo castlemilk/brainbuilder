@@ -1,0 +1,10 @@
+{
+  "source_audio": "replace-with-local-recording.wav",
+  "engine": "mlx-whisper",
+  "model_path": "/absolute/path/to/local/whisper-base.en",
+  "language": "en",
+  "glossary": "JavaScript, Python, hash map, Dijkstra, adjacency list, heap",
+  "device": "cpu",
+  "compute_type": "int8",
+  "output_prefix": "brainbuilder/transcripts/lesson"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "independent-draws--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-replacement", "authoring-checks"],
+  "objective": "Explain why replacing and remixing a drawn counter leaves the next-draw probability unchanged, even after a streak.",
+  "content": {
+    "title": "Why a streak does not tilt the bag",
+    "question": "A bag starts with 3 blue and 3 non-blue counters. After three blue draws, each returned and remixed, what is the chance of blue next?",
+    "explanation": "After each draw the counter goes back into the same six-counter bag, and remixing removes any positional clue. The next draw again has B1, B2 and B3 as the three favourable counters among six. The earlier blue results are a streak in the record; they have not changed the bag's contents. In probability terms, returning the counter makes the next draw independent of the previous result: knowing the streak does not change the next-draw chance.",
+    "answer": "The next blue probability is still 3/6 = 1/2. Replacement restores the same six equally likely counters before every draw, so even a blue streak does not change the next-draw model probability."
+  }
+}

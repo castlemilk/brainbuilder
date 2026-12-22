@@ -1,0 +1,12 @@
+{
+  "id": "technique-lower-bound--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Maintain a lower-bound invariant over [lo,hi).",
+  "status": "skipped",
+  "reason": "The exact states for how do you find the first match, including duplicates? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Indices below lo are known too small; indices at or beyond hi are known large enough. The unknown half-open interval is [lo,hi), and hi may equal the array length.)."
+}

@@ -1,0 +1,144 @@
+{
+  "id": "lru--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "objective": "Track successful reads, misses and overwrites to identify the true least-recent resident and final cache membership.",
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics",
+    "princeton-hash",
+    "ecma-map"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Three decisions: LRU caches: keep the recently used books handy",
+    "question": "Capacity is 2. Initial recency is [C,A], most recent first. get(A) succeeds; then put(B) inserts a new key. Select the ONE key evicted.",
+    "explanation": "Select actual board objects in three increasingly demanding cases. Commit an answer before feedback. A hint or worked answer stays recorded through restart; success records only this bounded decision practice.",
+    "answer": "A read changes who gets put away: C. get(A) turns [C,A] into [A,C]. Insert B at the front: [B,A,C]. Capacity 2 removes tail C, leaving [B,A]. Recent successful use, not original insertion order, decides eviction.\nA miss leaves the current books alone: B. The miss preserves [D,B,A]. Reading A gives [A,D,B]. Inserting E gives [E,A,D,B], then removing B gives [E,A,D]. A miss neither fills a cache slot nor refreshes a different key.\nOverwrite once, then keep the true residents: A + B + D. Recency evolves [C,B,A]→[B,C,A]→[A,B,C]→[D,A,B,C]. Only the last step exceeds capacity. Evict C and finish with order [D,A,B], one node per resident key and B's updated value."
+  },
+  "games": [
+    {
+      "kind": "intuition-board",
+      "id": "lru-read-refresh",
+      "title": "A read changes who gets put away",
+      "level": "guided",
+      "prompt": "Capacity is 2. Initial recency is [C,A], most recent first. get(A) succeeds; then put(B) inserts a new key. Select the ONE key evicted.",
+      "hint": "After the successful read, A goes to the front. C is now the least-recent resident when B arrives.",
+      "success": "Evict C. A's successful read refreshed it before B arrived.",
+      "misconception": "Evicting A ignores its successful read and acts like FIFO. B is the new most-recent key. LRU must update order to [A,C] before inserting B.",
+      "board": {
+        "caption": "Initial resident order: most recent C → least recent A. Operations: get(A) hit, put(B) new.",
+        "tiles": [
+          {
+            "id": "c",
+            "label": "C",
+            "detail": "Initially most recent"
+          },
+          {
+            "id": "a",
+            "label": "A",
+            "detail": "Initially least recent; read succeeds"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "detail": "New key arriving"
+          }
+        ]
+      },
+      "selection": "single",
+      "answer": [
+        "c"
+      ],
+      "explanation": "get(A) turns [C,A] into [A,C]. Insert B at the front: [B,A,C]. Capacity 2 removes tail C, leaving [B,A]. Recent successful use, not original insertion order, decides eviction."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "lru-ignore-miss",
+      "title": "A miss leaves the current books alone",
+      "level": "apply",
+      "prompt": "Capacity is 3. Initial recency is [D,B,A], most recent first. Run get(Z) miss, get(A) hit, then put(E) new. Select the ONE key evicted.",
+      "hint": "Z is absent, so its miss changes nothing. Then move A to the front and inspect the tail before E arrives.",
+      "success": "Evict B. The miss changes no residents, and the hit makes A recent.",
+      "misconception": "Z never became a resident and cannot be evicted. A's hit moves it ahead of D and B; D is still more recent than B. E is the newly inserted front entry, so B is the true tail.",
+      "board": {
+        "caption": "Initial order [D,B,A]. Process operations in order: get(Z) miss → get(A) hit → put(E) new.",
+        "tiles": [
+          {
+            "id": "d",
+            "label": "D",
+            "detail": "Initial first resident"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "detail": "Initial second resident"
+          },
+          {
+            "id": "a",
+            "label": "A",
+            "detail": "Initial third resident"
+          },
+          {
+            "id": "z",
+            "label": "Z",
+            "detail": "Absent; get misses"
+          },
+          {
+            "id": "e",
+            "label": "E",
+            "detail": "New insertion"
+          }
+        ]
+      },
+      "selection": "single",
+      "answer": [
+        "b"
+      ],
+      "explanation": "The miss preserves [D,B,A]. Reading A gives [A,D,B]. Inserting E gives [E,A,D,B], then removing B gives [E,A,D]. A miss neither fills a cache slot nor refreshes a different key."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "lru-overwrite-membership",
+      "title": "Overwrite once, then keep the true residents",
+      "level": "transfer",
+      "prompt": "Capacity is 3 and initial recency is [C,B,A]. Run put(B,newValue) to overwrite B, then get(A) hit, then put(D) new. Select ALL keys resident at the end. Updating B does not create a second B.",
+      "hint": "The overwrite changes order to [B,C,A] but keeps size 3. The hit then gives [A,B,C]. Only insertion of D needs one eviction.",
+      "success": "A, B and D remain. C is the least-recent resident when D arrives.",
+      "misconception": "An overwrite refreshes B without adding a fourth resident. A's hit refreshes it afterward. C falls to the tail and is evicted on D's insertion; neither A nor B should disappear.",
+      "board": {
+        "caption": "Initial residents [C,B,A], most recent first. Operations: overwrite B → read A successfully → insert D.",
+        "tiles": [
+          {
+            "id": "c",
+            "label": "C",
+            "detail": "Initial resident"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "detail": "Initial resident; overwritten"
+          },
+          {
+            "id": "a",
+            "label": "A",
+            "detail": "Initial resident; read succeeds"
+          },
+          {
+            "id": "d",
+            "label": "D",
+            "detail": "New key"
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "Recency evolves [C,B,A]→[B,C,A]→[A,B,C]→[D,A,B,C]. Only the last step exceeds capacity. Evict C and finish with order [D,A,B], one node per resident key and B's updated value."
+    }
+  ],
+  "hostContract": "IntuitionPuzzle serializable selection-board contract, not a MicroGame import. Actual board manipulation and exact-set evaluation are preserved in assembly and shared rules; no artificial choice/match/order trio is fabricated."
+}

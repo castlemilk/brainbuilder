@@ -1,0 +1,16 @@
+{
+  "id": "dp-loop-direction--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "mit-knapsack"
+  ],
+  "objective": "Explain the hidden row represented by a one-dimensional array.",
+  "status": "draft",
+  "content": {
+    "title": "How can one loop accidentally reuse an item?",
+    "question": "How can one loop accidentally reuse an item?",
+    "explanation": "With one item (2,3), an upward sweep writes dp[2] = 3 and later reads it to write dp[4] = 6. That repeats the item. A downward sweep reads the old zero at dp[2] when updating dp[4], correctly keeping value 3. State: Before processing an item, dp[w] is the best value from earlier items at capacity w. During a descending sweep, lower capacities still contain that old row. Recurrence: For weight a and value v, dp[w] = max(dp[w], v + dp[w-a]) for w from capacity down to a. Base: All capacities start at zero for at-most capacity with no items. Order: Process items in any fixed order. Within each once-only item, traverse capacity downward; dp[w-a] has not yet been overwritten for this item.",
+    "answer": "Compress knapsack rows and choose a direction that preserves the old row. During a descending item sweep, entries above the cursor are the new row and lower entries are the old row; every take read uses the old row."
+  }
+}

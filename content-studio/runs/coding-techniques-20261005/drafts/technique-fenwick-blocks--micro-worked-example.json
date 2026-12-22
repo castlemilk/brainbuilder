@@ -1,0 +1,39 @@
+{
+  "id": "technique-fenwick-blocks--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "fenwick-reference"
+  ],
+  "objective": "Explain lowbit(i)=i&−i as a block length.",
+  "status": "draft",
+  "content": {
+    "title": "Which binary blocks change when one value is assigned?",
+    "question": "What does updatedRangeTotals return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[3,1,4,2],[[\"sum\",1,3],[\"set\",1,5],[\"sum\",1,3],[\"sum\",0,1]]]. Internal indices start at 1. tree[i] stores the sum of the lowbit(i) values ending at i, where lowbit is the least significant set bit. A prefix query subtracts lowbit to remove a covered block and continues until 0; those blocks are disjoint and cover the desired prefix. Updating a position adds its delta while increasing i by lowbit to visit every larger stored block containing that position. A set operation is an assignment, so delta=newValue−oldValue, not the newValue itself. Each tree[i] equals the sum of underlying one-based positions i−lowbit(i)+1 through i. prefix(end) returns the sum of the first end zero-based values, excluding index end.",
+    "answer": "Result: [7,null,11,8]. Each tree[i] equals the sum of underlying one-based positions i−lowbit(i)+1 through i. prefix(end) returns the sum of the first end zero-based values, excluding index end.",
+    "steps": [
+      {
+        "title": "Build a small tree",
+        "body": "Teaching values [3,1,4,2] give one-based tree entries [3,4,4,10]. Index 1 covers one value, index 2 covers the first two, index 3 covers only the third, and index 4 covers all four."
+      },
+      {
+        "title": "Query by disjoint prefixes",
+        "body": "Inclusive zero-based range [1,3] is prefix(4)−prefix(1)=10−3=7. prefix(3) reads tree[3]=4, then jumps 3−lowbit(3)=2 and adds tree[2]=4, yielding 8 without overlapping blocks."
+      },
+      {
+        "title": "Apply an assignment as a delta",
+        "body": "Set zero-based index 1 from 1 to 5, so delta=4. Internal update starts at 2, adding 4 to tree[2], then moves to 4 and adds 4 there. The new tree is [3,8,4,14], and the remembered values become [3,5,4,2]."
+      },
+      {
+        "title": "Verify updated ranges",
+        "body": "Range [1,3] now returns 14−3=11; range [0,1] returns prefix(2)−prefix(0)=8. Operation outputs are [7,null,11,8]. Using delta=5 instead would incorrectly count the old 1 a second time."
+      },
+      {
+        "title": "Explain logarithmic movement",
+        "body": "A prefix jump clears one set bit each time, giving O(log(n+1)) blocks. Update jumps move to successively larger containing blocks and also take logarithmic steps. The code builds by n point additions, so its construction is O(n log(n+1)); a specialized linear build is possible but is not used here."
+      }
+    ]
+  }
+}

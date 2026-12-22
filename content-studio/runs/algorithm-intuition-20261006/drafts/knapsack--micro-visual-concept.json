@@ -1,0 +1,12 @@
+{
+  "id": "knapsack--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 2,
+  "objective": "Choose an optimal legal pack and identify the previous-item states that keep an item from being reused.",
+  "sourceIds": [
+    "mit-algorithms",
+    "mit-knapsack"
+  ],
+  "status": "skipped",
+  "reason": "The Knapsack: pack the best backpack relationship is already directly inspectable and selectable in three fully labelled interactive boards (One copy of each. Capacity 5. The score below adds value, not weight.), with exact connections/amounts and a native text equivalent. A separate static image would repeat that board and cannot add a distinct explanatory relationship. The selected challenge draft owns this visual interaction."
+}

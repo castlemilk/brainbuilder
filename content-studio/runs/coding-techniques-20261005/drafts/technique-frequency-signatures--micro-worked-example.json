@@ -1,0 +1,35 @@
+{
+  "id": "technique-frequency-signatures--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash"
+  ],
+  "objective": "Construct an unambiguous lowercase-letter frequency signature.",
+  "status": "draft",
+  "content": {
+    "title": "Why is a frequency signature stronger than a letter set?",
+    "question": "What does groupByFrequency return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[\"abb\",\"cab\",\"bba\",\"abc\",\"\",\"\"]]. Anagrams have equal multiplicity for every letter: \"abb\" and \"aab\" contain the same letter set but different counts. A fixed 26-entry vector is a complete signature for lowercase ASCII words. Delimit counts when encoding the vector; concatenation can confuse adjacent counts such as [1,11] and [11,1]. Map each signature to its group’s first creation index so groups retain first-appearance order and words retain insertion order. For first-unique, one pass obtains final counts and a second pass finds the smallest input index with count one. Case and spaces count literally there; do not reuse anagram normalization. After counting a processed prefix, each count equals that character’s occurrences in that prefix. During grouping, each group contains exactly previously seen words with its signature, in their original order.",
+    "answer": "Result: [[\"abb\",\"bba\"],[\"cab\",\"abc\"],[\"\",\"\"]]. After counting a processed prefix, each count equals that character’s occurrences in that prefix. During grouping, each group contains exactly previously seen words with its signature, in their original order.",
+    "steps": [
+      {
+        "title": "Build complete signatures",
+        "body": "Teaching example: [\"abb\",\"cab\",\"bba\",\"abc\",\"\",\"\"]. abb and bba each have a:1,b:2. cab and abc each have a:1,b:1,c:1. Empty words have 26 zero counts."
+      },
+      {
+        "title": "Keep the first group position",
+        "body": "The first abb creates group 0, cab creates group 1, bba joins group 0, and abc joins group 1. The first empty word creates group 2."
+      },
+      {
+        "title": "Retain repeated words",
+        "body": "The second empty word also joins group 2. Final output is [[\"abb\",\"bba\"],[\"cab\",\"abc\"],[\"\",\"\"]]. Deduplicating words would change the contract."
+      },
+      {
+        "title": "Find the first unique position separately",
+        "body": "For ASCII text \"treat\", counts are t:2,r:1,e:1,a:1. An ordered second pass skips t at index 0, then returns r’s index 1. Counting alone does not establish which unique position is first."
+      }
+    ]
+  }
+}

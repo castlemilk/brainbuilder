@@ -1,0 +1,35 @@
+{
+  "id": "technique-boundary-feasibility-dp--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Represent an empty prefix as reachable boundary 0.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Which string boundaries can a complete word chain reach?",
+    "question": "Text 'abx' has dictionary ['ab','x']. Boundary 2 is reachable. What does matching 'x' there prove?",
+    "explanation": "A complete chain reaches 2 using 'ab', and appending 'x' reaches text.length=3.",
+    "answer": "Boundary 3 is reachable, so the full text is segmentable. A complete chain reaches 2 using 'ab', and appending 'x' reaches text.length=3."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Text 'abx' has dictionary ['ab','x']. Boundary 2 is reachable. What does matching 'x' there prove?",
+      "options": [
+        "Boundary 3 is reachable, so the full text is segmentable",
+        "There are exactly three segmentations",
+        "Only that 'x' occurs somewhere"
+      ],
+      "answer": 0,
+      "explanation": "A complete chain reaches 2 using 'ab', and appending 'x' reaches text.length=3."
+    }
+  ],
+  "feedback": {
+    "complete": "A complete chain reaches 2 using 'ab', and appending 'x' reaches text.length=3.",
+    "count": "The boundary number is a character position, not a count of solutions. Boolean state proves existence only.",
+    "local": "The reachable starting boundary supplies a valid entire prefix, so this is stronger than a local substring match."
+  }
+}

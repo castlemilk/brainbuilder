@@ -1,0 +1,30 @@
+{
+  "id": "linear-search",
+  "topic": "When linear search is the right tool",
+  "subject": "Software engineering",
+  "audience": "Beginners who can read a list, compare values and count from zero",
+  "objectives": [
+    {
+      "id": "choose-linear-search",
+      "statement": "Choose a direct scan for an unsorted array without preprocessing, trace its first-match result, and explain its comparison cost.",
+      "prerequisites": ["Read an array in order", "Use zero-based indices", "Compare two numbers for equality"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "linear-definition",
+      "location": "packages/courseware/src/content/searching.ts, linear-search-read and linear-search-check",
+      "text": "Linear search checks each element in order from the start. It returns the index of the first match, or -1 if none. It works on unsorted data and needs no preprocessing. Best case is O(1) when the first element matches; worst case is O(n). It uses O(1) extra space. A one-off unsorted lookup can scan directly without sorting or building an index; repeated lookups may justify preprocessing. Do not claim linear search is always fastest or the only method for unsorted data."
+    },
+    {
+      "id": "linear-loop",
+      "location": "packages/courseware/src/content/searching.ts, linear-search-trace; packages/courseware/src/index.ts, linear-search workedExample",
+      "text": "function linearSearch(arr, target) { for (let i = 0; i < arr.length; i++) { if (arr[i] === target) return i; } return -1; } Constructed worked example: find 6 in [9,3,6,1]. Compare 9, then 3, then 6: three comparisons return zero-based index 2. The loop returns before inspecting 1. Other small constructed cases may be generated and must be checked against this loop."
+    },
+    {
+      "id": "binary-contract",
+      "location": "packages/courseware/src/content/searching.ts, binary-search-code-read",
+      "text": "Binary search requires a sorted array. It compares the midpoint to the target and discards the half that cannot contain it. The low and high bounds name remaining candidates. Each comparison removes about half the candidates, giving O(log n) comparisons. Do not apply this elimination rule to an unsorted list; its ordering assumption would be missing."
+    }
+  ]
+}

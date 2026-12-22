@@ -1,0 +1,35 @@
+{
+  "id": "technique-grid-components--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-graph"
+  ],
+  "objective": "Translate a grid into an implicit four-neighbor graph.",
+  "status": "draft",
+  "content": {
+    "title": "Why count a region only when its flood starts?",
+    "question": "What does gridComponents return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[[1,1,0],[0,1,0],[1,0,1]]]. A full scan finds a starting cell for every component. Flood fill visits every cell connected to that start, so none can start another flood. No adjacency list is necessary: calculate at most four candidate neighbors from coordinates. Encode a coordinate as r×columns+c to give every cell a unique key on a rectangular grid. Every marked cell belongs to an already counted region. Each pending cell is marked before it enters the stack, so a region cannot add the same coordinate twice.",
+    "answer": "Result: 3. Every marked cell belongs to an already counted region. Each pending cell is marked before it enters the stack, so a region cannot add the same coordinate twice.",
+    "steps": [
+      {
+        "title": "State the convention",
+        "body": "Teaching grid [[1,1,0],[0,1,0],[1,0,1]] uses 1 for land, 0 for water, and up/down/left/right edges. Diagonal touching does not join regions."
+      },
+      {
+        "title": "Start the first flood",
+        "body": "At (0,0), increment count to 1 and mark it. The flood reaches (0,1) and then (1,1), because each shares a side with a reached cell. It stops at water and outside the grid."
+      },
+      {
+        "title": "Reuse the visited evidence",
+        "body": "The scan later encounters (0,1) and (1,1), but both are already marked. Starting floods there would count the same region repeatedly."
+      },
+      {
+        "title": "Find the remaining components",
+        "body": "Cell (2,0) starts count 2; cell (2,2) starts count 3. Neither has a side-connected land neighbor. The verified answer is 3, although five cells contain land."
+      }
+    ]
+  }
+}

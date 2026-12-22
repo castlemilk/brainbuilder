@@ -1,0 +1,12 @@
+{
+  "lessons": [
+    {
+      "lessonId": "library-linear-search-first-match",
+      "contentFrom": "choose-linear-search--micro-worked-example",
+      "gamesFrom": "choose-linear-search--micro-challenge",
+      "assessment": "Guided practice; no claim of independent evidence. The feed records no mastery for scrolling or reveal. The current adaptive host does not store assistance flags.",
+      "selectionReason": "Use one complete worked example with practice in the import pack. Keep alternative comparison, visual, question and story drafts available separately instead of six repeated cards for this objective."
+    }
+  ],
+  "media": "Visual draft assets remain authoring artifacts: this import schema does not bind per-lesson image paths."
+}

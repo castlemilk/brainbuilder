@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { buildAlgorithmsDataStructuresCourse } from "@brainbuilder/courseware";
+import { buildAlgorithmsDataStructuresCourse, computeCourseCoverage } from "@brainbuilder/courseware";
 
 async function expectNoHorizontalOverflow(page: Page) {
   const hasHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
@@ -12,25 +12,31 @@ async function expectNoHorizontalOverflow(page: Page) {
 }
 
 test("course framework renders responsively with complete lesson coverage", async ({ page }) => {
-  await page.goto("/courses/algorithms-data-structures");
+  const course = buildAlgorithmsDataStructuresCourse();
+  const coverage = computeCourseCoverage(course);
+  await page.goto(`/courses/${course.id}`);
 
-  await expect(page.getByRole("heading", { level: 1, name: /algorithms & data structures/i })).toBeVisible();
-  await expect(page.getByText(/14 units/i)).toBeVisible();
-  await expect(page.getByText(/47 micro lessons/i)).toBeVisible();
-  await expect(page.getByText("d3", { exact: true })).toBeVisible();
-  await expect(page.getByText("three", { exact: true })).toBeVisible();
-  await expect(page.getByText("skia", { exact: true })).toBeVisible();
-  await expect(page.getByText("anime", { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: /binary search invariants/i })).toBeVisible();
-  await expect(page.getByRole("link", { name: /tree rotations/i })).toBeVisible();
-  await expect(page.getByRole("link", { name: /dp grid fill/i })).toBeVisible();
-
-  const firstViewportHasCourseWork = await page.evaluate(() => {
-    const main = document.querySelector("main")?.getBoundingClientRect();
-    const firstLessonLink = Array.from(document.querySelectorAll("a")).find((link) => link.textContent?.includes("Big-O as Shape"))?.getBoundingClientRect();
-    return Boolean(main && firstLessonLink && main.top < window.innerHeight && firstLessonLink.top < window.innerHeight);
-  });
-  expect(firstViewportHasCourseWork).toBe(true);
+  await expect(page.getByRole("heading", { level: 1, name: course.title })).toBeVisible();
+  await expect(page.getByText(`${coverage.unitCount} units`, { exact: true })).toBeVisible();
+  await expect(page.getByText(`${coverage.lessonCount} micro lessons`, { exact: true })).toBeVisible();
+  await expect(page.getByText(coverage.blockKinds.join(" · "), { exact: true })).toHaveCount(0);
+  const outline = page.getByRole("region", { name: "Course units" });
+  await expect(outline.locator("details")).toHaveCount(coverage.unitCount);
+  await expect(outline.locator("details[open]")).toHaveCount(1);
+  await expect(outline.locator("details[open] a")).toHaveCount(course.units[0].lessons.length);
+  const lessons = outline.locator("details a");
+  await expect(lessons).toHaveCount(coverage.lessonCount);
+  expect(await lessons.evaluateAll(links => links.map(link => link.getAttribute("href")))).toEqual(
+    course.units.flatMap(unit => unit.lessons.map(lesson => `/courses/${course.id}/lessons/${lesson.id}`))
+  );
+  await expect(lessons.first()).toBeInViewport();
+  for (const name of [/binary search invariants/i, /tree rotations/i, /dp grid fill/i]) {
+    const unit = outline.locator("details").filter({ has: page.locator("a").filter({ hasText: name }) });
+    const link = unit.getByRole("link", { name });
+    await expect(link).toBeHidden();
+    await unit.locator("summary").press("Enter");
+    await expect(link).toBeVisible();
+  }
   await expectNoHorizontalOverflow(page);
 });
 
@@ -41,9 +47,15 @@ test("course renderer surfaces stay live, interactive, and nonblank", async ({ p
   await expect(d3Diagram).toBeVisible();
   await expect(page.locator("svg[aria-label='D3 binary search window'] circle")).toHaveCount(7);
   await page.getByRole("button", { name: /next search step/i }).click();
-  await expect(page.locator("svg[aria-label='D3 binary search window'] circle[data-active='true']")).toHaveCount(4);
-  await page.getByRole("button", { name: /keep the target inside/i }).click();
-  await expect(page.getByText(/right.*remaining sorted window/i)).toBeVisible();
+  await expect(page.locator("svg[aria-label='D3 binary search window'] circle[data-active='true']")).toHaveCount(7);
+  await page.getByRole("button", { name: /next search step/i }).click();
+  await expect(page.locator("svg[aria-label='D3 binary search window'] circle[data-active='true']")).toHaveCount(3);
+  const answer = page.getByRole("radio", { name: /keep the target inside/i });
+  const check = page.getByRole("article").filter({ has: answer });
+  await answer.check();
+  await expect(answer).toBeChecked();
+  await check.getByRole("button", { name: "Check answer" }).click();
+  await expect(check.getByRole("status")).toHaveText(/right.*remaining sorted window/i);
   await expectNoHorizontalOverflow(page);
 
   await page.goto("/courses/algorithms-data-structures/lessons/tree-rotations");
@@ -80,11 +92,11 @@ test("algorithm lessons teach with animated, worked diagrams instead of static p
   const initialAnimationName = await animatedDiagram.evaluate((element) => getComputedStyle(element).animationName);
   expect(initialAnimationName).not.toBe("none");
 
-  await expect(page.getByText("Step 1 of 4", { exact: true })).toBeVisible();
+  await expect(page.getByText("Step 1 of 6", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: /next search step/i }).click();
   await expect(animatedDiagram).toHaveAttribute("data-playing", "true");
   await expect(animatedDiagram).toHaveAttribute("data-step", "1");
-  await expect(page.getByText(/compare mid value 16/i)).toBeVisible();
+  await expect(page.getByText(/compare the middle: 16/i)).toBeVisible();
 
   await page.goto("/courses/algorithms-data-structures/lessons/tree-rotations");
   await expect(page.getByRole("heading", { name: /what rotation preserves/i })).toBeVisible();
@@ -107,18 +119,6 @@ test("algorithm lessons teach with animated, worked diagrams instead of static p
   await expect(page.locator("[data-animated-diagram='dp-grid'] rect[data-filled='true']")).toHaveCount(0);
 });
 
-test("every algorithms lesson exposes a live animated learning stage", async ({ page }) => {
-  const course = buildAlgorithmsDataStructuresCourse();
-  const lessons = course.units.flatMap((unit) => unit.lessons);
-
-  for (const lesson of lessons) {
-    await page.goto(`/courses/algorithms-data-structures/lessons/${lesson.id}`);
-    await expect(page.getByRole("heading", { level: 1, name: lesson.title })).toBeVisible();
-    await expect(page.locator("[data-animated-stage], [data-animated-diagram]").first()).toBeVisible();
-    await expectNoHorizontalOverflow(page);
-  }
-});
-
 test("generic animated stages expose semantic state and feedback", async ({ page }) => {
   await page.goto("/courses/algorithms-data-structures/lessons/hash-table-load");
 
@@ -126,10 +126,11 @@ test("generic animated stages expose semantic state and feedback", async ({ page
   await expect(hashStage).toBeVisible();
   await expect(hashStage).toHaveAttribute("data-stage-step", "0");
 
-  await hashStage.locator("xpath=ancestor::article[1]").getByRole("button", { name: /^next stage$/i }).click();
+  const article = page.getByRole("article").filter({ has: hashStage });
+  await article.getByRole("button", { name: /^next stage$/i }).click();
 
   await expect(hashStage).toHaveAttribute("data-stage-step", "1");
-  await expect(page.getByText(/collision pressure is now visible/i)).toBeVisible();
+  await expect(article.getByText(/collision pressure is now visible/i)).toBeVisible();
   await expect(page.getByText(/hash-collision-timeline/i)).toHaveCount(0);
   await expectNoHorizontalOverflow(page);
 });

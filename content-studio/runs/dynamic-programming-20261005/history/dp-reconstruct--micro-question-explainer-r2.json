@@ -1,0 +1,16 @@
+{
+  "id": "dp-reconstruct--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "mit-dp-reconstruction"
+  ],
+  "objective": "Recover one optimal LCS from a full length table.",
+  "status": "draft",
+  "content": {
+    "title": "How does a length table recover an actual subsequence?",
+    "question": "How can an optimal table value be traced back to an actual common subsequence?",
+    "explanation": "Each recovery move follows a dependency that preserves the optimum. A matching diagonal reduces the remaining optimal length by one and supplies a selected character. A skip with equal optimal value discards a character that need not appear. Tie rules select one valid optimum, not necessarily a lexicographically smallest one. State: The table still stores optimal LCS prefix lengths. During recovery, cursor (i,j) describes the prefixes whose remaining selected characters are not yet emitted. Recurrence: On equal final characters, append that character and move diagonally. On a mismatch, move to the larger of above and left; this lesson chooses above on a tie. Base: Stop when either prefix length reaches zero. The collected characters were found from last to first, so reverse them for the output. Order: First build the complete length table. Then start at (m,n) and move toward smaller prefixes until a boundary.",
+    "answer": "Walk backward through optimal dependencies, define a tie rule, and reverse collected characters. Collected characters form the suffix of one optimal common subsequence in reverse order; the cursor cell gives the remaining prefix length to recover."
+  }
+}

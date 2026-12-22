@@ -1,0 +1,12 @@
+{
+  "id": "technique-greedy-reach--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Explain the continuous reachable-prefix invariant.",
+  "status": "skipped",
+  "reason": "The exact states for why can reachability forget which jump reached a position? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Before examining i, every index from 0 through farthest is reachable using processed reachable positions, and no processed position can reach beyond farthest.)."
+}

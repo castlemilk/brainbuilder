@@ -1,0 +1,34 @@
+{
+  "id": "dp-edits--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-prefixes"
+  ],
+  "objective": "Interpret all three edit dependencies.",
+  "status": "draft",
+  "content": {
+    "title": "Which final edit explains the cheapest transformation?",
+    "question": "What does editCost return for the constructed teaching input, and why?",
+    "explanation": "Input: [\"cat\",\"cut\"]. cost[i][j] is the minimum unit-cost edits to transform source[0:i] into target[0:j]. Insert, delete, and replace each cost 1; matching costs 0. If final characters match, use cost[i-1][j-1]. Otherwise use 1 + min(cost[i-1][j] for delete, cost[i][j-1] for insert, cost[i-1][j-1] for replace). cost[i][0] = i deletions; cost[0][j] = j insertions. cost[0][0] = 0.",
+    "steps": [
+      {
+        "title": "Explain the boundary costs",
+        "body": "Transforming empty into cut takes 3 insertions. Transforming cat into empty takes 3 deletions. These are edit costs, not LCS-length zeros."
+      },
+      {
+        "title": "A matching character is free",
+        "body": "c → c uses the diagonal empty-to-empty cost 0. Building cu from c then needs an insertion, giving cost 1."
+      },
+      {
+        "title": "Choose the best final paid edit",
+        "body": "ca → cu ends with a mismatch. Delete gives 2, insert gives 2, replace gives 1; the replacement wins."
+      },
+      {
+        "title": "Retain the match after the edit",
+        "body": "cat and cut end with matching t, so use cost[2][2] = 1 unchanged. One replacement a → u solves the original case."
+      }
+    ],
+    "answer": "Verified result: 1. Every completed cost cell is the cheapest transformation for its exact pair of labelled prefixes."
+  }
+}

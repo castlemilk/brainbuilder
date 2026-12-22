@@ -1,0 +1,25 @@
+{
+  "id": "notice-and-seek-support--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "cdc-monitoring-screening",
+    "cdc-milestone-limits",
+    "rcn-development-domains"
+  ],
+  "objective": "Distinguish everyday developmental observations from formal screening and choose a timely professional conversation when concerned or when a child loses a skill.",
+  "content": {
+    "title": "Two different kinds of information",
+    "question": "How are everyday observations different from formal screening, and where does a concern fit?",
+    "explanation": "The diagram places everyday observations and formal screening side by side because they have different roles. Observations describe what a child does and changes over time. Formal screening uses research-based tools with a trained professional to consider whether further evaluation is needed. A milestone checklist does not replace a validated screening tool. The separate concern panel is deliberately not the last step of a pathway: a concern or a lost skill is reason to contact a GP or child-health professional without first completing either activity. This is a conceptual diagram, not a clinical protocol.",
+    "answer": "Observations describe everyday changes; formal screening uses research-based tools with trained professionals to consider whether further evaluation is needed. If concerned or a child loses a skill, contact a GP or child-health professional and ask about screening. Neither more observation nor a completed checklist is required first."
+  },
+  "media": {
+    "status": "ready",
+    "path": "assets/notice-and-seek-support--observations-and-screening.svg",
+    "alt": "Side-by-side panels: everyday observations describe what a child does and changes over time; formal screening uses a research-based tool with a trained professional to consider further evaluation. A separate panel says to contact a GP or child-health professional when concerned or when a child loses a skill, without first collecting more notes or completing a checklist.",
+    "caption": "Compare the two roles. The separate concern panel means you can start a professional conversation without completing a checklist or gathering more observations first.",
+    "brief": "Original conceptual SVG. This image helps the learner notice that observation and screening are distinct, and neither is a prerequisite for raising a concern. Use paired, equally weighted panels with readable labels, then a separate action panel. No age scales, child scores, diagnostic labels or arrows implying a required clinical sequence. Warm paper, dark ink and restrained teal reflect the host identity; words and structure carry meaning without color. All essential information is repeated in the explanation and alt text."
+  }
+}

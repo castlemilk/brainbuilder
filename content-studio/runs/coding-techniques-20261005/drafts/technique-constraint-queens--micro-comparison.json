@@ -1,0 +1,12 @@
+{
+  "id": "technique-constraint-queens--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Derive row−column and row+column diagonal identifiers.",
+  "status": "skipped",
+  "reason": "The objective applies how can three small sets reject a queen conflict? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Checking columns alone permits diagonal attacks.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

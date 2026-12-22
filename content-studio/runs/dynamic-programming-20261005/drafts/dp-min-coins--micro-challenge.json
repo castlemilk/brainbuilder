@@ -1,0 +1,29 @@
+{
+  "id": "dp-min-coins--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define an exact-amount minimum state.",
+  "status": "draft",
+  "content": {
+    "title": "Interpret an unreachable predecessor",
+    "question": "For coins [4,6], minimum[3] is infinity. What does a final coin 4 contribute when evaluating amount 7?",
+    "explanation": "The predecessor would be amount 7-4 = 3. Infinity means no exact construction exists.",
+    "answer": "An exact amount 7 ending in coin 4 would require an exact amount 3 first. Because amount 3 is unreachable, this transition cannot produce a solution."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "For coins [4,6], minimum[3] is infinity. What does a final coin 4 contribute when evaluating amount 7?",
+      "options": [
+        "No reachable candidate from that final coin.",
+        "One coin because infinity is just a placeholder for zero.",
+        "A negative count so that another coin can compensate."
+      ],
+      "answer": 0,
+      "explanation": "Because amount 3 is unreachable, this transition cannot produce a solution."
+    }
+  ]
+}

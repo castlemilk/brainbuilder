@@ -1,0 +1,35 @@
+{
+  "id": "technique-dp-state-design--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Give a precise meaning to each table entry.",
+  "status": "draft",
+  "content": {
+    "title": "What must a subproblem remember?",
+    "question": "What does stairWays return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [4]. DP collapses repeated search-tree nodes into a dependency graph. Memoization computes a state on demand and caches it; bottom-up tabulation computes states in an order where predecessors already exist. Start with a sentence such as ways[i] = number of ways to reach stair i, rather than guessing a table shape. Then derive transitions from the final choice, state impossible and empty boundaries, and only afterward decide which old states can be discarded. When ways[i] is computed, all smaller predecessors used by its recurrence are already correct. Each state represents exactly one defined subproblem, including its boundary conditions.",
+    "answer": "Result: 5. When ways[i] is computed, all smaller predecessors used by its recurrence are already correct. Each state represents exactly one defined subproblem, including its boundary conditions.",
+    "steps": [
+      {
+        "title": "Choose an original teaching problem",
+        "body": "Count ordered sequences of 1-step and 2-step moves reaching stair n. Define ways[i] as the number of such sequences ending exactly at stair i. Unlike Fibonacci's F(0)=0, ways[0]=1: doing nothing is one empty sequence."
+      },
+      {
+        "title": "Derive the last-choice recurrence",
+        "body": "Any sequence ending at i ends with either a 1-step move from i−1 or a 2-step move from i−2. Those cases are disjoint, so ways[i]=ways[i−1]+ways[i−2], with nonexistent negative predecessors contributing zero."
+      },
+      {
+        "title": "Evaluate in dependency order",
+        "body": "For n=4: ways[0]=1, ways[1]=1, ways[2]=2, ways[3]=3, ways[4]=5. Each sum uses already computed smaller indices; a top-down memoized function would reach and cache the same states."
+      },
+      {
+        "title": "Verify the result and generalize",
+        "body": "The five sequences are 1111, 112, 121, 211, and 22. Answer 5. For capacity problems the state may need item index and capacity; for paired strings it needs both prefix lengths. Never remove a dimension until you prove it cannot affect future legal choices."
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "technique-paired-prefix-dp--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Interpret state (i,j) as a pair of prefix lengths.",
+  "status": "draft",
+  "content": {
+    "title": "Do two prefixes need a shared subsequence or a set of edits?",
+    "question": "What does pairedPrefixes return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [\"ab\",\"acb\"]. For LCS, matching final characters extend the diagonal answer by 1; mismatching finals let one side be skipped, giving max(up,left). An empty prefix has shared length 0. For unit-cost edit distance, matching finals reuse the diagonal cost, while a mismatch chooses 1+min(diagonal substitution,up deletion,left insertion). Empty-to-length-j costs j insertions and length-i-to-empty costs i deletions. Each current row uses the previous row for up/diagonal and already filled current cells for left, so left-to-right order is required. Before current[j] is assigned, previous describes prefixes ending before the current character, and current[j−1] describes the current first-string prefix against a shorter second-string prefix.",
+    "answer": "Result: {\"lcs\":2,\"edits\":1}. Before current[j] is assigned, previous describes prefixes ending before the current character, and current[j−1] describes the current first-string prefix against a shorter second-string prefix.",
+    "steps": [
+      {
+        "title": "Name the prefixes",
+        "body": "Teaching strings a='ab', b='acb'. Use columns for b-prefix lengths 0–3 and rows for a-prefix lengths 0–2; cell (1,2) compares 'a' with 'ac', not array elements at indices 1 and 2."
+      },
+      {
+        "title": "Build LCS rows",
+        "body": "Start [0,0,0,0]. Processing 'a' gives [0,1,1,1]; matching 'a' adds 1, then the best shared length carries right. Processing 'b' gives [0,1,1,2], with the final match extending the diagonal. LCS length is 2: 'ab'."
+      },
+      {
+        "title": "Build edit-cost rows",
+        "body": "The empty a-prefix costs [0,1,2,3]. Processing 'a' gives [1,0,1,2]. Processing 'b' gives [2,1,1,1]. The final cost is 1, achieved by inserting 'c' between 'a' and 'b'."
+      },
+      {
+        "title": "Resolve the distinction",
+        "body": "The wrapper returns {lcs:2,edits:1}. These are lengths/costs, not a reconstructed sequence. Full path reconstruction generally needs saved predecessors or another reconstruction algorithm; rolling rows alone do not return the chosen edits."
+      }
+    ]
+  }
+}

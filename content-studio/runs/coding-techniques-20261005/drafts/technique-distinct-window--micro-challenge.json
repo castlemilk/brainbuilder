@@ -1,0 +1,34 @@
+{
+  "id": "technique-distinct-window--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Update a nondecreasing left boundary after repeated characters.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: When must a sliding window’s left edge move?",
+    "question": "In \"pwwp\", after processing the second w the left boundary is 2. At the final p, last[p]=0. What is the new left boundary?",
+    "explanation": "The previous p lies outside the active window. max(2,0+1)=2 prevents reintroducing the repeated w.",
+    "answer": "2; the valid window is \"wp\".. The previous p lies outside the active window. max(2,0+1)=2 prevents reintroducing the repeated w."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "In \"pwwp\", after processing the second w the left boundary is 2. At the final p, last[p]=0. What is the new left boundary?",
+      "options": [
+        "2; the valid window is \"wp\".",
+        "1; the window becomes \"wwp\".",
+        "3; discard the w too."
+      ],
+      "answer": 0,
+      "explanation": "The previous p lies outside the active window. max(2,0+1)=2 prevents reintroducing the repeated w."
+    }
+  ],
+  "feedback": {
+    "a": "The previous p lies outside the active window. max(2,0+1)=2 prevents reintroducing the repeated w.",
+    "b": "Moving left backward includes both ws, violating the invariant.",
+    "c": "That would leave a valid but needlessly short window. No current duplicate requires removing the w."
+  }
+}

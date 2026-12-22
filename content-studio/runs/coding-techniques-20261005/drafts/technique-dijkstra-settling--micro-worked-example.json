@@ -1,0 +1,40 @@
+{
+  "id": "technique-dijkstra-settling--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-shortest-paths",
+    "princeton-pq"
+  ],
+  "objective": "Distinguish tentative relaxation from final settlement.",
+  "status": "draft",
+  "content": {
+    "title": "When can a tentative distance become final?",
+    "question": "What does settledDistances return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [5,[[0,1,7],[0,2,2],[2,1,1],[1,3,2],[2,3,9]],0]. Relaxing v→w asks whether the best known route to v plus that edge improves w. The smallest unsettled tentative vertex can be finalized: any alternative route must pass through a remaining frontier vertex whose tentative distance is no smaller, and nonnegative edges cannot reduce that cost. With negative weights this argument fails. The public exercise uses a scan to select each next vertex, not a heap. Settled vertices have final shortest distances. Every finite unsettled distance is the cost of some discovered path, and relaxation only lowers it.",
+    "answer": "Result: [0,3,2,5,-1]. Settled vertices have final shortest distances. Every finite unsettled distance is the cost of some discovered path, and relaxation only lowers it.",
+    "steps": [
+      {
+        "title": "Initialize a weighted case",
+        "body": "Teaching edges are 0→1 cost 7, 0→2 cost 2, 2→1 cost 1, 1→3 cost 2, 2→3 cost 9; vertex 4 is isolated. Start distances [0,∞,∞,∞,∞]."
+      },
+      {
+        "title": "Settle the source",
+        "body": "Select 0 at cost 0. Relax its outgoing edges to obtain [0,7,2,∞,∞]. The 7 at vertex 1 is a known route, not a final answer."
+      },
+      {
+        "title": "Improve before finalizing",
+        "body": "Select 2 at cost 2. Route 0→2→1 costs 3, so replace 7 with 3. Route to 3 through 2 costs 11. Distances are [0,3,2,11,∞]."
+      },
+      {
+        "title": "Finish the reachable frontier",
+        "body": "Select 1 at cost 3 and improve 3 to 5. Select 3 at cost 5. No finite unsettled vertex remains, so stop; scanning must not accidentally settle the unreachable vertex 4."
+      },
+      {
+        "title": "Resolve the representation",
+        "body": "Return [0,3,2,5,-1], translating only infinity to the contract's unreachable marker. V scans of V candidates give O(V²+E). An indexed binary min-heap changes selection to O(log V) operations, giving O((V+E) log V); that bound does not describe this code."
+      }
+    ]
+  }
+}

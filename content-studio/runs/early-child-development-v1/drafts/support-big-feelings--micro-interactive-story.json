@@ -1,0 +1,142 @@
+{
+  "id": "support-big-feelings--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "rcn-support-strong-feelings",
+    "rcn-regulation-develops"
+  ],
+  "objective": "Respond to a young child's big feelings with calm support and a safe boundary before trying to teach a new solution.",
+  "content": {
+    "title": "The tower falls",
+    "question": "A toddler’s tower falls. They cry and reach to throw a block. What can you do before explaining how to rebuild?",
+    "explanation": "Young children can need help managing strong feelings. In this fictional situation, keep people safe, stay nearby and use a few calm words: “That fell. You’re upset. I won’t let the block hit anyone.” Offer comfort in a way the child accepts. A longer conversation about rebuilding can wait until they are ready to engage. Acknowledging a feeling does not remove a safety boundary.",
+    "answer": "Offer calm support while keeping a safe boundary; save problem solving for when the child can engage. “You’re upset, and I won’t let the block hit anyone.” Comfort can be offered without forcing touch. The child may still be upset; there is no promised settling time."
+  },
+  "story": {
+    "version": 1,
+    "id": "ecd-fallen-tower-story",
+    "revision": 1,
+    "title": "The tower falls",
+    "entry": "setup",
+    "scenes": [
+      {
+        "id": "setup",
+        "kind": "explain",
+        "title": "A difficult moment",
+        "durationMs": 12000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Fictional scene: a toddler’s tower falls. They cry and reach to throw a block. Other people are close by. You can respond to the feeling and keep them safe.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "The tower fell",
+                "The child is upset",
+                "A block could hurt someone"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "decision"
+      },
+      {
+        "id": "decision",
+        "kind": "checkpoint",
+        "title": "Choose your next response",
+        "prompt": "Which response fits the child’s distress and the safety concern?",
+        "options": [
+          {
+            "id": "support",
+            "label": "Move loose blocks away, stay nearby and acknowledge the frustration",
+            "feedback": "This addresses both needs: preventing harm and offering support. Use brief calm words and offer comfort without forcing touch. The child may still need time and help.",
+            "correct": true,
+            "next": "ready"
+          },
+          {
+            "id": "explain",
+            "label": "Ask them to explain why the tower fell before offering comfort",
+            "feedback": "That asks an overwhelmed toddler to do the problem solving first. Keep people safe and offer support now; discussion can wait until they can participate.",
+            "correct": false,
+            "next": "repair"
+          },
+          {
+            "id": "allow",
+            "label": "Let them throw the block so the feeling is fully expressed",
+            "feedback": "Accepting a feeling does not mean allowing harm. Keep the safety boundary while recognising that the child is upset.",
+            "correct": false,
+            "next": "repair"
+          }
+        ]
+      },
+      {
+        "id": "repair",
+        "kind": "explain",
+        "title": "Feeling and action are different",
+        "durationMs": 12000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "You can say “That was frustrating” while moving loose blocks away. Offer nearby support. Requiring a perfect explanation or allowing harm does not help with this moment’s two needs.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "Acknowledge frustration",
+                "Prevent harm",
+                "Offer calm support"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "ready"
+      },
+      {
+        "id": "ready",
+        "kind": "explain",
+        "title": "A possible later moment",
+        "durationMs": 12000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "For this example, assume the child later asks to build again. Now you can offer a small choice. This later response is part of the fictional case, not a guaranteed effect. If they remain overwhelmed, continue support.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "Read the child’s current cues",
+                "Offer a choice when they can participate"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "answer"
+      },
+      {
+        "id": "answer",
+        "kind": "explain",
+        "title": "Support first; teaching follows readiness",
+        "durationMs": 12000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Offer calm support while keeping a safe boundary; save problem solving for when the child can engage. “You’re upset, and I won’t let the block hit anyone.” Comfort can be offered without forcing touch. The child may still be upset; there is no promised settling time.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "A feeling can be accepted",
+                "A safety limit can remain",
+                "No fixed time to calm"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model viewer · Brainbuilder</title>
+  <link rel="stylesheet" href="./viewer.css">
+  <script type="module" src="./viewer.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="pack">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 22 7.5v10L12 23 2 17.5v-10L12 2Zm0 21V13L2 7.5M12 13l10-5.5m-15-3L17 10"/>
+        </svg>
+        <span id="pack">Brainbuilder</span>
+      </div>
+      <h1 id="model">Model viewer</h1>
+      <p id="stats" aria-live="polite"></p>
+    </div>
+    <nav class="packs" aria-label="Model packs">
+      <a href="?pack=fort&amp;model=keep">Island</a>
+      <a href="?pack=jellies&amp;model=sprout">Characters</a>
+      <a href="?pack=spires&amp;model=twin">Towers</a>
+    </nav>
+    <fieldset disabled aria-label="View controls">
+      <button id="animation" aria-label="Animation" title="Animation" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM2 7v10m10-9v8l6-4Z"/></svg>
+        <span>Animation</span>
+      </button>
+      <button id="spin" aria-label="Spin" title="Spin" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v4m0 8v4M6 16C3 15 1.5 13.5 1.5 12c0-3 5-5 10.5-5s10.5 2 10.5 5c0 2.5-4 4.5-9.5 5m3-3-3 3 3 3"/></svg>
+        <span>Spin</span>
+      </button>
+      <button id="wire" aria-label="Wireframe" title="Wireframe" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 9l-4 12H6L2 9Zm0 0L6 21 22 9H2l16 12Z"/></svg>
+        <span>Wireframe</span>
+      </button>
+      <button id="reset" aria-label="Reset view" title="Reset view">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.2 8.2 0 1 1 1 7"/></svg>
+        <span>Reset view</span>
+      </button>
+    </fieldset>
+  </header>
+  <main>
+    <canvas tabindex="0" aria-label="3D model" aria-describedby="key-help"></canvas>
+    <p id="message" role="status">Loading models…</p>
+  </main>
+  <footer>
+    <p class="instructions">Drag to orbit <span>·</span> Scroll or pinch to zoom</p>
+    <p class="instructions" id="key-help">Arrow keys to orbit <span>·</span> + or − to zoom <span>·</span> Home to reset</p>
+    <nav aria-label="Models"></nav>
+  </footer>
+</body>
+</html>

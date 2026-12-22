@@ -1,0 +1,16 @@
+{
+  "id": "dp-reconstruct--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-reconstruction"
+  ],
+  "objective": "Recover one optimal LCS from a full length table.",
+  "status": "draft",
+  "content": {
+    "title": "How does a length table recover an actual subsequence?",
+    "question": "When is a scalar LCS length insufficient?",
+    "explanation": "A length-only rolling-row implementation retains the optimum value but discards earlier table entries. Returning an actual matching subsequence also requires recovering decisions. The direct backtracking method in this lesson retains the full prefix table and defines how equal alternatives are resolved. Other reconstruction algorithms can trade memory for additional computation; a plain two-row length calculation does not automatically supply their decisions.",
+    "answer": "For the direct backtracking procedure, retain the table or explicit decision records and follow an optimal predecessor path. Treat a returned subsequence and its length as separate output contracts; do not claim that a scalar optimum already reconstructs the chosen solution."
+  }
+}

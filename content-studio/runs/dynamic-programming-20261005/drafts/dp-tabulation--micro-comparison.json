@@ -1,0 +1,11 @@
+{
+  "id": "dp-tabulation--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Read dependencies as an evaluation order.",
+  "status": "skipped",
+  "reason": "The objective Read dependencies as an evaluation order. is resolved through its state transition and changed-case application. The existing pitfall (A zero-filled array contains placeholders until a cell is evaluated.) supplies the relevant boundary; a standalone alternatives card would repeat that boundary without adding a new decision for this objective."
+}

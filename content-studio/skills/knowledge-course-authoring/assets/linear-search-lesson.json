@@ -1,0 +1,86 @@
+{
+  "lessons": [
+    {
+      "id": "sample-linear-search-choice",
+      "subject": "Software engineering",
+      "title": "Search without sorting first",
+      "idea": "Linear search compares each element with the target in the list's existing order. It works on unsorted input without preprocessing and returns the first matching index, or -1 if no element matches.",
+      "example": "Find 6 in [9, 3, 6, 1]. Compare 9 with 6, then 3 with 6, then 6 with 6. The third comparison finds a match at zero-based index 2, so the scan stops without checking 1.",
+      "takeaway": "Linear search works directly on unsorted data with constant extra space; the trade-off is potentially checking every element.",
+      "games": [
+        {
+          "kind": "choice",
+          "prompt": "Find 4 in [8, 2, 4, 9] using linear search. What is the returned zero-based index, and how many comparisons are needed?",
+          "options": [
+            "Index 2 after three comparisons",
+            "Index 3 after three comparisons",
+            "Index 2 after four comparisons"
+          ],
+          "answer": 0,
+          "explanation": "Compare 8, then 2, then 4 with the target 4. The third comparison matches. The loop returns zero-based index 2 immediately, so 9 is never compared."
+        },
+        {
+          "kind": "match",
+          "prompt": "Connect each linear-search situation to what the algorithm does.",
+          "pairs": [
+            {
+              "term": "Unsorted input",
+              "meaning": "Compare values in their existing order without preprocessing"
+            },
+            {
+              "term": "First matching element",
+              "meaning": "Stop and return its index"
+            },
+            {
+              "term": "No matching element",
+              "meaning": "Return -1 after inspecting the whole list"
+            }
+          ],
+          "explanation": "Linear search does not rely on sorted order. It stops at the first equality check that succeeds; if none succeeds, it reaches the end and returns -1."
+        },
+        {
+          "kind": "order",
+          "prompt": "Put the actions in order when finding 6 in [9, 3, 6, 1].",
+          "items": [
+            "Compare 9 with 6: no match",
+            "Compare 3 with 6: no match",
+            "Compare 6 with 6: match",
+            "Return zero-based index 2 and stop"
+          ],
+          "explanation": "The scan begins at index 0 and advances one position after each mismatch. It finds the target at index 2 on its third comparison and returns before inspecting 1."
+        }
+      ],
+      "presentation": {
+        "explainer": {
+          "question": "You need to find 6 in the unsorted list [9, 3, 6, 1], without sorting or building an index first. How can you find it, and what is the trade-off?",
+          "explanation": "Use the list's existing order. Linear search compares each value with the target, stops at the first match, and returns that position. If every comparison fails, it returns -1. It needs no sorted-input assumption or preprocessing.",
+          "steps": [
+            {
+              "title": "Keep the existing order",
+              "body": "The list is [9, 3, 6, 1] and the target is 6. Start at zero-based index 0; sorting is not required."
+            },
+            {
+              "title": "Move past the mismatches",
+              "body": "Compare 9 with 6: no match. Advance to index 1 and compare 3 with 6: no match. Two comparisons have been made."
+            },
+            {
+              "title": "Stop at the first match",
+              "body": "At index 2, compare 6 with 6: found. Return index 2 after three comparisons. Do not inspect 1, because the loop has returned."
+            },
+            {
+              "title": "Understand the cost",
+              "body": "If no value matched, every element would need a comparison before returning -1. The algorithm uses constant extra space, but its worst case grows linearly with the number of elements."
+            }
+          ],
+          "answer": "Use linear search to search this existing unsorted list without preprocessing. It finds 6 at zero-based index 2 after three comparisons. It uses constant extra space, but can require n comparisons in the worst case. Binary search's elimination rule requires sorted input."
+        }
+      },
+      "course": {
+        "id": "search-without-preprocessing",
+        "title": "Searching existing data",
+        "summary": "Use an array's existing order to find a target and explain the search's setup and comparison costs.",
+        "position": 1
+      }
+    }
+  ]
+}

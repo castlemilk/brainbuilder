@@ -1,0 +1,34 @@
+{
+  "id": "technique-floyd-entry--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Distinguish node identity from repeated payload values.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Why is the collision not necessarily the cycle entrance?",
+    "question": "In 0→1→2→3→1, detection collides at node 3. After resetting one cursor to 0, where do one-link-at-a-time cursors first meet?",
+    "explanation": "One step gives the reset cursor 1 and the collision cursor 1. This is the first reachable cycle node.",
+    "answer": "Node 1.. One step gives the reset cursor 1 and the collision cursor 1. This is the first reachable cycle node."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "In 0→1→2→3→1, detection collides at node 3. After resetting one cursor to 0, where do one-link-at-a-time cursors first meet?",
+      "options": [
+        "Node 1.",
+        "Node 3.",
+        "Node 0."
+      ],
+      "answer": 0,
+      "explanation": "One step gives the reset cursor 1 and the collision cursor 1. This is the first reachable cycle node."
+    }
+  ],
+  "feedback": {
+    "a": "One step gives the reset cursor 1 and the collision cursor 1. This is the first reachable cycle node.",
+    "b": "That is the detection collision. Resetting changes the task from detecting a cycle to locating its entrance.",
+    "c": "Node 0 lies before the cycle and cannot be revisited from the collision inside it."
+  }
+}

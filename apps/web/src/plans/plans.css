@@ -1,0 +1,24 @@
+.study-plans-page .plan-strong {
+  color: var(--bb-ink);
+  font-weight: 600;
+}
+.plan-summary {
+  margin-bottom: var(--bb-space-xl);
+}
+.plan-summary p {
+  margin-top: var(--bb-space-sm);
+}
+@container records (min-width: 38rem) {
+  .plan-summary {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 0 var(--bb-space-xl);
+  }
+  .plan-summary :is(h2,p) { grid-column: 1; }
+  .record-page .plan-summary .bb-button {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin: 0;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "technique-dijkstra-settling--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-shortest-paths",
+    "princeton-pq"
+  ],
+  "objective": "Distinguish tentative relaxation from final settlement.",
+  "status": "skipped",
+  "reason": "The exact states for when can a tentative distance become final? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Settled vertices have final shortest distances. Every finite unsettled distance is the cost of some discovered path, and relaxation only lowers it.)."
+}

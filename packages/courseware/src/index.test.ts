@@ -36,6 +36,13 @@ describe("courseware framework", () => {
       "Graphs & Dynamic Programming",
       "Advanced Patterns Studio",
       "Coding Challenges",
+      "Sequences & Hashing: Problem-Solving Techniques",
+      "Stacks & Linked Structures: Problem-Solving Techniques",
+      "Trees & Heaps: Problem-Solving Techniques",
+      "Graphs: Problem-Solving Techniques",
+      "Search & Backtracking: Problem-Solving Techniques",
+      "Dynamic Programming: Problem-Solving Techniques",
+      "Greedy & Advanced Structures: Problem-Solving Techniques",
       "Capstone Interview Arcade"
     ]);
     expect(coverage.lessonCount).toBeGreaterThanOrEqual(44);

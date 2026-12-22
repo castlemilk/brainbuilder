@@ -1,0 +1,35 @@
+{
+  "id": "technique-capacity-dp--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Explain descending capacity updates for 0/1 items.",
+  "status": "draft",
+  "content": {
+    "title": "Why does loop direction decide whether an item can be reused?",
+    "question": "What does capacityAnswers return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[2],[3],4,[1,3,4],6]. For 0/1 knapsack, dp[c] is the best value using processed items with total weight at most c. The two choices are omit an item or take it once from the previous item row: max(old[c],old[c−weight]+value). Descending capacity preserves that old row in one array. Ascending capacity would read a state already improved by the same item, turning it into an unlimited item. Coin change instead permits reuse: minCoins[a] depends on smaller amount a−coin in the same growing table, with 0 coins for amount 0 and infinity for initially unreachable positive amounts. While processing a 0/1 item descending, lower capacities still describe earlier items. While processing exact coin amounts increasing, every smaller predecessor already has its optimal unlimited-coin answer.",
+    "answer": "Result: {\"knapsack\":3,\"coins\":2}. While processing a 0/1 item descending, lower capacities still describe earlier items. While processing exact coin amounts increasing, every smaller predecessor already has its optimal unlimited-coin answer.",
+    "steps": [
+      {
+        "title": "Trace at-most-once updates",
+        "body": "One teaching item weighs 2 and is worth 3, capacity 4. Start [0,0,0,0,0]. Descending c=4,3,2 sets entries to 3; each reads a still-zero lower entry. Final value is 3, because the one item cannot be reused."
+      },
+      {
+        "title": "Expose the direction bug",
+        "body": "Ascending c=2 first sets dp[2]=3. Then c=4 reads that new dp[2] and becomes 6, using the same item twice. Direction is part of the recurrence, not a stylistic loop preference."
+      },
+      {
+        "title": "Trace unlimited exact coins",
+        "body": "For coins [1,3,4] and amount 6, minCoins[0]=0. Increasing amounts produce [0,1,2,1,1,2,2]. At 6, the predecessor for coin 3 is amount 3 with cost 1, so two 3-coins beat greedy 4+1+1."
+      },
+      {
+        "title": "Resolve impossible amounts",
+        "body": "For coins [2] and amount 3, amount 1 is infinity and amount 3 stays infinity: return -1, not 0. The checked wrapper for the original teaching inputs returns {knapsack:3,coins:2}. Knapsack zeros mean taking nothing is allowed, whereas coin infinity means an exact total is impossible."
+      }
+    ]
+  }
+}

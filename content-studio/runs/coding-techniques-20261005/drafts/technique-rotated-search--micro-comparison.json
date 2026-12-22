@@ -1,0 +1,12 @@
+{
+  "id": "technique-rotated-search--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Identify a sorted half around the midpoint.",
+  "status": "skipped",
+  "reason": "The objective applies which half stays ordered after a rotation? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Do not apply a global lower-bound predicate across a rotation break.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-10-06T03:26:48Z",
+  "verifiedAt": "2026-10-06T03:36:08.338Z",
+  "application": "Brainbuilder",
+  "bundleIdentifier": "com.brainbuilder.app",
+  "version": "1.0",
+  "buildNumber": "3",
+  "distribution": "TestFlight",
+  "status": "available-to-existing-internal-testflight-groups",
+  "archive": {
+    "path": "apps/mobile/build/Brainbuilder-1.0-3.xcarchive",
+    "configuration": "Release",
+    "minimumIosVersion": "16.4",
+    "deviceFamilies": [1, 2],
+    "mainBundleBytes": 3300874,
+    "mainBundleSha256": "7e593bce08e0bd5f8c5fc7cd3bd8d376ee2c5015c35ddec6093b7e2b61138246",
+    "embeddedIntuitionTopicIds": ["dfs-bfs", "red-black", "knapsack", "heap", "trie", "union-find", "segment-tree", "fenwick", "monotonic-stack", "lru"],
+    "intuitionBoardsEmbedded": 30,
+    "privateGradingTestIdentifierHits": 0,
+    "contentInspectionScope": "Signed archive's embedded Hermes JavaScript bundle only: all 30 intuition puzzle identifiers present; no identifiers from the hidden private grading tests found.",
+    "publicHttpsEndpointEmbedded": true,
+    "usesNonExemptEncryption": false
+  },
+  "ipa": {
+    "path": "apps/mobile/build/ios-export-3/Brainbuilder.ipa",
+    "bytes": 20442336,
+    "sha256": "42b06111aa50b08c680ed3a0790be1dc8a23ab60d8285952fe8f8f077d58efe4",
+    "embeddedBundleMatchesVerifiedArchive": true,
+    "credentialFilesAbsent": true,
+    "codeSignatureDeepStrictVerification": "passed",
+    "codeSignatureDeepStrictToolExitCode": 0
+  },
+  "signing": {
+    "existingValidAppStoreProfileReused": true,
+    "profileExpiresAt": "2027-08-27T11:53:48",
+    "distributionCertificateVerified": true
+  },
+  "nativeAudit": {
+    "podfileAndInstalledManifestMatch": true,
+    "expoVersion": "57.0.1",
+    "reactNativeVersion": "0.86.0",
+    "expoFileSystemVersion": "57.0.0",
+    "fileSystemModernAndLegacyModulesRegistered": true,
+    "fileSystemPrivacyResourceBundled": true,
+    "releaseArchiveBundlesOfflineJavascript": true,
+    "publicHttpsCodingRunnerDefault": "https://brainbuilder.apps.deephost.benebsworth.com",
+    "publicHttpsVideoDefault": "https://brainbuilder.apps.deephost.benebsworth.com",
+    "appIcon": {"width": 1024, "height": 1024, "hasAlpha": false},
+    "sourceVersionMatchesNativeVersion": true,
+    "dependencyNotes": [
+      "Expo's recommended expo-status-bar version is ~57.0.0; installed 3.0.9 is a JavaScript wrapper around React Native StatusBar, with no missing native pod.",
+      "Expo recommends react-native-safe-area-context ~5.7.0; installed JavaScript and native pods both use 5.8.0.",
+      "Installed React and react-test-renderer both use 19.2.7; React Native's ^19.2.3 peer dependency permits this version."
+    ]
+  },
+  "priorSourceValidation": {
+    "repositoryTestsPassed": 561,
+    "nativeTestsPassed": 95,
+    "nativeTypecheck": "passed",
+    "offlineIosExport": "passed",
+    "offlineAndroidExport": "passed",
+    "physicalHardwareVerified": false
+  },
+  "apple": {
+    "appId": "6806099768",
+    "buildId": "888a693e-3c57-4a79-9fe6-234209336bf7",
+    "packageValidation": "passed",
+    "packageValidationToolExitCode": 0,
+    "packageValidationMessage": "No errors validating archive at 'build/ios-export-3/Brainbuilder.ipa'.",
+    "packageValidationProof": "apps/mobile/build/testflight-3-validation.json",
+    "upload": "accepted",
+    "uploadBytes": 20442336,
+    "uploadAcceptedAt": "2026-10-06T03:30:15Z",
+    "uploadToolExitCode": 0,
+    "uploadMessage": "No errors uploading archive at 'build/ios-export-3/Brainbuilder.ipa'.",
+    "apiUploadedAt": "2026-10-06T03:31:12Z",
+    "deliveryUuid": "888a693e-3c57-4a79-9fe6-234209336bf7",
+    "processing": "VALID",
+    "internalBuildState": "IN_BETA_TESTING",
+    "externalBuildState": "READY_FOR_BETA_SUBMISSION",
+    "autoNotifyEnabled": true,
+    "testflightGroupAccess": "verified-by-independent-readback",
+    "groups": [
+      {"name": "Team (all builds)", "isInternalGroup": true, "hasAccessToAllBuilds": true, "buildMembershipVerified": true, "readbackTruncated": false},
+      {"name": "Brainbuilder Internal Testers", "isInternalGroup": true, "hasAccessToAllBuilds": false, "buildMembershipVerified": true, "readbackTruncated": false}
+    ],
+    "testNotes": {
+      "locale": "en-AU",
+      "savedField": "whatsNew",
+      "verifiedByReadback": true,
+      "text": "Try the new everyday explainers and 30 progressive game boards for DFS/BFS, red-black trees, knapsack, heaps, tries, union-find, segment trees, Fenwick trees, monotonic stacks and LRU caches. Check wrong-answer explanations, hints, solutions, replay and saved progress after reopening the app. Explore the dynamic programming workshops and the JavaScript/Python coding runner, then open a video walkthrough and its audio transcript."
+    },
+    "expiresAt": "2027-01-04T03:31:12Z",
+    "expired": false,
+    "testflightUrl": "https://appstoreconnect.apple.com/apps/6806099768/testflight/ios",
+    "externalDistributionSubmitted": false,
+    "publicTestflightLinkCreated": false,
+    "newTestersAdded": false
+  },
+  "evidence": {
+    "scope": "Safe archive and IPA proof files, read-only native configuration audit, successful Apple validation/upload, and independent App Store Connect readback at verifiedAt. Version 1.0 build 3 is VALID and IN_BETA_TESTING with complete membership readbacks for both existing internal groups. No physical-device verification, external beta submission, public TestFlight link or new tester invitation is claimed."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dp-complexity--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-costs"
+  ],
+  "objective": "Derive work from state count and candidates per state.",
+  "status": "draft",
+  "content": {
+    "title": "Why is O(nW) not always polynomial in input length?",
+    "question": "Is numeric capacity the same size measure as its binary encoding?",
+    "explanation": "With n items and numeric capacity W, a usual capacity DP performs O(nW) work. The integer W itself needs only O(log(W+1)) bits to encode. A capacity increase can therefore multiply the indexed state space much faster than it increases the written input length. This explains why the same algorithm is called pseudo-polynomial rather than unconditionally polynomial in binary input size.",
+    "answer": "Count work in numeric W explicitly and distinguish it from encoding length. O(nW) can be useful for bounded capacities, but the word 'polynomial' requires stating the size measure; the lesson's constructed state counts are calculations, not benchmarks."
+  }
+}

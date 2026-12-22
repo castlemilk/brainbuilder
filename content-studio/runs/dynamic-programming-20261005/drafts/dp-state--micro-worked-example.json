@@ -1,0 +1,34 @@
+{
+  "id": "dp-state--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define a reusable subproblem with an index and an output meaning.",
+  "status": "draft",
+  "content": {
+    "title": "What does one cell actually mean?",
+    "question": "What does stairWays return for the constructed teaching input, and why?",
+    "explanation": "Input: [4]. ways[i] is the number of ordered routes from stair 0 to exactly stair i, using only 1-step and 2-step moves. ways[i] = ways[i-1] + ways[i-2] for i >= 2. The two terms classify routes by their final move, so no route belongs to both groups. ways[0] = 1: the empty route reaches the start. ways[1] = 1. Treat negative positions as contributing zero, not as additional routes.",
+    "steps": [
+      {
+        "title": "Give the start a meaning",
+        "body": "At stair 0 there is one empty route, and stair 1 has the single route [1]. These are meanings, not arbitrary seeds."
+      },
+      {
+        "title": "Partition by the final move",
+        "body": "Stair 2 receives one route from 1 and one from 0: [1,1] and [2]. Its count is 1 + 1 = 2."
+      },
+      {
+        "title": "Reuse solved counts",
+        "body": "The two routes to 2 gain a final 1; the one route to 1 gains a final 2. Three routes reach 3."
+      },
+      {
+        "title": "Resolve the original question",
+        "body": "ways[4] = 3 + 2 = 5. Returning the last cell answers the exact target, while earlier cells remain reusable subproblems."
+      }
+    ],
+    "answer": "Verified result: 5. After filling i, each ways[k] for 0 <= k <= i counts exactly all legal ordered routes to k."
+  }
+}

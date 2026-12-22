@@ -1,0 +1,12 @@
+{
+  "id": "technique-tree-visit-order--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Trace preorder, inorder, and postorder through the same tree.",
+  "status": "skipped",
+  "reason": "The exact states for where should the root be recorded in a traversal? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Each subtree contributes its full requested traversal in the correct child order; each non-null node is recorded once into each result array at its specified event.)."
+}

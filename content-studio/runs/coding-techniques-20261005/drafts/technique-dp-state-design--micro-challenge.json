@@ -1,0 +1,35 @@
+{
+  "id": "technique-dp-state-design--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 2,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Give a precise meaning to each table entry.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: What must a subproblem remember?",
+    "question": "minToll[i] is the minimum paid toll to reach checkpoint i from checkpoint 0. Tolls are charged only when moving. What is minToll[0]?",
+    "explanation": "The state measures paid cost. At the starting checkpoint no toll has been paid, so the minimum is zero.",
+    "answer": "0, because reaching the starting checkpoint requires no move. The state measures paid cost. At the starting checkpoint no toll has been paid, so the minimum is zero."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "minToll[i] is the minimum paid toll to reach checkpoint i from checkpoint 0. Tolls are charged only when moving. What is minToll[0]?",
+      "options": [
+        "0, because reaching the starting checkpoint requires no move",
+        "1, because there is one empty route",
+        "Infinity, because no move has been made yet"
+      ],
+      "answer": 0,
+      "explanation": "The state measures paid cost. At the starting checkpoint no toll has been paid, so the minimum is zero."
+    }
+  ],
+  "feedback": {
+    "zero": "The state measures paid cost. At the starting checkpoint no toll has been paid, so the minimum is zero.",
+    "one": "One empty route is a counting fact. This table stores minimum paid cost, so its base value is zero rather than one.",
+    "infinity": "The start is already reachable with zero cost. Infinity represents an unreachable destination, not the initial checkpoint."
+  }
+}

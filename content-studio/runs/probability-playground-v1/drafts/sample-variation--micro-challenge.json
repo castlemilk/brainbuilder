@@ -1,0 +1,39 @@
+{
+  "id": "sample-variation--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-long-run", "openstax-sample-proportion", "psu-sampling-distributions", "authoring-checks"],
+  "objective": "Distinguish a model probability from an observed sample proportion and explain why a finite sample need not match the model exactly.",
+  "content": {
+    "title": "Name the two fractions",
+    "question": "A six-counter model has 3 blue (p=0.5). One ten-draw replacement record has 4 blue (p-hat=0.4). Interpret the pair.",
+    "explanation": "The learner must preserve the distinction between a model and a sample statistic. The choice labels the pair, the match ties each term to its role, and the order task traces a valid interpretation from model to sample to cautious long-run statement.",
+    "answer": "p=0.5 is the model probability; p-hat=0.4 is the observed proportion in this finite sample. The difference is ordinary sample variation. Larger repeated samples tend to stabilise around p, but no individual sample is guaranteed to match or be closer."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Which interpretation is correct for p=0.5 and p-hat=0.4?",
+      "options": ["0.5 is the bag model; 0.4 is one sample's observed proportion", "0.4 is the model; 0.5 is the ten-draw proportion", "The ten draws changed the model to 0.4"],
+      "answer": 0,
+      "explanation": "The model comes from 3 blue among 6 possible counters. The ten-draw record contains 4 blue, so its observed proportion is 4/10. A finite sample does not rewrite the model."
+    },
+    {
+      "kind": "match",
+      "prompt": "Connect each term to the quantity it describes.",
+      "pairs": [
+        {"term": "Model probability p", "meaning": "3/6=0.5 from the bag before a draw"},
+        {"term": "Observed sample proportion p-hat", "meaning": "4/10=0.4 from one ten-draw record"},
+        {"term": "Larger repeated samples", "meaning": "Tend to show less spread around p, without a guarantee"}
+      ],
+      "explanation": "The model is fixed by the possible counters, the observed proportion is calculated from recorded outcomes, and the long-run statement describes a tendency across repeated samples."
+    },
+    {
+      "kind": "order",
+      "prompt": "Order the steps for comparing the bag model with one ten-draw record.",
+      "items": ["Record the ten replacement outcomes", "Count the 4 blue results in that record", "Divide 4 by 10 to get the sample proportion 0.4", "Compare 0.4 with the supplied model p=0.5", "State that finite samples can differ and larger repeats tend to stabilise"],
+      "explanation": "The recorded outcomes must exist before their blue count can be tallied, and the proportion follows that count. The supplied model is used only after the observed proportion is calculated; the final interpretation keeps the finite-sample limit visible."
+    }
+  ]
+}

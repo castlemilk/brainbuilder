@@ -1,0 +1,35 @@
+{
+  "id": "technique-lower-bound--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Maintain a lower-bound invariant over [lo,hi).",
+  "status": "draft",
+  "content": {
+    "title": "Apply: How do you find the first match, including duplicates?",
+    "question": "For sorted [1,3,3,8] and target 4, lower bound returns index 3. What should a matching-index function return?",
+    "explanation": "Lower bound gives an insertion boundary. A match requires both an in-range index and equality to 4.",
+    "answer": "-1; index 3 contains 8, not 4. Lower bound gives an insertion boundary. A match requires both an in-range index and equality to 4."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "For sorted [1,3,3,8] and target 4, lower bound returns index 3. What should a matching-index function return?",
+      "options": [
+        "-1; index 3 contains 8, not 4",
+        "3; lower bound always means equality",
+        "2; choose the last smaller value"
+      ],
+      "answer": 0,
+      "explanation": "Lower bound gives an insertion boundary. A match requires both an in-range index and equality to 4."
+    }
+  ],
+  "feedback": {
+    "absent": "Lower bound gives an insertion boundary. A match requires both an in-range index and equality to 4.",
+    "three": "The first value at least 4 is 8. The boundary exists even when the target does not.",
+    "two": "That is a predecessor index, not a match. No value equals 4."
+  }
+}

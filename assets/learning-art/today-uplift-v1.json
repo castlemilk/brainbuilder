@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "created": "2026-11-12",
+  "id": "selection-window-v1",
+  "role": "decorative brand illustration; never a teaching diagram",
+  "generationMode": "built-in image_gen",
+  "promptFile": "assets/learning-art/source/selection-window-v1.json",
+  "sourceReference": "Brainbuilder design-system system board, plus approved compact-session imagegen composition",
+  "files": [
+    {
+      "path": "assets/learning-art/source/selection-window-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1292726,
+      "sha256": "e01b6c5ec93f6b65356f65e7747cfb95c29d3899f7ccd31606d625abb0e5694c",
+      "alpha": true,
+      "export": "original built-in generation; exact prompt embedded"
+    },
+    {
+      "path": "apps/mobile/assets/learning-art/selection-window-v1.png",
+      "width": 960,
+      "height": 640,
+      "bytes": 294987,
+      "sha256": "a0b951499f43f9f9b24289644e0631cd597505362a9914309bf4329244a8e691",
+      "alpha": true,
+      "parent": "assets/learning-art/source/selection-window-v1.png",
+      "export": "sips proportional resize, maximum edge 960; original alpha preserved; exact prompt embedded after resize"
+    },
+    {
+      "path": "apps/web/public/images/art/selection-window-v1.png",
+      "width": 960,
+      "height": 640,
+      "bytes": 294987,
+      "sha256": "a0b951499f43f9f9b24289644e0631cd597505362a9914309bf4329244a8e691",
+      "alpha": true,
+      "parent": "assets/learning-art/source/selection-window-v1.png",
+      "export": "sips proportional resize, maximum edge 960; original alpha preserved; exact prompt embedded after resize"
+    }
+  ]
+}

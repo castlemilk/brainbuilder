@@ -1,0 +1,49 @@
+{
+  "id": "technique-red-black-insertion--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "princeton-balanced",
+    "princeton-red-black-code",
+    "princeton-hash",
+    "princeton-pq"
+  ],
+  "objective": "Interpret a red link as the two-key node of a 2–3 search tree.",
+  "status": "draft",
+  "content": {
+    "title": "How do red links keep an ordered tree short?",
+    "question": "What does redBlackSummary return for the constructed input [[30,20,10,25,27,20],25]?",
+    "explanation": "An ordinary BST can become a chain when sorted keys arrive. In this LLRB variant, one left red link joins two keys into a conceptual 2–3-tree node. Contracting red links leaves a tree whose root-to-null paths have the same black height. Red links cannot be consecutive, so an actual path has at most about twice as many links as the contracted path. This gives logarithmic height and logarithmic worst-case search and insertion. A node’s red field describes its incoming link, not a separate ordering rule. Null links are black and the public root is black. The left-leaning restriction belongs to this variant; general red-black trees may allow right red links. After each complete insertion: all left-subtree keys are smaller and all right-subtree keys larger; the root and null links are black; no right link is red; no red node has a red child; every root-to-null path has equal black height. Temporary violations during the recursive return are repaired before the operation finishes. Rotations preserve inorder order and transfer the old subtree root’s color to the promoted node.",
+    "steps": [
+      {
+        "title": "Read the notation and insert 30",
+        "body": "Write 30B for a node with a black incoming link and 20R for a red one; omitted children are black null links. Start empty, insert 30 as red, then blacken the public root: 30B. A new red link adds a key without initially adding a black level."
+      },
+      {
+        "title": "Attach 20 as a left red link",
+        "body": "Insert 20 left of 30. The finished tree is 30B(left 20R). No repair is needed: this encodes one 2–3-tree node containing [20,30]. Search still compares one key at a time using the ordinary BST rule."
+      },
+      {
+        "title": "Insert 10, rotate right and split",
+        "body": "Inserting 10 produces 30B →left 20R →left 10R, two consecutive red links. Rotate right at 30: the local root becomes 20B with children 10R and 30R. Flip these three colors to 20R with 10B and 30B, then blacken the public root. Finished tree: 20B(left 10B, right 30B). The temporary three-key node split raises the black level uniformly."
+      },
+      {
+        "title": "Insert 25 without inventing a split",
+        "body": "25 belongs left of 30, giving 20B(left 10B, right 30B(left 25R)). Each root-to-null path still crosses two real black nodes. Do not recolor merely because a red link exists: this left red link is a valid two-key encoding."
+      },
+      {
+        "title": "Insert 27 and repair the local return",
+        "body": "27 first attaches right of 25. On returning through 25, rotate left: 27R(left 25R). On returning through 30, the consecutive left reds trigger a right rotation: 27B(left 25R, right 30R). Flip colors: 27R(left 25B, right 30B). Apply these checks in left-rotate, right-rotate, color-flip order at each return."
+      },
+      {
+        "title": "Repair the parent and inspect the result",
+        "body": "At 20, the right child 27 is red and the left child 10 is black, so rotate left at 20. Final tree: 27B(left 20R(left 10B, right 25B), right 30B). Inorder is [10,20,25,27,30]. Counting the terminal null as one black entry, every root-to-null path has black height 3; the longest path contains three real nodes."
+      },
+      {
+        "title": "Check duplicates and choose the operation",
+        "body": "Inserting 20 again keeps the same five distinct keys: this implementation is a set, so duplicates add no node. Membership for 25 follows 27→20→25 and succeeds. Rotations do not change which keys exist. Ordered traversal visits every key, so it costs O(n), even though one membership query costs O(log(n+1)). The code includes a whole-tree validator for learning; running that validator after every production update would itself cost O(n) per update."
+      }
+    ],
+    "answer": "Checked result: {\"ordered\":[10,20,25,27,30],\"contains\":true,\"root\":27,\"valid\":true,\"blackHeight\":3,\"height\":3}. After each complete insertion: all left-subtree keys are smaller and all right-subtree keys larger; the root and null links are black; no right link is red; no red node has a red child; every root-to-null path has equal black height. Temporary violations during the recursive return are repaired before the operation finishes. Rotations preserve inorder order and transfer the old subtree root’s color to the promoted node."
+  }
+}

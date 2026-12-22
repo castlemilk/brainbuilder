@@ -1,0 +1,17 @@
+{
+  "id": "technique-bst-rotations--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-bst"
+  ],
+  "objective": "Perform one left rotation without dropping the pivot’s left subtree.",
+  "status": "draft",
+  "content": {
+    "title": "Where does the pivot’s middle subtree go in a left rotation?",
+    "question": "Where does the pivot’s middle subtree go in a left rotation?",
+    "explanation": "Let old root be x and its right child y. Before rotation, x.left contains A with values<x, y.left contains B with x<values<y, and y.right contains C with values>y. Promote y, place x as y.left, and place B as x.right. The same inequalities now hold for both new nodes, so inorder remains A,x,B,y,C. Losing B or attaching it to x.left would respectively discard values or violate ordering. If x or its right child is null, there is no pivot to lift and the existing structure is returned. The pattern constructs two new nodes while reusing unchanged subtrees.",
+    "answer": "Lift the right child and reconnect its left subtree so inorder order and all values remain unchanged. The inorder sequence and every value occurrence remain unchanged. The middle subtree B remains between old root x and pivot y in the ordered sequence."
+  }
+}

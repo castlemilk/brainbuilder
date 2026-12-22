@@ -1,0 +1,12 @@
+{
+  "id": "technique-augmented-stack--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Maintain one minimum summary per stack entry.",
+  "status": "skipped",
+  "reason": "The objective applies how can a popped minimum restore the previous minimum? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (An entry’s summary is the minimum of the full prefix, not just the neighboring two values.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

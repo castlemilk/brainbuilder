@@ -1,0 +1,11 @@
+{
+  "id": "technique-segment-tree--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "cmu-range-queries"
+  ],
+  "objective": "State what every internal node summarizes and rebuild its ancestors after either an increase or a decrease.",
+  "status": "skipped",
+  "reason": "The technique-segment-tree mechanism is already exposed as exact manually stepped states, a topology diagram, aligned comparisons and three changed-case checks with remediation. A second branching narrative would repeat these same consequences rather than reveal a distinct decision; the portable CourseLesson host retains the full explanation and requires every graded check for completion."
+}

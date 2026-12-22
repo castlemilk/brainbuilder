@@ -1,0 +1,17 @@
+{
+  "id": "red-black--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "objective": "Locate the node where each left-leaning insertion repair applies and explain how the repair preserves search-tree order.",
+  "sourceIds": [
+    "princeton-balanced",
+    "princeton-red-black-code"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Red-black trees: keep an ordered bookshelf short",
+    "question": "How does red-black trees: keep an ordered bookshelf short turn a familiar idea into a useful algorithm?",
+    "explanation": "Imagine a branching bookshelf: smaller labels go left and larger labels go right. If every new book lands at the end of one long branch, finding a book takes too many steps. A red link is like a clip joining two neighboring labels into one shelf unit. Turning a small branch and splitting an overfull unit keeps the whole shelf from becoming a tall chain.\nThis game uses the left-leaning red-black insertion variant. A red incoming link joins two keys in a conceptual 2–3-tree node. Left rotations repair a right red link, right rotations repair two consecutive left reds, and a color flip splits a node with two red children. Rotations preserve sorted inorder order; completed insertions have equal black height, no consecutive reds and a black root.",
+    "answer": "Repair a local shape without changing the sorted keys, then finish the color checks before calling the whole insertion balanced. Colors encode structural rules, not decoration or key priority. These boards are temporary insertion states; a repair can be followed by another repair. General red-black variants need not lean left, and deletion requires additional rules. Unshown children are black null links."
+  }
+}

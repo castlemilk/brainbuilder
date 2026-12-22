@@ -1,0 +1,28 @@
+{
+  "id": "independent-draws--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-replacement", "authoring-checks"],
+  "objective": "Explain why replacing and remixing a drawn counter leaves the next-draw probability unchanged, even after a streak.",
+  "content": {
+    "title": "Return it or keep it out?",
+    "question": "A blue counter was just drawn from a 3-blue, 3-non-blue bag. How does the next blue chance differ with and without replacement?",
+    "explanation": "With replacement, the drawn counter returns, so the next draw again sees 3 blue among 6: 3/6=1/2. Without replacement, if the drawn counter was known blue, only 2 blue among 5 remain: 2/5. The key criterion is whether the previous action changed the next draw's sample space. A streak alone does not change a returned bag; removing counters does.",
+    "answer": "With replacement: 3/6=1/2, unchanged even after a streak. Without replacement after a known blue: 2/5, because one favourable counter and one total counter are gone. Replacement preserves independence; removal creates dependence."
+  },
+  "slides": [
+    {
+      "title": "Same starting bag",
+      "body": "Start with three blue and three non-blue counters. Before the first draw, P(blue)=3/6=1/2. Compare what the learner does with the drawn counter."
+    },
+    {
+      "title": "Return and remix",
+      "body": "The counter goes back into the bag. Six counters are available again, including all three blue counters, so the next P(blue)=3/6=1/2. A blue streak records outcomes but does not alter the bag."
+    },
+    {
+      "title": "Set aside",
+      "body": "If the known blue counter stays out, five counters remain and only two are blue: P(blue next)=2/5. The choice changes the sample space, so the next chance depends on the first draw."
+    }
+  ]
+}

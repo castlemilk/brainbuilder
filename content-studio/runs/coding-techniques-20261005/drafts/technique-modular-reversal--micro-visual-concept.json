@@ -1,0 +1,11 @@
+{
+  "id": "technique-modular-reversal--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Normalize a rotation count before moving values.",
+  "status": "skipped",
+  "reason": "The exact states for why do three reversals rotate a sequence? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (During one reversal, items outside the active [left,right] interval are already in their final reversed positions. After all three reversals, the last k original items precede the first n-k original items in their original relative order.)."
+}

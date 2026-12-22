@@ -1,15 +1,46 @@
+import { Image } from "react-native";
+import { CourseCheck } from "./design/CourseCheck";
+import { LessonPosition } from "./design/reference-components";
+import type { StudyPlanLocation, ReviewQueueLocation } from "@brainbuilder/learning-model";
+import { NativeBrowse } from "./browse/NativeBrowse";
+import { emptyBrowseState, type BrowseItem } from "@brainbuilder/learning-model";
+import { NativeRecoveryBoundary } from "./states/NativeRecoveryBoundary";
+import { NativeScreenState } from "./states/NativeScreenState";
+import { screenStates } from "@brainbuilder/learning-model";
+import { NativeHelp } from "./help/NativeHelp";
+import { NativeNotifications } from "./notifications/NativeNotifications";
+import { NativeSettings } from "./settings/NativeSettings";
+import { PreferencesProvider, useReducedMotion } from "./settings/Preferences";
+import { NativeProfile } from "./profile/NativeProfile";
+import { loadNativeProfile, saveNativeProfile } from "./profile/storage";
+import type { LearnerProfile as LearnerSession } from "@brainbuilder/learning-model";
+import { loadNativeLearning, saveNativeLearning } from "./adaptive/storage";
+import { NativeLearningRecords } from "./records/NativeLearningRecords";
+import { useLearningAppearance, learningLight, learningDark } from "./design/learning-theme";
+import { makeCourseStyles } from "./design/course-styles";
+import { ConceptArtwork } from "./components/ConceptArtwork";
+import { NativeToday } from "./today/NativeToday";
+import { todaySession } from "@brainbuilder/learning-model";
+import { LearningArtwork } from "./components/LearningArtwork";
+import { artworkForSubject, codingProblems, codingProblemForLab, type QuickGameId, type WorldId } from "@brainbuilder/learning-model";
+import { NativeQuickGame } from "./games/NativeQuickGame";
+import { NativeFort } from "./games/NativeFort";
+import { NativeExplorationWorld } from "./worlds";
 import { Ionicons } from "@expo/vector-icons";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
-import { AccessibilityInfo, Animated, Pressable, ScrollView, StyleSheet, Text as RNText, TextInput, View, useColorScheme, useWindowDimensions } from "react-native";
+import { AccessibilityInfo, Animated, Linking, Platform, Pressable, ScrollView, StyleSheet, Text as RNText, TextInput, View, useColorScheme, useWindowDimensions } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { buildLearningHome, quizForBite, scoreQuizAnswer, type LearningHome, type Quiz, type QuizResult } from "@brainbuilder/learning-model";
+import { buildBinarySearchTrace, buildLearningHome, quizForBite, scoreQuizAnswer, type LearningHome, type Quiz, type QuizResult } from "@brainbuilder/learning-model";
 import {
   buildAlgorithmsDataStructuresCourse,
   computeCourseCoverage,
   findLesson,
   getLessonLearningGuide,
+  getTechniqueLesson,
   scoreCourseCheck,
+  techniqueLessons,
+  techniqueProblemIds,
   type Course,
   type CourseBlock,
   type CourseCheckResult,
@@ -20,8 +51,15 @@ import {
   type SimulationBlock
 } from "@brainbuilder/courseware";
 
+import { NativeDiscovery, type NativeDiscoveryLocation } from "./discovery/NativeDiscovery";
+import { NativeMicroLearning } from "./adaptive/NativeMicroLearning";
+import { NativeCodingLaunch, NativeCodingPractice } from "./practice/NativeCodingPractice";
+import { NativePlayHub, NativeLabPicker } from "./practice/NativePlayHub";
+import { NativeDynamicProgrammingCourse, NativeDynamicProgrammingLaunch } from "./dp/NativeDynamicProgrammingCourse";
+import { NativeLessonIntuition } from "./intuition/NativeIntuitionWorkshop";
+
 const lightColors = {
-  paper: "#f3eadc",
+  paper: "#F6F1E7",
   paperDeep: "#e8dccb",
   ink: "#29221d",
   muted: "#76695f",
@@ -43,7 +81,7 @@ const lightColors = {
 type ThemeColors = typeof lightColors;
 
 const darkColors: ThemeColors = {
-  paper: "#1b1714",
+  paper: "#151C19",
   paperDeep: "#2a211b",
   ink: "#f7ecdf",
   muted: "#cbb9aa",
@@ -66,32 +104,9 @@ let colors: ThemeColors = lightColors;
 let styles: ReturnType<typeof createStyles>;
 
 type ApiState = "local" | "loading" | "synced" | "offline";
-type TabLabel = "Home" | "Browse" | "Play" | "Progress";
+type TabLabel = "Home" | "For you" | "Learn" | "Browse" | "Play" | "Progress";
+type PlayDestination = { game: QuickGameId } | { world: WorldId };
 type CourseRoute = "catalog" | "overview" | "lesson" | "deepDive";
-const learnerObjectives = [
-  {
-    id: "algorithms",
-    label: "Algorithms and Data Structures",
-    description: "Visualize algorithms, data structures, and complexity through short practice loops."
-  },
-  {
-    id: "interview",
-    label: "Interview prep",
-    description: "Practice explaining invariants, tradeoffs, and edge cases under pressure."
-  },
-  {
-    id: "daily-habit",
-    label: "Daily micro habit",
-    description: "Keep a commute-ready learning streak with audio, checks, and tactile games."
-  }
-] as const;
-
-type LearnerObjectiveId = (typeof learnerObjectives)[number]["id"];
-type LearnerSession = {
-  name: string;
-  email: string;
-  objectiveIds: LearnerObjectiveId[];
-};
 type CourseEnrollment = {
   status: "active" | "complete";
   completedLessons: Record<string, true>;
@@ -100,15 +115,18 @@ type CourseEnrollment = {
 const learningHomePath = "/brainbuilder.learning.v1.LearningService/GetLearningHome";
 
 function Text({ allowFontScaling = true, ...props }: ComponentProps<typeof RNText>) {
-  return <RNText allowFontScaling={allowFontScaling} {...props} />;
+  const { fontScale } = useWindowDimensions();
+  // Refresh native text measurements after Dynamic Type changes without resetting lesson state.
+  return <RNText key={fontScale} allowFontScaling={allowFontScaling} {...props} />;
 }
 
-function MobileApp() {
+function MobileAppContent() {
   const apiUrl = process.env.EXPO_PUBLIC_API_URL;
   const { width, fontScale } = useWindowDimensions();
+  const largeText = fontScale >= 1.3;
   const colorScheme = useColorScheme();
   colors = colorScheme === "dark" ? darkColors : lightColors;
-  styles = getStyles(colors, fontScale);
+  const { displayFont } = useLearningAppearance();
   const initialMetrics = process.env.NODE_ENV === "test"
     ? {
         frame: { x: 0, y: 0, width: 390, height: 844 },
@@ -117,18 +135,52 @@ function MobileApp() {
     : undefined;
   const [home, setHome] = useState(() => buildLearningHome("alex"));
   const [quizResults, setQuizResults] = useState<Record<string, QuizResult>>({});
+  const [discoveryLocation, setDiscoveryLocation] = useState<NativeDiscoveryLocation>({ mode: "for-you" });
+  const [lessonFromFeed, setLessonFromFeed] = useState(false);
+  const [plannedSession,setPlannedSession]=useState<{ids:string[];location:StudyPlanLocation;reviewLocation?:ReviewQueueLocation}>();
+  const [discoverLessonId, setDiscoverLessonId] = useState<string>();
+  const [learningView, setLearningView] = useState<"learn" | "games" | "material">("learn");
   const [selectedTab, setSelectedTab] = useState<TabLabel>("Home");
+  const [codingPracticeOpen, setCodingPracticeOpen] = useState(false);
+  const [codingProblemId, setCodingProblemId] = useState<string>();
+  const [codingReturnToDP, setCodingReturnToDP] = useState(false);
+  const [dynamicProgrammingOpen, setDynamicProgrammingOpen] = useState(false);
+  const [dynamicProgrammingLessonId, setDynamicProgrammingLessonId] = useState<string>();
   const [apiState, setApiState] = useState<ApiState>(() => (apiUrl ? "loading" : "local"));
   const [liked, setLiked] = useState(false);
   const [savedBites, setSavedBites] = useState<Record<string, boolean>>({});
   const [selectedFeedBiteId, setSelectedFeedBiteId] = useState("binary-search-bite");
   const [selectedPlaygroundId, setSelectedPlaygroundId] = useState("bubble-sort-lab");
+  const [playDestination, setPlayDestination] = useState<PlayDestination>();
   const course = useMemo(() => buildAlgorithmsDataStructuresCourse(), []);
   const courseLessons = useMemo(() => course.units.flatMap((unit) => unit.lessons), [course]);
   const [session, setSession] = useState<LearnerSession | null>(null);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [settingsView, setSettingsView] = useState<"settings" | "preferences" | "notifications" | "reminders" | "help" | null>(null);
+  function openSettings(view: "settings" | "preferences" | "notifications" | "reminders" | "help" = "settings") { setSettingsView(view); setProfileOpen(false); requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false })); }
+  const [profileReady, setProfileReady] = useState(false);
+  const profileVisible = useRef(false);
+  profileVisible.current = profileOpen && selectedTab === "Home";
+  const [profileNotice, setProfileNotice] = useState("");
+  useEffect(() => { let active = true; void loadNativeProfile().then(({ profile, notice }) => { if (active) { setSession(profile); setProfileNotice(notice); setProfileReady(true); } }); return () => { active = false; }; }, []);
   const [courseEnrollment, setCourseEnrollment] = useState<CourseEnrollment | undefined>(undefined);
+  const [courseRecordLoaded, setCourseRecordLoaded] = useState(false);
+  const [courseStorageNotice, setCourseStorageNotice] = useState("");
+  useEffect(() => { let active = true; loadNativeLearning().then(data => { if (active && data.courseProgress?.started) setCourseEnrollment(current => current ?? { status: courseLessons.every(lesson => data.courseProgress!.completedLessonIds.includes(lesson.id)) ? "complete" : "active", completedLessons: Object.fromEntries(data.courseProgress!.completedLessonIds.map(id => [id, true as const])) }); }).catch(() => { if (active) setCourseStorageNotice("Course progress could not be loaded. New progress will stay in this visit."); }).finally(() => { if (active) setCourseRecordLoaded(true); }); return () => { active = false; }; }, []);
+  useEffect(() => { if (!courseRecordLoaded || !courseEnrollment) return; void loadNativeLearning().then(data => saveNativeLearning({ ...data, courseProgress: { started: true, completedLessonIds: Object.keys(courseEnrollment.completedLessons) } })).then(() => setCourseStorageNotice("")).catch(() => setCourseStorageNotice("Course progress is available for this visit. This device could not save the change.")); }, [courseRecordLoaded, courseEnrollment]);
   const [selectedCourseLessonId, setSelectedCourseLessonId] = useState("big-o-as-shape");
   const [courseRoute, setCourseRoute] = useState<CourseRoute>("catalog");
+  const [browseState, setBrowseState] = useState(emptyBrowseState);
+  const [browsePathId, setBrowsePathId] = useState<string>();
+  const [lessonFromBrowse, setLessonFromBrowse] = useState(false);
+  function openBrowseItem(item: BrowseItem) {
+    if (item.kind === "course") { if (item.id === "dynamic-programming") openDynamicProgramming(); else openCourse(); }
+    else if (item.kind === "path") { setBrowsePathId(item.id); requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false })); }
+    else if (item.kind === "lesson") { if (item.courseId === "dynamic-programming") openDynamicProgramming(item.id); else if (item.courseId) openCourseLesson(item.id); else { selectTab("Learn"); setDiscoverLessonId(item.id); setLessonFromBrowse(true); } }
+    else if (item.id === "coding-practice") openCodingPractice();
+    else { selectTab("Play"); setSelectedPlaygroundId(item.id); }
+  }
+  styles = getStyles(colors, fontScale, displayFont, !dynamicProgrammingOpen && (courseRoute === "lesson" || courseRoute === "deepDive") && (selectedTab === "Browse" || selectedTab === "Learn"));
   const [courseResults, setCourseResults] = useState<Record<string, CourseCheckResult>>({});
   const scrollViewRef = useRef<ScrollView | null>(null);
 
@@ -194,24 +246,69 @@ function MobileApp() {
     }));
   }
 
-  function completeSignIn(nextSession: LearnerSession) {
+  async function completeSignIn(nextSession: LearnerSession) {
+    const creating = !session;
     setSession(nextSession);
-    setHome((current) => ({
-      ...current,
-      user: {
-        ...current.user,
-        name: nextSession.name
-      }
-    }));
-    requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: true }));
+    setHome(current => ({ ...current, user: { ...current.user, name: nextSession.name } }));
+    try {
+      await saveNativeProfile(nextSession);
+      setProfileNotice("Profile saved on this device.");
+      if (creating && profileVisible.current) { setProfileOpen(false); setSelectedTab("Browse"); setCourseRoute("catalog"); }
+    } catch {
+      setProfileNotice("Your changes are available for this visit, but could not be saved. Check device storage before closing the app. Existing saved data is preserved.");
+    }
+    requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false }));
+  }
+
+  function openProfile() {
+    setProfileOpen(true);
+    requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false }));
   }
 
   function selectTab(tab: TabLabel) {
+    setPlayDestination(undefined);
+    setPlannedSession(undefined);
+    setLessonFromBrowse(false);
+    setSettingsView(null);
+    setProfileOpen(false);
+    setCodingPracticeOpen(false);
+    setCodingReturnToDP(false);
+    setDynamicProgrammingOpen(false);
+    if (tab !== "Learn") { setLessonFromFeed(false); setDiscoverLessonId(undefined); setLearningView("learn"); }
     setSelectedTab(tab);
     if (tab === "Browse") {
       setCourseRoute("catalog");
     }
     requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false }));
+  }
+
+  function openCodingPractice(problemId?: string) {
+    setCodingReturnToDP(dynamicProgrammingOpen);
+    setDynamicProgrammingOpen(false);
+    setCodingProblemId(problemId);
+    setCodingPracticeOpen(true);
+  }
+
+  function openDynamicProgramming(lessonId?: string) {
+    setCodingPracticeOpen(false);
+    setCodingReturnToDP(false);
+    setDynamicProgrammingLessonId(lessonId);
+    setDynamicProgrammingOpen(true);
+  }
+
+  function closeCodingPractice() {
+    setCodingPracticeOpen(false);
+    if (codingReturnToDP) setDynamicProgrammingOpen(true);
+    setCodingReturnToDP(false);
+  }
+
+  function scrollToTop() {
+    requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false }));
+  }
+
+  function selectPlay(destination?: PlayDestination) {
+    setPlayDestination(destination);
+    scrollToTop();
   }
 
   function openCourse() {
@@ -221,6 +318,7 @@ function MobileApp() {
   }
 
   function openCourseLesson(lessonId: string, route: CourseRoute = "lesson") {
+    setSelectedTab("Browse");
     setSelectedCourseLessonId(lessonId);
     setCourseRoute(route);
     requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false }));
@@ -231,182 +329,81 @@ function MobileApp() {
   }
 
   function completeCourseLesson(lessonId: string) {
-    const lastLesson = courseLessons[courseLessons.length - 1];
-    const completesCourse = lessonId === lastLesson?.id;
+    const lesson = findLesson(course, lessonId);
+    if (!lesson || lesson.blocks.some(block => block.kind === "quiz" && !courseResults[block.id]?.correct)) return;
     setCourseEnrollment((current) => {
       const enrollment = current ?? { status: "active" as const, completedLessons: {} };
-      const completedLessons = completesCourse
-        ? Object.fromEntries(courseLessons.map((lesson) => [lesson.id, true as const]))
-        : { ...enrollment.completedLessons, [lessonId]: true as const };
+      const completedLessons = { ...enrollment.completedLessons, [lessonId]: true as const };
       return {
-        status: completesCourse ? "complete" : "active",
+        status: courseLessons.every(item => completedLessons[item.id]) ? "complete" : "active",
         completedLessons
       };
     });
   }
 
+  const gameId = playDestination && "game" in playDestination ? playDestination.game : undefined;
+  const worldId = playDestination && "world" in playDestination ? playDestination.world : undefined;
+
   return (
     <SafeAreaProvider initialMetrics={initialMetrics}>
       <SafeAreaView style={styles.safeArea}>
         <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
-        <ScrollView
+        {/* Keep the scene outside the scroll view so it owns the entire safe area and touch gestures. */}
+        {gameId === "fort" ? <NativeFort onBack={() => selectPlay()} /> : <>
+        {dynamicProgrammingOpen ? <NativeDynamicProgrammingCourse initialLessonId={dynamicProgrammingLessonId} navigationInset={width >= 768 ? 112 : 0} onClose={() => setDynamicProgrammingOpen(false)} onPractice={(problemId, lessonId) => { setDynamicProgrammingLessonId(lessonId); openCodingPractice(problemId); }} /> : codingPracticeOpen ? <NativeCodingPractice apiUrl={apiUrl || "https://brainbuilder.apps.deephost.benebsworth.com"} navigationInset={width >= 768 ? 112 : 0} initialProblemId={codingProblemId} lessons={courseLessons} onClose={closeCodingPractice} onCourse={() => { setCodingPracticeOpen(false); openCourse(); }} onDynamicProgramming={openDynamicProgramming} onLesson={lessonId => { setCodingPracticeOpen(false); openCourseLesson(lessonId); }} /> : selectedTab === "For you" ? <NativeDiscovery initialLocation={discoveryLocation} onLocationChange={setDiscoveryLocation} onCourses={openCourse} onLesson={lesson => { if (lesson.lessonId) { setLessonFromFeed(true); setDiscoverLessonId(lesson.lessonId); selectTab("Learn"); } else { openCourseLesson(lesson.id); } }} /> : <ScrollView
           ref={scrollViewRef}
+          style={styles.scrollView}
           contentContainerStyle={[styles.content, width >= 768 && styles.contentExpanded]}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive"
-          showsVerticalScrollIndicator={false}
+          showsVerticalScrollIndicator={largeText}
         >
-          {selectedTab === "Home" ? <Header home={home} /> : null}
-          {selectedTab === "Home" ? (session ? <MobilePlanSummary session={session} /> : <MobileOnboarding onComplete={completeSignIn} />) : null}
-          {selectedTab === "Home" ? (
-            <HomeDashboard home={home} apiState={apiState} course={course} enrollment={courseEnrollment} onBrowse={openCourse} onPlay={() => selectTab("Play")} onProgress={() => selectTab("Progress")} />
-          ) : null}
-          {selectedTab === "Browse" ? (
-            <NativeCourse
+          {selectedTab === "Home" ? settingsView ? settingsView === "help" ? <NativeHelp onSettings={()=>openSettings()} onTop={()=>requestAnimationFrame(()=>scrollViewRef.current?.scrollTo({y:0,animated:false}))} onDestination={target=>{if(target==="reminders")openSettings("reminders");else if(target==="motion")openSettings("preferences");else if(target==="settings")openSettings();else selectTab(target==="browse"?"Browse":"Progress");}} /> : settingsView === "notifications" || settingsView === "reminders" ? <NativeNotifications reminders={settingsView === "reminders"} onView={openSettings} onSettings={()=>openSettings()} onLearn={()=>{setDiscoverLessonId(todaySession.lessonId);selectTab("Learn");}} /> : <NativeSettings view={settingsView} onHelp={()=>openSettings("help")} onNotifications={()=>openSettings("notifications")} onView={openSettings} onHome={() => setSettingsView(null)} onProfile={() => { setSettingsView(null); openProfile(); }} onInterests={() => { setDiscoveryLocation({ mode: "for-you", interests: true }); selectTab("For you"); }} /> : profileOpen ? profileReady ? <NativeProfile onSettings={() => openSettings()} profile={session} notice={profileNotice} onSave={completeSignIn} onTop={() => requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false }))} onHome={() => { setProfileOpen(false); scrollViewRef.current?.scrollTo({ y: 0, animated: false }); }} onLearn={() => { setDiscoverLessonId(todaySession.lessonId); selectTab("Learn"); }} onProgress={() => selectTab("Progress")} /> : <NativeScreenState kind="loading" {...screenStates.profileLoading}/> : <>
+            <NativeToday key={`today-${fontScale}`} name={session?.name ?? home.user.name} courseTitle={course.title}
+              onStart={() => { setDiscoverLessonId(todaySession.lessonId); selectTab("Learn"); }}
+              onChooseSession={() => { setDiscoverLessonId(undefined); selectTab("Learn"); }}
+              onCourse={openCourse} onDynamicProgramming={() => openDynamicProgramming()}
+              onCoding={() => openCodingPractice()} onDiscover={() => selectTab("For you")}
+              onProfile={openProfile} />
+            {apiState !== "local" ? <Text accessibilityRole="text" accessibilityLiveRegion="polite" style={styles.mutedText}>{mobileStatusLabel(apiState)}</Text> : null}
+            <Pressable accessibilityRole="button" onPress={openProfile} style={styles.backButton}><Text style={styles.backButtonText}>{session ? "Your profile" : "Set up my plan"}</Text></Pressable>
+          </> : null}
+          {selectedTab === "Learn" ? <NativeMicroLearning onTop={()=>scrollViewRef.current?.scrollTo({y:0,animated:false})} key={discoverLessonId ?? learningView} initialView={learningView} initialLessonId={discoverLessonId} initialLessonIds={plannedSession?.ids} onBack={() => { if(plannedSession){const previous=plannedSession;selectTab("Progress");setPlannedSession({...previous,ids:[]});}else selectTab(lessonFromBrowse ? "Browse" : lessonFromFeed ? "For you" : "Home");}} backLabel={plannedSession?.reviewLocation?"Back to review queue":plannedSession?"Back to study plans":lessonFromBrowse ? "Back to browse" : lessonFromFeed ? discoveryLocation.mode === "for-you" ? "Back to For you" : "Back to feed" : "Home"} /> : null}
+          {selectedTab === "Learn" && !discoverLessonId && !plannedSession ? <><NativeCodingLaunch onStart={() => openCodingPractice()} /><NativeDynamicProgrammingLaunch onStart={() => openDynamicProgramming()} /></> : null}
+          {selectedTab === "Browse" ? <>
+            {courseRoute === "catalog" ? <NativeBrowse profile={session} home={home} course={course} state={browseState} onChange={setBrowseState} onOpen={openBrowseItem} path={home.paths.find(path => path.id === browsePathId)} onBack={() => { setBrowsePathId(undefined); requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false })); }} /> : <NativeCourse
               course={course}
               route={courseRoute}
               selectedLessonId={selectedCourseLessonId}
               enrollment={courseEnrollment}
               results={courseResults}
-              onOpenCourse={() => setCourseRoute("overview")}
+              onOpenCourse={openCourse}
               onSelectLesson={(lessonId) => openCourseLesson(lessonId)}
               onOpenDeepDive={(lessonId) => openCourseLesson(lessonId, "deepDive")}
-              onBack={() => setCourseRoute(courseRoute === "deepDive" || courseRoute === "lesson" ? "overview" : "catalog")}
+              onBack={() => { setCourseRoute(courseRoute === "deepDive" || courseRoute === "lesson" ? "overview" : "catalog"); requestAnimationFrame(() => scrollViewRef.current?.scrollTo({ y: 0, animated: false })); }}
               onEnroll={enrollCourse}
               onCompleteLesson={completeCourseLesson}
               onAnswer={answerCourseQuiz}
-            />
+              onPractice={(lessonId, problemId) => openCodingPractice(problemId ?? codingProblems.find(problem => problem.lessonIds.includes(lessonId))?.id)}
+            />}
+
+          </> : null}
+          {selectedTab === "Play" ? gameId ? (
+            <NativeQuickGame game={gameId} onBack={() => selectPlay()} onTop={scrollToTop} />
+          ) : worldId ? (
+            <NativeExplorationWorld key={worldId} worldId={worldId} onBack={() => selectPlay()} />
+          ) : (
+            <>
+              <NativePlayHub onPractice={() => openCodingPractice()} onWorld={world => selectPlay({ world })} onQuickGame={game => selectPlay({ game })} onGames={() => { setDiscoverLessonId(undefined); setLearningView("games"); selectTab("Learn"); }} />
+              <NativePlayground home={home} selectedPlaygroundId={selectedPlaygroundId} onSelectPlayground={setSelectedPlaygroundId} />
+            </>
           ) : null}
-          {selectedTab === "Play" ? <NativePlayground home={home} selectedPlaygroundId={selectedPlaygroundId} onSelectPlayground={setSelectedPlaygroundId} /> : null}
-          {selectedTab === "Progress" ? <ProgressSummary home={home} apiState={apiState} session={session} course={course} enrollment={courseEnrollment} /> : null}
-        </ScrollView>
-        <BottomTabs selected={selectedTab} onSelect={selectTab} />
+          {selectedTab === "Progress" ? <NativeLearningRecords initialReviewLocation={plannedSession?.reviewLocation} onCloseReviews={()=>setPlannedSession(undefined)} onStartReview={(ids,reviewLocation)=>{selectTab("Learn");setDiscoverLessonId(undefined);setLearningView("learn");setLessonFromFeed(false);setPlannedSession({ids,location:{view:"plan"},reviewLocation});}} initialPlanLocation={plannedSession?.reviewLocation?undefined:plannedSession?.location} onClosePlans={()=>setPlannedSession(undefined)} onStartPlan={(ids,location)=>{selectTab("Learn");setDiscoverLessonId(undefined);setLearningView("learn");setLessonFromFeed(false);setPlannedSession({ids,location});}} onTop={()=>scrollViewRef.current?.scrollTo({y:0,animated:false})} onHelp={()=>{selectTab("Home");openSettings("help");}} courseNotice={courseStorageNotice} course={{ title: course.title, total: courseLessons.length, completed: courseLessons.filter(lesson => courseEnrollment?.completedLessons[lesson.id]).length }} onCourse={openCourse} onLesson={id => { setDiscoverLessonId(id); setLearningView("learn"); selectTab("Learn"); }} onMaterial={() => { setDiscoverLessonId(undefined); setLearningView("material"); selectTab("Learn"); }} /> : null}
+        </ScrollView>}
+        <BottomTabs key={`${fontScale}:${selectedTab === "For you" ? "discovery" : "page"}`} largeText={largeText} selected={selectedTab} onSelect={selectTab} />
+        </>}
       </SafeAreaView>
     </SafeAreaProvider>
-  );
-}
-
-function Header({ home }: { home: LearningHome }) {
-  return (
-    <View style={styles.header}>
-      <View style={styles.headerTopline}>
-        <View style={styles.brandLockup}>
-          <View style={styles.brandMark}><View style={styles.brandMarkDot} /><View style={styles.brandMarkBar} /></View>
-          <Text maxFontSizeMultiplier={1.2} style={styles.eyebrow}>brainbuilder</Text>
-        </View>
-        <View style={styles.streakPill}>
-          <Ionicons name="flame" size={17} color={colors.ember} />
-          <Text maxFontSizeMultiplier={1.2} style={styles.streakText}>{home.stats.streakDays} day streak</Text>
-        </View>
-      </View>
-      <View style={styles.headerCopy}>
-        <Text accessibilityRole="header" maxFontSizeMultiplier={1.2} style={styles.title}>
-          Good morning,{"\n"}{home.user.name}
-        </Text>
-        <View style={styles.headerFooter}>
-          <Text style={styles.subtitle}>Tiny lessons, quick checks, and games that fit between stops.</Text>
-          <View style={styles.headerSignal}>
-            <View style={styles.signalLine} />
-            <View style={styles.signalDot} />
-            <View style={[styles.signalDot, styles.signalDotSmall]} />
-          </View>
-        </View>
-      </View>
-    </View>
-  );
-}
-
-function DailyGoal({ home, apiState }: { home: LearningHome; apiState: ApiState }) {
-  const progress = home.stats.dailyGoalCompleted / home.stats.dailyGoalTarget;
-  return (
-    <View style={styles.goalPanel}>
-      <View style={styles.goalTopline}>
-        <View>
-          <Text style={styles.goalKicker}>DAILY GOAL / TODAY'S SIGNAL</Text>
-          <Text style={styles.goalTitle}>Keep the thread alive</Text>
-        </View>
-        <Text style={styles.goalCount}>
-          {home.stats.dailyGoalCompleted}<Text style={styles.goalCountSlash}>/{home.stats.dailyGoalTarget}</Text>
-        </Text>
-      </View>
-      <View style={styles.goalProgressRow}>
-        <View style={[styles.progressTrack, styles.goalProgressTrack]} accessibilityLabel="Daily goal progress">
-          <View style={[styles.progressFill, styles.goalProgressFill, { width: `${progress * 100}%` }]} />
-        </View>
-        <Text style={styles.goalProgressLabel}>{Math.round(progress * 100)}%</Text>
-      </View>
-      <View style={styles.goalBottomline}>
-        <Text style={styles.goalNext}>Next: {home.paths[1]?.modules.find((module) => module.status === "current")?.title}</Text>
-        <Text style={styles.goalSyncText}>{mobileStatusLabel(apiState)}</Text>
-      </View>
-    </View>
-  );
-}
-
-function HomeDashboard({
-  home,
-  apiState,
-  course,
-  enrollment,
-  onBrowse,
-  onPlay,
-  onProgress
-}: {
-  home: LearningHome;
-  apiState: ApiState;
-  course: Course;
-  enrollment: CourseEnrollment | undefined;
-  onBrowse: () => void;
-  onPlay: () => void;
-  onProgress: () => void;
-}) {
-  const lessons = course.units.flatMap((unit) => unit.lessons);
-  const nextLesson = lessons.find((lesson) => !enrollment?.completedLessons[lesson.id]) ?? lessons[0];
-  const completedCount = enrollment ? Object.keys(enrollment.completedLessons).length : 0;
-
-  return (
-    <>
-      <DailyGoal home={home} apiState={apiState} />
-      <View style={[styles.card, styles.homeHeroCard]}>
-        <View style={styles.heroAtmosphere}>
-          <View style={styles.heroOrbitLarge} />
-          <View style={styles.heroOrbitSmall} />
-          <View style={styles.heroSpark} />
-        </View>
-        <View style={styles.heroTopline}>
-          <Text style={styles.heroEyebrow}>YOUR NEXT MOVE</Text>
-          <Text style={styles.heroIndex}>01 / 04</Text>
-        </View>
-        <Text style={styles.heroCardTitle}>{enrollment ? "Pick up where you left off" : "Build a skill, one lesson at a time"}</Text>
-        <Text style={styles.heroPrompt}>
-          {enrollment ? `${course.title} · ${completedCount}/${lessons.length} lessons complete` : "Browse a course, follow the sequence, then practice the idea in Play."}
-        </Text>
-        <View style={styles.nextLessonCard}>
-          <Text style={styles.nextLessonLabel}>{enrollment ? "NEXT LESSON" : "START HERE"}</Text>
-          <View style={styles.nextLessonRow}>
-            <Text style={styles.nextLessonTitle}>{nextLesson?.title}</Text>
-            <Ionicons name="arrow-up" size={21} color={colors.teal} />
-          </View>
-          <Text style={styles.nextLessonSummary}>{nextLesson?.summary}</Text>
-        </View>
-        <Pressable onPress={onBrowse} accessibilityRole="button" style={({ pressed }) => [styles.primaryAction, styles.heroAction, pressed && styles.pressed]}>
-          <Text style={styles.primaryActionText}>{enrollment ? "Continue learning" : "Browse courses"}</Text>
-          <Ionicons name="arrow-forward" size={18} color={colors.white} />
-        </Pressable>
-      </View>
-      <View style={styles.homeActionGrid}>
-        <Pressable onPress={onPlay} accessibilityRole="button" accessibilityLabel="Open Play" style={({ pressed }) => [styles.homeAction, pressed && styles.pressed]}>
-          <Ionicons name="game-controller-outline" size={23} color={colors.ember} />
-          <Text style={styles.homeActionTitle}>Train a skill</Text>
-          <Text style={styles.mutedText}>Short games, real feedback</Text>
-        </Pressable>
-        <Pressable onPress={onProgress} accessibilityRole="button" accessibilityLabel="Open Progress" style={({ pressed }) => [styles.homeAction, pressed && styles.pressed]}>
-          <Ionicons name="analytics-outline" size={23} color={colors.teal} />
-          <Text style={styles.homeActionTitle}>See progress</Text>
-          <Text style={styles.mutedText}>Your streak and course map</Text>
-        </Pressable>
-      </View>
-    </>
   );
 }
 
@@ -421,124 +418,6 @@ function mobileStatusLabel(apiState: ApiState) {
     return "Using local cache";
   }
   return "Ready offline";
-}
-
-function MobileOnboarding({ onComplete }: { onComplete: (session: LearnerSession) => void }) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [selectedObjectives, setSelectedObjectives] = useState<LearnerObjectiveId[]>(["algorithms"]);
-  const nameRef = useRef("");
-  const emailRef = useRef("");
-  const objectivesRef = useRef<LearnerObjectiveId[]>(["algorithms"]);
-
-  function toggleObjective(objectiveId: LearnerObjectiveId) {
-    setSelectedObjectives((current) => {
-      const nextObjectives = current.includes(objectiveId)
-        ? current.length === 1
-          ? current
-          : current.filter((id) => id !== objectiveId)
-        : [...current, objectiveId];
-      objectivesRef.current = nextObjectives;
-      return nextObjectives;
-    });
-  }
-
-  function submit() {
-    const trimmedName = nameRef.current.trim();
-    const trimmedEmail = emailRef.current.trim();
-    if (!trimmedName || !trimmedEmail) {
-      return;
-    }
-    onComplete({
-      name: trimmedName,
-      email: trimmedEmail,
-      objectiveIds: objectivesRef.current.length ? objectivesRef.current : ["algorithms"]
-    });
-  }
-
-  const canSubmit = name.trim().length > 0 && email.trim().length > 0;
-
-  return (
-    <View style={[styles.card, styles.tealCard, styles.onboardingCard]}>
-      <View style={styles.onboardingTopline}>
-        <Text style={styles.eyebrow}>NEW LEARNER</Text>
-        <Text style={styles.onboardingStep}>STEP 01 / 02</Text>
-      </View>
-      <Text accessibilityRole="header" style={styles.onboardingTitle}>Build your learning plan</Text>
-      <Text style={styles.onboardingPrompt}>Choose a goal and turn the app into a guided loop of lessons, checks, diagrams, and games.</Text>
-      <TextInput
-        accessibilityLabel="Name"
-        value={name}
-        onChangeText={(value) => {
-          nameRef.current = value;
-          setName(value);
-        }}
-        placeholder="Name"
-        placeholderTextColor={colors.muted}
-        style={styles.textInput}
-      />
-      <TextInput
-        accessibilityLabel="Email"
-        value={email}
-        onChangeText={(value) => {
-          emailRef.current = value;
-          setEmail(value);
-        }}
-        placeholder="Email"
-        placeholderTextColor={colors.muted}
-        autoCapitalize="none"
-        keyboardType="email-address"
-        style={styles.textInput}
-      />
-      <View style={styles.objectiveList}>
-        <Text style={styles.objectiveHeading}>What do you want to sharpen?</Text>
-        {learnerObjectives.map((objective) => {
-          const selected = selectedObjectives.includes(objective.id);
-          return (
-            <Pressable
-              key={objective.id}
-              accessibilityLabel={`${objective.label} objective`}
-              accessibilityRole="button"
-              accessibilityState={{ selected }}
-              onPress={() => toggleObjective(objective.id)}
-              style={({ pressed }) => [styles.objectiveButton, selected && styles.objectiveButtonActive, pressed && styles.pressed]}
-            >
-              <Text style={[styles.objectiveTitle, selected && styles.objectiveTitleActive]}>{objective.label}</Text>
-              <Text style={[styles.objectiveDescription, selected && styles.objectiveDescriptionActive]}>{objective.description}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
-      <Pressable
-        testID="build-learning-plan"
-        onPress={submit}
-        disabled={!canSubmit}
-        accessibilityLabel="Build learning plan"
-        accessibilityRole="button"
-        accessibilityState={{ disabled: !canSubmit }}
-        style={({ pressed }) => [styles.primaryAction, !canSubmit && styles.disabledAction, pressed && styles.pressed]}
-      >
-        <Text style={styles.primaryActionText}>Build learning plan</Text>
-      </Pressable>
-    </View>
-  );
-}
-
-function MobilePlanSummary({ session }: { session: LearnerSession }) {
-  const labels = learnerObjectives.filter((objective) => session.objectiveIds.includes(objective.id)).map((objective) => objective.label);
-  return (
-    <View accessibilityLabel={`Plan active for ${session.name}. Objectives locked in. ${labels.join(", ")}`} style={[styles.card, styles.violetCard]}>
-      <Text style={styles.eyebrowViolet}>Plan active for {session.name}</Text>
-      <Text style={styles.cardTitle}>Objectives locked in</Text>
-      <View style={styles.objectiveChipRow}>
-        {labels.map((label) => (
-          <View key={label} style={styles.objectiveChip}>
-            <Text style={styles.objectiveChipText}>{label}</Text>
-          </View>
-        ))}
-      </View>
-    </View>
-  );
 }
 
 function FeedCard({
@@ -603,7 +482,7 @@ function FeedCard({
           );
         })}
       </View>
-      <Text style={styles.cardTitle}>{bite.title}</Text>
+      <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}><LearningArtwork art={artworkForSubject(bite.topic)} thumbnail /><Text style={[styles.cardTitle, { flex: 1 }]}>{bite.title}</Text></View>
       <View style={styles.visual} accessibilityLabel="Binary search split diagram">
         <View style={styles.binaryRow}>
           {[4, 8, 12, 16, 20, 24, 28].map((value, index) => (
@@ -681,7 +560,7 @@ function SortingGame({ playground }: { playground: LearningHome["playgrounds"][n
   const [selected, setSelected] = useState<number[]>([]);
   const [swaps, setSwaps] = useState(0);
   const [announcement, setAnnouncement] = useState("Pick a bar to compare. Swap two out-of-order bars and watch the sequence settle.");
-  const compares = useMemo(() => Math.max(swaps + 2, 3), [swaps]);
+  const compares = swaps;
 
   if (!playground) {
     return null;
@@ -714,10 +593,8 @@ function SortingGame({ playground }: { playground: LearningHome["playgrounds"][n
     <View style={styles.gameSurface}>
       <View style={styles.gameSurfaceHeader}>
         <View style={styles.gameSurfaceHeaderCopy}>
-          <Text style={styles.eyebrowEmber}>TRAINING GAME</Text>
           <Text style={styles.cardTitle}>{playground.title}</Text>
         </View>
-        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
       </View>
       <Text style={styles.prompt}>{playground.description}</Text>
       <View style={styles.barsBox}>
@@ -779,10 +656,8 @@ function NativeMemoGridGame({ playground }: { playground: LearningHome["playgrou
     <View style={styles.gameSurface}>
       <View style={styles.gameSurfaceHeader}>
         <View style={styles.gameSurfaceHeaderCopy}>
-          <Text style={styles.eyebrowEmber}>DYNAMIC PROGRAMMING</Text>
           <Text style={styles.cardTitle}>{playground.title}</Text>
         </View>
-        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
       </View>
       <Text style={styles.prompt}>{playground.description}</Text>
       <View style={styles.dpBoard} accessible accessibilityRole="image" accessibilityLabel={`Memo table. ${unlocked} of ${cells.length} cells solved.`}>
@@ -843,10 +718,8 @@ function NativeDijkstraGame({ playground }: { playground: LearningHome["playgrou
     <View style={styles.gameSurface}>
       <View style={styles.gameSurfaceHeader}>
         <View style={styles.gameSurfaceHeaderCopy}>
-          <Text style={styles.eyebrowEmber}>GRAPH ALGORITHM</Text>
           <Text style={styles.cardTitle}>{playground.title}</Text>
         </View>
-        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
       </View>
       <Text style={styles.prompt}>{playground.description}</Text>
       <View style={styles.frontierPath}>
@@ -934,10 +807,8 @@ function NativeCollapseTreeGame({ playground }: { playground: LearningHome["play
     <View style={styles.gameSurface}>
       <View style={styles.gameSurfaceHeader}>
         <View style={styles.gameSurfaceHeaderCopy}>
-          <Text style={styles.eyebrowEmber}>DYNAMIC PROGRAMMING</Text>
           <Text style={styles.cardTitle}>{playground.title}</Text>
         </View>
-        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
       </View>
       <Text style={styles.prompt}>{playground.description}</Text>
       <View style={styles.dpBoard} accessible accessibilityRole="image" accessibilityLabel={`Recursion tree. ${computed.length} of ${allNodes.length} calls solved.`}>
@@ -1039,10 +910,8 @@ function NativePickStateGame({ playground }: { playground: LearningHome["playgro
     <View style={styles.gameSurface}>
       <View style={styles.gameSurfaceHeader}>
         <View style={styles.gameSurfaceHeaderCopy}>
-          <Text style={styles.eyebrowEmber}>DYNAMIC PROGRAMMING</Text>
           <Text style={styles.cardTitle}>{playground.title}</Text>
         </View>
-        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
       </View>
       <Text style={styles.prompt}>{playground.description}</Text>
       <View style={styles.dpBoard} accessible accessibilityRole="image" accessibilityLabel={`State naming round ${Math.min(round + 1, rounds.length)} of ${rounds.length}`}>
@@ -1150,10 +1019,8 @@ function NativeRecurrenceBuilderGame({ playground }: { playground: LearningHome[
     <View style={styles.gameSurface}>
       <View style={styles.gameSurfaceHeader}>
         <View style={styles.gameSurfaceHeaderCopy}>
-          <Text style={styles.eyebrowEmber}>DYNAMIC PROGRAMMING</Text>
           <Text style={styles.cardTitle}>{playground.title}</Text>
         </View>
-        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
       </View>
       <Text style={styles.prompt}>{playground.description}</Text>
       <View style={styles.dpBoard} accessible accessibilityRole="image" accessibilityLabel="Recurrence builder board">
@@ -1255,10 +1122,8 @@ function NativeGreedyIntervalGame({ playground }: { playground: LearningHome["pl
     <View style={styles.gameSurface}>
       <View style={styles.gameSurfaceHeader}>
         <View style={styles.gameSurfaceHeaderCopy}>
-          <Text style={styles.eyebrowEmber}>GREEDY PROOF</Text>
           <Text style={styles.cardTitle}>{playground.title}</Text>
         </View>
-        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
       </View>
       <Text style={styles.prompt}>{playground.description}</Text>
       <View style={styles.dpBoard} accessible accessibilityRole="image" accessibilityLabel={`Interval schedule. ${picked.length} of ${expectedOrder.length} meetings committed.`}>
@@ -1340,10 +1205,8 @@ function NativeUnionFindGame({ playground }: { playground: LearningHome["playgro
     <View style={styles.gameSurface}>
       <View style={styles.gameSurfaceHeader}>
         <View style={styles.gameSurfaceHeaderCopy}>
-          <Text style={styles.eyebrowEmber}>DISJOINT SETS</Text>
           <Text style={styles.cardTitle}>{playground.title}</Text>
         </View>
-        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
       </View>
       <Text style={styles.prompt}>{playground.description}</Text>
       <View style={styles.dpBoard} accessible accessibilityRole="image" accessibilityLabel={`Union-find board. ${components} components remain.`}>
@@ -1407,10 +1270,8 @@ function NativeTopoPeelGame({ playground }: { playground: LearningHome["playgrou
     <View style={styles.gameSurface}>
       <View style={styles.gameSurfaceHeader}>
         <View style={styles.gameSurfaceHeaderCopy}>
-          <Text style={styles.eyebrowEmber}>DEPENDENCY ORDER</Text>
           <Text style={styles.cardTitle}>{playground.title}</Text>
         </View>
-        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
       </View>
       <Text style={styles.prompt}>{playground.description}</Text>
       <View style={styles.dpBoard} accessible accessibilityRole="image" accessibilityLabel={`Dependency graph. ${peeled.length} of ${nodes.length} nodes peeled.`}>
@@ -1455,27 +1316,7 @@ function NativePlayground({
 
   return (
     <>
-      <View style={styles.playIntro}>
-        <View style={styles.playIntroTopline}>
-          <View style={styles.playIcon}><Ionicons name="game-controller" size={20} color={colors.ink} /></View>
-          <Text style={styles.eyebrowEmber}>PLAY / LAB</Text>
-        </View>
-        <Text style={styles.playScreenTitle}>Train the idea</Text>
-        <Text style={styles.playScreenSubtitle}>Short games turn course concepts into decisions you can feel.</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.gamePicker}>
-          {home.playgrounds.map((item) => {
-            const active = item.id === playground?.id;
-            return (
-              <Pressable key={item.id} onPress={() => onSelectPlayground(item.id)} accessibilityLabel={item.title} accessibilityRole="button" accessibilityState={{ selected: active }} style={({ pressed }) => [styles.gameChoice, active && styles.gameChoiceActive, pressed && styles.pressed]}>
-                <Ionicons name={item.interaction === "trace-tree" || item.interaction === "dijkstra-frontier" || item.interaction === "topo-peel" || item.interaction === "collapse-tree" ? "git-network-outline" : item.interaction === "dp-memo" || item.interaction === "union-find" || item.interaction === "build-recurrence" ? "grid-outline" : item.interaction === "greedy-interval" ? "calendar-outline" : item.interaction === "pick-state" ? "list-outline" : "swap-horizontal-outline"} size={22} color={active ? colors.white : colors.ember} />
-                <Text style={[styles.gameChoiceTitle, active && styles.gameChoiceTitleActive]}>{item.title}</Text>
-                <Text style={[styles.gameChoiceConcept, active && styles.gameChoiceConceptActive]}>{item.concept}</Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
-        <Text style={styles.gamePickerHint}>Swipe right for more labs.</Text>
-      </View>
+      <NativeLabPicker labs={home.playgrounds} selectedId={selectedPlaygroundId} onSelect={onSelectPlayground} />
       {playground?.interaction === "trace-tree" ? <NativeTreeTraceGame playground={playground} /> : playground?.interaction === "dp-memo" ? <NativeMemoGridGame playground={playground} /> : playground?.interaction === "dijkstra-frontier" ? <NativeDijkstraGame playground={playground} /> : playground?.interaction === "collapse-tree" ? <NativeCollapseTreeGame playground={playground} /> : playground?.interaction === "pick-state" ? <NativePickStateGame playground={playground} /> : playground?.interaction === "build-recurrence" ? <NativeRecurrenceBuilderGame playground={playground} /> : playground?.interaction === "greedy-interval" ? <NativeGreedyIntervalGame playground={playground} /> : playground?.interaction === "union-find" ? <NativeUnionFindGame playground={playground} /> : playground?.interaction === "topo-peel" ? <NativeTopoPeelGame playground={playground} /> : <SortingGame playground={playground} />}
     </>
   );
@@ -1496,10 +1337,8 @@ function NativeTreeTraceGame({ playground }: { playground: LearningHome["playgro
     <View style={styles.gameSurface}>
       <View style={styles.gameSurfaceHeader}>
         <View style={styles.gameSurfaceHeaderCopy}>
-          <Text style={styles.eyebrowEmber}>TRAINING GAME</Text>
           <Text style={styles.cardTitle}>{playground.title}</Text>
         </View>
-        <View style={styles.xpBadge}><Text style={styles.xpBadgeText}>+{playground.xpReward} XP</Text></View>
       </View>
       <Text style={styles.prompt}>{playground.description}</Text>
       <View style={styles.treePracticeBox}>
@@ -1522,7 +1361,6 @@ function NativeTreeTraceGame({ playground }: { playground: LearningHome["playgro
         <Text accessibilityLiveRegion="polite" style={styles.mutedText}>Selected: {path.length ? path.join(" -> ") : "none"}</Text>
       </View>
       {checked ? <Text accessibilityLiveRegion="polite" style={[styles.actionStatus, solved && styles.successStatus]}>{solved ? "That path has height 3." : "Trace 8 -> 12 -> 14 to feel the longest path."}</Text> : null}
-      <Text style={styles.mutedText}>+{playground.xpReward} XP</Text>
     </View>
   );
 }
@@ -1532,77 +1370,6 @@ function TreeNodeButton({ label, selected, onPress }: { label: string; selected:
     <Pressable onPress={onPress} accessibilityLabel={`Tree node ${label}`} accessibilityRole="button" accessibilityState={{ selected }} style={({ pressed }) => [styles.treeNodeButton, selected && styles.treeNodeButtonSelected, pressed && styles.pressed]}>
       <Text style={[styles.treeNodeText, selected && styles.treeNodeTextSelected]}>{label}</Text>
     </Pressable>
-  );
-}
-
-function NativeLibrary({ home, savedBites, onOpenBite }: { home: LearningHome; savedBites: Record<string, boolean>; onOpenBite: (biteId: string) => void }) {
-  const savedFeed = home.feed.filter((bite) => savedBites[bite.id] ?? bite.saved);
-
-  return (
-    <View style={[styles.card, styles.tealCard]}>
-      <Text style={styles.eyebrow}>Library</Text>
-      <Text style={styles.cardTitle}>Multimodal library</Text>
-      <Text style={styles.prompt}>Saved commute lessons stay ready for reading, listening, watching, and a quick check.</Text>
-      <Text style={styles.panelTitle}>Saved for later</Text>
-      {savedFeed.length ? (
-        savedFeed.map((bite) => (
-          <Pressable key={bite.id} onPress={() => onOpenBite(bite.id)} accessibilityLabel={bite.title} accessibilityRole="button" style={({ pressed }) => [styles.savedLessonButton, pressed && styles.pressed]}>
-            <Text style={styles.savedLessonTopic}>{bite.topic}</Text>
-            <Text style={styles.moduleTitle}>{bite.title}</Text>
-            <Text style={styles.mutedText}>{bite.durationSeconds}s · {bite.modes.join(" + ")}</Text>
-          </Pressable>
-        ))
-      ) : (
-        <Text style={styles.feedback}>Save a feed bite to build a personal review shelf.</Text>
-      )}
-    </View>
-  );
-}
-
-function ProgressSummary({
-  home,
-  apiState,
-  session,
-  course,
-  enrollment
-}: {
-  home: LearningHome;
-  apiState: ApiState;
-  session: LearnerSession | null;
-  course: Course;
-  enrollment: CourseEnrollment | undefined;
-}) {
-  const lessonCount = course.units.flatMap((unit) => unit.lessons).length;
-  const completedCount = enrollment ? Object.keys(enrollment.completedLessons).length : 0;
-  const courseComplete = enrollment?.status === "complete";
-
-  return (
-    <View style={[styles.card, styles.tealCard]}>
-      <Text style={styles.eyebrow}>You</Text>
-      <Text style={styles.cardTitle}>{home.user.name}'s streak</Text>
-      <Text style={styles.prompt}>
-        {home.stats.streakDays} days active · {home.stats.xp.toLocaleString()} XP · {mobileStatusLabel(apiState)}
-      </Text>
-      {
-        <View style={styles.courseProgressPanel}>
-          <View style={styles.rowBetween}>
-            <Text style={styles.panelTitle}>{course.title}</Text>
-            <Text style={styles.mutedText}>{session ? "Personal plan" : "Not started"}</Text>
-          </View>
-          <Text style={styles.mutedText}>{completedCount}/{lessonCount} lessons complete</Text>
-          <Text style={courseComplete ? styles.syncText : styles.actionStatus}>{courseComplete ? "Course complete" : "Course in progress"}</Text>
-          {courseComplete ? <Text style={styles.syncText}>Certificate ready</Text> : null}
-        </View>
-      }
-      {home.quests.map((quest) => (
-        <View key={quest.id} style={styles.questRow}>
-          <Text style={styles.moduleTitle}>{quest.label}</Text>
-          <Text style={styles.mutedText}>
-            {quest.completed}/{quest.target}
-          </Text>
-        </View>
-      ))}
-    </View>
   );
 }
 
@@ -1618,7 +1385,8 @@ function NativeCourse({
   onBack,
   onEnroll,
   onCompleteLesson,
-  onAnswer
+  onAnswer,
+  onPractice
 }: {
   course: Course;
   route: CourseRoute;
@@ -1632,19 +1400,18 @@ function NativeCourse({
   onEnroll: () => void;
   onCompleteLesson: (lessonId: string) => void;
   onAnswer: (quizId: string, optionId: string) => void;
+  onPractice: (lessonId: string, problemId?: string) => void;
 }) {
   const coverage = computeCourseCoverage(course);
   const courseLessons = course.units.flatMap((unit) => unit.lessons);
   const selectedLesson = findLesson(course, selectedLessonId) ?? courseLessons[0];
   const lessonIndex = courseLessons.findIndex((lesson) => lesson.id === selectedLesson?.id);
-  const lastLesson = courseLessons[courseLessons.length - 1];
   const lessonComplete = Boolean(selectedLesson && enrollment?.completedLessons[selectedLesson.id]);
   const quizBlocks = selectedLesson?.blocks.filter((block): block is QuizBlock => block.kind === "quiz") ?? [];
-  const hasPassedCheck = quizBlocks.length === 0 || quizBlocks.some((block) => results[block.id]?.correct);
-  const isLastLesson = selectedLesson?.id === lastLesson?.id;
+  const hasPassedCheck = quizBlocks.every((block) => results[block.id]?.correct);
 
   if (route === "catalog") {
-    return <CourseCatalog course={course} coverage={coverage} onOpenCourse={onOpenCourse} />;
+    return null;
   }
 
   if (route === "overview") {
@@ -1653,6 +1420,7 @@ function NativeCourse({
 
   return (
     <NativeCourseLesson
+      course={course}
       lesson={selectedLesson}
       lessonNumber={lessonIndex + 1}
       lessonCount={courseLessons.length}
@@ -1660,105 +1428,59 @@ function NativeCourse({
       deepDive={route === "deepDive"}
       lessonComplete={lessonComplete}
       hasPassedCheck={hasPassedCheck}
-      completeLabel={isLastLesson ? "Complete course" : "Complete lesson"}
+      completeLabel="Complete lesson"
       onBack={onBack}
       onOpenDeepDive={() => selectedLesson && onOpenDeepDive(selectedLesson.id)}
       onCompleteLesson={() => selectedLesson && onCompleteLesson(selectedLesson.id)}
       onAnswer={onAnswer}
+      onPractice={problemId => selectedLesson && onPractice(selectedLesson.id, problemId)}
+      onLesson={onSelectLesson}
     />
   );
 }
 
-function CourseCatalog({ course, coverage, onOpenCourse }: { course: Course; coverage: ReturnType<typeof computeCourseCoverage>; onOpenCourse: () => void }) {
-  const [query, setQuery] = useState("");
-  const matches = `${course.title} ${course.subtitle} ${course.audience}`.toLowerCase().includes(query.trim().toLowerCase());
-
-  return (
-    <View style={styles.browseScreen}>
-      <View style={styles.screenIntro}>
-        <Text style={styles.eyebrow}>COURSES</Text>
-        <Text accessibilityRole="header" style={styles.screenTitle}>Find your next skill</Text>
-        <Text style={styles.screenSubtitle}>Choose a path, then move through it in order. No feed to get lost in.</Text>
-      </View>
-      <TextInput accessibilityLabel="Search courses" value={query} onChangeText={setQuery} placeholder="Search courses" placeholderTextColor={colors.muted} returnKeyType="search" style={styles.searchInput} />
-      {matches ? (
-        <Pressable onPress={onOpenCourse} accessibilityRole="button" accessibilityLabel={`Open ${course.title} course`} style={({ pressed }) => [styles.courseCatalogCard, pressed && styles.pressed]}>
-          <View style={styles.courseCardArtwork}>
-            <View style={styles.courseArtworkRail} />
-            <View style={styles.courseArtworkNode}><Text style={styles.courseArtworkNodeText}>O</Text></View>
-            <View style={[styles.courseArtworkNode, styles.courseArtworkNodeTwo]}><Text style={styles.courseArtworkNodeText}>n</Text></View>
-            <View style={[styles.courseArtworkNode, styles.courseArtworkNodeThree]}><Text style={styles.courseArtworkNodeText}>?</Text></View>
-            <Text style={styles.courseArtworkCaption}>THINK IN SYSTEMS</Text>
-          </View>
-          <View style={styles.courseCardTopline}>
-            <Text style={styles.courseCardKicker}>FEATURED PATH</Text>
-            <Text style={styles.courseCardLevel}>{course.level}</Text>
-          </View>
-          <Text style={styles.courseCatalogTitle}>{course.title}</Text>
-          <Text style={styles.courseCardPrompt}>{course.subtitle}</Text>
-          <View style={styles.courseCardMeta}>
-            <Text style={styles.courseCardMetaText}>{coverage.unitCount} units</Text>
-            <Text style={styles.courseCardMetaText}>{coverage.lessonCount} lessons</Text>
-            <Text style={styles.courseCardMetaText}>Interactive</Text>
-          </View>
-          <View style={styles.courseCardAction}>
-            <Text style={styles.courseCardActionText}>View course</Text>
-            <Ionicons name="arrow-forward" size={18} color={colors.ink} />
-          </View>
-        </Pressable>
-      ) : (
-        <View style={styles.emptyState}>
-          <Text style={styles.panelTitle}>No courses found</Text>
-          <Text style={styles.mutedText}>Try a different search.</Text>
-        </View>
-      )}
-    </View>
-  );
-}
-
 function CourseOverview({ course, coverage, enrollment, onBack, onEnroll, onSelectLesson }: { course: Course; coverage: ReturnType<typeof computeCourseCoverage>; enrollment: CourseEnrollment | undefined; onBack: () => void; onEnroll: () => void; onSelectLesson: (lessonId: string) => void }) {
-  const completedCount = enrollment ? Object.keys(enrollment.completedLessons).length : 0;
-  const progress = completedCount / coverage.lessonCount;
+  const { theme } = useLearningAppearance();
+  const { width, fontScale } = useWindowDimensions();
+  const lessons = course.units.flatMap(unit => unit.lessons);
+  const completedCount = lessons.filter(item => enrollment?.completedLessons[item.id]).length;
+  const nextLesson = lessons.find(item => !enrollment?.completedLessons[item.id]) ?? lessons[0];
+  const complete = completedCount === lessons.length;
+  const stack = width < 360 || fontScale >= 1.3;
 
-  return (
-    <View style={styles.browseScreen}>
-      <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back to courses" style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-        <Ionicons name="arrow-back" size={18} color={colors.ink} />
-        <Text style={styles.backButtonText}>All courses</Text>
-      </Pressable>
-      <View style={styles.courseOverviewHero}>
-        <View style={styles.overviewOrb} />
-        <Text style={styles.courseCardKicker}>COURSE PATH</Text>
-        <Text accessibilityRole="header" style={styles.courseOverviewTitle}>{course.title}</Text>
-        <Text style={styles.overviewPrompt}>{course.audience}</Text>
-        <View style={styles.courseCardMeta}>
-          <Text style={styles.courseCardMetaText}>{coverage.unitCount} units</Text>
-          <Text style={styles.courseCardMetaText}>{coverage.lessonCount} lessons</Text>
-          <Text style={styles.courseCardMetaText}>{coverage.assessmentCount} checks</Text>
-        </View>
-        <View style={styles.courseProgressSummary}>
-          <View style={styles.rowBetween}>
-            <Text style={styles.panelTitle}>{enrollment ? "Your progress" : "Ready when you are"}</Text>
-            <Text style={styles.mutedText}>{completedCount}/{coverage.lessonCount}</Text>
-          </View>
-          <View style={styles.progressTrack} accessibilityLabel="Course progress">
-            <View style={[styles.progressFill, { width: `${progress * 100}%` }]} />
-          </View>
-          {!enrollment ? (
-            <Pressable onPress={onEnroll} accessibilityRole="button" style={({ pressed }) => [styles.primaryAction, pressed && styles.pressed]}>
-              <Text style={styles.primaryActionText}>Start this course</Text>
-              <Ionicons name="arrow-forward" size={18} color={colors.white} />
-            </Pressable>
-          ) : null}
-        </View>
+  function continueCourse() {
+    if (!nextLesson) return;
+    if (!enrollment) onEnroll();
+    onSelectLesson(nextLesson.id);
+  }
+
+  return <View style={styles.browseScreen}>
+    <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back to courses" style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
+      <Ionicons name="arrow-back" size={18} color={theme.action} /><Text style={styles.courseBackText}>All courses</Text>
+    </Pressable>
+    <View style={styles.courseOverviewHero}>
+      <View style={[styles.courseHeroTop, stack && { flexDirection: "column", alignItems: "stretch" }]}>
+        <View style={styles.courseHeroCopy}><Text accessibilityRole="header" style={styles.courseOverviewTitle}>{course.title}</Text></View>
+        <Image source={require("../../../packages/design-system/assets/reference-v1/connected-study.png")} accessible={false} resizeMode="contain" style={[styles.courseHeroArt, stack && { width: "100%", height: 120 }]}/>
       </View>
-      <View style={styles.outlineHeader}>
-        <View>
-          <Text style={styles.eyebrowViolet}>COURSE OUTLINE</Text>
-          <Text style={styles.panelTitle}>Work through the path</Text>
-        </View>
-        <Text style={styles.mutedText}>In order</Text>
+      <Text style={styles.overviewPrompt}>{course.audience}</Text>
+      <View style={styles.courseCardMeta}>
+        <Text style={styles.courseCardMetaText}>{coverage.unitCount} units</Text>
+        <Text style={styles.courseCardMetaText}>{coverage.lessonCount} lessons</Text>
+        <Text style={styles.courseCardMetaText}>{coverage.assessmentCount} checks</Text>
       </View>
+      <View style={styles.courseProgressSummary}>
+        <Text style={styles.courseProgressText}>{completedCount}/{coverage.lessonCount} lessons complete</Text>
+        <Pressable onPress={continueCourse} accessibilityRole="button" accessibilityLabel={!enrollment ? "Start this course" : complete ? "Review this course" : "Continue learning"} style={({ pressed }) => [styles.coursePrimary, pressed && styles.pressed]}>
+          <Text style={styles.coursePrimaryText}>{!enrollment ? "Start this course" : complete ? "Review this course" : "Continue learning"}</Text><Ionicons name="arrow-forward" size={20} color={theme.onAction} />
+        </Pressable>
+        {nextLesson ? <Text style={styles.courseProgressText}>{complete ? "Review" : "Next"}: {nextLesson.title} · About {nextLesson.estimatedMinutes} min</Text> : null}
+      </View>
+    </View>
+    <View style={styles.courseOutlineIntro}>
+      <Text accessibilityRole="header" style={styles.courseSectionTitle}>Course outline</Text>
+      <Text style={styles.courseSectionCopy}>Work through the path at your own pace.</Text>
+    </View>
       {course.units.map((unit, unitIndex) => (
         <View key={unit.id} style={styles.unitOutlineCard}>
           <View style={styles.unitOutlineHeader}>
@@ -1773,11 +1495,11 @@ function CourseOverview({ course, coverage, enrollment, onBack, onEnroll, onSele
             return (
               <Pressable key={lesson.id} onPress={() => onSelectLesson(lesson.id)} accessibilityRole="button" accessibilityLabel={`${lesson.title} lesson`} style={({ pressed }) => [styles.outlineLesson, complete && styles.outlineLessonComplete, pressed && styles.pressed]}>
                 <View style={[styles.lessonStatusDot, complete && styles.lessonStatusDotComplete]}>
-                  {complete ? <Ionicons name="checkmark" size={14} color={colors.white} /> : <Text style={styles.lessonStatusNumber}>{lessonIndex + 1}</Text>}
+                  {complete ? <Ionicons name="checkmark" size={14} color={theme.onAction} /> : <Text style={styles.lessonStatusNumber}>{lessonIndex + 1}</Text>}
                 </View>
                 <View style={styles.outlineLessonCopy}>
-                  <Text style={styles.outlineLessonTitle}>{lesson.title}</Text>
-                  <Text style={styles.mutedText}>{lesson.estimatedMinutes} min · {complete ? "Complete" : "Ready to learn"}</Text>
+                  <Text style={[styles.outlineLessonTitle,lesson.id===nextLesson?.id&&!complete&&{color:theme.action}]}>{lesson.title}</Text>
+                  <Text style={styles.mutedText}>{lesson.estimatedMinutes} min · {complete ? "Complete" : lesson.id===nextLesson?.id?"Next lesson":"Ready to learn"}</Text>
                 </View>
                 <Ionicons name="chevron-forward" size={18} color={colors.muted} />
               </Pressable>
@@ -1785,8 +1507,12 @@ function CourseOverview({ course, coverage, enrollment, onBack, onEnroll, onSele
           })}
         </View>
       ))}
+    <View style={styles.courseLinks}>
+      <Text accessibilityRole="header" style={styles.courseSectionTitle}>Learn the techniques</Text>
+      <Text style={styles.courseSectionCopy}>{techniqueLessons.length} focused lessons cover all {codingProblems.length} coding exercises. Follow the worked traces, compare JavaScript and Python, and check your understanding.</Text>
+      {course.units.filter(unit => unit.lessons.some(item => getTechniqueLesson(item.id))).map(unit => <Pressable key={unit.id} onPress={() => onSelectLesson(unit.lessons[0]!.id)} accessibilityRole="button" style={({ pressed }) => [styles.courseSecondary, pressed && styles.pressed]}><Text style={styles.courseSecondaryText}>{unit.title}</Text></Pressable>)}
     </View>
-  );
+  </View>;
 }
 
 function MetricPill({ label }: { label: string }) {
@@ -1797,7 +1523,8 @@ function MetricPill({ label }: { label: string }) {
   );
 }
 
-function NativeCourseLesson({ lesson, lessonNumber, lessonCount, results, deepDive, lessonComplete, hasPassedCheck, completeLabel, onBack, onOpenDeepDive, onCompleteLesson, onAnswer }: { lesson: CourseLesson | undefined; lessonNumber: number; lessonCount: number; results: Record<string, CourseCheckResult>; deepDive: boolean; lessonComplete: boolean; hasPassedCheck: boolean; completeLabel: string; onBack: () => void; onOpenDeepDive: () => void; onCompleteLesson: () => void; onAnswer: (quizId: string, optionId: string) => void }) {
+function NativeCourseLesson({ course, lesson, lessonNumber, lessonCount, results, deepDive, lessonComplete, hasPassedCheck, completeLabel, onBack, onOpenDeepDive, onCompleteLesson, onAnswer, onPractice, onLesson }: { course: Course; lesson: CourseLesson | undefined; lessonNumber: number; lessonCount: number; results: Record<string, CourseCheckResult>; deepDive: boolean; lessonComplete: boolean; hasPassedCheck: boolean; completeLabel: string; onBack: () => void; onOpenDeepDive: () => void; onCompleteLesson: () => void; onAnswer: (quizId: string, optionId: string) => void; onPractice: (problemId?: string) => void; onLesson: (lessonId: string) => void }) {
+  const { theme } = useLearningAppearance();
   const [blockIndex, setBlockIndex] = useState(0);
 
   useEffect(() => {
@@ -1811,21 +1538,24 @@ function NativeCourseLesson({ lesson, lessonNumber, lessonCount, results, deepDi
   const currentBlock = lesson.blocks[blockIndex];
   const atStart = blockIndex === 0;
   const atEnd = blockIndex === lesson.blocks.length - 1;
+  const prerequisites = (lesson.prerequisites ?? []).flatMap(id => { const item = findLesson(course, id); return item ? [item] : []; });
+  const relatedIds = new Set(techniqueProblemIds(lesson.id));
+  const relatedProblems = codingProblems.filter(problem => relatedIds.has(problem.id));
 
   return (
     <View style={styles.lessonPlayer}>
       <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back to course outline" style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-        <Ionicons name="arrow-back" size={18} color={colors.ink} />
+        <Ionicons name="arrow-back" size={18} color={theme.action} />
         <Text style={styles.backButtonText}>Course outline</Text>
       </Pressable>
       <View style={styles.lessonPlayerHeader}>
         <View style={styles.lessonPlayerHeaderCopy}>
-          <Text style={styles.eyebrowViolet}>{deepDive ? "DEEP DIVE" : "STEP-BY-STEP"}</Text>
           <Text accessibilityRole="header" style={styles.lessonPlayerTitle}>{lesson.title}</Text>
         </View>
-        <Text style={styles.lessonNumber}>{lessonNumber}/{lessonCount}</Text>
+        <Text style={styles.lessonNumber}>{deepDive ? "Deep dive" : "Step-by-step"} · Lesson {lessonNumber} of {lessonCount} · About {lesson.estimatedMinutes} min</Text>
       </View>
       <Text style={styles.prompt}>{lesson.summary}</Text>
+      {prerequisites.length ? <View style={styles.microBlock}><Text style={styles.panelTitle}>Before this lesson</Text><Text style={styles.mutedText}>Revisit a foundation whenever you need it.</Text>{prerequisites.map(item => <Pressable key={item.id} onPress={() => onLesson(item.id)} accessibilityRole="button" accessibilityLabel={`Prerequisite: ${item.title}`} style={({ pressed }) => [styles.secondaryAction, pressed && styles.pressed]}><Text style={styles.secondaryActionText}>{item.title}</Text></Pressable>)}</View> : null}
       <View style={styles.outcomeRow}>
         {lesson.outcomes.map((outcome) => (
           <View key={outcome} style={styles.outcomePill}>
@@ -1833,47 +1563,48 @@ function NativeCourseLesson({ lesson, lessonNumber, lessonCount, results, deepDi
           </View>
         ))}
       </View>
-      {!deepDive ? <NativeLessonGuide lesson={lesson} /> : null}
-      <View style={styles.materialProgressHeader}>
-        <Text style={styles.panelTitle}>{deepDive ? "Concept deep dive" : "Lesson material"}</Text>
-        <Text style={styles.mutedText}>{blockIndex + 1} of {lesson.blocks.length}</Text>
-      </View>
-      <View style={styles.progressTrack} accessibilityLabel="Lesson material progress">
-        <View style={[styles.progressFill, { width: `${((blockIndex + 1) / lesson.blocks.length) * 100}%` }]} />
-      </View>
-      {currentBlock ? <NativeCourseBlock block={currentBlock} result={currentBlock.kind === "quiz" ? results[currentBlock.id] : undefined} onAnswer={onAnswer} /> : null}
-      <View style={styles.materialControls}>
-        <Pressable onPress={() => setBlockIndex((current) => Math.max(current - 1, 0))} disabled={atStart} accessibilityRole="button" accessibilityLabel="Previous material" accessibilityState={{ disabled: atStart }} style={({ pressed }) => [styles.secondaryAction, atStart && styles.disabledAction, pressed && styles.pressed]}>
-          <Ionicons name="arrow-back" size={17} color={colors.ink} />
+      <Text accessibilityRole="header" style={styles.panelTitle}>{deepDive ? "Concept deep dive" : "Lesson material"}</Text>
+      <LessonPosition steps={lesson.blocks.map(block=>block.title)} current={blockIndex} label="Lesson material position" compact/>
+      {currentBlock ? <NativeCourseBlock block={currentBlock} result={currentBlock.kind === "quiz" ? results[currentBlock.id] : undefined} onAnswer={onAnswer} onPractice={onPractice} /> : null}
+      <View style={styles.courseMaterialControls}>
+        <Pressable onPress={() => setBlockIndex((current) => Math.max(current - 1, 0))} disabled={atStart} accessibilityRole="button" accessibilityLabel="Previous material" accessibilityState={{ disabled: atStart }} style={({ pressed }) => [styles.courseSecondary, styles.courseControl, atStart && styles.disabledAction, pressed && styles.pressed]}>
+          <Ionicons name="arrow-back" size={17} color={theme.action} />
           <Text style={styles.secondaryActionText}>Previous</Text>
         </Pressable>
-        <Pressable onPress={() => setBlockIndex((current) => Math.min(current + 1, lesson.blocks.length - 1))} disabled={atEnd} accessibilityRole="button" accessibilityLabel="Next material" accessibilityState={{ disabled: atEnd }} style={({ pressed }) => [styles.primaryAction, atEnd && styles.disabledAction, pressed && styles.pressed]}>
-          <Text style={styles.primaryActionText}>{atEnd ? "End of lesson" : "Next"}</Text>
-          {!atEnd ? <Ionicons name="arrow-forward" size={17} color={colors.white} /> : null}
+        <Pressable onPress={() => setBlockIndex((current) => Math.min(current + 1, lesson.blocks.length - 1))} disabled={atEnd} accessibilityRole="button" accessibilityLabel="Next material" accessibilityState={{ disabled: atEnd }} style={({ pressed }) => [styles.coursePrimary, styles.courseControl, atEnd && styles.disabledAction, pressed && styles.pressed]}>
+          <Text style={styles.coursePrimaryText}>{atEnd ? "End of lesson" : "Next"}</Text>
+          {!atEnd ? <Ionicons name="arrow-forward" size={17} color={theme.onAction} /> : null}
         </Pressable>
       </View>
+      {!deepDive ? <NativeLessonGuide lesson={lesson} /> : null}
+      <NativeLessonIntuition lessonId={lesson.id} />
       {!deepDive ? (
         <Pressable onPress={onOpenDeepDive} accessibilityRole="button" accessibilityLabel="Open deep dive" style={({ pressed }) => [styles.deepDiveAction, pressed && styles.pressed]}>
-          <Ionicons name="expand-outline" size={18} color={colors.violet} />
+          <Ionicons name="expand-outline" size={18} color={theme.action} />
           <View style={styles.deepDiveCopy}>
             <Text style={styles.deepDiveTitle}>Go deeper</Text>
             <Text style={styles.deepDiveText}>Focus on each interactive concept without leaving the lesson.</Text>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={colors.violet} />
+          <Ionicons name="chevron-forward" size={18} color={theme.action} />
         </Pressable>
       ) : null}
       {lessonComplete ? <Text style={styles.syncText}>Lesson complete. Return to the outline for your next step.</Text> : null}
       {!lessonComplete && atEnd ? (
-        <Pressable onPress={onCompleteLesson} disabled={!hasPassedCheck} accessibilityRole="button" accessibilityState={{ disabled: !hasPassedCheck }} style={({ pressed }) => [styles.primaryAction, !hasPassedCheck && styles.disabledAction, pressed && styles.pressed]}>
+        <Pressable onPress={onCompleteLesson} disabled={!hasPassedCheck} accessibilityRole="button" accessibilityLabel={completeLabel} accessibilityState={{ disabled: !hasPassedCheck }} style={({ pressed }) => [styles.primaryAction, !hasPassedCheck && styles.disabledAction, pressed && styles.pressed]}>
           <Text style={styles.primaryActionText}>{completeLabel}</Text>
-          <Ionicons name="checkmark" size={18} color={colors.white} />
+          <Ionicons name="checkmark" size={18} color={theme.onAction} />
         </Pressable>
       ) : null}
+      {!lessonComplete && !hasPassedCheck && atEnd ? <Text style={styles.mutedText}>Pass every lesson check to unlock completion.</Text> : null}
+      {relatedProblems.length ? <View style={styles.microBlock}><Text style={styles.panelTitle}>Put the technique to work</Text><Text style={styles.mutedText}>Apply the reasoning in your editor. Submitted code must pass every test to record a solved exercise.</Text>{relatedProblems.map(problem => <Pressable key={problem.id} onPress={() => onPractice(problem.id)} accessibilityRole="button" accessibilityLabel={`Practice ${problem.title}`} style={({ pressed }) => [styles.secondaryAction, pressed && styles.pressed]}><Text style={styles.secondaryActionText}>{problem.title} · {problem.difficulty}</Text></Pressable>)}</View> : null}
+      {lesson.sources?.length ? <View style={styles.microBlock}><Text style={styles.panelTitle}>Read the original sources</Text>{lesson.sources.map(source => <View key={source.id}><Pressable onPress={() => { if (source.url === "/practice") { onPractice(); return; } void Linking.openURL(source.url).catch(() => AccessibilityInfo.announceForAccessibility("The source could not be opened. Try again when connected.")); }} accessibilityRole="link" accessibilityLabel={source.title} style={({ pressed }) => [styles.secondaryAction, pressed && styles.pressed]}><Text style={styles.secondaryActionText}>{source.title}</Text></Pressable><Text style={styles.mutedText}>{source.section} · {source.scope}</Text></View>)}</View> : null}
     </View>
   );
 }
 
 function NativeLessonGuide({ lesson }: { lesson: CourseLesson }) {
+  const { theme } = useLearningAppearance();
+  const [expanded, setExpanded] = useState(false);
   const guide = getLessonLearningGuide(lesson);
   const cards = [
     ["Why", guide.why],
@@ -1882,31 +1613,21 @@ function NativeLessonGuide({ lesson }: { lesson: CourseLesson }) {
     ["Practice", guide.practicePrompt]
   ] as const;
 
-  return (
-    <View style={styles.lessonGuidePanel}>
-      <View style={styles.lessonGuideHeader}>
-        <Text style={styles.microKind}>Learning loop</Text>
-        <Text style={styles.stageCountPill}>{lesson.estimatedMinutes} min</Text>
-      </View>
-      <Text style={styles.panelTitle}>Predict, watch, try, explain</Text>
-      <View style={styles.guideGrid}>
-        {cards.map(([label, body]) => (
-          <View key={label} style={styles.guideCell}>
-            <Text style={styles.guideLabel}>{label}</Text>
-            <Text style={styles.guideText}>{body}</Text>
-          </View>
-        ))}
-      </View>
-      <View style={styles.guideCell}>
-        <Text style={styles.guideLabel}>Trap</Text>
-        <Text style={styles.guideText}>{guide.commonTrap}</Text>
-      </View>
-      <Text style={styles.explainBackText}>Explain it back: {guide.explainBack}</Text>
-    </View>
-  );
+  return <View style={styles.courseGuide}>
+    <Pressable onPress={() => setExpanded(value => !value)} accessibilityRole="button" accessibilityLabel={expanded ? "Hide learning guide" : "Show learning guide"} accessibilityHint="Why this matters, a worked example, and common traps" accessibilityState={{ expanded }} style={styles.courseGuideToggle}>
+      <Text style={[styles.courseGuideTitle, { flex: 1 }]}>Learning guide</Text>
+      <Ionicons name={expanded ? "chevron-up" : "chevron-down"} size={20} color={theme.muted} />
+    </Pressable>
+    {expanded ? <View style={{ gap: 16 }}>
+      <Text style={styles.courseSectionTitle}>Predict, watch, try, explain</Text>
+      {cards.map(([label, body]) => <View key={label} style={{ gap: 6 }}><Text style={styles.courseGuideTitle}>{label}</Text><Text style={styles.courseSectionCopy}>{body}</Text></View>)}
+      <View style={{ gap: 6 }}><Text style={styles.courseGuideTitle}>Trap</Text><Text style={styles.courseSectionCopy}>{guide.commonTrap}</Text></View>
+      <Text style={styles.courseSectionCopy}>Explain it back: {guide.explainBack}</Text>
+    </View> : null}
+  </View>;
 }
 
-function NativeCourseBlock({ block, result, onAnswer }: { block: CourseBlock; result?: CourseCheckResult; onAnswer: (quizId: string, optionId: string) => void }) {
+function NativeCourseBlock({ block, result, onAnswer, onPractice }: { block: CourseBlock; result?: CourseCheckResult; onAnswer: (quizId: string, optionId: string) => void; onPractice: (problemId?: string) => void }) {
   if (block.kind === "diagram") {
     return <NativeDiagramBlock block={block} />;
   }
@@ -1917,7 +1638,7 @@ function NativeCourseBlock({ block, result, onAnswer }: { block: CourseBlock; re
     return <NativeCourseQuiz block={block} result={result} onAnswer={onAnswer} />;
   }
   if (block.kind === "lab") {
-    return <NativeLabBlock block={block} />;
+    return <NativeLabBlock block={block} onPractice={onPractice} />;
   }
   if (block.kind === "code-trace") {
     return <NativeCodeTraceBlock block={block} />;
@@ -1931,18 +1652,17 @@ function NativeCourseBlock({ block, result, onAnswer }: { block: CourseBlock; re
   if (block.kind === "text") {
     return (
       <View style={styles.microBlock}>
-        <Text style={styles.microKind}>Read</Text>
         <Text style={styles.microTitle}>{block.title}</Text>
-        <Text style={styles.mutedText}>{block.body[0]}</Text>
+        {block.body.map((paragraph, index) => <Text key={index} style={styles.mutedText}>{paragraph}</Text>)}
       </View>
     );
   }
   if (block.kind === "audio") {
     return (
       <View style={styles.microBlock}>
-        <Text style={styles.microKind}>Listen</Text>
         <Text style={styles.microTitle}>{block.title}</Text>
         <Text style={styles.mutedText}>{block.durationSeconds}s brief</Text>
+        <Text style={styles.mutedText}>{block.script}</Text>
       </View>
     );
   }
@@ -1950,6 +1670,9 @@ function NativeCourseBlock({ block, result, onAnswer }: { block: CourseBlock; re
 }
 
 function NativeDiagramBlock({ block }: { block: DiagramBlock }) {
+  if (block.renderer.component === "structure-diagram") {
+    return <NativeStructureDiagram block={block} />;
+  }
   if (block.id === "binary-search-window") {
     return <NativeBinarySearchWindow block={block} />;
   }
@@ -1960,30 +1683,51 @@ function NativeDiagramBlock({ block }: { block: DiagramBlock }) {
   return <NativeAnimatedStage block={block} />;
 }
 
+function NativeStructureDiagram({ block }: { block: DiagramBlock }) {
+  type Node = { id: string; label: string };
+  type Edge = { from: string; to: string; label?: string };
+  const nodes = (Array.isArray(block.data.nodes) ? block.data.nodes : []).filter((value): value is Node => (
+    Boolean(value) && typeof value === "object" && typeof value.id === "string" && typeof value.label === "string"
+  ));
+  const nodeById = new Map(nodes.map(node => [node.id, node]));
+  const edges = (Array.isArray(block.data.edges) ? block.data.edges : []).filter((value): value is Edge => (
+    Boolean(value) && typeof value === "object" && typeof value.from === "string" && typeof value.to === "string"
+    && nodeById.has(value.from) && nodeById.has(value.to)
+  ));
+  const alt = typeof block.data.alt === "string" ? block.data.alt : block.renderer.fallback;
+  const caption = typeof block.data.caption === "string" ? block.data.caption : block.prompt;
+  return (
+    <View style={styles.microBlock}>
+      <Text style={styles.microTitle}>{block.title}</Text>
+      {block.prompt !== caption ? <Text style={styles.mutedText}>{block.prompt}</Text> : null}
+      <Text style={styles.visualCaption}>{caption}</Text>
+      <Text accessibilityRole="header" style={styles.guideLabel}>Diagram in words</Text>
+      <Text style={styles.mutedText}>{alt}</Text>
+      <Text style={styles.guideLabel}>Nodes</Text>
+      {nodes.map(node => <Text key={node.id} style={styles.mutedText}>{node.label}</Text>)}
+      <Text style={styles.guideLabel}>Directed relations</Text>
+      {edges.map((edge, index) => <Text key={`${edge.from}-${edge.to}-${index}`} style={styles.mutedText}>{nodeById.get(edge.from)!.label} → {nodeById.get(edge.to)!.label}{edge.label ? ` (${edge.label})` : ""}.</Text>)}
+    </View>
+  );
+}
+
 function NativeBinarySearchWindow({ block }: { block: DiagramBlock }) {
+  const reduced = useReducedMotion();
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [autoPlaying, setAutoPlaying] = useState(false);
   const values = Array.isArray(block.data.values) ? block.data.values.filter((value): value is number => typeof value === "number") : [4, 8, 12, 16, 20, 24, 28];
   const target = typeof block.data.target === "number" ? block.data.target : 20;
-  const windows = [
-    [0, values.length - 1],
-    [Math.floor(values.length / 2), values.length - 1],
-    [Math.floor(values.length / 2) + 1, values.length - 2],
-    [values.indexOf(target), values.indexOf(target)]
-  ];
+  const frames = buildBinarySearchTrace(values, target);
+  const windows = frames.map(frame => [frame.low, frame.high]);
   const clampedStep = Math.min(step, windows.length - 1);
   const [lo, hi] = windows[clampedStep] ?? [0, values.length - 1];
-  const traceSteps = [
-    { label: "Predict", note: "Start with every value in the possible window." },
-    { label: "Compare", note: "Compare mid value 16, then move low because 20 is larger." },
-    { label: "Discard", note: "Only discard values that cannot contain the target." },
-    { label: "Converge", note: "Only 20 remains, so the invariant survived each cut." }
-  ];
+  const traceSteps = frames.map((frame, i) => ({ label: i === 0 ? "Predict" : frame.found ? "Converge" : frame.middle !== null ? "Compare" : "Discard", note: frame.note }));
   const atStart = clampedStep === 0;
   const atEnd = clampedStep === windows.length - 1;
 
   useEffect(() => {
+    if (reduced) { setAutoPlaying(false); return; }
     if (!autoPlaying) {
       return;
     }
@@ -1995,7 +1739,7 @@ function NativeBinarySearchWindow({ block }: { block: DiagramBlock }) {
       setStep((current) => Math.min(current + 1, windows.length - 1));
     }, 520);
     return () => clearTimeout(timeout);
-  }, [atEnd, autoPlaying, clampedStep, windows.length]);
+  }, [atEnd, autoPlaying, clampedStep, windows.length, reduced]);
 
   function nextSearchStep() {
     setPlaying(true);
@@ -2026,14 +1770,13 @@ function NativeBinarySearchWindow({ block }: { block: DiagramBlock }) {
 
   return (
     <View style={styles.microBlock}>
-      <Text style={styles.microKind}>D3-native fallback</Text>
       <Text style={styles.microTitle}>{block.title}</Text>
       <Text style={styles.stageCountPill}>Search step {clampedStep + 1} of {windows.length}</Text>
       <View accessible accessibilityRole="image" accessibilityLabel={`Native binary search window. Window ${lo + 1}-${hi + 1}; target ${target}`} style={styles.nativeBinaryWindow}>
         <View style={styles.binaryRow}>
           {values.map((value, index) => {
             const active = index >= lo && index <= hi;
-            const found = value === target && lo === hi;
+            const found = frames[clampedStep].found && frames[clampedStep].middle === index;
             return (
               <View key={value} style={[styles.numberCell, active && styles.numberCellActive, found && styles.numberCellFound]}>
                 <Text style={styles.numberText}>{value}</Text>
@@ -2046,7 +1789,7 @@ function NativeBinarySearchWindow({ block }: { block: DiagramBlock }) {
       <View style={styles.stageChipGrid}>
         {traceSteps.map((traceStep, index) => (
           <Pressable
-            key={traceStep.label}
+            key={index}
             onPress={() => {
               setPlaying(true);
               setAutoPlaying(false);
@@ -2061,7 +1804,7 @@ function NativeBinarySearchWindow({ block }: { block: DiagramBlock }) {
         ))}
       </View>
       <Text style={styles.syncText}>{traceSteps[clampedStep]?.note}</Text>
-      <NativePlaybackControls
+      <NativePlaybackControls manualOnly={reduced}
         playLabel="Play mobile search"
         nextLabel="Next search step"
         previousLabel="Previous search step"
@@ -2087,7 +1830,6 @@ function NativeDPGrid({ block }: { block: DiagramBlock }) {
 
   return (
     <View style={styles.microBlock}>
-      <Text style={styles.microKind}>Native grid</Text>
       <Text style={styles.microTitle}>{block.title}</Text>
       <Text style={styles.stageCountPill}>Cells {filled} of {total}</Text>
       <View accessible accessibilityRole="image" accessibilityLabel="Native DP grid fill" style={styles.nativeGrid}>
@@ -2134,7 +1876,6 @@ function NativeCoinChangeStage({ block }: { block: SimulationBlock }) {
 
   return (
     <View style={styles.microBlock}>
-      <Text style={styles.microKind}>DP table</Text>
       <Text style={styles.microTitle}>{block.title}</Text>
       <Text style={styles.mutedText}>Coins [1, 3, 4] · each cell stores the fewest coins for its amount.</Text>
       <View accessible accessibilityRole="image" accessibilityLabel={`Coin change table filled through amount ${filled}`} style={styles.nativeGrid}>
@@ -2164,7 +1905,6 @@ function NativeEditDistanceStage({ block }: { block: SimulationBlock }) {
 
   return (
     <View style={styles.microBlock}>
-      <Text style={styles.microKind}>Alignment grid</Text>
       <Text style={styles.microTitle}>{block.title}</Text>
       <Text style={styles.mutedText}>Transform CAT into CUT. Matches inherit the diagonal; mismatches pay one edit.</Text>
       <View accessible accessibilityRole="image" accessibilityLabel={`Edit distance table filled through cell ${filled} of ${values.length}`} style={styles.nativeGrid}>
@@ -2192,7 +1932,6 @@ function NativeTreeRotation({ block }: { block: SimulationBlock }) {
 
   return (
     <View style={styles.microBlock}>
-      <Text style={styles.microKind}>Spatial model</Text>
       <Text style={styles.microTitle}>{block.title}</Text>
       <Text style={styles.mutedText}>Rotate the hierarchy and watch the local shape change without changing inorder.</Text>
       <View accessible accessibilityRole="image" accessibilityLabel="Native tree rotation surface" style={styles.rotationSurface}>
@@ -2222,53 +1961,24 @@ function NativeTreeRotation({ block }: { block: SimulationBlock }) {
   );
 }
 
-function NativeCourseQuiz({ block, result, onAnswer }: { block: QuizBlock; result?: CourseCheckResult; onAnswer: (quizId: string, optionId: string) => void }) {
-  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (result) {
-      AccessibilityInfo.announceForAccessibility(result.feedback);
-    }
-  }, [result]);
-
-  return (
-    <View style={styles.quizBox}>
-      <Text style={styles.quizLabel}>course check</Text>
-      <Text style={styles.quizQuestion}>{block.question}</Text>
-      {block.options.map((option) => (
-        <Pressable
-          key={option.id}
-          onPress={() => {
-            setSelectedOptionId(option.id);
-            onAnswer(block.id, option.id);
-          }}
-          accessibilityRole="button"
-          accessibilityState={{ selected: selectedOptionId === option.id }}
-          style={({ pressed }) => [styles.answerButton, selectedOptionId === option.id && styles.answerButtonSelected, pressed && styles.pressed]}
-        >
-          <Text style={styles.answerText}>{option.label}</Text>
-        </Pressable>
-      ))}
-      <Text accessibilityLiveRegion="polite" style={[styles.feedback, result?.correct && styles.feedbackCorrect]}>{result ? result.feedback : "Choose an answer to unlock the next block."}</Text>
-    </View>
-  );
+function NativeCourseQuiz(props: { block: QuizBlock; result?: CourseCheckResult; onAnswer: (quizId: string, optionId: string) => void }) {
+  return <CourseCheck key={props.block.id} {...props}/>;
 }
 
-function NativeLabBlock({ block }: { block: LabBlock }) {
+function NativeLabBlock({ block, onPractice }: { block: LabBlock; onPractice: (problemId?: string) => void }) {
   if (block.renderer.component === "coding-lab" && block.starterCode && block.testCases && block.testCases.length > 0) {
-    return <NativeCodingLabBrief block={block} />;
+    return <NativeCodingLabBrief block={block} onPractice={onPractice} />;
   }
   return <NativeAnimatedStage block={block} />;
 }
 
-function NativeCodingLabBrief({ block }: { block: LabBlock }) {
+function NativeCodingLabBrief({ block, onPractice }: { block: LabBlock; onPractice: (problemId?: string) => void }) {
   const [revealedHints, setRevealedHints] = useState(0);
   const hints = block.hints ?? [];
   const testCases = block.testCases ?? [];
 
   return (
     <View style={styles.microBlock}>
-      <Text style={styles.microKind}>Coding lab · {block.xp} XP</Text>
       <Text style={styles.microTitle}>{block.title}</Text>
       <Text style={styles.mutedText}>{block.task}</Text>
       <Text style={styles.codeSnippet}>{block.starterCode}</Text>
@@ -2294,12 +2004,15 @@ function NativeCodingLabBrief({ block }: { block: LabBlock }) {
           ))}
         </>
       ) : null}
-      <Text style={styles.syncText}>Open the web app to run the code against these checks.</Text>
+      <Pressable accessibilityRole="button" accessibilityLabel="Open coding practice for this lesson" onPress={() => onPractice(codingProblemForLab(block.id)?.id)} style={({ pressed }) => [styles.primaryAction, pressed && styles.pressed]}><Text style={styles.primaryActionText}>Open coding practice</Text><Ionicons name="code-slash-outline" size={20} color={colors.white} /></Pressable>
     </View>
   );
 }
 
 function NativeCodeTraceBlock({ block }: { block: Extract<CourseBlock, { kind: "code-trace" }> }) {
+  const reduced = useReducedMotion();
+  const manualOnly = block.id.startsWith("technique-");
+  const languageLabel = block.language === "javascript" ? "JavaScript" : block.language === "python" ? "Python" : block.language;
   const [traceStep, setTraceStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [autoPlaying, setAutoPlaying] = useState(false);
@@ -2307,7 +2020,10 @@ function NativeCodeTraceBlock({ block }: { block: Extract<CourseBlock, { kind: "
   const atStart = clampedStep === 0;
   const atEnd = clampedStep === block.tracePoints.length - 1;
 
+  useEffect(() => { setTraceStep(0); setPlaying(false); setAutoPlaying(false); }, [block.id]);
+
   useEffect(() => {
+    if (reduced) { setAutoPlaying(false); return; }
     if (!autoPlaying) {
       return;
     }
@@ -2319,7 +2035,7 @@ function NativeCodeTraceBlock({ block }: { block: Extract<CourseBlock, { kind: "
       setTraceStep((current) => Math.min(current + 1, block.tracePoints.length - 1));
     }, 520);
     return () => clearTimeout(timeout);
-  }, [atEnd, autoPlaying, block.tracePoints.length, clampedStep]);
+  }, [atEnd, autoPlaying, block.tracePoints.length, clampedStep, reduced]);
 
   function nextTraceStep() {
     setPlaying(true);
@@ -2350,21 +2066,22 @@ function NativeCodeTraceBlock({ block }: { block: Extract<CourseBlock, { kind: "
 
   return (
     <View style={styles.microBlock}>
-      <Text style={styles.microKind}>Trace</Text>
       <Text style={styles.microTitle}>{block.title}</Text>
-      <Text style={styles.codeSnippet}>{block.code}</Text>
-      <View style={styles.traceList}>
+      <Text selectable style={[styles.codeSnippet, manualOnly && { fontFamily: Platform.OS === "ios" ? "Menlo" : "monospace", fontWeight: "400" }]}>{block.code}</Text>
+      {manualOnly ? <Text style={styles.mutedText}>Adapt this pattern to the exercise’s function signature and return contract.</Text> : null}
+      {!manualOnly ? <View style={styles.traceList}>
         {block.tracePoints.map((point, index) => (
           <Text key={point} style={[styles.tracePoint, index === clampedStep && styles.tracePointActive]}>
             {index + 1}. {point}
           </Text>
         ))}
-      </View>
-      <Text style={styles.syncText}>Trace state {clampedStep + 1}: {block.tracePoints[clampedStep]}</Text>
+      </View> : null}
+      <Text style={styles.syncText}>{manualOnly ? "Worked step" : "Trace state"} {clampedStep + 1}: {block.tracePoints[clampedStep]}</Text>
       <NativePlaybackControls
+        manualOnly={manualOnly || reduced}
         playLabel="Play trace walkthrough"
-        nextLabel="Next trace step"
-        previousLabel="Previous trace step"
+        nextLabel={manualOnly ? `Next ${languageLabel} worked step` : "Next trace step"}
+        previousLabel={manualOnly ? `Previous ${languageLabel} worked step` : "Previous trace step"}
         resetLabel="Reset trace"
         playing={playing || autoPlaying}
         autoPlaying={autoPlaying}
@@ -2385,7 +2102,6 @@ function NativeProjectBlock({ block }: { block: Extract<CourseBlock, { kind: "pr
 
   return (
     <View style={styles.microBlock}>
-      <Text style={styles.microKind}>Project</Text>
       <Text style={styles.microTitle}>{block.title}</Text>
       <Text style={styles.mutedText}>{block.brief}</Text>
       <View style={styles.traceList}>
@@ -2412,7 +2128,6 @@ function NativeProjectBlock({ block }: { block: Extract<CourseBlock, { kind: "pr
 function NativeReflectionBlock({ block }: { block: Extract<CourseBlock, { kind: "reflection" }> }) {
   return (
     <View style={styles.microBlock}>
-      <Text style={styles.microKind}>Reflect</Text>
       <Text style={styles.microTitle}>{block.title}</Text>
       <Text style={styles.mutedText}>{block.prompt}</Text>
     </View>
@@ -2422,6 +2137,7 @@ function NativeReflectionBlock({ block }: { block: Extract<CourseBlock, { kind: 
 type NativeStageBlock = DiagramBlock | SimulationBlock | LabBlock;
 
 function NativeAnimatedStage({ block }: { block: NativeStageBlock }) {
+  const reduced = useReducedMotion();
   const [stage, setStage] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [autoPlaying, setAutoPlaying] = useState(false);
@@ -2436,15 +2152,19 @@ function NativeAnimatedStage({ block }: { block: NativeStageBlock }) {
   });
 
   useEffect(() => {
+    if (reduced) { pulse.stopAnimation(); pulse.setValue(1); return; }
     pulse.setValue(0);
-    Animated.timing(pulse, {
+    const animation = Animated.timing(pulse, {
       toValue: 1,
       duration: 260,
       useNativeDriver: true
-    }).start();
-  }, [clampedStage, pulse]);
+    });
+    animation.start();
+    return () => animation.stop();
+  }, [clampedStage, pulse, reduced]);
 
   useEffect(() => {
+    if (reduced) { setAutoPlaying(false); return; }
     if (!autoPlaying) {
       return;
     }
@@ -2456,7 +2176,7 @@ function NativeAnimatedStage({ block }: { block: NativeStageBlock }) {
       setStage((current) => Math.min(current + 1, model.steps.length - 1));
     }, 520);
     return () => clearTimeout(timeout);
-  }, [atEnd, autoPlaying, clampedStage, model.steps.length]);
+  }, [atEnd, autoPlaying, clampedStage, model.steps.length, reduced]);
 
   function nextNativeStage() {
     setPlaying(true);
@@ -2487,10 +2207,9 @@ function NativeAnimatedStage({ block }: { block: NativeStageBlock }) {
 
   return (
     <View style={styles.microBlock}>
-      <Text style={styles.microKind}>{model.kicker}</Text>
       <Text style={styles.microTitle}>{block.title}</Text>
       <Text style={styles.mutedText}>{model.prompt}</Text>
-      <View accessible accessibilityRole="image" accessibilityLabel={`Native animated stage ${block.title}`} style={styles.nativeStageSurface}>
+      <View accessible accessibilityRole="image" accessibilityLabel={`Native animated stage ${block.title}`} accessibilityValue={{ text: `Stage ${clampedStage + 1} of ${model.steps.length}. ${model.steps.join(", ")}` }} style={styles.nativeStageSurface}>
         <View style={styles.nativeStageRail} />
         <View style={styles.nativeStageRow}>
           {model.steps.map((label, index) => {
@@ -2506,11 +2225,11 @@ function NativeAnimatedStage({ block }: { block: NativeStageBlock }) {
         <Text style={styles.visualCaption}>Stage {clampedStage + 1} of {model.steps.length}</Text>
       </View>
       <Text style={styles.syncText}>{model.feedback[clampedStage]}</Text>
-      <NativePlaybackControls
-        playLabel="Play native stage"
-        nextLabel="Next native stage"
-        previousLabel="Previous native stage"
-        resetLabel="Reset native stage"
+      <NativePlaybackControls manualOnly={reduced}
+        playLabel="Play example"
+        nextLabel="Next step"
+        previousLabel="Previous step"
+        resetLabel="Reset example"
         playing={playing || autoPlaying}
         autoPlaying={autoPlaying}
         atStart={atStart}
@@ -2526,6 +2245,7 @@ function NativeAnimatedStage({ block }: { block: NativeStageBlock }) {
 }
 
 function NativePlaybackControls({
+  manualOnly = false,
   playLabel,
   nextLabel,
   previousLabel,
@@ -2539,6 +2259,7 @@ function NativePlaybackControls({
   onPrevious,
   onReset
 }: {
+  manualOnly?: boolean;
   playLabel: string;
   nextLabel: string;
   previousLabel: string;
@@ -2554,7 +2275,7 @@ function NativePlaybackControls({
 }) {
   return (
     <View style={styles.playbackGrid}>
-      <PlaybackButton label={playLabel} icon={autoPlaying ? "pause-circle" : "play-circle-outline"} active={playing} onPress={onPlay} />
+      {!manualOnly ? <PlaybackButton label={playLabel} icon={autoPlaying ? "pause-circle" : "play-circle-outline"} active={playing} onPress={onPlay} /> : null}
       <PlaybackButton label={nextLabel} icon="play-skip-forward-outline" disabled={atEnd} onPress={onNext} />
       <PlaybackButton label={previousLabel} icon="play-skip-back-outline" disabled={atStart} onPress={onPrevious} />
       <PlaybackButton label={resetLabel} icon="refresh-outline" onPress={onReset} />
@@ -2564,7 +2285,7 @@ function NativePlaybackControls({
 
 function PlaybackButton({ label, icon, active = false, disabled = false, onPress }: { label: string; icon: keyof typeof Ionicons.glyphMap; active?: boolean; disabled?: boolean; onPress: () => void }) {
   return (
-    <Pressable disabled={disabled} onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: active, disabled }} style={({ pressed }) => [styles.playbackButton, active && styles.playbackButtonActive, disabled && styles.playbackButtonDisabled, pressed && !disabled && styles.pressed]}>
+    <Pressable disabled={disabled} onPress={onPress} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: active, disabled }} style={({ pressed }) => [styles.playbackButton, active && styles.playbackButtonActive, disabled && styles.playbackButtonDisabled, pressed && !disabled && styles.pressed]}>
       <Ionicons name={icon} size={17} color={active ? colors.white : colors.ink} />
       <Text style={[styles.playbackButtonText, active && styles.playbackButtonTextActive]}>{label}</Text>
     </Pressable>
@@ -2646,13 +2367,14 @@ function IconButton({ name, label, active = false, onPress }: { name: keyof type
   );
 }
 
-function BottomTabs({ selected, onSelect }: { selected: TabLabel; onSelect: (tab: TabLabel) => void }) {
-  const { width, fontScale } = useWindowDimensions();
+function BottomTabs({ largeText, selected, onSelect }: { largeText: boolean; selected: TabLabel; onSelect: (tab: TabLabel) => void }) {
+  const { width } = useWindowDimensions();
   const expanded = width >= 768;
-  const largeText = fontScale >= 1.3;
   const tabs: Array<{ label: TabLabel; icon: keyof typeof Ionicons.glyphMap }> = [
     { label: "Home", icon: "home-outline" },
-    { label: "Browse", icon: "compass-outline" },
+    { label: "For you", icon: "compass-outline" },
+    { label: "Learn", icon: "bulb-outline" },
+    { label: "Browse", icon: "layers-outline" },
     { label: "Play", icon: "game-controller-outline" },
     { label: "Progress", icon: "analytics-outline" }
   ];
@@ -2663,8 +2385,8 @@ function BottomTabs({ selected, onSelect }: { selected: TabLabel; onSelect: (tab
         const active = selected === tab.label;
         return (
           <Pressable key={tab.label} onPress={() => onSelect(tab.label)} accessibilityLabel={`${tab.label} tab`} accessibilityRole="tab" accessibilityState={{ selected: active }} style={[styles.tabButton, expanded && styles.tabButtonExpanded, largeText && !expanded && styles.tabButtonLarge, active && styles.tabActive]}>
-            <Ionicons name={tab.icon} size={20} color={active ? colors.white : colors.muted} />
-            <Text style={[styles.tabText, active && styles.tabTextActive]}>{tab.label}</Text>
+            <Ionicons name={tab.icon} size={20} color={active ? (colors === darkColors ? "#8BD4C4" : "#006B63") : colors.muted} />
+            <Text allowFontScaling={false} style={[styles.tabText, active && styles.tabTextActive]}>{tab.label}</Text>
           </Pressable>
         );
       })}
@@ -2674,29 +2396,35 @@ function BottomTabs({ selected, onSelect }: { selected: TabLabel; onSelect: (tab
 
 const styleCache = new Map<string, ReturnType<typeof createStyles>>();
 
-function getStyles(theme: ThemeColors, fontScale: number) {
-  const key = `${theme === darkColors ? "dark" : "light"}:${fontScale}`;
+function getStyles(theme: ThemeColors, fontScale: number, displayFont?: string, lessonSurface = false) {
+  const key = `${theme === darkColors ? "dark" : "light"}:${fontScale}:${displayFont ?? "system"}:${lessonSurface}`;
   const cached = styleCache.get(key);
   if (cached) {
     return cached;
   }
 
-  const nextStyles = createStyles(theme, fontScale);
+  const nextStyles = createStyles(theme, fontScale, displayFont, lessonSurface);
   styleCache.set(key, nextStyles);
   return nextStyles;
 }
 
-function createStyles(colors: ThemeColors, fontScale = 1) {
+function createStyles(colors: ThemeColors, fontScale = 1, displayFont?: string, lessonSurface = false) {
+  const isDark = colors === darkColors;
+  const learning = isDark ? learningDark : learningLight;
+  if (lessonSurface) colors = { ...colors, paper: learning.canvas, surface: learning.surface, ink: learning.ink, muted: learning.muted, line: learning.divider, teal: learning.action, tealDeep: learning.action, white: learning.onAction, tealSoft: learning.selection };
   const largeText = fontScale >= 1.3;
 
-  return StyleSheet.create({
+  const base = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: colors.paper
   },
+  scrollView: {
+    flex: 1
+  },
   content: {
     gap: 16,
-    padding: 18,
+    padding: 20,
     paddingBottom: largeText ? 220 : 118
   },
   contentExpanded: {
@@ -3231,85 +2959,6 @@ function createStyles(colors: ThemeColors, fontScale = 1) {
     fontSize: 16,
     fontWeight: "900"
   },
-  playIntro: {
-    backgroundColor: colors.ember,
-    borderColor: colors.emberDeep,
-    borderRadius: 28,
-    borderWidth: 1,
-    gap: 12,
-    overflow: "hidden",
-    padding: 20,
-    shadowColor: colors.emberDeep,
-    shadowOffset: { width: 0, height: 7 },
-    shadowOpacity: 0.2,
-    shadowRadius: 0
-  },
-  playIntroTopline: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 10
-  },
-  playIcon: {
-    alignItems: "center",
-    backgroundColor: colors.sun,
-    borderRadius: 99,
-    height: 38,
-    justifyContent: "center",
-    width: 38
-  },
-  playScreenTitle: {
-    color: colors.ink,
-    fontFamily: "Georgia",
-    fontSize: 36,
-    fontWeight: "800",
-    lineHeight: 38
-  },
-  playScreenSubtitle: {
-    color: "#4a3029",
-    fontSize: 16,
-    lineHeight: 23,
-    maxWidth: 310
-  },
-  gamePicker: {
-    gap: 10,
-    paddingRight: 8
-  },
-  gamePickerHint: {
-    color: colors.muted,
-    fontSize: 12,
-    fontWeight: "700"
-  },
-  gameChoice: {
-    backgroundColor: colors.surface,
-    borderColor: colors.line,
-    borderRadius: 20,
-    borderWidth: 1,
-    gap: 6,
-    minHeight: 112,
-    padding: 13,
-    width: 178
-  },
-  gameChoiceActive: {
-    backgroundColor: colors.ink,
-    borderColor: colors.ink
-  },
-  gameChoiceTitle: {
-    color: colors.ink,
-    fontSize: 15,
-    fontWeight: "900"
-  },
-  gameChoiceTitleActive: {
-    color: colors.sun
-  },
-  gameChoiceConcept: {
-    color: colors.muted,
-    fontSize: 12,
-    fontWeight: "700",
-    textTransform: "capitalize"
-  },
-  gameChoiceConceptActive: {
-    color: colors.paper
-  },
   gameSurface: {
     backgroundColor: colors.surface,
     borderColor: colors.line,
@@ -3332,21 +2981,8 @@ function createStyles(colors: ThemeColors, fontScale = 1) {
     flex: 1,
     gap: 5
   },
-  xpBadge: {
-    backgroundColor: colors.tealSoft,
-    borderColor: colors.teal,
-    borderRadius: 999,
-    borderWidth: 1,
-    paddingHorizontal: 10,
-    paddingVertical: 7
-  },
-  xpBadgeText: {
-    color: colors.tealDeep,
-    fontSize: 12,
-    fontWeight: "900"
-  },
   header: {
-    gap: 22,
+    gap: largeText ? 12 : 22,
     paddingBottom: 4,
     paddingHorizontal: 2,
     paddingTop: 3
@@ -3572,7 +3208,8 @@ function createStyles(colors: ThemeColors, fontScale = 1) {
   },
   onboardingTopline: {
     alignItems: "center",
-    flexDirection: "row",
+    flexDirection: largeText ? "column" : "row",
+    gap: largeText ? 8 : undefined,
     justifyContent: "space-between"
   },
   onboardingStep: {
@@ -3592,6 +3229,11 @@ function createStyles(colors: ThemeColors, fontScale = 1) {
     color: colors.paperDeep,
     fontSize: 15,
     lineHeight: 22
+  },
+  onboardingScrollHint: {
+    color: colors.teal,
+    fontSize: 12,
+    fontWeight: "800"
   },
   objectiveHeading: {
     color: colors.white,
@@ -4696,34 +4338,29 @@ function createStyles(colors: ThemeColors, fontScale = 1) {
     transform: [{ scale: 0.98 }]
   },
   tabs: {
-    backgroundColor: colors.ink,
-    borderColor: colors.ink,
-    borderRadius: 24,
-    borderWidth: 1,
-    bottom: 12,
+    backgroundColor: colors.paper,
+    borderColor: isDark ? "#405247" : "#D9D7CA",
+    borderTopWidth: 1,
     flexDirection: "row",
-    gap: 4,
-    left: 12,
-    padding: 7,
-    position: "absolute",
-    right: 12,
-    shadowColor: colors.ink,
-    shadowOffset: { width: 0, height: -2 },
-    shadowOpacity: 0.22,
-    shadowRadius: 12
+    gap: 2,
+    paddingHorizontal: 8,
+    paddingVertical: 8
   },
   tabsExpanded: {
     bottom: 12,
     flexDirection: "column",
     left: 12,
+    marginBottom: 0,
+    marginHorizontal: 0,
+    position: "absolute",
     right: undefined,
     top: 12,
     width: 88
   },
   tabsLarge: {
     flexWrap: "wrap",
-    gap: 8,
-    padding: 8
+    gap: 5,
+    padding: 7
   },
   tabButton: {
     alignItems: "center",
@@ -4738,30 +4375,68 @@ function createStyles(colors: ThemeColors, fontScale = 1) {
   },
   tabButtonLarge: {
     flex: 0,
-    minHeight: 88,
+    minHeight: 64,
     width: "48%"
   },
   tabActive: {
-    backgroundColor: colors.teal,
-    shadowColor: colors.tealDeep,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.18,
-    shadowRadius: 4
+    backgroundColor: isDark ? "#23483F" : "#E5EEE7",
+    borderRadius: 12
   },
   tabText: {
-    color: colors.paperDeep,
+    color: colors.muted,
     fontSize: 11,
     fontWeight: "800",
     marginTop: 3
   },
   tabTextActive: {
-    color: colors.white
+    color: isDark ? "#8BD4C4" : "#006B63"
   }
   });
+  const lessonChrome = lessonSurface ? {
+    nativeStageSurface: { ...base.nativeStageSurface, backgroundColor: learning.selection, borderColor: learning.divider, borderRadius: 12, gap: 12, padding: 16 },
+    nativeStageRow: { width: "100%" as const, flexDirection: largeText ? "column" as const : "row" as const, flexWrap: "wrap" as const, justifyContent: "center" as const, gap: 8 },
+    nativeStageRail: { ...base.nativeStageRail, top: 50, backgroundColor: learning.divider, display: largeText ? "none" as const : "flex" as const },
+    nativeStageNode: { alignItems: "center" as const, justifyContent: "center" as const, width: largeText ? "100%" as const : 64, minHeight: 64, paddingHorizontal: 6, paddingVertical: 10, borderRadius: largeText ? 12 : 24, borderWidth: 1, borderColor: learning.boundary, backgroundColor: learning.surface },
+    nativeStageNodeActive: { backgroundColor: learning.action },
+    nativeStageNodeText: { width: "100%" as const, color: learning.ink, fontSize: 16, lineHeight: 24, textAlign: "center" as const, fontWeight: "500" as const },
+    nativeStageNodeTextActive: { color: learning.onAction },
+    actionStatus: { color: learning.muted, fontSize: 16, lineHeight: 24, fontWeight: "500" as const },
+    quizBox: { backgroundColor: learning.surface, borderWidth: 1, borderColor: learning.divider, borderRadius: 18, padding: 18, gap: 14 },
+    quizLabel: { color: learning.muted, fontSize: 14, lineHeight: 22 },
+    quizQuestion: { color: learning.ink, fontFamily: displayFont, fontSize: 24, lineHeight: 30, fontWeight: "600" as const },
+    answerButton: { minHeight: 48, padding: 14, backgroundColor: learning.surface, borderWidth: 1, borderColor: learning.boundary, borderRadius: 12, justifyContent: "center" as const },
+    answerButtonSelected: { backgroundColor: learning.selection, borderColor: learning.action },
+    answerText: { color: learning.ink, fontSize: 17, lineHeight: 26 },
+    feedback: { color: learning.muted, fontSize: 17, lineHeight: 26 },
+    feedbackCorrect: { color: learning.action },
+    prompt: { color: learning.muted, fontSize: 17, lineHeight: 26 },
+    microBlock: { backgroundColor: learning.surface, borderWidth: 1, borderColor: learning.divider, borderRadius: 18, padding: 18, gap: 14 },
+    microTitle: { color: learning.ink, fontFamily: displayFont, fontSize: 24, lineHeight: 30, fontWeight: "600" as const },
+    microKind: { color: learning.muted, fontSize: 14, lineHeight: 22, fontWeight: "500" as const },
+    mutedText: { color: learning.muted, fontSize: 16, lineHeight: 25 },
+    panelTitle: { color: learning.ink, fontSize: 17, lineHeight: 25, fontWeight: "600" as const },
+    materialProgressHeader: { flexDirection: "row" as const, flexWrap: "wrap" as const, justifyContent: "space-between" as const, alignItems: "center" as const, gap: 8 },
+    outcomePill: { paddingVertical: 6, paddingHorizontal: 0 },
+    outcomeText: { color: learning.muted, fontSize: 14, lineHeight: 22 },
+    backButtonText: { color: learning.action, fontSize: 16, lineHeight: 24 },
+    progressTrack: { backgroundColor: learning.divider, height: 4, borderRadius: 2, overflow: "hidden" as const },
+    progressFill: { backgroundColor: learning.action, height: "100%" as const },
+    secondaryAction: { ...base.secondaryAction, backgroundColor: learning.surface, borderColor: learning.boundary, borderRadius: 12, paddingVertical: 12 },
+    secondaryActionText: { color: learning.ink, fontSize: 16, lineHeight: 24, fontWeight: "500" as const, flexShrink: 1 },
+    deepDiveAction: { ...base.deepDiveAction, backgroundColor: learning.selection, borderColor: learning.divider, borderRadius: 12 },
+    deepDiveTitle: { color: learning.action, fontSize: 17, lineHeight: 25, fontWeight: "600" as const },
+    deepDiveText: { color: learning.muted, fontSize: 15, lineHeight: 23 },
+    primaryAction: { ...base.primaryAction, backgroundColor: learning.action, borderColor: learning.action, borderRadius: 12, minHeight: 52 },
+    primaryActionText: { color: learning.onAction, fontSize: 17, lineHeight: 25, fontWeight: "600" as const },
+    courseMaterialControls: { flexDirection: largeText ? "column" as const : "row" as const, gap: 12 },
+  } : {};
+  return { ...base, ...makeCourseStyles(learning, displayFont, fontScale), ...lessonChrome, gameSurface: { ...base.gameSurface, backgroundColor: learning.surface, borderColor: learning.divider, borderRadius: 18, shadowOpacity: 0 }, successStatus: { color: learning.action } };
 }
 
 const lightStyles = createStyles(lightColors);
 const darkStyles = createStyles(darkColors);
 styles = lightStyles;
+
+function MobileApp() { return <NativeRecoveryBoundary><PreferencesProvider><MobileAppContent /></PreferencesProvider></NativeRecoveryBoundary>; }
 
 export default MobileApp;

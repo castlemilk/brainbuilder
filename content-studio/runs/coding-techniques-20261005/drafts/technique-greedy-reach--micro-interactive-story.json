@@ -1,0 +1,12 @@
+{
+  "id": "technique-greedy-reach--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Explain the continuous reachable-prefix invariant.",
+  "status": "skipped",
+  "reason": "The learner can step through why can reachability forget which jump reached a position? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

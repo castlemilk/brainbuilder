@@ -1,0 +1,35 @@
+{
+  "id": "technique-capacity-dp--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Explain descending capacity updates for 0/1 items.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Why does loop direction decide whether an item can be reused?",
+    "question": "There is one item of weight 3 and value 7, with capacity 6. What should at-most-once knapsack return?",
+    "explanation": "Only one copy exists. A descending capacity update prevents dp[6] from using an entry improved by this same item.",
+    "answer": "7. Only one copy exists. A descending capacity update prevents dp[6] from using an entry improved by this same item."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "There is one item of weight 3 and value 7, with capacity 6. What should at-most-once knapsack return?",
+      "options": [
+        "7",
+        "14",
+        "0, because the capacity is not filled exactly"
+      ],
+      "answer": 0,
+      "explanation": "Only one copy exists. A descending capacity update prevents dp[6] from using an entry improved by this same item."
+    }
+  ],
+  "feedback": {
+    "seven": "Only one copy exists. A descending capacity update prevents dp[6] from using an entry improved by this same item.",
+    "fourteen": "That uses the item twice. It is the result of an ascending update or an unlimited-item problem, not 0/1 knapsack.",
+    "zero": "The state allows total weight at most capacity. An unused 3 units does not disqualify the one item."
+  }
+}

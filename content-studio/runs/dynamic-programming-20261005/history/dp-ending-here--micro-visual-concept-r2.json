@@ -1,0 +1,22 @@
+{
+  "id": "dp-ending-here--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 2,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define an endpoint-constrained state.",
+  "status": "draft",
+  "content": {
+    "title": "Why is ending here different from best so far?",
+    "question": "Why can the best subarray ending at the current element differ from the best seen anywhere?",
+    "explanation": "end[i] is the maximum sum of a nonempty contiguous segment ending exactly at i. best[i] is the maximum of end[0] through end[i]. Any nonempty segment ending at i either contains only values[i], or extends a segment ending at i-1. Choosing the best of those two possibilities is exhaustive. A separate maximum keeps good segments after they stop being extendable. After -8, ending falls to -1. At the final 3, restarting yields 3, while best remains 7 from [5,-2,4].",
+    "answer": "Choose between extending a segment and starting a new one, then keep a separate overall maximum. After processing i, ending is the best segment ending at i and best is the best nonempty segment anywhere in the processed prefix."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-ending-here.svg",
+    "alt": "Original values [-4, 5, -2, 4, -8, 3]. Rows [\"value\",\"end\",\"best\"], columns [\"0\",\"1\",\"2\",\"3\",\"4\",\"5\"], values [[-4,5,-2,4,-8,3],[-4,5,3,7,-1,3],[-4,5,5,7,7,7]]. After -8, ending falls to -1. At the final 3, restarting yields 3, while best remains 7 from [5,-2,4].",
+    "caption": "After -8, ending falls to -1. At the final 3, restarting yields 3, while best remains 7 from [5,-2,4]."
+  }
+}

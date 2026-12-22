@@ -1,0 +1,12 @@
+{
+  "id": "technique-hash-membership--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash"
+  ],
+  "objective": "Find a target pair while preserving earliest-index tie rules.",
+  "status": "skipped",
+  "reason": "The learner can step through what must a lookup table remember? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

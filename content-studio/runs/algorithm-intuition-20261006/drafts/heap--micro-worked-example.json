@@ -1,0 +1,30 @@
+{
+  "id": "heap--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "objective": "Find the min-heap root, choose the next local sift-up comparison and evict the correct boundary when maintaining the largest k values.",
+  "sourceIds": [
+    "princeton-pq"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Take the tournament's next winner",
+    "question": "This is a valid min-heap. Select the ONE entry removed by extract-min. Read the parent/child relationships rather than expecting every array position to be sorted.",
+    "explanation": "Min-heap array [2,5,4,9,7]. Labels show zero-based positions. This is an original constructed teaching case.",
+    "steps": [
+      {
+        "title": "Read the exact board",
+        "body": "2: Position 0 · root; 5: Position 1; 4: Position 2; 9: Position 3; 7: Position 4"
+      },
+      {
+        "title": "Apply the rule",
+        "body": "Every parent is at most its children. Following that rule up any branch leads to the minimum at the root."
+      },
+      {
+        "title": "Check the result",
+        "body": "The root is 2. Values 5 and 4 are siblings and are allowed to appear in that order: no rule sorts siblings. After removing 2, an implementation moves the last value to the root and sifts down to restore parent/child order."
+      }
+    ],
+    "answer": "2. The root is 2. Values 5 and 4 are siblings and are allowed to appear in that order: no rule sorts siblings. After removing 2, an implementation moves the last value to the root and sifts down to restore parent/child order."
+  }
+}

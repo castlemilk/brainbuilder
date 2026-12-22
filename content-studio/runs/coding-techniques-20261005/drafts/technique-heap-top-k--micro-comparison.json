@@ -1,0 +1,12 @@
+{
+  "id": "technique-heap-top-k--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-pq"
+  ],
+  "objective": "Implement sift-up and sift-down on an array-based binary heap.",
+  "status": "skipped",
+  "reason": "The objective applies why should the largest-k heap expose its smallest member? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A min-heap, not a max-heap, exposes the weakest of the largest k retained values.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

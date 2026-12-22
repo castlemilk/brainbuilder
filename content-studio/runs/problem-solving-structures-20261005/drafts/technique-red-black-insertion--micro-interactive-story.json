@@ -1,0 +1,14 @@
+{
+  "id": "technique-red-black-insertion--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 2,
+  "sourceIds": [
+    "princeton-balanced",
+    "princeton-red-black-code",
+    "princeton-hash",
+    "princeton-pq"
+  ],
+  "objective": "Interpret a red link as the two-key node of a 2–3 search tree.",
+  "status": "skipped",
+  "reason": "The technique-red-black-insertion mechanism is already exposed as exact manually stepped states, a topology diagram, aligned comparisons and guided, changed-case and transfer checks with remediation. A second branching narrative would repeat these same consequences rather than reveal a distinct decision; the portable CourseLesson host retains the full explanation and requires every graded check for completion."
+}

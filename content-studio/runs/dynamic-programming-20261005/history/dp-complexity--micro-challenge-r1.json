@@ -1,0 +1,29 @@
+{
+  "id": "dp-complexity--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-costs"
+  ],
+  "objective": "Derive work from state count and candidates per state.",
+  "status": "draft",
+  "content": {
+    "title": "Count transition work",
+    "question": "A DP has n states and tries up to n split positions in each state. Assuming O(1) work per split, what time bound follows?",
+    "explanation": "Each state is evaluated once. All split candidates may need inspection.",
+    "answer": "Memoization removes repeated states but retains candidate evaluation inside each state. n states × O(n) split work gives O(n²)."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "A DP has n states and tries up to n split positions in each state. Assuming O(1) work per split, what time bound follows?",
+      "options": [
+        "O(n²).",
+        "O(n) because memoization visits each state once.",
+        "O(2^n) because each state considers choices."
+      ],
+      "answer": 0,
+      "explanation": "n states × O(n) split work gives O(n²)."
+    }
+  ]
+}

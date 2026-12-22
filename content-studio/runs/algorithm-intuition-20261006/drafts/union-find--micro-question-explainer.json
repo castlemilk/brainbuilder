@@ -1,0 +1,16 @@
+{
+  "id": "union-find--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "objective": "Distinguish a merge from a redundant edge and trace one path-halving shortcut without confusing parent pointers with roads.",
+  "sourceIds": [
+    "princeton-union-find"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Union-find: merge clubs without rebuilding the map",
+    "question": "How does union-find: merge clubs without rebuilding the map turn a familiar idea into a useful algorithm?",
+    "explanation": "Towns connected by roads belong to the same club. Each club chooses a representative name. When a new road joins different clubs, merge them; when it joins two towns already in one club, the club count stays the same. Representative pointers are a fast address book for club membership, not a drawing of the roads.\nfind follows parent pointers to a representative root. union joins distinct roots, commonly attaching a smaller tree under a larger one. Path compression shortens future root searches. Equal roots mean an added undirected edge connects vertices that already have a path; it creates no new component merge.",
+    "answer": "Equal roots mean the same component. Merge only different roots; shorten the membership forest without inventing a road. A representative pointer need not be an original road, and this structure does not reconstruct a route. These rules concern adding undirected edges; removing roads or detecting arbitrary directed cycles needs other algorithms. The compression board explicitly uses path halving, matching the linked lesson."
+  }
+}

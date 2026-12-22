@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Deslop screenshot review</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: clamp(16px, 3vw, 40px); max-width: 1680px; font: 16px/1.5 system-ui, sans-serif; color: #202824; background: #f6f7f4; }
+h1, h2 { margin: 0; line-height: 1.2; }
+p { margin: 0; }
+a { color: #165747; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid #165747; outline-offset: 4px; }
+main { overflow-wrap: anywhere; }
+nav ul { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 0; list-style: none; }
+header, section { display: grid; gap: 12px; }
+section { margin-top: 32px; padding-top: 20px; border-top: 1px solid #cbd4ce; }
+.summary { max-width: 80ch; white-space: pre-line; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+figure { margin: 0; }
+figcaption { margin-bottom: 6px; font-weight: 600; }
+img { display: block; max-width: 100%; height: auto; border: 1px solid #cbd4ce; }
+.missing { padding: 12px; border: 1px dashed #8b9790; }
+@media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body><main>
+<header><h1>Deslop screenshot review</h1><p class="summary">Three new games open directly from Play. The desktop row puts the objects first. Phone rows keep the same artwork, task and link together. A fourth game, Factor fort, came from a separate change.
+
+Two issues affected discovery. On phones a coding exercise catalogue dominated the first screen. On both layouts a generic introduction left the first action unclear. Both were fixed in pass one. That pass introduced one high-priority issue when a caption intercepted taps. Pass two fixed it. Pass three added eight valid can designs and confirmed no recurrence. The open count went from 2 to 1 to 0 to 0. The browser review passed with both original findings closed and no outstanding regressions.
+
+Verified all nine rounds, the shelf test with and without 3D, wrong choices and replay. Tested the web app, shared rules and mobile app. The command-line browser runner could not launch Chromium under macOS permissions. The same control sequence worked in a browser at both widths. Native exports succeeded for iOS and Android. Device appearance and first-time learner comprehension remain unverified.
+
+Five of six design and engineering references were available. I reviewed component composition directly because the separate composition reference was unavailable. See the direction notes for the comparisons and criteria.</p></header>
+<nav aria-label="Review sections"><ul><li><a href="#comparison-1">play 1440</a></li><li><a href="#comparison-2">play 390</a></li><li><a href="#comparison-3">practice 1440</a></li><li><a href="#directions">Creative directions</a></li></ul></nav>
+<section id="comparison-1"><h2>play 1440</h2>
+<p>The four illustrations lead directly into games. Coding practice, world exploration, concept games and labs are still available below.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/play-1440.png"><img src="before/play-1440.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/play-1440.png"><img src="after/play-1440.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-2"><h2>play 390</h2>
+<p>All four game choices fit above the bottom navigation. The full row is a link, including its image and short description.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/play-390.png"><img src="before/play-390.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/play-390.png"><img src="after/play-390.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-3"><h2>practice 1440</h2>
+<p>The neighbouring page still opens with all 58 exercises, search, filters and the same exercise order.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/practice-1440.png"><img src="before/practice-1440.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/practice-1440.png"><img src="after/practice-1440.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="directions"><h2>Creative directions</h2><div class="pair"><figure><figcaption>field guide</figcaption><a href="directions/field-guide.png"><img src="directions/field-guide.png" alt="Generated concept, open full size" loading="lazy"></a></figure><figure><figcaption>Selected · triptych</figcaption><a href="directions/selected-triptych.png"><img src="directions/selected-triptych.png" alt="Generated concept, open full size" loading="lazy"></a></figure></div><p><a href="directions/notes.md">Prompts and direction decision</a></p></section>
+</main></body></html>

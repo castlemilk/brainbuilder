@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="720" viewBox="0 0 520 720" role="img" aria-labelledby="title description">
+  <title id="title">Linear search stops at the first match</title>
+  <desc id="description">Find 6 in the unsorted array 9, 3, 6, 1. Indices are 0, 1, 2, 3. The first comparison checks 9, the second checks 3, and the third checks 6. Return index 2 after three comparisons. The value 1 is not read. No sorting is needed; the worst case inspects every element.</desc>
+  <metadata>Original deterministic teaching diagram for the linear-search-v1 brief, grounded in source IDs linear-definition and linear-loop. The list is a constructed example, not measured data.</metadata>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #29221d; }
+      .small { font-size: 18px; }
+      .body { font-size: 20px; }
+      .muted { fill: #66594e; }
+      .number { font-size: 42px; font-weight: 700; }
+      .label { font-size: 18px; font-weight: 700; }
+      .action { fill: #075c55; }
+    </style>
+  </defs>
+  <rect width="520" height="720" rx="24" fill="#fffdf8"/>
+  <text x="24" y="39" class="small muted" letter-spacing="1.5">LINEAR SEARCH · TARGET 6</text>
+  <text x="24" y="83" font-size="31" font-weight="700">The match ends the scan.</text>
+  <text x="24" y="114" class="body muted">Keep the array's existing order.</text>
+
+  <rect x="24" y="149" width="98" height="88" rx="12" fill="#f3eadc" stroke="#66594e" stroke-width="2"/>
+  <text x="73" y="207" text-anchor="middle" class="number">9</text>
+  <rect x="142" y="149" width="98" height="88" rx="12" fill="#f3eadc" stroke="#66594e" stroke-width="2"/>
+  <text x="191" y="207" text-anchor="middle" class="number">3</text>
+  <rect x="260" y="149" width="98" height="88" rx="12" fill="#d7f2ec" stroke="#075c55" stroke-width="3"/>
+  <text x="309" y="207" text-anchor="middle" class="number action">6</text>
+  <rect x="378" y="149" width="98" height="88" rx="12" fill="#fffdf8" stroke="#66594e" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="427" y="207" text-anchor="middle" class="number muted">1</text>
+  <text x="73" y="264" text-anchor="middle" class="small">index 0</text>
+  <text x="191" y="264" text-anchor="middle" class="small">index 1</text>
+  <text x="309" y="264" text-anchor="middle" class="small">index 2</text>
+  <text x="427" y="264" text-anchor="middle" class="small">index 3</text>
+  <text x="309" y="293" text-anchor="middle" class="label action">MATCH</text>
+  <text x="427" y="293" text-anchor="middle" class="label muted">NOT READ</text>
+
+  <text x="24" y="340" class="small muted">COMPARISONS, IN ORDER</text>
+  <path d="M 43 382 V 472" fill="none" stroke="#c7b8a5" stroke-width="2"/>
+  <circle cx="43" cy="377" r="19" fill="#f3eadc" stroke="#66594e" stroke-width="1.5"/>
+  <text x="43" y="384" text-anchor="middle" class="body" font-weight="700">1</text>
+  <text x="79" y="385" font-size="22">9 ≠ 6 → continue</text>
+  <circle cx="43" cy="430" r="19" fill="#f3eadc" stroke="#66594e" stroke-width="1.5"/>
+  <text x="43" y="437" text-anchor="middle" class="body" font-weight="700">2</text>
+  <text x="79" y="438" font-size="22">3 ≠ 6 → continue</text>
+  <circle cx="43" cy="483" r="19" fill="#d7f2ec" stroke="#075c55" stroke-width="2"/>
+  <text x="43" y="490" text-anchor="middle" class="body action" font-weight="700">3</text>
+  <text x="79" y="491" font-size="22" font-weight="700" class="action">6 = 6 → return index 2</text>
+  <text x="24" y="539" class="body">3 comparisons. Stop before reading 1.</text>
+
+  <rect x="24" y="571" width="472" height="118" rx="14" fill="#f3eadc"/>
+  <text x="42" y="605" font-size="22" font-weight="700">No sorting needed.</text>
+  <text x="42" y="638" class="body">Worst case: inspect every element.</text>
+  <text x="42" y="668" class="small muted">A direct scan uses constant extra space.</text>
+</svg>

@@ -9,18 +9,23 @@
     "e2e": "playwright test",
     "start": "expo start",
     "test": "jest --runInBand",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "design:workshop": "EXPO_PUBLIC_DESIGN_SYSTEM=1 expo start"
   },
   "dependencies": {
     "@brainbuilder/courseware": "^0.1.0",
     "@brainbuilder/learning-model": "0.1.0",
+    "@expo/metro-runtime": "57.0.2",
     "@expo/vector-icons": "^15.1.1",
     "expo": "^57.0.1",
+    "expo-file-system": "57.0.0",
+    "expo-font": "^57.0.0",
     "expo-status-bar": "^3.0.9",
     "react": "^19.2.3",
     "react-native": "0.86.0",
     "react-native-safe-area-context": "^5.8.0",
-    "react-native-web": "^0.21.2"
+    "react-native-web": "^0.21.2",
+    "@brainbuilder/design-system": "0.1.0"
   },
   "devDependencies": {
     "@testing-library/react-native": "^14.0.1",
@@ -38,7 +43,8 @@
     ],
     "moduleNameMapper": {
       "^@brainbuilder/courseware$": "<rootDir>/../../packages/courseware/src/index.ts",
-      "^@brainbuilder/learning-model$": "<rootDir>/../../packages/learning-model/src/index.ts"
+      "^@brainbuilder/learning-model$": "<rootDir>/../../packages/learning-model/src/index.ts",
+      "^@brainbuilder/design-system$": "<rootDir>/../../packages/design-system/src/index.ts"
     },
     "setupFilesAfterEnv": [
       "<rootDir>/src/test/setup.ts"

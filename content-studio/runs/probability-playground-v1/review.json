@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "reviewer": "micro-content-review",
+  "runDigest": "da776779adf35ef8e59af4d6643ef9011069790eb8ef3035736a6175576d54b0",
+  "decisions": [
+    {
+      "taskId": "chance-and-counts--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Resolves the blue-event question with the correct equally-likely counter model.",
+      "evidence": [
+        "Independently counted B1,B2,B3 among six named counters: 3/6=1/2=50%; the text distinguishes counters from colour labels.",
+        "OpenStax Introductory Statistics 2e §3.1 https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "chance-and-counts--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The named input, event count, total count and simplified answer form a complete worked example.",
+      "evidence": [
+        "Recomputed the three worked steps: favourable=3, total=6, divide both by 3 to obtain 1/2.",
+        "OpenStax Introductory Statistics 2e §3.1 https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "chance-and-counts--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The ready diagram and equivalent text teach numerator versus denominator.",
+      "evidence": [
+        "Rendered and viewed chance-and-counts-bag.svg: R1,R2,B1,B2,B3,Y1 are visible, with three B counters and labels 3,6,1/2 matching alt/caption.",
+        "OpenStax Introductory Statistics 2e §3.1 https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "chance-and-counts--micro-comparison",
+      "verdict": "approved",
+      "reason": "Compares the same event under a shared rule and correctly chooses the larger ratio.",
+      "evidence": [
+        "Recomputed Bag A=3/6=.50 and Bag B=4/10=.40; more blue counters alone does not determine the higher probability.",
+        "OpenStax Introductory Statistics 2e §3.1 https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "chance-and-counts--micro-interactive-story",
+      "verdict": "approved",
+      "reason": "Reachable checkpoint, misconception-specific remediation and both terminal paths resolve the original question.",
+      "evidence": [
+        "Inspected show-bag→choose-counts→finish-counts and both wrong choices→repair-counts→finish-counts; final explanation derives 3/6=1/2. Guided practice, not independent evidence.",
+        "OpenStax Introductory Statistics 2e §3.1 https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "chance-and-counts--micro-challenge",
+      "verdict": "approved",
+      "reason": "Correct choice/matching evaluations and revised sequence use dependent list/mark/count/fraction actions.",
+      "evidence": [
+        "Choice answer index 0 is 3/6; matching roles are distinct. Revised order writes the list before marking listed members, counts marked members, then forms the ratio. Earlier arbitrary count ordering is removed.",
+        "OpenStax Introductory Statistics 2e §3.1 https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "independent-draws--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Explains the unchanged next-draw chance using return and remix, not streak intuition.",
+      "evidence": [
+        "After each returned counter, three blue remain among six; P(blue next)=3/6=1/2 even conditional on the stated streak.",
+        "OpenStax §3.2 https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "independent-draws--micro-worked-example",
+      "verdict": "approved",
+      "reason": "Tracks the streak separately from the restored bag and calculates draw four correctly.",
+      "evidence": [
+        "Checked all three steps: record B,B,B; original six counters restored; next fraction 3/6=1/2.",
+        "OpenStax §3.2 https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "independent-draws--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "Paired snapshots and alt text show the unchanged state after replacement.",
+      "evidence": [
+        "Rendered and viewed independent-draws-return.svg: both snapshots contain B1,B2,B3,R1,R2,Y1 and the return/remix arrow and 3/6=1/2 label agree.",
+        "OpenStax §3.2 https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "independent-draws--micro-comparison",
+      "verdict": "approved",
+      "reason": "Aligned replacement/removal cases identify the condition changing the next probability.",
+      "evidence": [
+        "Returned blue gives 3/6=1/2; setting known blue aside gives 2/5. Both columns use the same original bag and next-blue event.",
+        "OpenStax §3.2 https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "independent-draws--micro-interactive-story",
+      "verdict": "approved",
+      "reason": "Both false streak interpretations receive explicit remediation and reach the explained 1/2 conclusion.",
+      "evidence": [
+        "Inspected streak-record→predict-next; same-half reaches finish-streak; blue-due and streak-tilt reach repair-streak then finish-streak. Every route retains return/remix reasoning.",
+        "OpenStax §3.2 https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "independent-draws--micro-challenge",
+      "verdict": "approved",
+      "reason": "Revision 2 fixes the chronology and retains mathematically correct choice and match tasks.",
+      "evidence": [
+        "Choice index 0 is 3/6; match distinguishes return, known blue removal and outcome record. Order is now draw B1→return B1→remix restored six→next draw, with genuine state dependencies.",
+        "OpenStax §3.2 https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "without-replacement--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Directly answers the known-blue removal question by updating both counts.",
+      "evidence": [
+        "Computed remaining favourable=3−1=2 and total=6−1=5, so 2/5=.40.",
+        "OpenStax §3.2 https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "without-replacement--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The named removal and remaining-list trace support the updated probability.",
+      "evidence": [
+        "Removed B1; checked R1,R2,B2,B3,Y1 remains, with B2/B3 favourable; 2/5=.4.",
+        "OpenStax §3.2 https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "without-replacement--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "Before/after diagram and equivalent text correctly show the removed favourable counter.",
+      "evidence": [
+        "Rendered and viewed without-replacement-update.svg: six initial counters, crossed-out/set-aside B1, five remaining including B2/B3; answer label 2/5.",
+        "OpenStax §3.2 https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "without-replacement--micro-comparison",
+      "verdict": "approved",
+      "reason": "Shared total and differing favourable counts make the two removal cases directly comparable.",
+      "evidence": [
+        "Removed blue: 2/5=.40. Removed yellow: 3/5=.60. The conclusion explains which numerator remains and why.",
+        "OpenStax §3.2 https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "without-replacement--micro-interactive-story",
+      "verdict": "approved",
+      "reason": "Both single-count-update mistakes route to correction before the final 2/5 answer.",
+      "evidence": [
+        "Inspected remove-known→choose-updated; two-over-five ends through finish-update, while three-over-five/two-over-six traverse repair-update then the same conclusion.",
+        "OpenStax §3.2 https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "without-replacement--micro-challenge",
+      "verdict": "approved",
+      "reason": "Choice, match and revised dependent sequence evaluate the remaining sample space correctly.",
+      "evidence": [
+        "Choice index 0 is 2/5; matched 3→2, 6→5 and 2/5 roles. Revised order removes B1, writes remaining list, marks remaining blue members, divides marked count by list size.",
+        "OpenStax §3.2 https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "sample-variation--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Keeps the fixed model and observed record separate and preserves the finite-sample limitation.",
+      "evidence": [
+        "Recomputed model 3/6=.5 and observed 4/10=.4. Explanation and answer do not promise that each longer sample is closer.",
+        "OpenStax §1.1 https://openstax.org/books/introductory-statistics-2e/pages/1-1-definitions-of-statistics-probability-and-key-terms; Penn State STAT 500 §4.2 https://online.stat.psu.edu/stat500/Lesson04",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "sample-variation--micro-worked-example",
+      "verdict": "approved",
+      "reason": "Both fractions and their .1 difference are checked, with a suitably qualified generalization.",
+      "evidence": [
+        "Verified p=.5, p-hat=.4, difference=.1; constructed sequence B,B,R,B,Y,R,B,Y,R,R has four blue results.",
+        "OpenStax §1.1 https://openstax.org/books/introductory-statistics-2e/pages/1-1-definitions-of-statistics-probability-and-key-terms; Penn State STAT 500 §4.2 https://online.stat.psu.edu/stat500/Lesson04",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "sample-variation--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The two panels explain why different ratios can both correctly describe different objects.",
+      "evidence": [
+        "Rendered and viewed sample-variation-model-observed.svg: model shows three B among six; record shows four B among ten. Alt/caption and p=.5 versus p-hat=.4 labels agree.",
+        "OpenStax §1.1 https://openstax.org/books/introductory-statistics-2e/pages/1-1-definitions-of-statistics-probability-and-key-terms; Penn State STAT 500 §4.2 https://online.stat.psu.edu/stat500/Lesson04",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "sample-variation--micro-comparison",
+      "verdict": "approved",
+      "reason": "Separates model, one observed sample and repeated-sample tendency using compatible quantities.",
+      "evidence": [
+        "Checked three slide roles and the conditional conclusion: p=.5 is model, 4/10 is one record, larger repeated samples have less spread without a per-run guarantee.",
+        "OpenStax §1.1 https://openstax.org/books/introductory-statistics-2e/pages/1-1-definitions-of-statistics-probability-and-key-terms; Penn State STAT 500 §4.2 https://online.stat.psu.edu/stat500/Lesson04",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "sample-variation--micro-interactive-story",
+      "verdict": "approved",
+      "reason": "All label choices receive explanatory feedback and terminate with the model/sample distinction intact.",
+      "evidence": [
+        "Inspected model-state→label-numbers→finish-variation and wrong labels→repair-variation→finish-variation. Ending retains finite variation and no-guarantee qualification.",
+        "OpenStax §1.1 https://openstax.org/books/introductory-statistics-2e/pages/1-1-definitions-of-statistics-probability-and-key-terms; Penn State STAT 500 §4.2 https://online.stat.psu.edu/stat500/Lesson04",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    },
+    {
+      "taskId": "sample-variation--micro-challenge",
+      "verdict": "approved",
+      "reason": "Choice/match distinguish the quantities; revised sequence follows recording, counting, proportion and interpretation.",
+      "evidence": [
+        "Choice answer index 0 correctly labels .5 and .4; matches are distinct. Revised order no longer forces model calculation before observation: record→count→divide→compare supplied model→interpret.",
+        "OpenStax §1.1 https://openstax.org/books/introductory-statistics-2e/pages/1-1-definitions-of-statistics-probability-and-key-terms; Penn State STAT 500 §4.2 https://online.stat.psu.edu/stat500/Lesson04",
+        "Actual host parser passed the draft without stripping or changing content."
+      ]
+    }
+  ],
+  "pack": {
+    "verdict": "approved",
+    "reason": "Independently reviewed all 24 drafts, primary sources, calculations, four rendered exact-count SVGs and three generated decorative originals. Actual host parser and strict assembly fidelity pass: selected explainers, games, story and slides match source drafts; editorial examples preserve the same facts. The four objectives have positions 1–4 and exactly four stream entries in challenge/story/slides/slides order, with course paging ending at cursor 4. Artwork keys bind the reviewed originals and actual web/native derivative bytes through the digest; decorative cover counts are not mathematical evidence. Alternative drafts remain authoring artifacts. Course content/assembly approval does not claim browser or native-device execution, independent mastery from guided exposure, or approval of the separately pending lab implementation."
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "id": "coding-techniques-20261005",
+  "topic": "Techniques for every Brainbuilder coding exercise",
+  "subject": "Algorithms and data structures",
+  "audience": "Learners who can read a loop and a function but need to derive algorithms before coding. Required prior lessons are linked explicitly; reading and retries are learning activity rather than evidence of unassisted mastery.",
+  "objectives": [
+    {
+      "id": "technique-sequence-cursors",
+      "statement": "Merge two sorted runs without sorting again.",
+      "prerequisites": [
+        "array-indexing",
+        "loops-and-growth"
+      ]
+    },
+    {
+      "id": "technique-modular-reversal",
+      "statement": "Normalize a rotation count before moving values.",
+      "prerequisites": [
+        "array-indexing",
+        "technique-sequence-cursors"
+      ]
+    },
+    {
+      "id": "technique-prefix-suffix",
+      "statement": "Define an exclusive prefix and suffix product.",
+      "prerequisites": [
+        "array-indexing",
+        "loops-and-growth"
+      ]
+    },
+    {
+      "id": "technique-hash-membership",
+      "statement": "Find a target pair while preserving earliest-index tie rules.",
+      "prerequisites": [
+        "array-indexing",
+        "complexity-tradeoffs"
+      ]
+    },
+    {
+      "id": "technique-frequency-signatures",
+      "statement": "Construct an unambiguous lowercase-letter frequency signature.",
+      "prerequisites": [
+        "array-indexing",
+        "technique-hash-membership"
+      ]
+    },
+    {
+      "id": "technique-distinct-window",
+      "statement": "Update a nondecreasing left boundary after repeated characters.",
+      "prerequisites": [
+        "array-indexing",
+        "technique-hash-membership"
+      ]
+    },
+    {
+      "id": "technique-stack-nesting",
+      "statement": "Represent unfinished nesting with a stack.",
+      "prerequisites": [
+        "array-indexing"
+      ]
+    },
+    {
+      "id": "technique-monotonic-stack",
+      "statement": "Maintain a stack of indices rather than values.",
+      "prerequisites": [
+        "array-indexing",
+        "technique-stack-nesting"
+      ]
+    },
+    {
+      "id": "technique-two-stack-queue",
+      "statement": "Simulate FIFO reads with two LIFO stacks.",
+      "prerequisites": [
+        "technique-stack-nesting",
+        "complexity-tradeoffs"
+      ]
+    },
+    {
+      "id": "technique-augmented-stack",
+      "statement": "Maintain one minimum summary per stack entry.",
+      "prerequisites": [
+        "technique-stack-nesting"
+      ]
+    },
+    {
+      "id": "technique-linked-rewiring",
+      "statement": "Reverse a reachable linked chain with three cursors.",
+      "prerequisites": [
+        "array-indexing"
+      ]
+    },
+    {
+      "id": "technique-fast-slow",
+      "statement": "Find the middle by following links rather than using array length.",
+      "prerequisites": [
+        "technique-linked-rewiring"
+      ]
+    },
+    {
+      "id": "technique-floyd-entry",
+      "statement": "Distinguish node identity from repeated payload values.",
+      "prerequisites": [
+        "technique-fast-slow"
+      ]
+    },
+    {
+      "id": "technique-tree-recursion",
+      "statement": "Distinguish node-count height from edge-count height.",
+      "prerequisites": [
+        "loops-and-growth"
+      ]
+    },
+    {
+      "id": "technique-tree-visit-order",
+      "statement": "Trace preorder, inorder, and postorder through the same tree.",
+      "prerequisites": [
+        "technique-tree-recursion",
+        "technique-stack-nesting"
+      ]
+    },
+    {
+      "id": "technique-bst-search-insert",
+      "statement": "Use the whole-subtree BST contract to justify branch elimination.",
+      "prerequisites": [
+        "technique-tree-recursion",
+        "complexity-tradeoffs"
+      ]
+    },
+    {
+      "id": "technique-bst-ancestor-bounds",
+      "statement": "Propagate allowed value intervals down both children.",
+      "prerequisites": [
+        "technique-bst-search-insert"
+      ]
+    },
+    {
+      "id": "technique-bst-rotations",
+      "statement": "Perform one left rotation without dropping the pivot’s left subtree.",
+      "prerequisites": [
+        "technique-bst-ancestor-bounds",
+        "technique-tree-visit-order"
+      ]
+    },
+    {
+      "id": "technique-heap-top-k",
+      "statement": "Implement sift-up and sift-down on an array-based binary heap.",
+      "prerequisites": [
+        "array-indexing",
+        "complexity-tradeoffs"
+      ]
+    },
+    {
+      "id": "technique-heap-streams",
+      "statement": "Represent heap candidates with value, stream index, and item index.",
+      "prerequisites": [
+        "technique-sequence-cursors",
+        "technique-heap-top-k"
+      ]
+    },
+    {
+      "id": "technique-trie-prefix",
+      "statement": "Build a trie that deduplicates words without losing prefix words.",
+      "prerequisites": [
+        "technique-hash-membership",
+        "technique-tree-visit-order"
+      ]
+    },
+    {
+      "id": "technique-graph-frontiers",
+      "statement": "Build directed adjacency lists without inventing reverse edges.",
+      "prerequisites": [
+        "technique-sequence-cursors",
+        "technique-hash-membership"
+      ]
+    },
+    {
+      "id": "technique-grid-components",
+      "statement": "Translate a grid into an implicit four-neighbor graph.",
+      "prerequisites": [
+        "technique-graph-frontiers"
+      ]
+    },
+    {
+      "id": "technique-dijkstra-settling",
+      "statement": "Distinguish tentative relaxation from final settlement.",
+      "prerequisites": [
+        "technique-graph-frontiers"
+      ]
+    },
+    {
+      "id": "technique-topological-ready",
+      "statement": "Interpret a→b as a prerequisite of b.",
+      "prerequisites": [
+        "technique-graph-frontiers"
+      ]
+    },
+    {
+      "id": "technique-lower-bound",
+      "statement": "Maintain a lower-bound invariant over [lo,hi).",
+      "prerequisites": [
+        "technique-sequence-cursors"
+      ]
+    },
+    {
+      "id": "technique-rotated-search",
+      "statement": "Identify a sorted half around the midpoint.",
+      "prerequisites": [
+        "technique-lower-bound"
+      ]
+    },
+    {
+      "id": "technique-sorting-partition",
+      "statement": "Explain the progress invariant of bubble, merge, and quick sorting.",
+      "prerequisites": [
+        "technique-sequence-cursors",
+        "technique-tree-recursion"
+      ]
+    },
+    {
+      "id": "technique-backtracking-undo",
+      "statement": "Trace include and exclude branches for a subset.",
+      "prerequisites": [
+        "technique-tree-recursion"
+      ]
+    },
+    {
+      "id": "technique-duplicate-permutations",
+      "statement": "Separate repeated values from repeated item indices.",
+      "prerequisites": [
+        "technique-backtracking-undo",
+        "technique-sorting-partition"
+      ]
+    },
+    {
+      "id": "technique-constraint-queens",
+      "statement": "Derive row−column and row+column diagonal identifiers.",
+      "prerequisites": [
+        "technique-backtracking-undo",
+        "technique-hash-membership"
+      ]
+    },
+    {
+      "id": "technique-dp-state-design",
+      "statement": "Give a precise meaning to each table entry.",
+      "prerequisites": [
+        "technique-tree-recursion"
+      ]
+    },
+    {
+      "id": "technique-rolling-sequence-dp",
+      "statement": "Maintain the adjacent Fibonacci pair without overwriting a needed value.",
+      "prerequisites": [
+        "technique-dp-state-design"
+      ]
+    },
+    {
+      "id": "technique-capacity-dp",
+      "statement": "Explain descending capacity updates for 0/1 items.",
+      "prerequisites": [
+        "technique-dp-state-design"
+      ]
+    },
+    {
+      "id": "technique-paired-prefix-dp",
+      "statement": "Interpret state (i,j) as a pair of prefix lengths.",
+      "prerequisites": [
+        "technique-dp-state-design"
+      ]
+    },
+    {
+      "id": "technique-grid-counting-dp",
+      "statement": "Derive route counts from the final move.",
+      "prerequisites": [
+        "technique-dp-state-design",
+        "technique-grid-components"
+      ]
+    },
+    {
+      "id": "technique-boundary-feasibility-dp",
+      "statement": "Represent an empty prefix as reachable boundary 0.",
+      "prerequisites": [
+        "technique-dp-state-design",
+        "technique-hash-membership"
+      ]
+    },
+    {
+      "id": "technique-greedy-exchange",
+      "statement": "Apply the half-open meeting compatibility rule.",
+      "prerequisites": [
+        "technique-sorting-partition"
+      ]
+    },
+    {
+      "id": "technique-greedy-reach",
+      "statement": "Explain the continuous reachable-prefix invariant.",
+      "prerequisites": [
+        "technique-sequence-cursors"
+      ]
+    },
+    {
+      "id": "technique-union-find",
+      "statement": "Distinguish a parent link from an original graph edge.",
+      "prerequisites": [
+        "technique-graph-frontiers"
+      ]
+    },
+    {
+      "id": "technique-lru-recency",
+      "statement": "Separate lookup order from recency order.",
+      "prerequisites": [
+        "technique-hash-membership",
+        "technique-linked-rewiring"
+      ]
+    },
+    {
+      "id": "technique-fenwick-blocks",
+      "statement": "Explain lowbit(i)=i&−i as a block length.",
+      "prerequisites": [
+        "technique-sequence-cursors",
+        "technique-prefix-suffix"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "public-catalog",
+      "location": "/practice — Public examples, constraints and reference approaches",
+      "text": "Public catalog SHA256 2ea0ae46fcd0544be063e286e40d8a0595d859e232ff21e91816242e57296b90. Exercise constraints define directed edge order, ASCII characters, strict BST duplicates, nonnegative weights, inclusive ranges and copied-input contracts. Hidden grading data is excluded. Teaching examples are original constructed cases, verified separately by executing both language patterns."
+    },
+    {
+      "id": "princeton-basics",
+      "location": "https://algs4.cs.princeton.edu/13stacks/ — Linked lists, stacks, queues and resizing arrays",
+      "text": "FIFO queues return the oldest item; LIFO stacks return the most recent item. Linked lists follow next references. A resizing array grows geometrically; the allocation cost is spread over preceding inserts. Local pointer changes can alter list order without searching the list when the node is already known."
+    },
+    {
+      "id": "princeton-hash",
+      "location": "https://algs4.cs.princeton.edu/34hash/ — Hash functions, collisions and uniform hashing assumptions",
+      "text": "Hash functions map keys to indices, collisions require resolution, and equal keys require equal hashes. Uniform distribution and controlled load underpin expected fast lookup. Membership, counts and canonical string signatures adapt this key-value operation contract; hashing a string also requires reading its characters."
+    },
+    {
+      "id": "princeton-pq",
+      "location": "https://algs4.cs.princeton.edu/24pq/ — Binary heaps, swim/sink, TopM and multiway merging",
+      "text": "A binary heap stores a complete heap-ordered tree in an array. Insert repairs the parent path; removing the extreme repairs a child path. Each path is logarithmic in heap size. A bounded minheap can retain the largest values; a priority queue can merge multiple sorted streams by selecting their next heads."
+    },
+    {
+      "id": "princeton-bst",
+      "location": "https://algs4.cs.princeton.edu/32bst/ — Search, insert and ordered operations",
+      "text": "Every key in a node's left subtree is smaller and every right-subtree key larger. Search and insert follow one comparison path and their cost depends on tree height, which can be linear without balancing. The whole-subtree ordering rule implies inherited ancestor bounds, not just parent comparisons."
+    },
+    {
+      "id": "princeton-trie",
+      "location": "https://algs4.cs.princeton.edu/52trie/ — Trie symbol tables and prefix matching",
+      "text": "Trie keys follow character-labelled paths; terminal values distinguish complete keys from prefixes. Prefix collection first finds the prefix path and then traverses its descendants. The cost includes the characters inspected and any words produced."
+    },
+    {
+      "id": "princeton-graph",
+      "location": "https://algs4.cs.princeton.edu/41graph/ — Adjacency lists, depth-first and breadth-first search; linked chapters 4.2 and 4.4",
+      "text": "Adjacency lists store incident edges. Depth-first search explores a path before returning; breadth-first search uses a FIFO frontier and discovers vertices in increasing unweighted distance. Visit tracking prevents repeated exploration. Traversing adjacency lists costs O(V+E)."
+    },
+    {
+      "id": "princeton-directed",
+      "location": "https://algs4.cs.princeton.edu/42digraph/ — Directed reachability, cycles and topological order",
+      "text": "Directed edges have distinct source and destination. A topological order places each source before its destination and exists only for a DAG. Directed-cycle detection and dependency ordering must follow directed adjacency, rather than adding reverse edges."
+    },
+    {
+      "id": "princeton-shortest-paths",
+      "location": "https://algs4.cs.princeton.edu/44sp/ — Edge relaxation and Dijkstra's algorithm",
+      "text": "Relaxing an edge compares the existing destination distance with source distance plus edge weight. Dijkstra selects an unsettled minimum and is valid with nonnegative edges. A priority queue changes minimum selection cost; a direct scan gives a distinct O(V²+E) implementation."
+    },
+    {
+      "id": "princeton-sorting",
+      "location": "https://algs4.cs.princeton.edu/23quicksort/ — Partitioning and recursive subarray sorting",
+      "text": "Quicksort partitions an array around a pivot and recursively sorts the remaining subarrays. Partition and recursion must agree on bounds. Pivot choices determine recursion balance; unlucky repeated choices can cause quadratic work. Duplicate keys require a partition rule that still makes progress."
+    },
+    {
+      "id": "princeton-union-find",
+      "location": "https://algs4.cs.princeton.edu/15uf/ — Weighted quick-union with path compression",
+      "text": "Two elements are connected exactly when their parent paths reach the same root. Union changes one root's parent only when roots differ. Weighting attaches the smaller tree below the larger; compression shortens visited parent paths. The combined sequence of operations has a very slowly growing amortized bound, rather than a guaranteed constant bound per individual find."
+    },
+    {
+      "id": "mit-algorithms",
+      "location": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/ — Lectures 2–4, 9, 13–16 and 19–22: models, sorting, trees, graph search and dynamic programming",
+      "text": "Dynamic programming defines a subproblem state, a recurrence, base cases, and an evaluation order that makes required smaller states available. Memoization caches repeated recursive states; bottom-up tables follow dependencies. Paired prefix states model edit distance; capacity states model knapsack, with item availability encoded in the state or loop direction."
+    },
+    {
+      "id": "mit-greedy",
+      "location": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/pages/lecture-notes/ — Lecture 1: interval scheduling",
+      "text": "For maximum-cardinality compatible interval scheduling, choose the earliest finishing remaining interval. It can replace the first interval of an optimal schedule because it finishes no later; the compatible remainder is not reduced. This exchange proof does not automatically apply to weighted interval scheduling."
+    },
+    {
+      "id": "fenwick-reference",
+      "location": "https://cp-algorithms.com/data_structures/fenwick.html — Overview and one-based indexing approach",
+      "text": "In a one-based Fenwick representation, a node accumulates a block ending at its index. Removing the least significant set bit walks disjoint prefix blocks; adding it visits containing blocks for point updates. Inclusive range totals subtract two prefixes. Setting a new value requires updating by new minus old. Each walk uses logarithmically many blocks."
+    },
+    {
+      "id": "ecma-map",
+      "location": "https://tc39.es/ecma262/multipage/keyed-collections.html#sec-map-objects — 24.1 Map Objects",
+      "text": "ECMAScript Map preserves key insertion order and requires average sublinear access in the number of stored entries. The standard does not require a specific data structure or guarantee constant time. A conventional hashing analysis can separately state expected constant lookup under its assumptions."
+    }
+  ],
+  "provenance": {
+    "catalogHash": "2ea0ae46fcd0544be063e286e40d8a0595d859e232ff21e91816242e57296b90",
+    "examples": "Original constructed instructional inputs, independently executed in JavaScript and Python; no copied provider media or prose.",
+    "accessedAt": "2026-10-05"
+  }
+}

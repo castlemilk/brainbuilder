@@ -1,10 +1,8 @@
 import {
   audio,
   codeTrace,
-  diagram,
   lab,
   lesson,
-  project,
   quiz,
   reflection,
   simulation,

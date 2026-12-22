@@ -1,0 +1,17 @@
+{
+  "id": "technique-tree-visit-order--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Trace preorder, inorder, and postorder through the same tree.",
+  "status": "draft",
+  "content": {
+    "title": "Where should the root be recorded in a traversal?",
+    "question": "Where should the root be recorded in a traversal?",
+    "explanation": "A recursive visit has three meaningful event locations: entering a node, returning from its left child, and returning from its right child. Record its value at the first for preorder, at the second for inorder, and at the third for postorder. Each child follows the same contract, so the whole traversal inherits the required order. Postorder naturally supports computations that need completed child answers. Inorder produces sorted values for a strict BST because every left-subtree value is smaller and every right-subtree value is greater; an arbitrary binary tree has no such guarantee.",
+    "answer": "Keep left-before-right recursion fixed and place the visit before, between, or after child calls to obtain three orders. Each subtree contributes its full requested traversal in the correct child order; each non-null node is recorded once into each result array at its specified event."
+  }
+}

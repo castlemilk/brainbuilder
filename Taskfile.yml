@@ -1,5 +1,10 @@
 version: "3"
 
+env:
+  APP_STORE_CONNECT_API_KEY_ID: '{{.APP_STORE_CONNECT_API_KEY_ID | default "97XH33T233"}}'
+  APP_STORE_CONNECT_API_ISSUER_ID: '{{.APP_STORE_CONNECT_API_ISSUER_ID | default "f4c22181-b343-4e92-8fb3-e90dab991b8f"}}'
+  APP_STORE_CONNECT_API_PRIVATE_KEY_PATH: '{{.APP_STORE_CONNECT_API_PRIVATE_KEY_PATH | default "/Users/benebsworth/Downloads/AuthKey_97XH33T233.p8"}}'
+
 tasks:
   default:
     desc: List available commands
@@ -81,6 +86,23 @@ tasks:
     cmds:
       - npm run export:web -w apps/mobile
 
+  mobile:profile:
+    desc: Create and install the Brainbuilder App Store provisioning profile
+    dir: apps/mobile
+    cmds:
+      - node ../../scripts/asc-profile.mjs
+
+  mobile:release:
+    desc: Build and upload Brainbuilder to TestFlight
+    dir: apps/mobile
+    preconditions:
+      - sh: command -v fastlane
+        msg: "fastlane is required (brew install fastlane)"
+      - sh: test -f "$APP_STORE_CONNECT_API_PRIVATE_KEY_PATH"
+        msg: "App Store Connect API key not found"
+    cmds:
+      - fastlane ios release
+
   build:courseware:
     desc: Build the courseware package
     cmds:
@@ -138,6 +160,11 @@ tasks:
     desc: Tour every surface, capture screenshots, and write the review report
     cmds:
       - node scripts/review.mjs
+
+  review:feedback:
+    desc: Capture the UI evidence and write the bounded audit/critique feedback packet
+    cmds:
+      - node scripts/review-feedback.mjs
 
   test:learning-model:
     desc: Run learning model unit tests

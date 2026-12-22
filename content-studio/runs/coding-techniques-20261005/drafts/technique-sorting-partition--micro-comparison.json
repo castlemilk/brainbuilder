@@ -1,0 +1,12 @@
+{
+  "id": "technique-sorting-partition--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-sorting"
+  ],
+  "objective": "Explain the progress invariant of bubble, merge, and quick sorting.",
+  "status": "skipped",
+  "reason": "The objective applies what becomes permanently ordered after a sorting step? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Partitioned halves are not internally sorted yet.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

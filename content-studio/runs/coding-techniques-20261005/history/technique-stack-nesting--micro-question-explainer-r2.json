@@ -1,0 +1,17 @@
+{
+  "id": "technique-stack-nesting--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Represent unfinished nesting with a stack.",
+  "status": "draft",
+  "content": {
+    "title": "Why must a closer match the most recent opener?",
+    "question": "Why must a closer match the most recent opener?",
+    "explanation": "Every opening bracket starts a nested region inside the previously unfinished regions. Its matching closer must finish that innermost region first, so only the stack’s top can match. A closer arriving with an empty stack has no opener. A different opener type on top demonstrates crossing regions, and leftover openings at the end demonstrate unfinished regions. This is why counting three bracket types independently can accept invalid strings such as \"([)]\".",
+    "answer": "After each accepted prefix, the stack contains exactly its still-unmatched openings from outermost at the bottom to innermost at the top."
+  }
+}

@@ -1,0 +1,12 @@
+Mode: Built-in image_gen. Generated 2026-09-07.
+Asset: apps/web/public/images/learning-landscape.png
+
+Use case: stylized-concept
+Asset type: landscape illustration for an adaptive microlearning session card in Brainbuilder.
+Primary request: an inviting tactile paper-cut learning landscape with a connected winding path linking an open book, logic blocks and an abstract scientific orbital model, representing learning across disciplines.
+Scene/backdrop: warm ivory paper landscape, layered gently rolling cut-paper terrain with generous calm breathing room.
+Style/medium: sophisticated editorial paper-cut illustration for adult learning; handmade paper texture, subtly dimensional stacked paper, precise ink-like accents.
+Composition/framing: wide 3:2 composition, all three learning objects clearly readable as one coherent scene connected by the path, uncluttered silhouette and restrained detail that remains legible at card size.
+Lighting/mood: soft daylight, inviting and thoughtful, gentle tactile shadows.
+Color palette: warm paper and deep charcoal ink, restrained muted teal, ember orange and violet annotations.
+Constraints: exactly one original raster image. No words, letters, numerals, logos, UI chrome, borders, watermark, people or childish mascots. The open book has blank pages.

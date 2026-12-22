@@ -1,0 +1,17 @@
+{
+  "id": "technique-tree-recursion--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Distinguish node-count height from edge-count height.",
+  "status": "draft",
+  "content": {
+    "title": "What answer must each subtree return?",
+    "question": "What answer must each subtree return?",
+    "explanation": "A recursion contract tells each call exactly what to return. For height measured in nodes, null returns 0; a non-null node adds 1 to the maximum child height because a longest path chooses one child, not both. For a mirrored copy, null returns null; a node returns a new object whose left is the mirror of the old right and whose right is the mirror of the old left. Calls need smaller subtrees and a terminating base case. Child-first combination corresponds to postorder reasoning: their answers must exist before the parent’s answer is complete.",
+    "answer": "Define a null base case and combine child results to measure tree height or construct a mirrored copy. Every completed height call returns the correct node-count height of its subtree. Every completed mirror call returns a new subtree with all child directions exchanged recursively and all values preserved."
+  }
+}

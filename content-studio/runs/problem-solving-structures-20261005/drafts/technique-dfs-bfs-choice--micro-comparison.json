@@ -1,0 +1,33 @@
+{
+  "id": "technique-dfs-bfs-choice--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "princeton-graph",
+    "princeton-bfs-paths",
+    "princeton-dfs-frames",
+    "princeton-shortest-paths"
+  ],
+  "objective": "Explain why BFS's first parent gives a fewest-edge route when edges have equal cost.",
+  "status": "draft",
+  "content": {
+    "title": "DFS versus BFS: which first route is shortest?",
+    "question": "Which traversal matches the required route and exploration behavior?",
+    "explanation": "Guarantee: fewest hops versus a reachable route: BFS's FIFO distance layers prove a first-discovery route uses fewest edges when every edge costs the same. DFS's first-discovery route proves reachability; branch order can make it longer. Neither layer order nor depth-first order alone proves minimum weighted cost.\nExploration and parents on the same graph: BFS records parent[5]=2 and expands [0,1,2,3,5,4]. Frame-based DFS records parent[5]=4 and enters [0,1,3,4,5,2]. Both ignore the 5→1 cycle after 1 is marked, and both leave vertex 6 unreachable. Input neighbor order determines which equal-distance parent BFS picks and which DFS branch is first.\nMemory: compare the actual state: A tree with a broad layer can need many pending BFS vertices; a long chain can need many DFS frames. In a general graph, either frontier can grow to O(V), and visited/parent arrays already use O(V). This queue implementation retains processed entries too. DFS is not automatically cheaper in memory; iterative frames avoid a language call-stack limit but still store the current depth.",
+    "steps": [
+      {
+        "title": "Guarantee: fewest hops versus a reachable route",
+        "body": "BFS's FIFO distance layers prove a first-discovery route uses fewest edges when every edge costs the same. DFS's first-discovery route proves reachability; branch order can make it longer. Neither layer order nor depth-first order alone proves minimum weighted cost."
+      },
+      {
+        "title": "Exploration and parents on the same graph",
+        "body": "BFS records parent[5]=2 and expands [0,1,2,3,5,4]. Frame-based DFS records parent[5]=4 and enters [0,1,3,4,5,2]. Both ignore the 5→1 cycle after 1 is marked, and both leave vertex 6 unreachable. Input neighbor order determines which equal-distance parent BFS picks and which DFS branch is first."
+      },
+      {
+        "title": "Memory: compare the actual state",
+        "body": "A tree with a broad layer can need many pending BFS vertices; a long chain can need many DFS frames. In a general graph, either frontier can grow to O(V), and visited/parent arrays already use O(V). This queue implementation retains processed entries too. DFS is not automatically cheaper in memory; iterative frames avoid a language call-stack limit but still store the current depth."
+      }
+    ],
+    "answer": "Choose BFS for fewest equal-cost moves. Choose DFS when full branch exploration supplies the needed structure or reachability. State neighbor order, mark timing, and the meaning of parents before treating a traversal's first route as the required answer."
+  }
+}

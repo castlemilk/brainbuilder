@@ -1,0 +1,11 @@
+{
+  "id": "technique-fast-slow--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Find the middle by following links rather than using array length.",
+  "status": "skipped",
+  "reason": "The exact states for why does a two-speed walk find the second middle? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (After each iteration, fast has traversed twice as many links as slow. The next two-link fast move occurs only when both intermediate nodes are valid.)."
+}

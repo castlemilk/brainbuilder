@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" role="img" aria-labelledby="title desc">
+  <title id="title">Returned counter restores the bag</title>
+  <desc id="desc">Two identical bag snapshots show three blue and three non-blue counters before and after a blue streak. An arrow labelled return and remix connects them. The next draw still has three blue out of six counters, so its probability is one half.</desc>
+  <rect width="820" height="330" fill="#f7f4ee"/>
+  <text x="28" y="38" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#24323d">A streak changes the record, not the returned bag</text>
+  <g transform="translate(28 68)">
+    <path d="M20 24 Q104 4 188 24 L177 188 Q104 208 31 188 Z" fill="#e7ded0" stroke="#24323d" stroke-width="3"/>
+    <g font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="700">
+      <circle cx="60" cy="72" r="20" fill="#3f8fc4" stroke="#24323d" stroke-width="2"/><text x="60" y="77" fill="white">B1</text>
+      <circle cx="112" cy="66" r="20" fill="#3f8fc4" stroke="#24323d" stroke-width="2"/><text x="112" y="71" fill="white">B2</text>
+      <circle cx="159" cy="88" r="20" fill="#3f8fc4" stroke="#24323d" stroke-width="2"/><text x="159" y="93" fill="white">B3</text>
+      <circle cx="70" cy="132" r="20" fill="#df786d" stroke="#24323d" stroke-width="2"/><text x="70" y="137" fill="#24323d">R1</text>
+      <circle cx="125" cy="138" r="20" fill="#df786d" stroke="#24323d" stroke-width="2"/><text x="125" y="143" fill="#24323d">R2</text>
+      <circle cx="164" cy="160" r="16" fill="#e2b647" stroke="#24323d" stroke-width="2"/><text x="164" y="165" fill="#24323d">Y1</text>
+    </g>
+    <text x="104" y="235" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" fill="#24323d" font-weight="700">Before draw</text>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#24323d" text-anchor="middle">
+    <path d="M248 154 H378" stroke="#2b6d77" stroke-width="5" marker-end="url(#arrow)"/>
+    <text x="314" y="118" font-size="18" font-weight="700">return + remix</text>
+    <text x="314" y="205" font-size="20">blue, blue, blue</text>
+  </g>
+  <g transform="translate(430 68)">
+    <path d="M20 24 Q104 4 188 24 L177 188 Q104 208 31 188 Z" fill="#e7ded0" stroke="#24323d" stroke-width="3"/>
+    <g font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="700">
+      <circle cx="60" cy="72" r="20" fill="#3f8fc4" stroke="#24323d" stroke-width="2"/><text x="60" y="77" fill="white">B1</text>
+      <circle cx="112" cy="66" r="20" fill="#3f8fc4" stroke="#24323d" stroke-width="2"/><text x="112" y="71" fill="white">B2</text>
+      <circle cx="159" cy="88" r="20" fill="#3f8fc4" stroke="#24323d" stroke-width="2"/><text x="159" y="93" fill="white">B3</text>
+      <circle cx="70" cy="132" r="20" fill="#df786d" stroke="#24323d" stroke-width="2"/><text x="70" y="137" fill="#24323d">R1</text>
+      <circle cx="125" cy="138" r="20" fill="#df786d" stroke="#24323d" stroke-width="2"/><text x="125" y="143" fill="#24323d">R2</text>
+      <circle cx="164" cy="160" r="16" fill="#e2b647" stroke="#24323d" stroke-width="2"/><text x="164" y="165" fill="#24323d">Y1</text>
+    </g>
+    <text x="104" y="235" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" fill="#24323d" font-weight="700">Before next draw</text>
+  </g>
+  <text x="635" y="296" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#24323d">P(blue)=3/6=1/2</text>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2b6d77"/></marker></defs>
+</svg>

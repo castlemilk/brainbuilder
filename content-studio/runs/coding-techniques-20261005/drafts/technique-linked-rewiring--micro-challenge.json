@@ -1,0 +1,35 @@
+{
+  "id": "technique-linked-rewiring--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Reverse a reachable linked chain with three cursors.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Which link must be saved before reversing an edge?",
+    "question": "Current node 2 points to node 5, and previous is node 1. Which operation must happen before assigning next[2]=1?",
+    "explanation": "After the overwrite, next[2] no longer tells you where the unprocessed suffix begins. Save 5 so the cursor can continue there.",
+    "answer": "Save the old successor 5.. After the overwrite, next[2] no longer tells you where the unprocessed suffix begins. Save 5 so the cursor can continue there."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Current node 2 points to node 5, and previous is node 1. Which operation must happen before assigning next[2]=1?",
+      "options": [
+        "Save the old successor 5.",
+        "Swap values[2] and values[1].",
+        "Set current=next[2] after the overwrite."
+      ],
+      "answer": 0,
+      "explanation": "After the overwrite, next[2] no longer tells you where the unprocessed suffix begins. Save 5 so the cursor can continue there."
+    }
+  ],
+  "feedback": {
+    "a": "After the overwrite, next[2] no longer tells you where the unprocessed suffix begins. Save 5 so the cursor can continue there.",
+    "b": "Values are payloads, not links. Swapping them does not preserve or reverse the linked structure.",
+    "c": "After overwriting, next[2] is 1, so this walks backward into the processed prefix rather than onward to node 5."
+  }
+}

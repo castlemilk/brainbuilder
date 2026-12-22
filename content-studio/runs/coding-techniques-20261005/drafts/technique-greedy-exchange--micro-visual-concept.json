@@ -1,0 +1,12 @@
+{
+  "id": "technique-greedy-exchange--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-greedy"
+  ],
+  "objective": "Apply the half-open meeting compatibility rule.",
+  "status": "skipped",
+  "reason": "The exact states for why does the earliest finishing meeting leave the most room? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Accepted meetings are compatible and last is their final finish time. There is an optimal full schedule whose accepted prefix matches these greedy choices.)."
+}

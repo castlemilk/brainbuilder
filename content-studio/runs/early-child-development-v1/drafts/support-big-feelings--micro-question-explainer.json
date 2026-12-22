@@ -1,0 +1,17 @@
+{
+  "id": "support-big-feelings--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "rcn-support-strong-feelings",
+    "rcn-regulation-develops"
+  ],
+  "objective": "Respond to a young child's big feelings with calm support and a safe boundary before trying to teach a new solution.",
+  "content": {
+    "title": "Comfort and a boundary can coexist",
+    "question": "A toddler’s tower falls. They cry and reach to throw a block. What can you do before explaining how to rebuild?",
+    "explanation": "Young children can need help managing strong feelings. In this fictional situation, keep people safe, stay nearby and use a few calm words: “That fell. You’re upset. I won’t let the block hit anyone.” Offer comfort in a way the child accepts. A longer conversation about rebuilding can wait until they are ready to engage. Acknowledging a feeling does not remove a safety boundary.",
+    "answer": "Offer calm support while keeping a safe boundary; save problem solving for when the child can engage. “You’re upset, and I won’t let the block hit anyone.” Comfort can be offered without forcing touch. The child may still be upset; there is no promised settling time."
+  }
+}

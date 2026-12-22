@@ -1,0 +1,45 @@
+{
+  "id": "technique-dfs-bfs-choice--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "princeton-graph",
+    "princeton-bfs-paths",
+    "princeton-dfs-frames",
+    "princeton-shortest-paths"
+  ],
+  "objective": "Explain why BFS's first parent gives a fewest-edge route when edges have equal cost.",
+  "status": "draft",
+  "content": {
+    "title": "DFS versus BFS: which first route is shortest?",
+    "question": "What does compareTraversalRoutes return for the constructed input [7,[[0,1],[0,2],[1,3],[3,4],[4,5],[2,5],[5,1]],0,5]?",
+    "explanation": "BFS finishes expanding earlier distance layers before later ones. Discovering a vertex from layer d fixes its distance at d+1: a shorter route would already have discovered it. DFS instead pauses a parent's unfinished neighbor scan, follows one child, then resumes the parent. Recording the first discovery parent in either traversal gives a valid route, but only BFS's layer order proves it is shortest in hops. The code below stores a DFS frame [vertex,nextNeighbor] to express that pause explicitly; merely changing a queue into a stack while premarking all its neighbors does not reproduce this parent tree. BFS marks when enqueuing and sets distance and parent once. Its pending queue has nondecreasing distances. DFS marks when entering a child frame; each frame remembers the next unexplored adjacency index, and stack frames form the active source-to-current path. A marked vertex is never entered again.",
+    "steps": [
+      {
+        "title": "Use one graph and one neighbor order",
+        "body": "Original directed graph, vertices 0–6: 0→1, 0→2, 1→3, 3→4, 4→5, 2→5, 5→1. Adjacency of 0 is [1,2]; other neighbors follow this edge order. Vertex 6 is isolated. We seek a route from 0 to 5. There is a cycle 1→3→4→5→1."
+      },
+      {
+        "title": "Trace BFS's pending queue",
+        "body": "Start pending [0], distance[0]=0. Expanding 0 leaves [1,2], both at distance 1 with parent 0. Expanding 1 leaves [2,3], with parent[3]=1 and distance[3]=2. Expanding 2 leaves [3,5], with parent[5]=2 and distance[5]=2. These are the unprocessed entries, not the already-consumed prefix of the code's array."
+      },
+      {
+        "title": "Finish BFS and reconstruct",
+        "body": "Expanding 3 discovers 4, leaving [5,4]. Expanding 5 sees already-marked 1 and leaves [4]; expanding 4 skips already-marked 5. Removal order is [0,1,2,3,5,4]. Final distances are [0,1,1,2,3,2,-1]; parents are [-1,0,0,1,3,2,-1]. Follow 5's parents backward: 5←2←0; reverse to obtain [0,2,5], two edges."
+      },
+      {
+        "title": "Trace DFS's suspended frames",
+        "body": "Start frame stack [[0,0]]. Enter 1, then 3, then 4, then 5 before returning to 0's neighbor 2. At first entry to 5 the frames are [[0,1],[1,1],[3,1],[4,1],[5,0]], with the top at the right. Each ancestor's 1 means its first adjacency entry has been examined. Parents[1]=0, parents[3]=1, parents[4]=3, parents[5]=4, so the first DFS route is [0,1,3,4,5], four edges."
+      },
+      {
+        "title": "Skip the cycle and resume the branch",
+        "body": "At 5, skip neighbor 1 because it is marked. Pop exhausted frames 5,4,3,1, then resume frame [0,1] and enter 2. At 2, skip already-marked 5. DFS order is [0,1,3,4,5,2], with parents [-1,0,0,1,3,4,-1]. The parent of 5 stays 4; finding another incoming edge does not rewrite a first-discovery tree."
+      },
+      {
+        "title": "Choose the guarantee and the boundary",
+        "body": "BFS returns [0,2,5]; DFS returns [0,1,3,4,5]. If the target is 6, both return null; a source-only traversal does not cover disconnected vertices. If target equals source, both routes are [source], with zero edges. Reordering neighbors can change discovery order and chosen parents; it cannot change BFS's minimum hop count. To traverse every vertex, start another traversal from each remaining unmarked vertex."
+      }
+    ],
+    "answer": "Checked result: {\"bfs\":{\"order\":[0,1,2,3,5,4],\"distance\":[0,1,1,2,3,2,-1],\"parent\":[-1,0,0,1,3,2,-1],\"path\":[0,2,5]},\"dfs\":{\"order\":[0,1,3,4,5,2],\"parent\":[-1,0,0,1,3,4,-1],\"path\":[0,1,3,4,5]}}. BFS marks when enqueuing and sets distance and parent once. Its pending queue has nondecreasing distances. DFS marks when entering a child frame; each frame remembers the next unexplored adjacency index, and stack frames form the active source-to-current path. A marked vertex is never entered again."
+  }
+}

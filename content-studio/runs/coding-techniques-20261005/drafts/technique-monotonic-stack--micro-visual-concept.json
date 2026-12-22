@@ -1,0 +1,12 @@
+{
+  "id": "technique-monotonic-stack--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Maintain a stack of indices rather than values.",
+  "status": "skipped",
+  "reason": "The exact states for which unresolved readings can this warmer day settle? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (The stack holds increasing indices with nonincreasing reading values. None has seen a strictly greater value to its right among positions already processed; resolved answers record the first such position.)."
+}

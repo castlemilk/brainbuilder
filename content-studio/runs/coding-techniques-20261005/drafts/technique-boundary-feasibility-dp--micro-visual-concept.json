@@ -1,0 +1,12 @@
+{
+  "id": "technique-boundary-feasibility-dp--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Represent an empty prefix as reachable boundary 0.",
+  "status": "skipped",
+  "reason": "The exact states for which string boundaries can a complete word chain reach? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Every true boundary has a complete dictionary-word chain from 0. Processing boundaries in ascending order ensures all ways to reach a boundary are considered before using it to extend further.)."
+}

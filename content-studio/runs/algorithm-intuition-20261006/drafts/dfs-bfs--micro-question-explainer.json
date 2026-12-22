@@ -1,0 +1,18 @@
+{
+  "id": "dfs-bfs--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "objective": "Use the frontier rule to predict the next visit and distinguish a depth-first branch from a breadth-first distance layer.",
+  "sourceIds": [
+    "princeton-graph",
+    "princeton-bfs-paths",
+    "princeton-dfs-frames"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "DFS and BFS: explore rooms or spread a ripple",
+    "question": "How does dfs and bfs: explore rooms or spread a ripple turn a familiar idea into a useful algorithm?",
+    "explanation": "Imagine rooms joined by doors. One explorer follows a corridor as far as possible, then walks back to try the next door: DFS. Another sends a ripple through every room one door away, then every room two doors away: BFS. The ripple finds a route with the fewest doors because it finishes the closer layer first.\nRooms are vertices and doors are edges. BFS removes the oldest pending vertex from a queue and marks new vertices when adding them. DFS keeps a stack of unfinished visits; a frame remembers which neighbor to try next. Both remember visited vertices so a cycle cannot send them around forever.",
+    "answer": "A queue preserves distance layers; a stack preserves unfinished branches. Pick the frontier for the question you need to answer. Fewest doors means fewest edges, not cheapest travel when doors have different costs. DFS's first route depends on neighbor order and need not be shortest. The boards use directed arrows; a door can only be followed in its shown direction."
+  }
+}

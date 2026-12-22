@@ -1,0 +1,23 @@
+{
+  "id": "share-a-book--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "rcn-shared-reading",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Turn a shared-book moment into a two-way exchange by following the child's interest and responding without requiring a correct spoken answer.",
+  "content": {
+    "title": "A story can travel both ways",
+    "question": "What makes looking at one picture a two-way book-sharing moment?",
+    "explanation": "The diagram shows a fictional exchange around a duck picture. The child points; the adult notices the same picture, adds “A duck in the water,” and leaves room for another turn. A turn can be a look, gesture, sound or words. The child might also indicate that the book is finished. The arrows show opportunities to respond, not required steps, timing or a guaranteed chain of reactions. Sharing pictures and conversation can be enough; every printed word need not be read.",
+    "answer": "Both people can shape the exchange. Notice the child’s focus, respond to it and leave space for their contribution or a change. No correct spoken answer or finished book is required."
+  },
+  "media": {
+    "status": "ready",
+    "path": "assets/share-a-book-exchange.svg",
+    "alt": "Illustrative book exchange. A child points at a duck picture. The adult responds, “A duck in the water,” then leaves room. The child’s next contribution could be a look, gesture, sound or words, or an end cue. These are possibilities, not required responses.",
+    "caption": "Follow the child’s contribution, then leave room for another. The diagram shows possible turns, not a language test or a required routine."
+  }
+}

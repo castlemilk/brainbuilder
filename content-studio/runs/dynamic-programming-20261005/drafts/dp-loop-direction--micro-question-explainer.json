@@ -1,0 +1,16 @@
+{
+  "id": "dp-loop-direction--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "mit-knapsack"
+  ],
+  "objective": "Explain the hidden row represented by a one-dimensional array.",
+  "status": "draft",
+  "content": {
+    "title": "How can one loop accidentally reuse an item?",
+    "question": "How can reversing a capacity loop prevent a single item from being used twice?",
+    "explanation": "With one item (2,3), an upward sweep writes dp[2] = 3 and later reads it to write dp[4] = 6. That repeats the item. A downward sweep reads the old zero at dp[2] when updating dp[4], correctly keeping value 3. State: Before processing an item, dp[w] is the best value from earlier items at capacity w. During a descending sweep, lower capacities still contain that old row. Recurrence: For weight a and value v, dp[w] = max(dp[w], v + dp[w-a]) for w from capacity down to a. Base: All capacities start at zero for at-most capacity with no items. Order: Process items in any fixed order. Within each once-only item, traverse capacity downward; dp[w-a] has not yet been overwritten for this item.",
+    "answer": "Descending capacities leave every lower predecessor in the old item layer until it is read. This preserves at-most-once use with one array. An ascending sweep can read a lower cell just improved by the current item and take it again, which represents unlimited reuse instead."
+  }
+}

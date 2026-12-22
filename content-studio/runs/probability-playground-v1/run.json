@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "brief": {
+    "id": "probability-playground-v1",
+    "topic": "Make sense of chance",
+    "audience": "Adults and general beginners who can count small collections and use basic fractions",
+    "subject": "Everyday probability",
+    "objectives": [
+      {
+        "id": "chance-and-counts",
+        "statement": "Calculate a probability from favourable and total equally likely outcomes in a simple bag model.",
+        "prerequisites": [
+          "Count distinguishable counters in a small collection",
+          "Identify which counters satisfy an event",
+          "Divide one whole number by another"
+        ]
+      },
+      {
+        "id": "independent-draws",
+        "statement": "Explain why replacing and remixing a drawn counter leaves the next-draw probability unchanged, even after a streak.",
+        "prerequisites": [
+          "Read a probability as a favourable-over-total fraction",
+          "Recognise when a counter is returned before the next draw",
+          "Distinguish a run of results from a change in the bag"
+        ]
+      },
+      {
+        "id": "without-replacement",
+        "statement": "Update the next-draw probability when a known counter is removed without replacement.",
+        "prerequisites": [
+          "Count favourable and total counters",
+          "Track one known counter that has been removed",
+          "Reduce a fraction or leave it as a ratio"
+        ]
+      },
+      {
+        "id": "sample-variation",
+        "statement": "Distinguish a model probability from an observed sample proportion and explain why a finite sample need not match the model exactly.",
+        "prerequisites": [
+          "Compute a proportion from a count and a total",
+          "Compare two fractions or decimals",
+          "Read repeated draws as a sample of outcomes"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "openstax-equally-likely",
+        "location": "https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology, §3.1 lines 24-32 and 48-53 (accessed 2026-09-20)",
+        "text": "OpenStax defines equally likely outcomes as outcomes with equal probability and states that, when all outcomes in the sample space are equally likely, the probability of an event is the number of outcomes in the event divided by the total number of outcomes in the sample space. It also notes that a few observed trials need not match the probability exactly. These statements support the bag model and all favourable-over-total calculations in this course."
+      },
+      {
+        "id": "openstax-long-run",
+        "location": "https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology, §3.1 lines 26-34 (accessed 2026-09-20)",
+        "text": "OpenStax distinguishes theoretical probability from an observed relative frequency and says the relative frequency tends to become closer to the theoretical probability as repetitions increase, while not following a fixed order and not being expected to equal the probability in every finite run. This supports the sample-variation lesson and the course's careful 'tends toward, no guarantee' wording."
+      },
+      {
+        "id": "openstax-replacement",
+        "location": "https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events, §3.2 lines 25-43 (accessed 2026-09-20)",
+        "text": "OpenStax defines independent events as events where knowing one occurred does not affect the chance of the other. It says sampling with replacement leaves the second-pick probabilities unchanged and permits the same member to be selected again; without replacement, the second-pick probabilities are affected because the selected member cannot be selected again."
+      },
+      {
+        "id": "openstax-sample-proportion",
+        "location": "https://openstax.org/books/introductory-statistics-2e/pages/1-1-definitions-of-statistics-probability-and-key-terms, §1.1 lines 42-59 (accessed 2026-09-20)",
+        "text": "OpenStax describes probability as a tool for randomness, distinguishes a sample statistic from a population parameter, and defines a proportion as a count divided by a total. It gives the example that a few coin tosses may not be half heads even though the theoretical probability is one-half. This supports model-versus-observation language without claiming a finite sample must be close."
+      },
+      {
+        "id": "psu-sampling-distributions",
+        "location": "https://online.stat.psu.edu/stat500/Lesson04, §4.2 Favorite Color example and summary (accessed 2026-09-20)",
+        "text": "Penn State STAT 500 distinguishes p, the fixed population proportion, from p-hat, the sample proportion that varies with the sample. In its five-child example p=2/5, and for samples of size 2 the possible sample proportions are 0, 1/2 and 1, so 2/5 is not attainable in that sample size. It also states that larger sample sizes have smaller spread in the sampling distribution. This supports the finite-sample example and the cautious claim that larger samples tend to stabilise across repeated independent samples."
+      },
+      {
+        "id": "authoring-checks",
+        "location": "Author verification ledger in this brief; calculations recomputed 2026-09-20",
+        "text": "Constructed, distinguishable-counter bag used throughout: [R1, R2, B1, B2, B3, Y1], six counters total. Blue is 3/6=1/2 before any draw. With replacement, after any returned and remixed result (including a streak), the next blue probability remains 3/6=1/2. Without replacement, removing known B1 leaves B2, B3 among five counters, so next blue probability is 2/5; removing known Y1 leaves three blue counters among five, so it is 3/5. For a ten-draw replacement illustration, the constructed sequence [B, B, R, B, Y, R, B, Y, R, R] contains 4 blue results, so its observed proportion is 4/10=0.4 versus model p=0.5. These are teaching constructions, not measured data; a larger sample is described as tending to stabilise, with no guarantee that every larger sample is closer."
+      }
+    ]
+  },
+  "library": {
+    "version": 2,
+    "orchestrator": "knowledge-course-authoring",
+    "reviewer": "micro-content-review",
+    "generators": [
+      {
+        "skill": "micro-question-explainer",
+        "format": "Question → explanation → answer"
+      },
+      {
+        "skill": "micro-worked-example",
+        "format": "Worked example"
+      },
+      {
+        "skill": "micro-visual-concept",
+        "format": "Concept + image or diagram"
+      },
+      {
+        "skill": "micro-comparison",
+        "format": "Comparison slides"
+      },
+      {
+        "skill": "micro-interactive-story",
+        "format": "Directed interactive story"
+      },
+      {
+        "skill": "micro-challenge",
+        "format": "Games, quizzes and puzzles"
+      }
+    ],
+    "preparation": [
+      "micro-content-design"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "chance-and-counts--micro-question-explainer",
+      "objectiveId": "chance-and-counts",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/chance-and-counts--micro-question-explainer.json"
+    },
+    {
+      "id": "chance-and-counts--micro-worked-example",
+      "objectiveId": "chance-and-counts",
+      "skill": "micro-worked-example",
+      "draft": "drafts/chance-and-counts--micro-worked-example.json"
+    },
+    {
+      "id": "chance-and-counts--micro-visual-concept",
+      "objectiveId": "chance-and-counts",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/chance-and-counts--micro-visual-concept.json"
+    },
+    {
+      "id": "chance-and-counts--micro-comparison",
+      "objectiveId": "chance-and-counts",
+      "skill": "micro-comparison",
+      "draft": "drafts/chance-and-counts--micro-comparison.json"
+    },
+    {
+      "id": "chance-and-counts--micro-interactive-story",
+      "objectiveId": "chance-and-counts",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/chance-and-counts--micro-interactive-story.json"
+    },
+    {
+      "id": "chance-and-counts--micro-challenge",
+      "objectiveId": "chance-and-counts",
+      "skill": "micro-challenge",
+      "draft": "drafts/chance-and-counts--micro-challenge.json"
+    },
+    {
+      "id": "independent-draws--micro-question-explainer",
+      "objectiveId": "independent-draws",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/independent-draws--micro-question-explainer.json"
+    },
+    {
+      "id": "independent-draws--micro-worked-example",
+      "objectiveId": "independent-draws",
+      "skill": "micro-worked-example",
+      "draft": "drafts/independent-draws--micro-worked-example.json"
+    },
+    {
+      "id": "independent-draws--micro-visual-concept",
+      "objectiveId": "independent-draws",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/independent-draws--micro-visual-concept.json"
+    },
+    {
+      "id": "independent-draws--micro-comparison",
+      "objectiveId": "independent-draws",
+      "skill": "micro-comparison",
+      "draft": "drafts/independent-draws--micro-comparison.json"
+    },
+    {
+      "id": "independent-draws--micro-interactive-story",
+      "objectiveId": "independent-draws",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/independent-draws--micro-interactive-story.json"
+    },
+    {
+      "id": "independent-draws--micro-challenge",
+      "objectiveId": "independent-draws",
+      "skill": "micro-challenge",
+      "draft": "drafts/independent-draws--micro-challenge.json"
+    },
+    {
+      "id": "without-replacement--micro-question-explainer",
+      "objectiveId": "without-replacement",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/without-replacement--micro-question-explainer.json"
+    },
+    {
+      "id": "without-replacement--micro-worked-example",
+      "objectiveId": "without-replacement",
+      "skill": "micro-worked-example",
+      "draft": "drafts/without-replacement--micro-worked-example.json"
+    },
+    {
+      "id": "without-replacement--micro-visual-concept",
+      "objectiveId": "without-replacement",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/without-replacement--micro-visual-concept.json"
+    },
+    {
+      "id": "without-replacement--micro-comparison",
+      "objectiveId": "without-replacement",
+      "skill": "micro-comparison",
+      "draft": "drafts/without-replacement--micro-comparison.json"
+    },
+    {
+      "id": "without-replacement--micro-interactive-story",
+      "objectiveId": "without-replacement",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/without-replacement--micro-interactive-story.json"
+    },
+    {
+      "id": "without-replacement--micro-challenge",
+      "objectiveId": "without-replacement",
+      "skill": "micro-challenge",
+      "draft": "drafts/without-replacement--micro-challenge.json"
+    },
+    {
+      "id": "sample-variation--micro-question-explainer",
+      "objectiveId": "sample-variation",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/sample-variation--micro-question-explainer.json"
+    },
+    {
+      "id": "sample-variation--micro-worked-example",
+      "objectiveId": "sample-variation",
+      "skill": "micro-worked-example",
+      "draft": "drafts/sample-variation--micro-worked-example.json"
+    },
+    {
+      "id": "sample-variation--micro-visual-concept",
+      "objectiveId": "sample-variation",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/sample-variation--micro-visual-concept.json"
+    },
+    {
+      "id": "sample-variation--micro-comparison",
+      "objectiveId": "sample-variation",
+      "skill": "micro-comparison",
+      "draft": "drafts/sample-variation--micro-comparison.json"
+    },
+    {
+      "id": "sample-variation--micro-interactive-story",
+      "objectiveId": "sample-variation",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/sample-variation--micro-interactive-story.json"
+    },
+    {
+      "id": "sample-variation--micro-challenge",
+      "objectiveId": "sample-variation",
+      "skill": "micro-challenge",
+      "draft": "drafts/sample-variation--micro-challenge.json"
+    }
+  ]
+}

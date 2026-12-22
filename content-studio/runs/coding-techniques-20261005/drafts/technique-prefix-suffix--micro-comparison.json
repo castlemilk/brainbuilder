@@ -1,0 +1,11 @@
+{
+  "id": "technique-prefix-suffix--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Define an exclusive prefix and suffix product.",
+  "status": "skipped",
+  "reason": "The objective applies how can every position exclude itself without division? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Writing after updating prefix includes values[i] and breaks exclusion.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

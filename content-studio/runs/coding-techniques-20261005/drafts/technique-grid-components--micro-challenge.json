@@ -1,0 +1,35 @@
+{
+  "id": "technique-grid-components--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-graph"
+  ],
+  "objective": "Translate a grid into an implicit four-neighbor graph.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Why count a region only when its flood starts?",
+    "question": "For [[1,0],[0,1]], using four-neighbor connectivity, how many floods should start?",
+    "explanation": "The two land cells touch only diagonally. Each forms its own component and starts one flood.",
+    "answer": "2. The two land cells touch only diagonally. Each forms its own component and starts one flood."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "For [[1,0],[0,1]], using four-neighbor connectivity, how many floods should start?",
+      "options": [
+        "2",
+        "1",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "The two land cells touch only diagonally. Each forms its own component and starts one flood."
+    }
+  ],
+  "feedback": {
+    "two": "The two land cells touch only diagonally. Each forms its own component and starts one flood.",
+    "one": "That answer assumes diagonal edges. With only side neighbors, no path joins the cells.",
+    "four": "Water cells do not start floods. Count connected land regions, not every grid location."
+  }
+}

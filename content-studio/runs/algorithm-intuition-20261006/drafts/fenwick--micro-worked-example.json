@@ -1,0 +1,30 @@
+{
+  "id": "fenwick--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 2,
+  "objective": "Follow prefix-query blocks and point-update blocks in one-based indexing, using an assignment delta correctly.",
+  "sourceIds": [
+    "fenwick-original"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Total six receipts with two bundles",
+    "question": "One-based receipt values are [3,1,4,2,5,6,7,8]. For prefix(6), start at i=6 and repeatedly set i=i−lowbit(i) until 0. Select ALL entries read by that path.",
+    "explanation": "Internal positions are one-based. Entry labels show inclusive bundle endpoints, not half-open intervals. This is an original constructed teaching case.",
+    "steps": [
+      {
+        "title": "Read the exact board",
+        "body": "tree[1]: Positions 1–1 · sum 3; tree[2]: Positions 1–2 · sum 4; tree[3]: Positions 3–3 · sum 4; tree[4]: Positions 1–4 · sum 10; tree[5]: Positions 5–5 · sum 5; tree[6]: Positions 5–6 · sum 11; tree[7]: Positions 7–7 · sum 7; tree[8]: Positions 1–8 · sum 36"
+      },
+      {
+        "title": "Apply the rule",
+        "body": "lowbit(6)=2, so read tree[6] and jump to 4. lowbit(4)=4, so read tree[4] and then stop at 0."
+      },
+      {
+        "title": "Check the result",
+        "body": "tree[6]=5+6=11 covers positions 5–6. tree[4]=3+1+4+2=10 covers positions 1–4. The query jumps clear one set bit at a time: binary 110→100→0. Sum 11+10=21 matches the first six receipts."
+      }
+    ],
+    "answer": "tree[6] and tree[4]. tree[6]=5+6=11 covers positions 5–6. tree[4]=3+1+4+2=10 covers positions 1–4. The query jumps clear one set bit at a time: binary 110→100→0. Sum 11+10=21 matches the first six receipts."
+  }
+}

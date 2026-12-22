@@ -1,0 +1,35 @@
+{
+  "id": "technique-bst-ancestor-bounds--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-bst"
+  ],
+  "objective": "Propagate allowed value intervals down both children.",
+  "status": "draft",
+  "content": {
+    "title": "Why can a child pass its parent’s test but fail the BST?",
+    "question": "What does obeysAncestorBounds return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [{\"value\":8,\"left\":{\"value\":3,\"left\":null,\"right\":{\"value\":9,\"left\":null,\"right\":null}},\"right\":{\"value\":12,\"left\":null,\"right\":null}}]. A left descent introduces an upper bound equal to the parent, but it keeps any existing lower bound. A right descent introduces a lower bound and keeps the upper bound. Therefore a node is valid only if lower<value<upper, and both children recursively satisfy their narrowed intervals. Keeping bounds from all ancestors catches values that are locally plausible but lie on the wrong side of an earlier branch. Strict inequalities reject duplicates anywhere in the tree. Null contains no value to violate an interval, so it returns true. Every call receives the intersection of all ancestor constraints as an open interval (lower,upper). A valid subtree contains only values inside that interval and respects newly narrowed child intervals.",
+    "answer": "Result: false. Every call receives the intersection of all ancestor constraints as an open interval (lower,upper). A valid subtree contains only values inside that interval and respects newly narrowed child intervals.",
+    "steps": [
+      {
+        "title": "Start with no finite restriction",
+        "body": "Teaching tree: root 8, left node 3 with right leaf 9, and right leaf 12. Root 8 lies between -Infinity and Infinity."
+      },
+      {
+        "title": "Narrow on a left branch",
+        "body": "The left subtree of 8 must lie in (-Infinity,8). Node 3 satisfies that interval. Its right subtree narrows the lower bound to 3 but retains upper bound 8."
+      },
+      {
+        "title": "Detect an ancestor violation",
+        "body": "Leaf 9 receives (3,8). Although 9>3 passes its parent’s right-child test, 9<8 fails the inherited root constraint. Return false."
+      },
+      {
+        "title": "Check a valid replacement and equality",
+        "body": "Replacing leaf 9 with 6 makes its interval test 3<6<8 pass. Replacing it with 8 fails because the upper bound is strict; duplicates of an ancestor are not allowed."
+      }
+    ]
+  }
+}

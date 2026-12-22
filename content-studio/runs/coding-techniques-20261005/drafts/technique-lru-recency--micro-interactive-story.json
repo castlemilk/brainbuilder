@@ -1,0 +1,14 @@
+{
+  "id": "technique-lru-recency--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash",
+    "princeton-basics",
+    "ecma-map"
+  ],
+  "objective": "Separate lookup order from recency order.",
+  "status": "skipped",
+  "reason": "The learner can step through how do you find a key quickly and move it to most recent? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

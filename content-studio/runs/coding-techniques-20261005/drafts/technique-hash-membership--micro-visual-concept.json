@@ -1,0 +1,12 @@
+{
+  "id": "technique-hash-membership--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash"
+  ],
+  "objective": "Find a target pair while preserving earliest-index tie rules.",
+  "status": "skipped",
+  "reason": "The exact states for what must a lookup table remember? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Before checking position j, the map contains the earliest index of every distinct value strictly before j. For chain scans, a start has no predecessor, so each distinct value belongs to exactly one scanned chain.)."
+}

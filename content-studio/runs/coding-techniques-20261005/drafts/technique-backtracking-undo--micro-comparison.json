@@ -1,0 +1,12 @@
+{
+  "id": "technique-backtracking-undo--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Trace include and exclude branches for a subset.",
+  "status": "skipped",
+  "reason": "The objective applies how do you explore a choice without leaking it into the next branch? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Appending the shared path itself makes stored answers change during later pops.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

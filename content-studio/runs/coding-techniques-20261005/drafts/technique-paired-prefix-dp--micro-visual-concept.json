@@ -1,0 +1,12 @@
+{
+  "id": "technique-paired-prefix-dp--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Interpret state (i,j) as a pair of prefix lengths.",
+  "status": "skipped",
+  "reason": "The exact states for do two prefixes need a shared subsequence or a set of edits? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Before current[j] is assigned, previous describes prefixes ending before the current character, and current[j−1] describes the current first-string prefix against a shorter second-string prefix.)."
+}

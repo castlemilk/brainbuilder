@@ -1,0 +1,12 @@
+{
+  "id": "technique-union-find--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-union-find"
+  ],
+  "objective": "Distinguish a parent link from an original graph edge.",
+  "status": "skipped",
+  "reason": "The exact states for when does an edge merge two components rather than close a cycle? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Vertices share a root exactly when processed undirected edges connect them. The component count equals the number of roots; only a successful merge decreases it.)."
+}

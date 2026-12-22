@@ -1,0 +1,17 @@
+{
+  "id": "technique-linked-rewiring--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Reverse a reachable linked chain with three cursors.",
+  "status": "draft",
+  "content": {
+    "title": "Which link must be saved before reversing an edge?",
+    "question": "Which link must be saved before reversing an edge?",
+    "explanation": "Changing current.next to previous would destroy the only known path to the unprocessed suffix unless the old successor is saved first. Keep previous at the head of the reversed prefix and current at the head of the remaining suffix; save after=next[current], flip the current edge, then advance both cursors. The supplied representation requires a new values/next result, so copy both arrays before editing. Follow only the reachable chain: unreachable nodes and their next pointers are not part of the reversal. An acyclic reachable chain is required for this loop to terminate.",
+    "answer": "Save the old successor before overwriting a reachable link, separating node identity from payload and storage order. At each iteration, previous heads the reversed already-processed prefix and current heads the untouched remaining suffix. The saved after pointer connects to that suffix before any edge is overwritten."
+  }
+}

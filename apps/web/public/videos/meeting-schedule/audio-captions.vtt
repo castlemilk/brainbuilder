@@ -1,0 +1,440 @@
+WEBVTT
+
+NOTE Recognized from audio; terminology and punctuation may contain errors.
+
+1
+00:00:00.000 --> 00:00:05.080
+Four meetings run from 1 to 3, 2 to 4, 3 to 5, and 5 to 7.
+
+2
+00:00:05.280 --> 00:00:06.640
+Can we attend three of them?
+
+3
+00:00:06.860 --> 00:00:10.880
+The supplied maxMeetings function takes matching start and end arrays and returns
+
+4
+00:00:10.880 --> 00:00:14.040
+the largest number of meetings that fit without overlap.
+
+5
+00:00:14.300 --> 00:00:17.140
+It returns a count, not a list of selected meetings.
+
+6
+00:00:17.520 --> 00:00:20.080
+Every meeting has a start strictly before its end.
+
+7
+00:00:20.280 --> 00:00:23.860
+A new meeting may start at exactly the time the previous one finishes.
+
+8
+00:00:24.280 --> 00:00:25.580
+Inputs need not arrive sorted.
+
+9
+00:00:25.580 --> 00:00:29.960
+We will use that precise boundary rule to derive and trace the reference solution.
+
+10
+00:00:30.400 --> 00:00:34.340
+Trying every subset could find the best count, but the number of subsets grows
+
+11
+00:00:34.340 --> 00:00:35.060
+exponentially.
+
+12
+00:00:35.580 --> 00:00:38.060
+We want a safe decision we can repeat instead.
+
+13
+00:00:38.340 --> 00:00:42.440
+Choosing by earliest start can reserve a long block of time and exclude many later
+
+14
+00:00:42.440 --> 00:00:42.780
+meetings.
+
+15
+00:00:43.220 --> 00:00:46.960
+Choosing the shortest duration alone can also place a meeting awkwardly in the
+
+16
+00:00:46.960 --> 00:00:48.260
+middle of a useful schedule.
+
+17
+00:00:48.580 --> 00:00:51.600
+The useful question is which available meeting finishes first.
+
+18
+00:00:51.600 --> 00:00:56.160
+Once it ends, any later opportunity that could follow a slower finishing first
+
+19
+00:00:56.160 --> 00:00:58.120
+meeting can also follow this one.
+
+20
+00:00:58.300 --> 00:01:00.700
+That is the property the greedy algorithm needs.
+
+21
+00:01:01.000 --> 00:01:03.820
+Take any optimal schedule and consider its first meeting.
+
+22
+00:01:04.140 --> 00:01:07.560
+Replace that first meeting with an available meeting that finishes earliest.
+
+23
+00:01:08.000 --> 00:01:12.300
+The replacement ends no later, so every remaining meeting in the optimal schedule is
+
+24
+00:01:12.300 --> 00:01:13.320
+still able to start.
+
+25
+00:01:13.640 --> 00:01:15.660
+After it, the count stays the same.
+
+26
+00:01:15.900 --> 00:01:18.820
+Therefore, some optimal schedule begins with our greedy choice.
+
+27
+00:01:18.820 --> 00:01:23.240
+Apply the same exchange argument to the remaining compatible meetings after each
+
+28
+00:01:23.240 --> 00:01:23.820
+selection.
+
+29
+00:01:24.140 --> 00:01:26.920
+This proves the count stays optimal as we build the schedule.
+
+30
+00:01:27.180 --> 00:01:29.480
+The proof depends on counting meetings equally.
+
+31
+00:01:29.880 --> 00:01:32.800
+Different rewards would create a different optimization problem.
+
+32
+00:01:33.100 --> 00:01:37.200
+The reference first maps each start into a pair containing its corresponding end.
+
+33
+00:01:37.540 --> 00:01:38.860
+Pairing before sorting matters.
+
+34
+00:01:39.340 --> 00:01:43.040
+Independently sorting the two arrays would invent meetings that were never supplied.
+
+35
+00:01:43.340 --> 00:01:46.140
+It then sorts the paired copy by ascending end time.
+
+36
+00:01:46.140 --> 00:01:51.380
+If two end times are equal, it sorts by start time, providing a consistent order.
+
+37
+00:01:51.620 --> 00:01:53.620
+That tie break does not improve the count.
+
+38
+00:01:53.920 --> 00:01:55.700
+Earliest finish is the key decision.
+
+39
+00:01:56.000 --> 00:02:00.480
+The original input arrays remain in place because map creates a new outer array, and
+
+40
+00:02:00.480 --> 00:02:01.360
+the sort changes.
+
+41
+00:02:01.700 --> 00:02:03.800
+Only that newly constructed meeting list.
+
+42
+00:02:04.120 --> 00:02:08.080
+After sorting, count starts at zero and last starts at negative infinity.
+
+43
+00:02:08.480 --> 00:02:12.440
+The sentinel lets the first meeting qualify even when valid meeting times are
+
+44
+00:02:12.440 --> 00:02:12.780
+negative.
+
+45
+00:02:12.780 --> 00:02:17.600
+for each pair compare its start with last greater than or equal means compatible
+
+46
+00:02:17.600 --> 00:02:22.160
+because touching endpoints are allowed accepting increments the count and moves last
+
+47
+00:02:22.160 --> 00:02:22.840
+to that meetings
+
+48
+00:02:22.840 --> 00:02:27.800
+and skipping leaves both unchanged at every step are accepted meetings form a
+
+49
+00:02:27.800 --> 00:02:28.800
+compatible schedule
+
+50
+00:02:28.800 --> 00:02:33.800
+and last is the finish time of its most recent meeting it describes the boundary any
+
+51
+00:02:33.800 --> 00:02:35.500
+future choice must respect
+
+52
+00:02:35.500 --> 00:02:37.840
+Let's follow the first public example.
+
+53
+00:02:38.180 --> 00:02:43.080
+The paired meetings are 1 to 3, 2 to 4, 3 to 5, and 5 to 7.
+
+54
+00:02:43.240 --> 00:02:47.540
+They already appear in finish time order, though the function also handles unsorted
+
+55
+00:02:47.540 --> 00:02:47.960
+input.
+
+56
+00:02:48.320 --> 00:02:52.760
+Meeting A starts at 1, which is after negative infinity, so accept it.
+
+57
+00:02:53.100 --> 00:02:55.040
+Count becomes 1 and last becomes 3.
+
+58
+00:02:55.340 --> 00:03:00.280
+Meeting B starts at 2, before last, so it overlaps the meeting already selected.
+
+59
+00:03:00.700 --> 00:03:01.120
+Skip B.
+
+60
+00:03:01.520 --> 00:03:03.420
+Count remains 1 and last remains 3.
+
+61
+00:03:03.420 --> 00:03:07.540
+we do not move the boundary just because a rejected meeting finishes later.
+
+62
+00:03:08.000 --> 00:03:12.780
+Meeting C starts at 3. Exactly when A ends, the comparison uses greater than or
+
+63
+00:03:12.780 --> 00:03:13.200
+equal.
+
+64
+00:03:13.640 --> 00:03:19.400
+So accept C. Count becomes 2 and last becomes 5. Meeting D starts at 5. Exactly when
+
+65
+00:03:19.400 --> 00:03:20.020
+C ends.
+
+66
+00:03:20.440 --> 00:03:23.840
+So accept it as well. Count becomes 3 and last becomes 7.
+
+67
+00:03:24.180 --> 00:03:28.820
+Return 3. Replacing this comparison with strict greater than would reject both valid
+
+68
+00:03:28.820 --> 00:03:29.420
+back-to-back
+
+69
+00:03:29.520 --> 00:03:34.500
+choices and produce a wrong answer. The diagram shows A, C, and D meeting at their
+
+70
+00:03:34.500 --> 00:03:34.900
+endpoints
+
+71
+00:03:34.900 --> 00:03:39.440
+without occupying the same time interval. The supplied Python version pairs starts
+
+72
+00:03:39.440 --> 00:03:39.660
+and
+
+73
+00:03:39.660 --> 00:03:44.440
+ends with zip, sorts by end and end start, and uses negative infinity for the
+
+74
+00:03:44.440 --> 00:03:44.800
+initial
+
+75
+00:03:44.800 --> 00:03:49.440
+boundary. Its loop applies exactly the same greater than or equal comparison. It
+
+76
+00:03:49.440 --> 00:03:49.920
+increments
+
+77
+00:03:49.920 --> 00:03:54.320
+count and updates last only for accepted meetings. The function relies on the state
+
+78
+00:03:54.320 --> 00:03:54.720
+at equal
+
+79
+00:03:54.720 --> 00:03:59.400
+length arrays and valid positive duration intervals. It does not add validation for
+
+80
+00:03:59.400 --> 00:04:03.920
+excluded inputs. Although JavaScript and Python express pairing and sorting
+
+81
+00:04:03.920 --> 00:04:04.460
+differently,
+
+82
+00:04:04.900 --> 00:04:09.260
+both preserve meeting identity and the same exchange argument. Returning the final
+
+83
+00:04:09.260 --> 00:04:09.520
+count
+
+84
+00:04:09.520 --> 00:04:13.880
+is enough. Neither reference needs to build an output schedule. The second visible
+
+85
+00:04:13.880 --> 00:04:14.340
+example
+
+86
+00:04:14.340 --> 00:04:19.320
+contains no meetings. The paired list is empty. The loop makes no selections. And
+
+87
+00:04:19.320 --> 00:04:19.780
+the function
+
+88
+00:04:19.780 --> 00:04:24.820
+returns zero. Use both public examples when implementing. The first checks touching
+
+89
+00:04:24.820 --> 00:04:25.280
+boundaries
+
+90
+00:04:25.280 --> 00:04:30.800
+and overlap rejection. The second checks the empty case. Also reason about negative
+
+91
+00:04:30.800 --> 00:04:31.280
+times,
+
+92
+00:04:31.740 --> 00:04:36.460
+unsorted meetings, equal finish times, and fully overlapping choices under the
+
+93
+00:04:36.460 --> 00:04:36.960
+contract.
+
+94
+00:04:37.320 --> 00:04:41.520
+These are suggested correctness checks. Not claimed results from hidden tests.
+
+95
+00:04:41.820 --> 00:04:45.640
+Run the visible examples in the editor and inspect the runner response before
+
+96
+00:04:45.640 --> 00:04:46.120
+submitting
+
+97
+00:04:46.120 --> 00:04:51.380
+the full suite. The paired copy uses linear extra space. Sorting dominates runtime,
+
+98
+00:04:51.760 --> 00:04:51.940
+with
+
+99
+00:04:51.940 --> 00:04:57.060
+the catalog giving O of n log of n plus 1 to include the empty case cleanly. The
+
+100
+00:04:57.060 --> 00:04:57.500
+acceptance
+
+101
+00:04:57.500 --> 00:05:02.840
+scan is linear. The catalog space bound describes the explicit paired copy. A built-in
+
+102
+00:05:02.840 --> 00:05:03.060
+sort
+
+103
+00:05:03.060 --> 00:05:08.100
+may also use implementation-dependent workspace. The decisive idea is to keep the
+
+104
+00:05:08.100 --> 00:05:08.540
+earliest
+
+105
+00:05:08.540 --> 00:05:13.180
+possible finishing boundary while preserving an optimal count. Pause and explain why
+
+106
+00:05:13.180 --> 00:05:13.640
+accepting
+
+107
+00:05:13.640 --> 00:05:18.500
+see when it starts at 3 is correct, then implement the 4 decisions, keep endpoints
+
+108
+00:05:18.500 --> 00:05:19.500
+paired, sort
+
+109
+00:05:19.500 --> 00:05:23.900
+by finish, accept starts at or after last, and, return the count.
+

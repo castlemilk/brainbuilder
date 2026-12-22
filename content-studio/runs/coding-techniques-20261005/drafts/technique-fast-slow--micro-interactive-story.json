@@ -1,0 +1,11 @@
+{
+  "id": "technique-fast-slow--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Find the middle by following links rather than using array length.",
+  "status": "skipped",
+  "reason": "The learner can step through why does a two-speed walk find the second middle? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

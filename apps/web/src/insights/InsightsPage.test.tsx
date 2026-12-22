@@ -1,0 +1,18 @@
+import { render,screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach,it,expect } from "vitest";
+import { adaptiveStorageKey,emptyAdaptiveState,recordMicroLesson,microLessons,localStudyDate,offsetStudyDate } from "@brainbuilder/learning-model";
+import App from "../App";
+beforeEach(()=>{localStorage.clear();sessionStorage.clear();window.history.replaceState({},"","/progress");});
+it("opens from Progress, distinguishes empty practice from zero statistics and connects Learn",async()=>{const user=userEvent.setup();render(<App/>);await user.click(screen.getByRole("link",{name:"Insights"}));expect(screen.getByRole("heading",{name:"Your insights start with practice"})).toBeInTheDocument();await user.click(screen.getByRole("link",{name:"Statistics"}));await user.click(screen.getByRole("link",{name:/Recorded practices 0/}));expect(screen.getByText("0 practices recorded")).toBeInTheDocument();await user.click(screen.getByRole("link",{name:"Choose an idea"}));expect(screen.getByRole("heading",{name:"Next steps"})).toBeInTheDocument();});
+it("keeps 30 days through statistics/definition/back and labels legacy minima",async()=>{const today=localStudyDate(Date.now());let state=recordMicroLesson(emptyAdaptiveState(),microLessons[0].id,0,"again");state.studyDates.push(offsetStudyDate(today,-4));localStorage.setItem(adaptiveStorageKey,JSON.stringify(state));window.history.replaceState({},"","/insights");const user=userEvent.setup();render(<App/>);expect(screen.getByText("At least 2 practices in this period.")).toBeInTheDocument();expect(screen.getByRole("list",{name:"Recorded practice by date"}).children).toHaveLength(7);await user.click(screen.getByRole("button",{name:"Last 30 days"}));expect(screen.getByRole("list",{name:"Recorded practice by date"}).children).toHaveLength(5);await user.click(screen.getByRole("link",{name:"Statistics"}));await user.click(screen.getByRole("link",{name:/Recorded practices At least 2/}));expect(screen.getByRole("heading",{name:"What this includes"})).toBeInTheDocument();await user.click(screen.getByRole("link",{name:"Back to statistics"}));await user.click(screen.getByRole("link",{name:"Insights"}));expect(screen.getByRole("button",{name:"Last 30 days"})).toHaveAttribute("aria-pressed","true");});
+it("preserves unreadable records and recovers a missing statistic",async()=>{localStorage.setItem(adaptiveStorageKey,"broken");window.history.replaceState({},"","/insights");const app=render(<App/>);expect(screen.getByRole("heading",{name:"Insights unavailable"})).toBeInTheDocument();expect(screen.queryByRole("list",{name:"Recorded practice by date"})).not.toBeInTheDocument();expect(localStorage.getItem(adaptiveStorageKey)).toBe("broken");app.unmount();localStorage.clear();window.history.replaceState({},"","/insights/statistics/missing?range=30");const user=userEvent.setup();render(<App/>);expect(screen.getByRole("heading",{name:"Statistic unavailable"})).toBeInTheDocument();await user.click(screen.getByRole("link",{name:"Open statistics"}));expect(window.location.pathname+window.location.search).toBe("/insights/statistics?range=30");});
+
+it("takes due learners straight to the review queue with a single action", async () => {
+  const state = recordMicroLesson(emptyAdaptiveState(), microLessons[0].id, 0, "again", Date.now() - 86400000);
+  localStorage.setItem(adaptiveStorageKey, JSON.stringify(state));
+  window.history.replaceState({}, "", "/insights");
+  render(<App />);
+  expect(screen.getByRole("link", { name: "Review ideas" })).toHaveAttribute("href", "/reviews");
+  expect(screen.queryByRole("link", { name: "Choose an idea" })).toBeNull();
+});

@@ -1,0 +1,125 @@
+/* Keep legacy teaching diagrams in sync with the shared theme. */
+@supports (color: oklch(from white l c h)) {
+  .course-lesson-view {
+    --paper: from var(--bb-canvas) l c h;
+    --paper-deep: from var(--bb-selection) l c h;
+    --surface: from var(--bb-surface) l c h;
+    --surface-strong: from var(--bb-surface) l c h;
+    --ink: from var(--bb-ink) l c h;
+    --muted: from var(--bb-muted) l c h;
+    --line: from var(--bb-line) l c h;
+  }
+}
+.studio-shell .course-lesson-view {
+  --lesson-teal: var(--bb-action);
+  --lesson-ember: color-mix(in srgb, oklch(var(--ember)) 50%, var(--bb-ink));
+  --lesson-violet: color-mix(in srgb, oklch(var(--violet)) 60%, var(--bb-ink));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-xl);
+  width: 100%;
+  min-width: 0;
+  max-width: 60rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  color: var(--bb-ink);
+}
+.course-lesson-header .course-lesson-context { align-items: center; justify-content: space-between; margin: 0; }
+.course-lesson-header h1 { margin-top: var(--bb-space-sm); }
+.course-lesson-header .lesson-guide { margin-top: var(--bb-space-sm); }
+.course-lesson-header .lesson-guide h2 { font-size: 1.125rem; margin-block: var(--bb-space-lg) var(--bb-space-md); }
+.lesson-guide summary { color: var(--bb-action); width: fit-content; }
+.course-lesson-view .course-lesson-header .bb-lesson-position { margin-bottom: 0; }
+
+.course-lesson-view article[id] {
+  min-width: 0;
+  scroll-margin-top: var(--bb-space-xl);
+}
+.course-lesson-view .course-material {
+  padding-block: var(--bb-space-lg);
+  border-top: 1px solid var(--bb-line);
+}
+.course-lesson-view article[id]:not(.course-material) {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius-panel);
+  background: var(--bb-surface);
+  box-shadow: none;
+}
+.course-lesson-view article[id] > p { max-width: 65ch; font-size: 1.0625rem; line-height: 1.6; }
+.course-lesson-view article[id] > p.uppercase {
+  font-size: .9375rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--bb-muted);
+}
+.course-lesson-view :is(.lesson-visual, .animated-lesson-diagram, .animated-stage-visual) {
+  max-width: 100%;
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius-control);
+  box-shadow: none;
+}
+.course-lesson-view .lesson-visual { background: var(--bb-selection); }
+.course-lesson-view [class*="bg-white"] { background-color: var(--bb-surface); }
+.course-lesson-view :is(.text-teal, .text-violet) { color: var(--bb-action); }
+.course-lesson-view .text-ember { color: var(--bb-danger); }
+.course-lesson-view :is(button, a).rounded-full {
+  border: 1px solid var(--bb-boundary);
+  border-radius: var(--bb-radius-control);
+  min-height: var(--bb-control-min-height);
+  max-width: 100%;
+  white-space: normal;
+  font-weight: 500;
+}
+.course-lesson-view :is(button, a):is(.bg-teal, .bg-violet, .bg-ember) {
+  background: var(--bb-action);
+  border-color: var(--bb-action);
+  color: var(--bb-on-action);
+}
+.course-lesson-view :is(button, a) > svg { flex-shrink: 0; }
+.course-lesson-view :is(a, button).bg-paper:hover:not(:disabled) {
+  background: var(--bb-selection);
+  border-color: var(--bb-action);
+  color: var(--bb-action);
+}
+
+/* A lesson can be in a split pane even on a wide display. Fit controls to
+   that pane, regardless of the current viewport breakpoint. */
+.course-lesson-view .lesson-studio { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.course-lesson-view article[id] > .grid:has(> button) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--bb-space-sm);
+}
+.course-lesson-view article[id] > .grid > button { padding-inline: var(--bb-space-md); }
+.lesson-flow-board {
+  display: grid;
+  gap: var(--bb-space-lg);
+  min-width: 0;
+}
+.lesson-flow-board h3 { font: 600 1.125rem/1.4 var(--bb-font-body); }
+.lesson-flow-board p, .lesson-action-strip p {
+  color: var(--bb-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+  max-width: 65ch;
+  margin-top: var(--bb-space-xs);
+}
+.lesson-explain-back {
+  border-inline-start: 3px solid var(--bb-action);
+  padding-inline-start: var(--bb-space-lg);
+}
+.course-lesson-view > section {
+  min-width: 0;
+  padding: var(--bb-space-xl) 0 0;
+  border-top: 1px solid var(--bb-line);
+}
+.course-lesson-view .course-extra-links { margin-top: var(--bb-space-md); }
+@media (min-width: 1280px) {
+  .course-lesson-view .lesson-studio:has(> .lesson-example) { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .studio-shell .course-lesson-view { gap: var(--bb-space-lg); }
+  .course-lesson-view .lesson-action-strip > div > div, .course-lesson-view .lesson-action-strip :is(a, button) { width: 100%; justify-content: center; }
+}

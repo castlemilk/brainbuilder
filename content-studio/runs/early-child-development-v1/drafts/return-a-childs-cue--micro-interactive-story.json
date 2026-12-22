@@ -1,0 +1,180 @@
+{
+  "id": "return-a-childs-cue--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "harvard-serve-return",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Choose a responsive next turn that follows a young child's cue and leaves room for their response or a break.",
+  "content": {
+    "title": "The bus at the window",
+    "question": "How can Ari follow Noor’s interest at the window without deciding what Noor must do next?",
+    "explanation": "A child can start an exchange with a point, a look or a sound. Joining that interest and leaving space makes it a two-way moment. Follow the next cue, including a signal to finish. In this example, Noor points to a bus and Ari chooses how to respond.",
+    "answer": "Return the interest the child shows, then leave room for their contribution. A look, movement or sound can count as a turn. When the child signals a change or finish, let the exchange change or end. These adult choices leave space for connection; they do not guarantee a particular child response."
+  },
+  "story": {
+    "version": 1,
+    "id": "return-a-childs-cue-story",
+    "revision": 2,
+    "title": "The bus at the window",
+    "entry": "notice",
+    "scenes": [
+      {
+        "id": "notice",
+        "kind": "explain",
+        "title": "What has caught Noor’s attention?",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "In this fictional moment, Noor points at a bus outside and looks toward Ari. What could Ari do next?",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "Noor points at the bus.",
+                "Noor looks toward Ari."
+              ],
+              "emphasis": 1
+            }
+          }
+        ],
+        "next": "first-turn"
+      },
+      {
+        "id": "first-turn",
+        "kind": "checkpoint",
+        "title": "Choose Ari’s next turn",
+        "prompt": "Which response joins Noor’s interest and leaves room for a contribution?",
+        "options": [
+          {
+            "id": "join",
+            "label": "Ari says “A bus!” and leaves a turn open.",
+            "correct": true,
+            "feedback": "This acknowledges the focus Noor supplied. Leaving room allows a contribution without requiring Noor to repeat the word.",
+            "next": "new-cue"
+          },
+          {
+            "id": "require-word",
+            "label": "Ari asks Noor to say “bus” correctly before continuing.",
+            "correct": false,
+            "feedback": "This makes a spoken performance the price of the next turn. The pointing and look already began an exchange; Ari can respond to those cues.",
+            "next": "reframe"
+          },
+          {
+            "id": "teach-more",
+            "label": "Ari starts listing other vehicles to add more information.",
+            "correct": false,
+            "feedback": "Extra information may move away from the interest Noor just showed. For this goal, first acknowledge that focus and leave Noor some room.",
+            "next": "reframe"
+          }
+        ]
+      },
+      {
+        "id": "reframe",
+        "kind": "explain",
+        "title": "Return the cue already offered",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Ari can acknowledge the bus without demanding a word or taking over with a list. “A bus!” and space for another turn is one possible response.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "Join the bus interest.",
+                "Leave the next turn open."
+              ],
+              "emphasis": 1
+            }
+          }
+        ],
+        "next": "new-cue"
+      },
+      {
+        "id": "new-cue",
+        "kind": "explain",
+        "title": "Now the cue changes",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Later in this example, Noor turns away and signals that they want to finish. Ari has a new cue to respond to.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "Noor signals: this moment is finished."
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "finish-choice"
+      },
+      {
+        "id": "finish-choice",
+        "kind": "checkpoint",
+        "title": "Respond to the new cue",
+        "prompt": "Noor has signalled they want to finish. What fits that cue?",
+        "options": [
+          {
+            "id": "let-end",
+            "label": "Ari lets the bus exchange end.",
+            "correct": true,
+            "feedback": "A cue to finish matters too. Ari does not need to obtain one more word or gesture to make the exchange count.",
+            "next": "answer"
+          },
+          {
+            "id": "one-more",
+            "label": "Ari repeats the question until Noor gives one more response.",
+            "correct": false,
+            "feedback": "This prioritises completing Ari’s script over the cue Noor is giving now. Leaving room includes respecting a signal to end.",
+            "next": "ending-reframe"
+          }
+        ]
+      },
+      {
+        "id": "ending-reframe",
+        "kind": "explain",
+        "title": "A break is a valid direction",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "For this case, Noor’s signal is to finish. Ari can stop asking for another turn and let the exchange end. An ordinary moment does not need a perfect ending or a particular child response.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "Let the current cue guide the adult turn."
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "answer"
+      },
+      {
+        "id": "answer",
+        "kind": "explain",
+        "title": "What makes these turns responsive?",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Return the interest the child shows, then leave room for their contribution. A look, movement or sound can count as a turn. When the child signals a change or finish, let the exchange change or end. These adult choices leave space for connection; they do not guarantee a particular child response.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "Shared interest",
+                "Room to contribute or finish"
+              ],
+              "emphasis": 1
+            }
+          }
+        ],
+        "next": null
+      }
+    ]
+  }
+}

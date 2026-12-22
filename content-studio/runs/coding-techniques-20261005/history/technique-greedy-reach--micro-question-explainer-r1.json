@@ -1,0 +1,17 @@
+{
+  "id": "technique-greedy-reach--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Explain the continuous reachable-prefix invariant.",
+  "status": "draft",
+  "content": {
+    "title": "Why can reachability forget which jump reached a position?",
+    "question": "What does reachableEnd return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[2,0,2,0,1,0]]. If position i is reachable and its maximum jump is k, every index through i+k is reachable: shorter jumps are allowed. The union of these reachable intervals remains a prefix from 0, so one farthest value summarizes all alternatives. When i>farthest, no previously reachable position can reach i or bridge the gap, and later positions cannot be used to rescue it. Treating the value as a forced exact jump would break this prefix argument. Before examining i, every index from 0 through farthest is reachable using processed reachable positions, and no processed position can reach beyond farthest.",
+    "answer": "Result: true. Before examining i, every index from 0 through farthest is reachable using processed reachable positions, and no processed position can reach beyond farthest."
+  }
+}

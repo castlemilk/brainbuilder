@@ -1,0 +1,11 @@
+{
+  "id": "union-find--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "objective": "Distinguish a merge from a redundant edge and trace one path-halving shortcut without confusing parent pointers with roads.",
+  "sourceIds": [
+    "princeton-union-find"
+  ],
+  "status": "skipped",
+  "reason": "The Union-find: merge clubs without rebuilding the map learner changes a selection on a concrete board, receives causal remediation and can reveal a worked solution before explicitly checking it. Three distinct cases already expose the consequences. A separate branching character story would repeat these same decisions and make the real mechanism harder to locate; the selected challenge remains a complete playable activity."
+}

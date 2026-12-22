@@ -1,0 +1,12 @@
+{
+  "id": "technique-sequence-cursors--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Merge two sorted runs without sorting again.",
+  "status": "skipped",
+  "reason": "The learner can step through which cursor can safely move next? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

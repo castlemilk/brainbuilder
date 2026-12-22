@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: brainbuilder-api
+  namespace: {{ .Release.Namespace }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: brainbuilder-api
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: brainbuilder-api}
+  template:
+    metadata:
+      labels: {app: brainbuilder-api}
+    spec:
+      serviceAccountName: brainbuilder-api
+      {{- if .Values.imagePullSecret }}
+      imagePullSecrets: [{name: {{ .Values.imagePullSecret }}}]
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile: {type: RuntimeDefault}
+      volumes:
+        - name: trusted-catalog
+          secret:
+            secretName: {{ .Values.trustedCatalogSecret | quote }}
+            defaultMode: 0444
+            items: [{key: coding-catalog.json, path: coding-catalog.json}]
+      containers:
+        - name: api
+          image: {{ .Values.apiImage | quote }}
+          ports: [{containerPort: 8080, name: http}]
+          env:
+            - {name: BRAINBUILDER_RUNNER, value: kubernetes}
+            - {name: BRAINBUILDER_RUNNER_IMAGE, value: {{ .Values.runnerImage | quote }}}
+            - {name: BRAINBUILDER_EXECUTION_NAMESPACE, value: {{ .Values.executionNamespace | quote }}}
+            - {name: BRAINBUILDER_RUNTIME_CLASS, value: {{ .Values.runtimeClass | quote }}}
+            - {name: BRAINBUILDER_IMAGE_PULL_SECRET, value: {{ .Values.imagePullSecret | quote }}}
+            - {name: BRAINBUILDER_CODING_CATALOG, value: /catalog/coding-catalog.json}
+          volumeMounts:
+            - {name: trusted-catalog, mountPath: /catalog, readOnly: true}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 100m, memory: 48Mi}
+            limits: {cpu: "1", memory: 128Mi}
+          readinessProbe:
+            httpGet: {path: /api/code/health, port: http}
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: brainbuilder-api
+  namespace: {{ .Release.Namespace }}
+spec:
+  selector: {app: brainbuilder-api}
+  ports: [{port: 8080, targetPort: http, name: http}]

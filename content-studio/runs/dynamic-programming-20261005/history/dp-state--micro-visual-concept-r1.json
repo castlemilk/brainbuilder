@@ -1,0 +1,22 @@
+{
+  "id": "dp-state--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define a reusable subproblem with an index and an output meaning.",
+  "status": "draft",
+  "content": {
+    "title": "What does one cell actually mean?",
+    "question": "What does one cell actually mean?",
+    "explanation": "ways[i] is the number of ordered routes from stair 0 to exactly stair i, using only 1-step and 2-step moves. For stair 4, a route ending in 1 has a unique route to stair 3 before it; a route ending in 2 has a unique route to stair 2. Removing the final move is reversible, so adding the two counts neither misses nor duplicates routes. ways[4] = 3 + 2 = 5. Returning the last cell answers the exact target, while earlier cells remain reusable subproblems.",
+    "answer": "Define a state in a complete sentence before calculating a table. Count stair routes and explain the empty route. After filling i, each ways[k] for 0 <= k <= i counts exactly all legal ordered routes to k."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-state.svg",
+    "alt": "Ordered routes with moves 1 or 2; target 4. Rows [\"ways\"], columns [\"0\",\"1\",\"2\",\"3\",\"4\"], values [[1,1,2,3,5]]. ways[4] = 3 + 2 = 5. Returning the last cell answers the exact target, while earlier cells remain reusable subproblems.",
+    "caption": "ways[4] = 3 + 2 = 5. Returning the last cell answers the exact target, while earlier cells remain reusable subproblems."
+  }
+}

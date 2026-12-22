@@ -1,0 +1,17 @@
+{
+  "id": "technique-dp-state-design--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Give a precise meaning to each table entry.",
+  "status": "draft",
+  "content": {
+    "title": "What must a subproblem remember?",
+    "question": "What does stairWays return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [4]. DP collapses repeated search-tree nodes into a dependency graph. Memoization computes a state on demand and caches it; bottom-up tabulation computes states in an order where predecessors already exist. Start with a sentence such as ways[i] = number of ways to reach stair i, rather than guessing a table shape. Then derive transitions from the final choice, state impossible and empty boundaries, and only afterward decide which old states can be discarded. When ways[i] is computed, all smaller predecessors used by its recurrence are already correct. Each state represents exactly one defined subproblem, including its boundary conditions.",
+    "answer": "Result: 5. When ways[i] is computed, all smaller predecessors used by its recurrence are already correct. Each state represents exactly one defined subproblem, including its boundary conditions."
+  }
+}

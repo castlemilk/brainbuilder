@@ -1,0 +1,35 @@
+{
+  "id": "technique-bst-rotations--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-bst"
+  ],
+  "objective": "Perform one left rotation without dropping the pivot’s left subtree.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Where does the pivot’s middle subtree go in a left rotation?",
+    "question": "Old root is 5, its right child is 10, and 10’s left subtree is rooted at 7. After a left rotation, where is subtree 7 attached?",
+    "explanation": "All its values were constrained between 5 and 10. Placing it to 5’s right and inside 10’s left subtree preserves both constraints.",
+    "answer": "As the right subtree of 5.. All its values were constrained between 5 and 10. Placing it to 5’s right and inside 10’s left subtree preserves both constraints."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Old root is 5, its right child is 10, and 10’s left subtree is rooted at 7. After a left rotation, where is subtree 7 attached?",
+      "options": [
+        "As the right subtree of 5.",
+        "As the left subtree of 5.",
+        "As the right subtree of 10."
+      ],
+      "answer": 0,
+      "explanation": "All its values were constrained between 5 and 10. Placing it to 5’s right and inside 10’s left subtree preserves both constraints."
+    }
+  ],
+  "feedback": {
+    "a": "All its values were constrained between 5 and 10. Placing it to 5’s right and inside 10’s left subtree preserves both constraints.",
+    "b": "Those values are greater than 5, so attaching them to its left breaks the BST ordering.",
+    "c": "Those values are less than 10, so attaching them to its right breaks the BST ordering."
+  }
+}

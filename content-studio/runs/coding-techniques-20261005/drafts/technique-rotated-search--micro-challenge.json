@@ -1,0 +1,35 @@
+{
+  "id": "technique-rotated-search--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Identify a sorted half around the midpoint.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Which half stays ordered after a rotation?",
+    "question": "In [8,10,12,1,3,5], lo=0, hi=5 and mid=2. Target is 3. Which interval survives?",
+    "explanation": "The left half [8,10,12] is ordered, but 3 is outside [8,12). Eliminate it and keep the right half.",
+    "answer": "Indices 3–5. The left half [8,10,12] is ordered, but 3 is outside [8,12). Eliminate it and keep the right half."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "In [8,10,12,1,3,5], lo=0, hi=5 and mid=2. Target is 3. Which interval survives?",
+      "options": [
+        "Indices 3–5",
+        "Indices 0–1",
+        "Keep everything because the array is rotated"
+      ],
+      "answer": 0,
+      "explanation": "The left half [8,10,12] is ordered, but 3 is outside [8,12). Eliminate it and keep the right half."
+    }
+  ],
+  "feedback": {
+    "right": "The left half [8,10,12] is ordered, but 3 is outside [8,12). Eliminate it and keep the right half.",
+    "left": "That would be correct for a smaller target inside the ordered left range. Target 3 is below that range.",
+    "all": "The whole array is not ordered, but the left half is. Its bounds safely rule out half the interval."
+  }
+}

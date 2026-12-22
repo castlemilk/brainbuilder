@@ -1,0 +1,12 @@
+{
+  "id": "technique-dp-state-design--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Give a precise meaning to each table entry.",
+  "status": "skipped",
+  "reason": "The exact states for what must a subproblem remember? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (When ways[i] is computed, all smaller predecessors used by its recurrence are already correct. Each state represents exactly one defined subproblem, including its boundary conditions.)."
+}

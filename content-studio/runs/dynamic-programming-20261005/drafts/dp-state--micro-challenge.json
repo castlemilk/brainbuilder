@@ -1,0 +1,29 @@
+{
+  "id": "dp-state--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 2,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define a reusable subproblem with an index and an output meaning.",
+  "status": "draft",
+  "content": {
+    "title": "Name the output",
+    "question": "For a minimum-toll route, what should cost[0] mean and contain?",
+    "explanation": "Tolls are charged only when moving away from a checkpoint. cost[i] means the minimum paid toll to reach checkpoint i from checkpoint 0.",
+    "answer": "The state asks for paid cost, not the number of routes. The empty route reaches checkpoint 0 without paying, so cost[0] = 0."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "For a minimum-toll route, what should cost[0] mean and contain?",
+      "options": [
+        "Infinity: no move has happened.",
+        "0: reaching the start requires no paid move.",
+        "1: there is one empty route."
+      ],
+      "answer": 1,
+      "explanation": "The empty route reaches checkpoint 0 without paying, so cost[0] = 0."
+    }
+  ]
+}

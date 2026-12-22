@@ -1,0 +1,163 @@
+{
+  "id": "support-play--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "unicef-play-small-hint",
+    "harvard-play-scaffolding",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Choose a small, responsive amount of help during safe play while leaving the child an active role in exploring.",
+  "content": {
+    "title": "A wobbly base and a changing cue",
+    "question": "How can the adult’s help change while a child keeps an active role in block play?",
+    "explanation": "Support can cover one difficult part of a task while leaving the child an active role. In this block-play scene, helping with the base leaves the next block available for the child to choose and try. If the child later wants to manage more themselves and can try safely, reduce that help while staying responsive.",
+    "answer": "Help with the part the child needs while leaving them an active role. When they are ready to try more themselves, reduce that support and stay responsive. Safe play is an opportunity to explore, not a requirement to complete a perfect result."
+  },
+  "story": {
+    "version": 1,
+    "id": "support-play-changing-cue-story",
+    "revision": 2,
+    "title": "A wobbly base and a changing cue",
+    "entry": "wobbly-base",
+    "scenes": [
+      {
+        "id": "wobbly-base",
+        "kind": "explain",
+        "title": "The base keeps moving",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Fictional setup: a child who can handle these large blocks is building with a caregiver nearby. The child holds the next block and asks, “Can you hold the bottom?” The materials and play space are suitable and safe for this child.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "The child holds the next block",
+                "Request: help with the base"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "choose-support"
+      },
+      {
+        "id": "choose-support",
+        "kind": "checkpoint",
+        "title": "Choose the size of the help",
+        "prompt": "Which response matches this request while leaving the child part of the task?",
+        "options": [
+          {
+            "id": "support-base",
+            "label": "Offer to steady the base while the child tries the next block.",
+            "feedback": "This supports the part the child named. The child can still choose and try the next block.",
+            "correct": true,
+            "next": "a-different-request"
+          },
+          {
+            "id": "build-it-all",
+            "label": "Take the next block and finish the tower for the child.",
+            "feedback": "That does more than the requested support and removes this next attempt from the child. You can help with the base while leaving the next block with them.",
+            "correct": false,
+            "next": "keep-an-active-part"
+          },
+          {
+            "id": "insist-alone",
+            "label": "Insist that the child must manage the whole task alone.",
+            "feedback": "That overlooks the request for help. Independence does not require withholding support for a part that is difficult.",
+            "correct": false,
+            "next": "keep-an-active-part"
+          }
+        ]
+      },
+      {
+        "id": "keep-an-active-part",
+        "kind": "explain",
+        "title": "Support a part of the task",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "The useful response can be small and specific. In this setup, help with the moving base leaves choosing and trying the next block available to the child. Adapt if a different need appears.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "Adult support: the base",
+                "Child’s active part: the next block"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "a-different-request"
+      },
+      {
+        "id": "a-different-request",
+        "kind": "explain",
+        "title": "The cue changes",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Later, the child says, “I want to hold it myself.” The setup still allows them to try safely.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "New request: “I want to hold it myself.”",
+                "The child has room to try safely"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "adjust-support"
+      },
+      {
+        "id": "adjust-support",
+        "kind": "checkpoint",
+        "title": "Respond to the new request",
+        "prompt": "Which response fits the changed cue?",
+        "options": [
+          {
+            "id": "reduce-support",
+            "label": "Let them try holding it, staying nearby and responsive.",
+            "feedback": "The child wants to manage more of this safe task. Reduce that support and stay available while they try.",
+            "correct": true,
+            "next": "resolution"
+          },
+          {
+            "id": "keep-holding",
+            "label": "Keep holding the base because the first plan must stay the same.",
+            "feedback": "Support can change. Continuing the original help despite this new safe request makes the adult’s first plan more important than the child’s current cue.",
+            "correct": false,
+            "next": "resolution"
+          }
+        ]
+      },
+      {
+        "id": "resolution",
+        "kind": "explain",
+        "title": "Let help change with the child",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Help with the part the child needs while leaving them an active role. When they are ready to try more themselves, reduce that support and stay responsive. Safe play is an opportunity to explore, not a requirement to complete a perfect result.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "A specific cue",
+                "A fitting amount of help",
+                "Room to explore"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": null
+      }
+    ]
+  }
+}

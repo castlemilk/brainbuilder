@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "hardware": {
+    "architecture": "arm64",
+    "platform": "macOS",
+    "ramGiB": 128
+  },
+  "runtime": {
+    "comfyui": "0.38.0",
+    "comfyuiRevision": "5c460d8172fe30761ff67c0df3d5643bb74e0d70",
+    "python": "3.13.15",
+    "mlxWhisper": "0.4.3",
+    "mlx": "0.32.3"
+  },
+  "notes": [
+    "Actual ComfyUI graph executions on the released video audio.",
+    "Sequential single-file runs; elapsed includes local decode/model load/inference/normalization.",
+    "Order and kernel/model warm-up differ; timings do not establish that a larger model is inherently faster.",
+    "Word error comparisons use authored words, lowercase/punctuation normalization; numbers and code spellings are not corrected.",
+    "faster-whisper backend contract tested; CUDA inference not benchmarked."
+  ],
+  "models": [
+    {
+      "name": "mlx-community/whisper-base.en-mlx",
+      "revision": "aa0678c3466ed62c5c6114ec600a0e1f96820089",
+      "weightsSha256": "b6c8ee500656e04e8e57c2949a5253f0dda002ba36cd1561846574dbcf01132e",
+      "weightsBytes": 143723132
+    },
+    {
+      "name": "mlx-community/whisper-small.en-mlx",
+      "revision": "52a88bf6e98b114a210c21bb83e22d6e1505cb73",
+      "weightsSha256": "1bb29b030aca711a035f7a084a0eefac6251ecc2bdd356fa748858fbad082f5a",
+      "weightsBytes": 481306200
+    }
+  ],
+  "runs": [
+    {
+      "problemId": "pair-indices",
+      "model": "mlx-community/whisper-base.en-mlx",
+      "audioDurationSeconds": 293.69075,
+      "elapsedSeconds": 5.655,
+      "realtimeFactor": 0.01925,
+      "recognizedCues": 49,
+      "scriptComparison": {
+        "normalization": "Lowercase alphanumeric words; punctuation ignored; spoken numbers are not rewritten",
+        "referenceWordCount": 832,
+        "recognizedWordCount": 790,
+        "wordEdits": 90,
+        "wordErrorRate": 0.1082
+      },
+      "comfyPromptId": "b0b729c6-3f19-4ae0-9644-5d3aa4fb3010",
+      "workflowHash": "93a4124980a324b9d3cac5c81880bc4adbdd7b0bc449534fe9088032d53d426e",
+      "status": "completed",
+      "published": false
+    },
+    {
+      "problemId": "meeting-schedule",
+      "model": "mlx-community/whisper-base.en-mlx",
+      "audioDurationSeconds": 324.17975,
+      "elapsedSeconds": 2.28,
+      "realtimeFactor": 0.00703,
+      "recognizedCues": 69,
+      "scriptComparison": {
+        "normalization": "Lowercase alphanumeric words; punctuation ignored; spoken numbers are not rewritten",
+        "referenceWordCount": 931,
+        "recognizedWordCount": 922,
+        "wordEdits": 65,
+        "wordErrorRate": 0.0698
+      },
+      "comfyPromptId": "ccaea225-f419-4ff9-8e3a-72f91b946cde",
+      "workflowHash": "a13a1981786e81d9bf60ad79d4922474d0016b06c845380d091a69f89ab65b80",
+      "status": "completed",
+      "published": false
+    },
+    {
+      "problemId": "weighted-distances",
+      "model": "mlx-community/whisper-base.en-mlx",
+      "audioDurationSeconds": 337.808375,
+      "elapsedSeconds": 2.821,
+      "realtimeFactor": 0.00835,
+      "recognizedCues": 63,
+      "scriptComparison": {
+        "normalization": "Lowercase alphanumeric words; punctuation ignored; spoken numbers are not rewritten",
+        "referenceWordCount": 943,
+        "recognizedWordCount": 911,
+        "wordEdits": 115,
+        "wordErrorRate": 0.122
+      },
+      "comfyPromptId": "9c921735-338c-42a7-baff-c6fedf7a57b3",
+      "workflowHash": "abb41643897bab8420bf79e7025b6815f6fd508d6a25872c50782e107daf466b",
+      "status": "completed",
+      "published": false
+    },
+    {
+      "problemId": "pair-indices",
+      "model": "mlx-community/whisper-small.en-mlx",
+      "audioDurationSeconds": 293.69075,
+      "elapsedSeconds": 4.896,
+      "realtimeFactor": 0.01667,
+      "recognizedCues": 98,
+      "scriptComparison": {
+        "normalization": "Lowercase alphanumeric words; punctuation ignored; spoken numbers are not rewritten",
+        "referenceWordCount": 832,
+        "recognizedWordCount": 830,
+        "wordEdits": 54,
+        "wordErrorRate": 0.0649
+      },
+      "comfyPromptId": "6c67f040-26bc-4e6a-a0c7-ed265e748326",
+      "workflowHash": "5371f045dbbc7fd9011505577bf6a7c671ca4afad2a3e9ec263050792334cde8",
+      "status": "completed",
+      "published": true
+    },
+    {
+      "problemId": "meeting-schedule",
+      "model": "mlx-community/whisper-small.en-mlx",
+      "audioDurationSeconds": 324.17975,
+      "elapsedSeconds": 4.365,
+      "realtimeFactor": 0.01346,
+      "recognizedCues": 109,
+      "scriptComparison": {
+        "normalization": "Lowercase alphanumeric words; punctuation ignored; spoken numbers are not rewritten",
+        "referenceWordCount": 931,
+        "recognizedWordCount": 932,
+        "wordEdits": 40,
+        "wordErrorRate": 0.043
+      },
+      "comfyPromptId": "d4fb5b36-e3e2-4c54-8866-040b8db81450",
+      "workflowHash": "2b23978f575458601bb442dd28318f292c74c2dfd9ec7ab051d170445d912da7",
+      "status": "completed",
+      "published": true
+    },
+    {
+      "problemId": "weighted-distances",
+      "model": "mlx-community/whisper-small.en-mlx",
+      "audioDurationSeconds": 337.808375,
+      "elapsedSeconds": 4.775,
+      "realtimeFactor": 0.01414,
+      "recognizedCues": 104,
+      "scriptComparison": {
+        "normalization": "Lowercase alphanumeric words; punctuation ignored; spoken numbers are not rewritten",
+        "referenceWordCount": 943,
+        "recognizedWordCount": 945,
+        "wordEdits": 69,
+        "wordErrorRate": 0.0732
+      },
+      "comfyPromptId": "e998e4c6-1941-46ab-b9c8-775f530a6eca",
+      "workflowHash": "bd8a45b76f7fb50346f0bb20e07f915d40bac258df3af63a7105d53ec726523d",
+      "status": "completed",
+      "published": true
+    }
+  ]
+}

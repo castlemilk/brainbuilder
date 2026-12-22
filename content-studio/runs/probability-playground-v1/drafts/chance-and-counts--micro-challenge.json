@@ -1,0 +1,39 @@
+{
+  "id": "chance-and-counts--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-equally-likely", "authoring-checks"],
+  "objective": "Calculate a probability from favourable and total equally likely outcomes in a simple bag model.",
+  "content": {
+    "title": "Build the blue fraction",
+    "question": "A bag has R1, R2, B1, B2, B3 and Y1. Choose the blue probability, then connect the counts and order the calculation.",
+    "explanation": "Treat each distinguishable counter as an equally likely outcome. Blue has three favourable counters and the bag has six total counters. The choice applies the ratio, the matching task names each count, and the order task makes the calculation dependencies explicit.",
+    "answer": "P(blue)=3/6=1/2. Count the three blue counters as favourable, count all six counters as the total, then divide favourable by total and simplify."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "What is the probability of drawing blue from [R1, R2, B1, B2, B3, Y1]?",
+      "options": ["3/6 = 1/2", "2/6 = 1/3", "6/3 = 2"],
+      "answer": 0,
+      "explanation": "B1, B2 and B3 are three favourable counters; all six counters are possible. The probability is 3/6, which simplifies to 1/2. The other ratios count the wrong event or reverse the fraction."
+    },
+    {
+      "kind": "match",
+      "prompt": "Connect each part of the bag model to its role in P(blue).",
+      "pairs": [
+        {"term": "B1, B2, B3", "meaning": "Three favourable blue outcomes"},
+        {"term": "R1, R2, B1, B2, B3, Y1", "meaning": "Six total equally likely outcomes"},
+        {"term": "3/6", "meaning": "Favourable count divided by total count"}
+      ],
+      "explanation": "The numerator must represent the event asked about, while the denominator must contain every possible equally likely counter. Keeping the counters named prevents a colour count from being confused with the full sample space."
+    },
+    {
+      "kind": "order",
+      "prompt": "Order the state changes that turn the named bag into a blue probability.",
+      "items": ["Write the six named counters as the possible outcomes", "Mark which listed counters satisfy the event 'blue'", "Count the marked counters to get 3 favourable outcomes", "Form 3/6 and simplify to 1/2"],
+      "explanation": "The event markings must refer to the listed outcomes, and the fraction cannot be formed until the marked count has been read from that list. Simplification follows the constructed ratio."
+    }
+  ]
+}

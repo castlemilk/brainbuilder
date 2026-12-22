@@ -1,0 +1,12 @@
+{
+  "id": "technique-two-stack-queue--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Simulate FIFO reads with two LIFO stacks.",
+  "status": "skipped",
+  "reason": "The exact states for when may a queue safely reverse its incoming stack? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Outgoing items leave from top to bottom before any incoming items. Within incoming, arrival order runs bottom to top; within outgoing, future dequeue order runs top to bottom.)."
+}

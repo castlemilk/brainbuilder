@@ -1,0 +1,12 @@
+{
+  "id": "technique-boundary-feasibility-dp--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Represent an empty prefix as reachable boundary 0.",
+  "status": "skipped",
+  "reason": "The learner can step through which string boundaries can a complete word chain reach? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

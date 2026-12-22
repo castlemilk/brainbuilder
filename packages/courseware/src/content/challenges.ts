@@ -1,13 +1,10 @@
 import {
   audio,
   codeTrace,
-  diagram,
   lab,
   lesson,
-  project,
   quiz,
   reflection,
-  simulation,
   text,
   type CourseLesson
 } from "../index";

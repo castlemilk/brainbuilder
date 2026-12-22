@@ -1,0 +1,128 @@
+{
+  "catalog": {
+    "slug": "task-check",
+    "name": "Task check",
+    "category": "Inputs",
+    "summary": "A native checkbox with a quiet completion animation and supporting detail.",
+    "sourceFile": "TaskCheck.tsx",
+    "status": "New",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "—",
+        "description": "Visible task name."
+      },
+      {
+        "name": "detail",
+        "type": "string",
+        "default": "—",
+        "description": "Optional secondary context."
+      },
+      {
+        "name": "checked / defaultChecked",
+        "type": "boolean",
+        "default": "false",
+        "description": "Controlled or initial completion state."
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked: boolean) => void",
+        "default": "—",
+        "description": "Called for user changes."
+      }
+    ],
+    "notes": [
+      "Space toggles the native checkbox.",
+      "The check and strike-through settle without hiding the original label.",
+      "Reduced motion keeps the state change immediate."
+    ]
+  },
+  "source": "\"use client\";\n\nimport { useId, useState, type InputHTMLAttributes } from \"react\";\nimport { Check } from \"lucide-react\";\n\nexport type TaskCheckProps = Omit<\n  InputHTMLAttributes<HTMLInputElement>,\n  \"type\" | \"onChange\" | \"children\"\n> & {\n  label: string;\n  detail?: string;\n  onCheckedChange?: (checked: boolean) => void;\n};\n\n/** Native checkbox with a deliberate completion response. */\nexport function TaskCheck({\n  label,\n  detail,\n  checked,\n  defaultChecked = false,\n  onCheckedChange,\n  id,\n  className = \"\",\n  ...inputProps\n}: TaskCheckProps) {\n  const generatedId = useId();\n  const inputId = id ?? generatedId;\n  const [internalChecked, setInternalChecked] = useState(\n    Boolean(defaultChecked),\n  );\n  const isChecked = checked ?? internalChecked;\n  return (\n    <label\n      className={`task-check ${isChecked ? \"is-checked\" : \"\"} ${className}`}\n      htmlFor={inputId}\n    >\n      <input\n        {...inputProps}\n        id={inputId}\n        type=\"checkbox\"\n        checked={isChecked}\n        onChange={(event) => {\n          if (checked === undefined) setInternalChecked(event.target.checked);\n          onCheckedChange?.(event.target.checked);\n        }}\n      />\n      <span className=\"task-check-box\" aria-hidden=\"true\">\n        <Check size={15} strokeWidth={3} />\n      </span>\n      <span className=\"task-check-copy\">\n        <span className=\"task-check-label\">{label}</span>\n        {detail && <span className=\"task-check-detail\">{detail}</span>}\n      </span>\n    </label>\n  );\n}\n",
+  "example": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { TaskCheck } from \"@/components\";\nimport \"./example.css\";\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-stack\"><TaskCheck label=\"Review the pattern\" detail=\"Map states and keyboard behavior\" defaultChecked /><TaskCheck label=\"Build the component\" detail=\"Use tokens and native semantics\" /></div>\n    </main>\n  );\n}\n",
+  "references": [
+    {
+      "label": "Spell UI",
+      "url": "https://spell.sh/docs/animated-checkbox",
+      "role": "Completion motion reference"
+    }
+  ],
+  "brief": {
+    "slug": "task-check",
+    "name": "Task check",
+    "category": "Inputs",
+    "status": "New",
+    "summary": "A native checkbox with a quiet completion animation and supporting detail.",
+    "bestFor": "Choose Task check when the interface needs a native checkbox with a quiet completion animation and supporting detail.",
+    "avoidWhen": "Avoid it when the value is not user-editable or when one clear action is enough.",
+    "keywords": [
+      "task-check",
+      "Task check",
+      "Inputs",
+      "A native checkbox with a quiet completion animation and supporting detail.",
+      "label",
+      "detail",
+      "checked / defaultChecked",
+      "onCheckedChange"
+    ],
+    "pairsWith": [
+      "Color choice",
+      "Insight chart",
+      "Floating field"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "—",
+        "description": "Visible task name."
+      },
+      {
+        "name": "detail",
+        "type": "string",
+        "default": "—",
+        "description": "Optional secondary context."
+      },
+      {
+        "name": "checked / defaultChecked",
+        "type": "boolean",
+        "default": "false",
+        "description": "Controlled or initial completion state."
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked: boolean) => void",
+        "default": "—",
+        "description": "Called for user changes."
+      }
+    ],
+    "notes": [
+      "Space toggles the native checkbox.",
+      "The check and strike-through settle without hiding the original label.",
+      "Reduced motion keeps the state change immediate."
+    ],
+    "usage": {
+      "filename": "Example.tsx",
+      "language": "typescript",
+      "styling": "css",
+      "code": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { TaskCheck } from \"@/components\";\nimport \"./example.css\";\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-stack\"><TaskCheck label=\"Review the pattern\" detail=\"Map states and keyboard behavior\" defaultChecked /><TaskCheck label=\"Build the component\" detail=\"Use tokens and native semantics\" /></div>\n    </main>\n  );\n}\n"
+    },
+    "designSystem": "gamma",
+    "references": [
+      {
+        "label": "Spell UI",
+        "url": "https://spell.sh/docs/animated-checkbox",
+        "role": "Completion motion reference"
+      }
+    ],
+    "validation": {
+      "state": "catalogued",
+      "loop": "catalogued",
+      "score": null,
+      "openFeedback": 0,
+      "designReview": "missing",
+      "evidenceGate": false
+    },
+    "markdown": "# Task check\n\nA native checkbox with a quiet completion animation and supporting detail.\n\n**Category:** Inputs · **Status:** New · **Default system:** gamma\n\n## Choose it when\n\nChoose Task check when the interface needs a native checkbox with a quiet completion animation and supporting detail.\n\n## Avoid it when\n\nAvoid it when the value is not user-editable or when one clear action is enough.\n\n## Pairs with\n\n- Color choice\n- Insight chart\n- Floating field\n\n## Usage\n\n```tsx\n\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { TaskCheck } from \"@/components\";\nimport \"./example.css\";\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-stack\"><TaskCheck label=\"Review the pattern\" detail=\"Map states and keyboard behavior\" defaultChecked /><TaskCheck label=\"Build the component\" detail=\"Use tokens and native semantics\" /></div>\n    </main>\n  );\n}\n```\n\n## Props\n\n- `label` · string · default — — Visible task name.\n- `detail` · string · default — — Optional secondary context.\n- `checked / defaultChecked` · boolean · default false — Controlled or initial completion state.\n- `onCheckedChange` · (checked: boolean) => void · default — — Called for user changes.\n\n## Behavior and accessibility\n\n- Space toggles the native checkbox.\n- The check and strike-through settle without hiding the original label.\n- Reduced motion keeps the state change immediate.\n\n## Evidence\n\n- State: catalogued\n- Validation loop: catalogued\n- Reproduction score: not scored\n- Design review: missing\n- Open feedback: 0\n\n### References\n\n- [Spell UI](https://spell.sh/docs/animated-checkbox) — Completion motion reference\n"
+  }
+}

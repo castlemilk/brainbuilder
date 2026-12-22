@@ -1,0 +1,114 @@
+{
+  "generator": "built-in image_gen__imagegen",
+  "generation_calls": 9,
+  "assets": [
+    {
+      "name": "discovery-atlas",
+      "prompt": "Use case: stylized-concept.\nAsset type: artwork for Brainbuilder, an adult learning sketchbook product. A metaphoric editorial cover, not an explanatory diagram.\nStyle/medium: carefully crafted miniature paper/cardboard and matte ceramic still-life illustration, sophisticated editorial 3D illustration, tactile paper grain and believable material surfaces.\nScene/backdrop: airy seamless warm ivory background #f7f4e8 and a matching warm ivory tabletop. Calm, inviting atmosphere for adult learners.\nColor palette: deep teal, muted ember, soft sage and warm ochre accents alongside natural paper ivory.\nComposition/framing: landscape 3:2, approximately 1536x1024. A calm, beautifully balanced composition readable as a small thumbnail, with the main objects comfortably inside the center 75% so it also works when cropped square. A softly elevated three-quarter camera angle.\nLighting: natural soft side lighting and gentle contact shadows.\nConstraints: No UI, words, letters, numbers, logos, watermarks, faces or mascots. No baked-in labels. All paper surfaces and book spines are blank.\nPrimary request / subject: Open paper atlas with a winding paper path linking a tiny book, an archway and a magnifying lens. Express curiosity across subjects. Used for Browse/sign-in and generic topic headers.",
+      "original_path": "assets/learning-art/source/discovery-atlas-v1.png",
+      "web_paths": [
+        "apps/web/public/images/art/discovery-atlas-v1-320.webp",
+        "apps/web/public/images/art/discovery-atlas-v1-960.webp"
+      ],
+      "native_path": "apps/mobile/assets/learning-art/discovery-atlas-v1.png",
+      "sha256": "da5668e98b89aea8d99f37586463a1cafd45fbccc8375b8eb07cde2597db9956",
+      "placements": "Home, Browse, learning workspace, onboarding, and unknown subjects"
+    },
+    {
+      "name": "software-logic",
+      "prompt": "Use case: stylized-concept.\nAsset type: artwork for Brainbuilder, an adult learning sketchbook product. A metaphoric editorial cover, not an explanatory diagram.\nStyle/medium: carefully crafted miniature paper/cardboard and matte ceramic still-life illustration, sophisticated editorial 3D illustration, tactile paper grain and believable material surfaces.\nScene/backdrop: airy seamless warm ivory background #f7f4e8 and a matching warm ivory tabletop. Calm, inviting atmosphere for adult learners.\nColor palette: deep teal, muted ember, soft sage and warm ochre accents alongside natural paper ivory.\nComposition/framing: landscape 3:2, approximately 1536x1024. A calm, beautifully balanced composition readable as a small thumbnail, with the main objects comfortably inside the center 75% so it also works when cropped square. A softly elevated three-quarter camera angle.\nLighting: natural soft side lighting and gentle contact shadows.\nConstraints: No UI, words, letters, numbers, logos, watermarks, faces or mascots. No baked-in labels. All paper surfaces and book spines are blank.\nPrimary request / subject: Ordered upright logic tiles, a compact stack, and a branching tree-like construction of connected wooden and paper nodes on a warm desk. Express software logic through tactile ordered objects. Used for software thumbnails, course headers and feed.",
+      "original_path": "assets/learning-art/source/software-logic-v1.png",
+      "web_paths": [
+        "apps/web/public/images/art/software-logic-v1-320.webp",
+        "apps/web/public/images/art/software-logic-v1-960.webp"
+      ],
+      "native_path": "apps/mobile/assets/learning-art/software-logic-v1.png",
+      "sha256": "dc9bcaf9c35066ec529de4c7fce3f9bda03b99e120bb0476f5b8acc3ee8f0e51",
+      "placements": "Software lesson and game thumbnails, course covers, path cards, and feed header"
+    },
+    {
+      "name": "science-world",
+      "prompt": "Use case: stylized-concept.\nAsset type: artwork for Brainbuilder, an adult learning sketchbook product. A metaphoric editorial cover, not an explanatory diagram.\nStyle/medium: carefully crafted miniature paper/cardboard and matte ceramic still-life illustration, sophisticated editorial 3D illustration, tactile paper grain and believable material surfaces.\nScene/backdrop: airy seamless warm ivory background #f7f4e8 and a matching warm ivory tabletop. Calm, inviting atmosphere for adult learners.\nColor palette: deep teal, muted ember, soft sage and warm ochre accents alongside natural paper ivory.\nComposition/framing: landscape 3:2, approximately 1536x1024. A calm, beautifully balanced composition readable as a small thumbnail, with the main objects comfortably inside the center 75% so it also works when cropped square. A softly elevated three-quarter camera angle.\nLighting: natural soft side lighting and gentle contact shadows.\nConstraints: No UI, words, letters, numbers, logos, watermarks, faces or mascots. No baked-in labels. All paper surfaces and book spines are blank.\nPrimary request / subject: A tiny terrarium hill with a tree, paper cloud and translucent blue water droplet. A balanced suggestion of living systems and water. Used for science thumbnails.",
+      "original_path": "assets/learning-art/source/science-world-v1.png",
+      "web_paths": [
+        "apps/web/public/images/art/science-world-v1-320.webp",
+        "apps/web/public/images/art/science-world-v1-960.webp"
+      ],
+      "native_path": "apps/mobile/assets/learning-art/science-world-v1.png",
+      "sha256": "6ecb160e36efeebfcfa301b81fd099f02cb9b95f2771cb20a79587f7b6f8eb32",
+      "placements": "Science lesson and game thumbnails"
+    },
+    {
+      "name": "design-studio",
+      "prompt": "Use case: stylized-concept.\nAsset type: artwork for Brainbuilder, an adult learning sketchbook product. A metaphoric editorial cover, not an explanatory diagram.\nStyle/medium: carefully crafted miniature paper/cardboard and matte ceramic still-life illustration, sophisticated editorial 3D illustration, tactile paper grain and believable material surfaces.\nScene/backdrop: airy seamless warm ivory background #f7f4e8 and a matching warm ivory tabletop. Calm, inviting atmosphere for adult learners.\nColor palette: deep teal, muted ember, soft sage and warm ochre accents alongside natural paper ivory.\nComposition/framing: landscape 3:2, approximately 1536x1024. A calm, beautifully balanced composition readable as a small thumbnail, with the main objects comfortably inside the center 75% so it also works when cropped square. A softly elevated three-quarter camera angle.\nLighting: natural soft side lighting and gentle contact shadows.\nConstraints: No UI, words, letters, numbers, logos, watermarks, faces or mascots. No baked-in labels. All paper surfaces and book spines are blank.\nPrimary request / subject: A beautiful composition of layered color swatches, paper shapes, a blank alignment ruler and a cropped frame. Strong visual hierarchy. Used for design thumbnails.",
+      "original_path": "assets/learning-art/source/design-studio-v1.png",
+      "web_paths": [
+        "apps/web/public/images/art/design-studio-v1-320.webp",
+        "apps/web/public/images/art/design-studio-v1-960.webp"
+      ],
+      "native_path": "apps/mobile/assets/learning-art/design-studio-v1.png",
+      "sha256": "673a3fe39e775b9bd63f27c1ff3d44c5b50def2aec6d8f6a99509875fe3ed391",
+      "placements": "Design lesson and game thumbnails"
+    },
+    {
+      "name": "history-archive",
+      "prompt": "Use case: stylized-concept.\nAsset type: artwork for Brainbuilder, an adult learning sketchbook product. A metaphoric editorial cover, not an explanatory diagram.\nStyle/medium: carefully crafted miniature paper/cardboard and matte ceramic still-life illustration, sophisticated editorial 3D illustration, tactile paper grain and believable material surfaces.\nScene/backdrop: airy seamless warm ivory background #f7f4e8 and a matching warm ivory tabletop. Calm, inviting atmosphere for adult learners.\nColor palette: deep teal, muted ember, soft sage and warm ochre accents alongside natural paper ivory.\nComposition/framing: landscape 3:2, approximately 1536x1024. A calm, beautifully balanced composition readable as a small thumbnail, with the main objects comfortably inside the center 75% so it also works when cropped square. A softly elevated three-quarter camera angle.\nLighting: natural soft side lighting and gentle contact shadows.\nConstraints: No UI, words, letters, numbers, logos, watermarks, faces or mascots. No baked-in labels. All paper surfaces and book spines are blank.\nPrimary request / subject: Archival papers, a sealed envelope, a rolled map and a magnifying glass arranged as an investigator's reading desk. Absolutely no writing, and no specific historical claims. The map has purely abstract unlabeled shapes. Used for history thumbnails.",
+      "original_path": "assets/learning-art/source/history-archive-v1.png",
+      "web_paths": [
+        "apps/web/public/images/art/history-archive-v1-320.webp",
+        "apps/web/public/images/art/history-archive-v1-960.webp"
+      ],
+      "native_path": "apps/mobile/assets/learning-art/history-archive-v1.png",
+      "sha256": "3ba65c4710826a55f1e98e1471f0b63bcb1b24763bc6156dec7ae3796449f8c2",
+      "placements": "History lesson and game thumbnails"
+    },
+    {
+      "name": "play-workbench",
+      "prompt": "Use case: stylized-concept.\nAsset type: artwork for Brainbuilder, an adult learning sketchbook product. A metaphoric editorial cover, not an explanatory diagram.\nStyle/medium: carefully crafted miniature paper/cardboard and matte ceramic still-life illustration, sophisticated editorial 3D illustration, tactile paper grain and believable material surfaces.\nScene/backdrop: airy seamless warm ivory background #f7f4e8 and a matching warm ivory tabletop. Calm, inviting atmosphere for adult learners.\nColor palette: deep teal, muted ember, soft sage and warm ochre accents alongside natural paper ivory.\nComposition/framing: landscape 3:2, approximately 1536x1024. A calm, beautifully balanced composition readable as a small thumbnail, with the main objects comfortably inside the center 75% so it also works when cropped square. A softly elevated three-quarter camera angle.\nLighting: natural soft side lighting and gentle contact shadows.\nConstraints: No UI, words, letters, numbers, logos, watermarks, faces or mascots. No baked-in labels. All paper surfaces and book spines are blank.\nPrimary request / subject: A hands-on tabletop of interlocking puzzle pieces, a little ordered stepping path and paired geometric tiles. A game invitation for prediction, matching and sequencing. Used for the Play header and game catalogue.",
+      "original_path": "assets/learning-art/source/play-workbench-v1.png",
+      "web_paths": [
+        "apps/web/public/images/art/play-workbench-v1-320.webp",
+        "apps/web/public/images/art/play-workbench-v1-960.webp"
+      ],
+      "native_path": "apps/mobile/assets/learning-art/play-workbench-v1.png",
+      "sha256": "21d5a30bfa1c6ca38f737a6d15660c1ce878aa19fae3187884795dcf3d7655f2",
+      "placements": "Practice arcade and concept games headers, lab entry thumbnails"
+    },
+    {
+      "name": "saved-library",
+      "prompt": "Use case: stylized-concept.\nAsset type: artwork for Brainbuilder, an adult learning sketchbook product. A metaphoric editorial cover, not an explanatory diagram.\nStyle/medium: carefully crafted miniature paper/cardboard and matte ceramic still-life illustration, sophisticated editorial 3D illustration, tactile paper grain and believable material surfaces.\nScene/backdrop: airy seamless warm ivory background #f7f4e8 and a matching warm ivory tabletop. Calm, inviting atmosphere for adult learners.\nColor palette: deep teal, muted ember, soft sage and warm ochre accents alongside natural paper ivory.\nComposition/framing: landscape 3:2, approximately 1536x1024. A calm, beautifully balanced composition readable as a small thumbnail, with the main objects comfortably inside the center 75% so it also works when cropped square. A softly elevated three-quarter camera angle.\nLighting: natural soft side lighting and gentle contact shadows.\nConstraints: No UI, words, letters, numbers, logos, watermarks, faces or mascots. No baked-in labels. All paper surfaces and book spines are blank.\nPrimary request / subject: Several real-looking blank-spine miniature paper books, folded page corners and a teal ribbon bookmark, with one book lying open. Used for the Library header and empty states.",
+      "original_path": "assets/learning-art/source/saved-library-v1.png",
+      "web_paths": [
+        "apps/web/public/images/art/saved-library-v1-320.webp",
+        "apps/web/public/images/art/saved-library-v1-960.webp"
+      ],
+      "native_path": "apps/mobile/assets/learning-art/saved-library-v1.png",
+      "sha256": "6eb6c22c03b3d06deed1d17d010cea7507a49af150d928f4621554476d4e6620",
+      "placements": "Learning shelf artwork"
+    },
+    {
+      "name": "growing-understanding",
+      "prompt": "Use case: stylized-concept.\nAsset type: artwork for Brainbuilder, an adult learning sketchbook product. A metaphoric editorial cover, not an explanatory diagram.\nStyle/medium: carefully crafted miniature paper/cardboard and matte ceramic still-life illustration, sophisticated editorial 3D illustration, tactile paper grain and believable material surfaces.\nScene/backdrop: airy seamless warm ivory background #f7f4e8 and a matching warm ivory tabletop. Calm, inviting atmosphere for adult learners.\nColor palette: deep teal, muted ember, soft sage and warm ochre accents alongside natural paper ivory.\nComposition/framing: landscape 3:2, approximately 1536x1024. A calm, beautifully balanced composition readable as a small thumbnail, with the main objects comfortably inside the center 75% so it also works when cropped square. A softly elevated three-quarter camera angle.\nLighting: natural soft side lighting and gentle contact shadows.\nConstraints: No UI, words, letters, numbers, logos, watermarks, faces or mascots. No baked-in labels. All paper surfaces and book spines are blank.\nPrimary request / subject: A small living branch with three warm ochre and teal paper leaves growing from an open paper book, with a quiet linked-node motif. Express earned learning progress, without trophies or awards. Used for Progress, completion and empty states.",
+      "original_path": "assets/learning-art/source/growing-understanding-v1.png",
+      "web_paths": [
+        "apps/web/public/images/art/growing-understanding-v1-320.webp",
+        "apps/web/public/images/art/growing-understanding-v1-960.webp"
+      ],
+      "native_path": "apps/mobile/assets/learning-art/growing-understanding-v1.png",
+      "sha256": "cbd9d07a30477fe9e20913dcdb2912fdc224548ce3a1966b6ed93fad02ce1af5",
+      "placements": "Progress header and session completion"
+    },
+    {
+      "name": "material-workshop",
+      "prompt": "Use case: stylized-concept.\nAsset type: artwork for Brainbuilder, an adult learning sketchbook product. A metaphoric editorial cover, not an explanatory diagram.\nStyle/medium: carefully crafted miniature paper/cardboard and matte ceramic still-life illustration, sophisticated editorial 3D illustration, tactile paper grain and believable material surfaces.\nScene/backdrop: airy seamless warm ivory background #f7f4e8 and a matching warm ivory tabletop. Calm, inviting atmosphere for adult learners.\nColor palette: deep teal, muted ember, soft sage and warm ochre accents alongside natural paper ivory.\nComposition/framing: landscape 3:2, approximately 1536x1024. A calm, beautifully balanced composition readable as a small thumbnail, with the main objects comfortably inside the center 75% so it also works when cropped square. A softly elevated three-quarter camera angle.\nLighting: natural soft side lighting and gentle contact shadows.\nConstraints: No UI, words, letters, numbers, logos, watermarks, faces or mascots. No baked-in labels. All paper surfaces and book spines are blank.\nPrimary request / subject: Loose note cards and a folded page transforming into a neatly bound little book along a short trail of connected paper pieces. No machine or magic beam. Used for custom lesson onboarding, generic topic input and material studio.",
+      "original_path": "assets/learning-art/source/material-workshop-v1.png",
+      "web_paths": [
+        "apps/web/public/images/art/material-workshop-v1-320.webp",
+        "apps/web/public/images/art/material-workshop-v1-960.webp"
+      ],
+      "native_path": "apps/mobile/assets/learning-art/material-workshop-v1.png",
+      "sha256": "9b2c9613852162e595655fde0fa7ba23e95da899336f0c32b82da3b8eff8f7a4",
+      "placements": "Personal material studio header"
+    }
+  ]
+}

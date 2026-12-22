@@ -1,0 +1,38 @@
+[
+  {
+    "id": "A",
+    "file": "a-editorial-atlas.png",
+    "width": 1568,
+    "height": 1003,
+    "sha256": "aeec5dbd5ceb016faf4725b4cfe7ff137da44fd32e880437beb64dc0aa809985",
+    "mode": "built-in imagegen",
+    "useCase": "ui-mockup"
+  },
+  {
+    "id": "B",
+    "file": "b-precision-studio.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "44165f5b9df6fd5a70aeaea12dff760e21169790f0f20cc6505b0050fbd8681b",
+    "mode": "built-in imagegen",
+    "useCase": "ui-mockup"
+  },
+  {
+    "id": "C",
+    "file": "c-evergreen-focus.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "1031de626f2432bd93581f2750f05f0ca8cdc42769bc1e3919ff9edb5c33b563",
+    "mode": "built-in imagegen",
+    "useCase": "ui-mockup"
+  },
+  {
+    "id": "D",
+    "file": "d-evergreen-daylight.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "956f22a17a9f32332cf0cd3b8b18fde9c98956da46fe291a7cde83f647575b74",
+    "mode": "built-in imagegen",
+    "useCase": "style-transfer"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "components.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "ef7535380f7e083211b5c4da3f0610bdd008152c66eccbe1ebece0e00ac0d7be",
+    "mode": "built-in imagegen",
+    "useCase": "ui-mockup",
+    "role": "direction study; not runtime teaching content"
+  },
+  {
+    "file": "motion.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "9601c4307b8f31fbddb70093460322269c67521622d2d0829f90df600680a8df",
+    "mode": "built-in imagegen",
+    "useCase": "ui-mockup",
+    "role": "direction study; not runtime teaching content"
+  }
+]

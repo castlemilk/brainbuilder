@@ -1,0 +1,34 @@
+{
+  "id": "dp-grid--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define a two-dimensional count state.",
+  "status": "draft",
+  "content": {
+    "title": "Why do paths enter from above or left?",
+    "question": "What does obstacleRoutes return for the constructed teaching input, and why?",
+    "explanation": "Input: [[[0,0,0,0],[0,1,0,0],[0,0,0,0]]]. paths[r][c] counts routes from the top-left cell to exactly (r,c), moving right or down without entering blocked cells. For an unblocked nonstart cell, paths[r][c] = above + left, treating missing neighbors as zero. A blocked cell always has count zero. The unblocked start has count 1 for the empty route. A blocked start has count 0. Cells outside the grid contribute zero.",
+    "steps": [
+      {
+        "title": "Give the start one empty route",
+        "body": "Cell (0,0) is unblocked and has count 1. Outside the top and left edges there are no incoming routes."
+      },
+      {
+        "title": "Respect the top boundary",
+        "body": "The first row can only be entered from the left, so all its counts are 1. Missing above neighbors contribute zero."
+      },
+      {
+        "title": "Remove the blocked landing",
+        "body": "At (1,1), store 0. Cell (1,2) receives 1 from above and 0 from the blocked left; (1,3) then receives 1 + 1 = 2."
+      },
+      {
+        "title": "Combine independent entrances",
+        "body": "The last cell receives 2 from above and 2 from left. Its count is 4; both groups avoid the obstacle."
+      }
+    ],
+    "answer": "Verified result: 4. After processing a cell in row-major order, every processed count correctly includes all legal routes to that cell."
+  }
+}

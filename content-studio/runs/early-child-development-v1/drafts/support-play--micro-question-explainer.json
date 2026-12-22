@@ -1,0 +1,18 @@
+{
+  "id": "support-play--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "unicef-play-small-hint",
+    "harvard-play-scaffolding",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Choose a small, responsive amount of help during safe play while leaving the child an active role in exploring.",
+  "content": {
+    "title": "How much help leaves a turn?",
+    "question": "During safe play, your child asks for help with a tricky part. How can you help while leaving them something to explore?",
+    "explanation": "Start with what the child is trying to do and the help their cue calls for. In a fictional searching game, a child asks where to look for a large soft toy. You might give one location hint instead of revealing the toy immediately. The child still has a search to try. Adults can support a difficult task and reduce that support as the child becomes ready to manage more. The useful amount of help can change from moment to moment; it is not a fixed waiting time or rule to leave a child struggling. Adapt play and objects to the child’s abilities and safety, and respect a wish to change or stop.",
+    "answer": "Offer a small, relevant help that fits the cue—a hint or support for one tricky part—while leaving the child an active step. Watch for what they need next and reduce support when they can manage more. Play can change or finish."
+  }
+}

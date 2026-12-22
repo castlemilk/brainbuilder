@@ -1,0 +1,333 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.314
+Node zero can reach node one directly for cost eight, or go through node two for costs one
+
+2
+00:00:05.314 --> 00:00:05.965
+and two.
+
+3
+00:00:05.965 --> 00:00:07.757
+The route with more edges is cheaper.
+
+4
+00:00:07.757 --> 00:00:11.776
+That is why this exercise asks for weighted distance rather than hop count.
+
+5
+00:00:11.776 --> 00:00:16.643
+shortestDistances accepts a node count, directed edges, and a valid source.
+
+6
+00:00:16.643 --> 00:00:21.022
+Each edge gives its start, destination, and a nonnegative integer weight.
+
+7
+00:00:21.022 --> 00:00:25.387
+Return one distance for every node; use negative one for unreachable nodes.
+
+8
+00:00:25.387 --> 00:00:28.033
+Zero-weight edges and parallel edges are allowed.
+
+9
+00:00:28.033 --> 00:00:34.390
+We will explain the supplied minimum-scan Dijkstra implementation, rather than quietly replacing it with a heap.
+
+10
+00:00:34.390 --> 00:00:40.575
+Breadth-first search treats each edge as one step, so it cannot choose correctly between routes with different weights.
+
+11
+00:00:40.575 --> 00:00:45.916
+Exploring every possible route is also a poor plan: cycles can keep extending a walk.
+
+12
+00:00:45.916 --> 00:00:52.522
+Dijkstra stores the best discovered cost for each node, then repeatedly chooses the cheapest reachable unsettled node.
+
+13
+00:00:52.522 --> 00:00:54.468
+Settling makes that cost final.
+
+14
+00:00:54.468 --> 00:00:58.036
+The nonnegative-weight condition gives us permission to make this commitment.
+
+15
+00:00:58.036 --> 00:01:04.171
+The reference creates one adjacency list per node, a distance array filled with Infinity, and a settled array
+
+16
+00:01:04.171 --> 00:01:05.349
+filled with false.
+
+17
+00:01:05.349 --> 00:01:11.352
+Array.from creates a separate empty list for every node; sharing one list would mix unrelated outgoing edges.
+
+18
+00:01:11.352 --> 00:01:16.373
+For each edge, append only to its starting node's list, because the graph is directed.
+
+19
+00:01:16.373 --> 00:01:19.570
+The variable w in this construction is the edge's weight.
+
+20
+00:01:19.570 --> 00:01:23.065
+After building the lists, set the source distance to zero.
+
+21
+00:01:23.065 --> 00:01:28.662
+Infinity means no route has been discovered yet; the source reaches itself without traversing an edge.
+
+22
+00:01:28.662 --> 00:01:32.024
+Suppose v has the smallest finite unsettled distance.
+
+23
+00:01:32.024 --> 00:01:36.401
+A proposed shorter route would reach its first unsettled node before arriving at v.
+
+24
+00:01:36.401 --> 00:01:41.826
+The already processed prefix would have proposed a cost for that node no greater than the proposed route's
+
+25
+00:01:41.826 --> 00:01:44.813
+total, because the remaining weights cannot be negative.
+
+26
+00:01:44.813 --> 00:01:48.020
+That contradicts v having the smallest tentative cost.
+
+27
+00:01:48.020 --> 00:01:49.640
+So settling v is safe.
+
+28
+00:01:49.640 --> 00:01:51.349
+This is the central invariant.
+
+29
+00:01:51.349 --> 00:01:57.155
+A negative edge could reduce the remaining route's cost and invalidate the argument; such inputs are excluded.
+
+30
+00:01:57.155 --> 00:01:59.990
+The outer loop allows at most one settlement per node.
+
+31
+00:01:59.990 --> 00:02:03.683
+A scan chooses v among unsettled nodes with finite distances.
+
+32
+00:02:03.683 --> 00:02:07.472
+The value negative one means none is reachable, so the loop breaks.
+
+33
+00:02:07.472 --> 00:02:11.209
+Otherwise, mark v settled and inspect its outgoing edges.
+
+34
+00:02:11.209 --> 00:02:15.807
+In this inner loop, w names a destination node and cost names the edge weight.
+
+35
+00:02:15.807 --> 00:02:21.896
+For each unsettled destination, compare its existing distance with dist of v plus cost and keep the smaller
+
+36
+00:02:21.896 --> 00:02:22.555
+value.
+
+37
+00:02:22.555 --> 00:02:25.181
+This relaxation can improve an earlier guess.
+
+38
+00:02:25.181 --> 00:02:31.450
+Equal guesses need no update, and settled destinations can be skipped because their distances are already final.
+
+39
+00:02:31.450 --> 00:02:35.956
+Initially the distances are zero, Infinity, Infinity, Infinity.
+
+40
+00:02:35.956 --> 00:02:37.646
+Settle source zero first.
+
+41
+00:02:37.646 --> 00:02:41.327
+Its outgoing edges propose eight for node one and one for node two.
+
+42
+00:02:41.327 --> 00:02:43.544
+Node three is still unreachable so far.
+
+43
+00:02:43.544 --> 00:02:49.852
+The next selection compares the finite unsettled distances and chooses node two at cost one, not node one
+
+44
+00:02:49.852 --> 00:02:50.828
+at cost eight.
+
+45
+00:02:50.828 --> 00:02:55.135
+Relaxing the edge from two to one proposes one plus two, which is three.
+
+46
+00:02:55.135 --> 00:02:59.263
+Since three is smaller than eight, node one's tentative distance improves.
+
+47
+00:02:59.263 --> 00:03:02.869
+We have made that node cheaper without having settled it prematurely.
+
+48
+00:03:02.869 --> 00:03:04.969
+Now settle node one at cost three.
+
+49
+00:03:04.969 --> 00:03:08.952
+Its edge to node three costs one, so the proposed distance is four.
+
+50
+00:03:08.952 --> 00:03:14.079
+Settle node three next, and the final array is zero, three, one, four.
+
+51
+00:03:14.079 --> 00:03:18.400
+The order of the array follows node identifiers, not settlement order.
+
+52
+00:03:18.400 --> 00:03:23.892
+In the other public example, source zero has just an edge to one of cost four, while node
+
+53
+00:03:23.892 --> 00:03:25.231
+two is disconnected.
+
+54
+00:03:25.231 --> 00:03:29.591
+Once zero and one are settled, no reachable unsettled candidate remains.
+
+55
+00:03:29.591 --> 00:03:35.340
+The early break leaves node two at Infinity, and the final map converts that sentinel to negative one.
+
+56
+00:03:35.340 --> 00:03:38.871
+Python builds separate adjacency lists with a comprehension.
+
+57
+00:03:38.871 --> 00:03:45.396
+It gathers finite unsettled candidates, chooses the minimum by distance, and applies the same relaxation.
+
+58
+00:03:45.396 --> 00:03:50.449
+This version still scans nodes each round; its candidate list is not a priority queue.
+
+59
+00:03:50.449 --> 00:03:54.117
+Zero-cost edges work because they cannot lower a settled distance.
+
+60
+00:03:54.117 --> 00:03:58.263
+Parallel edges are all examined, so a cheaper alternative can win.
+
+61
+00:03:58.263 --> 00:04:01.247
+A graph with one node returns zero for its source.
+
+62
+00:04:01.247 --> 00:04:09.541
+The contract already promises valid endpoints, valid source, and nonnegative weights, so the reference does not add input-validation
+
+63
+00:04:09.541 --> 00:04:11.373
+branches for excluded inputs.
+
+64
+00:04:11.373 --> 00:04:17.365
+Check the visible examples' exact arrays, especially the cheaper multi-edge route and the unreachable sentinel.
+
+65
+00:04:17.365 --> 00:04:23.014
+Also reason about source distance, directed edges, zero weights, and parallel edges.
+
+66
+00:04:23.014 --> 00:04:27.591
+This video's arithmetic explains the algorithm; it does not certify a run.
+
+67
+00:04:27.591 --> 00:04:30.773
+Inspect the editor's actual Run and Submit responses.
+
+68
+00:04:30.773 --> 00:04:36.532
+A passing response applies to that exact submitted code, and changing it removes that evidence for the new
+
+69
+00:04:36.532 --> 00:04:37.155
+version.
+
+70
+00:04:37.155 --> 00:04:41.459
+Building adjacency lists costs linear time in the number of nodes plus edges.
+
+71
+00:04:41.459 --> 00:04:47.120
+Selecting a node scans all V nodes, at most V times, giving V squared selection work.
+
+72
+00:04:47.120 --> 00:04:52.102
+Each settled node's outgoing edges are examined once, so relaxation adds E work.
+
+73
+00:04:52.102 --> 00:04:57.110
+Total runtime is O of V squared plus E, and auxiliary space is O of V plus E.
+
+74
+00:04:57.110 --> 00:05:00.466
+Python's temporary candidate list fits within that bound.
+
+75
+00:05:00.466 --> 00:05:05.575
+A priority heap can improve sparse-graph selection, but that is a different implementation.
+
+76
+00:05:05.575 --> 00:05:11.512
+Pause and explain why node one must wait while node two is cheaper; that decision is Dijkstra's guarantee
+
+77
+00:05:11.512 --> 00:05:12.267
+in action.
+
+78
+00:05:12.267 --> 00:05:21.439
+Remember three responsibilities: represent outgoing directed edges, settle only the smallest finite tentative distance, and relax neighbors before
+
+79
+00:05:21.439 --> 00:05:22.639
+the next selection.
+
+80
+00:05:22.639 --> 00:05:24.936
+Nonnegative weights make settling safe.
+
+81
+00:05:24.936 --> 00:05:30.452
+Infinity marks undiscovered nodes internally; negative one marks unreachable nodes in the output.
+
+82
+00:05:30.452 --> 00:05:36.653
+In our opening example, the route through node two wins because total cost, rather than edge count, is
+
+83
+00:05:36.653 --> 00:05:37.808
+what we minimize.

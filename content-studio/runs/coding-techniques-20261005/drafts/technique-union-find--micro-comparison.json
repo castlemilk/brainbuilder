@@ -1,0 +1,12 @@
+{
+  "id": "technique-union-find--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-union-find"
+  ],
+  "objective": "Distinguish a parent link from an original graph edge.",
+  "status": "skipped",
+  "reason": "The objective applies when does an edge merge two components rather than close a cycle? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Decrease the count only when distinct roots merge.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

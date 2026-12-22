@@ -1,0 +1,11 @@
+{
+  "id": "technique-floyd-entry--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Distinguish node identity from repeated payload values.",
+  "status": "skipped",
+  "reason": "The learner can step through why is the collision not necessarily the cycle entrance? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

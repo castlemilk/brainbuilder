@@ -1,0 +1,31 @@
+{
+  "id": "knapsack--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "objective": "Choose an optimal legal pack and identify the previous-item states that keep an item from being reused.",
+  "sourceIds": [
+    "mit-algorithms",
+    "mit-knapsack"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Two small items can beat one big item",
+    "question": "Capacity is 5 weight units, and there is ONE of each item. Select the pack with the highest total value without exceeding 5. You may leave capacity unused.",
+    "explanation": "One copy of each. Capacity 5. The score below adds value, not weight. This is an original constructed teaching case.",
+    "steps": [
+      {
+        "title": "Read the exact board",
+        "body": "Art supplies: Weight 2 · value 3; Water: Weight 3 · value 4; Blanket: Weight 4 · value 5"
+      },
+      {
+        "title": "Apply the rule",
+        "body": "Compare the blanket alone with art supplies plus water. Add weights first, then values."
+      },
+      {
+        "title": "Check the result",
+        "body": "Legal nonempty packs are art=3, water=4, blanket=5 and art+water=7. Their weights are 2,3,4 and 5. The remaining pairs and the triple exceed capacity. Choosing the largest single value misses the better pair."
+      }
+    ],
+    "answer": "Art supplies + Water. Legal nonempty packs are art=3, water=4, blanket=5 and art+water=7. Their weights are 2,3,4 and 5. The remaining pairs and the triple exceed capacity. Choosing the largest single value misses the better pair."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "technique-duplicate-permutations--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Separate repeated values from repeated item indices.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Which equal choice should be skipped at this depth?",
+    "question": "Sorted values are [2a,2b,5]. Current path already uses 2a. May it choose unused 2b next?",
+    "explanation": "The duplicate rule suppresses equal sibling starts. It permits the second equal item after the first has been used, preserving multiplicity.",
+    "answer": "Yes; 2a is already used in this path. The duplicate rule suppresses equal sibling starts. It permits the second equal item after the first has been used, preserving multiplicity."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Sorted values are [2a,2b,5]. Current path already uses 2a. May it choose unused 2b next?",
+      "options": [
+        "Yes; 2a is already used in this path",
+        "No; repeated values are always skipped",
+        "Choose 2a again instead"
+      ],
+      "answer": 0,
+      "explanation": "The duplicate rule suppresses equal sibling starts. It permits the second equal item after the first has been used, preserving multiplicity."
+    }
+  ],
+  "feedback": {
+    "allow": "The duplicate rule suppresses equal sibling starts. It permits the second equal item after the first has been used, preserving multiplicity.",
+    "skip": "Then valid arrangements containing both 2s could never be built. Values repeat legitimately; duplicate full arrangements must be avoided.",
+    "reuse": "Each index can be used only once. The remaining equal occurrence is 2b."
+  }
+}

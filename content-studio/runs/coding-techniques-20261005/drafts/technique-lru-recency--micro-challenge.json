@@ -1,0 +1,37 @@
+{
+  "id": "technique-lru-recency--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash",
+    "princeton-basics",
+    "ecma-map"
+  ],
+  "objective": "Separate lookup order from recency order.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: How do you find a key quickly and move it to most recent?",
+    "question": "Capacity is 2, recency is most-recent [B,A] least-recent. get(A) succeeds, then put(C) inserts a new key. Which key is evicted?",
+    "explanation": "Reading A refreshes order to [A,B]. Inserting C gives [C,A,B], so B is the least recent resident.",
+    "answer": "B. Reading A refreshes order to [A,B]. Inserting C gives [C,A,B], so B is the least recent resident."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Capacity is 2, recency is most-recent [B,A] least-recent. get(A) succeeds, then put(C) inserts a new key. Which key is evicted?",
+      "options": [
+        "B",
+        "A",
+        "C"
+      ],
+      "answer": 0,
+      "explanation": "Reading A refreshes order to [A,B]. Inserting C gives [C,A,B], so B is the least recent resident."
+    }
+  ],
+  "feedback": {
+    "b": "Reading A refreshes order to [A,B]. Inserting C gives [C,A,B], so B is the least recent resident.",
+    "a": "That would ignore the successful read and behave like insertion-order FIFO. LRU refreshes reads.",
+    "c": "The inserted key is the most recent. Capacity removes the tail, not the new head."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "surfaceFamily": "Brainbuilder desktop learning workspace, left navigation and interactive reading",
+  "designRules": {
+    "palette": "Paper and sage support reading; teal marks interaction.",
+    "typography": "The serif marks page and section hierarchy. Body, row titles, labels and supporting text remain straightforward and readable.",
+    "layout": "Use the shared spacing ramp. Place compact spacing within a control, a full row interval between collection items, and section spacing before a new heading.",
+    "components": "Separate repeated content with dividers."
+  },
+  "screen": "For you, a busy adult learner opening a single software engineering idea, desktop 1440 × 900",
+  "decisions": "What can I learn now? Where do I study, or move to a different idea?",
+  "evidence": "Use the same Brainbuilder sidebar and its labels. For you (selected), Explore, Courses. Your interests. Software engineering. Cut the search in half. Binary search uses the sorted order to rule out half of the remaining values. Study this idea. Read, Slides, Story, Challenge as one format selector. Next idea. Previous arrow disabled. More options behind a single ellipsis.",
+  "encoding": "One lesson with the existing software-logic paper illustration. No chart or progress estimates.",
+  "density": "Previously 6 cards continually appending. Now exactly one, 1 primary action, 1 lesson title. No setup or busy toolbars. Main column no wider than 1080px. Phone keeps the idea first.",
+  "review": {
+    "unslop": "Avoid filler, boxed rows, badges, support copy and motivational taglines.",
+    "impeccable": "Primary action must stand apart. Quiet controls distinct, 48px clickable. Align heading and content.",
+    "gpt-taste": "Keep a crisp two-line or shorter lesson title and clear reading order.",
+    "design-taste-frontend": "Use equal edges, generous whitespace and one overall focal point, a single icon style.",
+    "vercel-react-best-practices": "Preserve a stable art region.",
+    "vercel-composition-patterns": "One set of controls for the visible lesson."
+  },
+  "options": [
+    {
+      "name": "Reading column",
+      "composition": "One flat reading column with a compact 140px wide paper model illustration to the right of the title. Below the subject and title show a sentence, a quiet format selector, then study. Next idea and previous arrow in a fixed position in the heading row. Header tabs are understated underlined words. Use Fraunces 34 and Outfit 17. Paper #F6F1E7, teal #006B63, fine dividers.",
+      "checks": "Lightweight typography leads. Everything visible, no duplicated title or feed."
+    },
+    {
+      "name": "Open book",
+      "composition": "One generous two-part open spread. The left third is the existing software engineering paper sculpture, the right has subject, title, short sentence, and Study this idea. Below a fine rule, place format selector and next idea. Keep header tabs left aligned, no separate headline. Fraunces 34 and Outfit 17 on #F6F1E7 with #006B63 action.",
+      "checks": "Picture and lesson read as one unit. Show the next idea control with no adjacent teaser or second card."
+    }
+  ]
+}

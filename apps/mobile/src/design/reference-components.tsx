@@ -1,0 +1,19 @@
+import { useMemo, useState } from "react";
+import { Pressable, StyleSheet, View } from "react-native";
+import { LearningText as Text } from "../components/LearningText";
+import { useLearningAppearance } from "./learning-theme";
+
+export type AnswerOption = {value:string;label:string;description?:string;disabled?:boolean};
+/** Native counterpart of the shared answer contract. The owner decides when to assess. */
+export function AnswerGroup({label,description,options,value,onChange,disabled=false,hideLabel=false}:{label:string;description?:string;options:readonly AnswerOption[];value:string;onChange:(value:string)=>void;disabled?:boolean;hideLabel?:boolean}) {
+  const {theme}=useLearningAppearance();const [focused,setFocused]=useState("");
+  const s=useMemo(()=>StyleSheet.create({group:{gap:12},label:{color:theme.ink,fontSize:20,lineHeight:28,fontWeight:"600"},detail:{color:theme.muted,fontSize:15,lineHeight:24},option:{minHeight:52,padding:16,borderWidth:1,borderColor:theme.boundary,borderRadius:12,backgroundColor:theme.surface,flexDirection:"row",alignItems:"flex-start",gap:16},copy:{flex:1,gap:6},text:{color:theme.ink,fontSize:17,lineHeight:26,fontWeight:"600"},radio:{width:24,height:24,marginTop:2,borderWidth:1,borderColor:theme.boundary,borderRadius:12,alignItems:"center",justifyContent:"center"}}),[theme]);
+  return <View accessibilityRole="radiogroup" accessibilityLabel={label} style={s.group}>{!hideLabel&&<Text style={s.label}>{label}</Text>}{description&&<Text style={s.detail}>{description}</Text>}{options.map(option=>{const selected=option.value===value,unavailable=disabled||option.disabled;return <Pressable key={option.value} accessibilityRole="radio" accessibilityLabel={option.label} accessibilityHint={option.description} accessibilityState={{checked:selected,disabled:!!unavailable}} disabled={unavailable} onFocus={()=>setFocused(option.value)} onBlur={()=>setFocused("")} onPress={()=>onChange(option.value)} style={({pressed})=>[s.option,selected&&{backgroundColor:theme.selection,borderColor:theme.action},focused===option.value&&{outlineColor:theme.action,outlineWidth:3,outlineOffset:4},pressed&&{opacity:.75},unavailable&&!selected&&{opacity:.65}]}><View accessible={false} importantForAccessibility="no-hide-descendants" style={[s.radio,selected&&{borderColor:theme.action}]}>{selected&&<View style={{width:12,height:12,borderRadius:6,backgroundColor:theme.action}}/>}</View><View style={s.copy}><Text style={s.text}>{option.label}</Text>{option.description&&<Text style={s.detail}>{option.description}</Text>}</View></Pressable>;})}</View>;
+}
+
+/** Current location, never evidence of completion. Compact mode suits long authored courses. */
+export function LessonPosition({steps,current,label="Lesson position",compact=false}:{steps:readonly string[];current:number;label?:string;compact?:boolean}) {
+  const {theme}=useLearningAppearance();if(!steps.length)return null;
+  const position=Number.isInteger(current)?Math.max(0,Math.min(steps.length-1,current)):0;
+  return <View style={{gap:12}}><View accessible accessibilityRole="progressbar" accessibilityLabel={label} accessibilityValue={{min:1,max:steps.length,now:position+1,text:`Step ${position+1} of ${steps.length}: ${steps[position]}`}} style={{height:4,borderRadius:4,backgroundColor:theme.divider,overflow:"hidden"}}><View style={{width:`${(position+1)/steps.length*100}%`,height:4,backgroundColor:theme.action}}/></View>{compact?<Text style={{color:theme.muted,fontSize:15,lineHeight:24}}>Step {position+1} of {steps.length} · {steps[position]}</Text>:<View style={{flexDirection:"row",flexWrap:"wrap",gap:16}}>{steps.map((step,index)=><Text key={index} accessibilityLabel={`${step}${index===position?", current step":""}`} style={{color:index===position?theme.action:theme.muted,fontSize:15,lineHeight:24,fontWeight:index===position?"600":"400"}}>{index+1}. {step}{index===position?" · Current":""}</Text>)}</View>}</View>;
+}

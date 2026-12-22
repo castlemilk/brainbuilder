@@ -1,0 +1,28 @@
+{
+  "id": "without-replacement--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-replacement", "openstax-equally-likely", "authoring-checks"],
+  "objective": "Update the next-draw probability when a known counter is removed without replacement.",
+  "content": {
+    "title": "Update both counts",
+    "question": "The bag starts with R1, R2, B1, B2, B3 and Y1. B1 is drawn and set aside. What is P(blue) on the next draw?",
+    "explanation": "Because B1 is known to be removed and not returned, it cannot be a next-draw outcome. Recount the remaining counters instead of reusing the original 3/6 ratio.",
+    "steps": [
+      {
+        "title": "Mark the removed counter",
+        "body": "B1 is blue, so one favourable counter leaves the bag. The blue counters still inside are B2 and B3: 2 favourable counters remain."
+      },
+      {
+        "title": "Recount the bag",
+        "body": "Five counters remain: R1, R2, B2, B3 and Y1. The next draw is uniform over these 5 counters."
+      },
+      {
+        "title": "Divide the updated counts",
+        "body": "P(blue next) = remaining blue / remaining total = 2/5 = 0.4. Both numerator and denominator changed from the original 3/6."
+      }
+    ],
+    "answer": "P(blue next)=2/5=40%. Without replacement, remove the known counter from the sample space, recount favourable counters, recount total counters, and then divide. Removing blue lowers the chance from 1/2 to 2/5."
+  }
+}

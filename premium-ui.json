@@ -1,0 +1,24 @@
+{
+  "profile": "product-admin",
+  "sourceRoots": ["apps/web/src"],
+  "locale": "en",
+  "canonicalMap": "UX-CONTRACT.md",
+  "requiredCapabilities": [
+    "Select/Listbox",
+    "Form",
+    "Scrollbar",
+    "Toast",
+    "CRUD"
+  ],
+  "ownership": { "Select/Listbox": "native" },
+  "requiredCommands": ["unit", "typecheck", "build"],
+  "commands": {
+    "unit": "npm run test -w apps/web",
+    "typecheck": "npm run typecheck -w apps/web",
+    "build": "npm run build:site"
+  },
+  "evidence": {
+    "crudFullFlow": "apps/web/src/adaptive/AdaptiveLearning.test.tsx",
+    "failurePaths": "apps/web/src/adaptive/AdaptiveLearning.test.tsx"
+  }
+}

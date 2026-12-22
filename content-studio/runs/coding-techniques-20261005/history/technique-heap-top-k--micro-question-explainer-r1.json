@@ -1,0 +1,17 @@
+{
+  "id": "technique-heap-top-k--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-pq"
+  ],
+  "objective": "Implement sift-up and sift-down on an array-based binary heap.",
+  "status": "draft",
+  "content": {
+    "title": "Why should the largest-k heap expose its smallest member?",
+    "question": "What does heapRank return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[5,1,8,8,3,10],3]. In a zero-based array heap, parent(i)=floor((i-1)/2), left(i)=2i+1, and right(i)=2i+2. Every parent is no greater than its children, which makes the root the minimum; the rest of the array is not globally sorted. Push into a vacant leaf and exchange upward while the parent rule fails. Once the heap contains k values, discard incoming values at or below the root; a larger incoming value replaces the root, then exchanges downward with the smaller child until order is restored. After each processed prefix the retained multiset consists of its k largest occurrences, or all occurrences if fewer than k. Consequently the heap minimum is the kth largest after all inputs. The exercise guarantees 1≤k≤n. Heap length never exceeds k and every parent is at most its children. After a prefix, it retains the largest min(k,prefix length) occurrences; duplicates occupy separate heap slots.",
+    "answer": "Result: 8. Heap length never exceeds k and every parent is at most its children. After a prefix, it retains the largest min(k,prefix length) occurrences; duplicates occupy separate heap slots."
+  }
+}

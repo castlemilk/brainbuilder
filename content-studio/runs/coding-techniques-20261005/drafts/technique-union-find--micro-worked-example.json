@@ -1,0 +1,35 @@
+{
+  "id": "technique-union-find--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-union-find"
+  ],
+  "objective": "Distinguish a parent link from an original graph edge.",
+  "status": "draft",
+  "content": {
+    "title": "When does an edge merge two components rather than close a cycle?",
+    "question": "What does componentEvidence return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [5,[[0,1],[1,2],[0,2],[3,4]]]. Each component has a representative root. find follows parent links; path halving points a vertex to its grandparent along the way. When two roots differ, attach the smaller tree under the larger and combine sizes. This prevents long chains, while compression shortens repeated searches further. If roots are already equal, an undirected path already joins the endpoints: this edge is redundant and does not reduce the component count. These parent pointers are an internal forest, not the graph's original edges. Vertices share a root exactly when processed undirected edges connect them. The component count equals the number of roots; only a successful merge decreases it.",
+    "answer": "Result: {\"components\":2,\"firstRedundant\":[0,2]}. Vertices share a root exactly when processed undirected edges connect them. The component count equals the number of roots; only a successful merge decreases it.",
+    "steps": [
+      {
+        "title": "Begin with isolated vertices",
+        "body": "Teaching graph has vertices 0–4 and edges processed as [0,1],[1,2],[0,2],[3,4]. Initially parent=[0,1,2,3,4], sizes all 1, count=5."
+      },
+      {
+        "title": "Merge different roots",
+        "body": "Edge [0,1] merges two singleton roots, count=4. Edge [1,2] finds root 0 for 1 and root 2 for 2; attach 2 under the larger root 0, count=3. The component is {0,1,2}."
+      },
+      {
+        "title": "Detect redundancy without another merge",
+        "body": "For [0,2], both endpoints find root 0. Record [0,2] as the first redundant edge, but leave count=3. Decreasing here would count the same component merge twice."
+      },
+      {
+        "title": "Finish the component evidence",
+        "body": "Edge [3,4] creates {3,4}, count=2. The checked wrapper returns {components:2,firstRedundant:[0,2]}. Near-constant amortized complexity requires both size/rank balancing and path compression; an arbitrary uncompressed parent chain has no such guarantee."
+      }
+    ]
+  }
+}

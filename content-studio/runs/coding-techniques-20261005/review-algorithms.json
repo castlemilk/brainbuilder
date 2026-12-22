@@ -1,0 +1,1273 @@
+{
+  "version": 1,
+  "reviewer": "micro-content-review",
+  "runDigest": "e22d8f11bf89e79cb528ac14cec6b7c03948085270cd391a0af9420f90ff3a37",
+  "scope": "Independent review of the 21 algorithm lessons and their 126 drafts/skips; reviewer did not author these records. Foundation approval belongs to the other independent reviewer.",
+  "decisions": [
+    {
+      "taskId": "technique-graph-frontiers--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "Directed adjacency is explicit. FIFO first discovery proves unweighted distance; LIFO exploration makes no weighted/shortest-route claim. Duplicate pending DFS entries are checked before emission.",
+        "Read question and answer together: Which frontier finds the fewest hops? Answer: Represent edges with adjacency lists, then choose a queue for shortest hop counts or a stack for depth-first exploration. BFS marks a vertex when enqueuing it, once, with its final minimum hop count. This DFS variant marks on removal, ignores later duplicate removals, and reverses neighbor pushes to preserve input-order exploration.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-graph-frontiers--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Manually followed the 0→1→3→4 branch before pending 2; BFS layers are [0,1,1,2,3] and DFS [0,1,3,4,2]. A separate graph with parallel 0→1 edges and 1→0 cycle returned distances [0,1,-1], order [0,1], in both languages.",
+        "Directed adjacency is explicit. FIFO first discovery proves unweighted distance; LIFO exploration makes no weighted/shortest-route claim. Duplicate pending DFS entries are checked before emission.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-graph-frontiers--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for which frontier finds the fewest hops? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (BFS marks a vertex when enqueuing it, once, with its final minimum hop count. This DFS variant marks on removal, ignores later duplicate removals, and reverses neighbor pushes to preserve input-order exploration.).",
+        "Manually followed the 0→1→3→4 branch before pending 2; BFS layers are [0,1,1,2,3] and DFS [0,1,3,4,2]. A separate graph with parallel 0→1 edges and 1→0 cycle returned distances [0,1,-1], order [0,1], in both languages.",
+        "Directed adjacency is explicit. FIFO first discovery proves unweighted distance; LIFO exploration makes no weighted/shortest-route claim. Duplicate pending DFS entries are checked before emission."
+      ]
+    },
+    {
+      "taskId": "technique-graph-frontiers--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies which frontier finds the fewest hops? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A stack traversal is not an unweighted shortest-path algorithm.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Manually followed the 0→1→3→4 branch before pending 2; BFS layers are [0,1,1,2,3] and DFS [0,1,3,4,2]. A separate graph with parallel 0→1 edges and 1→0 cycle returned distances [0,1,-1], order [0,1], in both languages.",
+        "Directed adjacency is explicit. FIFO first discovery proves unweighted distance; LIFO exploration makes no weighted/shortest-route claim. Duplicate pending DFS entries are checked before emission."
+      ]
+    },
+    {
+      "taskId": "technique-graph-frontiers--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through which frontier finds the fewest hops? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Manually followed the 0→1→3→4 branch before pending 2; BFS layers are [0,1,1,2,3] and DFS [0,1,3,4,2]. A separate graph with parallel 0→1 edges and 1→0 cycle returned distances [0,1,-1], order [0,1], in both languages.",
+        "Directed adjacency is explicit. FIFO first discovery proves unweighted distance; LIFO exploration makes no weighted/shortest-route claim. Duplicate pending DFS entries are checked before emission."
+      ]
+    },
+    {
+      "taskId": "technique-graph-frontiers--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "For edges 0→2,2→1,0→1, the direct edge discovers 1 at hop 1 before the two-hop alternative.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"Directed edges are 0→2, 2→1 and 0→1. BFS starts at 0. What distance belongs to vertex 1?\", \"correctOptionId\": \"one\", \"options\": [{\"id\": \"one\", \"label\": \"1, because 0 discovers 1 in the first layer\", \"feedback\": \"The direct edge puts 1 in distance layer 1. The later path through 2 has two hops and cannot improve it.\"}, {\"id\": \"two\", \"label\": \"2, because 2 can reach 1\", \"feedback\": \"A possible path is not necessarily shortest. The direct 0→1 edge has just one hop.\"}, {\"id\": \"zero\", \"label\": \"0, because 1 is reachable\", \"feedback\": \"Distance 0 belongs only to the source. Reachability and distance are different facts.\"}]}",
+        "Directed adjacency is explicit. FIFO first discovery proves unweighted distance; LIFO exploration makes no weighted/shortest-route claim. Duplicate pending DFS entries are checked before emission."
+      ]
+    },
+    {
+      "taskId": "technique-grid-components--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "The rectangular-grid coordinate key r×columns+c is unique and four-neighbor connectivity is preserved; visited-on-push prevents duplicate floods and input is not overwritten.",
+        "Read question and answer together: Why count a region only when its flood starts? Answer: Treat each land cell as a vertex and flood its four-neighbor component once. Every marked cell belongs to an already counted region. Each pending cell is marked before it enters the stack, so a region cannot add the same coordinate twice.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-grid-components--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Recounted the side-connected cells {(0,0),(0,1),(1,1)} and singleton cells (2,0),(2,2): three components. Dual-language diagonal [[1,0],[0,1]] and empty-grid probes returned 2 and 0.",
+        "The rectangular-grid coordinate key r×columns+c is unique and four-neighbor connectivity is preserved; visited-on-push prevents duplicate floods and input is not overwritten.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-grid-components--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for why count a region only when its flood starts? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Every marked cell belongs to an already counted region. Each pending cell is marked before it enters the stack, so a region cannot add the same coordinate twice.).",
+        "Recounted the side-connected cells {(0,0),(0,1),(1,1)} and singleton cells (2,0),(2,2): three components. Dual-language diagonal [[1,0],[0,1]] and empty-grid probes returned 2 and 0.",
+        "The rectangular-grid coordinate key r×columns+c is unique and four-neighbor connectivity is preserved; visited-on-push prevents duplicate floods and input is not overwritten."
+      ]
+    },
+    {
+      "taskId": "technique-grid-components--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies why count a region only when its flood starts? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Diagonal contact is irrelevant under the four-neighbor contract.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Recounted the side-connected cells {(0,0),(0,1),(1,1)} and singleton cells (2,0),(2,2): three components. Dual-language diagonal [[1,0],[0,1]] and empty-grid probes returned 2 and 0.",
+        "The rectangular-grid coordinate key r×columns+c is unique and four-neighbor connectivity is preserved; visited-on-push prevents duplicate floods and input is not overwritten."
+      ]
+    },
+    {
+      "taskId": "technique-grid-components--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through why count a region only when its flood starts? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Recounted the side-connected cells {(0,0),(0,1),(1,1)} and singleton cells (2,0),(2,2): three components. Dual-language diagonal [[1,0],[0,1]] and empty-grid probes returned 2 and 0.",
+        "The rectangular-grid coordinate key r×columns+c is unique and four-neighbor connectivity is preserved; visited-on-push prevents duplicate floods and input is not overwritten."
+      ]
+    },
+    {
+      "taskId": "technique-grid-components--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "The two diagonal land cells cannot share a four-neighbor path, so two floods start; water never starts a flood.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"For [[1,0],[0,1]], using four-neighbor connectivity, how many floods should start?\", \"correctOptionId\": \"two\", \"options\": [{\"id\": \"two\", \"label\": \"2\", \"feedback\": \"The two land cells touch only diagonally. Each forms its own component and starts one flood.\"}, {\"id\": \"one\", \"label\": \"1\", \"feedback\": \"That answer assumes diagonal edges. With only side neighbors, no path joins the cells.\"}, {\"id\": \"four\", \"label\": \"4\", \"feedback\": \"Water cells do not start floods. Count connected land regions, not every grid location.\"}]}",
+        "The rectangular-grid coordinate key r×columns+c is unique and four-neighbor connectivity is preserved; visited-on-push prevents duplicate floods and input is not overwritten."
+      ]
+    },
+    {
+      "taskId": "technique-dijkstra-settling--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "The nonnegative condition is stated in recognition, proof and pitfalls. Actual code scans candidates, so O(V²+E) is used; heap complexity is explicitly a different implementation. Princeton 4.4 minimum-finite-distance and nonnegative proposition were checked.",
+        "Read question and answer together: When can a tentative distance become final? Answer: Relax weighted directed edges and settle the smallest reachable tentative distance, provided every edge cost is nonnegative. Settled vertices have final shortest distances. Every finite unsettled distance is the cost of some discovered path, and relaxation only lowers it.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-dijkstra-settling--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Recomputed source relaxations [0,7,2,∞,∞], then [0,3,2,11,∞], then [0,3,2,5,∞]. The isolated vertex maps to -1. A zero-cost, parallel-edge, self-loop probe returned [0,0,2,-1] in both languages.",
+        "The nonnegative condition is stated in recognition, proof and pitfalls. Actual code scans candidates, so O(V²+E) is used; heap complexity is explicitly a different implementation. Princeton 4.4 minimum-finite-distance and nonnegative proposition were checked.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-dijkstra-settling--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for when can a tentative distance become final? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Settled vertices have final shortest distances. Every finite unsettled distance is the cost of some discovered path, and relaxation only lowers it.).",
+        "Recomputed source relaxations [0,7,2,∞,∞], then [0,3,2,11,∞], then [0,3,2,5,∞]. The isolated vertex maps to -1. A zero-cost, parallel-edge, self-loop probe returned [0,0,2,-1] in both languages.",
+        "The nonnegative condition is stated in recognition, proof and pitfalls. Actual code scans candidates, so O(V²+E) is used; heap complexity is explicitly a different implementation. Princeton 4.4 minimum-finite-distance and nonnegative proposition were checked."
+      ]
+    },
+    {
+      "taskId": "technique-dijkstra-settling--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies when can a tentative distance become final? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A vertex first discovered at cost 7 may improve before settlement.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Recomputed source relaxations [0,7,2,∞,∞], then [0,3,2,11,∞], then [0,3,2,5,∞]. The isolated vertex maps to -1. A zero-cost, parallel-edge, self-loop probe returned [0,0,2,-1] in both languages.",
+        "The nonnegative condition is stated in recognition, proof and pitfalls. Actual code scans candidates, so O(V²+E) is used; heap complexity is explicitly a different implementation. Princeton 4.4 minimum-finite-distance and nonnegative proposition were checked."
+      ]
+    },
+    {
+      "taskId": "technique-dijkstra-settling--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through when can a tentative distance become final? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Recomputed source relaxations [0,7,2,∞,∞], then [0,3,2,11,∞], then [0,3,2,5,∞]. The isolated vertex maps to -1. A zero-cost, parallel-edge, self-loop probe returned [0,0,2,-1] in both languages.",
+        "The nonnegative condition is stated in recognition, proof and pitfalls. Actual code scans candidates, so O(V²+E) is used; heap complexity is explicitly a different implementation. Princeton 4.4 minimum-finite-distance and nonnegative proposition were checked."
+      ]
+    },
+    {
+      "taskId": "technique-dijkstra-settling--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "Of tentative costs 4 and 6, only the smaller 4 can be settled immediately under nonnegative edges; finiteness and discovery time alone do not justify settlement.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"The only unsettled vertices A and B have distances 4 and 6, with only nonnegative edges. Which can Dijkstra settle next?\", \"correctOptionId\": \"a\", \"options\": [{\"id\": \"a\", \"label\": \"A, because its tentative cost is smallest\", \"feedback\": \"Any remaining route through B or another frontier with cost at least 4 cannot reduce A below 4 using nonnegative edges.\"}, {\"id\": \"b\", \"label\": \"B, because it was discovered earlier\", \"feedback\": \"Discovery time proves BFS hop order, not weighted cost. Choosing B before cheaper A can finalize the wrong value.\"}, {\"id\": \"both\", \"label\": \"Both, because their distances are finite\", \"feedback\": \"Finite means a path is known. Only the minimum tentative frontier cost is justified for immediate settlement.\"}]}",
+        "The nonnegative condition is stated in recognition, proof and pitfalls. Actual code scans candidates, so O(V²+E) is used; heap complexity is explicitly a different implementation. Princeton 4.4 minimum-finite-distance and nonnegative proposition were checked."
+      ]
+    },
+    {
+      "taskId": "technique-topological-ready--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "Prerequisite→dependent direction, FIFO/input-edge order, isolated vertices, separate parallel-edge counts and full processed-count cycle check match the public contract.",
+        "Read question and answer together: What makes a dependency safe to run? Answer: Count unfinished prerequisites and repeatedly remove zero-indegree vertices; leftover vertices expose a cycle. For every unprocessed vertex, degree equals incoming edges from unprocessed vertices. Queue entries have reached degree zero, and each vertex enters once.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-topological-ready--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Recomputed indegrees [0,0,2,1,0], initial queue [0,1,4], then appended 2 and 3 for [0,1,4,2,3]. Parallel-edge and self-loop probes returned [0,1,2] and [] in both languages.",
+        "Prerequisite→dependent direction, FIFO/input-edge order, isolated vertices, separate parallel-edge counts and full processed-count cycle check match the public contract.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-topological-ready--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for what makes a dependency safe to run? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (For every unprocessed vertex, degree equals incoming edges from unprocessed vertices. Queue entries have reached degree zero, and each vertex enters once.).",
+        "Recomputed indegrees [0,0,2,1,0], initial queue [0,1,4], then appended 2 and 3 for [0,1,4,2,3]. Parallel-edge and self-loop probes returned [0,1,2] and [] in both languages.",
+        "Prerequisite→dependent direction, FIFO/input-edge order, isolated vertices, separate parallel-edge counts and full processed-count cycle check match the public contract."
+      ]
+    },
+    {
+      "taskId": "technique-topological-ready--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies what makes a dependency safe to run? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Add edges prerequisite→dependent, not the reverse.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Recomputed indegrees [0,0,2,1,0], initial queue [0,1,4], then appended 2 and 3 for [0,1,4,2,3]. Parallel-edge and self-loop probes returned [0,1,2] and [] in both languages.",
+        "Prerequisite→dependent direction, FIFO/input-edge order, isolated vertices, separate parallel-edge counts and full processed-count cycle check match the public contract."
+      ]
+    },
+    {
+      "taskId": "technique-topological-ready--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through what makes a dependency safe to run? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Recomputed indegrees [0,0,2,1,0], initial queue [0,1,4], then appended 2 and 3 for [0,1,4,2,3]. Parallel-edge and self-loop probes returned [0,1,2] and [] in both languages.",
+        "Prerequisite→dependent direction, FIFO/input-edge order, isolated vertices, separate parallel-edge counts and full processed-count cycle check match the public contract."
+      ]
+    },
+    {
+      "taskId": "technique-topological-ready--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "Removing prerequisite 0 from 0→2 and 1→2 leaves one unfinished incoming dependency; vertex 2 is not ready and no cycle is implied.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"Edges are 0→2 and 1→2. Only vertex 0 has been processed. Is vertex 2 ready?\", \"correctOptionId\": \"no\", \"options\": [{\"id\": \"no\", \"label\": \"No; it still has prerequisite 1\", \"feedback\": \"The remaining indegree is 1. Processing 1 must remove the second incoming dependency before 2 enters the ready queue.\"}, {\"id\": \"yes\", \"label\": \"Yes; one incoming edge was removed\", \"feedback\": \"Readiness requires zero remaining incoming edges, not any decrease.\"}, {\"id\": \"cycle\", \"label\": \"No; these edges form a cycle\", \"feedback\": \"Both arrows enter 2 and none return to 0 or 1. This is an acyclic dependency graph; 2 is simply waiting.\"}]}",
+        "Prerequisite→dependent direction, FIFO/input-edge order, isolated vertices, separate parallel-edge counts and full processed-count cycle check match the public contract."
+      ]
+    },
+    {
+      "taskId": "technique-lower-bound--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "Half-open bounds retain a true midpoint with hi=mid; final equality and range checks separate membership from insertion. Sorted-input and random-access requirements remain visible; the jump example correctly finds 7 at index 3 with width 3.",
+        "Read question and answer together: How do you find the first match, including duplicates? Answer: Search a half-open interval for the first position whose value is at least the target; equality is checked after the boundary is found. Indices below lo are known too small; indices at or beyond hi are known large enough. The unknown half-open interval is [lo,hi), and hi may equal the array length.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-lower-bound--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Independently traced [2,4,4,4,9], target 4: hi 5→2→1, lo 0→1, first match 1. No-match target 4 on [1,3,3,8] returns -1; all-equal [2,2,2] returns 0 in both languages.",
+        "Half-open bounds retain a true midpoint with hi=mid; final equality and range checks separate membership from insertion. Sorted-input and random-access requirements remain visible; the jump example correctly finds 7 at index 3 with width 3.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-lower-bound--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for how do you find the first match, including duplicates? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Indices below lo are known too small; indices at or beyond hi are known large enough. The unknown half-open interval is [lo,hi), and hi may equal the array length.).",
+        "Independently traced [2,4,4,4,9], target 4: hi 5→2→1, lo 0→1, first match 1. No-match target 4 on [1,3,3,8] returns -1; all-equal [2,2,2] returns 0 in both languages.",
+        "Half-open bounds retain a true midpoint with hi=mid; final equality and range checks separate membership from insertion. Sorted-input and random-access requirements remain visible; the jump example correctly finds 7 at index 3 with width 3."
+      ]
+    },
+    {
+      "taskId": "technique-lower-bound--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies how do you find the first match, including duplicates? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Returning at first midpoint equality does not find the first duplicate.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Independently traced [2,4,4,4,9], target 4: hi 5→2→1, lo 0→1, first match 1. No-match target 4 on [1,3,3,8] returns -1; all-equal [2,2,2] returns 0 in both languages.",
+        "Half-open bounds retain a true midpoint with hi=mid; final equality and range checks separate membership from insertion. Sorted-input and random-access requirements remain visible; the jump example correctly finds 7 at index 3 with width 3."
+      ]
+    },
+    {
+      "taskId": "technique-lower-bound--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through how do you find the first match, including duplicates? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Independently traced [2,4,4,4,9], target 4: hi 5→2→1, lo 0→1, first match 1. No-match target 4 on [1,3,3,8] returns -1; all-equal [2,2,2] returns 0 in both languages.",
+        "Half-open bounds retain a true midpoint with hi=mid; final equality and range checks separate membership from insertion. Sorted-input and random-access requirements remain visible; the jump example correctly finds 7 at index 3 with width 3."
+      ]
+    },
+    {
+      "taskId": "technique-lower-bound--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "Lower bound 3 in [1,3,3,8] for target 4 is an insertion point holding 8, so a matching-index function returns -1.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"For sorted [1,3,3,8] and target 4, lower bound returns index 3. What should a matching-index function return?\", \"correctOptionId\": \"absent\", \"options\": [{\"id\": \"absent\", \"label\": \"-1; index 3 contains 8, not 4\", \"feedback\": \"Lower bound gives an insertion boundary. A match requires both an in-range index and equality to 4.\"}, {\"id\": \"three\", \"label\": \"3; lower bound always means equality\", \"feedback\": \"The first value at least 4 is 8. The boundary exists even when the target does not.\"}, {\"id\": \"two\", \"label\": \"2; choose the last smaller value\", \"feedback\": \"That is a predecessor index, not a match. No value equals 4.\"}]}",
+        "Half-open bounds retain a true midpoint with hi=mid; final equality and range checks separate membership from insertion. Sorted-input and random-access requirements remain visible; the jump example correctly finds 7 at index 3 with width 3."
+      ]
+    },
+    {
+      "taskId": "technique-rotated-search--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "Distinct values and one rotation break are required for half-order inference. The duplicate counterexample is qualified rather than silently promising logarithmic time there.",
+        "Read question and answer together: Which half stays ordered after a rotation? Answer: With distinct values and at most one rotation break, identify an ordered half and keep only the half that can contain the target. If the target exists, its index remains in the inclusive interval [lo,hi]. Every eliminated half is ruled out by a verified sorted-range comparison.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-rotated-search--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Recomputed midpoint 3=2 in [9,12,15,2,4,6,8], then bounds [4,6], then [4,4], returning original index 4. The fresh rotated array [8,10,12,1,3,5] target 3 returned 4 and empty input returned -1 in both languages.",
+        "Distinct values and one rotation break are required for half-order inference. The duplicate counterexample is qualified rather than silently promising logarithmic time there.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-rotated-search--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for which half stays ordered after a rotation? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (If the target exists, its index remains in the inclusive interval [lo,hi]. Every eliminated half is ruled out by a verified sorted-range comparison.).",
+        "Recomputed midpoint 3=2 in [9,12,15,2,4,6,8], then bounds [4,6], then [4,4], returning original index 4. The fresh rotated array [8,10,12,1,3,5] target 3 returned 4 and empty input returned -1 in both languages.",
+        "Distinct values and one rotation break are required for half-order inference. The duplicate counterexample is qualified rather than silently promising logarithmic time there."
+      ]
+    },
+    {
+      "taskId": "technique-rotated-search--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies which half stays ordered after a rotation? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Do not apply a global lower-bound predicate across a rotation break.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Recomputed midpoint 3=2 in [9,12,15,2,4,6,8], then bounds [4,6], then [4,4], returning original index 4. The fresh rotated array [8,10,12,1,3,5] target 3 returned 4 and empty input returned -1 in both languages.",
+        "Distinct values and one rotation break are required for half-order inference. The duplicate counterexample is qualified rather than silently promising logarithmic time there."
+      ]
+    },
+    {
+      "taskId": "technique-rotated-search--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through which half stays ordered after a rotation? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Recomputed midpoint 3=2 in [9,12,15,2,4,6,8], then bounds [4,6], then [4,4], returning original index 4. The fresh rotated array [8,10,12,1,3,5] target 3 returned 4 and empty input returned -1 in both languages.",
+        "Distinct values and one rotation break are required for half-order inference. The duplicate counterexample is qualified rather than silently promising logarithmic time there."
+      ]
+    },
+    {
+      "taskId": "technique-rotated-search--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "Midpoint 2=12 certifies ordered left range [8,12]; target 3 is outside it, so indices 3–5 survive.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"In [8,10,12,1,3,5], lo=0, hi=5 and mid=2. Target is 3. Which interval survives?\", \"correctOptionId\": \"right\", \"options\": [{\"id\": \"right\", \"label\": \"Indices 3–5\", \"feedback\": \"The left half [8,10,12] is ordered, but 3 is outside [8,12). Eliminate it and keep the right half.\"}, {\"id\": \"left\", \"label\": \"Indices 0–1\", \"feedback\": \"That would be correct for a smaller target inside the ordered left range. Target 3 is below that range.\"}, {\"id\": \"all\", \"label\": \"Keep everything because the array is rotated\", \"feedback\": \"The whole array is not ordered, but the left half is. Its bounds safely rule out half the interval.\"}]}",
+        "Distinct values and one rotation break are required for half-order inference. The duplicate counterexample is qualified rather than silently promising logarithmic time there."
+      ]
+    },
+    {
+      "taskId": "technique-sorting-partition--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "Average/expected quicksort work is conditional, deterministic midpoint worst case is quadratic, the actual code copies the array and stores intervals, and merge stability requires left-first ties. The two-pointer partition is not falsely described as placing a particular pivot occurrence at its final index.",
+        "Read question and answer together: What becomes permanently ordered after a sorting step? Answer: Compare bubble sort's fixed suffix, merge sort's sorted output prefix, and quicksort's partitioned intervals. During partition, indices before i are ≤ pivot and indices after j are ≥ pivot. When i>j, only the two smaller child intervals need further sorting.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-sorting-partition--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Verified the bubble pass [2,4,1,3,5] and quicksort pivot-4 swaps to [3,2,1,4,5], with i=3,j=2. Sorting children gives [1,2,3,4,5]. Separate equal-value and descending-input probes pass both languages.",
+        "Average/expected quicksort work is conditional, deterministic midpoint worst case is quadratic, the actual code copies the array and stores intervals, and merge stability requires left-first ties. The two-pointer partition is not falsely described as placing a particular pivot occurrence at its final index.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-sorting-partition--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for what becomes permanently ordered after a sorting step? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (During partition, indices before i are ≤ pivot and indices after j are ≥ pivot. When i>j, only the two smaller child intervals need further sorting.).",
+        "Verified the bubble pass [2,4,1,3,5] and quicksort pivot-4 swaps to [3,2,1,4,5], with i=3,j=2. Sorting children gives [1,2,3,4,5]. Separate equal-value and descending-input probes pass both languages.",
+        "Average/expected quicksort work is conditional, deterministic midpoint worst case is quadratic, the actual code copies the array and stores intervals, and merge stability requires left-first ties. The two-pointer partition is not falsely described as placing a particular pivot occurrence at its final index."
+      ]
+    },
+    {
+      "taskId": "technique-sorting-partition--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies what becomes permanently ordered after a sorting step? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Partitioned halves are not internally sorted yet.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Verified the bubble pass [2,4,1,3,5] and quicksort pivot-4 swaps to [3,2,1,4,5], with i=3,j=2. Sorting children gives [1,2,3,4,5]. Separate equal-value and descending-input probes pass both languages.",
+        "Average/expected quicksort work is conditional, deterministic midpoint worst case is quadratic, the actual code copies the array and stores intervals, and merge stability requires left-first ties. The two-pointer partition is not falsely described as placing a particular pivot occurrence at its final index."
+      ]
+    },
+    {
+      "taskId": "technique-sorting-partition--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through what becomes permanently ordered after a sorting step? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Verified the bubble pass [2,4,1,3,5] and quicksort pivot-4 swaps to [3,2,1,4,5], with i=3,j=2. Sorting children gives [1,2,3,4,5]. Separate equal-value and descending-input probes pass both languages.",
+        "Average/expected quicksort work is conditional, deterministic midpoint worst case is quadratic, the actual code copies the array and stores intervals, and merge stability requires left-first ties. The two-pointer partition is not falsely described as placing a particular pivot occurrence at its final index."
+      ]
+    },
+    {
+      "taskId": "technique-sorting-partition--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "Cross-boundary ≤pivot/≥pivot inequalities do not sort values within each child, so both child intervals still need sorting.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"A quicksort partition ends with left values ≤ pivot and right values ≥ pivot. Is the whole interval necessarily sorted?\", \"correctOptionId\": \"children\", \"options\": [{\"id\": \"children\", \"label\": \"No; each child interval still needs sorting\", \"feedback\": \"Partition establishes the cross-boundary order only. Values inside either child can still be inverted.\"}, {\"id\": \"done\", \"label\": \"Yes; pivot comparisons establish every pair's order\", \"feedback\": \"Two values on the same side were not necessarily compared. A partition is progress, not completion.\"}, {\"id\": \"pivot\", \"label\": \"Yes, if the pivot was selected at the midpoint\", \"feedback\": \"The pivot's starting index does not sort either side or guarantee balanced values.\"}]}",
+        "Average/expected quicksort work is conditional, deterministic midpoint worst case is quadratic, the actual code copies the array and stores intervals, and merge stability requires left-first ties. The two-pointer partition is not falsely described as placing a particular pivot occurrence at its final index."
+      ]
+    },
+    {
+      "taskId": "technique-backtracking-undo--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "Actual exercise values are strictly increasing positive integers. Early equality/overshoot termination uses positivity, copies emitted paths, advances item index once, and restores path state before skip siblings.",
+        "Read question and answer together: How do you explore a choice without leaking it into the next branch? Answer: Define a search state, choose a candidate, recurse, and restore state before considering its sibling. At visit(i,total), path contains only chosen items before index i, its sum is total, and all items from i onward remain undecided. Returning restores exactly the caller's path.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-backtracking-undo--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Recomputed include-first solutions [1,3] followed by [4] for [1,3,4], target 4. No-match [2,4] target 3 gives []; target 0 gives [[]] in both languages.",
+        "Actual exercise values are strictly increasing positive integers. Early equality/overshoot termination uses positivity, copies emitted paths, advances item index once, and restores path state before skip siblings.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-backtracking-undo--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for how do you explore a choice without leaking it into the next branch? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (At visit(i,total), path contains only chosen items before index i, its sum is total, and all items from i onward remain undecided. Returning restores exactly the caller's path.).",
+        "Recomputed include-first solutions [1,3] followed by [4] for [1,3,4], target 4. No-match [2,4] target 3 gives []; target 0 gives [[]] in both languages.",
+        "Actual exercise values are strictly increasing positive integers. Early equality/overshoot termination uses positivity, copies emitted paths, advances item index once, and restores path state before skip siblings."
+      ]
+    },
+    {
+      "taskId": "technique-backtracking-undo--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies how do you explore a choice without leaking it into the next branch? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Appending the shared path itself makes stored answers change during later pops.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Recomputed include-first solutions [1,3] followed by [4] for [1,3,4], target 4. No-match [2,4] target 3 gives []; target 0 gives [[]] in both languages.",
+        "Actual exercise values are strictly increasing positive integers. Early equality/overshoot termination uses positivity, copies emitted paths, advances item index once, and restores path state before skip siblings."
+      ]
+    },
+    {
+      "taskId": "technique-backtracking-undo--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through how do you explore a choice without leaking it into the next branch? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Recomputed include-first solutions [1,3] followed by [4] for [1,3,4], target 4. No-match [2,4] target 3 gives []; target 0 gives [[]] in both languages.",
+        "Actual exercise values are strictly increasing positive integers. Early equality/overshoot termination uses positivity, copies emitted paths, advances item index once, and restores path state before skip siblings."
+      ]
+    },
+    {
+      "taskId": "technique-backtracking-undo--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "Total 8 can still reach target 6 with a later -2; overshoot alone is not a safe prune when negatives are permitted.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"A subset search has total 8, target 6, and remaining values may be negative. Is total>target alone a safe prune?\", \"correctOptionId\": \"no\", \"options\": [{\"id\": \"no\", \"label\": \"No; a later -2 could complete the target\", \"feedback\": \"Overshoot pruning depends on all remaining additions being positive or nonnegative under a matching contract. With -2 available, 8 can reach 6.\"}, {\"id\": \"yes\", \"label\": \"Yes; every overshoot is permanently impossible\", \"feedback\": \"That reasoning assumes totals can only increase. Negative values invalidate it.\"}, {\"id\": \"emit\", \"label\": \"Emit the path because it passed the target\", \"feedback\": \"The goal is exact equality, so an oversized current path is not a solution.\"}]}",
+        "Actual exercise values are strictly increasing positive integers. Early equality/overshoot termination uses positivity, copies emitted paths, advances item index once, and restores path state before skip siblings."
+      ]
+    },
+    {
+      "taskId": "technique-duplicate-permutations--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "Index-level used flags preserve multiplicity; numeric sorting and ascending choices yield numeric lexicographic order. Both push/pop and used/reset are paired.",
+        "Read question and answer together: Which equal choice should be skipped at this depth? Answer: Sort values and use index-level visited flags so identical values appear in results without generating the same arrangement repeatedly. Each input index is used at most once in path. Equal unused candidates at the same depth have one canonical first representative, but their remaining copies remain usable at deeper depths.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-duplicate-permutations--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Expanded sorted occurrences [1a,1b,2] into exactly [1,1,2],[1,2,1],[2,1,1]. Separate [2,2,5] and empty-input probes give the three distinct arrangements and [[]] in both languages.",
+        "Index-level used flags preserve multiplicity; numeric sorting and ascending choices yield numeric lexicographic order. Both push/pop and used/reset are paired.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-duplicate-permutations--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for which equal choice should be skipped at this depth? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Each input index is used at most once in path. Equal unused candidates at the same depth have one canonical first representative, but their remaining copies remain usable at deeper depths.).",
+        "Expanded sorted occurrences [1a,1b,2] into exactly [1,1,2],[1,2,1],[2,1,1]. Separate [2,2,5] and empty-input probes give the three distinct arrangements and [[]] in both languages.",
+        "Index-level used flags preserve multiplicity; numeric sorting and ascending choices yield numeric lexicographic order. Both push/pop and used/reset are paired."
+      ]
+    },
+    {
+      "taskId": "technique-duplicate-permutations--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies which equal choice should be skipped at this depth? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Skipping every repeated value would wrongly forbid [1,1,2].); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Expanded sorted occurrences [1a,1b,2] into exactly [1,1,2],[1,2,1],[2,1,1]. Separate [2,2,5] and empty-input probes give the three distinct arrangements and [[]] in both languages.",
+        "Index-level used flags preserve multiplicity; numeric sorting and ascending choices yield numeric lexicographic order. Both push/pop and used/reset are paired."
+      ]
+    },
+    {
+      "taskId": "technique-duplicate-permutations--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through which equal choice should be skipped at this depth? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Expanded sorted occurrences [1a,1b,2] into exactly [1,1,2],[1,2,1],[2,1,1]. Separate [2,2,5] and empty-input probes give the three distinct arrangements and [[]] in both languages.",
+        "Index-level used flags preserve multiplicity; numeric sorting and ascending choices yield numeric lexicographic order. Both push/pop and used/reset are paired."
+      ]
+    },
+    {
+      "taskId": "technique-duplicate-permutations--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "Unused 2b may follow already-used 2a: the unused-previous-equal skip suppresses sibling duplicates, not legitimate repeated occurrences deeper in a path.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"Sorted values are [2a,2b,5]. Current path already uses 2a. May it choose unused 2b next?\", \"correctOptionId\": \"allow\", \"options\": [{\"id\": \"allow\", \"label\": \"Yes; 2a is already used in this path\", \"feedback\": \"The duplicate rule suppresses equal sibling starts. It permits the second equal item after the first has been used, preserving multiplicity.\"}, {\"id\": \"skip\", \"label\": \"No; repeated values are always skipped\", \"feedback\": \"Then valid arrangements containing both 2s could never be built. Values repeat legitimately; duplicate full arrangements must be avoided.\"}, {\"id\": \"reuse\", \"label\": \"Choose 2a again instead\", \"feedback\": \"Each index can be used only once. The remaining equal occurrence is 2b.\"}]}",
+        "Index-level used flags preserve multiplicity; numeric sorting and ascending choices yield numeric lexicographic order. Both push/pop and used/reset are paired."
+      ]
+    },
+    {
+      "taskId": "technique-constraint-queens--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "One row per recursion plus occupied columns and both diagonal sets encodes all attacks. Every chosen key is removed on undo; expected hash-set costs qualify the factorial candidate-work bound.",
+        "Read question and answer together: How can three small sets reject a queen conflict? Answer: Place one queen per row and maintain occupied columns plus the two diagonal signatures. Before placing row r, path gives valid columns for rows 0…r−1, and the three sets contain exactly those queens' occupied column and diagonal signatures.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-constraint-queens--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Checked the three signatures for [1,3,0,2]: columns all distinct, differences [-1,-2,2,1], sums [1,4,2,5]. The second placement [2,0,3,1] also passes. Size 0 produces [[]] and size 2 [] in both languages.",
+        "One row per recursion plus occupied columns and both diagonal sets encodes all attacks. Every chosen key is removed on undo; expected hash-set costs qualify the factorial candidate-work bound.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-constraint-queens--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for how can three small sets reject a queen conflict? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Before placing row r, path gives valid columns for rows 0…r−1, and the three sets contain exactly those queens' occupied column and diagonal signatures.).",
+        "Checked the three signatures for [1,3,0,2]: columns all distinct, differences [-1,-2,2,1], sums [1,4,2,5]. The second placement [2,0,3,1] also passes. Size 0 produces [[]] and size 2 [] in both languages.",
+        "One row per recursion plus occupied columns and both diagonal sets encodes all attacks. Every chosen key is removed on undo; expected hash-set costs qualify the factorial candidate-work bound."
+      ]
+    },
+    {
+      "taskId": "technique-constraint-queens--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies how can three small sets reject a queen conflict? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Checking columns alone permits diagonal attacks.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Checked the three signatures for [1,3,0,2]: columns all distinct, differences [-1,-2,2,1], sums [1,4,2,5]. The second placement [2,0,3,1] also passes. Size 0 produces [[]] and size 2 [] in both languages.",
+        "One row per recursion plus occupied columns and both diagonal sets encodes all attacks. Every chosen key is removed on undo; expected hash-set costs qualify the factorial candidate-work bound."
+      ]
+    },
+    {
+      "taskId": "technique-constraint-queens--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through how can three small sets reject a queen conflict? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Checked the three signatures for [1,3,0,2]: columns all distinct, differences [-1,-2,2,1], sums [1,4,2,5]. The second placement [2,0,3,1] also passes. Size 0 produces [[]] and size 2 [] in both languages.",
+        "One row per recursion plus occupied columns and both diagonal sets encodes all attacks. Every chosen key is removed on undo; expected hash-set costs qualify the factorial candidate-work bound."
+      ]
+    },
+    {
+      "taskId": "technique-constraint-queens--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "Queens (1,3) and (3,1) share row+column=4, while differences -2 and 2 differ; only the sum distractor is correctly evaluated.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"A queen is at row 1, column 3. Would row 3, column 1 share one of its diagonals?\", \"correctOptionId\": \"sum\", \"options\": [{\"id\": \"sum\", \"label\": \"Yes; both have row+column = 4\", \"feedback\": \"The shared sum identifies the diagonal along which row rises as column falls. Different columns do not prevent this attack.\"}, {\"id\": \"none\", \"label\": \"No; they have different columns\", \"feedback\": \"Queens also attack diagonally. Check both row−column and row+column.\"}, {\"id\": \"difference\", \"label\": \"Yes; both have row−column = -2\", \"feedback\": \"The differences are -2 and 2, so they differ. The conflict is correctly detected by the equal sums instead.\"}]}",
+        "One row per recursion plus occupied columns and both diagonal sets encodes all attacks. Every chosen key is removed on undo; expected hash-set costs qualify the factorial candidate-work bound."
+      ]
+    },
+    {
+      "taskId": "technique-dp-state-design--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "State meaning, recurrence, base case and dependency order are all explicit. The changed toll check tests transfer to a different state meaning instead of repeating the exposed ways[0] answer; bounded-arithmetic costs are qualified.",
+        "Read question and answer together: What must a subproblem remember? Answer: Define a state by its meaning, list legal predecessor states, choose base cases, and evaluate dependencies before compressing storage. When ways[i] is computed, all smaller predecessors used by its recurrence are already correct. Each state represents exactly one defined subproblem, including its boundary conditions.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-dp-state-design--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Independently enumerated n=4 move sequences 1111,112,121,211,22 and table [1,1,2,3,5]. n=0 returns 1 and n=5 returns 8 in both languages.",
+        "State meaning, recurrence, base case and dependency order are all explicit. The changed toll check tests transfer to a different state meaning instead of repeating the exposed ways[0] answer; bounded-arithmetic costs are qualified.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-dp-state-design--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for what must a subproblem remember? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (When ways[i] is computed, all smaller predecessors used by its recurrence are already correct. Each state represents exactly one defined subproblem, including its boundary conditions.).",
+        "Independently enumerated n=4 move sequences 1111,112,121,211,22 and table [1,1,2,3,5]. n=0 returns 1 and n=5 returns 8 in both languages.",
+        "State meaning, recurrence, base case and dependency order are all explicit. The changed toll check tests transfer to a different state meaning instead of repeating the exposed ways[0] answer; bounded-arithmetic costs are qualified."
+      ]
+    },
+    {
+      "taskId": "technique-dp-state-design--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies what must a subproblem remember? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A table index without a stated meaning makes base cases and transitions guesses.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Independently enumerated n=4 move sequences 1111,112,121,211,22 and table [1,1,2,3,5]. n=0 returns 1 and n=5 returns 8 in both languages.",
+        "State meaning, recurrence, base case and dependency order are all explicit. The changed toll check tests transfer to a different state meaning instead of repeating the exposed ways[0] answer; bounded-arithmetic costs are qualified."
+      ]
+    },
+    {
+      "taskId": "technique-dp-state-design--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through what must a subproblem remember? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Independently enumerated n=4 move sequences 1111,112,121,211,22 and table [1,1,2,3,5]. n=0 returns 1 and n=5 returns 8 in both languages.",
+        "State meaning, recurrence, base case and dependency order are all explicit. The changed toll check tests transfer to a different state meaning instead of repeating the exposed ways[0] answer; bounded-arithmetic costs are qualified."
+      ]
+    },
+    {
+      "taskId": "technique-dp-state-design--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "The revised independent checkpoint stores minimum PAID TOLL, so checkpoint 0 costs 0; the worked counting state’s one empty route does not turn into a paid cost of 1.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"minToll[i] is the minimum paid toll to reach checkpoint i from checkpoint 0. Tolls are charged only when moving. What is minToll[0]?\", \"correctOptionId\": \"zero\", \"options\": [{\"id\": \"zero\", \"label\": \"0, because reaching the starting checkpoint requires no move\", \"feedback\": \"The state measures paid cost. At the starting checkpoint no toll has been paid, so the minimum is zero.\"}, {\"id\": \"one\", \"label\": \"1, because there is one empty route\", \"feedback\": \"One empty route is a counting fact. This table stores minimum paid cost, so its base value is zero rather than one.\"}, {\"id\": \"infinity\", \"label\": \"Infinity, because no move has been made yet\", \"feedback\": \"The start is already reachable with zero cost. Infinity represents an unreachable destination, not the initial checkpoint.\"}]}",
+        "State meaning, recurrence, base case and dependency order are all explicit. The changed toll check tests transfer to a different state meaning instead of repeating the exposed ways[0] answer; bounded-arithmetic costs are qualified."
+      ]
+    },
+    {
+      "taskId": "technique-rolling-sequence-dp--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "The nonempty-subarray contract uses first-element initialization; empty input has a separate return. Simultaneous Fibonacci updates retain the old pair and rolling values do not claim route reconstruction.",
+        "Read question and answer together: Which earlier answers can a linear recurrence forget? Answer: Keep two Fibonacci values or the best subarray ending here, because later transitions depend on those summaries rather than the whole history. After processing index i, ending is the largest sum of a nonempty subarray ending exactly there, and best is the largest sum ending anywhere through i. In the Fibonacci loop, the pair before step i is (F(i),F(i+1)).",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-rolling-sequence-dp--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Checked six Fibonacci pair updates ending (8,13) and Kadane states -4→3→2→7→-1→2 with global best 7. All-negative [-5,-2] returns -2; empty sequence returns 0 in both languages.",
+        "The nonempty-subarray contract uses first-element initialization; empty input has a separate return. Simultaneous Fibonacci updates retain the old pair and rolling values do not claim route reconstruction.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-rolling-sequence-dp--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for which earlier answers can a linear recurrence forget? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (After processing index i, ending is the largest sum of a nonempty subarray ending exactly there, and best is the largest sum ending anywhere through i. In the Fibonacci loop, the pair before step i is (F(i),F(i+1)).).",
+        "Checked six Fibonacci pair updates ending (8,13) and Kadane states -4→3→2→7→-1→2 with global best 7. All-negative [-5,-2] returns -2; empty sequence returns 0 in both languages.",
+        "The nonempty-subarray contract uses first-element initialization; empty input has a separate return. Simultaneous Fibonacci updates retain the old pair and rolling values do not claim route reconstruction."
+      ]
+    },
+    {
+      "taskId": "technique-rolling-sequence-dp--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies which earlier answers can a linear recurrence forget? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Ending-here and global-best are different quantities.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Checked six Fibonacci pair updates ending (8,13) and Kadane states -4→3→2→7→-1→2 with global best 7. All-negative [-5,-2] returns -2; empty sequence returns 0 in both languages.",
+        "The nonempty-subarray contract uses first-element initialization; empty input has a separate return. Simultaneous Fibonacci updates retain the old pair and rolling values do not claim route reconstruction."
+      ]
+    },
+    {
+      "taskId": "technique-rolling-sequence-dp--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through which earlier answers can a linear recurrence forget? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Checked six Fibonacci pair updates ending (8,13) and Kadane states -4→3→2→7→-1→2 with global best 7. All-negative [-5,-2] returns -2; empty sequence returns 0 in both languages.",
+        "The nonempty-subarray contract uses first-element initialization; empty input has a separate return. Simultaneous Fibonacci updates retain the old pair and rolling values do not claim route reconstruction."
+      ]
+    },
+    {
+      "taskId": "technique-rolling-sequence-dp--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "With ending=-3,best=4 and new 2, starting fresh gives ending=2 while the earlier global best stays 4.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"After processing [4,-7], Kadane's ending=-3 and best=4. The next value is 2. What are the new ending and best?\", \"correctOptionId\": \"restart\", \"options\": [{\"id\": \"restart\", \"label\": \"ending=2, best=4\", \"feedback\": \"Starting at 2 beats extending -3+2=-1. The earlier subarray [4] remains the global best.\"}, {\"id\": \"extend\", \"label\": \"ending=-1, best=4\", \"feedback\": \"That computes only extension and misses the legal option to start a new subarray at 2.\"}, {\"id\": \"replace\", \"label\": \"ending=2, best=2\", \"feedback\": \"Ending resets to 2, but global best must retain the earlier sum 4.\"}]}",
+        "The nonempty-subarray contract uses first-element initialization; empty input has a separate return. Simultaneous Fibonacci updates retain the old pair and rolling values do not claim route reconstruction."
+      ]
+    },
+    {
+      "taskId": "technique-capacity-dp--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "0/1 descending capacities read the preceding item row; unlimited exact amounts use increasing smaller states and infinity. Positive weights/coins match the public constraints; pseudo-polynomial capacity cost and generic greedy-coin failure are stated.",
+        "Read question and answer together: Why does loop direction decide whether an item can be reused? Answer: Separate at-most-once knapsack from unlimited exact-amount coin change through state meanings, unreachable values, and update direction. While processing a 0/1 item descending, lower capacities still describe earlier items. While processing exact coin amounts increasing, every smaller predecessor already has its optimal unlimited-coin answer.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-capacity-dp--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "One weight-2/value-3 item descending yields [0,0,3,3,3], while an ascending loop would create the illegal value 6 at capacity 4. Coins [1,3,4] give [0,1,2,1,1,2,2]. One weight-3/value-7 item at capacity 6 and impossible coins [2] amount 3 return {knapsack:7,coins:-1} in both languages.",
+        "0/1 descending capacities read the preceding item row; unlimited exact amounts use increasing smaller states and infinity. Positive weights/coins match the public constraints; pseudo-polynomial capacity cost and generic greedy-coin failure are stated.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-capacity-dp--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for why does loop direction decide whether an item can be reused? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (While processing a 0/1 item descending, lower capacities still describe earlier items. While processing exact coin amounts increasing, every smaller predecessor already has its optimal unlimited-coin answer.).",
+        "One weight-2/value-3 item descending yields [0,0,3,3,3], while an ascending loop would create the illegal value 6 at capacity 4. Coins [1,3,4] give [0,1,2,1,1,2,2]. One weight-3/value-7 item at capacity 6 and impossible coins [2] amount 3 return {knapsack:7,coins:-1} in both languages.",
+        "0/1 descending capacities read the preceding item row; unlimited exact amounts use increasing smaller states and infinity. Positive weights/coins match the public constraints; pseudo-polynomial capacity cost and generic greedy-coin failure are stated."
+      ]
+    },
+    {
+      "taskId": "technique-capacity-dp--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies why does loop direction decide whether an item can be reused? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Ascending capacity silently permits reuse of a 0/1 item.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "One weight-2/value-3 item descending yields [0,0,3,3,3], while an ascending loop would create the illegal value 6 at capacity 4. Coins [1,3,4] give [0,1,2,1,1,2,2]. One weight-3/value-7 item at capacity 6 and impossible coins [2] amount 3 return {knapsack:7,coins:-1} in both languages.",
+        "0/1 descending capacities read the preceding item row; unlimited exact amounts use increasing smaller states and infinity. Positive weights/coins match the public constraints; pseudo-polynomial capacity cost and generic greedy-coin failure are stated."
+      ]
+    },
+    {
+      "taskId": "technique-capacity-dp--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through why does loop direction decide whether an item can be reused? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "One weight-2/value-3 item descending yields [0,0,3,3,3], while an ascending loop would create the illegal value 6 at capacity 4. Coins [1,3,4] give [0,1,2,1,1,2,2]. One weight-3/value-7 item at capacity 6 and impossible coins [2] amount 3 return {knapsack:7,coins:-1} in both languages.",
+        "0/1 descending capacities read the preceding item row; unlimited exact amounts use increasing smaller states and infinity. Positive weights/coins match the public constraints; pseudo-polynomial capacity cost and generic greedy-coin failure are stated."
+      ]
+    },
+    {
+      "taskId": "technique-capacity-dp--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "Only one weight-3/value-7 item exists, so capacity 6 returns 7; at-most capacity permits leaving room unused.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"There is one item of weight 3 and value 7, with capacity 6. What should at-most-once knapsack return?\", \"correctOptionId\": \"seven\", \"options\": [{\"id\": \"seven\", \"label\": \"7\", \"feedback\": \"Only one copy exists. A descending capacity update prevents dp[6] from using an entry improved by this same item.\"}, {\"id\": \"fourteen\", \"label\": \"14\", \"feedback\": \"That uses the item twice. It is the result of an ascending update or an unlimited-item problem, not 0/1 knapsack.\"}, {\"id\": \"zero\", \"label\": \"0, because the capacity is not filled exactly\", \"feedback\": \"The state allows total weight at most capacity. An unused 3 units does not disqualify the one item.\"}]}",
+        "0/1 descending capacities read the preceding item row; unlimited exact amounts use increasing smaller states and infinity. Positive weights/coins match the public constraints; pseudo-polynomial capacity cost and generic greedy-coin failure are stated."
+      ]
+    },
+    {
+      "taskId": "technique-paired-prefix-dp--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "Paired PREFIX LENGTHS differ from character indices; case-sensitive ASCII contracts keep language index units aligned. LCS maximizes retained order, edit distance minimizes unit insert/delete/replace costs, and rolling rows do not claim reconstruction.",
+        "Read question and answer together: Do two prefixes need a shared subsequence or a set of edits? Answer: Align two string prefixes, with different recurrences and borders for longest common subsequence and edit distance. Before current[j] is assigned, previous describes prefixes ending before the current character, and current[j−1] describes the current first-string prefix against a shorter second-string prefix.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-paired-prefix-dp--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Recomputed LCS rows [0,0,0,0]→[0,1,1,1]→[0,1,1,2] and edit rows [0,1,2,3]→[1,0,1,2]→[2,1,1,1] for ab/acb. Empty/dog returns {lcs:0,edits:3}; aab/aba returns {lcs:2,edits:2} in both languages.",
+        "Paired PREFIX LENGTHS differ from character indices; case-sensitive ASCII contracts keep language index units aligned. LCS maximizes retained order, edit distance minimizes unit insert/delete/replace costs, and rolling rows do not claim reconstruction.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-paired-prefix-dp--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for do two prefixes need a shared subsequence or a set of edits? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Before current[j] is assigned, previous describes prefixes ending before the current character, and current[j−1] describes the current first-string prefix against a shorter second-string prefix.).",
+        "Recomputed LCS rows [0,0,0,0]→[0,1,1,1]→[0,1,1,2] and edit rows [0,1,2,3]→[1,0,1,2]→[2,1,1,1] for ab/acb. Empty/dog returns {lcs:0,edits:3}; aab/aba returns {lcs:2,edits:2} in both languages.",
+        "Paired PREFIX LENGTHS differ from character indices; case-sensitive ASCII contracts keep language index units aligned. LCS maximizes retained order, edit distance minimizes unit insert/delete/replace costs, and rolling rows do not claim reconstruction."
+      ]
+    },
+    {
+      "taskId": "technique-paired-prefix-dp--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies do two prefixes need a shared subsequence or a set of edits? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A subsequence may skip characters; a substring must be contiguous.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Recomputed LCS rows [0,0,0,0]→[0,1,1,1]→[0,1,1,2] and edit rows [0,1,2,3]→[1,0,1,2]→[2,1,1,1] for ab/acb. Empty/dog returns {lcs:0,edits:3}; aab/aba returns {lcs:2,edits:2} in both languages.",
+        "Paired PREFIX LENGTHS differ from character indices; case-sensitive ASCII contracts keep language index units aligned. LCS maximizes retained order, edit distance minimizes unit insert/delete/replace costs, and rolling rows do not claim reconstruction."
+      ]
+    },
+    {
+      "taskId": "technique-paired-prefix-dp--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through do two prefixes need a shared subsequence or a set of edits? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Recomputed LCS rows [0,0,0,0]→[0,1,1,1]→[0,1,1,2] and edit rows [0,1,2,3]→[1,0,1,2]→[2,1,1,1] for ab/acb. Empty/dog returns {lcs:0,edits:3}; aab/aba returns {lcs:2,edits:2} in both languages.",
+        "Paired PREFIX LENGTHS differ from character indices; case-sensitive ASCII contracts keep language index units aligned. LCS maximizes retained order, edit distance minimizes unit insert/delete/replace costs, and rolling rows do not claim reconstruction."
+      ]
+    },
+    {
+      "taskId": "technique-paired-prefix-dp--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "An empty string shares no subsequence characters and requires three insertions to become dog: LCS 0, edits 3.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"Compare empty string '' with 'dog'. What are LCS length and unit-cost edit distance?\", \"correctOptionId\": \"borders\", \"options\": [{\"id\": \"borders\", \"label\": \"LCS 0, edit distance 3\", \"feedback\": \"No character is shared with an empty string. Three insertions are required to construct 'dog'.\"}, {\"id\": \"zeros\", \"label\": \"Both 0\", \"feedback\": \"That uses the LCS border for edit distance. Transforming an empty string still requires inserting each target character.\"}, {\"id\": \"threes\", \"label\": \"Both 3\", \"feedback\": \"Length 3 belongs to the target, not a shared subsequence. Empty input shares no characters.\"}]}",
+        "Paired PREFIX LENGTHS differ from character indices; case-sensitive ASCII contracts keep language index units aligned. LCS maximizes retained order, edit distance minimizes unit insert/delete/replace costs, and rolling rows do not claim reconstruction."
+      ]
+    },
+    {
+      "taskId": "technique-grid-counting-dp--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "The allowed right/down final moves are disjoint, left-to-right mixed-row state is explained, and obstacle 1=blocked is explicitly distinguished from island 1=land. Safe-integer and rectangular-grid assumptions match the public contract.",
+        "Read question and answer together: Why does a blocked cell erase every route through it? Answer: Count right/down routes by summing top and left predecessors, resetting blocked cells to zero in a rolling row. During a row, entries before c describe the current row; entries at c and after it still describe the previous row. The update combines the correct top and left counts or resets the current blocked cell.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-grid-counting-dp--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Recomputed rolling rows [1,1,1], [1,0,1], [1,1,2] for the center-blocked grid. Separate blocked-start and blocked-destination probes return 0 in both languages.",
+        "The allowed right/down final moves are disjoint, left-to-right mixed-row state is explained, and obstacle 1=blocked is explicitly distinguished from island 1=land. Safe-integer and rectangular-grid assumptions match the public contract.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-grid-counting-dp--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for why does a blocked cell erase every route through it? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (During a row, entries before c describe the current row; entries at c and after it still describe the previous row. The update combines the correct top and left counts or resets the current blocked cell.).",
+        "Recomputed rolling rows [1,1,1], [1,0,1], [1,1,2] for the center-blocked grid. Separate blocked-start and blocked-destination probes return 0 in both languages.",
+        "The allowed right/down final moves are disjoint, left-to-right mixed-row state is explained, and obstacle 1=blocked is explicitly distinguished from island 1=land. Safe-integer and rectangular-grid assumptions match the public contract."
+      ]
+    },
+    {
+      "taskId": "technique-grid-counting-dp--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies why does a blocked cell erase every route through it? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Reset blocked cells; skipping their updates would leave stale top counts.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Recomputed rolling rows [1,1,1], [1,0,1], [1,1,2] for the center-blocked grid. Separate blocked-start and blocked-destination probes return 0 in both languages.",
+        "The allowed right/down final moves are disjoint, left-to-right mixed-row state is explained, and obstacle 1=blocked is explicitly distinguished from island 1=land. Safe-integer and rectangular-grid assumptions match the public contract."
+      ]
+    },
+    {
+      "taskId": "technique-grid-counting-dp--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through why does a blocked cell erase every route through it? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Recomputed rolling rows [1,1,1], [1,0,1], [1,1,2] for the center-blocked grid. Separate blocked-start and blocked-destination probes return 0 in both languages.",
+        "The allowed right/down final moves are disjoint, left-to-right mixed-row state is explained, and obstacle 1=blocked is explicitly distinguished from island 1=land. Safe-integer and rectangular-grid assumptions match the public contract."
+      ]
+    },
+    {
+      "taskId": "technique-grid-counting-dp--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "A blocked cell has count 0, regardless of top=2 and left=3; summing 5 or retaining 2 would count forbidden entries.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"Before a free cell is updated, top contributes 2 routes and left contributes 3. If this cell is instead blocked, what count belongs there?\", \"correctOptionId\": \"zero\", \"options\": [{\"id\": \"zero\", \"label\": \"0\", \"feedback\": \"No route may enter a blocked cell. Clear both potential predecessor contributions rather than carrying a stale count.\"}, {\"id\": \"five\", \"label\": \"5\", \"feedback\": \"Summing predecessors is valid only for a free cell. These five potential approaches cannot enter the block.\"}, {\"id\": \"two\", \"label\": \"2\", \"feedback\": \"Leaving the old top count unchanged counts routes through the obstacle. The entry must be reset.\"}]}",
+        "The allowed right/down final moves are disjoint, left-to-right mixed-row state is explained, and obstacle 1=blocked is explicitly distinguished from island 1=land. Safe-integer and rectangular-grid assumptions match the public contract."
+      ]
+    },
+    {
+      "taskId": "technique-boundary-feasibility-dp--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "Nonempty words give forward dependencies, n+1 boundary states include the empty prefix, and all reachable alternatives are retained instead of assuming a longest-word greedy proof. Prefix-matching character work is included in time cost.",
+        "Read question and answer together: Which string boundaries can a complete word chain reach? Answer: Use boolean prefix states and dictionary matches to reach the final boundary without committing to a greedy word choice. Every true boundary has a complete dictionary-word chain from 0. Processing boundaries in ascending order ensures all ways to reach a boundary are considered before using it to extend further.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-boundary-feasibility-dp--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "For cars with car/ca/rs, boundaries 0,2,3,4 are reachable and ca|rs completes the input while car strands s. Separate abx/ab+x, abz/ab+a and empty-text probes return true,false,true in both languages.",
+        "Nonempty words give forward dependencies, n+1 boundary states include the empty prefix, and all reachable alternatives are retained instead of assuming a longest-word greedy proof. Prefix-matching character work is included in time cost.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-boundary-feasibility-dp--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for which string boundaries can a complete word chain reach? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Every true boundary has a complete dictionary-word chain from 0. Processing boundaries in ascending order ensures all ways to reach a boundary are considered before using it to extend further.).",
+        "For cars with car/ca/rs, boundaries 0,2,3,4 are reachable and ca|rs completes the input while car strands s. Separate abx/ab+x, abz/ab+a and empty-text probes return true,false,true in both languages.",
+        "Nonempty words give forward dependencies, n+1 boundary states include the empty prefix, and all reachable alternatives are retained instead of assuming a longest-word greedy proof. Prefix-matching character work is included in time cost."
+      ]
+    },
+    {
+      "taskId": "technique-boundary-feasibility-dp--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies which string boundaries can a complete word chain reach? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A word matching at an unreachable boundary does not establish a valid full prefix.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "For cars with car/ca/rs, boundaries 0,2,3,4 are reachable and ca|rs completes the input while car strands s. Separate abx/ab+x, abz/ab+a and empty-text probes return true,false,true in both languages.",
+        "Nonempty words give forward dependencies, n+1 boundary states include the empty prefix, and all reachable alternatives are retained instead of assuming a longest-word greedy proof. Prefix-matching character work is included in time cost."
+      ]
+    },
+    {
+      "taskId": "technique-boundary-feasibility-dp--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through which string boundaries can a complete word chain reach? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "For cars with car/ca/rs, boundaries 0,2,3,4 are reachable and ca|rs completes the input while car strands s. Separate abx/ab+x, abz/ab+a and empty-text probes return true,false,true in both languages.",
+        "Nonempty words give forward dependencies, n+1 boundary states include the empty prefix, and all reachable alternatives are retained instead of assuming a longest-word greedy proof. Prefix-matching character work is included in time cost."
+      ]
+    },
+    {
+      "taskId": "technique-boundary-feasibility-dp--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "Reachable boundary 2 plus matching x reaches text.length=3 for abx, proving a COMPLETE segmentation rather than a count of three or merely local occurrence.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"Text 'abx' has dictionary ['ab','x']. Boundary 2 is reachable. What does matching 'x' there prove?\", \"correctOptionId\": \"complete\", \"options\": [{\"id\": \"complete\", \"label\": \"Boundary 3 is reachable, so the full text is segmentable\", \"feedback\": \"A complete chain reaches 2 using 'ab', and appending 'x' reaches text.length=3.\"}, {\"id\": \"count\", \"label\": \"There are exactly three segmentations\", \"feedback\": \"The boundary number is a character position, not a count of solutions. Boolean state proves existence only.\"}, {\"id\": \"local\", \"label\": \"Only that 'x' occurs somewhere\", \"feedback\": \"The reachable starting boundary supplies a valid entire prefix, so this is stronger than a local substring match.\"}]}",
+        "Nonempty words give forward dependencies, n+1 boundary states include the empty prefix, and all reachable alternatives are retained instead of assuming a longest-word greedy proof. Prefix-matching character work is included in time cost."
+      ]
+    },
+    {
+      "taskId": "technique-greedy-exchange--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "The exchange argument substitutes an earliest-finishing FIRST optimal interval without shortening the feasible remainder. Unweighted cardinality, start<end and endpoint touching match the public problem; a weighted reward counterexample limits the conclusion.",
+        "Read question and answer together: Why does the earliest finishing meeting leave the most room? Answer: Sort unweighted intervals by finish time and justify each accepted choice with an exchange argument. Accepted meetings are compatible and last is their final finish time. There is an optimal full schedule whose accepted prefix matches these greedy choices.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-greedy-exchange--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Reordered teaching intervals by finishes 3,5,7,8 and accepted [1,3],[3,5],[5,7], count 3. Fresh touching intervals [2,4],[4,6] and negative-time [-3,-1],[-1,0] each return 2 in both languages.",
+        "The exchange argument substitutes an earliest-finishing FIRST optimal interval without shortening the feasible remainder. Unweighted cardinality, start<end and endpoint touching match the public problem; a weighted reward counterexample limits the conclusion.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-greedy-exchange--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for why does the earliest finishing meeting leave the most room? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Accepted meetings are compatible and last is their final finish time. There is an optimal full schedule whose accepted prefix matches these greedy choices.).",
+        "Reordered teaching intervals by finishes 3,5,7,8 and accepted [1,3],[3,5],[5,7], count 3. Fresh touching intervals [2,4],[4,6] and negative-time [-3,-1],[-1,0] each return 2 in both languages.",
+        "The exchange argument substitutes an earliest-finishing FIRST optimal interval without shortening the feasible remainder. Unweighted cardinality, start<end and endpoint touching match the public problem; a weighted reward counterexample limits the conclusion."
+      ]
+    },
+    {
+      "taskId": "technique-greedy-exchange--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies why does the earliest finishing meeting leave the most room? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (The proof chooses earliest finish, not earliest start or shortest duration.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Reordered teaching intervals by finishes 3,5,7,8 and accepted [1,3],[3,5],[5,7], count 3. Fresh touching intervals [2,4],[4,6] and negative-time [-3,-1],[-1,0] each return 2 in both languages.",
+        "The exchange argument substitutes an earliest-finishing FIRST optimal interval without shortening the feasible remainder. Unweighted cardinality, start<end and endpoint touching match the public problem; a weighted reward counterexample limits the conclusion."
+      ]
+    },
+    {
+      "taskId": "technique-greedy-exchange--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through why does the earliest finishing meeting leave the most room? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Reordered teaching intervals by finishes 3,5,7,8 and accepted [1,3],[3,5],[5,7], count 3. Fresh touching intervals [2,4],[4,6] and negative-time [-3,-1],[-1,0] each return 2 in both languages.",
+        "The exchange argument substitutes an earliest-finishing FIRST optimal interval without shortening the feasible remainder. Unweighted cardinality, start<end and endpoint touching match the public problem; a weighted reward counterexample limits the conclusion."
+      ]
+    },
+    {
+      "taskId": "technique-greedy-exchange--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "The second meeting starts exactly at the first finish 4, so both are compatible under start≥previousEnd.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"Meetings [2,4] and [4,6] both have equal value. Under start≥previousEnd, may a schedule accept both?\", \"correctOptionId\": \"both\", \"options\": [{\"id\": \"both\", \"label\": \"Yes; the second starts exactly at finish 4\", \"feedback\": \"Equality is compatible under the stated rule. Accepting the first leaves the second eligible.\"}, {\"id\": \"one\", \"label\": \"No; sharing time 4 always counts as overlap\", \"feedback\": \"That assumes closed intervals. This contract permits touching endpoints, like half-open [start,end) meetings.\"}, {\"id\": \"later\", \"label\": \"Only the later one because it finishes later\", \"feedback\": \"Later finish offers less room, not more. Both are compatible, so rejecting the first reduces the count unnecessarily.\"}]}",
+        "The exchange argument substitutes an earliest-finishing FIRST optimal interval without shortening the feasible remainder. Unweighted cardinality, start<end and endpoint touching match the public problem; a weighted reward counterexample limits the conclusion."
+      ]
+    },
+    {
+      "taskId": "technique-greedy-reach--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "The continuous-prefix proof depends on allowing every shorter nonnegative jump, not mandatory exact jumps. The unreachable guard precedes any frontier update, and the algorithm answers existence rather than fewest jumps or reconstruction.",
+        "Read question and answer together: Why can reachability forget which jump reached a position? Answer: Maintain the farthest index reachable from a continuous prefix; stop when the next index lies beyond that frontier. Before examining i, every index from 0 through farthest is reachable using processed reachable positions, and no processed position can reach beyond farthest.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-greedy-reach--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Expanded teaching farthest 0→2→4→5 and verified witness 0→2→4→5. Probes [1,0,5], [2,0,1], [], [0] return false,true,false,true in both languages.",
+        "The continuous-prefix proof depends on allowing every shorter nonnegative jump, not mandatory exact jumps. The unreachable guard precedes any frontier update, and the algorithm answers existence rather than fewest jumps or reconstruction.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-greedy-reach--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for why can reachability forget which jump reached a position? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Before examining i, every index from 0 through farthest is reachable using processed reachable positions, and no processed position can reach beyond farthest.).",
+        "Expanded teaching farthest 0→2→4→5 and verified witness 0→2→4→5. Probes [1,0,5], [2,0,1], [], [0] return false,true,false,true in both languages.",
+        "The continuous-prefix proof depends on allowing every shorter nonnegative jump, not mandatory exact jumps. The unreachable guard precedes any frontier update, and the algorithm answers existence rather than fewest jumps or reconstruction."
+      ]
+    },
+    {
+      "taskId": "technique-greedy-reach--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies why can reachability forget which jump reached a position? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A zero is not automatically failure if another reachable index can jump over it.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Expanded teaching farthest 0→2→4→5 and verified witness 0→2→4→5. Probes [1,0,5], [2,0,1], [], [0] return false,true,false,true in both languages.",
+        "The continuous-prefix proof depends on allowing every shorter nonnegative jump, not mandatory exact jumps. The unreachable guard precedes any frontier update, and the algorithm answers existence rather than fewest jumps or reconstruction."
+      ]
+    },
+    {
+      "taskId": "technique-greedy-reach--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through why can reachability forget which jump reached a position? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Expanded teaching farthest 0→2→4→5 and verified witness 0→2→4→5. Probes [1,0,5], [2,0,1], [], [0] return false,true,false,true in both languages.",
+        "The continuous-prefix proof depends on allowing every shorter nonnegative jump, not mandatory exact jumps. The unreachable guard precedes any frontier update, and the algorithm answers existence rather than fewest jumps or reconstruction."
+      ]
+    },
+    {
+      "taskId": "technique-greedy-reach--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "At i=2 with farthest=1, the position is unreachable; its value 5 cannot rescue the gap.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"For [1,0,5], scanning reaches index 2 with farthest=1. May its value 5 extend the frontier?\", \"correctOptionId\": \"blocked\", \"options\": [{\"id\": \"blocked\", \"label\": \"No; index 2 is unreachable, so return false\", \"feedback\": \"Only reachable positions can contribute jumps. The frontier stops at 1 and cannot cross the gap to 2.\"}, {\"id\": \"extend\", \"label\": \"Yes; 2+5 reaches well past the end\", \"feedback\": \"That jump cannot be taken without first reaching index 2. Inspect the reachability guard before using its value.\"}, {\"id\": \"zero\", \"label\": \"No; every array containing zero must fail\", \"feedback\": \"Zero alone is not decisive. In [2,0,1], index 0 can skip the zero and reach the end.\"}]}",
+        "The continuous-prefix proof depends on allowing every shorter nonnegative jump, not mandatory exact jumps. The unreachable guard precedes any frontier update, and the algorithm answers existence rather than fewest jumps or reconstruction."
+      ]
+    },
+    {
+      "taskId": "technique-union-find--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "Undirected connectivity is distinct from directed cycle detection. Parent pointers are an internal forest rather than original graph edges; union-by-size plus path halving supports the stated amortized inverse-Ackermann sequence bound, checked against Princeton 1.5.",
+        "Read question and answer together: When does an edge merge two components rather than close a cycle? Answer: Use parent roots, union by size, and path compression to track undirected connectivity across incoming edges. Vertices share a root exactly when processed undirected edges connect them. The component count equals the number of roots; only a successful merge decreases it.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-union-find--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Recomputed counts 5→4→3→3→2, preserving [0,2] as the first redundant edge. Fresh closing edge [2,0] preserves endpoint order, self-loop [0,0] is immediately redundant, and empty n=0 gives zero components in both languages.",
+        "Undirected connectivity is distinct from directed cycle detection. Parent pointers are an internal forest rather than original graph edges; union-by-size plus path halving supports the stated amortized inverse-Ackermann sequence bound, checked against Princeton 1.5.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-union-find--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for when does an edge merge two components rather than close a cycle? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Vertices share a root exactly when processed undirected edges connect them. The component count equals the number of roots; only a successful merge decreases it.).",
+        "Recomputed counts 5→4→3→3→2, preserving [0,2] as the first redundant edge. Fresh closing edge [2,0] preserves endpoint order, self-loop [0,0] is immediately redundant, and empty n=0 gives zero components in both languages.",
+        "Undirected connectivity is distinct from directed cycle detection. Parent pointers are an internal forest rather than original graph edges; union-by-size plus path halving supports the stated amortized inverse-Ackermann sequence bound, checked against Princeton 1.5."
+      ]
+    },
+    {
+      "taskId": "technique-union-find--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies when does an edge merge two components rather than close a cycle? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Decrease the count only when distinct roots merge.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Recomputed counts 5→4→3→3→2, preserving [0,2] as the first redundant edge. Fresh closing edge [2,0] preserves endpoint order, self-loop [0,0] is immediately redundant, and empty n=0 gives zero components in both languages.",
+        "Undirected connectivity is distinct from directed cycle detection. Parent pointers are an internal forest rather than original graph edges; union-by-size plus path halving supports the stated amortized inverse-Ackermann sequence bound, checked against Princeton 1.5."
+      ]
+    },
+    {
+      "taskId": "technique-union-find--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through when does an edge merge two components rather than close a cycle? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Recomputed counts 5→4→3→3→2, preserving [0,2] as the first redundant edge. Fresh closing edge [2,0] preserves endpoint order, self-loop [0,0] is immediately redundant, and empty n=0 gives zero components in both languages.",
+        "Undirected connectivity is distinct from directed cycle detection. Parent pointers are an internal forest rather than original graph edges; union-by-size plus path halving supports the stated amortized inverse-Ackermann sequence bound, checked against Princeton 1.5."
+      ]
+    },
+    {
+      "taskId": "technique-union-find--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "An edge joining endpoints already connected to one root leaves component count unchanged; adding an edge alone is not a merge.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"Processed edges already connect 0↔1↔2. A new undirected edge [2,0] arrives. What happens to component count?\", \"correctOptionId\": \"same\", \"options\": [{\"id\": \"same\", \"label\": \"It stays the same; both endpoints have one root\", \"feedback\": \"The new edge closes a cycle inside an existing component. It merges no distinct sets.\"}, {\"id\": \"less\", \"label\": \"It decreases by one because another edge arrived\", \"feedback\": \"Only an edge joining different components decreases the count. This one joins endpoints already connected.\"}, {\"id\": \"more\", \"label\": \"It increases because a cycle creates a component\", \"feedback\": \"A cycle is a route property, not a new connected component. The set of connected vertices is unchanged.\"}]}",
+        "Undirected connectivity is distinct from directed cycle detection. Parent pointers are an internal forest rather than original graph edges; union-by-size plus path halving supports the stated amortized inverse-Ackermann sequence bound, checked against Princeton 1.5."
+      ]
+    },
+    {
+      "taskId": "technique-lru-recency--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "Explicit doubly linked sentinels and map-to-node lookup keep resident membership consistent. Pointer changes are constant, while expected hash lookup is a model assumption; ECMAScript 24.1 guarantees average sublinear access, not universal O(1). Misses do not refresh and successful updates do.",
+        "Read question and answer together: How do you find a key quickly and move it to most recent? Answer: Combine a key-to-node hash table with a doubly linked recency list; every hit or write moves one node and eviction removes the tail. Every resident key maps to exactly one linked node; the list and hash table contain the same residents. From head to tail, nodes are ordered most recently touched to least recently touched.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-lru-recency--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Recomputed recency [7,4]→[4,7] after get(4), then [9,4,7] with eviction of 7. Outputs are [null,null,40,null,-1,40]. Capacity-zero and overwrite-key-zero probes pass both languages.",
+        "Explicit doubly linked sentinels and map-to-node lookup keep resident membership consistent. Pointer changes are constant, while expected hash lookup is a model assumption; ECMAScript 24.1 guarantees average sublinear access, not universal O(1). Misses do not refresh and successful updates do.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-lru-recency--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for how do you find a key quickly and move it to most recent? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Every resident key maps to exactly one linked node; the list and hash table contain the same residents. From head to tail, nodes are ordered most recently touched to least recently touched.).",
+        "Recomputed recency [7,4]→[4,7] after get(4), then [9,4,7] with eviction of 7. Outputs are [null,null,40,null,-1,40]. Capacity-zero and overwrite-key-zero probes pass both languages.",
+        "Explicit doubly linked sentinels and map-to-node lookup keep resident membership consistent. Pointer changes are constant, while expected hash lookup is a model assumption; ECMAScript 24.1 guarantees average sublinear access, not universal O(1). Misses do not refresh and successful updates do."
+      ]
+    },
+    {
+      "taskId": "technique-lru-recency--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies how do you find a key quickly and move it to most recent? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A successful get refreshes recency; a miss does not.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Recomputed recency [7,4]→[4,7] after get(4), then [9,4,7] with eviction of 7. Outputs are [null,null,40,null,-1,40]. Capacity-zero and overwrite-key-zero probes pass both languages.",
+        "Explicit doubly linked sentinels and map-to-node lookup keep resident membership consistent. Pointer changes are constant, while expected hash lookup is a model assumption; ECMAScript 24.1 guarantees average sublinear access, not universal O(1). Misses do not refresh and successful updates do."
+      ]
+    },
+    {
+      "taskId": "technique-lru-recency--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through how do you find a key quickly and move it to most recent? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Recomputed recency [7,4]→[4,7] after get(4), then [9,4,7] with eviction of 7. Outputs are [null,null,40,null,-1,40]. Capacity-zero and overwrite-key-zero probes pass both languages.",
+        "Explicit doubly linked sentinels and map-to-node lookup keep resident membership consistent. Pointer changes are constant, while expected hash lookup is a model assumption; ECMAScript 24.1 guarantees average sublinear access, not universal O(1). Misses do not refresh and successful updates do."
+      ]
+    },
+    {
+      "taskId": "technique-lru-recency--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "Reading A refreshes [B,A] to [A,B]; inserting C yields [C,A,B], so B is evicted rather than A or newest C.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"Capacity is 2, recency is most-recent [B,A] least-recent. get(A) succeeds, then put(C) inserts a new key. Which key is evicted?\", \"correctOptionId\": \"b\", \"options\": [{\"id\": \"b\", \"label\": \"B\", \"feedback\": \"Reading A refreshes order to [A,B]. Inserting C gives [C,A,B], so B is the least recent resident.\"}, {\"id\": \"a\", \"label\": \"A\", \"feedback\": \"That would ignore the successful read and behave like insertion-order FIFO. LRU refreshes reads.\"}, {\"id\": \"c\", \"label\": \"C\", \"feedback\": \"The inserted key is the most recent. Capacity removes the tail, not the new head.\"}]}",
+        "Explicit doubly linked sentinels and map-to-node lookup keep resident membership consistent. Pointer changes are constant, while expected hash lookup is a model assumption; ECMAScript 24.1 guarantees average sublinear access, not universal O(1). Misses do not refresh and successful updates do."
+      ]
+    },
+    {
+      "taskId": "technique-fenwick-blocks--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The authored mechanism question resolves through a substantive causal explanation, an explicit method summary and its reasoned invariant; the conclusion does not depend on an unavailable function or watching another item.",
+      "evidence": [
+        "One-based blocks, prefix(end) exclusive zero-based boundary, inclusive range subtraction and assignment-minus-old delta agree. Construction uses n point additions, so O(n log n) is claimed instead of an unimplemented linear build; 32-bit lowbit indices are qualified by the 10,000-value contract.",
+        "Read question and answer together: Which binary blocks change when one value is assigned? Answer: Store overlapping power-of-two prefix blocks, update ancestors by a delta, and answer inclusive ranges by subtracting two prefixes. Each tree[i] equals the sum of underlying one-based positions i−lowbit(i)+1 through i. prefix(end) returns the sum of the first end zero-based values, excluding index end.",
+        "Source references are valid and match the checked public conditions; original examples are constructed teaching cases rather than external measurements."
+      ]
+    },
+    {
+      "taskId": "technique-fenwick-blocks--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The stated teaching case has meaningful checked transitions, stopping conditions and a verified result; the invariant explains what transfers beyond this guided example.",
+      "evidence": [
+        "Recomputed tree [3,4,4,10], range [1,3]=10−3=7, assignment delta 5−1=4, new tree [3,8,4,14], outputs [7,null,11,8]. Additional six-item assignment/query and empty probes pass both languages.",
+        "One-based blocks, prefix(end) exclusive zero-based boundary, inclusive range subtraction and assignment-minus-old delta agree. Construction uses n point additions, so O(n log n) is claimed instead of an unimplemented linear build; 32-bit lowbit indices are qualified by the 10,000-value contract.",
+        "Actual draft steps exactly match the independently read authored record; both full language patterns and their declared arguments/result are embedded in the digest-covered assembly. All 21 declared algorithm cases and 44 independent boundary cases passed both languages (130 executions)."
+      ]
+    },
+    {
+      "taskId": "technique-fenwick-blocks--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "Skipped after checking the actual exact-value prose trace and runnable patterns: a separately published static picture would repeat the same states and is not essential evidence for this objective.",
+      "evidence": [
+        "The exact states for which binary blocks change when one value is assigned? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Each tree[i] equals the sum of underlying one-based positions i−lowbit(i)+1 through i. prefix(end) returns the sum of the first end zero-based values, excluding index end.).",
+        "Recomputed tree [3,4,4,10], range [1,3]=10−3=7, assignment delta 5−1=4, new tree [3,8,4,14], outputs [7,null,11,8]. Additional six-item assignment/query and empty probes pass both languages.",
+        "One-based blocks, prefix(end) exclusive zero-based boundary, inclusive range subtraction and assignment-minus-old delta agree. Construction uses n point additions, so O(n log n) is claimed instead of an unimplemented linear build; 32-bit lowbit indices are qualified by the 10,000-value contract."
+      ]
+    },
+    {
+      "taskId": "technique-fenwick-blocks--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Skipped because this objective’s alternative assumptions and failure modes are already compared within the mechanism, worked steps and pitfalls; another scrolling comparison would not add a new decision.",
+      "evidence": [
+        "The objective applies which binary blocks change when one value is assigned? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Internal index 0 has lowbit 0 and would make an update loop stall; start at index+1.); a separate comparison entry would repeat that explanation without another decision to resolve.",
+        "Recomputed tree [3,4,4,10], range [1,3]=10−3=7, assignment delta 5−1=4, new tree [3,8,4,14], outputs [7,null,11,8]. Additional six-item assignment/query and empty probes pass both languages.",
+        "One-based blocks, prefix(end) exclusive zero-based boundary, inclusive range subtraction and assignment-minus-old delta agree. Construction uses n point additions, so O(n log n) is claimed instead of an unimplemented linear build; 32-bit lowbit indices are qualified by the 10,000-value contract."
+      ]
+    },
+    {
+      "taskId": "technique-fenwick-blocks--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "Skipped because the existing learner-paced worked sequence and changed application check already expose the relevant decision and remediation; a parallel story would repeat that consequence.",
+      "evidence": [
+        "The learner can step through which binary blocks change when one value is assigned? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence.",
+        "Recomputed tree [3,4,4,10], range [1,3]=10−3=7, assignment delta 5−1=4, new tree [3,8,4,14], outputs [7,null,11,8]. Additional six-item assignment/query and empty probes pass both languages.",
+        "One-based blocks, prefix(end) exclusive zero-based boundary, inclusive range subtraction and assignment-minus-old delta agree. Construction uses n point additions, so O(n log n) is claimed instead of an unimplemented linear build; 32-bit lowbit indices are qualified by the 10,000-value contract."
+      ]
+    },
+    {
+      "taskId": "technique-fenwick-blocks--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed case applies the objective, has one defensible choice, and explains each plausible misconception. Controlled answer exposure is required; this approval does not turn reading, reveal or retries into unassisted mastery.",
+      "evidence": [
+        "For internal 6=110₂, lowbit is 2, so the prefix query next visits 4; increasing to 8 is an update walk and moving to 5 would overlap a covered position.",
+        "Independently recomputed the correct choice and inspected every distractor feedback in the actual draft: {\"question\": \"A prefix query is at internal index 6 (binary 110). After adding tree[6], which index is next?\", \"correctOptionId\": \"four\", \"options\": [{\"id\": \"four\", \"label\": \"4, because lowbit(6)=2 and 6−2=4\", \"feedback\": \"tree[6] covers internal positions 5–6. Jumping to 4 adds the earlier block without overlapping those positions.\"}, {\"id\": \"five\", \"label\": \"5, because queries move left one position\", \"feedback\": \"A Fenwick jump skips the whole block of length 2. Index 5 would overlap a value already counted in tree[6].\"}, {\"id\": \"eight\", \"label\": \"8, because 6+lowbit(6)=8\", \"feedback\": \"Adding lowbit follows update ancestors. Prefix queries subtract lowbit to remove a completed block.\"}]}",
+        "One-based blocks, prefix(end) exclusive zero-based boundary, inclusive range subtraction and assignment-minus-old delta agree. Construction uses n point additions, so O(n log n) is claimed instead of an unimplemented linear build; 32-bit lowbit indices are qualified by the 10,000-value contract."
+      ]
+    }
+  ],
+  "assemblyReview": {
+    "verdict": "approved",
+    "scope": "21 algorithm lesson records and mappings only",
+    "reason": "Read the complete source brief, all 126 actual algorithm drafts/skips, and digest-covered assembly records including code, constraints and prerequisites. Every algorithm record equals the authored TypeScript and curriculum export. All selected explainers/worked traces/checks preserve their source fields and condition qualifications. Independent numerical and dual-language checks passed. This partial content verdict does not claim native-device or browser execution, deployment success, or independent mastery from exposure."
+  }
+}

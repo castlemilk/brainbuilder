@@ -1,0 +1,22 @@
+{
+  "id": "dp-grid--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 2,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define a two-dimensional count state.",
+  "status": "draft",
+  "content": {
+    "title": "Why do paths enter from above or left?",
+    "question": "How does a blocked grid cell change the count of paths through its neighbors?",
+    "explanation": "paths[r][c] counts routes from the top-left cell to exactly (r,c), moving right or down without entering blocked cells. A legal route entering (r,c) has a unique last move from above or left. These categories are disjoint; summing predecessor counts counts every legal route once. Obstacles remove landing states rather than changing this partition. The last cell receives 2 from above and 2 from left. Its count is 4; both groups avoid the obstacle.",
+    "answer": "Count right/down routes, including blocked cells and boundary conditions. After processing a cell in row-major order, every processed count correctly includes all legal routes to that cell."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-grid.svg",
+    "alt": "3×4 grid; blocked cell (1,1); null is uncomputed. Rows [\"0\",\"1\",\"2\"], columns [\"0\",\"1\",\"2\",\"3\"], values [[1,1,1,1],[1,0,1,2],[1,1,2,4]]. The last cell receives 2 from above and 2 from left. Its count is 4; both groups avoid the obstacle.",
+    "caption": "The last cell receives 2 from above and 2 from left. Its count is 4; both groups avoid the obstacle."
+  }
+}

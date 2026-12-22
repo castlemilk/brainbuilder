@@ -1,0 +1,778 @@
+{
+  "version": 1,
+  "brief": {
+    "id": "dynamic-programming-20261005",
+    "topic": "Derive dynamic programming through progressively harder decisions",
+    "subject": "Algorithms: Dynamic Programming",
+    "audience": "Learners who can read a function, loop and array. Four stages move from a state/base case to dependencies, choices and independent implementation. Earlier lessons are explicit prerequisites. Table paging is a worked demonstration; graded decisions preserve first attempts, retries and help and do not claim lasting mastery.",
+    "objectives": [
+      {
+        "id": "dp-state",
+        "statement": "Define a reusable subproblem with an index and an output meaning.",
+        "prerequisites": []
+      },
+      {
+        "id": "dp-overlap",
+        "statement": "Recognize repeated subproblems in a recursion tree.",
+        "prerequisites": [
+          "dp-state"
+        ]
+      },
+      {
+        "id": "dp-memoization",
+        "statement": "Distinguish a missing result from a zero result.",
+        "prerequisites": [
+          "dp-overlap"
+        ]
+      },
+      {
+        "id": "dp-tabulation",
+        "statement": "Read dependencies as an evaluation order.",
+        "prerequisites": [
+          "dp-memoization"
+        ]
+      },
+      {
+        "id": "dp-rolling",
+        "statement": "Explain what two rolling registers represent.",
+        "prerequisites": [
+          "dp-tabulation"
+        ]
+      },
+      {
+        "id": "dp-ending-here",
+        "statement": "Define an endpoint-constrained state.",
+        "prerequisites": [
+          "dp-rolling"
+        ]
+      },
+      {
+        "id": "dp-min-coins",
+        "statement": "Define an exact-amount minimum state.",
+        "prerequisites": [
+          "dp-tabulation"
+        ]
+      },
+      {
+        "id": "dp-grid",
+        "statement": "Define a two-dimensional count state.",
+        "prerequisites": [
+          "dp-tabulation",
+          "dp-state"
+        ]
+      },
+      {
+        "id": "dp-knapsack",
+        "statement": "Define a prefix-of-items and capacity state.",
+        "prerequisites": [
+          "dp-min-coins"
+        ]
+      },
+      {
+        "id": "dp-loop-direction",
+        "statement": "Explain the hidden row represented by a one-dimensional array.",
+        "prerequisites": [
+          "dp-knapsack",
+          "dp-rolling"
+        ]
+      },
+      {
+        "id": "dp-word-boundaries",
+        "statement": "Define an exclusive-prefix state.",
+        "prerequisites": [
+          "dp-tabulation"
+        ]
+      },
+      {
+        "id": "dp-lcs",
+        "statement": "Distinguish subsequence from contiguous substring.",
+        "prerequisites": [
+          "dp-word-boundaries"
+        ]
+      },
+      {
+        "id": "dp-edits",
+        "statement": "Interpret all three edit dependencies.",
+        "prerequisites": [
+          "dp-lcs"
+        ]
+      },
+      {
+        "id": "dp-reconstruct",
+        "statement": "Recover one optimal LCS from a full length table.",
+        "prerequisites": [
+          "dp-lcs",
+          "dp-rolling"
+        ]
+      },
+      {
+        "id": "dp-complexity",
+        "statement": "Derive work from state count and candidates per state.",
+        "prerequisites": [
+          "dp-knapsack",
+          "dp-loop-direction"
+        ]
+      },
+      {
+        "id": "dp-capstone",
+        "statement": "Select state information from a changed objective.",
+        "prerequisites": [
+          "dp-min-coins",
+          "dp-word-boundaries",
+          "dp-edits",
+          "dp-reconstruct",
+          "dp-complexity"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "mit-dp-foundations",
+        "location": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/b6d4083131dd16e7d97f56d04b6e858f_MIT6_006F11_lec19.pdf — Lecture 19, pages 2–3: Fibonacci, repeated subproblems, memoization, dependency order and cost",
+        "text": "Lecture 19 pp2–3: memoization computes each distinct subproblem once; tabulation follows a topological dependency order; Fibonacci can retain two preceding values. The lesson conventions explicitly define F(0)=0 and F(1)=1 rather than silently adopting a different indexed base. Counting stairs has a different empty-state meaning. Constructed traces and changed-case challenges are independently calculated."
+      },
+      {
+        "id": "mit-dp-prefixes",
+        "location": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/3484e876d81aba07911a1109f5b5e81e_MIT6_006F11_lec21.pdf — Lecture 21, pages 1 and 3–6: prefix state, edits, capacity and pseudo-polynomial time",
+        "text": "Lecture 21 pp1,3–6: prefixes or suffixes can define smaller sequence states; two string positions create a product state space; capacity must be part of the knapsack state. Numeric capacities yield pseudo-polynomial costs. Unit-cost edit distance minimizes insertion/deletion/substitution cost; the printed maximum typo is not propagated. Boolean feasibility, counts and extrema have different neutral and unreachable values."
+      },
+      {
+        "id": "mit-knapsack",
+        "location": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/95e744ee64464cb6bc8f8264faeea080_MIT6_006F11_rec21.pdf — Recitation 21: state includes remaining capacity, include/exclude decisions and time analysis",
+        "text": "Recitation21 pp1–3: include/exclude choices use a state with the remaining item range and capacity. Taking an item moves to the next item range, so 0/1 availability must be preserved. O(nW) states/constant transition cost is pseudo-polynomial in numeric capacity. Original lesson traces derive a prefix-row version and independently compare descending compressed 0/1 updates with ascending unlimited reuse."
+      },
+      {
+        "id": "mit-dp-2020",
+        "location": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec16/ — Lecture 16, pages 1–3 and 8: LCS, dependency order, and constraining or expanding a state",
+        "text": "Lecture16 pp1–3,8: common subsequence preserves order but allows skipped characters; states pair sequence positions, match extends a diagonal, mismatch chooses a skip. A state must retain the information required by its transition; constraining or expanding it can make smaller subproblems sufficient. The original path uses prefix lengths for LCS with independently calculated borders. Its exact minimum-coin cases are original derivations; this lecture's alternating coin game is not cited as coin change."
+      },
+      {
+        "id": "mit-dp-reconstruction",
+        "location": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/9f38f5c9ff4172f8b58be390c89b61d2_MIT6_006F11_lec20.pdf — Lecture 20, pages 1 and 4–5: state costs and parent pointers",
+        "text": "Lecture20 pp1,4–5: cost is the number of subproblems multiplied by work per state; computing a scalar optimum differs from recovering decisions. Parent choices can recover a solution. The original LCS lesson retains its full prefix table and states a deterministic tie policy; rolling rows alone do not store the information required by that direct backtracking procedure."
+      },
+      {
+        "id": "mit-dp-costs",
+        "location": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/7232b0ff982f501556118a8552654762_MIT6_006S20_r19.pdf — Recitation 19, page 1: pseudo-polynomial versus bit-length complexity",
+        "text": "2020 Recitation19 p1: a capacity W may take logarithmically many bits to encode, while a DP indexed by all capacities depends on numeric W. O(nW) therefore need not be polynomial in binary input length. The path counts its actual allocated states and transitions separately, without claiming measured runtime or ignoring reconstruction/output costs."
+      }
+    ],
+    "provenance": {
+      "accessedAt": "2026-10-05",
+      "catalogHash": "2ea0ae46fcd0544be063e286e40d8a0595d859e232ff21e91816242e57296b90",
+      "cases": "All teaching and challenge inputs are original instructional cases, not measurement or private grading data."
+    }
+  },
+  "library": {
+    "version": 2,
+    "orchestrator": "knowledge-course-authoring",
+    "reviewer": "micro-content-review",
+    "generators": [
+      {
+        "skill": "micro-question-explainer",
+        "format": "Question → explanation → answer"
+      },
+      {
+        "skill": "micro-worked-example",
+        "format": "Worked example"
+      },
+      {
+        "skill": "micro-visual-concept",
+        "format": "Concept + image or diagram"
+      },
+      {
+        "skill": "micro-comparison",
+        "format": "Comparison slides"
+      },
+      {
+        "skill": "micro-interactive-story",
+        "format": "Directed interactive story"
+      },
+      {
+        "skill": "micro-challenge",
+        "format": "Games, quizzes and puzzles"
+      }
+    ],
+    "preparation": [
+      "micro-content-design"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "dp-state--micro-question-explainer",
+      "objectiveId": "dp-state",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-state--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-state--micro-worked-example",
+      "objectiveId": "dp-state",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-state--micro-worked-example.json"
+    },
+    {
+      "id": "dp-state--micro-visual-concept",
+      "objectiveId": "dp-state",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-state--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-state--micro-comparison",
+      "objectiveId": "dp-state",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-state--micro-comparison.json"
+    },
+    {
+      "id": "dp-state--micro-interactive-story",
+      "objectiveId": "dp-state",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-state--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-state--micro-challenge",
+      "objectiveId": "dp-state",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-state--micro-challenge.json"
+    },
+    {
+      "id": "dp-overlap--micro-question-explainer",
+      "objectiveId": "dp-overlap",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-overlap--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-overlap--micro-worked-example",
+      "objectiveId": "dp-overlap",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-overlap--micro-worked-example.json"
+    },
+    {
+      "id": "dp-overlap--micro-visual-concept",
+      "objectiveId": "dp-overlap",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-overlap--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-overlap--micro-comparison",
+      "objectiveId": "dp-overlap",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-overlap--micro-comparison.json"
+    },
+    {
+      "id": "dp-overlap--micro-interactive-story",
+      "objectiveId": "dp-overlap",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-overlap--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-overlap--micro-challenge",
+      "objectiveId": "dp-overlap",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-overlap--micro-challenge.json"
+    },
+    {
+      "id": "dp-memoization--micro-question-explainer",
+      "objectiveId": "dp-memoization",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-memoization--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-memoization--micro-worked-example",
+      "objectiveId": "dp-memoization",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-memoization--micro-worked-example.json"
+    },
+    {
+      "id": "dp-memoization--micro-visual-concept",
+      "objectiveId": "dp-memoization",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-memoization--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-memoization--micro-comparison",
+      "objectiveId": "dp-memoization",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-memoization--micro-comparison.json"
+    },
+    {
+      "id": "dp-memoization--micro-interactive-story",
+      "objectiveId": "dp-memoization",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-memoization--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-memoization--micro-challenge",
+      "objectiveId": "dp-memoization",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-memoization--micro-challenge.json"
+    },
+    {
+      "id": "dp-tabulation--micro-question-explainer",
+      "objectiveId": "dp-tabulation",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-tabulation--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-tabulation--micro-worked-example",
+      "objectiveId": "dp-tabulation",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-tabulation--micro-worked-example.json"
+    },
+    {
+      "id": "dp-tabulation--micro-visual-concept",
+      "objectiveId": "dp-tabulation",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-tabulation--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-tabulation--micro-comparison",
+      "objectiveId": "dp-tabulation",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-tabulation--micro-comparison.json"
+    },
+    {
+      "id": "dp-tabulation--micro-interactive-story",
+      "objectiveId": "dp-tabulation",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-tabulation--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-tabulation--micro-challenge",
+      "objectiveId": "dp-tabulation",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-tabulation--micro-challenge.json"
+    },
+    {
+      "id": "dp-rolling--micro-question-explainer",
+      "objectiveId": "dp-rolling",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-rolling--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-rolling--micro-worked-example",
+      "objectiveId": "dp-rolling",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-rolling--micro-worked-example.json"
+    },
+    {
+      "id": "dp-rolling--micro-visual-concept",
+      "objectiveId": "dp-rolling",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-rolling--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-rolling--micro-comparison",
+      "objectiveId": "dp-rolling",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-rolling--micro-comparison.json"
+    },
+    {
+      "id": "dp-rolling--micro-interactive-story",
+      "objectiveId": "dp-rolling",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-rolling--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-rolling--micro-challenge",
+      "objectiveId": "dp-rolling",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-rolling--micro-challenge.json"
+    },
+    {
+      "id": "dp-ending-here--micro-question-explainer",
+      "objectiveId": "dp-ending-here",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-ending-here--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-ending-here--micro-worked-example",
+      "objectiveId": "dp-ending-here",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-ending-here--micro-worked-example.json"
+    },
+    {
+      "id": "dp-ending-here--micro-visual-concept",
+      "objectiveId": "dp-ending-here",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-ending-here--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-ending-here--micro-comparison",
+      "objectiveId": "dp-ending-here",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-ending-here--micro-comparison.json"
+    },
+    {
+      "id": "dp-ending-here--micro-interactive-story",
+      "objectiveId": "dp-ending-here",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-ending-here--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-ending-here--micro-challenge",
+      "objectiveId": "dp-ending-here",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-ending-here--micro-challenge.json"
+    },
+    {
+      "id": "dp-min-coins--micro-question-explainer",
+      "objectiveId": "dp-min-coins",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-min-coins--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-min-coins--micro-worked-example",
+      "objectiveId": "dp-min-coins",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-min-coins--micro-worked-example.json"
+    },
+    {
+      "id": "dp-min-coins--micro-visual-concept",
+      "objectiveId": "dp-min-coins",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-min-coins--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-min-coins--micro-comparison",
+      "objectiveId": "dp-min-coins",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-min-coins--micro-comparison.json"
+    },
+    {
+      "id": "dp-min-coins--micro-interactive-story",
+      "objectiveId": "dp-min-coins",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-min-coins--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-min-coins--micro-challenge",
+      "objectiveId": "dp-min-coins",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-min-coins--micro-challenge.json"
+    },
+    {
+      "id": "dp-grid--micro-question-explainer",
+      "objectiveId": "dp-grid",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-grid--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-grid--micro-worked-example",
+      "objectiveId": "dp-grid",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-grid--micro-worked-example.json"
+    },
+    {
+      "id": "dp-grid--micro-visual-concept",
+      "objectiveId": "dp-grid",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-grid--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-grid--micro-comparison",
+      "objectiveId": "dp-grid",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-grid--micro-comparison.json"
+    },
+    {
+      "id": "dp-grid--micro-interactive-story",
+      "objectiveId": "dp-grid",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-grid--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-grid--micro-challenge",
+      "objectiveId": "dp-grid",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-grid--micro-challenge.json"
+    },
+    {
+      "id": "dp-knapsack--micro-question-explainer",
+      "objectiveId": "dp-knapsack",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-knapsack--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-knapsack--micro-worked-example",
+      "objectiveId": "dp-knapsack",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-knapsack--micro-worked-example.json"
+    },
+    {
+      "id": "dp-knapsack--micro-visual-concept",
+      "objectiveId": "dp-knapsack",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-knapsack--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-knapsack--micro-comparison",
+      "objectiveId": "dp-knapsack",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-knapsack--micro-comparison.json"
+    },
+    {
+      "id": "dp-knapsack--micro-interactive-story",
+      "objectiveId": "dp-knapsack",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-knapsack--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-knapsack--micro-challenge",
+      "objectiveId": "dp-knapsack",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-knapsack--micro-challenge.json"
+    },
+    {
+      "id": "dp-loop-direction--micro-question-explainer",
+      "objectiveId": "dp-loop-direction",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-loop-direction--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-loop-direction--micro-worked-example",
+      "objectiveId": "dp-loop-direction",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-loop-direction--micro-worked-example.json"
+    },
+    {
+      "id": "dp-loop-direction--micro-visual-concept",
+      "objectiveId": "dp-loop-direction",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-loop-direction--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-loop-direction--micro-comparison",
+      "objectiveId": "dp-loop-direction",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-loop-direction--micro-comparison.json"
+    },
+    {
+      "id": "dp-loop-direction--micro-interactive-story",
+      "objectiveId": "dp-loop-direction",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-loop-direction--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-loop-direction--micro-challenge",
+      "objectiveId": "dp-loop-direction",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-loop-direction--micro-challenge.json"
+    },
+    {
+      "id": "dp-word-boundaries--micro-question-explainer",
+      "objectiveId": "dp-word-boundaries",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-word-boundaries--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-word-boundaries--micro-worked-example",
+      "objectiveId": "dp-word-boundaries",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-word-boundaries--micro-worked-example.json"
+    },
+    {
+      "id": "dp-word-boundaries--micro-visual-concept",
+      "objectiveId": "dp-word-boundaries",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-word-boundaries--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-word-boundaries--micro-comparison",
+      "objectiveId": "dp-word-boundaries",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-word-boundaries--micro-comparison.json"
+    },
+    {
+      "id": "dp-word-boundaries--micro-interactive-story",
+      "objectiveId": "dp-word-boundaries",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-word-boundaries--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-word-boundaries--micro-challenge",
+      "objectiveId": "dp-word-boundaries",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-word-boundaries--micro-challenge.json"
+    },
+    {
+      "id": "dp-lcs--micro-question-explainer",
+      "objectiveId": "dp-lcs",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-lcs--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-lcs--micro-worked-example",
+      "objectiveId": "dp-lcs",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-lcs--micro-worked-example.json"
+    },
+    {
+      "id": "dp-lcs--micro-visual-concept",
+      "objectiveId": "dp-lcs",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-lcs--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-lcs--micro-comparison",
+      "objectiveId": "dp-lcs",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-lcs--micro-comparison.json"
+    },
+    {
+      "id": "dp-lcs--micro-interactive-story",
+      "objectiveId": "dp-lcs",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-lcs--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-lcs--micro-challenge",
+      "objectiveId": "dp-lcs",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-lcs--micro-challenge.json"
+    },
+    {
+      "id": "dp-edits--micro-question-explainer",
+      "objectiveId": "dp-edits",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-edits--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-edits--micro-worked-example",
+      "objectiveId": "dp-edits",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-edits--micro-worked-example.json"
+    },
+    {
+      "id": "dp-edits--micro-visual-concept",
+      "objectiveId": "dp-edits",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-edits--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-edits--micro-comparison",
+      "objectiveId": "dp-edits",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-edits--micro-comparison.json"
+    },
+    {
+      "id": "dp-edits--micro-interactive-story",
+      "objectiveId": "dp-edits",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-edits--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-edits--micro-challenge",
+      "objectiveId": "dp-edits",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-edits--micro-challenge.json"
+    },
+    {
+      "id": "dp-reconstruct--micro-question-explainer",
+      "objectiveId": "dp-reconstruct",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-reconstruct--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-reconstruct--micro-worked-example",
+      "objectiveId": "dp-reconstruct",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-reconstruct--micro-worked-example.json"
+    },
+    {
+      "id": "dp-reconstruct--micro-visual-concept",
+      "objectiveId": "dp-reconstruct",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-reconstruct--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-reconstruct--micro-comparison",
+      "objectiveId": "dp-reconstruct",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-reconstruct--micro-comparison.json"
+    },
+    {
+      "id": "dp-reconstruct--micro-interactive-story",
+      "objectiveId": "dp-reconstruct",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-reconstruct--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-reconstruct--micro-challenge",
+      "objectiveId": "dp-reconstruct",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-reconstruct--micro-challenge.json"
+    },
+    {
+      "id": "dp-complexity--micro-question-explainer",
+      "objectiveId": "dp-complexity",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-complexity--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-complexity--micro-worked-example",
+      "objectiveId": "dp-complexity",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-complexity--micro-worked-example.json"
+    },
+    {
+      "id": "dp-complexity--micro-visual-concept",
+      "objectiveId": "dp-complexity",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-complexity--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-complexity--micro-comparison",
+      "objectiveId": "dp-complexity",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-complexity--micro-comparison.json"
+    },
+    {
+      "id": "dp-complexity--micro-interactive-story",
+      "objectiveId": "dp-complexity",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-complexity--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-complexity--micro-challenge",
+      "objectiveId": "dp-complexity",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-complexity--micro-challenge.json"
+    },
+    {
+      "id": "dp-capstone--micro-question-explainer",
+      "objectiveId": "dp-capstone",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dp-capstone--micro-question-explainer.json"
+    },
+    {
+      "id": "dp-capstone--micro-worked-example",
+      "objectiveId": "dp-capstone",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dp-capstone--micro-worked-example.json"
+    },
+    {
+      "id": "dp-capstone--micro-visual-concept",
+      "objectiveId": "dp-capstone",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dp-capstone--micro-visual-concept.json"
+    },
+    {
+      "id": "dp-capstone--micro-comparison",
+      "objectiveId": "dp-capstone",
+      "skill": "micro-comparison",
+      "draft": "drafts/dp-capstone--micro-comparison.json"
+    },
+    {
+      "id": "dp-capstone--micro-interactive-story",
+      "objectiveId": "dp-capstone",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dp-capstone--micro-interactive-story.json"
+    },
+    {
+      "id": "dp-capstone--micro-challenge",
+      "objectiveId": "dp-capstone",
+      "skill": "micro-challenge",
+      "draft": "drafts/dp-capstone--micro-challenge.json"
+    }
+  ]
+}

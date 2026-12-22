@@ -1,0 +1,19 @@
+{
+  "id": "technique-lru-recency--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash",
+    "princeton-basics",
+    "ecma-map"
+  ],
+  "objective": "Separate lookup order from recency order.",
+  "status": "draft",
+  "content": {
+    "title": "How do you find a key quickly and move it to most recent?",
+    "question": "What does recentCache return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [2,[[\"put\",4,40],[\"put\",7,70],[\"get\",4],[\"put\",9,90],[\"get\",7],[\"get\",4]]]. A hash table locates a node by key; a doubly linked list locates its previous and next neighbors, allowing removal without scanning. Sentinel head and tail nodes simplify boundary updates. Insert immediately after head as most recent; tail.prev is least recent. A hit detaches and reinserts the same node, while a miss changes no recency. The public JavaScript reference uses Map insertion order with delete+set as a concise shortcut. ECMAScript promises average sublinear Map access, not a universal O(1) bound; expected O(1) uses the conventional hash-table model. The explicit list below makes the recency operations themselves O(1). Every resident key maps to exactly one linked node; the list and hash table contain the same residents. From head to tail, nodes are ordered most recently touched to least recently touched.",
+    "answer": "Result: [null,null,40,null,-1,40]. Every resident key maps to exactly one linked node; the list and hash table contain the same residents. From head to tail, nodes are ordered most recently touched to least recently touched."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fenwick--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "objective": "Follow prefix-query blocks and point-update blocks in one-based indexing, using an assignment delta correctly.",
+  "sourceIds": [
+    "fenwick-original"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Fenwick trees: add clever receipt bundles",
+    "question": "How does fenwick trees: add clever receipt bundles turn a familiar idea into a useful algorithm?",
+    "explanation": "Imagine numbered receipts and a few pre-added bundles. Some bundles hold one receipt, some two, some four. To total the first six receipts, take the bundle ending at six, then the earlier bundle it leaves behind. To change one receipt, adjust every stored bundle that includes it instead of rebuilding every total.\nInternal positions start at 1. Entry tree[i] stores the lowbit(i) positions ending at i, where lowbit(i)=i&−i. A prefix query subtracts lowbit to visit disjoint blocks; an update adds lowbit to visit containing blocks. Assignment adds the change new−old, not the entire new value.",
+    "answer": "Queries move left by subtracting a block length; updates move toward larger containing blocks by adding it. A set operation adds only the difference. Stored bundles overlap globally, so adding arbitrary entries can double-count receipts. Only the specified query path produces the required disjoint prefix. These sum boards use subtraction for ranges; the same trick does not recover arbitrary minima from prefix minima."
+  }
+}

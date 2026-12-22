@@ -1,0 +1,12 @@
+{
+  "id": "technique-dp-state-design--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Give a precise meaning to each table entry.",
+  "status": "skipped",
+  "reason": "The objective applies what must a subproblem remember? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A table index without a stated meaning makes base cases and transitions guesses.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "technique-prefix-suffix--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Define an exclusive prefix and suffix product.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: How can every position exclude itself without division?",
+    "question": "What should exclusive products return for [0,7,0], without division?",
+    "explanation": "Each position’s two remaining values include a zero. Two directional aggregates preserve that fact without a zero-division case.",
+    "answer": "[0,0,0].. Each position’s two remaining values include a zero. Two directional aggregates preserve that fact without a zero-division case."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "What should exclusive products return for [0,7,0], without division?",
+      "options": [
+        "[0,0,0].",
+        "[7,0,7].",
+        "It cannot be computed without dividing."
+      ],
+      "answer": 0,
+      "explanation": "Each position’s two remaining values include a zero. Two directional aggregates preserve that fact without a zero-division case."
+    }
+  ],
+  "feedback": {
+    "a": "Each position’s two remaining values include a zero. Two directional aggregates preserve that fact without a zero-division case.",
+    "b": "Excluding either zero still leaves the other zero, so those products are 0 rather than 7.",
+    "c": "Exclusive prefix and suffix products only multiply; zeros need no special algorithm."
+  }
+}

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Brainbuilder",
     "slug": "brainbuilder",
-    "version": "0.1.0",
+    "version": "1.0",
     "description": "A warm, tactile learning instrument for focused practice in short sessions.",
     "orientation": "portrait",
     "scheme": "brainbuilder",
@@ -12,7 +12,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.brainbuilder.app",
-      "buildNumber": "1",
+      "buildNumber": "3",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
