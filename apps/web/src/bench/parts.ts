@@ -14,11 +14,13 @@ export type Part = {
   operate: () => Promise<string>;
   /** 0 is assembled, 1 is fully taken apart. */
   open: (amount: number) => void;
+  /** Loops only: how many laps the belt has turned. */
+  spin?: (laps: number) => void;
 };
 type Build = (tools: Toolbox, stage: Stage) => Part;
 
 /** Pieces remember where they belong, so any part can be opened and closed again. */
-function assembly() {
+export function assembly() {
   const group = new Group();
   const pieces: { node: Group; home: Vector3; away: Vector3 }[] = [];
   return {
@@ -35,8 +37,8 @@ function assembly() {
     },
   };
 }
-const v = (x: number, y: number, z = 0) => new Vector3(x, y, z);
-const curve = (points: Vector3[], closed = false) => new CatmullRomCurve3(points, closed, "centripetal");
+export const v = (x: number, y: number, z = 0) => new Vector3(x, y, z);
+export const curve = (points: Vector3[], closed = false) => new CatmullRomCurve3(points, closed, "centripetal");
 
 const scale: Build = (t, stage) => {
   const a = assembly();
@@ -300,6 +302,11 @@ const loop: Build = (t, stage) => {
   let lap = 0;
   return {
     id: "loop", group: a.group, middle: 2.4, size: 5.8, open: a.open,
+    spin(laps) {
+      travelled = 0.86 + laps;
+      for (const roller of rollers) roller.rotation.z = -travelled * 14;
+      place();
+    },
     async operate() {
       if (lap === 4) lap = 0;
       const from = travelled;

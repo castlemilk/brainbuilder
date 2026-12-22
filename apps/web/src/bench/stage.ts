@@ -41,6 +41,8 @@ export class Stage {
   onGrab: (hits: Intersection[]) => boolean = () => false;
   onDrag: (dx: number, dy: number) => void = () => {};
   onRelease: () => void = () => {};
+  /** Finish every tween at once. Pressing a key while something runs skips to the end of it. */
+  hurry = false;
 
   private readonly tweens = new Set<Tween>();
   private readonly ray = new Raycaster();
@@ -136,6 +138,10 @@ export class Stage {
     this.camera.updateProjectionMatrix();
   }
 
+  setRatio(ratio: number) {
+    this.options.ratio = ratio;
+    this.resize();
+  }
   /** Tell the camera which parts of the canvas are covered by panels. */
   setInsets(insets: Partial<Insets>) {
     this.insets = { left: 0, right: 0, top: 0, bottom: 0, ...insets };
@@ -169,7 +175,7 @@ export class Stage {
 
   frame(seconds: number) {
     for (const tween of [...this.tweens]) {
-      tween.time += seconds;
+      tween.time += this.hurry ? seconds * 12 : seconds;
       const t = clamp(tween.time / tween.seconds);
       tween.apply(tween.ease(t));
       if (t >= 1) {

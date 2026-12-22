@@ -23,18 +23,18 @@ export type Question<S> = {
   right: string;
   wrong: string;
 };
-type BeatBase<S, A> = { id: string; title: string; text: string; setup?: (state: S) => S };
+type BeatBase<S> = { id: string; title: string; text: string; setup?: (state: S) => S };
 export type Beat<S, A> =
   /** See it run. */
-  | (BeatBase<S, A> & { kind: "watch"; label: string; run: readonly A[]; after: string })
+  | (BeatBase<S> & { kind: "watch"; label: string; run: readonly A[]; after: string })
   /** Reach a goal with the controls. `controls` limits which ones are out. */
-  | (BeatBase<S, A> & { kind: "play"; goal: (state: S) => boolean; done: string; hint: string; controls?: readonly string[] })
+  | (BeatBase<S> & { kind: "play"; goal: (state: S) => boolean; done: string; hint: string; controls?: readonly string[] })
   /** Commit to an answer, then watch the machine give it. */
-  | (BeatBase<S, A> & { kind: "predict"; question: Question<S>; run: readonly A[] })
+  | (BeatBase<S> & { kind: "predict"; question: Question<S>; run: readonly A[] })
   /** Take it apart, one level at a time. */
-  | (BeatBase<S, A> & { kind: "open"; levels: readonly { title: string; body: string }[] })
+  | (BeatBase<S> & { kind: "open"; levels: readonly { title: string; body: string }[] })
   /** The same idea somewhere else. */
-  | (BeatBase<S, A> & { kind: "elsewhere"; question: Question<S> });
+  | (BeatBase<S> & { kind: "elsewhere"; question: Question<S> });
 
 export type Machine<S = unknown, A = unknown> = {
   id: MachineId;

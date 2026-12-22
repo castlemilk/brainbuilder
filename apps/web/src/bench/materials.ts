@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group, Mesh, MeshPhysicalMaterial, Shape, SphereGeometry,
+  BoxGeometry, CanvasTexture, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, PlaneGeometry, Shape, SphereGeometry, SRGBColorSpace,
   type BufferGeometry, type Material, type Object3D,
 } from "three";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
@@ -53,6 +53,48 @@ export class Toolbox {
   }
   rod(radius: number, length: number, top = radius) {
     return new CylinderGeometry(top, radius, length, 32);
+  }
+  private readonly prints = new Map<string, { map: CanvasTexture; ratio: number }>();
+  /** Words printed flat on a plate. `size` is the height of the letters. */
+  print(text: string, size: number, parent?: Object3D, position: Triple = [0, 0, 0], colour: "ink" | "white" = "ink") {
+    const mesh = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ transparent: true, toneMapped: false, depthWrite: false }));
+    mesh.position.set(...position);
+    mesh.renderOrder = 2;
+    mesh.userData.size = size;
+    mesh.userData.colour = colour;
+    parent?.add(mesh);
+    this.reprint(mesh, text);
+    return mesh;
+  }
+  reprint(mesh: Mesh, text: string) {
+    const { size, colour } = mesh.userData as { size: number; colour: "ink" | "white" };
+    const key = `${colour}:${text}`;
+    let made = this.prints.get(key);
+    if (!made) {
+      const canvas = document.createElement("canvas");
+      const pen = canvas.getContext("2d")!;
+      const font = `700 72px Unbounded, "Arial Rounded MT Bold", sans-serif`;
+      pen.font = font;
+      canvas.width = Math.ceil(pen.measureText(text || " ").width + 24);
+      canvas.height = 108;
+      pen.font = font;
+      pen.textAlign = "center";
+      pen.textBaseline = "middle";
+      pen.fillStyle = colour === "ink" ? foundation.bench.ink : "#ffffff";
+      pen.fillText(text, canvas.width / 2, 58);
+      const map = new CanvasTexture(canvas);
+      map.colorSpace = SRGBColorSpace;
+      map.anisotropy = 4;
+      made = { map, ratio: canvas.width / canvas.height };
+      this.prints.set(key, made);
+    }
+    (mesh.material as MeshBasicMaterial).map = made.map;
+    (mesh.material as MeshBasicMaterial).needsUpdate = true;
+    mesh.scale.set(size * 1.5 * made.ratio, size * 1.5, 1);
+  }
+  dispose() {
+    for (const { map } of this.prints.values()) map.dispose();
+    this.prints.clear();
   }
   block(size: number) {
     return new BoxGeometry(size, size, size);
