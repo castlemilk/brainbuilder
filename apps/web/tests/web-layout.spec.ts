@@ -37,6 +37,9 @@ const paths = [
   "/settings/preferences",
   "/settings/reminders",
   "/notifications",
+  "/explore",
+  "/shelf",
+  "/shelf/peach-sorter",
   "/help",
   "/help/support",
 ];

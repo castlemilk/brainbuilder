@@ -255,7 +255,7 @@ function AppContent() {
   if (route.name === "scrolling") {
     return (
       <Suspense fallback={<main role="status">Opening scrolling lessons…</main>}>
-        <ScrollingLearningPage onExit={() => navigate("/")} onOpenCourse={() => navigate(`/courses/${course.id}`)} />
+        <ScrollingLearningPage onExit={() => navigate("/explore")} onOpenCourse={() => navigate(`/courses/${course.id}`)} />
       </Suspense>
     );
   }

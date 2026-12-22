@@ -11,9 +11,8 @@ async function openCatalog(page: Page) {
 test("learner can navigate the SPA, drill into topics, study, and practice", async ({ page }, testInfo) => {
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { name: "Cut the search in half", level: 1 })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Start this session" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Explore the practice labs" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "There’s an empty head on the bench", level: 1 })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open the first box" })).toBeVisible();
 
   if (testInfo.project.name.includes("desktop")) {
     await expect(page.getByText("Synced to API")).toBeVisible();
