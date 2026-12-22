@@ -1,5 +1,5 @@
 import type { AnyMachine, Control } from "@brainbuilder/learning-model";
-import type { AnyBeat } from "./lesson";
+import type { AnyBeat } from "@brainbuilder/learning-model";
 
 /** Used by the tests: finds a way through a step using only the controls a person has. */
 export type Move = { control: Control<unknown>; option?: string; value?: number; action: unknown };

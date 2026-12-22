@@ -1,4 +1,4 @@
-import type { AnyMachine, Beat } from "@brainbuilder/learning-model";
+import type { AnyMachine, Beat } from "./types";
 
 export type AnyBeat = Beat<unknown, unknown>;
 /** The machine as it stands when a beat begins, so a lesson can be picked up in the middle. */

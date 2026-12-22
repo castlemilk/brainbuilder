@@ -1,7 +1,7 @@
 import { Group, Vector3, type Object3D } from "three";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { machines } from "@brainbuilder/learning-model";
-import type { AnyBeat } from "../../workshop/lesson";
+import type { AnyBeat } from "@brainbuilder/learning-model";
 import { solve } from "../../workshop/solve.testing";
 import type { Stage } from "../stage";
 import { Toolbox } from "../materials";

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { machines, optionOrder } from "@brainbuilder/learning-model";
 import { BuildPage } from "./BuildPage";
-import { stateAt, type AnyBeat } from "./lesson";
+import { stateAt, type AnyBeat } from "@brainbuilder/learning-model";
 import { solve } from "./solve.testing";
 import { getWorkshop } from "./store";
 import { getProgress } from "../adaptive/store";

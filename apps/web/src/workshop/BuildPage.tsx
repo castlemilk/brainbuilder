@@ -10,7 +10,7 @@ import { MissingPage } from "../components/RouteContent";
 import type { Navigate } from "../lib/navigation";
 import { MachineStage } from "./MachineStage";
 import { Ask, Controls, Readouts } from "./Panel";
-import { allowed, stateAt, type AnyBeat } from "./lesson";
+import { allowed, stateAt, type AnyBeat } from "@brainbuilder/learning-model";
 import { changeWorkshop, countToday, getWorkshop, useWorkshop } from "./store";
 import "./workshop.css";
 

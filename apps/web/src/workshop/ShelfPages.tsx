@@ -11,7 +11,7 @@ import type { Navigate } from "../lib/navigation";
 import { useRecordTime } from "../records/RecordPage";
 import { MachineStage } from "./MachineStage";
 import { Ask, Controls, Readouts } from "./Panel";
-import { allowed, type AnyBeat } from "./lesson";
+import { allowed, type AnyBeat } from "@brainbuilder/learning-model";
 import { changeWorkshop, countToday, useWorkshop } from "./store";
 import "./workshop.css";
 
