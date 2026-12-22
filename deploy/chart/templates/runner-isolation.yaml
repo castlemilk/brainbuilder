@@ -1,0 +1,120 @@
+{{- if .Values.isolation.create }}
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ .Values.executionNamespace }}
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: execution-worker
+  namespace: {{ .Values.executionNamespace }}
+automountServiceAccountToken: false
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all-execution
+  namespace: {{ .Values.executionNamespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app: brainbuilder-execution
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress: []
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: execution-budget
+  namespace: {{ .Values.executionNamespace }}
+spec:
+  hard:
+    pods: "8"
+    requests.cpu: "1"
+    requests.memory: 512Mi
+    limits.cpu: "4"
+    limits.memory: 1536Mi
+    count/jobs.batch: "16"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: execution-limits
+  namespace: {{ .Values.executionNamespace }}
+spec:
+  limits:
+    - type: Container
+      max:
+        cpu: "500m"
+        memory: 192Mi
+      default:
+        cpu: "500m"
+        memory: 192Mi
+      defaultRequest:
+        cpu: "100m"
+        memory: 64Mi
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: brainbuilder-runner
+  namespace: {{ .Values.executionNamespace }}
+rules:
+  - apiGroups: [batch]
+    resources: [jobs]
+    verbs: [create, get, delete]
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list]
+  - apiGroups: [""]
+    resources: [pods/log]
+    verbs: [get]
+  - apiGroups: [networking.k8s.io]
+    resources: [networkpolicies]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: brainbuilder-runner
+  namespace: {{ .Values.executionNamespace }}
+subjects:
+  - kind: ServiceAccount
+    name: brainbuilder-api
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: brainbuilder-runner
+{{- if .Values.runtimeClass }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: brainbuilder-runtime-probe
+rules:
+  - apiGroups: [node.k8s.io]
+    resources: [runtimeclasses]
+    resourceNames: [{{ .Values.runtimeClass | quote }}]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: brainbuilder-runtime-probe
+subjects:
+  - kind: ServiceAccount
+    name: brainbuilder-api
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: brainbuilder-runtime-probe
+{{- end }}
+{{- end }}

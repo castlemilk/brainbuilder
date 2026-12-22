@@ -1,0 +1,12 @@
+{
+  "id": "technique-graph-frontiers--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-graph"
+  ],
+  "objective": "Build directed adjacency lists without inventing reverse edges.",
+  "status": "skipped",
+  "reason": "The objective applies which frontier finds the fewest hops? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A stack traversal is not an unweighted shortest-path algorithm.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

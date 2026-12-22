@@ -1,0 +1,60 @@
+{
+  "id": "notice-and-seek-support--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "cdc-monitoring-screening",
+    "cdc-milestone-limits",
+    "rcn-development-domains"
+  ],
+  "objective": "Distinguish everyday developmental observations from formal screening and choose a timely professional conversation when concerned or when a child loses a skill.",
+  "content": {
+    "title": "What does this concern call for?",
+    "question": "In a fictional case, Tali’s child has lost a familiar skill and Tali has only a few notes. What next step fits?",
+    "explanation": "Fictional setup: Tali notices that their child no longer uses a familiar gesture they previously used. Tali is concerned and has a few everyday notes, but no completed checklist. Choose a next step, then distinguish the roles of observation, screening and a support conversation. The final activity is guided reconstruction of a specified fictional message, not a universal order for seeking care. These activities assess adult understanding, not a child’s development.",
+    "answer": "Tali can contact a GP or child-health professional now about the lost skill and ask about screening. Everyday observations describe the change; formal screening uses research-based tools with trained professionals to consider further evaluation. More notes or a completed checklist are not required first, and a checklist alone does not diagnose a child."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Fictional case: Tali’s child has lost a familiar skill. Tali is concerned but has no completed checklist. What next step fits?",
+      "options": [
+        "Wait until there are more observations before contacting a professional.",
+        "Use a milestone checklist to establish what condition caused the change.",
+        "Contact a GP or child-health professional now and ask about screening."
+      ],
+      "answer": 2,
+      "explanation": "Contact a professional now. A concern or loss of a previously acquired skill is a reason for a timely conversation. More observations and a completed checklist are not prerequisites. A milestone checklist cannot establish the cause or replace validated screening."
+    },
+    {
+      "kind": "match",
+      "prompt": "Match each description to its role. These are different kinds of information or action.",
+      "pairs": [
+        {
+          "term": "A caregiver notices a familiar gesture has stopped.",
+          "meaning": "Everyday observation: describing a change."
+        },
+        {
+          "term": "A trained professional uses a research-based tool to consider further evaluation.",
+          "meaning": "Formal developmental screening."
+        },
+        {
+          "term": "A caregiver contacts a GP about a concern and asks about screening.",
+          "meaning": "Seeking a professional conversation."
+        }
+      ],
+      "explanation": "Observation describes everyday changes. Formal screening uses a research-based tool with a trained professional to consider further evaluation. Contacting a professional begins a conversation about a concern; it does not require a completed checklist or more observations first."
+    },
+    {
+      "kind": "order",
+      "prompt": "Reconstruct this fictional call opening in the specified order: reason for calling → concrete change → request for help. This is message-writing practice, not a clinical protocol; no notes or checklist must be completed before calling.",
+      "items": [
+        "“I’m calling because I’m concerned about my child’s development.”",
+        "“My child used to wave goodbye and has stopped.”",
+        "“Can we discuss this change and whether screening is needed?”"
+      ],
+      "explanation": "The required order follows the stated message structure: concern, observed change, request. It gives the professional a concrete example and a clear request. Real conversations can begin in different ways; this sequence is not a requirement for seeking support, and there is no need to collect more observations before making contact."
+    }
+  ]
+}

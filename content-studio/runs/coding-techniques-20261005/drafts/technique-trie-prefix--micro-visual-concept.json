@@ -1,0 +1,12 @@
+{
+  "id": "technique-trie-prefix--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-trie"
+  ],
+  "objective": "Build a trie that deduplicates words without losing prefix words.",
+  "status": "skipped",
+  "reason": "The exact states for where does the shared prefix end and a complete word begin? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Each node represents exactly the character path from the root. Its terminal flag means that complete word exists. During collection, sorted child visits and terminal-first emission produce distinct matching words in lexicographic order.)."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "dp-overlap--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Recognize repeated subproblems in a recursion tree.",
+  "status": "draft",
+  "content": {
+    "title": "Why does recursion repeat the same work?",
+    "question": "Why does recursion repeat the same work?",
+    "explanation": "F(k) is the k-th Fibonacci value under F(0) = 0 and F(1) = 1. Calls with the same k ask the same question. Repeating F(4) does not create a new state. A recursion tree duplicates the request along different branches; the state graph has only one vertex for each k. Saving the answer at that vertex is the change that removes repeated computation. The result is F(6) = 8. There are only seven distinct keys, 0 through 6, but the uncached implementation makes 25 total calls.",
+    "answer": "Separate the number of calls from the number of distinct Fibonacci states. Every call F(k) returns the same value for a fixed k; without a cache, that fact does not prevent recomputing it."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-overlap.svg",
+    "alt": "Distinct Fibonacci answers; original target 6. Rows [\"F\"], columns [\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\"], values [[0,1,1,2,3,5,8]]. The result is F(6) = 8. There are only seven distinct keys, 0 through 6, but the uncached implementation makes 25 total calls.",
+    "caption": "The result is F(6) = 8. There are only seven distinct keys, 0 through 6, but the uncached implementation makes 25 total calls."
+  }
+}

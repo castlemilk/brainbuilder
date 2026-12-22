@@ -1,0 +1,1354 @@
+{
+  "version": 1,
+  "reviewer": "micro-content-review",
+  "runDigest": "e22d8f11bf89e79cb528ac14cec6b7c03948085270cd391a0af9420f90ff3a37",
+  "scope": {
+    "lessonIds": [
+      "technique-sequence-cursors",
+      "technique-modular-reversal",
+      "technique-prefix-suffix",
+      "technique-hash-membership",
+      "technique-frequency-signatures",
+      "technique-distinct-window",
+      "technique-stack-nesting",
+      "technique-monotonic-stack",
+      "technique-two-stack-queue",
+      "technique-augmented-stack",
+      "technique-linked-rewiring",
+      "technique-fast-slow",
+      "technique-floyd-entry",
+      "technique-tree-recursion",
+      "technique-tree-visit-order",
+      "technique-bst-search-insert",
+      "technique-bst-ancestor-bounds",
+      "technique-bst-rotations",
+      "technique-heap-top-k",
+      "technique-heap-streams",
+      "technique-trie-prefix"
+    ],
+    "decisions": 126,
+    "approvedDrafts": 63,
+    "acceptedSkips": 63,
+    "independentAuthor": "technique_foundations",
+    "reviewerAgent": "technique_audit",
+    "algorithmHalf": "Reviewed separately; excluded from this partial approval."
+  },
+  "decisions": [
+    {
+      "taskId": "technique-sequence-cursors--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing, loops-and-growth.",
+        "The smaller unused sorted head is globally next; adjacency and inward equality require different discard rules.",
+        "Actual conclusion begins: Use ordering and adjacency to move through sorted runs, compact duplicates, encode runs, or compare mirrored characters."
+      ]
+    },
+    {
+      "taskId": "technique-sequence-cursors--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing, loops-and-growth.",
+        "Merging [1,4,4] and [2,4,7] gives [1,2,4,4,4,7]. Compaction gives [1,2,4,7]; case-sensitive aaAab has a:2,A:1,a:1,b:1 runs; ASCII A,b:a normalizes to aba.",
+        "Both snapshot language patterns independently returned [1, 2, 4, 4, 4, 7] for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-sequence-cursors--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing, loops-and-growth.",
+        "The worked arrays and cursor positions expose all consumed/unconsumed boundaries as text.",
+        "Actual skip anchors its text equivalent to the invariant: For merging, out is a sorted prefix of the complete result, and each cursor identifies the first unconsumed input item. For run compaction, out contains one representative of every finished run. For an inward comparison, all already passed outer pairs match."
+      ]
+    },
+    {
+      "taskId": "technique-sequence-cursors--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing, loops-and-growth.",
+        "The explanation distinguishes sorted-head merging, adjacent-run compaction, case-sensitive encoding, and normalized inward comparison under explicit input contracts.",
+        "Actual skip identifies the existing trap: Sorted-head merging requires sorted inputs; it cannot repair arbitrary input order."
+      ]
+    },
+    {
+      "taskId": "technique-sequence-cursors--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing, loops-and-growth.",
+        "Each cursor update is already available as a learner-controlled step; the changed equal-head case supplies the decision.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-sequence-cursors--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing, loops-and-growth.",
+        "For [2,5] and [2,3], emit one 2 and advance one cursor. Advancing both loses a real occurrence; choosing 5 next violates order.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-modular-reversal--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-sequence-cursors.",
+        "Writing input as A,B with |B|=k proves whole reversal produces reverse(B),reverse(A); reversing each block restores B,A.",
+        "Actual conclusion begins: Reduce a large rotation with modulo, then reverse the whole array and the two resulting blocks."
+      ]
+    },
+    {
+      "taskId": "technique-modular-reversal--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-sequence-cursors.",
+        "7%5=2. [2,4,6,8,10] becomes [10,8,6,4,2], then [8,10,6,4,2], then [8,10,2,4,6]. Empty input is returned before modulo.",
+        "Both snapshot language patterns independently returned [8, 10, 2, 4, 6] for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-modular-reversal--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-sequence-cursors.",
+        "All three concrete before/after arrays and the A/B decomposition are present in untimed text.",
+        "Actual skip anchors its text equivalent to the invariant: During one reversal, items outside the active [left,right] interval are already in their final reversed positions. After all three reversals, the last k original items precede the first n-k original items in their original relative order."
+      ]
+    },
+    {
+      "taskId": "technique-modular-reversal--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-sequence-cursors.",
+        "The block derivation, zero-turn case, copied-input contract and endpoint trap already explain which reversal boundaries are valid.",
+        "Actual skip identifies the existing trap: Use inclusive reversal endpoints; the first block ends at k-1."
+      ]
+    },
+    {
+      "taskId": "technique-modular-reversal--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-sequence-cursors.",
+        "A fourth story would repeat the same three transformations; the changed length/count checkpoint already requires new boundaries.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-modular-reversal--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-sequence-cursors.",
+        "8%6=2, so after whole reversal the inclusive blocks are [0,1] and [2,5], yielding [5,6,1,2,3,4]. A size-three block or another whole reversal is wrong.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-prefix-suffix--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, loops-and-growth.",
+        "Using each accumulator before updating it excludes the current item; empty products use identity 1, so multiplication remains valid with zeros.",
+        "Actual conclusion begins: Combine a left-side aggregate with a right-side aggregate so each position receives everything except its own value."
+      ]
+    },
+    {
+      "taskId": "technique-prefix-suffix--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, loops-and-growth.",
+        "[3,0,-2,4] has exclusive left products [1,3,0,0]. Backward suffix factors produce [0,-24,0,0]. Singleton [9] produces [1].",
+        "Both snapshot language patterns independently returned [0, -24, 0, 0] for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-prefix-suffix--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, loops-and-growth.",
+        "Both directional accumulators, indices and all intermediate values are stated in the worked trace.",
+        "Actual skip anchors its text equivalent to the invariant: Before writing out[i] in the forward pass, prefix is the product of values[0..i-1]. Before multiplying out[i] in the backward pass, suffix is the product of values[i+1..n-1]."
+      ]
+    },
+    {
+      "taskId": "technique-prefix-suffix--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, loops-and-growth.",
+        "The why paragraph directly contrasts multiplication-only decomposition with total-product division and states the zero condition that changes validity.",
+        "Actual skip identifies the existing trap: Writing after updating prefix includes values[i] and breaks exclusion."
+      ]
+    },
+    {
+      "taskId": "technique-prefix-suffix--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, loops-and-growth.",
+        "The two passes are already stepped and the new two-zero case exposes the consequence; no additional branch adds a distinct lesson.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-prefix-suffix--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, loops-and-growth.",
+        "For [0,7,0], every excluded-position product still contains a zero, so [0,0,0] is uniquely correct; division is unnecessary.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-hash-membership--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-hash match the embedded authored record and supplied brief. Prerequisites: array-indexing, complexity-tradeoffs.",
+        "Lookup before insertion restricts partners to i<j. Increasing j and retaining each first index enforce earliest-end then earliest-start ties.",
+        "Actual conclusion begins: Trade stored membership for repeated scanning, keeping exactly the history required by the output contract."
+      ]
+    },
+    {
+      "taskId": "technique-hash-membership--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-hash match the embedded authored record and supplied brief. Prerequisites: array-indexing, complexity-tradeoffs.",
+        "[4,1,4,6,6], target 10 returns [0,3]; overwriting the second 4 would return the wrong starting index. Distinct chains for [8,3,1,2,3,9] have lengths 3 and 2.",
+        "Both snapshot language patterns independently returned [0, 3] for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-hash-membership--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-hash match the embedded authored record and supplied brief. Prerequisites: array-indexing, complexity-tradeoffs.",
+        "The trace states exact j, complement and map entries; a separate picture would repeat this key/index history.",
+        "Actual skip anchors its text equivalent to the invariant: Before checking position j, the map contains the earliest index of every distinct value strictly before j. For chain scans, a start has no predecessor, so each distinct value belongs to exactly one scanned chain."
+      ]
+    },
+    {
+      "taskId": "technique-hash-membership--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-hash match the embedded authored record and supplied brief. Prerequisites: array-indexing, complexity-tradeoffs.",
+        "Membership versus earliest-index history, start-only chain expansion, and conditional expected hashing cost already establish the relevant distinctions.",
+        "Actual skip identifies the existing trap: Checking after insertion can return the same index twice."
+      ]
+    },
+    {
+      "taskId": "technique-hash-membership--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-hash match the embedded authored record and supplied brief. Prerequisites: array-indexing, complexity-tradeoffs.",
+        "The current steps and changed duplicate-index decision teach the transition and its wrong-result consequence.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-hash-membership--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-hash match the embedded authored record and supplied brief. Prerequisites: array-indexing, complexity-tradeoffs.",
+        "Before j=2 for [3,3,7], target 10, map 3 must retain index 0. Index 1 loses the earliest-start tie; inserting current 7 before lookup breaks the history invariant.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-frequency-signatures--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-hash match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-hash-membership.",
+        "A 26-count vector preserves multiplicity; separators prevent adjacent counts from colliding. Group creation order and word insertion order are preserved.",
+        "Actual conclusion begins: Count occurrences to distinguish anagrams and first unique characters while preserving required input order."
+      ]
+    },
+    {
+      "taskId": "technique-frequency-signatures--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-hash match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-hash-membership.",
+        "abb/bba form group 0, cab/abc group 1, and both empty strings group 2. In treat, t occurs twice and the first unique index is r at 1.",
+        "Both snapshot language patterns independently returned [[\"abb\", \"bba\"], [\"cab\", \"abc\"], [\"\", \"\"]] for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-frequency-signatures--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-hash match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-hash-membership.",
+        "Count vectors, group creation positions and final group contents are explicitly available as text.",
+        "Actual skip anchors its text equivalent to the invariant: After counting a processed prefix, each count equals that character’s occurrences in that prefix. During grouping, each group contains exactly previously seen words with its signature, in their original order."
+      ]
+    },
+    {
+      "taskId": "technique-frequency-signatures--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-hash match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-hash-membership.",
+        "The lesson already compares letter sets with multiplicity and distinguishes lowercase anagram signatures from literal ASCII first-unique counting.",
+        "Actual skip identifies the existing trap: A letter set loses repetition counts."
+      ]
+    },
+    {
+      "taskId": "technique-frequency-signatures--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-hash match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-hash-membership.",
+        "The newly changed multiplicity pair requires applying the signature rule; another branching version would repeat that same evaluation.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-frequency-signatures--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-hash match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-hash-membership.",
+        "Fresh pair abbc vs abcc has counts a:1,b:2,c:1 versus a:1,b:1,c:2. care/race have equal counts, as do two empty strings. This replaces the demonstrated abb/aab pair.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-distinct-window--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-hash-membership.",
+        "Only an occurrence inside the active window can create a conflict. max(left,last[c]+1) preserves a nondecreasing left boundary and the longest valid window ending at right.",
+        "Actual conclusion begins: Track last-seen positions to keep a contiguous window free of repeated ASCII characters without rescanning it."
+      ]
+    },
+    {
+      "taskId": "technique-distinct-window--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-hash-membership.",
+        "abcbde moves left to 2 at the second b and finishes cbde, length 4. In abba, final a at prior index 0 must not move left back from 2.",
+        "Both snapshot language patterns independently returned 4 for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-distinct-window--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-hash-membership.",
+        "Explicit [left,right] intervals, last-seen positions and substring values provide the relationship without color or media.",
+        "Actual skip anchors its text equivalent to the invariant: After processing right, text[left..right] contains no repeated characters and left never decreases. last[c] stores c’s most recent processed index; best stores the largest valid window length already encountered."
+      ]
+    },
+    {
+      "taskId": "technique-distinct-window--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-hash-membership.",
+        "The worked stale-occurrence case already contrasts assignment with max and explains the valid-window boundary.",
+        "Actual skip identifies the existing trap: left=last[c]+1 can move backward when the old occurrence lies outside the window."
+      ]
+    },
+    {
+      "taskId": "technique-distinct-window--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-hash-membership.",
+        "The repair sequence and changed stale-occurrence checkpoint already make the consequence observable.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-distinct-window--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-hash-membership.",
+        "In pwwp with left=2 and last[p]=0, max(2,1)=2 retains wp. Moving to 1 reintroduces duplicate w; moving to 3 needlessly shortens the window.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-stack-nesting--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing.",
+        "The top is the innermost unmatched opener. Empty-stack closers, wrong-type closers and leftover openings are separately invalid.",
+        "Actual conclusion begins: Use last-in-first-out state to validate bracket types and nested ordering, including unfinished openings."
+      ]
+    },
+    {
+      "taskId": "technique-stack-nesting--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing.",
+        "[(){()}] ends with an empty stack. ([)] fails at ) because the top is [, despite matching counts for each type.",
+        "Both snapshot language patterns independently returned true for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-stack-nesting--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing.",
+        "The bottom-to-top unmatched opening sequence and each pop are explicit in the text trace.",
+        "Actual skip anchors its text equivalent to the invariant: After each accepted prefix, the stack contains exactly its still-unmatched openings from outermost at the bottom to innermost at the top."
+      ]
+    },
+    {
+      "taskId": "technique-stack-nesting--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing.",
+        "The explanation and crossing example already compare stack order with independent bracket counts under the six-character contract.",
+        "Actual skip identifies the existing trap: The exercises contain only six bracket characters; for arbitrary text, define whether other characters are rejected or ignored."
+      ]
+    },
+    {
+      "taskId": "technique-stack-nesting--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing.",
+        "Manual pushes/pops plus the different prefix checkpoint provide the decision and misconception feedback without another story graph.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-stack-nesting--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing.",
+        "After prefix {[, only ] closes the innermost region. } crosses an unfinished square region; ) has no matching top opener.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-monotonic-stack--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-stack-nesting.",
+        "Indices increase bottom-to-top while their readings do not increase. A greater arrival settles the top at its first greater position; each index is pushed once and popped at most once.",
+        "Actual conclusion begins: Keep unresolved positions in decreasing-value order so one new reading can settle several next-greater queries."
+      ]
+    },
+    {
+      "taskId": "technique-monotonic-stack--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-stack-nesting.",
+        "[6,5,5,8,7] leaves [0,1,2] unresolved until index 3; 8 gives distances 1,2,3 for indices 2,1,0, yielding [3,2,1,0,0].",
+        "Both snapshot language patterns independently returned [3, 2, 1, 0, 0] for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-monotonic-stack--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-stack-nesting.",
+        "Each stack index is paired with its reading and written distance; the revised depth-order statement is nonincreasing and consistent.",
+        "Actual skip anchors its text equivalent to the invariant: The stack holds increasing indices with nonincreasing reading values. None has seen a strictly greater value to its right among positions already processed; resolved answers record the first such position."
+      ]
+    },
+    {
+      "taskId": "technique-monotonic-stack--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-stack-nesting.",
+        "Index versus value storage, strict > versus >= and total linear work versus one large arrival are already explained.",
+        "Actual skip identifies the existing trap: Store indices: equal values at different positions need different distances."
+      ]
+    },
+    {
+      "taskId": "technique-monotonic-stack--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-stack-nesting.",
+        "One-arrival multiple settlement is already stepped; the changed equal-reading check exposes the relevant consequence.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-monotonic-stack--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing, technique-stack-nesting.",
+        "For [5,5,6], equality at index 1 settles nothing. Index 2 gives distances 2 and 1, hence [2,1,0]. Both alternative lists violate the strict-greater or occurrence rule.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-two-stack-queue--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-stack-nesting, complexity-tradeoffs.",
+        "Reversing incoming into empty outgoing makes its oldest item the top. Outgoing must empty before newer arrivals are transferred; each item crosses once.",
+        "Actual conclusion begins: Reverse incoming arrivals only when the outgoing stack is empty, preserving FIFO with amortized constant work."
+      ]
+    },
+    {
+      "taskId": "technique-two-stack-queue--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-stack-nesting, complexity-tradeoffs.",
+        "enqueue2,enqueue5,peek,enqueue9,dequeue,dequeue,dequeue returns [null,null,2,null,2,5,9]. Keeping incoming 9 separate prevents it preceding 2 and 5.",
+        "Both snapshot language patterns independently returned [null, null, 2, null, 2, 5, 9] for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-two-stack-queue--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-stack-nesting, complexity-tradeoffs.",
+        "Both stack orientations and contents are explicitly labelled, eliminating a hidden top/bottom convention.",
+        "Actual skip anchors its text equivalent to the invariant: Outgoing items leave from top to bottom before any incoming items. Within incoming, arrival order runs bottom to top; within outgoing, future dequeue order runs top to bottom."
+      ]
+    },
+    {
+      "taskId": "technique-two-stack-queue--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-stack-nesting, complexity-tradeoffs.",
+        "FIFO versus LIFO and amortized O(1) versus a linear transfer are already co-located with the exact sequence.",
+        "Actual skip identifies the existing trap: Transfer only when outgoing is empty."
+      ]
+    },
+    {
+      "taskId": "technique-two-stack-queue--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-stack-nesting, complexity-tradeoffs.",
+        "The existing transfer/non-transfer trace and fresh two-stack state provide the decision and ordered consequence.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-two-stack-queue--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-stack-nesting, complexity-tradeoffs.",
+        "Incoming [8,10] and outgoing [6,4], both bottom-to-top, must dequeue 4 before 6,8,10. Transferring now or popping incoming violates FIFO.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-augmented-stack--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-stack-nesting.",
+        "Each [value,prefix-minimum] entry summarizes its full prefix. Pop exposes the previous valid summary, including duplicate minima.",
+        "Actual conclusion begins: Store each value alongside the minimum of its entire stack prefix, making all reads and pops constant time."
+      ]
+    },
+    {
+      "taskId": "technique-augmented-stack--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-stack-nesting.",
+        "push7,push3,push3,min,pop,min,pop,min returns [null,null,null,3,3,3,3,7]. The remaining 3 keeps the minimum at 3 until it too is popped.",
+        "Both snapshot language patterns independently returned [null, null, null, 3, 3, 3, 3, 7] for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-augmented-stack--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-stack-nesting.",
+        "Each stored pair and the exposed predecessor summary are visible in the worked steps.",
+        "Actual skip anchors its text equivalent to the invariant: Entry i’s second field equals the minimum of values from entry 0 through i. Therefore the top summary is exactly the current stack minimum."
+      ]
+    },
+    {
+      "taskId": "technique-augmented-stack--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-stack-nesting.",
+        "The explanation directly contrasts one global minimum with one summary per prefix; costs qualify abstract operations and resizing.",
+        "Actual skip identifies the existing trap: An entry’s summary is the minimum of the full prefix, not just the neighboring two values."
+      ]
+    },
+    {
+      "taskId": "technique-augmented-stack--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-stack-nesting.",
+        "The stepped repeated-minimum removal and changed nonminimum pop already expose the persistence consequence.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-augmented-stack--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-stack-nesting.",
+        "After popping 6 from [9,9],[4,4],[6,4], exposed [4,4] gives minimum 4. Removed 6 is not a candidate, and remaining 4 rules out 9.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-linked-rewiring--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing.",
+        "Saving the old successor before overwriting next preserves the unprocessed suffix. Copy arrays and traverse only the acyclic reachable chain.",
+        "Actual conclusion begins: Save the old successor before overwriting a reachable link, separating node identity from payload and storage order."
+      ]
+    },
+    {
+      "taskId": "technique-linked-rewiring--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing.",
+        "0→2→1 becomes 1→2→0, with next=[null,2,0,3], head=1. Unreachable node 3 retains its self-link and original arrays are unchanged.",
+        "Both snapshot language patterns independently returned {\"values\": [10, 20, 30, 99], \"next\": [null, 2, 0, 3], \"head\": 1} for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-linked-rewiring--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing.",
+        "The original and reversed arrow chains plus exact next-array writes already provide an accessible structural representation.",
+        "Actual skip anchors its text equivalent to the invariant: At each iteration, previous heads the reversed already-processed prefix and current heads the untouched remaining suffix. The saved after pointer connects to that suffix before any edge is overwritten."
+      ]
+    },
+    {
+      "taskId": "technique-linked-rewiring--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing.",
+        "The lesson contrasts links, payloads and storage order and specifies copied-input and reachable-chain boundaries.",
+        "Actual skip identifies the existing trap: Reversing values or reversing the whole next array does not reverse the chain."
+      ]
+    },
+    {
+      "taskId": "technique-linked-rewiring--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing.",
+        "Each irreversible link write is preceded by an explicit saved value in the current steps; the fresh edge checkpoint teaches the consequence.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-linked-rewiring--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: array-indexing.",
+        "With current=2, old successor 5 and previous=1, save 5 before next[2]=1. Reading next[2] afterward would follow the processed prefix instead.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-fast-slow--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: technique-linked-rewiring.",
+        "After t iterations slow moves t links and fast moves 2t. The valid-two-link guard gives position m for both length 2m and length 2m+1, selecting the second even middle.",
+        "Actual conclusion begins: Advance one cursor by one link and another by two, using the stop condition to define the even-length middle convention."
+      ]
+    },
+    {
+      "taskId": "technique-fast-slow--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: technique-linked-rewiring.",
+        "Storage next=[3,2,null,1], head=0 follows 0→3→1→2. Two iterations put slow=1 and fast=null; return index 1, not payload 9.",
+        "Both snapshot language patterns independently returned 1 for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-fast-slow--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: technique-linked-rewiring.",
+        "The arbitrary storage-order chain and both cursor values are stated after each iteration.",
+        "Actual skip anchors its text equivalent to the invariant: After each iteration, fast has traversed twice as many links as slow. The next two-link fast move occurs only when both intermediate nodes are valid."
+      ]
+    },
+    {
+      "taskId": "technique-fast-slow--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: technique-linked-rewiring.",
+        "The text contrasts reachable order with array midpoint and makes the even-middle initialization/guard convention explicit.",
+        "Actual skip identifies the existing trap: Array midpoint is unrelated when node indices are not in chain order or unreachable nodes exist."
+      ]
+    },
+    {
+      "taskId": "technique-fast-slow--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: technique-linked-rewiring.",
+        "The existing coordinated movements and changed four-node chain provide the necessary prediction without a separate narrative.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-fast-slow--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: technique-linked-rewiring.",
+        "For 4→0→7→2→null, two iterations place slow at 7. Index 0 is the first middle, and 2 is the final node.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-floyd-entry--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: technique-fast-slow.",
+        "At collision, the difference in traveled links is slow distance d, so d is divisible by cycle length λ. Resetting one cursor and moving both μ links reaches the entrance.",
+        "Actual conclusion begins: First detect a repeated node by two speeds, then reset one cursor to the head to locate the entrance with constant space."
+      ]
+    },
+    {
+      "taskId": "technique-floyd-entry--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: technique-fast-slow.",
+        "For 0→1→2→3→4→2, μ=2 and λ=3; collision is 3 after d=3. Reset 0 and 3; equal steps give 1/4 then 2/2. Equal payloads do not imply repeated identity.",
+        "Both snapshot language patterns independently returned 2 for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-floyd-entry--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: technique-fast-slow.",
+        "The μ/λ values, arrow chain and all collision/reset cursor states provide the proof in accessible text.",
+        "Actual skip anchors its text equivalent to the invariant: Detection uses node identity with two speeds. After resetting one cursor to the head, both move one link per step; they converge at the cycle entrance because the collision distance traveled by slow is a multiple of the cycle length."
+      ]
+    },
+    {
+      "taskId": "technique-floyd-entry--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: technique-fast-slow.",
+        "Collision versus entrance and index identity versus repeated payload are explicitly separated, including an acyclic equal-payload case.",
+        "Actual skip identifies the existing trap: The first collision is generally not the entrance."
+      ]
+    },
+    {
+      "taskId": "technique-floyd-entry--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: technique-fast-slow.",
+        "Detection then location are already separate controlled steps; the changed μ=1 chain supplies the application decision.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-floyd-entry--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog match the embedded authored record and supplied brief. Prerequisites: technique-fast-slow.",
+        "For 0→1→2→3→1, resetting at collision 3 to head 0 yields 1/1 after one equal-speed step. Collision 3 is not entrance 1; prefix node 0 cannot be revisited.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-tree-recursion--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: loops-and-growth.",
+        "Null height is 0; a node combines child answers as 1+max, while a mirrored copy recursively swaps the returned child subtrees. Both contracts terminate on null.",
+        "Actual conclusion begins: Define a null base case and combine child results to measure tree height or construct a mirrored copy."
+      ]
+    },
+    {
+      "taskId": "technique-tree-recursion--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: loops-and-growth.",
+        "Leaves 2 and 7 have height 1, node 9 has height 2, and root 6 has node-count height 3. The mirrored 9 has right leaf 7 and the mirrored root has right leaf 2.",
+        "Both snapshot language patterns independently returned 3 for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-tree-recursion--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: loops-and-growth.",
+        "The concrete tree child relationships and each returned height are explicitly named in text.",
+        "Actual skip anchors its text equivalent to the invariant: Every completed height call returns the correct node-count height of its subtree. Every completed mirror call returns a new subtree with all child directions exchanged recursively and all values preserved."
+      ]
+    },
+    {
+      "taskId": "technique-tree-recursion--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: loops-and-growth.",
+        "Node-count versus edge-count height and max versus adding both branches are directly identified with the null/leaf conventions.",
+        "Actual skip identifies the existing trap: Summing child heights counts two branches and does not measure one root-to-leaf path."
+      ]
+    },
+    {
+      "taskId": "technique-tree-recursion--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: loops-and-growth.",
+        "Child-answer then parent-combination steps and a changed deeper child already expose the dependency and consequence.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-tree-recursion--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: loops-and-growth.",
+        "A root above child heights 1 and 4 has 1+max(1,4)=5. Summing both branches gives the wrong 6; returning 4 omits the root.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-tree-visit-order--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-tree-recursion, technique-stack-nesting.",
+        "Recording before left, between children or after right determines preorder, inorder or postorder while fixed left-before-right recursion visits each node once.",
+        "Actual conclusion begins: Keep left-before-right recursion fixed and place the visit before, between, or after child calls to obtain three orders."
+      ]
+    },
+    {
+      "taskId": "technique-tree-visit-order--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-tree-recursion, technique-stack-nesting.",
+        "The arbitrary root5/left8-left1/right3 tree gives preorder [5,8,1,3], inorder [1,8,5,3], postorder [1,8,3,5]. Its inorder is deliberately unsorted.",
+        "Both snapshot language patterns independently returned {\"preorder\": [5, 8, 1, 3], \"inorder\": [1, 8, 5, 3], \"postorder\": [1, 8, 3, 5]} for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-tree-visit-order--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-tree-recursion, technique-stack-nesting.",
+        "Tree relationships, recording events and complete traversal arrays are present as a text equivalent.",
+        "Actual skip anchors its text equivalent to the invariant: Each subtree contributes its full requested traversal in the correct child order; each non-null node is recorded once into each result array at its specified event."
+      ]
+    },
+    {
+      "taskId": "technique-tree-visit-order--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-tree-recursion, technique-stack-nesting.",
+        "The three visit event positions are already compared on the same tree, including the condition under which inorder is sorted.",
+        "Actual skip identifies the existing trap: Inorder is a visit order, not a sorting function for an arbitrary tree."
+      ]
+    },
+    {
+      "taskId": "technique-tree-visit-order--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-tree-recursion, technique-stack-nesting.",
+        "The current recursive event sequence and changed tree checkpoint cover the same meaningful choice without duplicating it.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-tree-visit-order--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-basics match the embedded authored record and supplied brief. Prerequisites: technique-tree-recursion, technique-stack-nesting.",
+        "Root 4, left leaf 9, right leaf 2 has postorder [9,2,4]. [4,9,2] is preorder; [9,4,2] is inorder.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-bst-search-insert--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-tree-recursion, complexity-tradeoffs.",
+        "Whole-subtree ordering makes one side impossible after comparison. Immutable insertion replaces only the path; closest search compares distance then smaller value for ties.",
+        "Actual conclusion begins: Follow a single ordered search path, copy only the insertion path, and preserve duplicate and closest-value tie conventions."
+      ]
+    },
+    {
+      "taskId": "technique-bst-search-insert--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-tree-recursion, complexity-tradeoffs.",
+        "Insert4 into root6/left2/right10 creates 2.right=4 and reuses 10. Lookup4 and absent5 trace [6,2,4]. Target8 ties 6/10 and returns 6.",
+        "Both snapshot language patterns independently returned {\"value\": 6, \"left\": {\"value\": 2, \"left\": null, \"right\": {\"value\": 4, \"left\": null, \"right\": null}}, \"right\": {\"value\": 10, \"left\": null, \"right\": null}} for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-bst-search-insert--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-tree-recursion, complexity-tradeoffs.",
+        "Every chosen branch, rebuilt node and untouched subtree is named in the concrete trace.",
+        "Actual skip anchors its text equivalent to the invariant: The current subtree is the only one that can contain target or improve on the considered boundary along the chosen side. During immutable insertion, only the search path changes; all other subtree positions and values are preserved."
+      ]
+    },
+    {
+      "taskId": "technique-bst-search-insert--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-tree-recursion, complexity-tradeoffs.",
+        "The lesson already contrasts strict duplicates, immutable path copying, closest ties and unbalanced height-dependent costs.",
+        "Actual skip identifies the existing trap: BSTs are not automatically balanced; do not promise O(log n) without a height guarantee."
+      ]
+    },
+    {
+      "taskId": "technique-bst-search-insert--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-tree-recursion, complexity-tradeoffs.",
+        "The existing branch/path/tie steps and changed closest-value case expose the relevant decisions without a separate narrative.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-bst-search-insert--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-tree-recursion, complexity-tradeoffs.",
+        "With root7/right11 and target9, both distances are 2, so smaller value 7 wins. Later visit 11 does not win, and nonempty input cannot return null.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-bst-ancestor-bounds--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-bst-search-insert.",
+        "Each child inherits the opposite ancestor bound while introducing one stricter parent bound; open intervals reject duplicates and null satisfies all intervals.",
+        "Actual conclusion begins: Carry strict lower and upper bounds from every ancestor, rather than checking only parent-child comparisons."
+      ]
+    },
+    {
+      "taskId": "technique-bst-ancestor-bounds--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-bst-search-insert.",
+        "Root8→left3→right9 requires 3<9<8 and is invalid even though 9>3. Replacement6 passes; replacement8 violates the strict ancestor upper bound.",
+        "Both snapshot language patterns independently returned false for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-bst-ancestor-bounds--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-bst-search-insert.",
+        "Each subtree interval and the specific failing inequality are spelled out step by step.",
+        "Actual skip anchors its text equivalent to the invariant: Every call receives the intersection of all ancestor constraints as an open interval (lower,upper). A valid subtree contains only values inside that interval and respects newly narrowed child intervals."
+      ]
+    },
+    {
+      "taskId": "technique-bst-ancestor-bounds--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-bst-search-insert.",
+        "Local parent comparisons versus accumulated ancestor intervals are directly compared through an original counterexample.",
+        "Actual skip identifies the existing trap: Parent-child tests alone miss ancestor violations."
+      ]
+    },
+    {
+      "taskId": "technique-bst-ancestor-bounds--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-bst-search-insert.",
+        "Narrowing and violation are already separate controlled steps; the changed root/child checkpoint supplies the application.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-bst-ancestor-bounds--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-bst-search-insert.",
+        "Root10→left4→right12 requires 4<value<10. Checking only value>4 drops the root restriction; value<4 contradicts the right branch.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-bst-rotations--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-bst-ancestor-bounds, technique-tree-visit-order.",
+        "Regions A<x<B<y<C permit promoting y and reconnecting B as x.right, preserving inorder A,x,B,y,C with two new parent objects.",
+        "Actual conclusion begins: Lift the right child and reconnect its left subtree so inorder order and all values remain unchanged."
+      ]
+    },
+    {
+      "taskId": "technique-bst-rotations--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-bst-ancestor-bounds, technique-tree-visit-order.",
+        "Root4/right9/middle6 rotates to root9 with left4 whose right is6. Inorder remains [2,4,6,9,12]; leaf subtrees are reused.",
+        "Both snapshot language patterns independently returned {\"value\": 9, \"left\": {\"value\": 4, \"left\": {\"value\": 2, \"left\": null, \"right\": null}, \"right\": {\"value\": 6, \"left\": null, \"right\": null}}, \"right\": {\"value\": 12, \"left\": null, \"right\": null}} for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-bst-rotations--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-bst-ancestor-bounds, technique-tree-visit-order.",
+        "The A/B/C ordering and exact before/after child attachments supply a full text structural equivalent.",
+        "Actual skip anchors its text equivalent to the invariant: The inorder sequence and every value occurrence remain unchanged. The middle subtree B remains between old root x and pivot y in the ordered sequence."
+      ]
+    },
+    {
+      "taskId": "technique-bst-rotations--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-bst-ancestor-bounds, technique-tree-visit-order.",
+        "The explanation compares losing or misplacing the middle subtree with correct interval preservation and states the missing-pivot boundary.",
+        "Actual skip identifies the existing trap: The pivot’s left subtree cannot be discarded."
+      ]
+    },
+    {
+      "taskId": "technique-bst-rotations--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-bst-ancestor-bounds, technique-tree-visit-order.",
+        "The promote/reconnect/preserve sequence is already stepped; a new pivot/middle checkpoint requires applying the same relation.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-bst-rotations--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-bst match the embedded authored record and supplied brief. Prerequisites: technique-bst-ancestor-bounds, technique-tree-visit-order.",
+        "For old root5, pivot10 and middle subtree7, attach 7 to 5.right. Putting it left of5 or right of10 violates its existing 5<values<10 bounds.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-heap-top-k--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-pq match the embedded authored record and supplied brief. Prerequisites: array-indexing, complexity-tradeoffs.",
+        "A minheap exposes the weakest retained top-k occurrence. Sift-up/down repairs only a parent/child path; replacing a smaller boundary preserves the largest-k multiset.",
+        "Actual conclusion begins: Keep at most k candidates in a min-heap, using its root as the boundary for admission of larger values."
+      ]
+    },
+    {
+      "taskId": "technique-heap-top-k--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-pq match the embedded authored record and supplied brief. Prerequisites: array-indexing, complexity-tradeoffs.",
+        "[5,1,8,8,3,10], k=3 produces heaps [1,5,8]→[5,8,8]→[8,10,8]; retained multiset {8,8,10} gives kth largest 8.",
+        "Both snapshot language patterns independently returned 8 for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-heap-top-k--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-pq match the embedded authored record and supplied brief. Prerequisites: array-indexing, complexity-tradeoffs.",
+        "Array parent/child formulas and every small heap after repair are explicit in the teaching text.",
+        "Actual skip anchors its text equivalent to the invariant: Heap length never exceeds k and every parent is at most its children. After a prefix, it retains the largest min(k,prefix length) occurrences; duplicates occupy separate heap slots."
+      ]
+    },
+    {
+      "taskId": "technique-heap-top-k--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-pq match the embedded authored record and supplied brief. Prerequisites: array-indexing, complexity-tradeoffs.",
+        "Minheap versus maxheap, heap order versus total sorting and occurrence versus distinct-value ranking are already explained.",
+        "Actual skip identifies the existing trap: A min-heap, not a max-heap, exposes the weakest of the largest k retained values."
+      ]
+    },
+    {
+      "taskId": "technique-heap-top-k--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-pq match the embedded authored record and supplied brief. Prerequisites: array-indexing, complexity-tradeoffs.",
+        "Admission/discard/repair states are already controlled steps; the fresh duplicate boundary decision makes the consequence observable.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-heap-top-k--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-pq match the embedded authored record and supplied brief. Prerequisites: array-indexing, complexity-tradeoffs.",
+        "For k=2, retained [6,9] and another9 must become {9,9}. Ignoring a duplicate changes occurrence ranking; keeping three entries violates the bound.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-heap-streams--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-pq match the embedded authored record and supplied brief. Prerequisites: technique-sequence-cursors, technique-heap-top-k.",
+        "Each sorted stream hides no smaller value behind its current head. Extract one tuple candidate, replenish its source and compare again; metadata preserves source identity.",
+        "Actual conclusion begins: Merge many sorted streams using a heap of current heads, replenishing only the stream that supplied the next output."
+      ]
+    },
+    {
+      "taskId": "technique-heap-streams--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-pq match the embedded authored record and supplied brief. Prerequisites: technique-sequence-cursors, technique-heap-top-k.",
+        "[[0,4],[0,3,9],[],[2,4]] yields [0,0,2,3,4,4,9], retaining seven occurrences and one head per active stream.",
+        "Both snapshot language patterns independently returned [0, 0, 2, 3, 4, 4, 9] for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-heap-streams--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-pq match the embedded authored record and supplied brief. Prerequisites: technique-sequence-cursors, technique-heap-top-k.",
+        "Candidate tuples and each emitted/refilled value are explicit in the original trace.",
+        "Actual skip anchors its text equivalent to the invariant: The heap contains exactly one current head from each nonexhausted stream. Output is the sorted prefix of all input occurrences, and each stream position before its head has been emitted exactly once."
+      ]
+    },
+    {
+      "taskId": "technique-heap-streams--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-pq match the embedded authored record and supplied brief. Prerequisites: technique-sequence-cursors, technique-heap-top-k.",
+        "One-head-per-stream versus storing every value, tuple versus value-only state and deterministic ties are already addressed.",
+        "Actual skip identifies the existing trap: Keeping every input value in the heap loses the one-head-per-stream space advantage."
+      ]
+    },
+    {
+      "taskId": "technique-heap-streams--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-pq match the embedded authored record and supplied brief. Prerequisites: technique-sequence-cursors, technique-heap-top-k.",
+        "The existing refill sequence and changed candidate switch provide the prediction without adding redundant branch narration.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-heap-streams--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-pq match the embedded authored record and supplied brief. Prerequisites: technique-sequence-cursors, technique-heap-top-k.",
+        "After A emits4 and advances to9, compare A9 with B6: next is B6. Continuing A or emitting9 before6 violates sorted order.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    },
+    {
+      "taskId": "technique-trie-prefix--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The mechanism question has a reachable, concrete summary plus invariant conclusion; its explanation teaches the update and validity conditions.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-trie match the embedded authored record and supplied brief. Prerequisites: technique-hash-membership, technique-tree-visit-order.",
+        "Character edges share prefixes; terminal flags distinguish complete words, deduplicate repeated insertions and emit a prefix word before longer extensions.",
+        "Actual conclusion begins: Store characters along trie edges, mark word endings explicitly, and enumerate a matching subtree in ASCII lexicographic order."
+      ]
+    },
+    {
+      "taskId": "technique-trie-prefix--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked example provides real inputs, explicit state changes and a checked result rather than an objective or correctness badge.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-trie match the embedded authored record and supplied brief. Prerequisites: technique-hash-membership, technique-tree-visit-order.",
+        "Dictionary to,tea,ten,tea,empty,team queried at te with limit3 returns [tea,team,ten]. Empty word marks the root; empty prefix with limit1 yields [empty].",
+        "Both snapshot language patterns independently returned [\"tea\", \"team\", \"ten\"] for the declared input without mutating it. Related boundary/application probes also passed."
+      ]
+    },
+    {
+      "taskId": "technique-trie-prefix--micro-visual-concept",
+      "verdict": "skipped",
+      "reason": "The worked text and code already expose the exact relationship; this bounded lesson does not promise an additional image or rely on unavailable media.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-trie match the embedded authored record and supplied brief. Prerequisites: technique-hash-membership, technique-tree-visit-order.",
+        "The shared t/e/a paths, terminal markings, prefix location and emitted strings are fully described as text.",
+        "Actual skip anchors its text equivalent to the invariant: Each node represents exactly the character path from the root. Its terminal flag means that complete word exists. During collection, sorted child visits and terminal-first emission produce distinct matching words in lexicographic order."
+      ]
+    },
+    {
+      "taskId": "technique-trie-prefix--micro-comparison",
+      "verdict": "skipped",
+      "reason": "A separate comparison entry would duplicate distinctions already resolved within the full lesson, rather than add an unresolved decision.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-trie match the embedded authored record and supplied brief. Prerequisites: technique-hash-membership, technique-tree-visit-order.",
+        "Prefix-node versus complete word, repeated insertion versus distinct suggestions, ASCII child order and limit0 are already contrasted.",
+        "Actual skip identifies the existing trap: A prefix node is not automatically a complete word; keep a terminal flag."
+      ]
+    },
+    {
+      "taskId": "technique-trie-prefix--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The current manual worked-step sequence and fresh checkpoint already provide the consequential decision; another story would duplicate that instructional path.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-trie match the embedded authored record and supplied brief. Prerequisites: technique-hash-membership, technique-tree-visit-order.",
+        "Navigation and terminal-first collection are already stepped; the changed dictionary/prefix checkpoint teaches the same consequence.",
+        "No video, audio asset, timed scene or unsupported branch is claimed by this skipped envelope."
+      ]
+    },
+    {
+      "taskId": "technique-trie-prefix--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed application case has one correct evaluation and specific feedback for each misconception; it is a learning checkpoint, not proof of unassisted mastery.",
+      "evidence": [
+        "Source IDs public-catalog, princeton-trie match the embedded authored record and supplied brief. Prerequisites: technique-hash-membership, technique-tree-visit-order.",
+        "[a,ab,a,b], prefix a, limit2 emits [a,ab]. [a,a] violates deduplication, while [ab,a] reverses terminal-before-extension lexicographic order.",
+        "Actual choice game preserves 3 authored options, correct ID a, and all per-option feedback. Host rotation changes display positions while retaining these IDs."
+      ]
+    }
+  ],
+  "pack": {
+    "verdict": "approved",
+    "reason": "Approved only the 21 foundation mappings in the CourseLesson assembly. Each selects its mechanism, executed worked case and fresh check; all source IDs, codes, prerequisites, outcomes, steps, answers and feedback are embedded without loss. The source curriculum snapshot matches that embedded material. This is not a MicroLesson import pack."
+  },
+  "checkedEvidence": [
+    "Read the exact run brief, all 126 actual foundation envelopes/skips, 21 full embedded lesson records and mappings, and the project copies of design, explainer, worked-example, challenge, comparison, visual, story and review skills.",
+    "Independently executed 21 declared examples in JavaScript and 21 in Python, comparing each returned result and checking that constructed inputs were unchanged.",
+    "Independently constructed and executed 58 boundary/application probes across all 29 foundation functions in each language: 116 additional passing invocations, including empty/null cases, repeated values, self-loops, stale positions, strict bounds and limited trie output.",
+    "Independently recomputed every foundation checkpoint, evaluated all distractors, and traced every stated numerical/indexed worked case. Revised fresh frequency pair abbc/abcc and trie dictionary-entry/root costs were rechecked after author correction.",
+    "Actual installed host presentation and game parsers preserved all 126 selected drafts in the full run; no MicroLesson pack is present. Separate assertions checked all 126 foundation envelopes against the actual embedded assembly.",
+    "Bundled current host technique adapter produces exact authored foundation records. Correct display positions vary 5/4/12 across indices 0/1/2; stable IDs preserve evaluation and option feedback after rotation.",
+    "Focused UI tests independently passed web 35/35 and native 26/26. Both workspace typechecks passed. Tests cover actual lesson/practice navigation, all checkpoints, selected-lesson-only completion, old completion flags and reading without solving coding practice.",
+    "Root separately reported phone-browser verification of wrong/correct feedback, manual steps, unsolved practice on return and no page overflow at 390px. That browser evidence is root-reported, not claimed as this reviewer’s execution."
+  ],
+  "sourceEvidence": [
+    {
+      "id": "public-catalog",
+      "location": "packages/learning-model/src/coding-public-catalog.json",
+      "checked": "Public SHA256 2ea0ae46fcd0544be063e286e40d8a0595d859e232ff21e91816242e57296b90 matches the brief. ASCII units, strict BST ordering, copied outputs, valid/null links, acyclic-middle chains and trie limits were checked against public constraints only."
+    },
+    {
+      "id": "princeton-basics",
+      "location": "https://algs4.cs.princeton.edu/13stacks/",
+      "checked": "Live primary source supports FIFO/LIFO contracts, next-reference traversal, array resizing and bracket-stack validation. Original constructed computations were independently verified."
+    },
+    {
+      "id": "princeton-hash",
+      "location": "https://algs4.cs.princeton.edu/34hash/",
+      "checked": "Live primary source states key/hash consistency, collision resolution and uniform-hashing assumptions. The lesson qualifies expected lookup rather than promising unconditional worst-case constant time."
+    },
+    {
+      "id": "princeton-pq",
+      "location": "https://algs4.cs.princeton.edu/24pq/",
+      "checked": "Live primary source supports array heap order, upward/downward repair, logarithmic comparisons, bounded selection and merging sorted streams."
+    },
+    {
+      "id": "princeton-bst",
+      "location": "https://algs4.cs.princeton.edu/32bst/",
+      "checked": "Live primary source states whole-subtree ordering and one-path search. Ancestor-bound and rotation conclusions were independently derived from those strict intervals."
+    },
+    {
+      "id": "princeton-trie",
+      "location": "https://algs4.cs.princeton.edu/52trie/",
+      "checked": "Live primary source supports character paths, word-boundary values and prefix matching. Terminal-first ASCII ordering, deduplication and output limits follow the public contract and were executed independently."
+    }
+  ],
+  "limitations": [
+    "Schema and component checks do not establish on-device execution, retention or unassisted mastery. Guided reading and retries remain learning activity.",
+    "Pattern code must be adapted to each exercise function signature and return contract; no hidden grading data was read."
+  ],
+  "suggestions": [
+    {
+      "blocking": false,
+      "note": "Challenge envelope answers sometimes append a second punctuation mark after an already-punctuated label. This cosmetic duplicate does not affect the runtime quiz or factual result."
+    }
+  ]
+}

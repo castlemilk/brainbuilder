@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-27T09:18:03Z",
+  "title": "Design System: Brainbuilder",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "oklch(96% 0.023 86)",
+        "tonalRamp": ["oklch(15% 0.023 86)", "oklch(26% 0.023 86)", "oklch(38% 0.023 86)", "oklch(50% 0.023 86)", "oklch(62% 0.023 86)", "oklch(74% 0.023 86)", "oklch(86% 0.023 86)", "oklch(96% 0.023 86)"]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Paper Deep",
+        "canonical": "oklch(91% 0.035 80)",
+        "tonalRamp": ["oklch(15% 0.035 80)", "oklch(26% 0.035 80)", "oklch(38% 0.035 80)", "oklch(50% 0.035 80)", "oklch(62% 0.035 80)", "oklch(74% 0.035 80)", "oklch(86% 0.035 80)", "oklch(91% 0.035 80)"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Quiet Surface",
+        "canonical": "oklch(98% 0.018 85)",
+        "tonalRamp": ["oklch(15% 0.018 85)", "oklch(26% 0.018 85)", "oklch(38% 0.018 85)", "oklch(50% 0.018 85)", "oklch(62% 0.018 85)", "oklch(74% 0.018 85)", "oklch(86% 0.018 85)", "oklch(98% 0.018 85)"]
+      },
+      "surface-strong": {
+        "role": "neutral",
+        "displayName": "Strong Surface",
+        "canonical": "oklch(99% 0.014 85)",
+        "tonalRamp": ["oklch(15% 0.014 85)", "oklch(26% 0.014 85)", "oklch(38% 0.014 85)", "oklch(50% 0.014 85)", "oklch(62% 0.014 85)", "oklch(74% 0.014 85)", "oklch(86% 0.014 85)", "oklch(99% 0.014 85)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(22% 0.035 62)",
+        "tonalRamp": ["oklch(15% 0.035 62)", "oklch(22% 0.035 62)", "oklch(32% 0.035 62)", "oklch(44% 0.035 62)", "oklch(56% 0.035 62)", "oklch(68% 0.035 62)", "oklch(80% 0.035 62)", "oklch(92% 0.035 62)"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(43% 0.035 68)",
+        "tonalRamp": ["oklch(15% 0.035 68)", "oklch(26% 0.035 68)", "oklch(38% 0.035 68)", "oklch(43% 0.035 68)", "oklch(56% 0.035 68)", "oklch(68% 0.035 68)", "oklch(80% 0.035 68)", "oklch(92% 0.035 68)"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Warm Line",
+        "canonical": "oklch(72% 0.035 78)",
+        "tonalRamp": ["oklch(15% 0.035 78)", "oklch(26% 0.035 78)", "oklch(38% 0.035 78)", "oklch(50% 0.035 78)", "oklch(62% 0.035 78)", "oklch(72% 0.035 78)", "oklch(84% 0.035 78)", "oklch(94% 0.035 78)"]
+      },
+      "ember": {
+        "role": "primary",
+        "displayName": "Margin Ember",
+        "canonical": "oklch(64% 0.19 38)",
+        "tonalRamp": ["oklch(15% 0.19 38)", "oklch(26% 0.19 38)", "oklch(38% 0.19 38)", "oklch(50% 0.19 38)", "oklch(64% 0.19 38)", "oklch(74% 0.19 38)", "oklch(84% 0.19 38)", "oklch(94% 0.19 38)"]
+      },
+      "teal": {
+        "role": "primary",
+        "displayName": "Signal Teal",
+        "canonical": "oklch(62% 0.13 178)",
+        "tonalRamp": ["oklch(15% 0.13 178)", "oklch(26% 0.13 178)", "oklch(38% 0.13 178)", "oklch(50% 0.13 178)", "oklch(62% 0.13 178)", "oklch(74% 0.13 178)", "oklch(84% 0.13 178)", "oklch(94% 0.13 178)"]
+      },
+      "violet": {
+        "role": "secondary",
+        "displayName": "Focus Violet",
+        "canonical": "oklch(58% 0.2 292)",
+        "tonalRamp": ["oklch(15% 0.2 292)", "oklch(26% 0.2 292)", "oklch(38% 0.2 292)", "oklch(50% 0.2 292)", "oklch(58% 0.2 292)", "oklch(70% 0.2 292)", "oklch(82% 0.2 292)", "oklch(94% 0.2 292)"]
+      },
+      "ring": {
+        "role": "primary",
+        "displayName": "Focus Ring",
+        "canonical": "oklch(60% 0.17 38)",
+        "tonalRamp": ["oklch(15% 0.17 38)", "oklch(26% 0.17 38)", "oklch(38% 0.17 38)", "oklch(50% 0.17 38)", "oklch(60% 0.17 38)", "oklch(72% 0.17 38)", "oklch(84% 0.17 38)", "oklch(94% 0.17 38)"]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#111111", "#2b2b2b", "#454545", "#5f5f5f", "#797979", "#aaaaaa", "#d4d4d4", "#ffffff"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Sketchbook Display", "purpose": "Page titles, course titles, and the main learning invitation." },
+      "body": { "displayName": "Practical Body", "purpose": "Explanations, prompts, and learning content." },
+      "label": { "displayName": "Action Label", "purpose": "Buttons, eyebrows, status labels, metadata, and compact navigation." }
+    },
+    "shadows": [
+      { "name": "sketch-card-lift", "value": "0 18px 40px oklch(24% 0.04 64 / 0.12)", "purpose": "Default web elevation for primary cards and workspace panels." },
+      { "name": "learning-board-lift", "value": "5px 6px 0 oklch(var(--ink) / 0.1)", "purpose": "Compact offset lift for interactive visual boards and lesson flow surfaces." },
+      { "name": "soft-panel-edge", "value": "0 1px 0 oklch(var(--ink) / 0.08)", "purpose": "Barely-there separation for guide cards and repeated content blocks." }
+    ],
+    "motion": [
+      { "name": "quick-feedback", "value": "cubic-bezier(0.16, 1, 0.3, 1), 160-520ms", "purpose": "Short entrances, small lifts, active presses, and celebratory confirmations." },
+      { "name": "state-transition", "value": "cubic-bezier(0.2, 0, 0, 1), 180-220ms", "purpose": "Interactive lesson states, borders, backgrounds, and selection changes." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "Collapse animation and transition durations when prefers-reduced-motion is enabled." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "767px", "purpose": "Compact lesson previews and horizontal rails." },
+      { "name": "desktop", "value": "1040px", "purpose": "Three-column web workspace with navigation and utility rails." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary learning action with teal progress energy and a tactile ink edge.",
+      "html": "<button class=\"ds-btn-primary\">Start learning</button>",
+      "css": ".ds-btn-primary { min-height: 48px; padding: 12px 20px; border: 2px solid oklch(var(--ink)); border-radius: 999px; background: oklch(var(--teal)); color: #fff; font: 700 0.875rem/1.25 Outfit, ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), background-color 180ms cubic-bezier(0.2, 0, 0, 1); } .ds-btn-primary:hover { background: oklch(var(--teal) / 0.88); transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(1px) scale(0.98); } .ds-btn-primary:focus-visible { outline: 3px solid oklch(var(--ring)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper-backed secondary action that keeps the ink structure visible.",
+      "html": "<button class=\"ds-btn-secondary\">View path</button>",
+      "css": ".ds-btn-secondary { min-height: 44px; padding: 10px 16px; border: 2px solid oklch(var(--ink)); border-radius: 999px; background: oklch(var(--paper)); color: oklch(var(--ink)); font: 700 0.875rem/1.25 Outfit, ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), background-color 180ms cubic-bezier(0.2, 0, 0, 1), color 180ms cubic-bezier(0.2, 0, 0, 1); } .ds-btn-secondary:hover { background: oklch(var(--teal)); color: #fff; transform: translateY(-1px); } .ds-btn-secondary:active { transform: translateY(1px) scale(0.98); } .ds-btn-secondary:focus-visible { outline: 3px solid oklch(var(--ring)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Learning Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Rounded paper container for a focused learning unit or workspace panel.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-card-label\">Next bite</span><h2>Binary search</h2><p>Cut the search space in half.</p></article>",
+      "css": ".ds-card { padding: 16px; border: 2px solid oklch(var(--ink)); border-radius: 26px; background: oklch(var(--paper)); color: oklch(var(--ink)); box-shadow: 0 18px 40px oklch(24% 0.04 64 / 0.12); } .ds-card-label { display: block; margin-bottom: 4px; color: oklch(var(--ember)); font: 700 0.875rem/1.25 Outfit, ui-sans-serif, system-ui, sans-serif; text-transform: uppercase; } .ds-card h2 { margin: 0; font: 700 1.875rem/1 Fraunces, Outfit, serif; } .ds-card p { margin: 8px 0 0; color: oklch(var(--muted)); font: 400 1rem/1.5 Outfit, ui-sans-serif, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Learning Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Bright, outlined field for search, onboarding, or custom path creation.",
+      "html": "<label class=\"ds-field\"><span>Search all learning</span><input placeholder=\"Try algorithms\" /></label>",
+      "css": ".ds-field { display: grid; gap: 8px; color: oklch(var(--ink)); font: 700 0.875rem/1.25 Outfit, ui-sans-serif, system-ui, sans-serif; } .ds-field input { min-height: 48px; padding: 12px 16px; border: 2px solid oklch(var(--ink)); border-radius: 16px; background: #fff; color: oklch(var(--ink)); font: 700 1rem/1.5 Outfit, ui-sans-serif, system-ui, sans-serif; outline: none; } .ds-field input::placeholder { color: oklch(var(--muted)); } .ds-field input:focus-visible { outline: 3px solid oklch(var(--ring)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Learning Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Compact pill for objectives, outcomes, lesson metadata, or selected topics.",
+      "html": "<span class=\"ds-chip\">3 micro lessons</span>",
+      "css": ".ds-chip { display: inline-flex; min-height: 28px; align-items: center; padding: 6px 12px; border: 1px solid oklch(var(--line)); border-radius: 999px; background: oklch(var(--paper)); color: oklch(var(--ink)); font: 700 0.875rem/1.25 Outfit, ui-sans-serif, system-ui, sans-serif; } .ds-chip:hover { border-color: oklch(var(--teal)); background: oklch(var(--teal) / 0.1); }"
+    },
+    {
+      "name": "Active Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-active",
+      "description": "Clear current-location treatment for desktop rail or mobile tab navigation.",
+      "html": "<a class=\"ds-nav-active\" href=\"#learn\">Learn</a>",
+      "css": ".ds-nav-active { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 16px; background: oklch(var(--teal)); color: #fff; font: 700 0.875rem/1.25 Outfit, ui-sans-serif, system-ui, sans-serif; text-decoration: none; transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1); } .ds-nav-active:hover { background: oklch(var(--teal) / 0.88); } .ds-nav-active:focus-visible { outline: 3px solid oklch(var(--ring)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Progress Track",
+      "kind": "custom",
+      "refersTo": "progress-track",
+      "description": "Quiet track and teal fill that makes daily or course progress immediately scannable.",
+      "html": "<div class=\"ds-progress\" role=\"progressbar\" aria-label=\"Daily goal\" aria-valuemin=\"0\" aria-valuemax=\"10\" aria-valuenow=\"6\"><span></span></div>",
+      "css": ".ds-progress { height: 10px; overflow: hidden; border-radius: 999px; background: oklch(var(--line)); } .ds-progress span { display: block; width: 60%; height: 100%; border-radius: 999px; background: oklch(var(--teal)); transition: width 500ms cubic-bezier(0.16, 1, 0.3, 1); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Learning Sketchbook",
+    "overview": "Brainbuilder is a warm, active learning instrument. It combines paper-like surfaces, dark ink outlines, vivid annotation colors, and strong display typography so serious study feels approachable without becoming childish or static. The interface should feel ready to mark up, press, test, and revisit rather than passively browse.\n\nThe system is compact and tactile for short sessions, but it has enough structure for deep guided paths. Web uses a sketchbook canvas with a three-column desktop shell and a single-column mobile flow; native mobile carries the same visual language into thumb-friendly cards and a fixed bottom tab bar. Controls are crisp, high-contrast, and visibly interactive. The product should feel like an active learning instrument, not a marketing page.",
+    "keyCharacteristics": [
+      "Warm paper and quiet tonal surfaces.",
+      "Dark ink outlines with restrained teal, ember, and violet annotations.",
+      "Fraunces display type paired with practical Outfit body type.",
+      "Rounded, pressable surfaces with clear state changes.",
+      "Quick feedback motion that yields to reduced-motion preferences."
+    ],
+    "rules": [
+      { "name": "The Rarity of Ink Rule", "body": "Use ink for structure and legibility, not as a decorative fill. Accent colors should identify meaning or state, not merely add variety.", "section": "colors" },
+      { "name": "The Two-Voice Rule", "body": "Let Fraunces announce the learning idea; let Outfit carry the action and explanation. Do not use display type for long-form body copy or dense controls.", "section": "typography" },
+      { "name": "The Short-Session Rule", "body": "Preserve the next useful action in the first viewport. On narrow screens, reduce preview density and convert secondary collections to horizontal rails rather than shrinking controls below comfortable touch size.", "section": "layout" },
+      { "name": "The Tonal-First Rule", "body": "Establish depth with paper, surface, and line tokens before adding a shadow. A shadow should clarify a surface or interaction, never compensate for weak grouping.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use warm paper as the grounding surface and reserve accents for meaningful learning states.",
+      "Do pair Fraunces headings with Outfit controls and body copy.",
+      "Do use 2px ink or semantic borders to make cards feel tangible.",
+      "Do keep touch targets at least 44px and preserve visible focus with the ring token.",
+      "Do turn dense mobile collections into horizontal snap-scrolling rails when needed.",
+      "Do make diagrams, quizzes, progress, and buttons reflect real state and real actions.",
+      "Do honor `prefers-reduced-motion` by collapsing animation and transition durations."
+    ],
+    "donts": [
+      "Don't turn Brainbuilder into a glossy marketing page or a childish game surface.",
+      "Don't use accent colors as decoration without a semantic role.",
+      "Don't replace the paper-and-ink structure with generic flat white dashboard cards.",
+      "Don't hide critical actions or learning progress on mobile.",
+      "Don't use display type for dense paragraphs, labels, or code.",
+      "Don't rely on motion alone to communicate search, completion, selection, or error state."
+    ]
+  }
+}

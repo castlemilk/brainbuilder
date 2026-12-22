@@ -1,0 +1,29 @@
+{
+  "id": "dp-lcs--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-prefixes"
+  ],
+  "objective": "Distinguish subsequence from contiguous substring.",
+  "status": "draft",
+  "content": {
+    "title": "Choose the matching dependency",
+    "question": "Two nonempty prefixes end in the same character. Which recurrence gives their LCS length?",
+    "explanation": "The table state is longest common subsequence length of two prefixes. The chosen final matching pair consumes one character from each string.",
+    "answer": "Using the matching pair removes the last character from both prefixes. Read the diagonal cell and add one for that pair."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Two nonempty prefixes end in the same character. Which recurrence gives their LCS length?",
+      "options": [
+        "1 + the diagonally smaller prefix cell.",
+        "1 + the cell directly above.",
+        "The count of all characters appearing in either string."
+      ],
+      "answer": 0,
+      "explanation": "Read the diagonal cell and add one for that pair."
+    }
+  ]
+}

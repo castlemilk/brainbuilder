@@ -69,7 +69,7 @@ async function swipeUp(page: Page, target: Locator) {
 test("home opens a finite learning session and skipping never becomes a checked answer", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Open scrolling lessons", exact: true }).click();
-  await expect(page).toHaveURL(/\/learn(?:\?.*)?$/);
+  await expect(page).toHaveURL(/\/learn\/scroll(?:\?.*)?$/);
   await expectCard(page, "discover-linear");
 
   await startPath(page);
@@ -95,7 +95,7 @@ test("home opens a finite learning session and skipping never becomes a checked 
 });
 
 test("a local checkpoint restores drafts, private reflection, and revealed help without grading them", async ({ page }) => {
-  await page.goto("/learn");
+  await page.goto("/learn/scroll");
   await startPath(page);
   await page.getByRole("button", { name: "Type an answer", exact: true }).click();
   const thinking = "The target is larger than the middle, so I can keep the values on the right.";
@@ -126,7 +126,7 @@ test("a local checkpoint restores drafts, private reflection, and revealed help 
 });
 
 test("only explicit submissions are checked and an earlier answer retains its original context", async ({ page }) => {
-  await page.goto("/learn");
+  await page.goto("/learn/scroll");
   await startPath(page);
   await page.getByRole("button", { name: "Choose an answer", exact: true }).click();
   await page.getByRole("radio", { name: "19, 23, 30", exact: true }).check();
@@ -161,7 +161,7 @@ test("only explicit submissions are checked and an earlier answer retains its or
 });
 
 test("details trap focus, isolate scrolling, and return focus to their trigger", async ({ page }) => {
-  await page.goto("/learn");
+  await page.goto("/learn/scroll");
   const source = page.getByRole("button", { name: "Source", exact: true });
   await source.click();
   const dialog = page.getByRole("dialog", { name: "Source", exact: true });
@@ -189,7 +189,7 @@ test("details trap focus, isolate scrolling, and return focus to their trigger",
 });
 
 test("a scroll gesture advances one card while typing and interactive controls keep their position", async ({ page }, testInfo) => {
-  await page.goto("/learn");
+  await page.goto("/learn/scroll");
   const heading = card(page).getByRole("heading", { level: 1 });
   const demo = page.getByRole("region", { name: "Linear search demonstration", exact: true });
   const step = demo.getByRole("button", { name: "Next demonstration step", exact: true });
@@ -249,7 +249,7 @@ test("a failed local save stays explicit, preserves the draft, and can be retrie
       sessionStorage.setItem("scroll-test-storage-restored", "yes");
     };
   });
-  await page.goto("/learn");
+  await page.goto("/learn/scroll");
   await startPath(page);
   await page.getByRole("button", { name: "Type an answer", exact: true }).click();
   await page.getByRole("textbox", { name: "Your thinking", exact: true }).fill("Please preserve this unsaved draft.");
@@ -257,7 +257,7 @@ test("a failed local save stays explicit, preserves the draft, and can be retrie
   await expect(status).toContainText(/could not be saved|not saved|couldn.t save/i);
   await expect(status).not.toContainText("Saved on this device");
   await page.getByRole("button", { name: "Save and leave", exact: true }).click();
-  await expect(page).toHaveURL(/\/learn$/);
+  await expect(page).toHaveURL(/\/learn\/scroll$/);
   const leaveDialog = page.getByRole("dialog", { name: "Your place is not saved yet", exact: true });
   await expect(leaveDialog).toBeVisible();
   await leaveDialog.getByRole("button", { name: "Keep learning", exact: true }).click();
@@ -273,7 +273,7 @@ test("a failed local save stays explicit, preserves the draft, and can be retrie
 
 test("enlarged text remains readable with reachable controls and reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/learn");
+  await page.goto("/learn/scroll");
   await startPath(page);
   const description = card(page).locator(".sl-card-description");
   const originalSize = await description.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize));
@@ -317,10 +317,10 @@ test("scroll and button variants keep the same content and saved ideas reopen th
     return cards;
   }
 
-  await page.goto("/learn");
+  await page.goto("/learn/scroll");
   const scrollCards = await collectDiscover();
   await page.evaluate((key) => localStorage.removeItem(key), checkpointKey);
-  await page.goto("/learn?navigation=buttons");
+  await page.goto("/learn/scroll?navigation=buttons");
   await expectCard(page, "discover-linear");
   await wheelOn(page, card(page).getByRole("heading", { level: 1 }), 1200);
   await expectCard(page, "discover-linear");

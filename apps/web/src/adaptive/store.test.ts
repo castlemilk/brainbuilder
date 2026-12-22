@@ -1,0 +1,9 @@
+import { beforeEach,describe,it,expect,vi } from "vitest";
+import { adaptiveStorageKey,savedLearningKey,materialStorageKey,emptyAdaptiveState } from "@brainbuilder/learning-model";
+beforeEach(()=>{localStorage.clear();vi.resetModules();});
+describe("unreadable learning storage",()=>{
+ it("preserves invalid saved data while allowing visit-only changes and other stores",async()=>{localStorage.setItem(savedLearningKey,"broken");const s=await import("./store");expect(s.getSavedLessons()).toEqual([]);expect(s.setSavedLessons(["binary-search-window"])).toBe(false);expect(localStorage.getItem(savedLearningKey)).toBe("broken");expect(s.getSavedLessons()).toEqual(["binary-search-window"]);s.getProgress();expect(s.saveValue(adaptiveStorageKey,emptyAdaptiveState())).toBe(true);});
+ it("recognizes malformed progress and custom material without overwriting them",async()=>{localStorage.setItem(adaptiveStorageKey,JSON.stringify({version:99,concepts:{}}));localStorage.setItem(materialStorageKey,JSON.stringify([{bad:true}]));const s=await import("./store");s.getProgress();s.getCustomLessons();expect(s.saveValue(adaptiveStorageKey,emptyAdaptiveState())).toBe(false);expect(s.saveValue(materialStorageKey,[])).toBe(false);expect(JSON.parse(localStorage.getItem(adaptiveStorageKey)!)).toMatchObject({version:99});});
+ it("accepts a genuinely empty custom library",async()=>{localStorage.setItem(materialStorageKey,"[]");const s=await import("./store");expect(s.getCustomLessons()).toEqual([]);expect(s.saveValue(materialStorageKey,[])).toBe(true);});
+});
+it("preserves malformed activity counters used by milestones",async()=>{const value={...emptyAdaptiveState(),studyDates:["2026-02-30"]};localStorage.setItem(adaptiveStorageKey,JSON.stringify(value));const s=await import("./store");s.getProgress();expect(s.saveValue(adaptiveStorageKey,emptyAdaptiveState())).toBe(false);expect(JSON.parse(localStorage.getItem(adaptiveStorageKey)!)).toEqual(value);});

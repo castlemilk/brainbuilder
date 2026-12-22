@@ -1,0 +1,16 @@
+{
+  "id": "technique-floyd-entry--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Distinguish node identity from repeated payload values.",
+  "status": "draft",
+  "content": {
+    "title": "Why is the collision not necessarily the cycle entrance?",
+    "question": "Why is the collision not necessarily the cycle entrance?",
+    "explanation": "Inside a cycle of length λ, fast gains one link per iteration relative to slow, so they eventually collide. If slow has traveled d links at collision, fast has traveled 2d; their distance difference d is a multiple of λ. Let μ be the head-to-entrance length. The collision position is (d-μ) modulo λ after the entrance. Moving from that collision another μ links therefore returns to the entrance, because d is a multiple of λ. A cursor reset to the head also reaches the entrance after μ links. Advance both one link at a time: their first common node is the entrance. If fast reaches null first, the chain has no reachable cycle.",
+    "answer": "Detection uses node identity with two speeds. After resetting one cursor to the head, both move one link per step; they converge at the cycle entrance because the collision distance traveled by slow is a multiple of the cycle length."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "trie--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "objective": "Locate a prefix node, select terminal words in its subtree and distinguish creating a path from marking a word ending.",
+  "sourceIds": [
+    "princeton-trie"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Stop after reading the requested prefix",
+    "question": "The trie stores car, cat and dog. Follow the prefix 'ca' from the root. Select the ONE node where the prefix walk stops, before collecting any completions.",
+    "explanation": "A star means a complete stored word. Each edge reads the labeled character. This is an original constructed teaching case.",
+    "steps": [
+      {
+        "title": "Read the exact board",
+        "body": "Root: Empty prefix; c; ca; car ★: Terminal; cat ★: Terminal; d; do; dog ★: Terminal"
+      },
+      {
+        "title": "Apply the rule",
+        "body": "Read c, then a. Stop there even though ca is not itself one of the stored words."
+      },
+      {
+        "title": "Check the result",
+        "body": "Reading c→a reaches ca, a nonterminal prefix node. Its subtree contains terminals car and cat. Requiring a terminal flag before accepting the prefix would incorrectly reject a perfectly valid prefix search."
+      }
+    ],
+    "answer": "ca. Reading c→a reaches ca, a nonterminal prefix node. Its subtree contains terminals car and cat. Requiring a terminal flag before accepting the prefix would incorrectly reject a perfectly valid prefix search."
+  }
+}

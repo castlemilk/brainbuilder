@@ -1,0 +1,29 @@
+{
+  "id": "dp-loop-direction--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "mit-knapsack"
+  ],
+  "objective": "Explain the hidden row represented by a one-dimensional array.",
+  "status": "draft",
+  "content": {
+    "title": "Protect the old row",
+    "question": "Why is capacity processed downward for a once-only positive-weight item?",
+    "explanation": "A take transition reads dp[w-weight]. The previous item row must supply that remainder.",
+    "answer": "The read index is lower than the write index. Moving downward keeps that lower value from the previous item row until after it is read."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Why is capacity processed downward for a once-only positive-weight item?",
+      "options": [
+        "The lower entry has not yet been updated with the current item.",
+        "Descending always makes DP faster than ascending.",
+        "A smaller remaining capacity means the item was already used."
+      ],
+      "answer": 0,
+      "explanation": "Moving downward keeps that lower value from the previous item row until after it is read."
+    }
+  ]
+}

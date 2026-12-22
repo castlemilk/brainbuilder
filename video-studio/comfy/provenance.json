@@ -1,0 +1,55 @@
+{
+  "reviewed_at": "2026-10-05",
+  "workflow_status": "Wan2.2 video API graph reviewed against official source; dry-run and mocked API tested; no diffusion inference performed",
+  "recipe": "Wan2.2 TI2V 5B with ModelSamplingSD3 shift 8, uni_pc/simple sampler and a native SaveWEBM output",
+  "sources": [
+    "https://docs.comfy.org/tutorials/video/wan/wan2_2",
+    "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan2_2_5B_ti2v.json",
+    "https://github.com/Comfy-Org/ComfyUI/blob/master/comfy_extras/nodes_wan.py",
+    "https://github.com/Comfy-Org/ComfyUI/blob/master/comfy_extras/nodes_video.py",
+    "https://github.com/Comfy-Org/ComfyUI/blob/master/server.py",
+    "https://github.com/Comfy-Org/ComfyUI/blob/master/script_examples/basic_api_example.py"
+  ],
+  "local_discovery": {
+    "historical": true,
+    "stage": "Before the isolated local speech-to-text installation on 2026-10-05",
+    "default_server": "http://127.0.0.1:8188",
+    "result": "Connection refused, confirmed with an unsandboxed read",
+    "common_installations_found": [],
+    "models_downloaded": false,
+    "software_installed": false
+  },
+  "speech_to_text": {
+    "verified_at": "2026-10-05",
+    "workflow_status": "Six real local ComfyUI graph executions completed: three released recordings with base.en and three with small.en; JSON/TXT/VTT/SRT downloaded and verified",
+    "local_server": "http://127.0.0.1:8188",
+    "public_server": false,
+    "comfyui_version": "0.38.0",
+    "comfyui_repository": "https://github.com/Comfy-Org/ComfyUI",
+    "comfyui_revision": "5c460d8172fe30761ff67c0df3d5643bb74e0d70",
+    "python_version": "3.13.15",
+    "mlx_whisper_version": "0.4.3",
+    "mlx_version": "0.32.3",
+    "workflow_file": "video-studio/comfy/custom_nodes/brainbuilder_stt/stt.api.json",
+    "verification_file": "video-studio/transcription-verification.json",
+    "published_model": "mlx-community/whisper-small.en-mlx",
+    "published_model_revision": "52a88bf6e98b114a210c21bb83e22d6e1505cb73",
+    "published_cues": {
+      "pair-indices": 98,
+      "meeting-schedule": 109,
+      "weighted-distances": 104
+    },
+    "published_processing_seconds": 14.036,
+    "model_downloads_during_inference": false,
+    "faster_whisper_cuda_inference_benchmarked": false,
+    "comfyui_tts_inference_performed": false,
+    "narration": "Original macOS Samantha synthetic speech",
+    "recognition_human_reviewed": false,
+    "sources": [
+      "https://github.com/Comfy-Org/ComfyUI/blob/5c460d8172fe30761ff67c0df3d5643bb74e0d70/server.py",
+      "https://github.com/Comfy-Org/ComfyUI/blob/5c460d8172fe30761ff67c0df3d5643bb74e0d70/comfy_extras/nodes_audio.py",
+      "https://github.com/ml-explore/mlx-examples/tree/main/whisper",
+      "https://github.com/SYSTRAN/faster-whisper"
+    ]
+  }
+}

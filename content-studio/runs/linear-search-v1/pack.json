@@ -1,0 +1,82 @@
+{
+  "lessons": [
+    {
+      "id": "library-linear-search-first-match",
+      "subject": "Software engineering",
+      "title": "Stop at the first match",
+      "idea": "This is a constructed teaching example using the supplied linearSearch loop. The input is [8, 4, 2, 4], the target is 4, and indices begin at zero. We want the first matching index in the existing list. A direct scan needs no sorting or index setup: compare the current value with 4, advance after a mismatch, and return immediately on a match.",
+      "example": "Keep [8, 4, 2, 4] in its existing order. Its indices are 0, 1, 2 and 3. Set the target to 4 and start at index 0; no comparisons have been made. At index 0 the value is 8. Compare 8 with 4: they differ. One comparison has been made, so the loop advances to index 1. At index 1 the value is 4. Compare 4 with 4: they match. The loop returns index 1 after two comparisons. It never inspects the 2 at index 2 or the later 4 at index 3, because returning ends the search.",
+      "takeaway": "The result is zero-based index 1 after two comparisons. Index 1 is the first match, so the later 4 does not change the answer. The rule is to advance only after a mismatch and stop on the first match; if the loop reaches the end without one, return -1. This works directly on unsorted data with O(1) extra space, but finding a match late or finding none can require n comparisons in the worst case.",
+      "games": [
+        {
+          "kind": "choice",
+          "prompt": "Guided practice: find 4 in [8, 2, 4, 9]. Which index is returned, after how many comparisons?",
+          "options": [
+            "Index 2 after three comparisons",
+            "Index 3 after three comparisons",
+            "Index 2 after four comparisons"
+          ],
+          "answer": 0,
+          "explanation": "Compare 8, then 2, then 4. The third comparison matches at zero-based index 2. The loop returns immediately, so 9 is never checked. Index 3 confuses position with comparison count; four comparisons ignores the early return."
+        },
+        {
+          "kind": "match",
+          "prompt": "Guided practice: connect each scan result to its cost.",
+          "pairs": [
+            {
+              "term": "The first item matches",
+              "meaning": "Return index 0 after one comparison"
+            },
+            {
+              "term": "No item matches in a four-item array",
+              "meaning": "Return -1 after four comparisons"
+            },
+            {
+              "term": "The array is empty",
+              "meaning": "Return -1 after zero comparisons"
+            }
+          ],
+          "explanation": "The loop stops at its first match. With no match it reaches the end; an empty array has no iterations, so it immediately returns -1."
+        },
+        {
+          "kind": "order",
+          "prompt": "Guided practice: order the actions when finding 6 in [9, 3, 6, 1].",
+          "items": [
+            "Compare 9 with 6: no match",
+            "Compare 3 with 6: no match",
+            "Compare 6 with 6: match",
+            "Return index 2 and stop"
+          ],
+          "explanation": "Check indices 0, 1 and 2 in that order. The third comparison finds 6. Returning index 2 stops the loop, so 1 is not checked."
+        }
+      ],
+      "presentation": {
+        "explainer": {
+          "question": "Search the unsorted list [8, 4, 2, 4] once for target 4 without preprocessing. What index does linear search return, how many comparisons does it make, and why does it stop there?",
+          "explanation": "This is a constructed teaching example using the supplied linearSearch loop. The input is [8, 4, 2, 4], the target is 4, and indices begin at zero. We want the first matching index in the existing list. A direct scan needs no sorting or index setup: compare the current value with 4, advance after a mismatch, and return immediately on a match.",
+          "steps": [
+            {
+              "title": "Set up the direct scan",
+              "body": "Keep [8, 4, 2, 4] in its existing order. Its indices are 0, 1, 2 and 3. Set the target to 4 and start at index 0; no comparisons have been made."
+            },
+            {
+              "title": "First comparison: continue",
+              "body": "At index 0 the value is 8. Compare 8 with 4: they differ. One comparison has been made, so the loop advances to index 1."
+            },
+            {
+              "title": "Second comparison: return",
+              "body": "At index 1 the value is 4. Compare 4 with 4: they match. The loop returns index 1 after two comparisons. It never inspects the 2 at index 2 or the later 4 at index 3, because returning ends the search."
+            }
+          ],
+          "answer": "The result is zero-based index 1 after two comparisons. Index 1 is the first match, so the later 4 does not change the answer. The rule is to advance only after a mismatch and stop on the first match; if the loop reaches the end without one, return -1. This works directly on unsorted data with O(1) extra space, but finding a match late or finding none can require n comparisons in the worst case."
+        }
+      },
+      "course": {
+        "id": "library-searching-existing-data",
+        "title": "Searching existing data",
+        "summary": "Use a direct scan, recognize its first-match result and explain its cost.",
+        "position": 1
+      }
+    }
+  ]
+}

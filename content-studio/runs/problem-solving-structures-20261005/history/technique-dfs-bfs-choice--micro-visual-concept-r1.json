@@ -1,0 +1,25 @@
+{
+  "id": "technique-dfs-bfs-choice--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "princeton-graph",
+    "princeton-bfs-paths",
+    "princeton-dfs-frames",
+    "princeton-shortest-paths"
+  ],
+  "objective": "Explain why BFS's first parent gives a fewest-edge route when edges have equal cost.",
+  "status": "draft",
+  "content": {
+    "title": "DFS versus BFS: which first route is shortest?",
+    "question": "DFS versus BFS: which first route is shortest?",
+    "explanation": "The same directed graph gives a two-edge BFS route and a four-edge first DFS route. Arrows labeled BFS and DFS show the reconstructed routes; the cycle arrow returns from 5 to 1. BFS finishes expanding earlier distance layers before later ones. Discovering a vertex from layer d fixes its distance at d+1: a shorter route would already have discovered it. DFS instead pauses a parent's unfinished neighbor scan, follows one child, then resumes the parent. Recording the first discovery parent in either traversal gives a valid route, but only BFS's layer order proves it is shortest in hops. The code below stores a DFS frame [vertex,nextNeighbor] to express that pause explicitly; merely changing a queue into a stack while premarking all its neighbors does not reproduce this parent tree.",
+    "answer": "Compare the same graph through a BFS queue and a DFS frame stack; reconstruct each route and choose by the required guarantee. BFS marks when enqueuing and sets distance and parent once. Its pending queue has nondecreasing distances. DFS marks when entering a child frame; each frame remembers the next unexplored adjacency index, and stack frames form the active source-to-current path. A marked vertex is never entered again."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/technique-dfs-bfs-choice.svg",
+    "alt": "Directed graph: 0 points to 1 and 2; 1 to 3; 3 to 4; 4 to 5; 2 to 5; 5 to 1. Vertex 6 is isolated. BFS's route to 5 is 0→2→5; ordered DFS's first route is 0→1→3→4→5.",
+    "caption": "The same directed graph gives a two-edge BFS route and a four-edge first DFS route. Arrows labeled BFS and DFS show the reconstructed routes; the cycle arrow returns from 5 to 1."
+  }
+}

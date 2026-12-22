@@ -1,0 +1,20 @@
+{
+  "id": "chance-and-counts--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-equally-likely", "authoring-checks"],
+  "objective": "Calculate a probability from favourable and total equally likely outcomes in a simple bag model.",
+  "content": {
+    "title": "See the numerator and denominator",
+    "question": "In a six-counter bag, how does the picture show the probability of drawing blue?",
+    "explanation": "The diagram keeps the individual counters visible. Three blue counters are favourable outcomes, while all six distinguishable counters make up the equally likely sample space. The fraction is therefore 3/6, and simplifying gives 1/2. The picture's colour grouping is a counting aid; it does not replace the favourable-over-total reasoning.",
+    "answer": "The picture shows 3 blue favourable counters among 6 total counters, so P(blue)=3/6=1/2. Count the event first and the complete equally likely bag second."
+  },
+  "media": {
+    "status": "ready",
+    "path": "assets/chance-and-counts-bag.svg",
+    "alt": "Six distinguishable counters sit in a bag: R1, R2, B1, B2, B3 and Y1. The three B counters are blue; the diagram labels favourable count 3, total count 6 and P(blue)=3/6=1/2.",
+    "caption": "Three favourable blue counters over six equally likely counters gives one half."
+  }
+}

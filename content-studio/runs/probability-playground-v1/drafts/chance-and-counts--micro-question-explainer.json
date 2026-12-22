@@ -1,0 +1,14 @@
+{
+  "id": "chance-and-counts--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-equally-likely", "authoring-checks"],
+  "objective": "Calculate a probability from favourable and total equally likely outcomes in a simple bag model.",
+  "content": {
+    "title": "How likely is blue?",
+    "question": "A well-mixed bag has R1, R2, B1, B2, B3 and Y1. What is the probability of drawing a blue counter?",
+    "explanation": "Treat each distinguishable counter as one equally likely outcome. The event is 'draw blue', so count the favourable counters: B1, B2 and B3 give 3. Count every possible counter to get 6 total outcomes. The probability is favourable outcomes divided by total outcomes: 3/6, which simplifies to 1/2. The colours do not need to be equally numerous; the counters need to be equally likely to be drawn.",
+    "answer": "The probability is 3/6 = 1/2, or 50%. Three of the six equally likely counters are blue. The rule is P(event) = favourable equally likely outcomes / total equally likely outcomes."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "technique-duplicate-permutations--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Separate repeated values from repeated item indices.",
+  "status": "draft",
+  "content": {
+    "title": "Which equal choice should be skipped at this depth?",
+    "question": "What does distinctArrangements return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[2,1,1]]. Sorting places equal values beside each other. At a given depth, if equal predecessor i-1 is unused, choosing i would duplicate the branch that starts with i-1. Skip that choice. If i-1 is already used in the current path, i is allowed: this is how an arrangement can contain both equal copies. used[i] identifies an input occurrence; path stores its value. Iterating sorted candidates ascending gives deterministic lexicographic output. Each input index is used at most once in path. Equal unused candidates at the same depth have one canonical first representative, but their remaining copies remain usable at deeper depths.",
+    "answer": "Result: [[1,1,2],[1,2,1],[2,1,1]]. Each input index is used at most once in path. Equal unused candidates at the same depth have one canonical first representative, but their remaining copies remain usable at deeper depths.",
+    "steps": [
+      {
+        "title": "Separate identities from values",
+        "body": "Teaching input [2,1,1] sorts to [1a,1b,2]. The a/b labels explain positions only; output contains ordinary numbers."
+      },
+      {
+        "title": "Choose the first equal copy",
+        "body": "At depth 0 choose 1a. At depth 1, 1b is allowed because 1a is already used. This branch emits [1,1,2]. After undoing 1b, choose 2 then 1b to emit [1,2,1]."
+      },
+      {
+        "title": "Skip a duplicate sibling",
+        "body": "Back at depth 0, 1a is unused again. Skip 1b because its identical predecessor is unused; starting with 1b would repeat those same value arrangements."
+      },
+      {
+        "title": "Finish distinct branches",
+        "body": "Choose 2 at depth 0, then 1a and 1b, emitting [2,1,1]. The checked result is [[1,1,2],[1,2,1],[2,1,1]]. Empty input has one permutation: the empty path, represented by [[]]."
+      }
+    ]
+  }
+}

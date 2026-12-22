@@ -1,0 +1,35 @@
+{
+  "id": "technique-union-find--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-union-find"
+  ],
+  "objective": "Distinguish a parent link from an original graph edge.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: When does an edge merge two components rather than close a cycle?",
+    "question": "Processed edges already connect 0↔1↔2. A new undirected edge [2,0] arrives. What happens to component count?",
+    "explanation": "The new edge closes a cycle inside an existing component. It merges no distinct sets.",
+    "answer": "It stays the same; both endpoints have one root. The new edge closes a cycle inside an existing component. It merges no distinct sets."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Processed edges already connect 0↔1↔2. A new undirected edge [2,0] arrives. What happens to component count?",
+      "options": [
+        "It stays the same; both endpoints have one root",
+        "It decreases by one because another edge arrived",
+        "It increases because a cycle creates a component"
+      ],
+      "answer": 0,
+      "explanation": "The new edge closes a cycle inside an existing component. It merges no distinct sets."
+    }
+  ],
+  "feedback": {
+    "same": "The new edge closes a cycle inside an existing component. It merges no distinct sets.",
+    "less": "Only an edge joining different components decreases the count. This one joins endpoints already connected.",
+    "more": "A cycle is a route property, not a new connected component. The set of connected vertices is unchanged."
+  }
+}

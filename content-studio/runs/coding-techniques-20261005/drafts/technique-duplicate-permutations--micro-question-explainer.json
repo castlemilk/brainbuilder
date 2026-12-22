@@ -1,0 +1,17 @@
+{
+  "id": "technique-duplicate-permutations--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Separate repeated values from repeated item indices.",
+  "status": "draft",
+  "content": {
+    "title": "Which equal choice should be skipped at this depth?",
+    "question": "Which equal choice should be skipped at this depth?",
+    "explanation": "Sorting places equal values beside each other. At a given depth, if equal predecessor i-1 is unused, choosing i would duplicate the branch that starts with i-1. Skip that choice. If i-1 is already used in the current path, i is allowed: this is how an arrangement can contain both equal copies. used[i] identifies an input occurrence; path stores its value. Iterating sorted candidates ascending gives deterministic lexicographic output.",
+    "answer": "Sort values and use index-level visited flags so identical values appear in results without generating the same arrangement repeatedly. Each input index is used at most once in path. Equal unused candidates at the same depth have one canonical first representative, but their remaining copies remain usable at deeper depths."
+  }
+}

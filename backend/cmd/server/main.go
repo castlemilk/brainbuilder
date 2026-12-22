@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/benebsworth/brainbuilder/backend/internal/catalog"
+	"github.com/benebsworth/brainbuilder/backend/internal/coderunner"
 	"github.com/benebsworth/brainbuilder/backend/internal/httpapi"
 )
 
@@ -29,10 +30,40 @@ func main() {
 }
 
 func run(ctx context.Context, getenv func(string) string, stderr io.Writer) error {
+	var executor coderunner.Executor = &coderunner.DisabledExecutor{}
+	image := strings.TrimSpace(getenv("BRAINBUILDER_RUNNER_IMAGE"))
+	if image == "" {
+		image = "brainbuilder-runner:local"
+	}
+	switch getenv("BRAINBUILDER_RUNNER") {
+	case "docker":
+		executor = &coderunner.DockerExecutor{Image: image, Runtime: getenv("BRAINBUILDER_DOCKER_RUNTIME")}
+	case "kubernetes":
+		var err error
+		executor, err = coderunner.NewKubernetesExecutor(image, getenv("BRAINBUILDER_EXECUTION_NAMESPACE"), getenv("BRAINBUILDER_RUNTIME_CLASS"))
+		if err != nil {
+			return fmt.Errorf("configure execution backend: %w", err)
+		}
+	case "", "disabled":
+	default:
+		return errors.New("BRAINBUILDER_RUNNER must be docker, kubernetes or disabled")
+	}
+	catalogPath := getenv("BRAINBUILDER_CODING_CATALOG")
+	if catalogPath == "" {
+		catalogPath = "../packages/learning-model/src/coding-catalog.json"
+	}
+	runner, err := coderunner.Load(catalogPath, executor)
+	if err != nil {
+		return err
+	}
 	srv := &http.Server{
 		Addr:              serverAddr(getenv),
-		Handler:           httpapi.NewHandler(catalog.NewService()),
+		Handler:           httpapi.NewHandler(catalog.NewService(), runner),
 		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
+		WriteTimeout:      45 * time.Second,
+		IdleTimeout:       60 * time.Second,
+		MaxHeaderBytes:    16 << 10,
 	}
 
 	errCh := make(chan error, 1)

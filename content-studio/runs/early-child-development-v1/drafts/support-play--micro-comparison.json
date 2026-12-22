@@ -1,0 +1,32 @@
+{
+  "id": "support-play--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "unicef-play-small-hint",
+    "harvard-play-scaffolding",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Choose a small, responsive amount of help during safe play while leaving the child an active role in exploring.",
+  "content": {
+    "title": "Watch, hint, or do the whole thing?",
+    "question": "In a safe hiding game, a child asks for a hint. How is offering a clue different from immediately revealing the hidden toy?",
+    "explanation": "Compare the adult actions against two criteria: does the response address the request, and does it leave the child an active search? A relevant clue addresses “Give me a hint” while leaving a place to investigate. Revealing the toy completes the search instead. Quietly watching can fit a child who is happily exploring without help, but the cue in this example is a request for assistance. If the child asks to finish or the activity is unsuitable, end or adapt it instead of insisting the child find the toy.",
+    "answer": "For a child asking for a hint, offer a relevant clue and leave the search available. Watch when help is not wanted, and adjust when more support or an ending is needed. The cue and safe activity determine the useful amount of help."
+  },
+  "slides": [
+    {
+      "title": "What is the child asking for?",
+      "body": "Fictional setup: a safe hiding game uses an appropriate large soft toy. The child asks, “Give me a hint.” A clue responds to that request. Watching without a response leaves the request unanswered; revealing the toy gives the entire solution."
+    },
+    {
+      "title": "What remains for the child?",
+      "body": "A clue: there is still a place to investigate. Revealing the toy: that search is complete. Both are adult actions; the useful distinction is how much of this requested task remains with the child."
+    },
+    {
+      "title": "Let the cue set the help",
+      "body": "For a child asking for a hint, offer a relevant clue and leave the search available. Watch when help is not wanted, and adjust when more support or an ending is needed. The cue and safe activity determine the useful amount of help."
+    }
+  ]
+}

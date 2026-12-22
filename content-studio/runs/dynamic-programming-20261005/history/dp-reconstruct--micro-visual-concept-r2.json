@@ -1,0 +1,22 @@
+{
+  "id": "dp-reconstruct--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 2,
+  "sourceIds": [
+    "mit-dp-reconstruction"
+  ],
+  "objective": "Recover one optimal LCS from a full length table.",
+  "status": "draft",
+  "content": {
+    "title": "How does a length table recover an actual subsequence?",
+    "question": "How can an optimal table value be traced back to an actual common subsequence?",
+    "explanation": "The table still stores optimal LCS prefix lengths. During recovery, cursor (i,j) describes the prefixes whose remaining selected characters are not yet emitted. Each recovery move follows a dependency that preserves the optimum. A matching diagonal reduces the remaining optimal length by one and supplies a selected character. A skip with equal optimal value discards a character that need not appear. Tie rules select one valid optimum, not necessarily a lexicographically smallest one. At (1,2), A matches A: collect A and move to (0,1). Stop at the empty prefix and reverse [C,A] to obtain AC. BC is another valid optimum under a different tie choice.",
+    "answer": "Walk backward through optimal dependencies, define a tie rule, and reverse collected characters. Collected characters form the suffix of one optimal common subsequence in reverse order; the cursor cell gives the remaining prefix length to recover."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-reconstruct.svg",
+    "alt": "Original strings ABC and BAC; full LCS table; choose above on ties. Rows [\"∅\",\"A\",\"AB\",\"ABC\"], columns [\"∅\",\"B\",\"BA\",\"BAC\"], values [[0,0,0,0],[0,0,1,1],[0,1,1,1],[0,1,1,2]]. At (1,2), A matches A: collect A and move to (0,1). Stop at the empty prefix and reverse [C,A] to obtain AC. BC is another valid optimum under a different tie choice.",
+    "caption": "At (1,2), A matches A: collect A and move to (0,1). Stop at the empty prefix and reverse [C,A] to obtain AC. BC is another valid optimum under a different tie choice."
+  }
+}

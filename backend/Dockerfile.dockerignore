@@ -1,0 +1,13 @@
+**
+!backend/
+!backend/**
+backend/server
+backend/bin/**
+backend/**/*_test.go
+backend/runner/**
+backend/**/__pycache__/**
+backend/**/.env*
+backend/**/.git/**
+backend/**/.aws/**
+backend/**/.codex/**
+backend/**/.agents/**

@@ -1,0 +1,12 @@
+{
+  "id": "technique-frequency-signatures--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash"
+  ],
+  "objective": "Construct an unambiguous lowercase-letter frequency signature.",
+  "status": "skipped",
+  "reason": "The exact states for why is a frequency signature stronger than a letter set? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (After counting a processed prefix, each count equals that character’s occurrences in that prefix. During grouping, each group contains exactly previously seen words with its signature, in their original order.)."
+}

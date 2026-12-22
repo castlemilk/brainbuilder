@@ -1,0 +1,14 @@
+{
+  "id": "technique-lru-recency--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash",
+    "princeton-basics",
+    "ecma-map"
+  ],
+  "objective": "Separate lookup order from recency order.",
+  "status": "skipped",
+  "reason": "The exact states for how do you find a key quickly and move it to most recent? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Every resident key maps to exactly one linked node; the list and hash table contain the same residents. From head to tail, nodes are ordered most recently touched to least recently touched.)."
+}

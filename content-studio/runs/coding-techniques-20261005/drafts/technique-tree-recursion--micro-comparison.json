@@ -1,0 +1,12 @@
+{
+  "id": "technique-tree-recursion--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Distinguish node-count height from edge-count height.",
+  "status": "skipped",
+  "reason": "The objective applies what answer must each subtree return? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Summing child heights counts two branches and does not measure one root-to-leaf path.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "technique-distinct-window--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Update a nondecreasing left boundary after repeated characters.",
+  "status": "draft",
+  "content": {
+    "title": "When must a sliding window’s left edge move?",
+    "question": "What does longestDistinctASCII return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [\"abcbde\"]. Appending character c at right only introduces a duplicate if c appeared at or after the current left boundary. Moving left to one past that occurrence removes exactly the conflict while preserving the longest valid window ending at right. A recorded occurrence outside the current window must not move left backward, so take max(left,last[c]+1). Both boundaries only advance; each right endpoint is considered once. The maximum of these valid ending windows is the overall optimum, because any valid substring ending at right is no longer than the longest one retained there. After processing right, text[left..right] contains no repeated characters and left never decreases. last[c] stores c’s most recent processed index; best stores the largest valid window length already encountered.",
+    "answer": "Result: 4. After processing right, text[left..right] contains no repeated characters and left never decreases. last[c] stores c’s most recent processed index; best stores the largest valid window length already encountered.",
+    "steps": [
+      {
+        "title": "Grow a valid prefix",
+        "body": "Teaching example: text=\"abcbde\". At right=0,1,2 the windows are a, ab, abc, with left=0 and best=3."
+      },
+      {
+        "title": "Remove the repeated character",
+        "body": "At right=3, b was last at 1 inside [0,2]. Set left=max(0,1+1)=2. Window \"cb\" spans [2,3], length 2; record b→3. best stays 3."
+      },
+      {
+        "title": "Grow after the repair",
+        "body": "At right=4 and 5, d and e have not appeared. Keep left=2. The windows become \"cbd\" and \"cbde\"; lengths 3 and 4. Final result is 4."
+      },
+      {
+        "title": "Protect against stale positions",
+        "body": "For \"abba\", after the second b, left=2. The final a was last at 0, outside the window. max(2,0+1)=2 keeps window \"ba\" valid; setting left=1 would wrongly include both bs."
+      }
+    ]
+  }
+}

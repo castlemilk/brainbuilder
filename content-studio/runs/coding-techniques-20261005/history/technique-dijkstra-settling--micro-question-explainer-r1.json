@@ -1,0 +1,18 @@
+{
+  "id": "technique-dijkstra-settling--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-shortest-paths",
+    "princeton-pq"
+  ],
+  "objective": "Distinguish tentative relaxation from final settlement.",
+  "status": "draft",
+  "content": {
+    "title": "When can a tentative distance become final?",
+    "question": "What does settledDistances return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [5,[[0,1,7],[0,2,2],[2,1,1],[1,3,2],[2,3,9]],0]. Relaxing v→w asks whether the best known route to v plus that edge improves w. The smallest unsettled tentative vertex can be finalized: any alternative route must pass through a remaining frontier vertex whose tentative distance is no smaller, and nonnegative edges cannot reduce that cost. With negative weights this argument fails. The public exercise uses a scan to select each next vertex, not a heap. Settled vertices have final shortest distances. Every finite unsettled distance is the cost of some discovered path, and relaxation only lowers it.",
+    "answer": "Result: [0,3,2,5,-1]. Settled vertices have final shortest distances. Every finite unsettled distance is the cost of some discovered path, and relaxation only lowers it."
+  }
+}

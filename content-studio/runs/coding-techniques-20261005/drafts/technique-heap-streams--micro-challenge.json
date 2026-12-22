@@ -1,0 +1,35 @@
+{
+  "id": "technique-heap-streams--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-pq"
+  ],
+  "objective": "Represent heap candidates with value, stream index, and item index.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Why is one head per sorted stream enough?",
+    "question": "Current heads are 4 from stream A and 6 from stream B. After emitting A’s 4, its next value is 9. Which candidate is emitted next?",
+    "explanation": "Replace A’s candidate with 9, then compare current heads 9 and 6. B’s 6 is the smallest remaining value.",
+    "answer": "B’s 6.. Replace A’s candidate with 9, then compare current heads 9 and 6. B’s 6 is the smallest remaining value."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Current heads are 4 from stream A and 6 from stream B. After emitting A’s 4, its next value is 9. Which candidate is emitted next?",
+      "options": [
+        "B’s 6.",
+        "A’s 9.",
+        "Both 9 and 6 together."
+      ],
+      "answer": 0,
+      "explanation": "Replace A’s candidate with 9, then compare current heads 9 and 6. B’s 6 is the smallest remaining value."
+    }
+  ],
+  "feedback": {
+    "a": "Replace A’s candidate with 9, then compare current heads 9 and 6. B’s 6 is the smallest remaining value.",
+    "b": "The source that just won does not keep priority. The heap must recompare updated heads.",
+    "c": "Each extraction emits the smallest single candidate and advances only its source; emitting 9 before 6 breaks sorted order."
+  }
+}

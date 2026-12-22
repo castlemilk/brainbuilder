@@ -1,0 +1,20 @@
+{
+  "id": "independent-draws--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-replacement", "authoring-checks"],
+  "objective": "Explain why replacing and remixing a drawn counter leaves the next-draw probability unchanged, even after a streak.",
+  "content": {
+    "title": "A returned bag has the same state",
+    "question": "What should you notice when a blue streak is followed by replacement and remixing?",
+    "explanation": "The paired snapshots show the state that matters before the next draw. The three blue counters and three non-blue counters appear in both snapshots. The streak is shown between them as a record, but the returned counters restore the same six-counter sample space. This is why the next blue probability remains 3/6=1/2.",
+    "answer": "Notice that replacement restores the same three blue counters among six total counters. Even after the blue streak, the next-draw probability is 3/6=1/2; the recorded streak did not change the bag."
+  },
+  "media": {
+    "status": "ready",
+    "path": "assets/independent-draws-return.svg",
+    "alt": "Two identical bag snapshots each contain B1, B2, B3, R1, R2 and Y1. An arrow between them says return plus remix, with a blue-blue-blue streak underneath. The right snapshot labels P(blue)=3/6=1/2.",
+    "caption": "Returning and remixing restores the same six-counter state after any streak."
+  }
+}

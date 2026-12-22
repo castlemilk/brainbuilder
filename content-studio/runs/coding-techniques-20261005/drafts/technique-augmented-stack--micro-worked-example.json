@@ -1,0 +1,35 @@
+{
+  "id": "technique-augmented-stack--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Maintain one minimum summary per stack entry.",
+  "status": "draft",
+  "content": {
+    "title": "How can a popped minimum restore the previous minimum?",
+    "question": "What does stackWithMinimum return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[[\"push\",7],[\"push\",3],[\"push\",3],[\"min\"],[\"pop\"],[\"min\"],[\"pop\"],[\"min\"]]]. A single global minimum is easy to update when pushing but insufficient when popping that minimum: the earlier minimum must be recovered. Instead each entry stores [value,minimum-so-far]. A new entry’s minimum is min(value,old-top-minimum). Popping reveals the previous prefix and its already-correct summary. Duplicate minima are naturally preserved because each stack depth has its own summary. This achieves constant-time min without rescanning or searching a separate structure. Entry i’s second field equals the minimum of values from entry 0 through i. Therefore the top summary is exactly the current stack minimum.",
+    "answer": "Result: [null,null,null,3,3,3,3,7]. Entry i’s second field equals the minimum of values from entry 0 through i. Therefore the top summary is exactly the current stack minimum.",
+    "steps": [
+      {
+        "title": "Attach prefix summaries",
+        "body": "Teaching operations: push(7),push(3),push(3). Entries are [7,7],[3,3],[3,3]. Every push returns null."
+      },
+      {
+        "title": "Read without removing",
+        "body": "min returns 3 from the top summary. Pop returns the top value 3 and leaves [7,7],[3,3]."
+      },
+      {
+        "title": "Preserve repeated minima",
+        "body": "The next min still returns 3 because another 3 remains. Pop removes that second 3 and exposes [7,7]."
+      },
+      {
+        "title": "Recover the older summary",
+        "body": "The last min returns 7. Results for all eight operations are [null,null,null,3,3,3,3,7]; an empty min/top/pop would return null."
+      }
+    ]
+  }
+}

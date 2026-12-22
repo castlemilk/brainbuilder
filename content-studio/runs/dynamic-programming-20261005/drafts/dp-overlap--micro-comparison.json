@@ -1,0 +1,11 @@
+{
+  "id": "dp-overlap--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Recognize repeated subproblems in a recursion tree.",
+  "status": "skipped",
+  "reason": "The objective Recognize repeated subproblems in a recursion tree. is resolved through its state transition and changed-case application. The existing pitfall (A short recursive function can still do exponential work.) supplies the relevant boundary; a standalone alternatives card would repeat that boundary without adding a new decision for this objective."
+}

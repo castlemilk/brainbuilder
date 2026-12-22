@@ -1,0 +1,12 @@
+{
+  "id": "technique-tree-visit-order--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Trace preorder, inorder, and postorder through the same tree.",
+  "status": "skipped",
+  "reason": "The objective applies where should the root be recorded in a traversal? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Inorder is a visit order, not a sorting function for an arbitrary tree.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

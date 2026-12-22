@@ -1,0 +1,16 @@
+{
+  "id": "dp-knapsack--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "mit-knapsack"
+  ],
+  "objective": "Define a prefix-of-items and capacity state.",
+  "status": "draft",
+  "content": {
+    "title": "Why does choosing an item move to the previous row?",
+    "question": "Why must an at-most-once knapsack transition read the previous item layer?",
+    "explanation": "An optimal subset either contains the current item or does not. If taken, all remaining items must come from the previous prefix, preventing reuse. The best legal subset from that prefix supplies the optimal remainder. State: value[i][w] is the maximum total value using only the first i items with total weight at most w. Recurrence: Skip item i-1: value[i-1][w]. If its weight fits, take it: itemValue + value[i-1][w-itemWeight]. Store the larger candidate. Base: value[0][w] = 0 for every w: no items produce value zero under an at-most capacity. value[i][0] = 0 for positive-weight items. Order: Fill i from 1 through itemCount. For each row, fill capacities 0 through capacity; every transition reads the previous item row.",
+    "answer": "The previous item layer contains solutions that cannot already include the current item. Taking it once adds its value to a smaller-capacity state from that layer, while skipping reads the same-capacity previous-layer state. Reading a current-layer predecessor can allow the same item to be selected again and changes the problem."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "technique-graph-frontiers--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-graph"
+  ],
+  "objective": "Build directed adjacency lists without inventing reverse edges.",
+  "status": "skipped",
+  "reason": "The exact states for which frontier finds the fewest hops? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (BFS marks a vertex when enqueuing it, once, with its final minimum hop count. This DFS variant marks on removal, ignores later duplicate removals, and reverses neighbor pushes to preserve input-order exploration.)."
+}

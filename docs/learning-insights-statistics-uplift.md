@@ -1,0 +1,30 @@
+# Learning insights and statistics uplift
+
+Learning insights and Statistics now share a factual Progress utility on web and native, continuing compact Home’s ivory/sage/teal, short Fraunces headings, Outfit web/system native body, flat fine-divided rows and 48/52-unit controls. The existing six destinations remain. [DESIGN continuation](../DESIGN.md#learning-insights-and-statistics-continuation--november-2026) records the durable visual rules; [surface brief](../.impeccable/surfaces/learning-insights-statistics-uplift.md) records scope.
+
+Insights shows an inclusive 7/30-day range, explicit span, recorded days and exact/minimum practices. Seven days produces seven daily rows; thirty days produces five contiguous blocks of up to seven dates. Dates and counts are visible; each bar divides its count by the largest displayed count, never by a goal. The [shared model](../packages/learning-model/src/learning-insights.ts) owns computation and the following definitions.
+
+| Whole-record figure | Counting criterion and coverage |
+| --- | --- |
+| Recorded practices | Idea checks plus confidence choice; repeats count. Uses the larger of positive saved idea counters and retained-date minimums. Lower bound when daily totals are incomplete or counters cannot cover the retained minimum; “At least” is explicit. Not time-filtered. |
+| Ideas with practice records | Each saved idea with at least one practice counts once, including unavailable ideas. A date without an idea record cannot identify an idea. |
+| Ideas practiced again | Each idea with at least two saved practices counts once; both can be on the same day. Not a repeat-session total or recall measure. |
+| Micro sessions finished | Every planned idea’s checks and confidence choice must finish. Each session counts once; leaving early does not complete it. Course completions/feed viewing remain separate. |
+| Learning days retained | Each retained local date with practice counts once regardless of goal or daily total. Up to 365 dates, future dates excluded; not an all-time history. |
+| Available reviews | Distinct currently available built-in/imported library IDs whose saved next-review date is due. Review suggestions do not establish understanding. |
+
+Counters and retained dates can cover different periods. Counts describe activity on this device, with no mastery, accuracy, measured minutes, improvement, efficacy or sync claim. No new schema, event log or preference mutation was added.
+
+Web `/insights`, `/insights/statistics` and metric detail retain Progress selection and carry range through detail/back, including invalid-metric recovery. Native view/range/metric live in a stable Progress child through appearance/type changes. Thirty-second and focus/foreground refresh updates the local date without replacing that owner. Learn, Progress/review, History and Help open real destinations. Native History uses an optional activity initial view; ordinary calendar entry still opens Calendar.
+
+Narrow web values wrap below labels; native text scales fully, stacks tabs/date labels at enlarged sizes and grows rows/actions naturally. Semantic dark roles and parent scrolling preserve legibility. No records, no practice in a selected period, unreadable storage and native pending reads are separate states. Unreadable storage suppresses figures, preserves records and offers Help.
+
+The built-in [triptych](../.impeccable/mocks/learning-insights/learning-insights-statistics-v1.png) with [exact prompt](../.impeccable/mocks/learning-insights/learning-insights-statistics-v1.prompt.txt) and [provenance](../.impeccable/mocks/learning-insights/learning-insights-statistics-v1.json) guided the extension of the [compact incumbent](../.impeccable/mocks/today/compact-session-v1.png). Its values, proportions and chrome are illustrative. No runtime bitmap or locked comp obligation was introduced.
+
+The independent full [finish review](../.impeccable/review/learning-insights-statistics/finish-review.md) returned **ship**, with no material fixes. [Validation](../.impeccable/review/learning-insights-statistics/validation.json) records 112 focused passing tests (27 model, 48 web, 37 native), both typechecks, web production, iOS Release and Android export. Three actual unseeded web journeys passed at 1440/390/320; two native journeys passed on iPhone 17 Pro and iPad Pro 11-inch M5, iOS 26.5, including actual production checks/confidence completion. Other native data states use isolated real-model inputs.
+
+The [capture manifest](../.impeccable/review/learning-insights-statistics/capture-manifest.json) contains 77 decoded/dimensioned/hashed PNGs (39 web, 38 native), across 16 final contact sheets inspected in full review with critical originals. Dark/accessibility-extra-large, tablet landscape and one focused native chart evidence recapture are included. No production fix was needed. [Source proof](../.impeccable/review/learning-insights-statistics/source-proof.json) covers nine production files. One web detector reported no findings; no native or repeat detector ran.
+
+Main [cleanup](../.impeccable/review/learning-insights-statistics/cleanup.json) and [recapture cleanup](../.impeccable/review/learning-insights-statistics/recapture-cleanup.json) passed: isolated review apps removed, task host stopped, light/large/portrait restored, latest normal Release installed/launched on the original phone with learner data preserved. Existing preview remains. Android is export-only; no Android runtime, physical-device, VoiceOver, maximum-text or performance claim is supported. No commit or deployment occurred.
+
+The [documentation boundary](../.impeccable/review/learning-insights-statistics/documentation-boundary.json), [scoped sidecar](../.impeccable/review/learning-insights-statistics/design-scoped.json) and [receipt](../.impeccable/review/learning-insights-statistics/documenter-receipt.md) preserve historical DESIGN and sidecar authority. Review fixtures, capture failures and incidental generated styling are deliberately not canonized.

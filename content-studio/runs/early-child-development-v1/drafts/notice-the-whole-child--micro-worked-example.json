@@ -1,0 +1,30 @@
+{
+  "id": "notice-the-whole-child--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "rcn-development-domains"
+  ],
+  "objective": "Recognise that one everyday play moment can involve movement, communication, thinking and social-emotional development together.",
+  "content": {
+    "title": "Describe the moment before judging it",
+    "question": "What can you reasonably say about Jo’s ball game?",
+    "explanation": "In this fictional play moment, rolling uses movement, watching the result involves thinking, asking communicates, and sharing a turn involves a relationship. These are connected ways of describing one experience. You do not need to turn each area into a separate drill. A single observation also cannot tell you a child’s overall developmental level.",
+    "answer": "Jo’s ball game can involve movement, thinking, communication and social-emotional experience together. This describes one moment through several lenses; it does not establish Jo’s overall development, school readiness or a diagnosis.",
+    "steps": [
+      {
+        "title": "Start with what happened",
+        "body": "Fictional observation: Jo rolls a large, age-appropriate ball towards a caregiver, watches it stop, then says “again”. The caregiver joins the next turn."
+      },
+      {
+        "title": "Look through several lenses",
+        "body": "Rolling is movement. Watching where the ball stops can involve attention. “Again” communicates a request. Sharing the activity includes a social exchange. These descriptions can overlap."
+      },
+      {
+        "title": "Keep the conclusion bounded",
+        "body": "We can describe several areas involved in this moment. We cannot infer Jo’s overall development, readiness for school or a diagnosis from it. Offer another safe turn if Jo remains interested."
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "technique-modular-reversal--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Normalize a rotation count before moving values.",
+  "status": "draft",
+  "content": {
+    "title": "Why do three reversals rotate a sequence?",
+    "question": "Why do three reversals rotate a sequence?",
+    "explanation": "Write the input as A followed by B, where B has k items. A right rotation must produce B followed by A while preserving each block’s internal order. Reversing the whole input creates reverse(B) followed by reverse(A); reversing each block separately restores B and A. Rotating n positions restores the original order, so k=steps modulo n removes complete turns. Check n=0 before taking the remainder; the empty sequence has no rotation boundaries.",
+    "answer": "During one reversal, items outside the active [left,right] interval are already in their final reversed positions. After all three reversals, the last k original items precede the first n-k original items in their original relative order."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "technique-dfs-bfs-choice--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "princeton-graph",
+    "princeton-bfs-paths",
+    "princeton-dfs-frames",
+    "princeton-shortest-paths"
+  ],
+  "objective": "Explain why BFS's first parent gives a fewest-edge route when edges have equal cost.",
+  "status": "draft",
+  "content": {
+    "title": "Predict, apply, transfer: DFS versus BFS: which first route is shortest?",
+    "question": "Guided check: in the worked graph, BFS has just expanded 0 then 1. Which pending queue and parent of 3 follow?",
+    "explanation": "Three increasingly demanding decisions: guided prediction, a changed state, then choosing under changed constraints. Every option has causal feedback. Retry assistance is learning activity, not a claim of unassisted mastery.",
+    "answer": "Pending [2,3]; parent[3]=1. Vertex 2 was already waiting when 1 discovered 3. FIFO keeps 2 ahead of 3, and discovery records 1 as 3's parent.\nBFS [0,2]; DFS [0,1,3,2]. BFS discovers both direct neighbors of 0 before expanding 1. Frame-based DFS suspends 0's scan after entering 1, so it first discovers 2 through 3.\nA weighted shortest-path method, such as Dijkstra. The two-edge route costs 2, less than the direct edge's 9. Dijkstra's nonnegative-weight relaxation proof targets cost; BFS's layer proof targets edge count."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Guided check: in the worked graph, BFS has just expanded 0 then 1. Which pending queue and parent of 3 follow?",
+      "options": [
+        "Pending [2,3]; parent[3]=1",
+        "Pending [3,2]; parent[3]=1",
+        "Pending [2,3]; parent[3]=0"
+      ],
+      "answer": 0,
+      "explanation": "Pending [2,3]; parent[3]=1. Vertex 2 was already waiting when 1 discovered 3. FIFO keeps 2 ahead of 3, and discovery records 1 as 3's parent."
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apply: ordered directed edges are 0→1, 0→2, 1→3, 3→2. Starting at 0, which routes to 2 does this BFS and frame-based DFS record?",
+      "options": [
+        "BFS [0,2]; DFS [0,1,3,2]",
+        "Both [0,2]",
+        "Both [0,1,3,2]"
+      ],
+      "answer": 0,
+      "explanation": "BFS [0,2]; DFS [0,1,3,2]. BFS discovers both direct neighbors of 0 before expanding 1. Frame-based DFS suspends 0's scan after entering 1, so it first discovers 2 through 3."
+    },
+    {
+      "kind": "choice",
+      "prompt": "Transfer: route 0→2 costs 9. Route 0→1→2 costs 1+1. All costs are nonnegative. Which guarantee selects the cheapest route?",
+      "options": [
+        "A weighted shortest-path method, such as Dijkstra",
+        "BFS, because one edge is always cheapest",
+        "DFS, because its first route always minimizes cost"
+      ],
+      "answer": 0,
+      "explanation": "A weighted shortest-path method, such as Dijkstra. The two-edge route costs 2, less than the direct edge's 9. Dijkstra's nonnegative-weight relaxation proof targets cost; BFS's layer proof targets edge count."
+    }
+  ],
+  "feedback": [
+    {
+      "fifo": "Vertex 2 was already waiting when 1 discovered 3. FIFO keeps 2 ahead of 3, and discovery records 1 as 3's parent.",
+      "branch": "Putting the newly discovered 3 ahead of waiting 2 follows the branch immediately. A BFS queue appends 3 behind 2.",
+      "source": "The pending queue is right, but there is no 0→3 edge. A parent records the actual vertex that discovered 3: vertex 1."
+    },
+    {
+      "different": "BFS discovers both direct neighbors of 0 before expanding 1. Frame-based DFS suspends 0's scan after entering 1, so it first discovers 2 through 3.",
+      "both-direct": "That would premark 2 while entering 1. These DFS frames first finish the 1→3 branch, reaching 2 there before resuming 0's second neighbor.",
+      "both-long": "DFS takes that branch, but BFS already discovers 2 by the direct edge. It never rewrites 2's parent through a longer route."
+    },
+    {
+      "weighted": "The two-edge route costs 2, less than the direct edge's 9. Dijkstra's nonnegative-weight relaxation proof targets cost; BFS's layer proof targets edge count.",
+      "bfs": "One edge is fewest hops, but costs differ. BFS would choose the edge costing 9 rather than the two edges totaling 2.",
+      "dfs": "This neighbor order might happen to visit the cheaper branch first. Changing the order defeats that coincidence; DFS supplies no minimum-cost guarantee."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "choose-linear-search--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["linear-definition", "linear-loop"],
+  "objective": "Choose a direct scan for an unsorted array without preprocessing, trace its first-match result, and explain its comparison cost.",
+  "content": {
+    "title": "The match ends the scan",
+    "question": "When finding 6 in [9, 3, 6, 1], why does linear search stop before checking the last value?",
+    "explanation": "The diagram keeps the unsorted array in its existing order. Values and zero-based indices are shown separately. Comparison 1 checks 9 against 6; comparison 2 checks 3 against 6. Neither matches, so the scan advances. Comparison 3 checks 6 against 6 at index 2. The loop returns that index immediately. The dashed final cell is labelled not read: the value 1 is outside this search's actual sequence of comparisons. This is a constructed teaching example. For a one-off lookup without preprocessing, a direct scan needs no sorted input or extra index. Its cost depends on where the first match occurs; if there is no match, it must inspect the entire array before returning -1.",
+    "answer": "The first match is 6 at zero-based index 2, reached after three comparisons. Returning immediately leaves 1 unchecked. Linear search works directly on this unsorted array and uses constant extra space, but in the worst case it checks all n elements. It trades no preprocessing for a potentially complete scan."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/linear-search-scan.svg",
+    "alt": "Linear search for 6 in the unsorted array [9, 3, 6, 1], with indices 0, 1, 2, 3. Numbered comparisons check 9, then 3, then 6. The third comparison matches and returns index 2. The last value, 1, is labelled not read. The diagram notes that a worst-case scan checks every element.",
+    "caption": "Follow the comparison numbers, then notice the unvisited final cell: a first-match return stops the scan. Three comparisons find 6 at index 2. Original instructional diagram from the supplied loop, not a record of measured data."
+  }
+}

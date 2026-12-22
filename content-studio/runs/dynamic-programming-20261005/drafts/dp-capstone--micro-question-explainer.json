@@ -1,0 +1,17 @@
+{
+  "id": "dp-capstone--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "mit-dp-prefixes",
+    "mit-dp-costs"
+  ],
+  "objective": "Select state information from a changed objective.",
+  "status": "draft",
+  "content": {
+    "title": "How do you derive the method when the objective changes?",
+    "question": "How must boolean word segmentation change when the objective becomes the fewest words?",
+    "explanation": "Any segmentation ends with a dictionary word. Removing it leaves a smaller prefix whose minimum word count is reusable. Adding one accounts for the final word, and taking the minimum selects the best boundary. This combines prefix states with exact-target minima; it does not require memorizing a new template. State: count[end] is the fewest nonempty dictionary words whose concatenation is text[0:end]; infinity means the prefix cannot be segmented. Recurrence: count[end] = min(1 + count[start]) over reachable start < end for which text[start:end] is a dictionary word. Base: count[0] = 0 words. Other prefixes start unreachable. Return -1 if the full text remains unreachable. Order: Increase end so every earlier start is complete. Try all candidate starts, rather than stopping at the first feasible segmentation.",
+    "answer": "Replace boolean reachability with the minimum number of words for each prefix. Set count[0]=0 and other cells unreachable. For every dictionary word ending here with a reachable preceding prefix, minimize one plus that prefix's count. Increase the prefix length to respect dependencies and return -1 when the full prefix remains unreachable."
+  }
+}

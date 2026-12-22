@@ -2,17 +2,27 @@
   "expo": {
     "name": "Brainbuilder",
     "slug": "brainbuilder",
-    "version": "0.1.0",
+    "version": "1.0",
+    "description": "A warm, tactile learning instrument for focused practice in short sessions.",
     "orientation": "portrait",
     "scheme": "brainbuilder",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
     "assetBundlePatterns": ["**/*"],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.brainbuilder.app",
+      "buildNumber": "3",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "com.brainbuilder.app",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#f8f1e5"
+        "backgroundColor": "#f8f1e5",
+        "foregroundImage": "./assets/icon.png"
       }
     }
   }

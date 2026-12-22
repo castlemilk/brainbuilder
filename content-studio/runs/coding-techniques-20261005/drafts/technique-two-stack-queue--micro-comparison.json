@@ -1,0 +1,12 @@
+{
+  "id": "technique-two-stack-queue--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Simulate FIFO reads with two LIFO stacks.",
+  "status": "skipped",
+  "reason": "The objective applies when may a queue safely reverse its incoming stack? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Transfer only when outgoing is empty.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

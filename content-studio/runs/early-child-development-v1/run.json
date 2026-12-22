@@ -1,0 +1,362 @@
+{
+  "version": 1,
+  "brief": {
+    "id": "early-child-development-v1",
+    "topic": "Small moments, growing minds: early child development",
+    "subject": "Child development",
+    "audience": "Parents and caregivers new to early child development, supporting children from birth to five; no specialist knowledge assumed.",
+    "scope": "An introductory caregiver course, not training to diagnose, assess or treat a child. Scenarios are fictional teaching examples; described child responses are setup facts, not promised effects or age norms. Practice assesses adult understanding, never a child's milestones. Avoid age-specific thresholds, feeding/sleep prescriptions and medical treatment claims. Use supportive language without implying perfect responsiveness or expensive equipment is required. Australian help wording: GP or child and family health nurse; outside Australia use the local child-health service. Do not export US screening schedules as Australian requirements.",
+    "design": "Useful curiosity → visible reasoning → purposeful participation → explained resolution, under reader control. Select six complementary lessons from six format evaluations per objective. No visible 01/02/03 instructional template, redundant answer reveal, timed text or pretend video. Generated cover is illustrative context; SVG diagrams encode exact relationships. Read/play activities are flexible invitations, not required tests. All knowledge claims retain source boundaries; activities are author-created applications, not clinical protocols.",
+    "objectives": [
+      {
+        "id": "notice-the-whole-child",
+        "statement": "Recognise that one everyday play moment can involve movement, communication, thinking and social-emotional development together.",
+        "prerequisites": []
+      },
+      {
+        "id": "return-a-childs-cue",
+        "statement": "Choose a responsive next turn that follows a young child's cue and leaves room for their response or a break.",
+        "prerequisites": [
+          "notice-the-whole-child"
+        ]
+      },
+      {
+        "id": "share-a-book",
+        "statement": "Turn a shared-book moment into a two-way exchange by following the child's interest and responding without requiring a correct spoken answer.",
+        "prerequisites": [
+          "return-a-childs-cue"
+        ]
+      },
+      {
+        "id": "support-play",
+        "statement": "Choose a small, responsive amount of help during safe play while leaving the child an active role in exploring.",
+        "prerequisites": [
+          "return-a-childs-cue"
+        ]
+      },
+      {
+        "id": "support-big-feelings",
+        "statement": "Respond to a young child's big feelings with calm support and a safe boundary before trying to teach a new solution.",
+        "prerequisites": [
+          "return-a-childs-cue"
+        ]
+      },
+      {
+        "id": "notice-and-seek-support",
+        "statement": "Distinguish everyday developmental observations from formal screening and choose a timely professional conversation when concerned or when a child loses a skill.",
+        "prerequisites": [
+          "notice-the-whole-child"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "harvard-serve-return",
+        "location": "https://developingchild.harvard.edu/key-concept/serve-and-return/ — Key Takeaways and Fast Facts; accessed 2026-09-09.",
+        "text": "Responsive exchanges with caring adults support early communication and social skills. A child's gestures or sounds can start an exchange; an adult can respond with acknowledgement, words or comfort. Caregiver stress and access to support affect opportunities for responsiveness. This is a relational principle, not a demand to respond perfectly or a prediction of an individual child's outcome."
+      },
+      {
+        "id": "harvard-responsive-turns",
+        "location": "https://developingchild.harvard.edu/wp-content/uploads/2024/10/HCDC_ServeReturn_for_Parents_Caregivers_2019.pdf — pages 1–2, notice/respond/name/wait/end; accessed 2026-09-09.",
+        "text": "Notice what interests the child, respond to that focus, add relevant words, and leave a turn for the child. A look, movement or sound can be a contribution. Respect signals that the child wants a change or to finish. Small opportunities during ordinary routines count. No exact waiting interval or prescribed child response is given."
+      },
+      {
+        "id": "cdc-monitoring-screening",
+        "location": "https://www.cdc.gov/act-early/about/developmental-monitoring-and-screening.html — Developmental monitoring; Developmental screening; accessed 2026-09-09.",
+        "text": "Families and other caregivers can observe changes over time. Formal screening uses research-based tools administered by trained professionals to consider whether further evaluation is needed. Observing a concern should lead to a conversation with a child's health professional. This is US guidance; its schedules and referral systems should not be presented as universal or Australian policy."
+      },
+      {
+        "id": "cdc-milestone-limits",
+        "location": "https://www.cdc.gov/act-early/milestones/index.html — Resources; Concerned about your child's development? Act early; accessed 2026-09-09.",
+        "text": "Milestone checklists do not replace validated screening tools. Missing a milestone, losing a previously acquired skill, or other concerns are reasons to speak with a child's doctor and ask about screening. A checklist alone does not establish a diagnosis. Do not advise waiting for another birthday or more observations before seeking help."
+      },
+      {
+        "id": "harvard-play",
+        "location": "https://developingchild.harvard.edu/resources/handouts-tools/brainbuildingthroughplay/ — introduction, published 2022-12-14; accessed 2026-09-09.",
+        "text": "Play gives children opportunities to practise attention, working memory and self-control. Activities need to fit the child; younger children's activities involve adults, while older children may play more independently. The course offers illustrative activities rather than making claims about skill gains from a single game."
+      },
+      {
+        "id": "harvard-play-scaffolding",
+        "location": "https://developingchild.harvard.edu/wp-content/uploads/2024/10/Enhancing-and-Practicing-Executive-Function-Skills-with-Children-from-Infancy-to-Adolescence-1.pdf — Enhancing and Practicing Executive Function Skills with Children from Infancy to Adolescence (2014), Introduction (printed p.1; PDF p.2), and infant activity introduction (printed p.2; PDF p.3). Accessed 2026-09-09.",
+        "text": "Executive-function skills develop gradually through experience and practice. Adults can scaffold a challenging task by helping initially and stepping back as the child becomes ready to manage more independently. For infant play, the guide advises choosing enjoyable activities around the infant's interests and letting the infant determine how long to play. Scope: an expert activity guide, not proof that each suggested game causes a particular developmental gain; its introduction explicitly says not all suggestions have established effectiveness. Age-group activity sections are suggestions, not diagnostic milestones."
+      },
+      {
+        "id": "unicef-play-small-hint",
+        "location": "https://www.unicef.org/parenting/child-care/science-of-play — The science of play; sections 'When they're building a tower, they're practicing physical skills', 'When you’re playing hide-and-go-seek with objects together, they're building cognitive skills', and closing paragraph about toys. Accessed 2026-09-09.",
+        "text": "Play offers opportunities to practise skills. In stacking play, caregivers can notice what a child is building and take turns adding objects. Hiding and finding objects can give children practice with concentration, problem solving and flexible thinking. If the child becomes frustrated, UNICEF suggests a helpful hint while leaving an opportunity for the child to find a solution. Expensive toys are not required. Scope: parent guidance produced with the LEGO Foundation, primarily framed for babies and toddlers; these examples do not establish a guaranteed outcome or a required play routine. Adapt any activity and objects to the individual child's abilities and safety."
+      },
+      {
+        "id": "rcn-shared-reading",
+        "location": "https://raisingchildren.net.au/babies/play-learning/literacy-reading-stories/reading-storytelling — Reading and storytelling with babies and children: benefits and tips; sections 'When is the best time to read with your child?', 'Tips for sharing books with your child', 'How storytelling, songs and rhymes can be part of reading and literacy for children', and 'Can you read with your child in more than one language?'. Accessed 2026-09-09.",
+        "text": "Shared reading can include looking at pictures and talking about them; it does not require reading every printed word. Caregivers can encourage children to talk about pictures, connect the story with familiar experiences, and listen to their responses. Follow the child's reaction: it is fine not to finish a book, and to stop and try another story or song later if the child is not enjoying it. Stories, songs and conversations can happen without books, in the language the caregiver feels most comfortable using. Scope: general guidance covering birth onward. Do not turn these suggestions into a language test, fixed daily quota or promise of earlier speech or reading."
+      },
+      {
+        "id": "rcn-regulation-develops",
+        "location": "https://raisingchildren.net.au/toddlers/behaviour/understanding-behaviour/self-regulation — Self-regulation: children and teenagers; sections 'How does self-regulation develop?', 'Self-regulation strategies for children and teenagers' (Emotional self-regulation strategies), and 'Problems with self-regulation'. Accessed 2026-09-09.",
+        "text": "Self-regulation develops over time with warm, responsive relationships and examples from adults. Babies still need comfort and help when unsettled; young children's capacity to manage feelings varies. Tiredness, illness, changes in routine and busy or noisy environments can affect regulation. Adults can name their own feelings and model a manageable calming step. A caregiver who is worried can talk with a GP, child and family health nurse or early childhood educator. Scope: a broad child-to-teenager article; use only relevant early-childhood principles. Difficulty regulating is not evidence of deliberate misbehaviour, a diagnosis or caregiver failure."
+      },
+      {
+        "id": "rcn-support-strong-feelings",
+        "location": "https://raisingchildren.net.au/toddlers/behaviour/behaviour-management-tips-tools/time-in-helping-toddlers-calm-down — Time-in: helping toddlers calm down; sections 'Calming down: why young children need help', 'Time-in: what it is and how it helps with calming down', 'How to do time-in and help young children calm down', and 'After children have calmed down'. Accessed 2026-09-09.",
+        "text": "Young children may struggle to put strong feelings into words and need adult support to settle. Time-in means staying nearby, offering reassurance and showing that the feeling is understood. The guidance suggests a quieter place when possible, simple feeling words, and a hug or lap only if the child wants it. Caregivers can acknowledge a feeling while gently preventing harm. Conversation about what to do differently is easier after the child has calmed. Scope: toddler-focused practical advice, not a universal script or guaranteed way to stop distress. It is not a substitute for individual support, and should not be repurposed as a recommendation to restrain a child."
+      },
+      {
+        "id": "rcn-development-domains",
+        "location": "https://raisingchildren.net.au/newborns/development/understanding-development/development-first-five-years — What is child development?; Play; Differences in children’s development; accessed 2026-09-09.",
+        "text": "Physical, communication, thinking, social and emotional development are connected. Ordinary play can involve several of these areas together. Children develop over time with individual differences; if something concerns a caregiver, seek help early from a GP, child and family health nurse or paediatrician. Observation is not a diagnosis, nor evidence that every skill shown in a fictional example is expected at a specified age."
+      }
+    ]
+  },
+  "library": {
+    "version": 2,
+    "orchestrator": "knowledge-course-authoring",
+    "reviewer": "micro-content-review",
+    "generators": [
+      {
+        "skill": "micro-question-explainer",
+        "format": "Question → explanation → answer"
+      },
+      {
+        "skill": "micro-worked-example",
+        "format": "Worked example"
+      },
+      {
+        "skill": "micro-visual-concept",
+        "format": "Concept + image or diagram"
+      },
+      {
+        "skill": "micro-comparison",
+        "format": "Comparison slides"
+      },
+      {
+        "skill": "micro-interactive-story",
+        "format": "Directed interactive story"
+      },
+      {
+        "skill": "micro-challenge",
+        "format": "Games, quizzes and puzzles"
+      }
+    ],
+    "preparation": [
+      "micro-content-design"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "notice-the-whole-child--micro-question-explainer",
+      "objectiveId": "notice-the-whole-child",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/notice-the-whole-child--micro-question-explainer.json"
+    },
+    {
+      "id": "notice-the-whole-child--micro-worked-example",
+      "objectiveId": "notice-the-whole-child",
+      "skill": "micro-worked-example",
+      "draft": "drafts/notice-the-whole-child--micro-worked-example.json"
+    },
+    {
+      "id": "notice-the-whole-child--micro-visual-concept",
+      "objectiveId": "notice-the-whole-child",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/notice-the-whole-child--micro-visual-concept.json"
+    },
+    {
+      "id": "notice-the-whole-child--micro-comparison",
+      "objectiveId": "notice-the-whole-child",
+      "skill": "micro-comparison",
+      "draft": "drafts/notice-the-whole-child--micro-comparison.json"
+    },
+    {
+      "id": "notice-the-whole-child--micro-interactive-story",
+      "objectiveId": "notice-the-whole-child",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/notice-the-whole-child--micro-interactive-story.json"
+    },
+    {
+      "id": "notice-the-whole-child--micro-challenge",
+      "objectiveId": "notice-the-whole-child",
+      "skill": "micro-challenge",
+      "draft": "drafts/notice-the-whole-child--micro-challenge.json"
+    },
+    {
+      "id": "return-a-childs-cue--micro-question-explainer",
+      "objectiveId": "return-a-childs-cue",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/return-a-childs-cue--micro-question-explainer.json"
+    },
+    {
+      "id": "return-a-childs-cue--micro-worked-example",
+      "objectiveId": "return-a-childs-cue",
+      "skill": "micro-worked-example",
+      "draft": "drafts/return-a-childs-cue--micro-worked-example.json"
+    },
+    {
+      "id": "return-a-childs-cue--micro-visual-concept",
+      "objectiveId": "return-a-childs-cue",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/return-a-childs-cue--micro-visual-concept.json"
+    },
+    {
+      "id": "return-a-childs-cue--micro-comparison",
+      "objectiveId": "return-a-childs-cue",
+      "skill": "micro-comparison",
+      "draft": "drafts/return-a-childs-cue--micro-comparison.json"
+    },
+    {
+      "id": "return-a-childs-cue--micro-interactive-story",
+      "objectiveId": "return-a-childs-cue",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/return-a-childs-cue--micro-interactive-story.json"
+    },
+    {
+      "id": "return-a-childs-cue--micro-challenge",
+      "objectiveId": "return-a-childs-cue",
+      "skill": "micro-challenge",
+      "draft": "drafts/return-a-childs-cue--micro-challenge.json"
+    },
+    {
+      "id": "share-a-book--micro-question-explainer",
+      "objectiveId": "share-a-book",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/share-a-book--micro-question-explainer.json"
+    },
+    {
+      "id": "share-a-book--micro-worked-example",
+      "objectiveId": "share-a-book",
+      "skill": "micro-worked-example",
+      "draft": "drafts/share-a-book--micro-worked-example.json"
+    },
+    {
+      "id": "share-a-book--micro-visual-concept",
+      "objectiveId": "share-a-book",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/share-a-book--micro-visual-concept.json"
+    },
+    {
+      "id": "share-a-book--micro-comparison",
+      "objectiveId": "share-a-book",
+      "skill": "micro-comparison",
+      "draft": "drafts/share-a-book--micro-comparison.json"
+    },
+    {
+      "id": "share-a-book--micro-interactive-story",
+      "objectiveId": "share-a-book",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/share-a-book--micro-interactive-story.json"
+    },
+    {
+      "id": "share-a-book--micro-challenge",
+      "objectiveId": "share-a-book",
+      "skill": "micro-challenge",
+      "draft": "drafts/share-a-book--micro-challenge.json"
+    },
+    {
+      "id": "support-play--micro-question-explainer",
+      "objectiveId": "support-play",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/support-play--micro-question-explainer.json"
+    },
+    {
+      "id": "support-play--micro-worked-example",
+      "objectiveId": "support-play",
+      "skill": "micro-worked-example",
+      "draft": "drafts/support-play--micro-worked-example.json"
+    },
+    {
+      "id": "support-play--micro-visual-concept",
+      "objectiveId": "support-play",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/support-play--micro-visual-concept.json"
+    },
+    {
+      "id": "support-play--micro-comparison",
+      "objectiveId": "support-play",
+      "skill": "micro-comparison",
+      "draft": "drafts/support-play--micro-comparison.json"
+    },
+    {
+      "id": "support-play--micro-interactive-story",
+      "objectiveId": "support-play",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/support-play--micro-interactive-story.json"
+    },
+    {
+      "id": "support-play--micro-challenge",
+      "objectiveId": "support-play",
+      "skill": "micro-challenge",
+      "draft": "drafts/support-play--micro-challenge.json"
+    },
+    {
+      "id": "support-big-feelings--micro-question-explainer",
+      "objectiveId": "support-big-feelings",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/support-big-feelings--micro-question-explainer.json"
+    },
+    {
+      "id": "support-big-feelings--micro-worked-example",
+      "objectiveId": "support-big-feelings",
+      "skill": "micro-worked-example",
+      "draft": "drafts/support-big-feelings--micro-worked-example.json"
+    },
+    {
+      "id": "support-big-feelings--micro-visual-concept",
+      "objectiveId": "support-big-feelings",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/support-big-feelings--micro-visual-concept.json"
+    },
+    {
+      "id": "support-big-feelings--micro-comparison",
+      "objectiveId": "support-big-feelings",
+      "skill": "micro-comparison",
+      "draft": "drafts/support-big-feelings--micro-comparison.json"
+    },
+    {
+      "id": "support-big-feelings--micro-interactive-story",
+      "objectiveId": "support-big-feelings",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/support-big-feelings--micro-interactive-story.json"
+    },
+    {
+      "id": "support-big-feelings--micro-challenge",
+      "objectiveId": "support-big-feelings",
+      "skill": "micro-challenge",
+      "draft": "drafts/support-big-feelings--micro-challenge.json"
+    },
+    {
+      "id": "notice-and-seek-support--micro-question-explainer",
+      "objectiveId": "notice-and-seek-support",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/notice-and-seek-support--micro-question-explainer.json"
+    },
+    {
+      "id": "notice-and-seek-support--micro-worked-example",
+      "objectiveId": "notice-and-seek-support",
+      "skill": "micro-worked-example",
+      "draft": "drafts/notice-and-seek-support--micro-worked-example.json"
+    },
+    {
+      "id": "notice-and-seek-support--micro-visual-concept",
+      "objectiveId": "notice-and-seek-support",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/notice-and-seek-support--micro-visual-concept.json"
+    },
+    {
+      "id": "notice-and-seek-support--micro-comparison",
+      "objectiveId": "notice-and-seek-support",
+      "skill": "micro-comparison",
+      "draft": "drafts/notice-and-seek-support--micro-comparison.json"
+    },
+    {
+      "id": "notice-and-seek-support--micro-interactive-story",
+      "objectiveId": "notice-and-seek-support",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/notice-and-seek-support--micro-interactive-story.json"
+    },
+    {
+      "id": "notice-and-seek-support--micro-challenge",
+      "objectiveId": "notice-and-seek-support",
+      "skill": "micro-challenge",
+      "draft": "drafts/notice-and-seek-support--micro-challenge.json"
+    }
+  ]
+}

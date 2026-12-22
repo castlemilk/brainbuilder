@@ -1,0 +1,36 @@
+{
+  "surfaceFamily": "Brainbuilder Play, an interactive learning workspace for adults",
+  "designRules": {
+    "palette": "Paper and sage support reading; teal marks interaction.",
+    "typography": "The serif marks page and section hierarchy. Body, row titles, labels and supporting text remain straightforward and readable.",
+    "layout": "Use one bounded surface for a focused task and let collections remain rows.",
+    "components": "Separate repeated content with dividers. Reserve a bounded panel for a focused task; do not nest panel stacks or add hard offset shadows."
+  },
+  "screen": "New Play screen for adults learning through hands-on challenges, desktop web 1440x940. Redesign the upper area of reference 1 for quick games.",
+  "decisions": "Which of three real mini-games looks fun? What do I do? Click a game directly. Keep coding practice and exploration easy to find.",
+  "evidence": "Main heading Play. Subhead Quick games. Render these games in order with their exact labels: Shelf appeal — Give a drink its own identity. Parcel hunt — Find an order with fewer guesses. Island links — Connect every island for the lowest cost. Each whole game is a link with a right arrow. Below keep Coding practice, Explore a world, Practice labs. Keep sidebar from target.",
+  "encoding": "Show each game using its own tactile playable object: three short beautifully branded aluminium soft drink cans (striking retro sun graphic, teal/orange/violet), kraft mail parcels with string and air mail stamps, small teal islands with a lighthouse, sailboat, pines, footbridge. Original polished miniature 3D illustrations on the same warm cream paper. No charts.",
+  "density": "Before: half the first viewport spent on one coding action and two worlds, phone can't see all choices. After: 3 games before other activities. Mobile should stack the three links first, 48px minimum targets.",
+  "review": {
+    "unslop": "Remove old tagline, colons, badge clutter and redundant CTAs. Give each game one title, one short line, a vivid object. Use whitespace and hairlines.",
+    "impeccable": "Keep active Play on left and contrast clear. Targets grounded together on paper, align arrows and titles precisely.",
+    "gpt-taste": "Balance type and evocative, beautifully art-directed miniature imagery. Do not leave the large empty area under the coding action.",
+    "design-taste-frontend": "Custom game art with a recognizable silhouette and exquisite texture. No hero slogan, marketing, gradients in UI, repeated card boxes, extraneous menu, or decorations.",
+    "vercel-react-best-practices": "Reserve a stable art area for each preview.",
+    "vercel-composition-patterns": "Use the same typography and arrow treatment per clickable game."
+  },
+  "options": [
+    {
+      "name": "Triptych",
+      "composition": "One wide illustrated shelf under Play on warm #F6F1E7. Three evenly spaced compositions across the main area on one seamless ground with aligned baselines; no enclosing boxes. Each centred miniature is almost 200px tall with its title in 24px Fraunces underneath, 17px Outfit description, #006B63 arrow. Lower down calm flat ruled entries from the old hub.",
+      "artDirection": "High-end product still-life, cheerful vintage toy workshop. Photographic tactile miniature objects in raking natural light, on the warm paper surface. Clever distinct detail on packaging, recognisable objects at small size. Original, polished, joyful yet restrained.",
+      "checks": "All 3 minis have equal visual weight, game names read first after Play, no text over art."
+    },
+    {
+      "name": "Field guide",
+      "composition": "Under Fraunces Play heading compose a field guide with three generously tall horizontal ruled rows, wide tactile hand-painted 3D scenes on left, bold game name in 24px type with short action line 17px Outfit beside it and #006B63 arrow on right. Reserve the right third for existing coding practice and world links. Warm #F6F1E7 canvas. No card grid.",
+      "artDirection": "Artful children's book cut-paper collage made for adults, screenprint grain, vivid orange ink, pine green and cornflower, matte stepped paper dioramas.",
+      "checks": "All three games readable as interactive entries. Visual focus on game artifacts and names. No dashboard."
+    }
+  ]
+}

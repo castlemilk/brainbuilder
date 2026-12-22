@@ -1,0 +1,11 @@
+{
+  "id": "technique-prefix-suffix--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Define an exclusive prefix and suffix product.",
+  "status": "skipped",
+  "reason": "The exact states for how can every position exclude itself without division? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Before writing out[i] in the forward pass, prefix is the product of values[0..i-1]. Before multiplying out[i] in the backward pass, suffix is the product of values[i+1..n-1].)."
+}

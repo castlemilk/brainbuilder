@@ -1,0 +1,29 @@
+{
+  "id": "dp-memoization--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Distinguish a missing result from a zero result.",
+  "status": "draft",
+  "content": {
+    "title": "A saved zero",
+    "question": "A cache contains {0: 0}. Which lookup preserves that saved answer?",
+    "explanation": "Zero is a valid result. A miss means the key is absent, not that its value is falsy.",
+    "answer": "The key is present even though its value is zero. Use memo.has(k) in JavaScript or k in memo in Python, then return the stored value."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "A cache contains {0: 0}. Which lookup preserves that saved answer?",
+      "options": [
+        "Check whether the cache has key 0.",
+        "Recompute whenever the cached value is falsy.",
+        "Replace every zero by 1 so truthiness works."
+      ],
+      "answer": 0,
+      "explanation": "Use memo.has(k) in JavaScript or k in memo in Python, then return the stored value."
+    }
+  ]
+}

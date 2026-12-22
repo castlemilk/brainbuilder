@@ -1,0 +1,28 @@
+{
+  "id": "without-replacement--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-replacement", "openstax-equally-likely", "authoring-checks"],
+  "objective": "Update the next-draw probability when a known counter is removed without replacement.",
+  "content": {
+    "title": "Which known removal changes blue how?",
+    "question": "A 3-blue, 3-non-blue bag loses one known counter. Compare removing a blue counter with removing a yellow non-blue counter.",
+    "explanation": "Both cases leave five counters, but the favourable count changes only when blue is removed. Remove blue: 2 blue remain, so P(blue next)=2/5. Remove yellow: all 3 blue remain, so P(blue next)=3/5. The denominator falls in both cases; the numerator falls only for a removed favourable counter. The updated colour of the removed counter is therefore essential information.",
+    "answer": "Remove blue: 2/5. Remove yellow: 3/5. Without replacement, recount the remaining favourable and total counters. The same total of five can pair with different probabilities because the removed counter's colour changes the numerator."
+  },
+  "slides": [
+    {
+      "title": "One rule, two known cases",
+      "body": "Start with 3 blue and 3 non-blue counters. After one counter is set aside, five remain. The next probability is remaining blue divided by 5."
+    },
+    {
+      "title": "Set aside a blue",
+      "body": "The blue count drops from 3 to 2 and the total drops from 6 to 5. P(blue)=2/5=0.40."
+    },
+    {
+      "title": "Set aside a yellow",
+      "body": "The blue count stays at 3 while the total drops to 5. P(blue)=3/5=0.60. The removed counter's category determines which numerator remains."
+    }
+  ]
+}

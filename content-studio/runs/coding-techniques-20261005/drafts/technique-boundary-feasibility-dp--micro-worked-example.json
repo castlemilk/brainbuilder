@@ -1,0 +1,35 @@
+{
+  "id": "technique-boundary-feasibility-dp--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Represent an empty prefix as reachable boundary 0.",
+  "status": "draft",
+  "content": {
+    "title": "Which string boundaries can a complete word chain reach?",
+    "question": "What does reachableWords return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [\"cars\",[\"car\",\"ca\",\"rs\"]]. Let reachable[i] mean that text[0…i) can be fully split into dictionary words. At any reachable boundary i, a matching word of length L makes boundary i+L reachable. Words have positive length, so all transitions move forward and the same word may be reused. Unreachable boundaries cannot start valid word chains, even if a local word matches there. Only reachable[text.length] answers the whole problem; reaching some earlier boundary is not enough. Every true boundary has a complete dictionary-word chain from 0. Processing boundaries in ascending order ensures all ways to reach a boundary are considered before using it to extend further.",
+    "answer": "Result: true. Every true boundary has a complete dictionary-word chain from 0. Processing boundaries in ascending order ensures all ways to reach a boundary are considered before using it to extend further.",
+    "steps": [
+      {
+        "title": "Define a non-greedy teaching case",
+        "body": "Text 'cars', dictionary ['car','ca','rs']. Boundary 0 is true because the empty prefix needs no words. Matching 'car' reaches 3; matching 'ca' reaches 2."
+      },
+      {
+        "title": "Keep alternative prefixes",
+        "body": "Boundary 2 represents 'ca'. Word 'rs' matches from there and reaches boundary 4, the end. Boundary 3 represents 'car' but the remaining 's' matches no word."
+      },
+      {
+        "title": "Resolve feasibility",
+        "body": "The true boundaries are 0,2,3,4. Return true because 'ca'|'rs' completes the text. Greedily taking the longest starting word 'car' would incorrectly fail."
+      },
+      {
+        "title": "Check the full boundary",
+        "body": "For text 'carx' with the same dictionary, boundaries 2 and 3 are reachable but 4 is not, so return false. Empty text returns true. A boolean array answers existence; storing predecessors or counts is additional state for a different objective."
+      }
+    ]
+  }
+}

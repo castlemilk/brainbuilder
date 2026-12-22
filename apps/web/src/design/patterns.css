@@ -1,0 +1,152 @@
+/* Shared learning utility patterns. Feature styles only own domain-specific content. */
+.bb-page {
+  width: 100%;
+  max-width: 900px;
+  color: var(--bb-ink);
+}
+.bb-page header {
+  margin-block: 20px 24px;
+}
+.bb-page h1 {
+  font: 600 var(--bb-type-display-size)/1.25 var(--bb-font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.bb-page h2 {
+  font: 600 var(--bb-type-heading-size)/1.35 var(--bb-font-display);
+}
+.bb-page p {
+  font: 400 var(--bb-type-body-size)/1.6 var(--bb-font-body);
+  color: var(--bb-muted);
+  max-width: 65ch;
+}
+.bb-page header p {
+  margin-top: 12px;
+}
+.bb-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--bb-control-min-height);
+  color: var(--bb-action);
+  font: 400 var(--bb-type-body-size)/1.5 var(--bb-font-body);
+}
+.bb-page .bb-local-note {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--bb-line);
+  font-size: var(--bb-type-caption-size);
+}
+
+.bb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--bb-radius-control);
+  background: var(--bb-selection);
+  max-width: var(--bb-layout-field-width);
+  margin-bottom: 24px;
+}
+.bb-tabs a {
+  flex: 1 1 max-content;
+  min-width: 0;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--bb-control-min-height);
+  padding: 10px;
+  border-radius: var(--bb-radius-inner);
+  font: 400 var(--bb-type-body-size)/1.5 var(--bb-font-body);
+  color: var(--bb-ink);
+}
+.bb-tabs [aria-current="page"] {
+  background: var(--bb-action);
+  color: var(--bb-on-action);
+  font-weight: 600;
+}
+.bb-subject {
+  display: grid;
+  gap: 10px;
+  max-width: var(--bb-layout-field-width);
+  margin-bottom: 28px;
+  font: 600 var(--bb-type-body-size)/1.5 var(--bb-font-body);
+}
+.bb-subject select {
+  min-height: var(--bb-control-min-height);
+  max-width: 100%;
+  width: 100%;
+  border: 1px solid var(--bb-boundary);
+  border-radius: var(--bb-radius-control);
+  padding: 10px;
+  background: var(--bb-surface);
+  color: var(--bb-ink);
+  font: 400 var(--bb-type-body-size)/1.5 var(--bb-font-body);
+}
+.bb-idea-list {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--bb-line);
+}
+.bb-idea-list li {
+  display: flex;
+  gap: 16px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--bb-line);
+}
+.bb-idea-list h2 {
+  font: 600 var(--bb-type-row-size)/1.4 var(--bb-font-body);
+  color: var(--bb-ink);
+}
+.bb-idea-list p {
+  margin-top: 6px;
+}
+.bb-idea-list li > div {
+  min-width: 0;
+  flex: 1;
+}
+.bb-ordered {
+  counter-reset: practice;
+}
+.bb-ordered li {
+  counter-increment: practice;
+}
+.bb-ordered li:before {
+  content: counter(practice);
+  font: 600 var(--bb-type-row-size)/1.4 var(--bb-font-body);
+  color: var(--bb-ink);
+  min-width: 24px;
+}
+.bb-text-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--bb-control-min-height);
+  font: 400 var(--bb-type-body-size)/1.5 var(--bb-font-body);
+  color: var(--bb-action);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-top: 8px;
+}
+.bb-section p + p {
+  margin-top: 12px;
+}
+
+@media (max-width: 639px) {
+  .bb-page h1 {
+    font-size: 30px;
+  }
+  .bb-page h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 380px) {
+  .bb-idea-list li {
+    gap: 12px;
+  }
+}
+
+.bb-page > .bb-button--primary {
+  margin-top: 24px;
+}

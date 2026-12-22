@@ -1,10 +1,37 @@
 # Brainbuilder
 
-Brainbuilder is a learning prototype with a React web app, an Expo/React Native app, shared TypeScript learning content and a Go Connect API. The current planning direction is to help people learn in short available moments, resume after interruption and return for useful practice.
+Brainbuilder is a local-first learning workspace with a Vite web app, an Expo app, and a small Go API.
 
-**The microlearning designs and market propositions are draft hypotheses.** This publication adds documentation, concept wireframes, a research workbench and a delivery backlog; it makes **no product code or behavior changes**.
+## Local development
 
-## Start here
+Install prerequisites: Node.js, Go, Python 3, and [Task](https://taskfile.dev/).
+
+```sh
+task install
+task dev
+```
+
+Open `http://127.0.0.1:5173`. The API runs at `http://127.0.0.1:8080`.
+
+Use `task dev:mobile` for the Expo app. Run `task` to see all build, test, typecheck, and E2E commands.
+
+## Coding practice
+
+Open Coding practice from Home or Play for the original JavaScript and Python exercise library. See [the practice guide](docs/coding-practice.md) for editor controls, curriculum authoring, local Docker execution, and runner configuration.
+
+Three narrated solution videos include exact code, diagrams, captions and chapter controls. See [local video production](docs/coding-videos.md) for the reusable authoring prompt and [ComfyUI integration](docs/comfyui-video.md) for local workflow generation.
+
+Audio-derived transcripts add timed recognition, seeking and TXT/JSON/VTT/SRT exports on web and native. See [local speech-to-text production](docs/audio-transcripts.md) for the verified ComfyUI/MLX workflow, efficient model choices and reproducible setup.
+
+## Design system
+
+See [the canonical visual rules](DESIGN.md) and [component guide](docs/design-system/README.md) for shared tokens, web/native APIs, workshops and contribution rules.
+
+## Lessons and research
+
+The [scrolling prototype](docs/scrolling-learning-prototype.md) is available at `/learn/scroll`. Adaptive lessons remain at `/learn`. See the [course completion rules](docs/engineering/course-completion.md), [concept and evidence contracts](docs/learning/README.md) and [discovery study](research/discovery/README.md).
+
+## Microlearning research and planning
 
 - [Brainbuilder Space](https://chatgpt.com/space/page_6aeec28f5a7c8191894cd9f4ad93f3d1) — project home and planning context.
 - [Live roadmap: issue #2](https://github.com/castlemilk/brainbuilder/issues/2) and [backlog index](docs/backlog/README.md) — task scope, dependencies and evidence requirements.
@@ -30,7 +57,7 @@ The code review baseline is [`abf70fa012356038ffa5a2c4092584d452724e5e`](https:/
 
 ## Run the prototype
 
-Use Node 22, as configured in [application CI](.github/workflows/application-ci.yml), and the Go version/toolchain declared in [backend/go.mod](backend/go.mod) when running the API.
+Use the Node version pinned in [.nvmrc](.nvmrc) and the Go version/toolchain declared in [backend/go.mod](backend/go.mod) when running the API.
 
 From the repository root:
 
@@ -56,7 +83,7 @@ Start Expo with `npm run dev:mobile`. Native API access uses `EXPO_PUBLIC_API_UR
 
 Without an API URL, the prototype uses seeded local data. Seeded progress and simulated controls do not establish actual learning history, real audio or offline availability; the review and backlog identify those gaps.
 
-## Five useful starting tasks
+## Original planning priorities
 
 | Task | First concrete result |
 | --- | --- |

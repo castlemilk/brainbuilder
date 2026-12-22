@@ -1,0 +1,12 @@
+{
+  "id": "technique-boundary-feasibility-dp--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Represent an empty prefix as reachable boundary 0.",
+  "status": "skipped",
+  "reason": "The objective applies which string boundaries can a complete word chain reach? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A word matching at an unreachable boundary does not establish a valid full prefix.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

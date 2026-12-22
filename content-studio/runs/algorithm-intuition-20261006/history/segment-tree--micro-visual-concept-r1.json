@@ -1,0 +1,11 @@
+{
+  "id": "segment-tree--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "objective": "Select a minimal disjoint cover of a range and identify exactly which stored intervals a point assignment must recompute.",
+  "sourceIds": [
+    "cmu-range-queries"
+  ],
+  "status": "skipped",
+  "reason": "The Segment trees: answer from labeled boxes relationship is already directly inspectable and selectable in three fully labelled interactive boards (Each label shows its half-open interval and stored minimum. Values by index: 0→8, 1→3, 2→6, 3→2.), with exact connections/amounts and a native text equivalent. A separate static image would repeat that board and cannot add a distinct explanatory relationship; the existing linked formal lesson retains its original diagrams. The selected challenge draft owns this visual interaction."
+}

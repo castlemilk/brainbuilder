@@ -1,0 +1,12 @@
+{
+  "id": "technique-stack-nesting--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Represent unfinished nesting with a stack.",
+  "status": "skipped",
+  "reason": "The learner can step through why must a closer match the most recent opener? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

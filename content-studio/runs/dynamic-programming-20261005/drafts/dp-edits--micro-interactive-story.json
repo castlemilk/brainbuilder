@@ -1,0 +1,11 @@
+{
+  "id": "dp-edits--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-prefixes"
+  ],
+  "objective": "Interpret all three edit dependencies.",
+  "status": "skipped",
+  "reason": "The dp-edits trace already changes exact labelled states under Previous/Next, and its three challenges expose prediction, remediation, help and continuation. A second story would repeat those state changes and branch consequences; the selected table/workshop host supplies the relevant interaction and a reachable explained solution."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "technique-hash-membership--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash"
+  ],
+  "objective": "Find a target pair while preserving earliest-index tie rules.",
+  "status": "draft",
+  "content": {
+    "title": "What must a lookup table remember?",
+    "question": "What does earliestTargetPair return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[4,1,4,6,6],10]. For a target pair ending at j, only earlier positions are legal partners. Looking up target-values[j] before recording position j avoids pairing an element with itself. Scanning j in order guarantees the smallest ending index; retaining the first index for each value guarantees the smallest starting index for that ending. For consecutive chains, a set removes duplicate occurrences, and only a value whose predecessor is absent starts a scan. Every chain is then walked once, rather than starting a new scan from every member. Hash operations are expected constant time under ordinary hash-table assumptions; this is not an unconditional worst-case guarantee. Before checking position j, the map contains the earliest index of every distinct value strictly before j. For chain scans, a start has no predecessor, so each distinct value belongs to exactly one scanned chain.",
+    "answer": "Result: [0,3]. Before checking position j, the map contains the earliest index of every distinct value strictly before j. For chain scans, a start has no predecessor, so each distinct value belongs to exactly one scanned chain.",
+    "steps": [
+      {
+        "title": "Record only legal earlier partners",
+        "body": "Teaching example: values=[4,1,4,6,6], target=10. At j=0 need 6, absent; record 4→0. At j=1 need 9, absent; record 1→1."
+      },
+      {
+        "title": "Preserve the first occurrence",
+        "body": "At j=2 need 6, still absent. Value 4 is already stored at index 0; keep that index rather than replacing it with 2."
+      },
+      {
+        "title": "Stop at the first valid end",
+        "body": "At j=3, value 6 needs 4. Return [0,3]: 4+6=10. Ending index 3 is earliest, and index 0 is the earliest eligible 4. We do not continue to the second 6."
+      },
+      {
+        "title": "Scan consecutive chains once",
+        "body": "For [8,3,1,2,3,9], distinct membership is {1,2,3,8,9}. Starts 1 and 8 lack predecessors. Their chains have lengths 3 and 2; 2,3,9 cannot start new scans. Longest length is 3."
+      }
+    ]
+  }
+}

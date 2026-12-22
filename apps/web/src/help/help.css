@@ -1,0 +1,75 @@
+.help-page .help-search {
+  margin-block: var(--bb-space-lg);
+  max-width: min(100%, var(--bb-layout-field-width));
+}
+
+.help-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-sm);
+  font-weight: var(--bb-type-label-weight);
+}
+
+.help-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: var(--bb-space-md);
+  border: 1px solid var(--bb-boundary);
+  border-radius: var(--bb-radius-control);
+  background: var(--bb-surface);
+  color: var(--bb-ink);
+  font: var(--bb-type-body-weight) var(--bb-type-body-size)/1.6 var(--bb-font-body);
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+.help-field textarea[aria-invalid=true] {
+  border-color: var(--bb-danger);
+}
+
+.help-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--bb-space-xl);
+}
+
+.help-topics legend {
+  font-weight: var(--bb-type-label-weight);
+  margin-bottom: var(--bb-space-xs);
+}
+
+.help-topics label {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-md);
+  min-height: var(--bb-control-min-height);
+  cursor: pointer;
+}
+
+.help-notes {
+  margin-top: var(--bb-space-xl);
+  padding-top: var(--bb-space-lg);
+  border-top: 1px solid var(--bb-line);
+}
+
+.help-notes summary {
+  cursor: pointer;
+  color: var(--bb-action);
+  min-height: var(--bb-control-min-height);
+  padding-block: var(--bb-space-md);
+}
+
+.help-field p,
+.help-notes p {
+  font-size: var(--bb-type-caption-size);
+}
+
+.help-notes a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--bb-control-min-height);
+  max-width: 100%;
+  color: var(--bb-action);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

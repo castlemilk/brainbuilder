@@ -1,0 +1,12 @@
+{
+  "id": "red-black--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "objective": "Locate the node where each left-leaning insertion repair applies and explain how the repair preserves search-tree order.",
+  "sourceIds": [
+    "princeton-balanced",
+    "princeton-red-black-code"
+  ],
+  "status": "skipped",
+  "reason": "The bounded objective here is to locate the node where each left-leaning insertion repair applies and explain how the repair preserves search-tree order.. Its everyday/formal correspondence and exact boundary already appear together in the selected explainer; the changed-board cases test conditions rather than declare a universal winner. A second comparison would duplicate that same distinction instead of add a new shared-operation decision."
+}

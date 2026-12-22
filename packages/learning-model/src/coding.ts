@@ -1,0 +1,73 @@
+import catalog from "./coding-public-catalog.json";
+
+export type CodingLanguage = "javascript" | "python";
+export type CodingDifficulty = "Easy" | "Medium" | "Hard";
+
+export interface CodingProblem {
+  id: string;
+  title: string;
+  category: string;
+  difficulty: CodingDifficulty;
+  summary: string;
+  prompt: string;
+  objectives: string[];
+  constraints: string[];
+  examples: { input: unknown[]; output: unknown; explanation: string }[];
+  hints: string[];
+  explanation: string;
+  walkthrough: string[];
+  complexity: { time: string; space: string };
+  lessonIds: string[];
+  functionName: string;
+  starterCode: Record<CodingLanguage, string>;
+  solutions: Record<CodingLanguage, string>;
+  testCount: number;
+  hiddenTestCount: number;
+  tests: { id: string; label: string; args: unknown[]; expected: unknown; hidden: boolean }[];
+}
+
+export interface CodingRunRequest {
+  problemId: string;
+  language: CodingLanguage;
+  code: string;
+  mode: "sample" | "submit";
+}
+
+export interface CodingRunResult {
+  status: "passed" | "failed" | "error" | "timeout";
+  passed: number;
+  total: number;
+  results: { id: string; label: string; passed: boolean; hidden: boolean; expected?: unknown; actual?: unknown; error?: string }[];
+  stdout: string;
+  durationMs: number;
+  error?: string;
+}
+
+/** The generated learner catalog excludes private test inputs and answers. */
+export const codingProblems = catalog as CodingProblem[];
+export const codingCategories = [...new Set(codingProblems.map((problem) => problem.category))];
+
+export function findCodingProblem(id: string): CodingProblem | undefined {
+  return codingProblems.find((problem) => problem.id === id);
+}
+
+/** Every former inline course coding exercise opens this same tested workspace. */
+export const codingLabProblemIds: Readonly<Record<string, string>> = {
+  "bst-insert-lab": "search-path",
+  "challenge-two-sum-lab": "pair-indices",
+  "challenge-merge-arrays-lab": "merge-runs",
+  "challenge-bubble-impl-lab": "bubble-sort",
+  "dijkstra-lab": "weighted-distances",
+  "dp-knapsack-lab": "zero-one-knapsack",
+  "coin-change-lab": "fewest-coins",
+  "edit-distance-lab": "edit-distance",
+  "greedy-intervals-lab": "meeting-schedule",
+  "backtracking-prune-lab": "target-subsets",
+  "union-find-components-lab": "connected-components",
+  "topological-order-lab": "dependency-order",
+};
+
+export function codingProblemForLab(blockId: string): CodingProblem | undefined {
+  const problemId = codingLabProblemIds[blockId];
+  return problemId ? findCodingProblem(problemId) : undefined;
+}

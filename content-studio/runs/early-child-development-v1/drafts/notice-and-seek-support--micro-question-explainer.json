@@ -1,0 +1,18 @@
+{
+  "id": "notice-and-seek-support--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "cdc-monitoring-screening",
+    "cdc-milestone-limits",
+    "rcn-development-domains"
+  ],
+  "objective": "Distinguish everyday developmental observations from formal screening and choose a timely professional conversation when concerned or when a child loses a skill.",
+  "content": {
+    "title": "Do I need a completed checklist?",
+    "question": "If I am concerned about my child, do I need a completed checklist before speaking with a professional?",
+    "explanation": "Everyday observation means noticing what a child does and how this changes over time. A parent might notice that a familiar gesture has stopped. These observations can help explain a concern, but they do not diagnose its cause. A milestone checklist is also not a substitute for a validated screening tool. Formal screening uses research-based tools with a trained professional to consider whether further evaluation is needed. You can raise a concern with a GP or child-health professional without first completing a checklist or collecting more observations. Losing a previously acquired skill is also a reason to make that conversation timely. Ask about screening; the conversation does not depend on already knowing what the change means.",
+    "answer": "No. Contact a GP or child-health professional when concerned or when a child loses a skill, and ask about screening. Share whatever you have noticed; more notes or a completed checklist are not prerequisites. Everyday observations help describe a concern, while formal screening uses research-based tools with trained professionals."
+  }
+}

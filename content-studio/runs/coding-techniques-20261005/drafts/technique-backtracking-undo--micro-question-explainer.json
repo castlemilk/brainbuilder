@@ -1,0 +1,17 @@
+{
+  "id": "technique-backtracking-undo--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Trace include and exclude branches for a subset.",
+  "status": "draft",
+  "content": {
+    "title": "How do you explore a choice without leaking it into the next branch?",
+    "question": "How do you explore a choice without leaking it into the next branch?",
+    "explanation": "For subsets, every item has exactly two choices: include it or exclude it. Advancing the index means each item is used at most once. A shared path avoids copying at every internal node, but each recursive branch must undo its push before its sibling starts. Copy the path only when emitting an answer. With strictly positive values, total>target can never recover, and total===target can stop because adding another value would overshoot. These prunes are invalid if negative or zero values change that reasoning.",
+    "answer": "Define a search state, choose a candidate, recurse, and restore state before considering its sibling. At visit(i,total), path contains only chosen items before index i, its sum is total, and all items from i onward remain undecided. Returning restores exactly the caller's path."
+  }
+}

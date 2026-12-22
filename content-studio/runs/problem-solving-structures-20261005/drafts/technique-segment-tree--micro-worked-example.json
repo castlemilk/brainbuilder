@@ -1,0 +1,42 @@
+{
+  "id": "technique-segment-tree--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "cmu-range-queries"
+  ],
+  "objective": "State what every internal node summarizes and rebuild its ancestors after either an increase or a decrease.",
+  "status": "draft",
+  "content": {
+    "title": "Segment trees: what if a range needs a minimum?",
+    "question": "What does updatedRangeMinima return for the constructed input [[8,3,6,2,7],[[\"min\",1,5],[\"set\",3,9],[\"min\",1,5],[\"min\",2,4],[\"set\",1,-4],[\"min\",0,5],[\"min\",2,2]]]?",
+    "explanation": "Store each interval's minimum above the minima of its two halves. min(min(A),min(B)) equals the minimum of their union; regrouping is safe because min is associative. A point assignment changes only its leaf and ancestors. A query combines a small disjoint cover of the requested interval, so it needs no inverse. For example, [1,9,4] and [1,9,7] both have prefix minima 1 through position 0 and through position 2, yet their minima on [1,3) differ: 4 versus 7. Those identical prefix summaries have discarded the information a subtraction trick would need. Every internal node is the minimum of its two children over a fixed interval. Query accumulator best summarizes already-selected disjoint blocks; the moving bounds enclose exactly the unselected part. Positive infinity is the identity for min, including padded leaves and an empty query.",
+    "steps": [
+      {
+        "title": "Define the contract and pad leaves",
+        "body": "Original values [8,3,6,2,7], zero-based. Operations are set(index,value) or min(left,right) over [left,right), including left and excluding right. Inputs are finite numbers, with valid integer bounds 0≤left≤right≤n and 0≤index<n. Leaf capacity is the next power of two, size=8. Nodes 8–15 hold [8,3,6,2,7,∞,∞,∞]. Node 0 is unused."
+      },
+      {
+        "title": "Build bottom-up",
+        "body": "Nodes 4,5,6,7 hold [3,2,7,∞]; nodes 2,3 hold [2,7]; root 1 holds 2. Each value is the minimum of the two children, so the root covers all eight leaves while padding cannot lower a real answer."
+      },
+      {
+        "title": "Select disjoint query blocks",
+        "body": "Query [1,5): start l=9,r=13,best=∞. Odd l selects node 9, interval [1,2), value 3, then l=10. Odd r first decrements to 12 and selects [4,5), value 7. Move parents to l=5,r=6. Odd l selects node 5, interval [2,4), value 2, then l=6. Move to l=3,r=3 and stop. The selected [1,2),[4,5),[2,4) cover exactly [1,5); minimum is 2."
+      },
+      {
+        "title": "Repair an increased minimum",
+        "body": "Assign index 3 from 2 to 9. Leaf 11 becomes 9, node 5=min(6,9)=6, node 2=min(3,6)=3, root 1=min(3,7)=3. Query [1,5) now returns 3; query [2,4) returns 6. Keeping an ancestor's old minimum 2 would be wrong: increases can remove the previous winning value."
+      },
+      {
+        "title": "Repair a decrease and handle no elements",
+        "body": "Assign index 1 from 3 to -4. Leaf 9=-4, node 4=-4, node 2=-4, root 1=-4. Query [0,5) returns -4. Query [2,2) selects no block, so its internal result is ∞; this wrapper returns null to express an empty interval in portable JSON. A valid nonempty interval always returns a finite minimum. An empty input permits only min(0,0), also null."
+      },
+      {
+        "title": "Resolve the structure choice",
+        "body": "The complete operations return [2,null,3,6,null,-4,null]. Null on set means no query result; null on an empty min means there is no element to minimize. Build costs linear space and time; each assignment repairs one logarithmic path and each query selects at most two blocks per level. This pattern supports point assignment and range minimum only; range updates need an additional design such as lazy propagation."
+      }
+    ],
+    "answer": "Checked result: [2,null,3,6,null,-4,null]. Every internal node is the minimum of its two children over a fixed interval. Query accumulator best summarizes already-selected disjoint blocks; the moving bounds enclose exactly the unselected part. Positive infinity is the identity for min, including padded leaves and an empty query."
+  }
+}

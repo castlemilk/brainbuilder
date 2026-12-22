@@ -1,0 +1,470 @@
+{
+  "lessons": [
+    {
+      "id": "probability-chance-and-counts",
+      "subject": "Everyday probability",
+      "title": "Count the chance",
+      "idea": "The counters are distinguishable and the bag is mixed, so each of the six counters is one equally likely outcome. We need the blue event and its total sample space before calculating.",
+      "example": "Use [R1, R2, B1, B2, B3, Y1]. The blue event contains B1, B2 and B3: 3 favourable outcomes. All six named counters can be drawn, so there are 6 total outcomes. Therefore P(blue)=3/6=1/2. The colour count is the numerator; the complete bag is the denominator.",
+      "takeaway": "P(blue) = 3/6 = 1/2 = 50%. The transferable rule is to count the equally likely outcomes that satisfy the event, count all equally likely outcomes, then divide. The counters\u2014not just the colour labels\u2014are the outcomes.",
+      "games": [
+        {
+          "kind": "choice",
+          "prompt": "What is the probability of drawing blue from [R1, R2, B1, B2, B3, Y1]?",
+          "options": [
+            "3/6 = 1/2",
+            "2/6 = 1/3",
+            "6/3 = 2"
+          ],
+          "answer": 0,
+          "explanation": "B1, B2 and B3 are three favourable counters; all six counters are possible. The probability is 3/6, which simplifies to 1/2. The other ratios count the wrong event or reverse the fraction."
+        },
+        {
+          "kind": "match",
+          "prompt": "Connect each part of the bag model to its role in P(blue).",
+          "pairs": [
+            {
+              "term": "B1, B2, B3",
+              "meaning": "Three favourable blue outcomes"
+            },
+            {
+              "term": "R1, R2, B1, B2, B3, Y1",
+              "meaning": "Six total equally likely outcomes"
+            },
+            {
+              "term": "3/6",
+              "meaning": "Favourable count divided by total count"
+            }
+          ],
+          "explanation": "The numerator must represent the event asked about, while the denominator must contain every possible equally likely counter. Keeping the counters named prevents a colour count from being confused with the full sample space."
+        },
+        {
+          "kind": "order",
+          "prompt": "Order the state changes that turn the named bag into a blue probability.",
+          "items": [
+            "Write the six named counters as the possible outcomes",
+            "Mark which listed counters satisfy the event 'blue'",
+            "Count the marked counters to get 3 favourable outcomes",
+            "Form 3/6 and simplify to 1/2"
+          ],
+          "explanation": "The event markings must refer to the listed outcomes, and the fraction cannot be formed until the marked count has been read from that list. Simplification follows the constructed ratio."
+        }
+      ],
+      "presentation": {
+        "explainer": {
+          "question": "A well-mixed bag contains R1, R2, B1, B2, B3 and Y1. What is the probability of drawing a blue counter?",
+          "explanation": "The counters are distinguishable and the bag is mixed, so each of the six counters is one equally likely outcome. We need the blue event and its total sample space before calculating.",
+          "steps": [
+            {
+              "title": "Name the event",
+              "body": "The event is 'draw blue'. The favourable outcomes are B1, B2 and B3, so the favourable count is 3."
+            },
+            {
+              "title": "Count every outcome",
+              "body": "The bag contains R1, R2, B1, B2, B3 and Y1: six counters in total. The total equally likely count is 6."
+            },
+            {
+              "title": "Form the ratio",
+              "body": "Use favourable divided by total: P(blue) = 3/6. Divide both numbers by 3 to simplify the fraction to 1/2."
+            }
+          ],
+          "answer": "P(blue) = 3/6 = 1/2 = 50%. The transferable rule is to count the equally likely outcomes that satisfy the event, count all equally likely outcomes, then divide. The counters\u2014not just the colour labels\u2014are the outcomes."
+        },
+        "artwork": "chance-table",
+        "feedFormat": "challenge"
+      },
+      "course": {
+        "id": "make-sense-of-chance",
+        "title": "Make sense of chance",
+        "summary": "Use mixed bags to count equally likely outcomes, track replacement, and interpret sample proportions.",
+        "position": 1
+      }
+    },
+    {
+      "id": "probability-independent-draws",
+      "subject": "Everyday probability",
+      "title": "Streaks do not tilt a returned bag",
+      "idea": "The story separates the outcome record from the bag state. The learner predicts from the state just before the next draw: returning and remixing restores three blue counters among six total. The wrong branch names the streak misconception and then shows the unchanged state.",
+      "example": "Suppose three draws are blue, blue, blue. Each counter is returned before the next draw. Before draw four, the bag still contains B1, B2, B3, R1, R2 and Y1. The next blue probability is therefore 3/6=1/2; the streak is a record of results, not a changed bag.",
+      "takeaway": "The next blue chance is still 3/6=1/2. Returning and remixing restores the same bag, so the previous blue streak does not affect the next-draw probability.",
+      "games": [
+        {
+          "kind": "choice",
+          "prompt": "After blue, blue, blue, with each counter returned and remixed, what is P(blue) next?",
+          "options": [
+            "3/6 = 1/2",
+            "0/6 because blue is due to stop",
+            "4/6 because blue has a streak"
+          ],
+          "answer": 0,
+          "explanation": "Replacement returns the same three blue counters to the same six-counter bag before the next draw. A streak records earlier outcomes but does not add or remove a blue counter."
+        },
+        {
+          "kind": "match",
+          "prompt": "Match the drawing rule to what happens to the next-draw probability.",
+          "pairs": [
+            {
+              "term": "Return and remix",
+              "meaning": "Same 3 blue among 6; next chance stays 1/2"
+            },
+            {
+              "term": "Set a known blue aside",
+              "meaning": "2 blue among 5; next chance becomes 2/5"
+            },
+            {
+              "term": "A run of blue results",
+              "meaning": "A record of outcomes, not a changed bag by itself"
+            }
+          ],
+          "explanation": "Independence depends on whether knowing the earlier event changes the next sample space. Replacement preserves the state; known removal changes it. A streak alone is not a physical change."
+        },
+        {
+          "kind": "order",
+          "prompt": "Track the actions through this replacement draw, ending with the next draw.",
+          "items": [
+            "Draw B1 from the bag",
+            "Return B1 to the remaining five counters",
+            "Remix the restored six-counter bag",
+            "Draw the next counter from the remixed bag"
+          ],
+          "explanation": "B1 must be drawn before it can be returned. Returning it restores all six counters; remix before the next draw so the model again gives each counter an equal chance. P(blue) remains 3/6=1/2."
+        }
+      ],
+      "presentation": {
+        "explainer": {
+          "question": "After blue, blue, blue, what is the next blue chance when every counter was returned?",
+          "explanation": "The story separates the outcome record from the bag state. The learner predicts from the state just before the next draw: returning and remixing restores three blue counters among six total. The wrong branch names the streak misconception and then shows the unchanged state.",
+          "answer": "The next blue chance is still 3/6=1/2. Returning and remixing restores the same bag, so the previous blue streak does not affect the next-draw probability."
+        },
+        "story": {
+          "version": 1,
+          "id": "independent-draws-streak-story",
+          "revision": 1,
+          "title": "The streak and the same bag",
+          "entry": "streak-record",
+          "scenes": [
+            {
+              "id": "streak-record",
+              "kind": "explain",
+              "title": "Record what happened",
+              "durationMs": 6000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "The bag starts with B1, B2, B3, R1, R2 and Y1. Blue is 3 of 6 before a draw.",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "3 blue",
+                      "3 non-blue",
+                      "6 total",
+                      "P(blue)=3/6"
+                    ],
+                    "emphasis": 0
+                  }
+                },
+                {
+                  "atMs": 2000,
+                  "caption": "The first three results are blue, blue, blue. Each drawn counter goes back into the bag before the next draw.",
+                  "visual": {
+                    "kind": "steps",
+                    "items": [
+                      "draw 1: blue",
+                      "draw 2: blue",
+                      "draw 3: blue",
+                      "return after each"
+                    ],
+                    "emphasis": 3
+                  }
+                },
+                {
+                  "atMs": 4000,
+                  "caption": "Before draw four, look at the counters\u2014not only the streak written in the record.",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "What happened: B, B, B",
+                      "What remains: the original six",
+                      "Predict draw four"
+                    ],
+                    "emphasis": 1
+                  }
+                }
+              ],
+              "next": "predict-next"
+            },
+            {
+              "id": "predict-next",
+              "kind": "checkpoint",
+              "title": "Predict draw four",
+              "prompt": "After the returned blue streak, what is P(blue) on draw four?",
+              "options": [
+                {
+                  "id": "same-half",
+                  "label": "3/6 = 1/2: the same as before",
+                  "feedback": "Correct. All six counters, including all three blue counters, are back in the remixed bag.",
+                  "correct": true,
+                  "next": "finish-streak"
+                },
+                {
+                  "id": "blue-due",
+                  "label": "0/6: blue is due to stop",
+                  "feedback": "A streak does not create a rule that forces the next result. Returned counters keep the same model probability.",
+                  "correct": false,
+                  "next": "repair-streak"
+                },
+                {
+                  "id": "streak-tilt",
+                  "label": "4/6: the streak makes blue more likely",
+                  "feedback": "The record has three blue results, but no blue counter was added. The bag still has three blue among six.",
+                  "correct": false,
+                  "next": "repair-streak"
+                }
+              ]
+            },
+            {
+              "id": "repair-streak",
+              "kind": "explain",
+              "title": "Inspect the bag state",
+              "durationMs": 4000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "A result is not a missing counter. After each return, B1, B2 and B3 are all available again.",
+                  "visual": {
+                    "kind": "steps",
+                    "items": [
+                      "B1 available",
+                      "B2 available",
+                      "B3 available",
+                      "all returned"
+                    ],
+                    "emphasis": 3
+                  }
+                },
+                {
+                  "atMs": 2000,
+                  "caption": "The next draw again has 3 favourable counters out of 6. The streak is evidence about the record, not a change to this bag model.",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "3 blue",
+                      "6 total",
+                      "P(blue next)=3/6"
+                    ],
+                    "emphasis": 2
+                  }
+                }
+              ],
+              "next": "finish-streak"
+            },
+            {
+              "id": "finish-streak",
+              "kind": "explain",
+              "title": "Replacement preserves the chance",
+              "durationMs": 4000,
+              "beats": [
+                {
+                  "atMs": 0,
+                  "caption": "Returning and remixing restores the same sample space before every draw.",
+                  "visual": {
+                    "kind": "statement",
+                    "items": [
+                      "same six counters",
+                      "same three blue",
+                      "same next-draw fraction"
+                    ],
+                    "emphasis": 2
+                  }
+                },
+                {
+                  "atMs": 2000,
+                  "caption": "So P(blue on draw four | blue, blue, blue) = 3/6 = 1/2. A streak can occur without changing the next chance.",
+                  "visual": {
+                    "kind": "steps",
+                    "items": [
+                      "blue streak",
+                      "return + remix",
+                      "3/6 = 1/2"
+                    ],
+                    "emphasis": 2
+                  }
+                }
+              ],
+              "next": null
+            }
+          ]
+        },
+        "artwork": "draw-and-return",
+        "feedFormat": "story"
+      },
+      "course": {
+        "id": "make-sense-of-chance",
+        "title": "Make sense of chance",
+        "summary": "Use mixed bags to count equally likely outcomes, track replacement, and interpret sample proportions.",
+        "position": 2
+      }
+    },
+    {
+      "id": "probability-without-replacement",
+      "subject": "Everyday probability",
+      "title": "Recount after removal",
+      "idea": "Both cases leave five counters, but the favourable count changes only when blue is removed. Remove blue: 2 blue remain, so P(blue next)=2/5. Remove yellow: all 3 blue remain, so P(blue next)=3/5. The denominator falls in both cases; the numerator falls only for a removed favourable counter. The updated colour of the removed counter is therefore essential information.",
+      "example": "B1 is drawn and set aside. The remaining counters are R1, R2, B2, B3 and Y1. Count the favourable blue counters (2) and all remaining counters (5), then calculate P(blue next)=2/5=0.4. The original 3/6 fraction no longer describes the next draw.",
+      "takeaway": "Remove blue: 2/5. Remove yellow: 3/5. Without replacement, recount the remaining favourable and total counters. The same total of five can pair with different probabilities because the removed counter's colour changes the numerator.",
+      "games": [
+        {
+          "kind": "choice",
+          "prompt": "Known blue B1 is removed from a bag with 3 blue and 3 non-blue counters. What is P(blue) next?",
+          "options": [
+            "2/5",
+            "3/5",
+            "2/6"
+          ],
+          "answer": 0,
+          "explanation": "Removing B1 leaves B2 and B3 as two favourable counters, and one of six counters has left, so five total remain. The updated ratio is 2/5."
+        },
+        {
+          "kind": "match",
+          "prompt": "Match each update after known blue B1 is set aside.",
+          "pairs": [
+            {
+              "term": "Favourable count",
+              "meaning": "Falls from 3 to 2 because B1 was blue"
+            },
+            {
+              "term": "Total count",
+              "meaning": "Falls from 6 to 5 because one counter left"
+            },
+            {
+              "term": "Next probability",
+              "meaning": "2/5 = 0.4 from the remaining bag"
+            }
+          ],
+          "explanation": "A removed counter is no longer a possible next outcome. Because B1 belongs to the blue event, it disappears from both the favourable set and the total sample space."
+        },
+        {
+          "kind": "order",
+          "prompt": "Order the state changes after known blue B1 is drawn without replacement.",
+          "items": [
+            "Draw B1 and set it aside",
+            "Write the remaining list [R1, R2, B2, B3, Y1]",
+            "Mark B2 and B3 as the two remaining blue outcomes",
+            "Divide the 2 marked outcomes by the 5 outcomes still listed"
+          ],
+          "explanation": "The remaining list is created by the removal, the blue count comes from marking that new list, and only then can the updated 2/5 probability be formed."
+        }
+      ],
+      "presentation": {
+        "explainer": {
+          "question": "A 3-blue, 3-non-blue bag loses one known counter. Compare removing a blue counter with removing a yellow non-blue counter.",
+          "explanation": "Both cases leave five counters, but the favourable count changes only when blue is removed. Remove blue: 2 blue remain, so P(blue next)=2/5. Remove yellow: all 3 blue remain, so P(blue next)=3/5. The denominator falls in both cases; the numerator falls only for a removed favourable counter. The updated colour of the removed counter is therefore essential information.",
+          "answer": "Remove blue: 2/5. Remove yellow: 3/5. Without replacement, recount the remaining favourable and total counters. The same total of five can pair with different probabilities because the removed counter's colour changes the numerator."
+        },
+        "slides": [
+          {
+            "title": "One rule, two known cases",
+            "body": "Start with 3 blue and 3 non-blue counters. After one counter is set aside, five remain. The next probability is remaining blue divided by 5."
+          },
+          {
+            "title": "Set aside a blue",
+            "body": "The blue count drops from 3 to 2 and the total drops from 6 to 5. P(blue)=2/5=0.40."
+          },
+          {
+            "title": "Set aside a yellow",
+            "body": "The blue count stays at 3 while the total drops to 5. P(blue)=3/5=0.60. The removed counter's category determines which numerator remains."
+          }
+        ],
+        "artwork": "draw-and-return",
+        "feedFormat": "slides"
+      },
+      "course": {
+        "id": "make-sense-of-chance",
+        "title": "Make sense of chance",
+        "summary": "Use mixed bags to count equally likely outcomes, track replacement, and interpret sample proportions.",
+        "position": 3
+      }
+    },
+    {
+      "id": "probability-sample-variation",
+      "subject": "Everyday probability",
+      "title": "Model versus record",
+      "idea": "Keep the model and the record separate. The model describes the bag before any draw. The sample proportion describes this particular finite run. Both can be calculated from counts, but they answer different questions.",
+      "example": "Start with model p=3/6=0.5. Record ten replacement outcomes [B, B, R, B, Y, R, B, Y, R, R]; four are blue, so p-hat=4/10=0.4. The difference is possible in a finite sample. Across repeated independent samples, larger samples tend to show less spread around p, but no particular larger run is guaranteed to be closer.",
+      "takeaway": "Report p=0.5 as the model probability and p-hat=0.4 as the observed proportion in this ten-draw sample. A finite sample can differ above or below its model. Repeated larger samples tend to stabilise around p, but 'tends' does not promise that every larger sample is closer.",
+      "games": [
+        {
+          "kind": "choice",
+          "prompt": "Which interpretation is correct for p=0.5 and p-hat=0.4?",
+          "options": [
+            "0.5 is the bag model; 0.4 is one sample's observed proportion",
+            "0.4 is the model; 0.5 is the ten-draw proportion",
+            "The ten draws changed the model to 0.4"
+          ],
+          "answer": 0,
+          "explanation": "The model comes from 3 blue among 6 possible counters. The ten-draw record contains 4 blue, so its observed proportion is 4/10. A finite sample does not rewrite the model."
+        },
+        {
+          "kind": "match",
+          "prompt": "Connect each term to the quantity it describes.",
+          "pairs": [
+            {
+              "term": "Model probability p",
+              "meaning": "3/6=0.5 from the bag before a draw"
+            },
+            {
+              "term": "Observed sample proportion p-hat",
+              "meaning": "4/10=0.4 from one ten-draw record"
+            },
+            {
+              "term": "Larger repeated samples",
+              "meaning": "Tend to show less spread around p, without a guarantee"
+            }
+          ],
+          "explanation": "The model is fixed by the possible counters, the observed proportion is calculated from recorded outcomes, and the long-run statement describes a tendency across repeated samples."
+        },
+        {
+          "kind": "order",
+          "prompt": "Order the steps for comparing the bag model with one ten-draw record.",
+          "items": [
+            "Record the ten replacement outcomes",
+            "Count the 4 blue results in that record",
+            "Divide 4 by 10 to get the sample proportion 0.4",
+            "Compare 0.4 with the supplied model p=0.5",
+            "State that finite samples can differ and larger repeats tend to stabilise"
+          ],
+          "explanation": "The recorded outcomes must exist before their blue count can be tallied, and the proportion follows that count. The supplied model is used only after the observed proportion is calculated; the final interpretation keeps the finite-sample limit visible."
+        }
+      ],
+      "presentation": {
+        "explainer": {
+          "question": "The model has 3 blue of 6 counters, but ten replacement draws contain 4 blue results. What should you report?",
+          "explanation": "Keep the model and the record separate. The model describes the bag before any draw. The sample proportion describes this particular finite run. Both can be calculated from counts, but they answer different questions.",
+          "steps": [
+            {
+              "title": "Calculate the model",
+              "body": "Before each replacement draw, 3 of 6 counters are blue. The model probability is p=3/6=0.5."
+            },
+            {
+              "title": "Calculate the observed proportion",
+              "body": "The run contains 4 blue results among 10 draws. Its observed sample proportion is p-hat=4/10=0.4."
+            },
+            {
+              "title": "Interpret the difference",
+              "body": "The observed 0.4 is below the model 0.5 by 0.1, but that is possible in a finite random run. More independent draws tend to make proportions less variable around the model; no fixed run is guaranteed to be closer."
+            }
+          ],
+          "answer": "Report p=0.5 as the model probability and p-hat=0.4 as the observed proportion in this ten-draw sample. A finite sample can differ above or below its model. Repeated larger samples tend to stabilise around p, but 'tends' does not promise that every larger sample is closer."
+        },
+        "artwork": "sample-notebook",
+        "feedFormat": "slides"
+      },
+      "course": {
+        "id": "make-sense-of-chance",
+        "title": "Make sense of chance",
+        "summary": "Use mixed bags to count equally likely outcomes, track replacement, and interpret sample proportions.",
+        "position": 4
+      }
+    }
+  ]
+}

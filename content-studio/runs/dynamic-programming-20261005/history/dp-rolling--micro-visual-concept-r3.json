@@ -1,0 +1,22 @@
+{
+  "id": "dp-rolling--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 3,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Explain what two rolling registers represent.",
+  "status": "draft",
+  "content": {
+    "title": "When can the old cells be forgotten?",
+    "question": "Which two Fibonacci values must survive when an earlier table entry is discarded?",
+    "explanation": "Before iteration i >= 2, previous = F(i-2) and current = F(i-1). After the update they become F(i-1) and F(i). F(i) depends only on F(i-1) and F(i-2). Once next is formed, F(i-2) has served its final use and can be discarded. Compression changes storage, not the recurrence or its mathematical proof. After i = 8, current is F(8) = 21. The array was unnecessary because no intermediate list or path was requested.",
+    "answer": "Keep the dependency frontier while preserving a clear before-and-after invariant. At the start of iteration i, the registers hold exactly the two named predecessors; after it, they hold the next pair."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-rolling.svg",
+    "alt": "Fibonacci target 8; iteration 8. Rows [\"before update\",\"after update\"], columns [\"previous\",\"current\"], values [[8,13],[13,21]]. After i = 8, current is F(8) = 21. The array was unnecessary because no intermediate list or path was requested.",
+    "caption": "After i = 8, current is F(8) = 21. The array was unnecessary because no intermediate list or path was requested."
+  }
+}

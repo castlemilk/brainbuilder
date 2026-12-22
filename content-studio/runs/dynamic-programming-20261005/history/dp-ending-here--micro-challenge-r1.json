@@ -1,0 +1,29 @@
+{
+  "id": "dp-ending-here--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define an endpoint-constrained state.",
+  "status": "draft",
+  "content": {
+    "title": "Choose restart or extend",
+    "question": "The previous ending sum is -3, the next value is 4, and the previous overall best is 9. What happens?",
+    "explanation": "The new segment must end at the 4. The old overall best may end at an earlier index.",
+    "answer": "Compare restart 4 with extension 1; the new ending sum is 4. Keep overall best = max(9,4) = 9. The two states answer different questions."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "The previous ending sum is -3, the next value is 4, and the previous overall best is 9. What happens?",
+      "options": [
+        "New ending = 4, overall best = 9.",
+        "New ending = 13, overall best = 13.",
+        "New ending = 1, overall best = 9."
+      ],
+      "answer": 0,
+      "explanation": "Keep overall best = max(9,4) = 9. The two states answer different questions."
+    }
+  ]
+}

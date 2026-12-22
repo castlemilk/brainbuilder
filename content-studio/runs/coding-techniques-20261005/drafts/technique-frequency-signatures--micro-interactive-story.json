@@ -1,0 +1,12 @@
+{
+  "id": "technique-frequency-signatures--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash"
+  ],
+  "objective": "Construct an unambiguous lowercase-letter frequency signature.",
+  "status": "skipped",
+  "reason": "The learner can step through why is a frequency signature stronger than a letter set? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

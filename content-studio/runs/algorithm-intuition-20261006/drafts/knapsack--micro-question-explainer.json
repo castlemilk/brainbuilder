@@ -1,0 +1,17 @@
+{
+  "id": "knapsack--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "objective": "Choose an optimal legal pack and identify the previous-item states that keep an item from being reused.",
+  "sourceIds": [
+    "mit-algorithms",
+    "mit-knapsack"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Knapsack: pack the best backpack",
+    "question": "How does knapsack: pack the best backpack turn a familiar idea into a useful algorithm?",
+    "explanation": "Your backpack has a weight limit. Each useful item has a weight and a value, and you own just one of each. The fanciest single item may lose to two smaller items together. Keep a little notebook: for each number of items considered and each weight limit, what is the best value so far? Then compare leaving the next item out with taking it once.\nIn 0/1 knapsack, dp[i][c] is the best value using the first i items with total weight at most c. The take branch adds the item's value to a state from the previous item row at c−weight. A one-row version runs capacities downward so that it cannot take the current item again through an already updated entry.",
+    "answer": "Compare take and skip for the same capacity. Save earlier answers, and preserve the one-copy rule when reusing a table. These are indivisible items with integer weights, one copy each, and value is a made-up score. Spare capacity is allowed. Splitting an item, unlimited copies or counting exact-weight packs changes the problem and the recurrence."
+  }
+}

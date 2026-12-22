@@ -1,174 +1,456 @@
-import { fireEvent, render, waitFor } from "@testing-library/react-native";
-import { StyleSheet } from "react-native";
-import { buildAlgorithmsDataStructuresCourse, type CourseBlock, type QuizBlock } from "@brainbuilder/courseware";
-import { buildLearningHome } from "@brainbuilder/learning-model";
+import { loadNativePreferences, saveNativePreferences } from "./settings/storage";
+import { act, fireEvent, render, waitFor } from "@testing-library/react-native";
+import { buildAlgorithmsDataStructuresCourse } from "@brainbuilder/courseware";
+import * as courseware from "@brainbuilder/courseware";
+import { buildLearningHome, codingProblems, quickGames } from "@brainbuilder/learning-model";
 import MobileApp from "./MobileApp";
+import FortScene from "./games/FortScene";
+import { loadNativeProfile, saveNativeProfile } from "./profile/storage";
 
-type RenderedMobileApp = Awaited<ReturnType<typeof render>>;
-type NativeJsonElement = {
-  props: Record<string, unknown>;
-  children?: NativeJsonNode[];
-};
-type NativeJsonNode = NativeJsonElement | string;
-type NativeJsonTree = NativeJsonElement | NativeJsonElement[] | null;
+jest.mock("./settings/storage", () => ({ loadNativePreferences: jest.fn().mockResolvedValue({ preferences: { version: 1, motion: "system" }, notice: "" }), saveNativePreferences: jest.fn().mockResolvedValue(undefined) }));
 
-function textContent(node: NativeJsonNode): string {
-  if (typeof node === "string") {
-    return node;
-  }
-  return (node.children ?? [])
-    .map((child) => {
-      return textContent(child);
-    })
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
+jest.mock("./profile/storage", () => ({ loadNativeProfile: jest.fn().mockResolvedValue({ profile: null, notice: "" }), saveNativeProfile: jest.fn().mockResolvedValue(undefined) }));
 
-function collectJsonNodes(tree: NativeJsonTree): NativeJsonElement[] {
-  const roots = Array.isArray(tree) ? tree : tree ? [tree] : [];
-  return roots.flatMap((node) => [
-    node,
-    ...(node.children ?? [])
-      .filter((child): child is NativeJsonElement => typeof child !== "string")
-      .flatMap((child) => collectJsonNodes(child))
-  ]);
-}
+jest.mock("./adaptive/storage", () => ({ loadNativeLearning: jest.fn().mockImplementation(async () => ({ state: { version: 1, concepts: {}, xp: 0, completedSessions: 0, studyDates: [] }, custom: [] })), saveNativeLearning: jest.fn().mockResolvedValue(undefined) }));
 
-function numericStyle(value: unknown) {
-  return typeof value === "number" ? value : undefined;
-}
-
-function resolvedStyle(node: NativeJsonElement) {
-  return (StyleSheet.flatten(node.props.style) ?? {}) as Record<string, unknown>;
-}
-
-function expectNativeButtonsAccessible(app: RenderedMobileApp, surface: string) {
-  const buttons = collectJsonNodes(app.toJSON()).filter((node) => node.props.accessibilityRole === "button");
-  expect(buttons.length).toBeGreaterThan(0);
-
-  const unnamed = buttons
-    .map((button) => ({
-      label: button.props.accessibilityLabel ?? textContent(button),
-      text: textContent(button)
-    }))
-    .filter((button) => !button.label);
-  expect(unnamed).toEqual([]);
-
-  const smallTargets = buttons
-    .map((button) => {
-      const style = resolvedStyle(button);
-      const width = numericStyle(style.width) ?? numericStyle(style.minWidth);
-      const height = numericStyle(style.height) ?? numericStyle(style.minHeight);
-      return {
-        label: button.props.accessibilityLabel ?? textContent(button),
-        width,
-        height,
-        flex: style.flex
-      };
-    })
-    .filter((button) => (button.width !== undefined && button.width < 40) || (button.height ?? 0) < 40);
-  expect(smallTargets).toEqual([]);
-}
-
-function expectNativeText(app: RenderedMobileApp, matcher: string | RegExp) {
-  expect(app.getAllByText(matcher).length).toBeGreaterThan(0);
-}
-
-async function pressNativeText(app: RenderedMobileApp, matcher: string | RegExp) {
-  const target = app.getAllByText(matcher)[0];
-  expect(target).toBeTruthy();
-  await fireEvent.press(target);
-}
-
-function nativeVisualLabelForBlock(block: CourseBlock) {
-  if (block.id === "binary-search-window") return /Native binary search window/i;
-  if (block.id === "dp-grid-fill") return "Native DP grid fill";
-  if (block.id === "tree-rotation-3d") return "Native tree rotation surface";
-  if (block.kind === "diagram" || block.kind === "simulation" || block.kind === "lab") return `Native animated stage ${block.title}`;
-  return null;
-}
-
-async function answerNativeCourseQuiz(app: RenderedMobileApp, block: QuizBlock) {
-  const wrongOption = block.options.find((option) => option.id !== block.correctOptionId);
-  const correctOption = block.options.find((option) => option.id === block.correctOptionId);
-
-  expect(wrongOption).toBeTruthy();
-  expect(correctOption).toBeTruthy();
-
-  await pressNativeText(app, wrongOption!.label);
-  expectNativeText(app, block.incorrectFeedback);
-
-  await pressNativeText(app, correctOption!.label);
-  expectNativeText(app, block.feedback);
-}
-
-async function expectNativeCourseBlock(app: RenderedMobileApp, block: CourseBlock) {
-  if (block.kind === "text") {
-    expectNativeText(app, block.title);
-    expectNativeText(app, block.body[0]);
-    return;
-  }
-  if (block.kind === "audio") {
-    expectNativeText(app, block.title);
-    expectNativeText(app, `${block.durationSeconds}s brief`);
-    return;
-  }
-  if (block.kind === "quiz") {
-    expectNativeText(app, block.question);
-    await answerNativeCourseQuiz(app, block);
-    return;
-  }
-  if (block.kind === "code-trace") {
-    expectNativeText(app, block.title);
-    expectNativeText(app, block.code);
-    expectNativeText(app, `1. ${block.tracePoints[0]}`);
-    await pressNativeText(app, "Next trace step");
-    expectNativeText(app, new RegExp(`Trace state 2: ${block.tracePoints[1]}`, "i"));
-    return;
-  }
-  if (block.kind === "project") {
-    expectNativeText(app, block.title);
-    expectNativeText(app, block.brief);
-    expectNativeText(app, `1. ${block.deliverables[0]}`);
-    await pressNativeText(app, "Advance project stage");
-    expectNativeText(app, new RegExp(`Project stage 2: ${block.deliverables[1]}`, "i"));
-    return;
-  }
-  if (block.kind === "reflection") {
-    expectNativeText(app, block.title);
-    expectNativeText(app, block.prompt);
-    return;
-  }
-
-  expectNativeText(app, block.title);
-  const visualLabel = nativeVisualLabelForBlock(block);
-  if (visualLabel) {
-    expect(app.getByLabelText(visualLabel)).toBeTruthy();
-  }
-}
+jest.mock("./dp/storage", () => ({ ...jest.requireActual("./dp/storage"), loadNativeDP: jest.fn().mockImplementation(async () => ({ state: { version: 1, workshops: {}, drafts: {}, tracePositions: {} } })), saveNativeDP: jest.fn().mockResolvedValue(undefined) }));
 
 describe("Brainbuilder mobile app", () => {
+  beforeEach(() => {
+    (loadNativePreferences as jest.Mock).mockResolvedValue({ preferences: { version: 1, motion: "system" }, notice: "" });
+    (saveNativePreferences as jest.Mock).mockResolvedValue(undefined);
+    (loadNativeProfile as jest.Mock).mockResolvedValue({ profile: null, notice: "" });
+    (saveNativeProfile as jest.Mock).mockResolvedValue(undefined);
+  });
   afterEach(() => {
     delete process.env.EXPO_PUBLIC_API_URL;
     jest.restoreAllMocks();
   });
 
-  it("renders the commute-first learning flow", async () => {
-    const app = await render(<MobileApp />);
-
-    expect(app.getByText(/good morning, alex/i)).toBeTruthy();
-    expect(app.getAllByText(/why binary search is o\(log n\)/i).length).toBeGreaterThan(0);
-    expect(app.getByText(/algorithms 101/i)).toBeTruthy();
-    expect(app.getByText(/sort it: bubble sort/i)).toBeTruthy();
+  it("starts a chosen study plan in Learn and returns with its choices intact", async () => {
+    const app=await render(<MobileApp/>);
+    await fireEvent.press(app.getByLabelText("Progress tab"));
+    await waitFor(()=>expect(app.getByLabelText("Study plans and recommendations")).toBeTruthy());
+    await fireEvent.press(app.getByLabelText("Study plans and recommendations"));
+    await waitFor(()=>expect(app.getByLabelText("10 min")).toBeTruthy());
+    await fireEvent.press(app.getByLabelText("10 min"));
+    const selected=app.getAllByLabelText(/^Why this idea:/)[3].props.accessibilityLabel;
+    await fireEvent.press(app.getByLabelText(selected));
+    await fireEvent.press(app.getByLabelText("Use in a study plan"));
+    await fireEvent.press(app.getByLabelText("Start this plan"));
+    await waitFor(()=>expect(app.getByText("Idea 1 of 4")).toBeTruthy());
+    expect(app.getByRole("header",{name:selected.replace("Why this idea: ","")})).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Back to study plans"));
+    await waitFor(()=>expect(app.getByLabelText("10 min").props.accessibilityState.selected).toBe(true));
+    await fireEvent.press(app.getByLabelText("Back to progress"));
+    await fireEvent.press(app.getByLabelText("Learn tab"));
+    await waitFor(()=>expect(app.getByRole("header",{name:"Next steps"})).toBeTruthy());
+    expect(app.queryByText("Idea 1 of 4")).toBeNull();
   });
 
-  it("gives immediate quiz feedback in the feed", async () => {
+  it("opens Help from Settings and follows an article to Motion", async () => {
+    const app=await render(<MobileApp />);await fireEvent.press(app.getByLabelText("Open profile"));await waitFor(()=>expect(app.getByLabelText("Settings")).toBeTruthy());
+    await fireEvent.press(app.getByLabelText("Settings"));await fireEvent.press(app.getByLabelText("Help and support"));await fireEvent.press(app.getByLabelText("Read Motion"));
+    await fireEvent.press(app.getByLabelText("Open Motion"));expect(app.getByLabelText("Reduce animations")).toBeTruthy();
+  });
+
+  it("opens the inbox and reminder editor through settings", async () => {
+    const app=await render(<MobileApp />); await fireEvent.press(app.getByLabelText("Open profile"));
+    await waitFor(()=>expect(app.getByLabelText("Settings")).toBeTruthy()); await fireEvent.press(app.getByLabelText("Settings"));
+    await fireEvent.press(app.getByLabelText("Notifications and reminders")); await waitFor(()=>expect(app.getByText("Inbox")).toBeTruthy());
+    await fireEvent.press(app.getByLabelText("Reminders")); await waitFor(()=>expect(app.getByLabelText("In-app reminders")).toBeTruthy());
+    await fireEvent.press(app.getByLabelText("Cancel changes"));expect(app.getByText("Inbox")).toBeTruthy();
+  });
+
+  it("keeps home focused on the next learning action", async () => {
     const app = await render(<MobileApp />);
 
-    await fireEvent.press(app.getByText("Binary search"));
+    expect(app.getByText(/a little time/i)).toBeTruthy();
+    expect(app.getByRole("button", { name: "Start this session" })).toBeTruthy();
+    expect(app.getByText("Keep exploring")).toBeTruthy();
+    expect(app.queryByText(/build your learning plan/i)).toBeNull();
+    expect(app.queryByText(/why binary search is o\(log n\)/i)).toBeNull();
+    expect(app.queryByText(/sort it: bubble sort/i)).toBeNull();
+  });
 
-    expect(app.getByText(/nice.*10 xp/i)).toBeTruthy();
+  it("starts the featured session directly without launch cards above the lesson", async () => {
+    const app = await render(<MobileApp />);
+    await fireEvent.press(app.getByRole("button", { name: "Start this session" }));
+    await waitFor(() => expect(app.getByText("The idea")).toBeTruthy());
+    expect(app.getByText("Cut the search in half")).toBeTruthy();
+    expect(app.queryByLabelText("Open coding practice")).toBeNull();
+    await fireEvent.press(app.getByLabelText("Home tab"));
+    expect(app.getByText("Keep exploring")).toBeTruthy();
+  });
+
+  it("opens native coding practice from Home, Learn, Browse, and Play and returns to the originating screen", async () => {
+    const app = await render(<MobileApp />);
+    for (const tab of ["Home", "Learn", "Browse", "Play"]) {
+      await fireEvent.press(app.getByLabelText(`${tab} tab`));
+      await fireEvent.press(app.getByLabelText("Open coding practice"));
+      await waitFor(() => expect(app.getByLabelText("Search coding problems")).toBeTruthy());
+      expect(app.getByText("Coding problems")).toBeTruthy();
+      await fireEvent.press(app.getByLabelText("Close coding practice"));
+      expect(app.getByLabelText("Open coding practice")).toBeTruthy();
+    }
+  });
+
+  it("opens each quick game without the labs and returns to Play", async () => {
+    (loadNativePreferences as jest.Mock).mockResolvedValue({ preferences: { version: 1, motion: "reduced" }, notice: "" });
+    const app = await render(<MobileApp />);
+    await fireEvent.press(app.getByLabelText("Play tab"));
+    for (const { id, title } of quickGames) {
+      await fireEvent.press(app.getByLabelText(`Play ${title}`));
+      expect(app.queryByText("Practice labs")).toBeNull();
+      if (id === "fort") {
+        expect(app.queryByLabelText("Play tab")).toBeNull();
+        const [scene] = jest.mocked(FortScene).mock.calls.at(-1)!;
+        expect(scene.dom?.scrollEnabled).toBe(false);
+        expect(scene.reduced).toBe(true);
+        await act(() => scene.onBack());
+      } else {
+        expect(app.getByRole("header", { name: title })).toBeTruthy();
+        await fireEvent.press(app.getByLabelText("Back to Play"));
+      }
+      expect(app.getByText("Quick games")).toBeTruthy();
+    }
+    await fireEvent.press(app.getByLabelText("Play Island links"));
+    await fireEvent.press(app.getByLabelText("Home tab"));
+    await fireEvent.press(app.getByLabelText("Play tab"));
+    expect(app.getByText("Quick games")).toBeTruthy();
+  });
+
+  it("opens and leaves an exploration world through the Play tab", async () => {
+    const app = await render(<MobileApp />);
+    await fireEvent.press(app.getByLabelText("Play tab"));
+    await fireEvent.press(app.getByLabelText("Explore A watershed in motion"));
+    expect(app.getByText("A watershed in motion")).toBeTruthy();
+    expect(app.queryByText(/sort it: bubble sort/i)).toBeNull();
+
+    await fireEvent.press(app.getByLabelText("All worlds"));
+    expect(app.getByLabelText("Explore The weighted island network")).toBeTruthy();
+    expect(app.getAllByText(/sort it: bubble sort/i).length).toBeGreaterThan(0);
+  });
+
+  it("opens the dedicated DP path from Home, Learn and Browse and leaves without completing the main course", async () => {
+    const app = await render(<MobileApp />);
+    for (const tab of ["Home", "Learn", "Browse"]) {
+      await fireEvent.press(app.getByLabelText(`${tab} tab`));
+      await fireEvent.press(app.getByLabelText("Open Dynamic programming course"));
+      await waitFor(() => expect(app.getByText("Build the answer from smaller answers")).toBeTruthy());
+      expect(app.getByText("16 lessons · 48 challenges · 0 lessons completed")).toBeTruthy();
+      await fireEvent.press(app.getByRole("button", { name: "Close dynamic programming" }));
+      expect(app.getByLabelText("Open Dynamic programming course")).toBeTruthy();
+    }
+    await fireEvent.press(app.getByLabelText("Progress tab"));
+    expect(app.getByText(`0 of ${buildAlgorithmsDataStructuresCourse().units.flatMap(unit => unit.lessons).length} lessons complete`)).toBeTruthy();
+  });
+
+  it("takes a DP lesson into the matching coding editor and returns with its unsolved status intact", async () => {
+    const lesson = courseware.dynamicProgrammingLessons.find(item => item.practiceProblemIds.length)!;
+    const problem = codingProblems.find(item => item.id === lesson.practiceProblemIds[0])!;
+    const app = await render(<MobileApp />);
+    await fireEvent.press(app.getByLabelText("Open Dynamic programming course"));
+    await waitFor(() => expect(app.getByLabelText(`Open DP lesson ${lesson.title}`)).toBeTruthy());
+    await fireEvent.press(app.getByLabelText(`Open DP lesson ${lesson.title}`));
+    await fireEvent.press(app.getByRole("button", { name: `Practice ${problem.title}` }));
+    await waitFor(() => expect(app.getByText(problem.title)).toBeTruthy());
+    expect(app.getByText(`${problem.category} · ${problem.difficulty}`)).toBeTruthy();
+    await fireEvent.press(app.getByRole("button", { name: "Learn" }));
+    expect(app.getByRole("button", { name: "Open the DP challenge path" })).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Back to coding problems"));
+    expect(app.getByText("0 solved · 0 saved for later")).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Close coding practice"));
+    await waitFor(() => expect(app.getByText(lesson.stateMeaning)).toBeTruthy());
+    expect(app.getByText("0/3 challenges passed · 0 first tries without help · 0 completed with help")).toBeTruthy();
+  });
+
+  it("retains browse search and filters through a path and a lesson", async () => {
+    const app = await render(<MobileApp />); await fireEvent.press(app.getByLabelText("Browse tab"));
+    await fireEvent.changeText(app.getByLabelText("Search all learning"), "tree");
+    await fireEvent.press(app.getByLabelText("Paths")); await fireEvent.press(app.getByLabelText("Open Data Structures"));
+    expect(app.getByText("Modules")).toBeTruthy(); await fireEvent.press(app.getByLabelText("Back to browse"));
+    expect(app.getByLabelText("Search all learning").props.value).toBe("tree");
+    expect(app.getByLabelText("Paths").props.accessibilityState.checked).toBe(true);
+    await fireEvent.press(app.getByLabelText("Clear filters"));
+    await fireEvent.changeText(app.getByLabelText("Search all learning"), "Cut the search in half");
+    await fireEvent.press(app.getByLabelText("Lessons")); await fireEvent.press(app.getByLabelText("Open Cut the search in half"));
+    await waitFor(() => expect(app.getByText("Cut the search in half")).toBeTruthy());
+    await fireEvent.press(app.getByLabelText("Back to browse"));
+    expect(app.getByLabelText("Search all learning").props.value).toBe("Cut the search in half");
+  });
+
+  it("takes a learner from course discovery to a guided lesson", async () => {
+    const app = await render(<MobileApp />);
+
+    await fireEvent.press(app.getByLabelText("Browse tab"));
+    expect(app.getByRole("header", { name: "Browse" })).toBeTruthy();
+    expect(app.queryByText(/build your learning plan/i)).toBeNull();
+    expect(app.getByLabelText(/open algorithms & data structures course/i)).toBeTruthy();
+    expect(app.queryByText(/big-o as shape/i)).toBeNull();
+
+    await fireEvent.press(app.getByLabelText(/open algorithms & data structures course/i));
+    expect(app.getByText(/course outline/i)).toBeTruthy();
+    expect(app.getByText(/work through the path/i)).toBeTruthy();
+    expect(app.getAllByText("Big-O as Shape").length).toBeGreaterThan(0);
+    expect(app.queryByText(/learning loop/i)).toBeNull();
+
+    await fireEvent.press(app.getByText("Big-O as Shape"));
+    expect(app.getByText(/step-by-step/i)).toBeTruthy();
+    await fireEvent.press(app.getByRole("button", { name: "Show learning guide" }));
+    expect(app.getByText("Predict, watch, try, explain")).toBeTruthy();
+    await fireEvent.press(app.getByRole("button", { name: "Hide learning guide" }));
+    expect(app.queryByText("Predict, watch, try, explain")).toBeNull();
+    expect(app.getByText(/lesson material/i)).toBeTruthy();
+    expect(app.getAllByText("Big-O as Shape").length).toBeGreaterThan(0);
+    expect(app.getByText("Next")).toBeTruthy();
+  });
+
+  it("opens the course from the home next-lesson card", async () => {
+    const app = await render(<MobileApp />);
+
+    await fireEvent.press(app.getByText("Set up my plan"));
+    await fireEvent.changeText(app.getByLabelText("Name"), "Alex");
+    await fireEvent.changeText(app.getByLabelText("Email"), "alex@example.com");
+    await fireEvent.press(app.getByLabelText("Build learning plan"));
+    await fireEvent.press(app.getByLabelText(/open algorithms & data structures course/i));
+
+    expect(app.getByText(/course outline/i)).toBeTruthy();
+  });
+
+  it("validates, saves and edits a local profile without changing goals on cancel", async () => {
+    const app = await render(<MobileApp />);
+    await fireEvent.press(app.getByLabelText("Open profile"));
+    await waitFor(() => expect(app.getByLabelText("Name")).toBeTruthy());
+    await fireEvent.changeText(app.getByLabelText("Name"), " Jordan ");
+    await fireEvent.changeText(app.getByLabelText("Email"), "invalid");
+    await fireEvent.press(app.getByLabelText("Build learning plan"));
+    expect(app.getByText(/enter a valid email address/i)).toBeTruthy();
+    await fireEvent.changeText(app.getByLabelText("Name"), "Jordan");
+    expect(app.getByText(/enter a valid email address/i)).toBeTruthy();
+    await fireEvent.changeText(app.getByLabelText("Email"), "jordan@example.com");
+    expect(app.queryByText(/enter a valid email address/i)).toBeNull();
+    await fireEvent.press(app.getByLabelText("Interview prep objective"));
+    await fireEvent.press(app.getByLabelText("Build learning plan"));
+    await waitFor(() => expect(saveNativeProfile).toHaveBeenLastCalledWith({ name: "Jordan", email: "jordan@example.com", objectiveIds: ["algorithms", "interview"] }));
+    await fireEvent.press(app.getByLabelText("Home tab"));
+    await fireEvent.press(app.getByLabelText("Open profile"));
+    expect(app.getByText("Your profile")).toBeTruthy();
+    await fireEvent.press(app.getByRole("button", { name: "Edit profile" }));
+    await fireEvent.changeText(app.getByLabelText("Name"), "Draft name");
+    expect(app.queryByText("Profile saved on this device.")).toBeNull();
+    await fireEvent.press(app.getByRole("button", { name: "Cancel changes" }));
+    expect(app.getByText("Jordan")).toBeTruthy();
+    await fireEvent.press(app.getByRole("button", { name: "Edit profile" }));
+    await fireEvent.changeText(app.getByLabelText("Name"), "Jordan Lee");
+    await fireEvent.press(app.getByRole("button", { name: "Save changes" }));
+    await waitFor(() => expect(app.getByText("Jordan Lee")).toBeTruthy());
+    const saved = (saveNativeProfile as jest.Mock).mock.calls.at(-1)![0];
+    await app.unmount();
+    (loadNativeProfile as jest.Mock).mockResolvedValue({ profile: saved, notice: "" });
+    const restored = await render(<MobileApp />);
+    await waitFor(() => expect(restored.getByText(/welcome back, jordan lee/i)).toBeTruthy());
+  });
+
+  it("keeps a failed-save warning visible while editing the visit-only profile", async () => {
+    (loadNativeProfile as jest.Mock).mockResolvedValue({ profile: { name: "Jordan", email: "jordan@example.com", objectiveIds: ["algorithms"] }, notice: "" });
+    (saveNativeProfile as jest.Mock).mockRejectedValue(new Error("Storage full"));
+    const app = await render(<MobileApp />);
+    await fireEvent.press(app.getByLabelText("Open profile"));
+    await waitFor(() => expect(app.getByText("Your profile")).toBeTruthy());
+    await fireEvent.press(app.getByLabelText("Edit profile"));
+    await fireEvent.changeText(app.getByLabelText("Name"), "Jordan Lee");
+    await fireEvent.press(app.getByLabelText("Save changes"));
+    await waitFor(() => expect(app.getByText(/could not be saved/)).toBeTruthy());
+    await fireEvent.press(app.getByLabelText("Edit profile"));
+    expect(app.getByText(/could not be saved/)).toBeTruthy();
+    expect(app.queryByText("Profile saved on this device.")).toBeNull();
+  });
+
+  it("cancels a preference draft and saves the selected motion setting separately", async () => {
+    (loadNativePreferences as jest.Mock).mockResolvedValue({ preferences: { version: 1, motion: "system", dailyGoal: 4 }, notice: "" });
+    const app = await render(<MobileApp />);
+    await fireEvent.press(app.getByLabelText("Open profile"));
+    await waitFor(() => expect(app.getByLabelText("Settings")).toBeTruthy());
+    await fireEvent.press(app.getByLabelText("Settings"));
+    await fireEvent.press(app.getByLabelText("Animation preferences"));
+    await fireEvent.press(app.getByLabelText("Reduce animations"));
+    await fireEvent.press(app.getByLabelText("Cancel changes"));
+    expect(saveNativePreferences).not.toHaveBeenCalled();
+    await fireEvent.press(app.getByLabelText("Animation preferences"));
+    expect(app.getByLabelText("Follow device").props.accessibilityState.checked).toBe(true);
+    await fireEvent.press(app.getByLabelText("Reduce animations"));
+    await fireEvent.press(app.getByLabelText("Save changes"));
+    await waitFor(() => expect(app.getByText("Preferences saved on this device.")).toBeTruthy());
+    expect(saveNativePreferences).toHaveBeenLastCalledWith({ version: 1, motion: "reduced", dailyGoal: 4 });
+    await fireEvent.press(app.getByLabelText("Follow device"));
+    expect(app.queryByText("Preferences saved on this device.")).toBeNull();
+    await fireEvent.press(app.getByLabelText("Cancel changes"));
+    await fireEvent.press(app.getByLabelText("For you interests"));
+    await waitFor(() => expect(app.getByText("What would you like to explore?")).toBeTruthy());
+  });
+
+  it("opens the matching native coding workspace from a course coding lab", async () => {
+    const app = await render(<MobileApp />);
+    await fireEvent.press(app.getByLabelText("Browse tab"));
+    await fireEvent.press(app.getByLabelText(/open algorithms & data structures course/i));
+    await fireEvent.press(app.getByText("Challenge: Two Sum"));
+    for (let index = 0; index < 3; index++) await fireEvent.press(app.getByLabelText("Next material"));
+    expect(app.getByText("Implement Two Sum")).toBeTruthy();
+    expect(app.queryByText(/Open the web app to run/)).toBeNull();
+    await fireEvent.press(app.getByLabelText("Open coding practice for this lesson"));
+    await waitFor(() => expect(app.getByText("Find a Target Pair")).toBeTruthy());
+    await fireEvent.press(app.getByRole("button", { name: "Editor" }));
+    expect(app.getByLabelText("JavaScript code editor").props.value).toContain("function twoSum(");
+  });
+
+  it("maps a BST lab to its exact workspace when several problems link to the same lesson", async () => {
+    const app = await render(<MobileApp />);
+    await fireEvent.press(app.getByLabelText("Browse tab"));
+    await fireEvent.press(app.getByLabelText(/open algorithms & data structures course/i));
+    await fireEvent.press(app.getByText("Binary Search Tree: Insert & Search"));
+    for (let index = 0; index < 4; index++) await fireEvent.press(app.getByLabelText("Next material"));
+    expect(app.getByText("Walk the search path")).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Open coding practice for this lesson"));
+    await waitFor(() => expect(app.getByText("Build a BST and Trace a Lookup")).toBeTruthy());
+    await fireEvent.press(app.getByRole("button", { name: "Editor" }));
+    expect(app.getByLabelText("JavaScript code editor").props.value).toContain("searchPath");
+  });
+
+  it("steps through material and opens a focused deep dive", async () => {
+    const app = await render(<MobileApp />);
+
+    await fireEvent.press(app.getByLabelText("Browse tab"));
+    await fireEvent.press(app.getByLabelText(/open algorithms & data structures course/i));
+    await fireEvent.press(app.getByText("Binary Search Invariants"));
+
+    expect(app.getByText(/step-by-step/i)).toBeTruthy();
+    expect(app.getByText(/binary search is not about guessing the middle/i)).toBeTruthy();
+    await fireEvent.press(app.getByRole("button", { name: "Show learning guide" }));
+    expect(app.getByText("Predict, watch, try, explain")).toBeTruthy();
+    await fireEvent.press(app.getByRole("button", { name: "Hide learning guide" }));
+    expect(app.queryByText("Predict, watch, try, explain")).toBeNull();
+    await fireEvent.press(app.getByText("Next"));
+    expect(app.getByText(/^binary search audio/i)).toBeTruthy();
+    await fireEvent.press(app.getByText("Next"));
+    expect(app.getByLabelText(/native binary search window/i)).toBeTruthy();
+
+    await fireEvent.press(app.getByLabelText("Open deep dive"));
+    expect(app.getByText(/Deep dive ·/)).toBeTruthy();
+    expect(app.getByText(/concept deep dive/i)).toBeTruthy();
+    expect(app.queryByText(/learning loop/i)).toBeNull();
+  });
+
+  it("keeps progress separate from course material", async () => {
+    const app = await render(<MobileApp />);
+
+    await fireEvent.press(app.getByLabelText("Progress tab"));
+    await waitFor(()=>expect(app.getByText(/your first session starts the story/i)).toBeTruthy());
+    expect(app.getByText(/algorithms & data structures/i)).toBeTruthy();
+    expect(app.getByText(new RegExp(`0 of ${buildAlgorithmsDataStructuresCourse().units.flatMap(unit => unit.lessons).length} lessons complete`, "i"))).toBeTruthy();
+    expect(app.queryByRole("header", { name: /course outline/i })).toBeNull();
+  });
+
+  it("keeps Play focused on skill-training games", async () => {
+    const app = await render(<MobileApp />);
+
+    await fireEvent.press(app.getByLabelText("Play tab"));
+    expect(app.getByRole("header", { name: "Play" })).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Choose a practice lab"));
+    expect(app.getAllByText(/sort it: bubble sort/i).length).toBeGreaterThan(0);
+    expect(app.getByText(/trace tree height/i)).toBeTruthy();
+
+    await fireEvent.press(app.getByLabelText("Choose a practice lab"));
+    await fireEvent.press(app.getByLabelText("Select bar 1"));
+    await fireEvent.press(app.getByLabelText("Select bar 2"));
+    expect(app.getByText(/swaps: 1/i)).toBeTruthy();
+  });
+
+  it("teaches DP dependency order and Dijkstra frontier choice through games", async () => {
+    const app = await render(<MobileApp />);
+
+    await fireEvent.press(app.getByLabelText("Play tab"));
+    await fireEvent.press(app.getByLabelText("Choose a practice lab"));
+    await fireEvent.press(app.getByLabelText(/memoize the grid/i));
+    expect(app.getByText(/base cases seeded/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("DP cell F3"));
+    expect(app.getByText(/follow the frontier left to right/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("DP cell F2"));
+    expect(app.getByText(/F2 unlocked/i)).toBeTruthy();
+
+    await fireEvent.press(app.getByLabelText("Choose a practice lab"));
+    await fireEvent.press(app.getByLabelText(/settle the frontier/i));
+    await fireEvent.press(app.getByLabelText("Settle node A"));
+    expect(app.getByText(/smallest known distance/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Settle node B"));
+    expect(app.getByText(/B settled/i)).toBeTruthy();
+  });
+
+  it("teaches greedy commitment, cluster merging, and dependency peeling through advanced games", async () => {
+    const app = await render(<MobileApp />);
+
+    await fireEvent.press(app.getByLabelText("Play tab"));
+    await fireEvent.press(app.getByLabelText("Choose a practice lab"));
+    await fireEvent.press(app.getByLabelText(/schedule the intervals/i));
+    await fireEvent.press(app.getByLabelText("Commit interval A"));
+    await fireEvent.press(app.getByLabelText("Commit interval B"));
+    expect(app.getByText(/before the committed meeting ends/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Commit interval E"));
+    expect(app.getByText(/commits to D first/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Commit interval D"));
+    await fireEvent.press(app.getByLabelText("Commit interval E"));
+    expect(app.getByText(/schedule locked/i)).toBeTruthy();
+
+    await fireEvent.press(app.getByLabelText("Choose a practice lab"));
+    await fireEvent.press(app.getByLabelText(/merge the clusters/i));
+    await fireEvent.press(app.getByLabelText("Process edge A + B"));
+    expect(app.getByText(/components drop to four/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Process edge C + D"));
+    await fireEvent.press(app.getByLabelText("Process edge B + C"));
+    await fireEvent.press(app.getByLabelText("Process edge A + D"));
+    expect(app.getByText(/form a cycle/i)).toBeTruthy();
+
+    await fireEvent.press(app.getByLabelText("Choose a practice lab"));
+    await fireEvent.press(app.getByLabelText(/peel the prerequisites/i));
+    await fireEvent.press(app.getByLabelText("Peel node B"));
+    expect(app.getByText(/unmet prerequisite/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Peel node A"));
+    await fireEvent.press(app.getByLabelText("Peel node B"));
+    await fireEvent.press(app.getByLabelText("Peel node C"));
+    await fireEvent.press(app.getByLabelText("Peel node D"));
+    await fireEvent.press(app.getByLabelText("Peel node E"));
+    expect(app.getByText(/order complete/i)).toBeTruthy();
+  });
+
+  it("teaches DP redundancy, state naming, and recurrence assembly through games", async () => {
+    const app = await render(<MobileApp />);
+
+    await fireEvent.press(app.getByLabelText("Play tab"));
+    await fireEvent.press(app.getByLabelText("Choose a practice lab"));
+    await fireEvent.press(app.getByLabelText(/collapse the tree/i));
+    await fireEvent.press(app.getByLabelText("Call fib(5)"));
+    expect(app.getByText(/wait for its own children/i)).toBeTruthy();
+    await fireEvent.press(app.getAllByLabelText("Call fib(1)")[0]!);
+    expect(app.getByText(/the hard way/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Toggle the memo"));
+    expect(app.getByText(/Memo on/i)).toBeTruthy();
+
+    await fireEvent.press(app.getByLabelText("Choose a practice lab"));
+    await fireEvent.press(app.getByLabelText(/name the state/i));
+    expect(app.getByText(/bag of capacity W/i)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("(remaining capacity)"));
+    expect(app.getAllByText(/Counterexample/i).length).toBeGreaterThan(0);
+    await fireEvent.press(app.getByLabelText(/\(items considered so far, remaining capacity\)/i));
+    expect(app.getByText(/both decisions/i)).toBeTruthy();
+
+    await fireEvent.press(app.getByLabelText("Choose a practice lab"));
+    await fireEvent.press(app.getByLabelText(/build the recurrence/i));
+    await fireEvent.press(app.getByLabelText("Combine skip and take with max( ... )"));
+    await fireEvent.press(app.getByLabelText("Skip term (ignore item i) dp[i-1][w]"));
+    await fireEvent.press(app.getByLabelText("Take term reads dp[i-1][w - wt]"));
+    await fireEvent.press(app.getByLabelText("Taking adds + val"));
+    await fireEvent.press(app.getByLabelText("Run recurrence"));
+    expect(app.getByText(/Every cell matches/i)).toBeTruthy();
   });
 
   it("hydrates learner data from the configured API", async () => {
@@ -177,280 +459,99 @@ describe("Brainbuilder mobile app", () => {
     liveHome.user.name = "Taylor";
     let resolveFetch: (response: Response) => void = () => undefined;
     jest.spyOn(global, "fetch").mockImplementation(
-      () =>
-        new Promise<Response>((resolve) => {
-          resolveFetch = resolve;
-        })
+      () => new Promise<Response>((resolve) => {
+        resolveFetch = resolve;
+      })
     );
 
     const app = await render(<MobileApp />);
 
     expect(app.getByText(/syncing live learning data/i)).toBeTruthy();
-    resolveFetch({
-      ok: true,
-      json: async () => liveHome
-    } as Response);
-    await waitFor(() => expect(app.getByText(/good morning, taylor/i)).toBeTruthy());
+    resolveFetch({ ok: true, json: async () => liveHome } as Response);
+    await waitFor(() => expect(app.getByText(/welcome back, taylor/i)).toBeTruthy());
     expect(app.getByText(/synced to api/i)).toBeTruthy();
   });
 
-  it("uses bottom tabs to focus commute-sized surfaces", async () => {
-    const app = await render(<MobileApp />);
-
-    await fireEvent.press(app.getByLabelText("Play tab"));
-    expect(app.getAllByText(/sort it: bubble sort/i).length).toBeGreaterThan(0);
-
-    await fireEvent.press(app.getByLabelText("Feed tab"));
-    expect(app.getAllByText(/why binary search is o\(log n\)/i).length).toBeGreaterThan(0);
-    expect(app.queryByText(/sort it: bubble sort/i)).toBeNull();
-  });
-
-  it("keeps feed actions stateful on mobile", async () => {
-    const app = await render(<MobileApp />);
-
-    await fireEvent.press(app.getByLabelText("Like bite"));
-
-    expect(app.getByText(/liked/i)).toBeTruthy();
-    expect(app.getByText(/saved for later/i)).toBeTruthy();
-  });
-
-  it("opens saved commute lessons from a native library tab", async () => {
-    const app = await render(<MobileApp />);
-
-    await fireEvent.press(app.getByLabelText("Feed tab"));
-    await fireEvent.press(app.getByText("Binary trees in one commute stop"));
-    await fireEvent.press(app.getByLabelText("Save bite"));
-    await fireEvent.press(app.getByLabelText("Library tab"));
-
-    expect(app.getByText(/multimodal library/i)).toBeTruthy();
-    expect(app.getByText(/saved for later/i)).toBeTruthy();
-    expect(app.getByText("Binary trees in one commute stop")).toBeTruthy();
-
-    await fireEvent.press(app.getByText("Binary trees in one commute stop"));
-    expect(app.getByText(/what controls the longest tree search path/i)).toBeTruthy();
-  });
-
-  it("renders the shared algorithms course on the native browse surface", async () => {
-    const course = buildAlgorithmsDataStructuresCourse();
-    const lessonCount = course.units.flatMap((unit) => unit.lessons).length;
-    const app = await render(<MobileApp />);
-
-    await fireEvent.press(app.getByLabelText("Browse tab"));
-
-    expect(app.getByText(/algorithms & data structures/i)).toBeTruthy();
-    expect(app.getByText(`${course.units.length} units`)).toBeTruthy();
-    expect(app.getByText(`${lessonCount} micro lessons`)).toBeTruthy();
-    expect(app.getByText(/^skia$/i)).toBeTruthy();
-    expect(app.getByText(/^three$/i)).toBeTruthy();
-
-    await fireEvent.press(app.getByText("Binary Search Invariants"));
-    expect(app.getByText(/native lesson/i)).toBeTruthy();
-    expect(app.getByText(/learning loop/i)).toBeTruthy();
-    expect(app.getByText(/the sorted window is the contract/i)).toBeTruthy();
-    expect(app.getByLabelText(/Native binary search window/i)).toBeTruthy();
-
-    expect(app.getByText(/Search step 1 of 4/i)).toBeTruthy();
-    expect(app.getByText("Play mobile search")).toBeTruthy();
-    expect(app.getByText("Next search step")).toBeTruthy();
-    expect(app.getByText("Previous search step")).toBeTruthy();
-    expect(app.getByText("Reset search")).toBeTruthy();
-
-    await fireEvent.press(app.getByText("Next search step"));
-    expect(app.getByText(/window 4-7/i)).toBeTruthy();
-    await fireEvent.press(app.getByText("Previous search step"));
-    expect(app.getByText(/window 1-7/i)).toBeTruthy();
-
-    await fireEvent.press(app.getByText("Keep the target inside the remaining sorted window"));
-    expect(app.getByText(/right.*remaining sorted window/i)).toBeTruthy();
-  });
-
-  it("keeps native course activities tactile across advanced lessons", async () => {
-    const app = await render(<MobileApp />);
-
-    await fireEvent.press(app.getByLabelText("Browse tab"));
-    await fireEvent.press(app.getByText("Tree Rotations"));
-    expect(app.getByLabelText("Native tree rotation surface")).toBeTruthy();
-
-    await fireEvent.press(app.getByText("Rotate left"));
-    expect(app.getByText(/inorder preserved/i)).toBeTruthy();
-    await fireEvent.press(app.getByText("Reset rotation"));
-    expect(app.queryByText(/inorder preserved/i)).toBeNull();
-
-    await fireEvent.press(app.getByText("DP Grid Fill"));
-    expect(app.getByLabelText("Native DP grid fill")).toBeTruthy();
-
-    await fireEvent.press(app.getByText("Fill next cell"));
-    await fireEvent.press(app.getByText("Fill next cell"));
-    expect(app.getByText(/dependencies satisfied for 2 cells/i)).toBeTruthy();
-    await fireEvent.press(app.getByText("Back one cell"));
-    expect(app.getByText(/dependencies satisfied for 1 cell/i)).toBeTruthy();
-    await fireEvent.press(app.getByText("Reset grid"));
-    expect(app.queryByText(/dependencies satisfied/i)).toBeNull();
-  });
-
-  it("renders specific course stages as tactile native animations", async () => {
-    const app = await render(<MobileApp />);
-
-    await fireEvent.press(app.getByLabelText("Browse tab"));
-    await fireEvent.press(app.getAllByText("Big-O as Shape")[0]);
-
-    expect(app.getByLabelText("Native animated stage Big-O as Shape map")).toBeTruthy();
-    expect(app.getByText(/Stage 1 of 4/i)).toBeTruthy();
-
-    expect(app.getByText("Play native stage")).toBeTruthy();
-    expect(app.getByText("Next native stage")).toBeTruthy();
-    expect(app.getByText("Previous native stage")).toBeTruthy();
-    expect(app.getByText("Reset native stage")).toBeTruthy();
-
-    await fireEvent.press(app.getByText("Next native stage"));
-
-    expect(app.getByText(/Stage 2 of 4/i)).toBeTruthy();
-    expect(app.getByText(/Logarithmic work grows by extra decisions/i)).toBeTruthy();
-  });
-
-  it("exposes every course lesson on the native browse surface", async () => {
-    const app = await render(<MobileApp />);
-
-    await fireEvent.press(app.getByLabelText("Browse tab"));
-
-    expect(app.getAllByText("Big-O as Shape").length).toBeGreaterThan(0);
-    expect(app.getByText("BFS and DFS Frontiers")).toBeTruthy();
-    expect(app.getByText("Capstone Arcade")).toBeTruthy();
-
-    await fireEvent.press(app.getByText("Capstone Arcade"));
-
-    expect(app.getByText(/native lesson/i)).toBeTruthy();
-    expect(app.getByText(/sorting arcade/i)).toBeTruthy();
-    expect(app.getByText(/graph route arcade/i)).toBeTruthy();
-  });
-
-  it("keeps every native route-equivalent surface accessible and touch sized", async () => {
-    const app = await render(<MobileApp />);
-
-    expectNativeButtonsAccessible(app, "Home");
-
-    for (const tab of ["Browse", "Feed", "Play", "Library", "You"] as const) {
-      await fireEvent.press(app.getByLabelText(`${tab} tab`));
-      await waitFor(() => expect(app.getByLabelText(`${tab} tab`).props.accessibilityState).toMatchObject({ selected: true }));
-      expectNativeButtonsAccessible(app, tab);
-    }
-  });
-
-  it("deeply renders every native course lesson block with interactive checks and stages", async () => {
+  it("keeps course completion state visible in Progress", async () => {
     const app = await render(<MobileApp />);
     const course = buildAlgorithmsDataStructuresCourse();
-    const lessons = course.units.flatMap((unit) => unit.lessons);
 
     await fireEvent.press(app.getByLabelText("Browse tab"));
+    await fireEvent.press(app.getByLabelText(/open algorithms & data structures course/i));
+    await fireEvent.press(app.getByText("Start this course"));
 
-    for (const lesson of lessons) {
-      await pressNativeText(app, lesson.title);
-      await waitFor(() => expectNativeText(app, lesson.summary));
-      expectNativeText(app, /native lesson/i);
-      expectNativeText(app, lesson.outcomes[0]);
-
-      for (const block of lesson.blocks) {
-        await expectNativeCourseBlock(app, block);
+    const lesson = course.units[0]!.lessons[0]!;
+    for (let index = 0; index < lesson.blocks.length - 1; index += 1) {
+      if (lesson.blocks[index]?.kind === "quiz") {
+        const block = lesson.blocks[index];
+        if (block.kind === "quiz") {
+          await fireEvent.press(app.getByText(block.options.find((option) => option.id === block.correctOptionId)!.label));
+          await fireEvent.press(app.getByRole("button", { name: "Check answer" }));
+        }
       }
+      await fireEvent.press(app.getByText("Next"));
     }
-  });
-
-  it("keeps mobile feed audio and both play labs stateful", async () => {
-    const app = await render(<MobileApp />);
-
-    await fireEvent.press(app.getByLabelText("Feed tab"));
-    await fireEvent.press(app.getByLabelText("Play audio lesson"));
-    expect(app.getByText(/audio playing/i)).toBeTruthy();
-
-    await fireEvent.press(app.getByText("Binary trees in one commute stop"));
-    expect(app.getByText(/what controls the longest tree search path/i)).toBeTruthy();
-    await fireEvent.press(app.getByText("Tree height"));
-    expect(app.getByText(/nice.*8 xp/i)).toBeTruthy();
-
-    await fireEvent.press(app.getByLabelText("Play tab"));
-    await fireEvent.press(app.getByText("Trace tree height"));
-    await fireEvent.press(app.getByLabelText("Tree node 8"));
-    await fireEvent.press(app.getByLabelText("Tree node 12"));
-    await fireEvent.press(app.getByLabelText("Tree node 14"));
-    await fireEvent.press(app.getByText("Check path"));
-
-    expect(app.getByText(/that path has height 3/i)).toBeTruthy();
-  });
-
-  it("supports native enrollment and keeps skipped lessons incomplete after the capstone", async () => {
-    const lessonCount = buildAlgorithmsDataStructuresCourse().units.flatMap((unit) => unit.lessons).length;
-    const app = await render(<MobileApp />);
-
-    expect(app.getByText(/build your learning plan/i)).toBeTruthy();
-    await fireEvent.changeText(app.getByLabelText("Name"), "Mina");
-    await fireEvent.changeText(app.getByLabelText("Email"), "mina@example.com");
-    await fireEvent.press(app.getByLabelText("Algorithms and Data Structures objective"));
-    await fireEvent.press(app.getByLabelText("Interview prep objective"));
-    await fireEvent.press(app.getByTestId("build-learning-plan"));
-
-    await waitFor(() => expect(app.getByText(/plan active for mina/i)).toBeTruthy());
-    expect(app.getByText(/algorithms and data structures/i)).toBeTruthy();
-
-    await fireEvent.press(app.getByLabelText("Browse tab"));
-    await waitFor(() => expect(app.getByText(/course framework/i)).toBeTruthy());
-    await fireEvent.press(app.getByText("Enroll in course"));
-    await waitFor(() => expect(app.getByText(/enrolled/i)).toBeTruthy());
-    expect(app.getByText(`0/${lessonCount} lessons complete`)).toBeTruthy();
-
-    await fireEvent.press(app.getAllByText("Name the invariant and preserve it")[0]);
     await fireEvent.press(app.getByText("Complete lesson"));
-    await waitFor(() => expect(app.getByText(/lesson complete/i)).toBeTruthy());
-    expect(app.getByText(`1/${lessonCount} lessons complete`)).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Back to course outline"));
+    await fireEvent.press(app.getByRole("button", { name: "Continue learning" }));
+    const next = course.units.flatMap(unit => unit.lessons)[1]!;
+    expect(app.getByRole("header", { name: next.title })).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Progress tab"));
 
-    await fireEvent.press(app.getByText("Capstone Arcade"));
-    await fireEvent.press(app.getAllByText("Next native stage")[0]);
-    expect(app.getByText(/Stage 2 of 4/i)).toBeTruthy();
-    await fireEvent.press(app.getByText("Complete lesson"));
-    expect(app.getByText(`2/${lessonCount} lessons complete`)).toBeTruthy();
-    expect(app.queryByText(/^course complete$/i)).toBeNull();
-
-    await fireEvent.press(app.getByLabelText("You tab"));
-    expect(app.getByText(`2/${lessonCount} lessons complete`)).toBeTruthy();
-    expect(app.getByText(/course in progress/i)).toBeTruthy();
-    expect(app.queryByText(/certificate ready/i)).toBeNull();
+    expect(app.getByText(new RegExp(`1 of ${course.units.flatMap(unit => unit.lessons).length} lessons complete`, "i"))).toBeTruthy();
   });
 
-  it("records only one native lesson when the capstone is completed first", async () => {
+  it("opens the ordered foundations from a coding exercise and returns to practice without solving it", async () => {
+    const app = await render(<MobileApp />);
+    await fireEvent.press(app.getByLabelText("Open coding practice"));
+    await waitFor(() => expect(app.getByLabelText("Open Find a Target Pair")).toBeTruthy());
+    await fireEvent.press(app.getByLabelText("Open Find a Target Pair"));
+    await fireEvent.press(app.getByRole("button", { name: "Learn" }));
+    const primary = courseware.getTechniqueLesson(courseware.getProblemTechniqueIds("pair-indices")[0])!;
+    const plan = courseware.techniqueLearningPlan("pair-indices");
+    for (const lesson of plan) expect(app.getByRole("button", { name: `Read ${lesson.title}` })).toBeTruthy();
+    await fireEvent.press(app.getByRole("button", { name: `Read ${primary.title}` }));
+    expect(app.getByText(primary.title)).toBeTruthy();
+    expect(app.getByText(primary.recognition)).toBeTruthy();
+    expect(app.getAllByRole("link").length).toBeGreaterThan(0);
+    await fireEvent.press(app.getByLabelText("Practice Find a Target Pair"));
+    await waitFor(() => expect(app.getByText("Find a Target Pair")).toBeTruthy());
+    expect(app.queryByText(/Arrays · Easy · Solved/)).toBeNull();
+  });
+
+  it("shows every teaching paragraph and requires all native lesson checks", async () => {
+    const course = buildAlgorithmsDataStructuresCourse();
+    const lesson = course.units[0]!.lessons[0]!;
+    const first = lesson.blocks.find(block => block.kind === "quiz")!;
+    if (first.kind !== "quiz") throw new Error("Expected an assessment");
+    const second = { ...first, id: "additional-native-check", question: "Apply it again", options: first.options.map(option => ({ ...option, label: `Second case: ${option.label}` })) };
+    lesson.blocks = [
+      { id: "three-teaching-paragraphs", title: "Read the complete explanation", kind: "text", modality: "read", body: ["First teaching paragraph.", "Second teaching paragraph.", "Third teaching paragraph."] },
+      first, second,
+      { id: "final-native-reflection", title: "Explain the rule", kind: "reflection", modality: "reflect", prompt: "Explain why the update is safe." }
+    ];
+    jest.spyOn(courseware, "buildAlgorithmsDataStructuresCourse").mockReturnValue(course);
     const app = await render(<MobileApp />);
     await fireEvent.press(app.getByLabelText("Browse tab"));
-    await fireEvent.press(app.getByText("Enroll in course"));
-    await fireEvent.press(app.getByText("Capstone Arcade"));
-    await fireEvent.press(app.getByText("Complete lesson"));
-    expect(app.getByText("1/41 lessons complete")).toBeTruthy();
-    expect(app.queryByText(/^course complete$/i)).toBeNull();
-    expect(app.queryByText(/next lesson 42/i)).toBeNull();
-    await fireEvent.press(app.getByText("Continue course"));
-    expect(app.getByText(/Compare growth by sketching how work changes when input doubles/i)).toBeTruthy();
-    await fireEvent.press(app.getByText("Capstone Arcade"));
-    expect(app.queryByText("Complete lesson")).toBeNull();
-    await fireEvent.press(app.getByLabelText("You tab"));
-    expect(app.getByText("1/41 lessons complete")).toBeTruthy();
-    expect(app.queryByText(/certificate ready/i)).toBeNull();
+    await fireEvent.press(app.getByLabelText(/open algorithms & data structures course/i));
+    await fireEvent.press(app.getByText("Start this course"));
+    expect(app.getByText("First teaching paragraph.")).toBeTruthy();
+    expect(app.getByText("Second teaching paragraph.")).toBeTruthy();
+    expect(app.getByText("Third teaching paragraph.")).toBeTruthy();
+    await fireEvent.press(app.getByLabelText("Next material"));
+    const correct = first.options.find(option => option.id === first.correctOptionId)!;
+    await fireEvent.press(app.getByRole("radio", { name: correct.label }));
+    await fireEvent.press(app.getByRole("button", { name:"Check answer" }));
+    await fireEvent.press(app.getByLabelText("Next material"));
+    await fireEvent.press(app.getByLabelText("Next material"));
+    expect(app.getByRole("button", { name: "Complete lesson" }).props.accessibilityState.disabled).toBe(true);
+    await fireEvent.press(app.getByLabelText("Previous material"));
+    await fireEvent.press(app.getByRole("radio", { name: `Second case: ${correct.label}` }));
+    await fireEvent.press(app.getByRole("button", { name:"Check answer" }));
+    await fireEvent.press(app.getByLabelText("Next material"));
+    expect(app.getByRole("button", { name: "Complete lesson" }).props.accessibilityState.disabled).toBe(false);
+    await fireEvent.press(app.getByRole("button", { name: "Complete lesson" }));
+    await fireEvent.press(app.getByLabelText("Progress tab"));
+    expect(app.getByText(new RegExp(`1 of ${course.units.flatMap(unit => unit.lessons).length} lessons complete`, "i"))).toBeTruthy();
   });
-
-  it("completes the native course after every lesson is completed in reverse order", async () => {
-    const app = await render(<MobileApp />);
-    const lessons = buildAlgorithmsDataStructuresCourse().units.flatMap((unit) => unit.lessons);
-    await fireEvent.press(app.getByLabelText("Browse tab"));
-    await fireEvent.press(app.getByText("Enroll in course"));
-    for (const [index, lesson] of [...lessons].reverse().entries()) {
-      await pressNativeText(app, lesson.title);
-      const check = lesson.blocks.find((block): block is QuizBlock => block.kind === "quiz");
-      if (check) await pressNativeText(app, check.options.find((option) => option.id === check.correctOptionId)!.label);
-      await fireEvent.press(app.getByText("Complete lesson"));
-      expect(app.getByText(`${index + 1}/${lessons.length} lessons complete`)).toBeTruthy();
-      if (index < lessons.length - 1) expect(app.queryByText(/^course complete$/i)).toBeNull();
-    }
-    expect(app.getByText(/^course complete$/i)).toBeTruthy();
-    await fireEvent.press(app.getByText("Capstone Arcade"));
-    expect(app.queryByText("Complete lesson")).toBeNull();
-    await fireEvent.press(app.getByLabelText("You tab"));
-    expect(app.getByText(`${lessons.length}/${lessons.length} lessons complete`)).toBeTruthy();
-    expect(app.getByText(/certificate ready/i)).toBeTruthy();
-  }, 60000);
 });

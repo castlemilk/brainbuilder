@@ -1,0 +1,35 @@
+{
+  "id": "technique-augmented-stack--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Maintain one minimum summary per stack entry.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: How can a popped minimum restore the previous minimum?",
+    "question": "Entries are [9,9],[4,4],[6,4] bottom-to-top. After one pop, what should min return?",
+    "explanation": "Pop removes value 6; the exposed entry [4,4] still summarizes the minimum of the remaining stack.",
+    "answer": "4.. Pop removes value 6; the exposed entry [4,4] still summarizes the minimum of the remaining stack."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Entries are [9,9],[4,4],[6,4] bottom-to-top. After one pop, what should min return?",
+      "options": [
+        "4.",
+        "6.",
+        "9."
+      ],
+      "answer": 0,
+      "explanation": "Pop removes value 6; the exposed entry [4,4] still summarizes the minimum of the remaining stack."
+    }
+  ],
+  "feedback": {
+    "a": "Pop removes value 6; the exposed entry [4,4] still summarizes the minimum of the remaining stack.",
+    "b": "6 was removed, and even before removal it was not the minimum.",
+    "c": "Value 4 remains in the stack, so restoring 9 would ignore an existing smaller value."
+  }
+}

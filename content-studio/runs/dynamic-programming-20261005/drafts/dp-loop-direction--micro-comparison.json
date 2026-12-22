@@ -1,0 +1,16 @@
+{
+  "id": "dp-loop-direction--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "mit-knapsack"
+  ],
+  "objective": "Explain the hidden row represented by a one-dimensional array.",
+  "status": "draft",
+  "content": {
+    "title": "How can one loop accidentally reuse an item?",
+    "question": "Why do descending and ascending capacity updates answer different availability rules?",
+    "explanation": "Constructed comparison: one item weighs 2, is worth 5, and capacity is 4. Descending updates use the previous item layer and return 5 for an at-most-once item. Ascending updates may read an entry improved by that very item and return 10 for unlimited reuse. Both traverse capacity entries; the decisive criterion is whether a transition may use the current item again, not which loop style looks simpler.",
+    "answer": "Descend capacities for this compressed 0/1 state; ascend when the intended recurrence permits unlimited reuse. The shared input yields 5 versus 10 because item availability changed. A two-dimensional item-layer table can make the distinction explicit before compression."
+  }
+}

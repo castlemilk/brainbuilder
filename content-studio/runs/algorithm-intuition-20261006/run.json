@@ -1,0 +1,574 @@
+{
+  "version": 1,
+  "brief": {
+    "id": "algorithm-intuition-20261006",
+    "topic": "Build intuition for frontiers, balanced trees, choices and useful data structures",
+    "subject": "Algorithms and data structures",
+    "audience": "Beginning programmers who can count small integers, follow arrows and compare values. Each optional game starts with a concrete everyday analogy and maps the same objects back to a formal lesson. No timing or code experience is needed to operate the boards.",
+    "objectives": [
+      {
+        "id": "dfs-bfs",
+        "statement": "Use the frontier rule to predict the next visit and distinguish a depth-first branch from a breadth-first distance layer.",
+        "prerequisites": [
+          "technique-dfs-bfs-choice",
+          "technique-graph-frontiers"
+        ]
+      },
+      {
+        "id": "red-black",
+        "statement": "Locate the node where each left-leaning insertion repair applies and explain how the repair preserves search-tree order.",
+        "prerequisites": [
+          "technique-red-black-insertion"
+        ]
+      },
+      {
+        "id": "knapsack",
+        "statement": "Choose an optimal legal pack and identify the previous-item states that keep an item from being reused.",
+        "prerequisites": [
+          "technique-capacity-dp"
+        ]
+      },
+      {
+        "id": "heap",
+        "statement": "Find the min-heap root, choose the next local sift-up comparison and evict the correct boundary when maintaining the largest k values.",
+        "prerequisites": [
+          "technique-heap-top-k",
+          "technique-heap-streams"
+        ]
+      },
+      {
+        "id": "trie",
+        "statement": "Locate a prefix node, select terminal words in its subtree and distinguish creating a path from marking a word ending.",
+        "prerequisites": [
+          "technique-trie-prefix"
+        ]
+      },
+      {
+        "id": "union-find",
+        "statement": "Distinguish a merge from a redundant edge and trace one path-halving shortcut without confusing parent pointers with roads.",
+        "prerequisites": [
+          "technique-union-find"
+        ]
+      },
+      {
+        "id": "segment-tree",
+        "statement": "Select a minimal disjoint cover of a range and identify exactly which stored intervals a point assignment must recompute.",
+        "prerequisites": [
+          "technique-segment-tree"
+        ]
+      },
+      {
+        "id": "fenwick",
+        "statement": "Follow prefix-query blocks and point-update blocks in one-based indexing, using an assignment delta correctly.",
+        "prerequisites": [
+          "technique-fenwick-blocks"
+        ]
+      },
+      {
+        "id": "monotonic-stack",
+        "statement": "Select which unresolved indices a new arrival settles and preserve equal-valued or already-resolved cases correctly.",
+        "prerequisites": [
+          "technique-monotonic-stack"
+        ]
+      },
+      {
+        "id": "lru",
+        "statement": "Track successful reads, misses and overwrites to identify the true least-recent resident and final cache membership.",
+        "prerequisites": [
+          "technique-lru-recency"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "public-catalog",
+        "location": "/practice — Public examples, constraints and reference approaches",
+        "text": "Public catalog SHA256 2ea0ae46fcd0544be063e286e40d8a0595d859e232ff21e91816242e57296b90. Exercise constraints define directed edge order, ASCII characters, strict BST duplicates, nonnegative weights, inclusive ranges and copied-input contracts. Hidden grading data is excluded. Teaching examples are original constructed cases, verified separately by executing both language patterns."
+      },
+      {
+        "id": "princeton-basics",
+        "location": "https://algs4.cs.princeton.edu/13stacks/ — Linked lists, stacks, queues and resizing arrays",
+        "text": "FIFO queues return the oldest item; LIFO stacks return the most recent item. Linked lists follow next references. A resizing array grows geometrically; the allocation cost is spread over preceding inserts. Local pointer changes can alter list order without searching the list when the node is already known."
+      },
+      {
+        "id": "princeton-hash",
+        "location": "https://algs4.cs.princeton.edu/34hash/ — Hash functions, collisions and uniform hashing assumptions",
+        "text": "Princeton Chapter 3.4: hash functions, collision resolution and maintained load underpin expected fast exact-key lookup. An ordinary hash table does not provide a key ordering for predecessor or sorted range queries. Worst-case collisions do not provide the same guarantee as a balanced search tree."
+      },
+      {
+        "id": "princeton-pq",
+        "location": "https://algs4.cs.princeton.edu/24pq/ — Binary heaps, swim/sink, TopM and multiway merging",
+        "text": "Princeton Chapter 2.4: a binary heap exposes its extreme at the root, inserts/removes that extreme along logarithmic paths, and maintains partial rather than full key order. Without an additional index, arbitrary-key membership can require examining the stored entries."
+      },
+      {
+        "id": "princeton-trie",
+        "location": "https://algs4.cs.princeton.edu/52trie/ — Trie symbol tables and prefix matching",
+        "text": "Trie keys follow character-labelled paths; terminal values distinguish complete keys from prefixes. Prefix collection first finds the prefix path and then traverses its descendants. The cost includes the characters inspected and any words produced."
+      },
+      {
+        "id": "princeton-graph",
+        "location": "https://algs4.cs.princeton.edu/41graph/ — Adjacency lists, depth-first and breadth-first search; linked chapters 4.2 and 4.4",
+        "text": "Chapter 4.1, Depth-first search and Breadth-first search: DFS finds reachability paths without a fewest-edge guarantee; BFS discovers vertices in distance layers and gives shortest unweighted paths. Adjacency-list construction and traversal use O(V+E) work. Directed teaching edges are explicitly labelled; the underlying FIFO/LIFO arguments do not require adding reverse edges."
+      },
+      {
+        "id": "princeton-union-find",
+        "location": "https://algs4.cs.princeton.edu/15uf/ — Weighted quick-union with path compression",
+        "text": "Two elements are connected exactly when their parent paths reach the same root. Union changes one root's parent only when roots differ. Weighting attaches the smaller tree below the larger; compression shortens visited parent paths. The combined sequence of operations has a very slowly growing amortized bound, rather than a guaranteed constant bound per individual find."
+      },
+      {
+        "id": "mit-algorithms",
+        "location": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/ — Lectures 2–4, 9, 13–16 and 19–22: models, sorting, trees, graph search and dynamic programming",
+        "text": "Dynamic programming defines a subproblem state, a recurrence, base cases, and an evaluation order that makes required smaller states available. Memoization caches repeated recursive states; bottom-up tables follow dependencies. Paired prefix states model edit distance; capacity states model knapsack, with item availability encoded in the state or loop direction."
+      },
+      {
+        "id": "ecma-map",
+        "location": "https://tc39.es/ecma262/multipage/keyed-collections.html#sec-map-objects — 24.1 Map Objects",
+        "text": "ECMAScript Map preserves key insertion order and requires average sublinear access in the number of stored entries. The standard does not require a specific data structure or guarantee constant time. A conventional hashing analysis can separately state expected constant lookup under its assumptions."
+      },
+      {
+        "id": "princeton-balanced",
+        "location": "https://algs4.cs.princeton.edu/33balanced/ — Red-black BSTs: color representation, rotations, flipping colors and height bounds",
+        "text": "Chapter 3.3, Red-black BSTs: red links represent paired nodes of a 2–3 tree, lean left in this representation, and may not form consecutive red links; every root-to-null path has equal black-link count. Rotations and color flips maintain that representation. Height is at most 2 lg N, giving logarithmic search and insertion paths. Red-right absence is a left-leaning rule, not a universal red-black convention."
+      },
+      {
+        "id": "princeton-red-black-code",
+        "location": "https://algs4.cs.princeton.edu/33balanced/RedBlackBST.java.html — put, rotateLeft, rotateRight, flipColors and invariant checks",
+        "text": "RedBlackBST.put inserts a red leaf, rotates left on an isolated red right link, rotates right on two consecutive red left links, and flips colors when both child links are red, then blackens the root. Helpers transfer incoming link colors correctly. check includes isBST, is23 and isBalanced. The authored insertion pattern deliberately omits deletion."
+      },
+      {
+        "id": "princeton-bfs-paths",
+        "location": "https://algs4.cs.princeton.edu/41graph/BreadthFirstPaths.java.html — bfs and pathTo",
+        "text": "BreadthFirstPaths.bfs marks a vertex and saves edgeTo/distTo when it is enqueued; pathTo follows edgeTo from the target back to the source and reverses that chain. First discovery is final for the fewest-edge distance. The loop visits each reachable adjacency list once."
+      },
+      {
+        "id": "princeton-dfs-frames",
+        "location": "https://algs4.cs.princeton.edu/41graph/NonrecursiveDFS.java.html — Iterator and stack traversal loop",
+        "text": "NonrecursiveDFS retains an iterator for each adjacency list and a stack of active vertices. It peeks the current vertex, visits the next unmarked neighbor, and pops a vertex only after exhausting its iterator. Marking on first descent prevents repeated visits; active frames take O(V) space."
+      },
+      {
+        "id": "cmu-range-queries",
+        "location": "https://www.cs.cmu.edu/~15451-s24/notes.pdf — Lecture 8 §§8.2–8.3 and §8.5.1, printed pp. 86–90 and 92–93",
+        "text": "CMU 15-451 Spring 2024, Lecture 8 §§8.2–8.3, pp.86–90, and §8.5.1 pp.92–93: binary aggregate trees combine disjoint blocks using associative operations such as minimum. Range endpoints decompose into logarithmically many blocks; point updates recompute ancestors. Minimum lacks a subtraction inverse, unlike sums. The authored iterative power-of-two build is independently counted and executed."
+      },
+      {
+        "id": "mit-knapsack",
+        "location": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/95e744ee64464cb6bc8f8264faeea080_MIT6_006F11_rec21.pdf — Recitation 21: state includes remaining capacity, include/exclude decisions and time analysis",
+        "text": "Recitation21 pp1–3: include/exclude choices use a state with the remaining item range and capacity. Taking an item moves to the next item range, so 0/1 availability must be preserved. O(nW) states/constant transition cost is pseudo-polynomial in numeric capacity. Original lesson traces derive a prefix-row version and independently compare descending compressed 0/1 updates with ascending unlimited reuse."
+      },
+      {
+        "id": "fenwick-original",
+        "location": "https://static.aminer.org/pdf/PDF/001/073/976/a_new_data_structure_for_cumulative_frequency_tables.pdf — Software—Practice & Experience 24(3), pp. 330–331; DOI 10.1002/spe.4380240306: Read cumulative frequency and Update frequency",
+        "text": "Primary paper: least-significant set bit selects block width, prefix queries subtract it, and point increments add it. Assignment delta and the original receipt examples are independently derived."
+      },
+      {
+        "id": "mit-lru",
+        "location": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/ — Annotated slide text: Strategies for choosing the line to replace",
+        "text": "LRU replaces the resident accessed furthest in the past and updates the last-use order. The game’s get/put/miss-no-insert API is the original Brainbuilder public exercise convention."
+      }
+    ],
+    "checkedSourceNotes": "# Algorithm intuition: checked claims and original examples\n\nAuthoring date: 2026-10-06. Runtime records are in `packages/courseware/src/intuition-content.ts`. This supplement uses ten original analogies and thirty bounded selection boards. It teaches decisions on prepared states; it does not implement a free-form graph builder, tree-insertion simulator or code-runner assessment. Each board states its starting state, permitted selection, evaluation rule, misconception feedback and resolved explanation. Guided → apply → transfer changes the decision rather than replaying the same case.\n\nThe room, bookshelf, backpack, tournament, signpost, club, box, receipt, note and book stories are original teaching metaphors. None is documentary media or source evidence. Each topic has an explicit analogy limit and a bridge to the linked formal lesson. No audio/video asset is implied by the prose.\n\n## Claim provenance\n\n| Topic / source IDs | Opened supporting location | Bounded facts used |\n| --- | --- | --- |\n| DFS/BFS: `princeton-graph`, `princeton-bfs-paths`, `princeton-dfs-frames` | Sedgewick/Wayne [BreadthFirstPaths.java](https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/BreadthFirstPaths.java), `bfs`; [NonrecursiveDFS.java](https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/NonrecursiveDFS.java), explicit-stack loop. Also reviewed source brief `content-studio/runs/problem-solving-structures-20261005/run.json`, `brief.sources`. | BFS dequeues oldest, marks on enqueue and records distance from the discovering vertex. DFS keeps a current frame/iterator, descends before resuming the parent, and remembers visited vertices. The original directed teaching graphs use the same outgoing-neighbor rules; the linked implementations use undirected graph inputs. Fewest-edge layers do not minimize unequal edge costs. |\n| Red-black: `princeton-balanced`, `princeton-red-black-code` | Sedgewick/Wayne [RedBlackBST.java](https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/RedBlackBST.java), header, `put`, `rotateLeft`, `rotateRight`, `flipColors`, `is23`, `isBalanced`; existing reviewed `techniques-red-black.ts` explanation and implementation. | Specifically the 2–3 left-leaning insertion variant: repair isolated right red, consecutive left reds and two red children in that order. A rotation transfers the old root color to the promoted node. Completed trees preserve BST order/equal black height and have a black root. Deletion is outside the boards. |\n| Knapsack: `mit-knapsack`, `mit-algorithms` | MIT 6.006 [Recitation 21 notes](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/95e744ee64464cb6bc8f8264faeea080_MIT6_006F11_rec21.pdf), PDF pp. 1–2, “Decisions and State” / “Dynamic Programming Solution”; reviewed `dp-knapsack`, `dp-loop-direction`, `technique-capacity-dp`. | Integer-weight, one-copy items; maximize value within an at-most capacity limit. Compare skip and take, using a state with the current item excluded for the take dependency. Notes use suffix item states; boards use equivalent prefix item states. Descending one-row updates preserve old-row dependencies. |\n| Heap: `princeton-pq` | Sedgewick/Wayne [MinPQ.java](https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/MinPQ.java), `min`, `insert`, `delMin`, `swim`, `sink`; reviewed `technique-heap-top-k`. | Binary min-heaps expose a minimum at the root and restore parent/child order along ancestor paths. Heap order is partial, without sibling sorting. Source array is one-based; board array is explicitly zero-based, with parent floor((i−1)/2). Top-k admission is independently derived from the smallest retained winner. No new complexity guarantee is asserted. |\n| Trie: `princeton-trie` | Sedgewick/Wayne [TrieST.java](https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/TrieST.java), `get`, `put`, `keysWithPrefix`, `collect`. | Read one character per edge, navigate to a prefix node, collect terminal nodes including the prefix node itself when terminal. A stored word ending can coexist with children; an existing path can gain a new ending without new character nodes. Source terminal values correspond to boolean finish flags in these set-like boards. |\n| Union-find: `princeton-union-find` | Sedgewick/Wayne [UF.java](https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/UF.java), API documentation, `find`, `union`; reviewed `technique-union-find`. | Equal roots mean equal set membership. Union merges only distinct roots; path halving sets a node's parent to its grandparent. The board's temporary parent forest isolates halving and does not claim this exact four-node shape resulted from size-balanced unions. Parent arrows are internal, not original roads. |\n| Segment tree: `cmu-range-queries` | Previously opened and independently reviewed CMU 15-451 [Spring 2024 notes](https://www.cs.cmu.edu/~15451-s24/notes.pdf), Lecture 8 §§8.2–8.3, printed pp. 86–90, §8.5.1 pp. 92–93; checked facts preserved in `content-studio/runs/problem-solving-structures-20261005/run.json`, `brief.sources`, current `techniques-graph-range.ts`. The current direct PDF fetch was unavailable. | Binary aggregate blocks combine disjoint intervals; point assignments recompute the leaf and its ancestors. Minimum is associative but does not have the subtraction inverse used by sums. The new boards explicitly use half-open intervals and require a smallest available exact cover, eliminating alternative finer valid covers. |\n| Fenwick: `fenwick-original` | Peter M. Fenwick, [A New Data Structure for Cumulative Frequency Tables](https://static.aminer.org/pdf/PDF/001/073/976/a_new_data_structure_for_cumulative_frequency_tables.pdf), Software—Practice & Experience 24(3), 327–336 (1994), [DOI 10.1002/spe.4380240306](https://doi.org/10.1002/spe.4380240306), printed pp. 330–331, “The cumulative frequency” / “Updating the table”. | i&−i isolates the least significant one bit; query jumps subtract it, update jumps add it to reach containing blocks. The board values are sums rather than frequency counts, preserving the same additive rules. Assignment delta is derived as new−old. Every prefix board asks for the unique algorithm path, not arbitrary equal-total entries. |\n| Monotonic stack: `princeton-basics`, `public-catalog` | Reviewed `technique-monotonic-stack` and original public `warmer-days` contract; stack push/pop interface in Princeton chapter 1.3. | The strict-greater rule, index distances, equal-valued handling and original proof are part of Brainbuilder's first-party exercise material. Nonincreasing unresolved values mean eligible pops form the top suffix. Each position enters once and leaves at most once; a single arrival can settle several positions. Source chapter 1.3 supports the stack mechanism, not a claimed copy of its warmer-day algorithm. |\n| LRU: `public-catalog`, `mit-lru`, `princeton-basics`, `princeton-hash`, `ecma-map` | MIT 6.004 [Cache replacement strategies](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/), annotated slide text “Strategies for choosing the line to replace”; reviewed `technique-lru-recency` and original public `least-recent-cache` exercise contract. | MIT supports eviction of the resident accessed furthest in the past and refreshing last-use order. Brainbuilder's API additionally states: a successful read or write refreshes a resident, a miss inserts nothing and changes no order, and overwrite keeps one resident. Games trace that explicit contract without new lookup complexity claims. |\n\nPrinceton canonical chapter pages returned HTTP 403 through the browser tool on this pass. The opened upstream author-maintained Java files above supplied the same relevant algorithm rules. Existing reviewed source excerpts are explicitly named where reused; a blocked current fetch is not recorded as a newly successful read.\n\n## Independently calculated answer certificates\n\n| Topic | Guided | Apply | Transfer |\n| --- | --- | --- | --- |\n| DFS/BFS | Pending queue `[B,C,D]` dequeues B. | Active A frame with neighbors `[C,D]` enters C. | Distances from S: S=0, A=B=1, C=D=E=2. Thus C,D,E; cycle E→S changes nothing. |\n| Red-black | Rotate left at 8, producing 12 black with 8 red left. | Rotate right at 30, producing 20 black with red children 10,30; next flip/root blackening finishes. | Flip 20, giving 40 black with 20 red (10,30 black) and 60 black. Root-to-null black height is 3 including root/NIL on every path. |\n| Knapsack | Exhaustive legal nonempty subset values: art 3, water 4, blanket 5, art+water 7. Other sets exceed 5. Unique optimum art+water. | Legal nonempty values 3,7,9,10,12. Coat+tent weighs 7; triple weighs 8. Unique optimum compass+tent has weight 5/value 12. Ratio-first selects compass+coat value 10. | Previous dp[4]=0 and previous dp[2]=0 yield max(0,0+5)=5; current dp[2]+5 falsely yields 10. |\n| Heap | Root 2 of `[2,5,4,9,7]`. | New position 5 has parent position 2/value 4; two swaps yield `[1,5,2,9,7,4]`. | Replace smallest old winner 6 with incoming 9; valid new heap `[8,10,9]`, third-largest boundary 8. |\n| Trie | Reading ca stops at nonterminal ca. | All an-prefix terminals: an,ant,ante. | Mark existing app terminal; preserve apple,apt. |\n| Union-find | Components {A,B} and {C} merge; three components become two. | A↔C has same-component endpoints; other proposed roads merge distinct components. | parent[parent[A]]=parent[B]=C, so first halving changes A's parent to C; root remains D. |\n| Segment tree | Only smallest exact cover `[1,2)`,`[2,3)`; minimum min(3,6)=3. | Only smallest exact cover `[2,4)`,`[4,6)`,`[6,7)`; minimum min(4,3,8)=3. Alternative leaf covers are larger and explicitly excluded by the prompt. | Changed index 1 belongs to `[1,2)`,`[0,2)`,`[0,4)`; new minima 10,8,2. Root must be recomputed despite unchanged result. |\n| Fenwick | Query path 6→4→0; sums 11+10=21. | Query path 7→6→4→0; sums 7+11+10=28. | Update 3→4→8→16 then stop; delta 5 makes entries 9,15,41. |\n| Monotonic stack | 72 pops day 1 (71), not day 0 (73); distance 1. | 76 pops indices 3,2,1 with distances 1,2,3, not index 0's 80. | Equal arriving 76 pops nothing from `[0,3]`; final unresolved `[0,3,4]`, historical resolved 1,2 stay out. |\n| LRU | `[C,A]`→`[A,C]`→`[B,A,C]`→`[B,A]`; evict C. | Miss preserves `[D,B,A]`; hit→`[A,D,B]`; insert/evict→`[E,A,D]`; evict B. | Overwrite→`[B,C,A]`; hit→`[A,B,C]`; insert/evict→`[D,A,B]`; resident set A,B,D. |\n\nAll single-selection boards have exactly one accepted tile. Multi-selection evaluation is an unordered exact set; membership, not click sequence, is the task. All sets are unique under the stated problem or canonical traversal rule. Metrics sum selected tile `amount` only where additive meaning is correct: knapsack values and Fenwick sums. Knapsack capacity is supplied separately as weight; its target metric is optimal value, never a requirement to fill the pack exactly. Segment minima deliberately have no additive metric.\n",
+    "design": "Everyday situation → exact algorithm bridge and analogy boundary → learner selects board objects → explained causal feedback. Three stages per topic: guided, changed-case application, then transfer. Reveals select an answer without passing it; an explicit check is required. Historical first attempts, wrong submissions and assistance survive replay/remount. These optional decisions do not award a course checkpoint or coding-runner completion.",
+    "provenance": {
+      "accessedAt": "2026-10-06",
+      "publicCatalogHash": "2ea0ae46fcd0544be063e286e40d8a0595d859e232ff21e91816242e57296b90",
+      "examples": "Original hypothetical teaching examples, not provider text, media or private grading fixtures. Independent review recalculates every accepted selection.",
+      "media": "Interactive DOM/native tile boards with complete labels and connections. No new recorded video or audio is claimed."
+    }
+  },
+  "library": {
+    "version": 2,
+    "orchestrator": "knowledge-course-authoring",
+    "reviewer": "micro-content-review",
+    "generators": [
+      {
+        "skill": "micro-question-explainer",
+        "format": "Question → explanation → answer"
+      },
+      {
+        "skill": "micro-worked-example",
+        "format": "Worked example"
+      },
+      {
+        "skill": "micro-visual-concept",
+        "format": "Concept + image or diagram"
+      },
+      {
+        "skill": "micro-comparison",
+        "format": "Comparison slides"
+      },
+      {
+        "skill": "micro-interactive-story",
+        "format": "Directed interactive story"
+      },
+      {
+        "skill": "micro-challenge",
+        "format": "Games, quizzes and puzzles"
+      }
+    ],
+    "preparation": [
+      "micro-content-design"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "dfs-bfs--micro-question-explainer",
+      "objectiveId": "dfs-bfs",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/dfs-bfs--micro-question-explainer.json"
+    },
+    {
+      "id": "dfs-bfs--micro-worked-example",
+      "objectiveId": "dfs-bfs",
+      "skill": "micro-worked-example",
+      "draft": "drafts/dfs-bfs--micro-worked-example.json"
+    },
+    {
+      "id": "dfs-bfs--micro-visual-concept",
+      "objectiveId": "dfs-bfs",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/dfs-bfs--micro-visual-concept.json"
+    },
+    {
+      "id": "dfs-bfs--micro-comparison",
+      "objectiveId": "dfs-bfs",
+      "skill": "micro-comparison",
+      "draft": "drafts/dfs-bfs--micro-comparison.json"
+    },
+    {
+      "id": "dfs-bfs--micro-interactive-story",
+      "objectiveId": "dfs-bfs",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/dfs-bfs--micro-interactive-story.json"
+    },
+    {
+      "id": "dfs-bfs--micro-challenge",
+      "objectiveId": "dfs-bfs",
+      "skill": "micro-challenge",
+      "draft": "drafts/dfs-bfs--micro-challenge.json"
+    },
+    {
+      "id": "red-black--micro-question-explainer",
+      "objectiveId": "red-black",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/red-black--micro-question-explainer.json"
+    },
+    {
+      "id": "red-black--micro-worked-example",
+      "objectiveId": "red-black",
+      "skill": "micro-worked-example",
+      "draft": "drafts/red-black--micro-worked-example.json"
+    },
+    {
+      "id": "red-black--micro-visual-concept",
+      "objectiveId": "red-black",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/red-black--micro-visual-concept.json"
+    },
+    {
+      "id": "red-black--micro-comparison",
+      "objectiveId": "red-black",
+      "skill": "micro-comparison",
+      "draft": "drafts/red-black--micro-comparison.json"
+    },
+    {
+      "id": "red-black--micro-interactive-story",
+      "objectiveId": "red-black",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/red-black--micro-interactive-story.json"
+    },
+    {
+      "id": "red-black--micro-challenge",
+      "objectiveId": "red-black",
+      "skill": "micro-challenge",
+      "draft": "drafts/red-black--micro-challenge.json"
+    },
+    {
+      "id": "knapsack--micro-question-explainer",
+      "objectiveId": "knapsack",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/knapsack--micro-question-explainer.json"
+    },
+    {
+      "id": "knapsack--micro-worked-example",
+      "objectiveId": "knapsack",
+      "skill": "micro-worked-example",
+      "draft": "drafts/knapsack--micro-worked-example.json"
+    },
+    {
+      "id": "knapsack--micro-visual-concept",
+      "objectiveId": "knapsack",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/knapsack--micro-visual-concept.json"
+    },
+    {
+      "id": "knapsack--micro-comparison",
+      "objectiveId": "knapsack",
+      "skill": "micro-comparison",
+      "draft": "drafts/knapsack--micro-comparison.json"
+    },
+    {
+      "id": "knapsack--micro-interactive-story",
+      "objectiveId": "knapsack",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/knapsack--micro-interactive-story.json"
+    },
+    {
+      "id": "knapsack--micro-challenge",
+      "objectiveId": "knapsack",
+      "skill": "micro-challenge",
+      "draft": "drafts/knapsack--micro-challenge.json"
+    },
+    {
+      "id": "heap--micro-question-explainer",
+      "objectiveId": "heap",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/heap--micro-question-explainer.json"
+    },
+    {
+      "id": "heap--micro-worked-example",
+      "objectiveId": "heap",
+      "skill": "micro-worked-example",
+      "draft": "drafts/heap--micro-worked-example.json"
+    },
+    {
+      "id": "heap--micro-visual-concept",
+      "objectiveId": "heap",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/heap--micro-visual-concept.json"
+    },
+    {
+      "id": "heap--micro-comparison",
+      "objectiveId": "heap",
+      "skill": "micro-comparison",
+      "draft": "drafts/heap--micro-comparison.json"
+    },
+    {
+      "id": "heap--micro-interactive-story",
+      "objectiveId": "heap",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/heap--micro-interactive-story.json"
+    },
+    {
+      "id": "heap--micro-challenge",
+      "objectiveId": "heap",
+      "skill": "micro-challenge",
+      "draft": "drafts/heap--micro-challenge.json"
+    },
+    {
+      "id": "trie--micro-question-explainer",
+      "objectiveId": "trie",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/trie--micro-question-explainer.json"
+    },
+    {
+      "id": "trie--micro-worked-example",
+      "objectiveId": "trie",
+      "skill": "micro-worked-example",
+      "draft": "drafts/trie--micro-worked-example.json"
+    },
+    {
+      "id": "trie--micro-visual-concept",
+      "objectiveId": "trie",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/trie--micro-visual-concept.json"
+    },
+    {
+      "id": "trie--micro-comparison",
+      "objectiveId": "trie",
+      "skill": "micro-comparison",
+      "draft": "drafts/trie--micro-comparison.json"
+    },
+    {
+      "id": "trie--micro-interactive-story",
+      "objectiveId": "trie",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/trie--micro-interactive-story.json"
+    },
+    {
+      "id": "trie--micro-challenge",
+      "objectiveId": "trie",
+      "skill": "micro-challenge",
+      "draft": "drafts/trie--micro-challenge.json"
+    },
+    {
+      "id": "union-find--micro-question-explainer",
+      "objectiveId": "union-find",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/union-find--micro-question-explainer.json"
+    },
+    {
+      "id": "union-find--micro-worked-example",
+      "objectiveId": "union-find",
+      "skill": "micro-worked-example",
+      "draft": "drafts/union-find--micro-worked-example.json"
+    },
+    {
+      "id": "union-find--micro-visual-concept",
+      "objectiveId": "union-find",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/union-find--micro-visual-concept.json"
+    },
+    {
+      "id": "union-find--micro-comparison",
+      "objectiveId": "union-find",
+      "skill": "micro-comparison",
+      "draft": "drafts/union-find--micro-comparison.json"
+    },
+    {
+      "id": "union-find--micro-interactive-story",
+      "objectiveId": "union-find",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/union-find--micro-interactive-story.json"
+    },
+    {
+      "id": "union-find--micro-challenge",
+      "objectiveId": "union-find",
+      "skill": "micro-challenge",
+      "draft": "drafts/union-find--micro-challenge.json"
+    },
+    {
+      "id": "segment-tree--micro-question-explainer",
+      "objectiveId": "segment-tree",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/segment-tree--micro-question-explainer.json"
+    },
+    {
+      "id": "segment-tree--micro-worked-example",
+      "objectiveId": "segment-tree",
+      "skill": "micro-worked-example",
+      "draft": "drafts/segment-tree--micro-worked-example.json"
+    },
+    {
+      "id": "segment-tree--micro-visual-concept",
+      "objectiveId": "segment-tree",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/segment-tree--micro-visual-concept.json"
+    },
+    {
+      "id": "segment-tree--micro-comparison",
+      "objectiveId": "segment-tree",
+      "skill": "micro-comparison",
+      "draft": "drafts/segment-tree--micro-comparison.json"
+    },
+    {
+      "id": "segment-tree--micro-interactive-story",
+      "objectiveId": "segment-tree",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/segment-tree--micro-interactive-story.json"
+    },
+    {
+      "id": "segment-tree--micro-challenge",
+      "objectiveId": "segment-tree",
+      "skill": "micro-challenge",
+      "draft": "drafts/segment-tree--micro-challenge.json"
+    },
+    {
+      "id": "fenwick--micro-question-explainer",
+      "objectiveId": "fenwick",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/fenwick--micro-question-explainer.json"
+    },
+    {
+      "id": "fenwick--micro-worked-example",
+      "objectiveId": "fenwick",
+      "skill": "micro-worked-example",
+      "draft": "drafts/fenwick--micro-worked-example.json"
+    },
+    {
+      "id": "fenwick--micro-visual-concept",
+      "objectiveId": "fenwick",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/fenwick--micro-visual-concept.json"
+    },
+    {
+      "id": "fenwick--micro-comparison",
+      "objectiveId": "fenwick",
+      "skill": "micro-comparison",
+      "draft": "drafts/fenwick--micro-comparison.json"
+    },
+    {
+      "id": "fenwick--micro-interactive-story",
+      "objectiveId": "fenwick",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/fenwick--micro-interactive-story.json"
+    },
+    {
+      "id": "fenwick--micro-challenge",
+      "objectiveId": "fenwick",
+      "skill": "micro-challenge",
+      "draft": "drafts/fenwick--micro-challenge.json"
+    },
+    {
+      "id": "monotonic-stack--micro-question-explainer",
+      "objectiveId": "monotonic-stack",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/monotonic-stack--micro-question-explainer.json"
+    },
+    {
+      "id": "monotonic-stack--micro-worked-example",
+      "objectiveId": "monotonic-stack",
+      "skill": "micro-worked-example",
+      "draft": "drafts/monotonic-stack--micro-worked-example.json"
+    },
+    {
+      "id": "monotonic-stack--micro-visual-concept",
+      "objectiveId": "monotonic-stack",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/monotonic-stack--micro-visual-concept.json"
+    },
+    {
+      "id": "monotonic-stack--micro-comparison",
+      "objectiveId": "monotonic-stack",
+      "skill": "micro-comparison",
+      "draft": "drafts/monotonic-stack--micro-comparison.json"
+    },
+    {
+      "id": "monotonic-stack--micro-interactive-story",
+      "objectiveId": "monotonic-stack",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/monotonic-stack--micro-interactive-story.json"
+    },
+    {
+      "id": "monotonic-stack--micro-challenge",
+      "objectiveId": "monotonic-stack",
+      "skill": "micro-challenge",
+      "draft": "drafts/monotonic-stack--micro-challenge.json"
+    },
+    {
+      "id": "lru--micro-question-explainer",
+      "objectiveId": "lru",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/lru--micro-question-explainer.json"
+    },
+    {
+      "id": "lru--micro-worked-example",
+      "objectiveId": "lru",
+      "skill": "micro-worked-example",
+      "draft": "drafts/lru--micro-worked-example.json"
+    },
+    {
+      "id": "lru--micro-visual-concept",
+      "objectiveId": "lru",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/lru--micro-visual-concept.json"
+    },
+    {
+      "id": "lru--micro-comparison",
+      "objectiveId": "lru",
+      "skill": "micro-comparison",
+      "draft": "drafts/lru--micro-comparison.json"
+    },
+    {
+      "id": "lru--micro-interactive-story",
+      "objectiveId": "lru",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/lru--micro-interactive-story.json"
+    },
+    {
+      "id": "lru--micro-challenge",
+      "objectiveId": "lru",
+      "skill": "micro-challenge",
+      "draft": "drafts/lru--micro-challenge.json"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "technique-frequency-signatures--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 2,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash"
+  ],
+  "objective": "Construct an unambiguous lowercase-letter frequency signature.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Why is a frequency signature stronger than a letter set?",
+    "question": "Which pair belongs to different anagram groups even though both have the same set of letters?",
+    "explanation": "Both use a, b, and c, but abbc has b:2,c:1 while abcc has b:1,c:2. The repeated letter differs, so their frequency signatures differ.",
+    "answer": "\"abbc\" and \"abcc\".. Both use a, b, and c, but abbc has b:2,c:1 while abcc has b:1,c:2. The repeated letter differs, so their frequency signatures differ."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Which pair belongs to different anagram groups even though both have the same set of letters?",
+      "options": [
+        "\"abbc\" and \"abcc\".",
+        "\"care\" and \"race\".",
+        "\"\" and \"\"."
+      ],
+      "answer": 0,
+      "explanation": "Both use a, b, and c, but abbc has b:2,c:1 while abcc has b:1,c:2. The repeated letter differs, so their frequency signatures differ."
+    }
+  ],
+  "feedback": {
+    "a": "Both use a, b, and c, but abbc has b:2,c:1 while abcc has b:1,c:2. The repeated letter differs, so their frequency signatures differ.",
+    "b": "Each uses a,c,e,r once. Their order differs, but their frequency signatures are equal.",
+    "c": "Both have the all-zero signature, and repeated empty words remain in the same group."
+  }
+}

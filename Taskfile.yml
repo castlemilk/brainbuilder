@@ -1,0 +1,254 @@
+version: "3"
+
+env:
+  APP_STORE_CONNECT_API_KEY_ID: '{{.APP_STORE_CONNECT_API_KEY_ID | default "97XH33T233"}}'
+  APP_STORE_CONNECT_API_ISSUER_ID: '{{.APP_STORE_CONNECT_API_ISSUER_ID | default "f4c22181-b343-4e92-8fb3-e90dab991b8f"}}'
+  APP_STORE_CONNECT_API_PRIVATE_KEY_PATH: '{{.APP_STORE_CONNECT_API_PRIVATE_KEY_PATH | default "/Users/benebsworth/Downloads/AuthKey_97XH33T233.p8"}}'
+
+tasks:
+  default:
+    desc: List available commands
+    cmds:
+      - task --list
+
+  install:
+    desc: Install all project dependencies
+    cmds:
+      - npm ci
+      - task: backend:install
+      - task: playwright:install
+
+  backend:install:
+    desc: Download Go dependencies
+    dir: backend
+    cmds:
+      - go mod download
+
+  playwright:install:
+    desc: Install the Chromium browser used by E2E tests
+    cmds:
+      - npx playwright install chromium
+
+  dev:
+    desc: Start the web app with its local API
+    deps:
+      - dev:backend
+      - dev:web:api
+
+  dev:web:
+    desc: Start the web app without an API
+    cmds:
+      - npm run dev -w apps/web
+
+  dev:web:api:
+    desc: Start the web app connected to the local API
+    env:
+      VITE_API_URL: http://127.0.0.1:8080
+    cmds:
+      - npm run dev -w apps/web
+
+  dev:backend:
+    desc: Start the local learning API
+    dir: backend
+    env:
+      BRAINBUILDER_ADDR: 127.0.0.1:8080
+    cmds:
+      - go run ./cmd/server
+
+  dev:mobile:
+    desc: Start the Expo development server
+    cmds:
+      - npm run start -w apps/mobile
+
+  build:
+    desc: Build JavaScript workspaces and the Go API
+    deps:
+      - build:js
+      - backend:build
+
+  build:js:
+    desc: Build all JavaScript workspaces
+    cmds:
+      - npm run build
+
+  build:web:
+    desc: Build the web app
+    cmds:
+      - npm run build -w apps/web
+
+  build:mobile:
+    desc: Export native mobile bundles
+    cmds:
+      - npm run build -w apps/mobile
+
+  build:mobile:web:
+    desc: Export the Expo app for web
+    cmds:
+      - npm run export:web -w apps/mobile
+
+  mobile:profile:
+    desc: Create and install the Brainbuilder App Store provisioning profile
+    dir: apps/mobile
+    cmds:
+      - node ../../scripts/asc-profile.mjs
+
+  mobile:release:
+    desc: Build and upload Brainbuilder to TestFlight
+    dir: apps/mobile
+    preconditions:
+      - sh: command -v fastlane
+        msg: "fastlane is required (brew install fastlane)"
+      - sh: test -f "$APP_STORE_CONNECT_API_PRIVATE_KEY_PATH"
+        msg: "App Store Connect API key not found"
+    cmds:
+      - fastlane ios release
+
+  build:courseware:
+    desc: Build the courseware package
+    cmds:
+      - npm run build -w packages/courseware
+
+  build:learning-model:
+    desc: Build the learning model package
+    cmds:
+      - npm run build -w packages/learning-model
+
+  extract:examples:
+    desc: Extract novel bug-fix examples from git history, optionally including merged PRs
+    cmds:
+      - npm run extract:examples -- {{.CLI_ARGS}}
+
+  backend:build:
+    desc: Build the Go API binary
+    dir: backend
+    cmds:
+      - mkdir -p bin
+      - go build -o bin/server ./cmd/server
+
+  test:
+    desc: Run JavaScript and Go unit tests
+    deps:
+      - test:js
+      - backend:test
+
+  test:js:
+    desc: Run all JavaScript unit tests
+    cmds:
+      - npm run test
+
+  test:web:
+    desc: Run web unit tests
+    cmds:
+      - npm run test -w apps/web
+
+  test:mobile:
+    desc: Run mobile unit tests
+    cmds:
+      - npm run test -w apps/mobile
+
+  test:courseware:
+    desc: Run courseware unit tests
+    cmds:
+      - npm run test -w packages/courseware
+
+  course:audit:
+    desc: Run the deterministic course material audit
+    cmds:
+      - npm run audit -w packages/courseware
+
+  review:eyes:
+    desc: Tour every surface, capture screenshots, and write the review report
+    cmds:
+      - node scripts/review.mjs
+
+  review:feedback:
+    desc: Capture the UI evidence and write the bounded audit/critique feedback packet
+    cmds:
+      - node scripts/review-feedback.mjs
+
+  test:learning-model:
+    desc: Run learning model unit tests
+    cmds:
+      - npm run test -w packages/learning-model
+
+  backend:test:
+    desc: Run Go tests
+    dir: backend
+    cmds:
+      - go test ./...
+
+  typecheck:
+    desc: Typecheck all JavaScript workspaces
+    cmds:
+      - npm run typecheck
+
+  typecheck:web:
+    desc: Typecheck the web app
+    cmds:
+      - npm run typecheck -w apps/web
+
+  typecheck:mobile:
+    desc: Typecheck the mobile app
+    cmds:
+      - npm run typecheck -w apps/mobile
+
+  typecheck:courseware:
+    desc: Typecheck the courseware package
+    cmds:
+      - npm run typecheck -w packages/courseware
+
+  typecheck:learning-model:
+    desc: Typecheck the learning model package
+    cmds:
+      - npm run typecheck -w packages/learning-model
+
+  backend:check:
+    desc: Vet the Go API
+    dir: backend
+    cmds:
+      - go vet ./...
+
+  check:
+    desc: Run typechecks, tests, and builds
+    deps:
+      - typecheck
+      - backend:check
+      - test
+      - build
+
+  e2e:
+    desc: Run web and mobile E2E suites
+    deps:
+      - e2e:web
+      - e2e:mobile
+
+  e2e:web:
+    desc: Run web browser tests
+    cmds:
+      - npm run e2e -w apps/web
+
+  e2e:mobile:
+    desc: Run Expo web browser tests
+    cmds:
+      - npm run e2e -w apps/mobile
+
+  serve:mobile-web:
+    desc: Export and serve the Expo web app for browser tests
+    cmds:
+      - task: build:mobile:web
+      - python3 -m http.server 5183 --directory apps/mobile/dist/web --bind 127.0.0.1
+
+  dev:backend:e2e:
+    desc: Start the API for web browser tests
+    dir: backend
+    env:
+      BRAINBUILDER_ADDR: 127.0.0.1:8091
+    cmds:
+      - go run ./cmd/server
+
+  dev:web:e2e:
+    desc: Start the web app for browser tests
+    env:
+      VITE_API_URL: http://127.0.0.1:8091
+    cmds:
+      - npm run dev -w apps/web -- --port 5173

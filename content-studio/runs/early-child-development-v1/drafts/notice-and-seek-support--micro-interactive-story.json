@@ -1,0 +1,164 @@
+{
+  "id": "notice-and-seek-support--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "cdc-monitoring-screening",
+    "cdc-milestone-limits",
+    "rcn-development-domains"
+  ],
+  "objective": "Distinguish everyday developmental observations from formal screening and choose a timely professional conversation when concerned or when a child loses a skill.",
+  "content": {
+    "title": "A concern without a checklist",
+    "question": "Rae’s child has stopped using a familiar skill. What can Rae do without a completed checklist?",
+    "explanation": "Fictional setup: Rae notices their child has stopped using a familiar gesture they previously used. Rae is concerned and has not completed a milestone checklist. In the untimed carousel, choose how Rae could respond, read feedback, then follow the selected branch to an explained answer. Everyday observations describe a change; they do not establish a diagnosis. A concern or lost skill is reason to contact a GP or child-health professional and ask about screening without first collecting more observations.",
+    "answer": "Rae can contact a GP or child-health professional now about the lost skill and ask about screening. Their observations describe the change; they do not diagnose it. Formal screening uses research-based tools with trained professionals to consider further evaluation. Rae does not need more notes or a completed checklist first."
+  },
+  "story": {
+    "version": 1,
+    "id": "notice-support-conversation",
+    "revision": 1,
+    "title": "A concern without a checklist",
+    "entry": "notice",
+    "scenes": [
+      {
+        "id": "notice",
+        "kind": "explain",
+        "title": "Something has changed",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Fictional scene: Rae’s child has stopped using a familiar gesture they previously used. Rae is concerned. A milestone checklist is unfinished.",
+            "visual": {
+              "kind": "steps",
+              "items": [
+                "Observed change: a familiar gesture has stopped",
+                "Rae is concerned",
+                "Checklist: unfinished"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "choose"
+      },
+      {
+        "id": "choose",
+        "kind": "checkpoint",
+        "title": "Choose Rae’s next move",
+        "prompt": "What is a useful next move for Rae?",
+        "options": [
+          {
+            "id": "collect-first",
+            "label": "Collect more observations before contacting anyone",
+            "correct": false,
+            "feedback": "More observations are not a prerequisite for seeking support. Rae can raise the concern now, especially because a previously acquired skill has been lost.",
+            "next": "no-gate"
+          },
+          {
+            "id": "speak-now",
+            "label": "Contact a GP or child-health professional and ask about screening",
+            "correct": true,
+            "feedback": "Yes. Rae can describe the change and ask about screening now. Knowing the cause or finishing a checklist is not required to begin that conversation.",
+            "next": "conversation"
+          },
+          {
+            "id": "checklist-answer",
+            "label": "Use a milestone checklist to decide the diagnosis",
+            "correct": false,
+            "feedback": "A milestone checklist does not establish a diagnosis or replace a validated screening tool. Rae’s observation is a reason to start a professional conversation.",
+            "next": "no-gate"
+          }
+        ]
+      },
+      {
+        "id": "no-gate",
+        "kind": "explain",
+        "title": "The checklist is not a gate",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "A checklist is neither a diagnosis nor a requirement before speaking up. Rae can contact a GP or child-health professional with the concern they already have.",
+            "visual": {
+              "kind": "steps",
+              "items": [
+                "Concern is enough to start a conversation",
+                "No extra observation period is required"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "conversation"
+      },
+      {
+        "id": "conversation",
+        "kind": "explain",
+        "title": "Put the change into words",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Rae could say: “My child used to make this gesture and has stopped. I’m concerned. Can we discuss this and whether screening is needed?” This is an example of a conversation opener, not a prescribed clinical process.",
+            "visual": {
+              "kind": "steps",
+              "items": [
+                "What Rae noticed",
+                "Why Rae is concerned",
+                "A request to discuss screening"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "distinguish"
+      },
+      {
+        "id": "distinguish",
+        "kind": "explain",
+        "title": "Know what each part does",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Rae’s observations describe a change. Formal screening uses a research-based tool with a trained professional to consider whether further evaluation is needed. They are different kinds of information.",
+            "visual": {
+              "kind": "steps",
+              "items": [
+                "Observation: describe everyday changes",
+                "Screening: use a research-based tool"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "resolution"
+      },
+      {
+        "id": "resolution",
+        "kind": "explain",
+        "title": "A conversation can start now",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Rae can contact a GP or child-health professional now about the lost skill and ask about screening. Their observations describe the change; they do not diagnose it. Formal screening uses research-based tools with trained professionals to consider further evaluation. Rae does not need more notes or a completed checklist first.",
+            "visual": {
+              "kind": "steps",
+              "items": [
+                "Contact a professional about the concern",
+                "Ask about screening",
+                "No completed checklist required"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": null
+      }
+    ]
+  }
+}

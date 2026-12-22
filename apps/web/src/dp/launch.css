@@ -1,0 +1,14 @@
+.dp-launch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bb-space-lg);
+  padding-block: var(--bb-space-xl);
+  border-block: 1px solid var(--bb-line);
+  color: var(--bb-ink);
+  overflow-wrap: anywhere;
+}
+.dp-launch > div { flex: 1 1 18rem; min-width: 0; }
+.dp-launch h2 { font: 600 1.5rem/1.3 var(--bb-font-display); }
+.dp-launch p { margin-top: var(--bb-space-sm); max-width: 65ch; color: var(--bb-muted); line-height: 1.6; }
+@media (max-width: 639px) { .dp-launch .bb-button { width: 100%; } }

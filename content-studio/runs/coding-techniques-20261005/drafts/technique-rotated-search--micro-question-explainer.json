@@ -1,0 +1,17 @@
+{
+  "id": "technique-rotated-search--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Identify a sorted half around the midpoint.",
+  "status": "draft",
+  "content": {
+    "title": "Which half stays ordered after a rotation?",
+    "question": "Which half stays ordered after a rotation?",
+    "explanation": "With at most one break and distinct values, values[lo]≤values[mid] certifies that the left half is ordered. Keep it only if values[lo]≤target<values[mid]; otherwise discard it. If the left half is not ordered, the right half is, and values[mid]<target≤values[hi] decides whether to keep that side. Midpoint equality is handled before choosing a half. Without distinct values, equal endpoints can hide the break, requiring extra shrinking and sometimes linear time.",
+    "answer": "With distinct values and at most one rotation break, identify an ordered half and keep only the half that can contain the target. If the target exists, its index remains in the inclusive interval [lo,hi]. Every eliminated half is ruled out by a verified sorted-range comparison."
+  }
+}

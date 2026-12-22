@@ -1,0 +1,49 @@
+{
+  "lessons": [
+    {
+      "lessonId": "ecd-notice-the-whole-child",
+      "contentFrom": "notice-the-whole-child--micro-question-explainer",
+      "gamesFrom": "notice-the-whole-child--micro-challenge",
+      "selectionReason": "A short opening explains connected areas without pretending to assess a child.",
+      "assessment": "Guided caregiver practice; no child assessment or mastery claim."
+    },
+    {
+      "lessonId": "ecd-return-a-childs-cue",
+      "contentFrom": "return-a-childs-cue--micro-interactive-story",
+      "gamesFrom": "return-a-childs-cue--micro-challenge",
+      "selectionReason": "Two changing cues create meaningful branching caregiver decisions.",
+      "assessment": "Guided caregiver practice; no child assessment or mastery claim."
+    },
+    {
+      "lessonId": "ecd-share-a-book",
+      "contentFrom": "share-a-book--micro-worked-example",
+      "gamesFrom": "share-a-book--micro-challenge",
+      "selectionReason": "A concrete book-sharing case makes the responsive exchange easy to follow.",
+      "assessment": "Guided caregiver practice; no child assessment or mastery claim."
+    },
+    {
+      "lessonId": "ecd-support-play",
+      "contentFrom": "support-play--micro-comparison",
+      "gamesFrom": "support-play--micro-challenge",
+      "selectionReason": "Aligned alternatives show how much of the task remains with the child.",
+      "assessment": "Guided caregiver practice; no child assessment or mastery claim."
+    },
+    {
+      "lessonId": "ecd-support-big-feelings",
+      "contentFrom": "support-big-feelings--micro-interactive-story",
+      "gamesFrom": "support-big-feelings--micro-challenge",
+      "selectionReason": "A decision separates acknowledging emotion from allowing harm, with a supported route to resolution.",
+      "assessment": "Guided caregiver practice; no child assessment or mastery claim."
+    },
+    {
+      "lessonId": "ecd-notice-and-seek-support",
+      "contentFrom": "notice-and-seek-support--micro-comparison",
+      "gamesFrom": "notice-and-seek-support--micro-challenge",
+      "selectionReason": "Shared criteria distinguish observation and screening while keeping timely help available.",
+      "assessment": "Guided caregiver practice; no child assessment or mastery claim."
+    }
+  ],
+  "media": "The six original SVG teaching diagrams are available in the course reader and authoring assets. The current portable app presentation contract supports text slides and stories, so its lessons use complete equivalent text, not claimed embedded diagrams. A generated shared-attention cover is bound through the existing Child development subject artwork for web and mobile. No audio or video was produced.",
+  "assessment": "All games are guided caregiver practice. Reconstructed event sequences test the stated fictional cases, not an obligatory order of parenting actions, child milestone order, clinical judgment or mastery. Text story timestamp fields are required authoring metadata; the reader advances them without timers.",
+  "scope": "Parent and caregiver introduction, birth–5. Not a developmental assessment or individual medical advice. No child profile or development data collected."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "technique-fenwick-blocks--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "fenwick-reference"
+  ],
+  "objective": "Explain lowbit(i)=i&−i as a block length.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Which binary blocks change when one value is assigned?",
+    "question": "A prefix query is at internal index 6 (binary 110). After adding tree[6], which index is next?",
+    "explanation": "tree[6] covers internal positions 5–6. Jumping to 4 adds the earlier block without overlapping those positions.",
+    "answer": "4, because lowbit(6)=2 and 6−2=4. tree[6] covers internal positions 5–6. Jumping to 4 adds the earlier block without overlapping those positions."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "A prefix query is at internal index 6 (binary 110). After adding tree[6], which index is next?",
+      "options": [
+        "4, because lowbit(6)=2 and 6−2=4",
+        "5, because queries move left one position",
+        "8, because 6+lowbit(6)=8"
+      ],
+      "answer": 0,
+      "explanation": "tree[6] covers internal positions 5–6. Jumping to 4 adds the earlier block without overlapping those positions."
+    }
+  ],
+  "feedback": {
+    "four": "tree[6] covers internal positions 5–6. Jumping to 4 adds the earlier block without overlapping those positions.",
+    "five": "A Fenwick jump skips the whole block of length 2. Index 5 would overlap a value already counted in tree[6].",
+    "eight": "Adding lowbit follows update ancestors. Prefix queries subtract lowbit to remove a completed block."
+  }
+}

@@ -1,0 +1,47 @@
+Use case: ui-mockup. Render one high-fidelity, front-on screenshot of the specified screen at the requested viewport.
+
+Surface family: Brainbuilder Play, an interactive learning workspace for adults. Image 1 supplies the target content and actions. Image 2 is the neighboring screen and establishes the surface treatment. Match its existing shell, type scale, controls and density. Render only the interface.
+
+Binding rules from the target project’s design guidance. Apply the rules for this surface family throughout the mockup. They take precedence over art direction and review suggestions:
+
+Paper and sage support reading; teal marks interaction.
+
+The serif marks page and section hierarchy. Body, row titles, labels and supporting text remain straightforward and readable.
+
+Use one bounded surface for a focused task and let collections remain rows.
+
+Separate repeated content with dividers. Reserve a bounded panel for a focused task; do not nest panel stacks or add hard offset shadows.
+
+Direction: Field guide. Under Fraunces Play heading compose a field guide with three generously tall horizontal ruled rows, wide tactile hand-painted 3D scenes on left, bold game name in 24px type with short action line 17px Outfit beside it and #006B63 arrow on right. Reserve the right third for existing coding practice and world links. Warm #F6F1E7 canvas. No card grid.
+
+Art direction within the existing system: Artful children's book cut-paper collage made for adults, screenprint grain, vivid orange ink, pine green and cornflower, matte stepped paper dioramas.
+
+Screen, audience and viewport: New Play screen for adults learning through hands-on challenges, desktop web 1440x940. Redesign the upper area of reference 1 for quick games.
+
+Questions the viewer must be able to answer and action to take: Which of three real mini-games looks fun? What do I do? Click a game directly. Keep coding practice and exploration easy to find.
+
+Verbatim content, available data and controls: Main heading Play. Subhead Quick games. Render these games in order with their exact labels: Shelf appeal — Give a drink its own identity. Parcel hunt — Find an order with fewer guesses. Island links — Connect every island for the lowest cost. Each whole game is a link with a right arrow. Below keep Coding practice, Explore a world, Practice labs. Keep sidebar from target.
+
+Chart or other representation and how to read it: Show each game using its own tactile playable object: three short beautifully branded aluminium soft drink cans (striking retro sun graphic, teal/orange/violet), kraft mail parcels with string and air mail stamps, small teal islands with a lighthouse, sailboat, pines, footbridge. Original polished miniature 3D illustrations on the same warm cream paper. No charts.
+
+Visible content budget and mobile reading order: Before: half the first viewport spent on one coding action and two worlds, phone can't see all choices. After: 3 games before other activities. Mobile should stack the three links first, 48px minimum targets.
+
+Render only the supplied facts. Copy category names verbatim, without adding explanatory subtitles, inferred schedules, dates, deltas, targets or benchmarks. Label units and time windows only when supplied. Show comparisons on a shared scale with direct labels where they fit. Encode status with text or shape as well as color. Use a table when exact lookup is the task.
+
+Achieve density through aligned rows, shared headers, consistent units and grouping. Reclaim repeated card padding and redundant labels. Preserve readable type, actionable controls and room to distinguish groups. Every mark should answer a stated question.
+
+Applicable review instructions for this particular screen:
+
+Remove old tagline, colons, badge clutter and redundant CTAs. Give each game one title, one short line, a vivid object. Use whitespace and hairlines.
+
+Keep active Play on left and contrast clear. Targets grounded together on paper, align arrows and titles precisely.
+
+Balance type and evocative, beautifully art-directed miniature imagery. Do not leave the large empty area under the coding action.
+
+Custom game art with a recognizable silhouette and exquisite texture. No hero slogan, marketing, gradients in UI, repeated card boxes, extraneous menu, or decorations.
+
+Reserve a stable art area for each preview.
+
+Use the same typography and arrow treatment per clickable game.
+
+Visible acceptance checks: All three games readable as interactive entries. Visual focus on game artifacts and names. No dashboard.

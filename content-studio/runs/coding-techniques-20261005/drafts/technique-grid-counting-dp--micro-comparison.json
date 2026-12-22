@@ -1,0 +1,12 @@
+{
+  "id": "technique-grid-counting-dp--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Derive route counts from the final move.",
+  "status": "skipped",
+  "reason": "The objective applies why does a blocked cell erase every route through it? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Reset blocked cells; skipping their updates would leave stale top counts.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

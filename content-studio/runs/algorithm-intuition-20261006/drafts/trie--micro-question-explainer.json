@@ -1,0 +1,16 @@
+{
+  "id": "trie--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "objective": "Locate a prefix node, select terminal words in its subtree and distinguish creating a path from marking a word ending.",
+  "sourceIds": [
+    "princeton-trie"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Tries: walk along shared letter paths",
+    "question": "How does tries: walk along shared letter paths turn a familiar idea into a useful algorithm?",
+    "explanation": "Picture signposts for letters. Words beginning with the same letters share the start of their path: car and cat both walk through c, then a, before choosing r or t. A little finish flag says that a whole word ends here. A path can exist without a finish flag, and a finished word can still have a longer word growing beyond it.\nTrie edges store characters; a node represents the prefix read so far. Following a prefix once reaches the subtree containing its completions. Terminal flags distinguish full words from mere prefixes. Adding a word can reuse existing character nodes and only add a terminal flag.",
+    "answer": "Shared paths save repeated prefix work. A terminal flag answers whether a complete word exists at that point. The boards label nodes with whole prefixes for readability, but each shown edge contributes just one character. A terminal flag does not prevent children. This game does not impose suggestion ranking or a result limit; those need an additional policy."
+  }
+}

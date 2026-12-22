@@ -1,0 +1,58 @@
+{
+  "id": "notice-the-whole-child--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "rcn-development-domains"
+  ],
+  "objective": "Recognise that one everyday play moment can involve movement, communication, thinking and social-emotional development together.",
+  "content": {
+    "title": "One moment, more than one lens",
+    "question": "Does fitting blocks and asking you to look tell us only about hand movement?",
+    "explanation": "Use the described actions as evidence. Distinguish a broad account of one event from a claim about the whole child.",
+    "answer": "No. Rae’s block play can involve hand movement, communication and shared attention together. Those are connected ways of describing the same event, not a developmental rank or a score for the whole child."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Guided practice: Rae fits two large blocks together, says “look”, then smiles when you join. Which account best fits this observation?",
+      "options": [
+        "It only involves hand movement",
+        "Several areas can be involved in the same moment",
+        "It proves Rae is ahead of other children"
+      ],
+      "answer": 1,
+      "explanation": "Moving the blocks, communicating “look” and sharing attention can involve different, connected areas. One observation neither isolates a single area nor establishes a rank or developmental assessment."
+    },
+    {
+      "kind": "match",
+      "prompt": "Connect each descriptive lens to its focus. These lenses may overlap in real play.",
+      "pairs": [
+        {
+          "term": "Movement lens",
+          "meaning": "How the body and hands are used"
+        },
+        {
+          "term": "Communication lens",
+          "meaning": "How a message is expressed or understood"
+        },
+        {
+          "term": "Thinking lens",
+          "meaning": "How attention or problem solving is involved"
+        }
+      ],
+      "explanation": "The terms describe what you are attending to, not mutually exclusive categories for a child. A movement can also communicate a request."
+    },
+    {
+      "kind": "order",
+      "prompt": "Build this evidence-based explanation: start with the observation, interpret it through several lenses, then state the limit of that interpretation.",
+      "items": [
+        "Rae fits blocks together and says “look” to a caregiver",
+        "The moment includes hand movement, communication and shared attention",
+        "This describes one moment; it does not establish Rae’s overall development"
+      ],
+      "explanation": "The observation is the evidence. The interpretation connects it to multiple areas; the final limit prevents that interpretation becoming a diagnosis or rank. This is a scaffold for reasoning, not a sequence of child milestones."
+    }
+  ]
+}

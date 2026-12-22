@@ -1,0 +1,34 @@
+{
+  "id": "dp-ending-here--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define an endpoint-constrained state.",
+  "status": "draft",
+  "content": {
+    "title": "Why is ending here different from best so far?",
+    "question": "What does bestSegment return for the constructed teaching input, and why?",
+    "explanation": "Input: [[-4,5,-2,4,-8,3]]. end[i] is the maximum sum of a nonempty contiguous segment ending exactly at i. best[i] is the maximum of end[0] through end[i]. end[i] = max(values[i], end[i-1] + values[i]); best[i] = max(best[i-1], end[i]). For a nonempty input, end[0] = best[0] = values[0]. This lesson returns 0 for an empty array by explicit convention.",
+    "steps": [
+      {
+        "title": "Honor the nonempty contract",
+        "body": "The first segment has sum -4, so both states begin at -4. Starting at zero would silently permit an empty segment."
+      },
+      {
+        "title": "Restart when extension is worse",
+        "body": "At value 5, extending gives -4 + 5 = 1, while starting here gives 5. end[1] = best[1] = 5."
+      },
+      {
+        "title": "Extend through a useful negative",
+        "body": "At value -2, ending becomes 3 but best stays 5. The next 4 extends 3 to 7, which becomes the overall best."
+      },
+      {
+        "title": "Keep the earlier optimum",
+        "body": "After -8, ending falls to -1. At the final 3, restarting yields 3, while best remains 7 from [5,-2,4]."
+      }
+    ],
+    "answer": "Verified result: 7. After processing i, ending is the best segment ending at i and best is the best nonempty segment anywhere in the processed prefix."
+  }
+}

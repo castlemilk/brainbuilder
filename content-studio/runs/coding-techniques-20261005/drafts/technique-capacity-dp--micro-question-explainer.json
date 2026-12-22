@@ -1,0 +1,17 @@
+{
+  "id": "technique-capacity-dp--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Explain descending capacity updates for 0/1 items.",
+  "status": "draft",
+  "content": {
+    "title": "Why does loop direction decide whether an item can be reused?",
+    "question": "Why does loop direction decide whether an item can be reused?",
+    "explanation": "For 0/1 knapsack, dp[c] is the best value using processed items with total weight at most c. The two choices are omit an item or take it once from the previous item row: max(old[c],old[c−weight]+value). Descending capacity preserves that old row in one array. Ascending capacity would read a state already improved by the same item, turning it into an unlimited item. Coin change instead permits reuse: minCoins[a] depends on smaller amount a−coin in the same growing table, with 0 coins for amount 0 and infinity for initially unreachable positive amounts.",
+    "answer": "Separate at-most-once knapsack from unlimited exact-amount coin change through state meanings, unreachable values, and update direction. While processing a 0/1 item descending, lower capacities still describe earlier items. While processing exact coin amounts increasing, every smaller predecessor already has its optimal unlimited-coin answer."
+  }
+}

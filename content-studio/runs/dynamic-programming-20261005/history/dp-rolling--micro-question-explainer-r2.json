@@ -1,0 +1,16 @@
+{
+  "id": "dp-rolling--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Explain what two rolling registers represent.",
+  "status": "draft",
+  "content": {
+    "title": "When can the old cells be forgotten?",
+    "question": "Which two Fibonacci values must survive when an earlier table entry is discarded?",
+    "explanation": "F(i) depends only on F(i-1) and F(i-2). Once next is formed, F(i-2) has served its final use and can be discarded. Compression changes storage, not the recurrence or its mathematical proof. State: Before iteration i >= 2, previous = F(i-2) and current = F(i-1). After the update they become F(i-1) and F(i). Recurrence: next = previous + current; then previous = current and current = next. Preserve the old current until next is computed. Base: For n = 0 return 0. For n >= 1 initialize previous = 0 and current = 1. Order: Increase i from 2 through n. The frontier advances one index per iteration.",
+    "answer": "Keep the dependency frontier while preserving a clear before-and-after invariant. At the start of iteration i, the registers hold exactly the two named predecessors; after it, they hold the next pair."
+  }
+}

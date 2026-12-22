@@ -1,0 +1,16 @@
+{
+  "id": "dp-state--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define a reusable subproblem with an index and an output meaning.",
+  "status": "draft",
+  "content": {
+    "title": "What does one cell actually mean?",
+    "question": "Why does the empty stair-climbing state count as one way instead of zero?",
+    "explanation": "For stair 4, a route ending in 1 has a unique route to stair 3 before it; a route ending in 2 has a unique route to stair 2. Removing the final move is reversible, so adding the two counts neither misses nor duplicates routes. State: ways[i] is the number of ordered routes from stair 0 to exactly stair i, using only 1-step and 2-step moves. Recurrence: ways[i] = ways[i-1] + ways[i-2] for i >= 2. The two terms classify routes by their final move, so no route belongs to both groups. Base: ways[0] = 1: the empty route reaches the start. ways[1] = 1. Treat negative positions as contributing zero, not as additional routes. Order: Fill indices from 0 toward n. Each new cell needs only smaller indices.",
+    "answer": "There is exactly one route from stair zero to itself: take no moves. Its count is one because adding a legal final move to that empty route must create one route. A zero base would incorrectly erase routes that start there; negative stair positions still contribute zero."
+  }
+}

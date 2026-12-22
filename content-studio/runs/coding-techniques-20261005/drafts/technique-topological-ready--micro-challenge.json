@@ -1,0 +1,35 @@
+{
+  "id": "technique-topological-ready--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-directed"
+  ],
+  "objective": "Interpret a→b as a prerequisite of b.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: What makes a dependency safe to run?",
+    "question": "Edges are 0→2 and 1→2. Only vertex 0 has been processed. Is vertex 2 ready?",
+    "explanation": "The remaining indegree is 1. Processing 1 must remove the second incoming dependency before 2 enters the ready queue.",
+    "answer": "No; it still has prerequisite 1. The remaining indegree is 1. Processing 1 must remove the second incoming dependency before 2 enters the ready queue."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Edges are 0→2 and 1→2. Only vertex 0 has been processed. Is vertex 2 ready?",
+      "options": [
+        "No; it still has prerequisite 1",
+        "Yes; one incoming edge was removed",
+        "No; these edges form a cycle"
+      ],
+      "answer": 0,
+      "explanation": "The remaining indegree is 1. Processing 1 must remove the second incoming dependency before 2 enters the ready queue."
+    }
+  ],
+  "feedback": {
+    "no": "The remaining indegree is 1. Processing 1 must remove the second incoming dependency before 2 enters the ready queue.",
+    "yes": "Readiness requires zero remaining incoming edges, not any decrease.",
+    "cycle": "Both arrows enter 2 and none return to 0 or 1. This is an acyclic dependency graph; 2 is simply waiting."
+  }
+}

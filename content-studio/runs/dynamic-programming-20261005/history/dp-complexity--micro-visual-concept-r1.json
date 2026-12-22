@@ -1,0 +1,22 @@
+{
+  "id": "dp-complexity--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-costs"
+  ],
+  "objective": "Derive work from state count and candidates per state.",
+  "status": "draft",
+  "content": {
+    "title": "Why is O(nW) not always polynomial in input length?",
+    "question": "Why is O(nW) not always polynomial in input length?",
+    "explanation": "The teaching function computes the ordinary once-only at-most knapsack table and also returns [optimalValue, allocatedCells, nonbaseCellsEvaluated]. O(nW) is polynomial in the numeric value W, but binary representation uses only about log₂(W) bits for that number. A capacity can therefore make the table huge while adding few input characters. Compression reduces memory to O(W), but does not remove the W factor from time. The returned record is [11,21,14]. These exact counters verify the state dimensions; asymptotic time is O(nW) under constant-cost numeric operations, not O(n log W).",
+    "answer": "Count states and transition work, then distinguish numeric capacity from its encoded bit length. After i item rows, evaluated = i(W+1) and the first i rows have correct optimal values; allocated remains (n+1)(W+1)."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-complexity.svg",
+    "alt": "Original n=2, W=6; items (2,3), (4,8). Rows [\"accounting\"], columns [\"rows complete\",\"allocated cells\",\"evaluated nonbase cells\",\"best at W\"], values [[2,21,14,11]]. The returned record is [11,21,14]. These exact counters verify the state dimensions; asymptotic time is O(nW) under constant-cost numeric operations, not O(n log W).",
+    "caption": "The returned record is [11,21,14]. These exact counters verify the state dimensions; asymptotic time is O(nW) under constant-cost numeric operations, not O(n log W)."
+  }
+}

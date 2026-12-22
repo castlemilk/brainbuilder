@@ -1,0 +1,12 @@
+{
+  "id": "technique-constraint-queens--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Derive row−column and row+column diagonal identifiers.",
+  "status": "skipped",
+  "reason": "The exact states for how can three small sets reject a queen conflict? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Before placing row r, path gives valid columns for rows 0…r−1, and the three sets contain exactly those queens' occupied column and diagonal signatures.)."
+}

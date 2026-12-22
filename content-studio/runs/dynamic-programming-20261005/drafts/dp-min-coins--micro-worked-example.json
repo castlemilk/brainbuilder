@@ -1,0 +1,34 @@
+{
+  "id": "dp-min-coins--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define an exact-amount minimum state.",
+  "status": "draft",
+  "content": {
+    "title": "How does an unreachable amount behave?",
+    "question": "What does fewestCoins return for the constructed teaching input, and why?",
+    "explanation": "Input: [[3,5],11]. minimum[a] is the fewest coins whose values sum to exactly a; infinity means no such multiset exists. minimum[a] = min(1 + minimum[a-c]) over positive coin values c <= a with reachable predecessor a-c. minimum[0] = 0: zero coins make amount zero. All other cells begin unreachable. The public result for an unreachable target is -1.",
+    "steps": [
+      {
+        "title": "Seed the exact empty amount",
+        "body": "Original coin values are [3,5] and target is 11. Amount 0 needs zero coins; positive amounts are not initially free."
+      },
+      {
+        "title": "First reachable positive amount",
+        "body": "Amounts 1 and 2 are unreachable. Amount 3 uses coin 3 after amount 0, so its minimum is 1."
+      },
+      {
+        "title": "Use a reachable predecessor",
+        "body": "Amount 6 reads amount 3 via coin 3 and amount 1 via coin 5. Only the first is reachable: 1 + 1 = 2."
+      },
+      {
+        "title": "Try every final coin",
+        "body": "For 11, coin 3 reads amount 8 = 2 and coin 5 reads amount 6 = 2. Both yield 3; one solution is [3,3,5]."
+      }
+    ],
+    "answer": "Verified result: 3. After amount a is evaluated, each earlier cell is either the correct minimum coin count or correctly unreachable."
+  }
+}

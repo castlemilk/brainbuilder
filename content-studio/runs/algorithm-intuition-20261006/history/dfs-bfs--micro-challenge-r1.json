@@ -1,0 +1,223 @@
+{
+  "id": "dfs-bfs--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "objective": "Use the frontier rule to predict the next visit and distinguish a depth-first branch from a breadth-first distance layer.",
+  "sourceIds": [
+    "princeton-graph",
+    "princeton-bfs-paths",
+    "princeton-dfs-frames"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Three decisions: DFS and BFS: explore rooms or spread a ripple",
+    "question": "BFS already expanded S, then A. Its pending queue is [B, C, D], oldest on the left. A has just added D behind the rooms already waiting. Select the ONE room expanded next.",
+    "explanation": "Select actual board objects in three increasingly demanding cases. Commit an answer before feedback. A hint or worked answer stays recorded through restart; success records only this bounded decision practice.",
+    "answer": "Let the oldest waiting room go first: B. Expanding S queued A, B, C. Expanding A removed A and appended D, leaving B, C, D. Removing the front gives B. DFS could continue toward D, but that is a different frontier rule.\nKeep exploring the current branch: C. DFS's active A frame tries C before D. Enter C and finish its reachable unvisited branch before resuming A, then eventually S. Remembering the next-neighbor position is what lets a frame reproduce this recursive order.\nFind the whole two-door ripple: C + D + E. Distances are S=0, A=B=1, C=D=E=2. E is already discovered via S→B→E before the longer S→A→C→E could change its parent. Marking at enqueue prevents that duplicate discovery and the cycle back to S."
+  },
+  "games": [
+    {
+      "kind": "intuition-board",
+      "id": "bfs-oldest-room",
+      "title": "Let the oldest waiting room go first",
+      "level": "guided",
+      "prompt": "BFS already expanded S, then A. Its pending queue is [B, C, D], oldest on the left. A has just added D behind the rooms already waiting. Select the ONE room expanded next.",
+      "hint": "Treat the queue like a checkout line. A new arrival joins the back; it does not jump ahead of B.",
+      "success": "B was waiting first. Its turn comes before the newly discovered D.",
+      "misconception": "D is a tempting next step down A's branch, but BFS appends it at the back. S and A were already expanded; C is still behind B in the queue.",
+      "board": {
+        "caption": "Directed graph. Expanded: S, A. Pending from oldest to newest: B, C, D.",
+        "tiles": [
+          {
+            "id": "s",
+            "label": "S",
+            "detail": "Already expanded"
+          },
+          {
+            "id": "a",
+            "label": "A",
+            "detail": "Already expanded"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "detail": "First in queue"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "detail": "Second in queue"
+          },
+          {
+            "id": "d",
+            "label": "D",
+            "detail": "Third in queue"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "a"
+          },
+          {
+            "from": "s",
+            "to": "b"
+          },
+          {
+            "from": "s",
+            "to": "c"
+          },
+          {
+            "from": "a",
+            "to": "d"
+          }
+        ]
+      },
+      "selection": "single",
+      "answer": [
+        "b"
+      ],
+      "explanation": "Expanding S queued A, B, C. Expanding A removed A and appended D, leaving B, C, D. Removing the front gives B. DFS could continue toward D, but that is a different frontier rule."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "dfs-follow-branch",
+      "title": "Keep exploring the current branch",
+      "level": "apply",
+      "prompt": "Use frame-based DFS, trying each vertex's neighbors in the shown order. S's neighbors are [A, B]; A's are [C, D]. S and A have been entered. No other room is visited. Select the ONE room entered next.",
+      "hint": "S pauses its neighbor scan while A explores. Read A's first unvisited neighbor before returning to S.",
+      "success": "C extends the unfinished A branch. B waits in S's paused frame.",
+      "misconception": "B would finish S's immediate neighbors as BFS does. DFS is currently inside A. D comes after C in A's stated neighbor order, and already visited S or A is not entered again.",
+      "board": {
+        "caption": "Directed edges. DFS frames from bottom to top: S, A. Neighbor order: S→[A,B], A→[C,D].",
+        "tiles": [
+          {
+            "id": "s",
+            "label": "S",
+            "detail": "Paused frame; B still untried"
+          },
+          {
+            "id": "a",
+            "label": "A",
+            "detail": "Active frame; C, then D"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "detail": "Unvisited"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "detail": "Unvisited"
+          },
+          {
+            "id": "d",
+            "label": "D",
+            "detail": "Unvisited"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "a"
+          },
+          {
+            "from": "s",
+            "to": "b"
+          },
+          {
+            "from": "a",
+            "to": "c"
+          },
+          {
+            "from": "a",
+            "to": "d"
+          }
+        ]
+      },
+      "selection": "single",
+      "answer": [
+        "c"
+      ],
+      "explanation": "DFS's active A frame tries C before D. Enter C and finish its reachable unvisited branch before resuming A, then eventually S. Remembering the next-neighbor position is what lets a frame reproduce this recursive order."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "bfs-distance-layer",
+      "title": "Find the whole two-door ripple",
+      "level": "transfer",
+      "prompt": "Start BFS at S. Select ALL rooms whose shortest route from S uses exactly TWO directed edges. A later route must not replace an earlier, shorter discovery.",
+      "hint": "Layer 0 is S. Layer 1 is every outgoing neighbor of S. Expand that whole layer, adding only rooms not already discovered.",
+      "success": "C, D and E form distance layer 2; the back edge to S creates no new discovery.",
+      "misconception": "Count the shortest route, not one possible longer walk. A and B are one edge away, S is zero edges away, and C, D, E are all reached from layer 1. The cycle E→S does not create another layer for S.",
+      "board": {
+        "caption": "Every arrow counts as one edge. S→A,B; A→C; B→D,E; C→E; E→S.",
+        "tiles": [
+          {
+            "id": "s",
+            "label": "S"
+          },
+          {
+            "id": "a",
+            "label": "A"
+          },
+          {
+            "id": "b",
+            "label": "B"
+          },
+          {
+            "id": "c",
+            "label": "C"
+          },
+          {
+            "id": "d",
+            "label": "D"
+          },
+          {
+            "id": "e",
+            "label": "E"
+          }
+        ],
+        "edges": [
+          {
+            "from": "s",
+            "to": "a"
+          },
+          {
+            "from": "s",
+            "to": "b"
+          },
+          {
+            "from": "a",
+            "to": "c"
+          },
+          {
+            "from": "b",
+            "to": "d"
+          },
+          {
+            "from": "b",
+            "to": "e"
+          },
+          {
+            "from": "c",
+            "to": "e"
+          },
+          {
+            "from": "e",
+            "to": "s"
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Distances are S=0, A=B=1, C=D=E=2. E is already discovered via S→B→E before the longer S→A→C→E could change its parent. Marking at enqueue prevents that duplicate discovery and the cycle back to S."
+    }
+  ],
+  "hostContract": "IntuitionPuzzle serializable selection-board contract, not a MicroGame import. Actual board manipulation and exact-set evaluation are preserved in assembly and shared rules; no artificial choice/match/order trio is fabricated."
+}

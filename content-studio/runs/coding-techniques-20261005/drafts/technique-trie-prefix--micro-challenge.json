@@ -1,0 +1,35 @@
+{
+  "id": "technique-trie-prefix--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-trie"
+  ],
+  "objective": "Build a trie that deduplicates words without losing prefix words.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Where does the shared prefix end and a complete word begin?",
+    "question": "Dictionary contains [\"a\",\"ab\",\"a\",\"b\"]. For prefix=\"a\" and limit=2, what should the trie emit?",
+    "explanation": "Terminal-first visitation emits the complete prefix before its extension, and repeated insertion of a does not create another word.",
+    "answer": "[\"a\",\"ab\"].. Terminal-first visitation emits the complete prefix before its extension, and repeated insertion of a does not create another word."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Dictionary contains [\"a\",\"ab\",\"a\",\"b\"]. For prefix=\"a\" and limit=2, what should the trie emit?",
+      "options": [
+        "[\"a\",\"ab\"].",
+        "[\"a\",\"a\"].",
+        "[\"ab\",\"a\"]."
+      ],
+      "answer": 0,
+      "explanation": "Terminal-first visitation emits the complete prefix before its extension, and repeated insertion of a does not create another word."
+    }
+  ],
+  "feedback": {
+    "a": "Terminal-first visitation emits the complete prefix before its extension, and repeated insertion of a does not create another word.",
+    "b": "Duplicates set the same terminal flag and must appear only once in suggestions.",
+    "c": "A string precedes its longer extension in ASCII lexicographic order, so emit a before descending to b."
+  }
+}

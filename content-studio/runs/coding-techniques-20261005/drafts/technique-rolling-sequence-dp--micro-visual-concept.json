@@ -1,0 +1,12 @@
+{
+  "id": "technique-rolling-sequence-dp--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Maintain the adjacent Fibonacci pair without overwriting a needed value.",
+  "status": "skipped",
+  "reason": "The exact states for which earlier answers can a linear recurrence forget? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (After processing index i, ending is the largest sum of a nonempty subarray ending exactly there, and best is the largest sum ending anywhere through i. In the Fibonacci loop, the pair before step i is (F(i),F(i+1)).)."
+}

@@ -1,0 +1,126 @@
+{
+  "source": {
+    "catalog": {
+      "slug": "progress-indicator",
+      "name": "Progress indicator",
+      "category": "Loading",
+      "summary": "Determinate progress and an indeterminate loading track.",
+      "sourceFile": "ProgressIndicator.tsx",
+      "status": "New",
+      "props": [
+        {
+          "name": "value",
+          "type": "number | undefined",
+          "default": "undefined",
+          "description": "0–100 progress; omit when unknown."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Loading",
+          "description": "Visible and accessible task name."
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "default": "false",
+          "description": "Display a percentage or pending mark."
+        }
+      ],
+      "notes": [
+        "Use a determinate value when the task can report progress.",
+        "The ARIA value is omitted for indeterminate work.",
+        "Reduced motion preserves a static track."
+      ]
+    },
+    "source": "export type ProgressIndicatorProps = {\n  value?: number;\n  label?: string;\n  showValue?: boolean;\n};\n\n/** A semantic progressbar with determinate and indeterminate modes. */\nexport function ProgressIndicator({\n  value,\n  label = \"Loading\",\n  showValue = false,\n}: ProgressIndicatorProps) {\n  const amount =\n    value === undefined ? undefined : Math.max(0, Math.min(100, value));\n  return (\n    <div className=\"gamma-progress\">\n      {(showValue || label) && (\n        <div className=\"gamma-progress-caption\">\n          <span>{label}</span>\n          {showValue && (\n            <strong>\n              {amount === undefined ? \"…\" : `${Math.round(amount)}%`}\n            </strong>\n          )}\n        </div>\n      )}\n      <div\n        className={`gamma-progress-track${amount === undefined ? \" is-indeterminate\" : \"\"}`}\n        role=\"progressbar\"\n        aria-label={label}\n        aria-valuemin={amount === undefined ? undefined : 0}\n        aria-valuemax={amount === undefined ? undefined : 100}\n        aria-valuenow={amount}\n      >\n        <span\n          style={amount === undefined ? undefined : { width: `${amount}%` }}\n        />\n      </div>\n    </div>\n  );\n}\n",
+    "example": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { ProgressIndicator } from \"@/components\";\nimport \"./example.css\";\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-stack\">\n        <ProgressIndicator value={68} label=\"Uploading assets\" showValue />\n        <ProgressIndicator label=\"Connecting to service\" />\n      </div>\n    </main>\n  );\n}\n",
+    "references": [
+      {
+        "label": "shadcn/ui",
+        "url": "https://ui.shadcn.com/",
+        "role": "Component documentation reference"
+      }
+    ]
+  },
+  "brief": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"slug\": \"progress-indicator\",\n  \"name\": \"Progress indicator\",\n  \"category\": \"Loading\",\n  \"status\": \"New\",\n  \"summary\": \"Determinate progress and an indeterminate loading track.\",\n  \"bestFor\": \"Choose Progress indicator when the interface needs determinate progress and an indeterminate loading track.\",\n  \"avoidWhen\": \"Avoid it for work that resolves instantly; show the settled result instead.\",\n  \"keywords\": [\n    \"progress-indicator\",\n    \"Progress indicator\",\n    \"Loading\",\n    \"Determinate progress and an indeterminate loading track.\",\n    \"value\",\n    \"label\",\n    \"showValue\"\n  ],\n  \"pairsWith\": [\n    \"Quick command\",\n    \"OTP input\",\n    \"Button\"\n  ],\n  \"props\": [\n    {\n      \"name\": \"value\",\n      \"type\": \"number | undefined\",\n      \"default\": \"undefined\",\n      \"description\": \"0–100 progress; omit when unknown.\"\n    },\n    {\n      \"name\": \"label\",\n      \"type\": \"string\",\n      \"default\": \"Loading\",\n      \"description\": \"Visible and accessible task name.\"\n    },\n    {\n      \"name\": \"showValue\",\n      \"type\": \"boolean\",\n      \"default\": \"false\",\n      \"description\": \"Display a percentage or pending mark.\"\n    }\n  ],\n  \"notes\": [\n    \"Use a determinate value when the task can report progress.\",\n    \"The ARIA value is omitted for indeterminate work.\",\n    \"Reduced motion preserves a static track.\"\n  ],\n  \"usage\": {\n    \"filename\": \"Example.tsx\",\n    \"language\": \"typescript\",\n    \"styling\": \"css\",\n    \"code\": \"\\\"use client\\\";\\n\\nimport type { ReactElement } from \\\"react\\\";\\nimport { ProgressIndicator } from \\\"@/components\\\";\\nimport \\\"./example.css\\\";\\n\\nexport default function Example(): ReactElement {\\n  return (\\n    <main className=\\\"gamma-example\\\">\\n      <div className=\\\"gamma-example-stack\\\">\\n        <ProgressIndicator value={68} label=\\\"Uploading assets\\\" showValue />\\n        <ProgressIndicator label=\\\"Connecting to service\\\" />\\n      </div>\\n    </main>\\n  );\\n}\\n\"\n  },\n  \"designSystem\": \"gamma\",\n  \"references\": [\n    {\n      \"label\": \"shadcn/ui\",\n      \"url\": \"https://ui.shadcn.com/\",\n      \"role\": \"Component documentation reference\"\n    }\n  ],\n  \"validation\": {\n    \"state\": \"catalogued\",\n    \"loop\": \"catalogued\",\n    \"score\": null,\n    \"openFeedback\": 0,\n    \"designReview\": \"missing\",\n    \"evidenceGate\": false\n  },\n  \"markdown\": \"# Progress indicator\\n\\nDeterminate progress and an indeterminate loading track.\\n\\n**Category:** Loading · **Status:** New · **Default system:** gamma\\n\\n## Choose it when\\n\\nChoose Progress indicator when the interface needs determinate progress and an indeterminate loading track.\\n\\n## Avoid it when\\n\\nAvoid it for work that resolves instantly; show the settled result instead.\\n\\n## Pairs with\\n\\n- Quick command\\n- OTP input\\n- Button\\n\\n## Usage\\n\\n```tsx\\n\\\"use client\\\";\\n\\nimport type { ReactElement } from \\\"react\\\";\\nimport { ProgressIndicator } from \\\"@/components\\\";\\nimport \\\"./example.css\\\";\\n\\nexport default function Example(): ReactElement {\\n  return (\\n    <main className=\\\"gamma-example\\\">\\n      <div className=\\\"gamma-example-stack\\\">\\n        <ProgressIndicator value={68} label=\\\"Uploading assets\\\" showValue />\\n        <ProgressIndicator label=\\\"Connecting to service\\\" />\\n      </div>\\n    </main>\\n  );\\n}\\n```\\n\\n## Props\\n\\n- `value` · number | undefined · default undefined — 0–100 progress; omit when unknown.\\n- `label` · string · default Loading — Visible and accessible task name.\\n- `showValue` · boolean · default false — Display a percentage or pending mark.\\n\\n## Behavior and accessibility\\n\\n- Use a determinate value when the task can report progress.\\n- The ARIA value is omitted for indeterminate work.\\n- Reduced motion preserves a static track.\\n\\n## Evidence\\n\\n- State: catalogued\\n- Validation loop: catalogued\\n- Reproduction score: not scored\\n- Design review: missing\\n- Open feedback: 0\\n\\n### References\\n\\n- [shadcn/ui](https://ui.shadcn.com/) — Component documentation reference\\n\"\n}"
+      }
+    ],
+    "structuredContent": {
+      "slug": "progress-indicator",
+      "name": "Progress indicator",
+      "category": "Loading",
+      "status": "New",
+      "summary": "Determinate progress and an indeterminate loading track.",
+      "bestFor": "Choose Progress indicator when the interface needs determinate progress and an indeterminate loading track.",
+      "avoidWhen": "Avoid it for work that resolves instantly; show the settled result instead.",
+      "keywords": [
+        "progress-indicator",
+        "Progress indicator",
+        "Loading",
+        "Determinate progress and an indeterminate loading track.",
+        "value",
+        "label",
+        "showValue"
+      ],
+      "pairsWith": [
+        "Quick command",
+        "OTP input",
+        "Button"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "number | undefined",
+          "default": "undefined",
+          "description": "0–100 progress; omit when unknown."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Loading",
+          "description": "Visible and accessible task name."
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "default": "false",
+          "description": "Display a percentage or pending mark."
+        }
+      ],
+      "notes": [
+        "Use a determinate value when the task can report progress.",
+        "The ARIA value is omitted for indeterminate work.",
+        "Reduced motion preserves a static track."
+      ],
+      "usage": {
+        "filename": "Example.tsx",
+        "language": "typescript",
+        "styling": "css",
+        "code": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { ProgressIndicator } from \"@/components\";\nimport \"./example.css\";\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-stack\">\n        <ProgressIndicator value={68} label=\"Uploading assets\" showValue />\n        <ProgressIndicator label=\"Connecting to service\" />\n      </div>\n    </main>\n  );\n}\n"
+      },
+      "designSystem": "gamma",
+      "references": [
+        {
+          "label": "shadcn/ui",
+          "url": "https://ui.shadcn.com/",
+          "role": "Component documentation reference"
+        }
+      ],
+      "validation": {
+        "state": "catalogued",
+        "loop": "catalogued",
+        "score": null,
+        "openFeedback": 0,
+        "designReview": "missing",
+        "evidenceGate": false
+      },
+      "markdown": "# Progress indicator\n\nDeterminate progress and an indeterminate loading track.\n\n**Category:** Loading · **Status:** New · **Default system:** gamma\n\n## Choose it when\n\nChoose Progress indicator when the interface needs determinate progress and an indeterminate loading track.\n\n## Avoid it when\n\nAvoid it for work that resolves instantly; show the settled result instead.\n\n## Pairs with\n\n- Quick command\n- OTP input\n- Button\n\n## Usage\n\n```tsx\n\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { ProgressIndicator } from \"@/components\";\nimport \"./example.css\";\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-stack\">\n        <ProgressIndicator value={68} label=\"Uploading assets\" showValue />\n        <ProgressIndicator label=\"Connecting to service\" />\n      </div>\n    </main>\n  );\n}\n```\n\n## Props\n\n- `value` · number | undefined · default undefined — 0–100 progress; omit when unknown.\n- `label` · string · default Loading — Visible and accessible task name.\n- `showValue` · boolean · default false — Display a percentage or pending mark.\n\n## Behavior and accessibility\n\n- Use a determinate value when the task can report progress.\n- The ARIA value is omitted for indeterminate work.\n- Reduced motion preserves a static track.\n\n## Evidence\n\n- State: catalogued\n- Validation loop: catalogued\n- Reproduction score: not scored\n- Design review: missing\n- Open feedback: 0\n\n### References\n\n- [shadcn/ui](https://ui.shadcn.com/) — Component documentation reference\n"
+    },
+    "isError": false
+  }
+}

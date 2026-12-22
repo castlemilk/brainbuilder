@@ -2,7 +2,7 @@
 
 BB-LRN-001 · [issue 9](https://github.com/castlemilk/brainbuilder/issues/9) · version 0.1.0 · 7 November 2026.
 
-**The reviewed repository contains one algorithms course with 13 units, 41 lessons and 205 content blocks.** This deliverable maps all of them to 56 candidate concepts, including 12 foundational prerequisites, and makes the proposed prerequisite graph and content-review gaps explicit. It does not expand the catalogue or select a pilot audience.
+**The November snapshot covers one algorithms course with 13 units, 41 lessons and 205 content blocks.** This deliverable maps all of them to 56 candidate concepts, including 12 foundational prerequisites, and makes the proposed prerequisite graph and content-review gaps explicit. It does not expand the catalogue or select a pilot audience.
 
 All source claims are pinned to [abf70fa012356038ffa5a2c4092584d452724e5e](https://github.com/castlemilk/brainbuilder/tree/abf70fa012356038ffa5a2c4092584d452724e5e). The mappings, intended outcomes and prerequisites are assistant-authored proposals. **No human educational accuracy approval, participant validation or live-device behavior is claimed.**
 
@@ -61,20 +61,22 @@ Three direct source inconsistencies are ready for follow-up: the Big-O check has
 
 ## Validation and maintenance
 
-From the repository root:
+The map describes 41 lessons at the pinned commit. The expanded 92-lesson course has changed source spans. To reproduce the original review from a clone with the baseline commit, run
+
+```bash
+baseline=$(mktemp -d)
+git archive abf70fa012356038ffa5a2c4092584d452724e5e | tar -x -C "$baseline"
+python3 -B docs/learning/concept-map/validate_inventory.py --repo-root "$baseline" --strict-baseline
+```
+
+To check for drift against the current checkout, run
 
 ```bash
 python3 -B docs/learning/concept-map/validate_inventory.py
 ```
 
-For an exact checkout of the pinned baseline:
-
-```bash
-python3 -B docs/learning/concept-map/validate_inventory.py --strict-baseline
-```
-
 The default validator checks every referenced content span and independently discovers the current source lesson/block IDs. If unrelated additions shift the file, it accepts only a uniquely relocated byte-identical span and reports checkout divergence; it never calls that file identical to the pinned baseline. Changed or missing referenced content, IDs or mappings fail. Strict mode additionally requires all eight baseline file hashes. The scanner supports the current literal helper calls and the pinned five-block `conceptLesson` factory; a new authoring pattern needs an explicit validator/inventory update.
 
-The exact baseline passed strict validation. The parallel implementation checkout has changes in `packages/courseware/src/index.ts`; its 100 shifted content references were found unchanged, and the validator reported that divergence explicitly. Negative probes rejected duplicate concept IDs, a prerequisite cycle, a broken source span and a missing source file. No app, runtime model or package configuration was changed by this deliverable.
+The exact baseline passed strict validation. Negative probes rejected duplicate concept IDs, a prerequisite cycle, a broken source span and a missing source file. No app, runtime model or package configuration was changed by this deliverable.
 
 Coverage and hashes verify source consistency. They do not establish factual accuracy, accessible rendering, real audio playback, valid grading, delayed retention, transfer or a universal lesson duration. Private recall stays unscored; the four new prompt/rubric examples are documentation drafts and produce no learner history.

@@ -1,0 +1,55 @@
+{
+  "lessons": [
+    {
+      "lessonId": "probability-chance-and-counts",
+      "contentFrom": "chance-and-counts--micro-worked-example",
+      "gamesFrom": "chance-and-counts--micro-challenge",
+      "presentationFrom": [
+        "chance-and-counts--micro-worked-example"
+      ],
+      "assessment": "Guided practice; the choice, match and order games expose the counting dependency but do not claim independent mastery after a solution reveal.",
+      "selectionReason": "Use the worked example as the selected explainer and the challenge as the games source; set the eventual feed format to challenge so the lesson identity can bind the new bag-building lab. The three games are grounded in the same favourable-over-total calculation.",
+      "labBinding": "probability-chance-and-counts"
+    },
+    {
+      "lessonId": "probability-independent-draws",
+      "contentFrom": "independent-draws--micro-interactive-story",
+      "gamesFrom": "independent-draws--micro-challenge",
+      "assessment": "Guided prediction; the story checkpoint and games explain replacement before any result is treated as evidence of independent mastery.",
+      "selectionReason": "Use the branchable streak story to make the bag-state change visible and route the misconception that a streak makes blue due. Pair it with the challenge's choice, match and order games for explicit practice.",
+      "labBinding": null
+    },
+    {
+      "lessonId": "probability-without-replacement",
+      "contentFrom": "without-replacement--micro-comparison",
+      "gamesFrom": "without-replacement--micro-challenge",
+      "assessment": "Guided calculation; the comparison and games distinguish removing a favourable counter from removing a non-favourable counter.",
+      "selectionReason": "Use aligned slides comparing the two known-removal cases so learners see why the numerator can change while the total changes in both cases. The challenge games preserve the exact update sequence.",
+      "labBinding": null
+    },
+    {
+      "lessonId": "probability-sample-variation",
+      "contentFrom": "sample-variation--micro-worked-example",
+      "gamesFrom": "sample-variation--micro-challenge",
+      "assessment": "Guided interpretation; the worked example separates model p from observed p-hat and states the long-run tendency with its uncertainty.",
+      "selectionReason": "Use the checked ten-draw worked example because it names both fractions, computes them, and states the finite-sample limit. The challenge's games test classification, relationship and interpretive sequence.",
+      "labBinding": null
+    }
+  ],
+  "media": "Four exact-count SVG teaching diagrams are reader artifacts. Three generated decorative covers are bound through trusted artwork keys; originals and actual web/mobile derivatives are included in the review digest. Counts in diagrams and the lab, not decorative covers, carry mathematical evidence.",
+  "lab": "The probability-chance-and-counts choice game routes to Build the odds on web and mobile. Its own teal/coral bag is a transfer example: build 1/2, build 3/4, then predict 2/3 after a known removal. Other games use the named six-counter model from the course.",
+  "artwork": [
+    {
+      "key": "chance-table",
+      "path": "assets/artwork/chance-table.png"
+    },
+    {
+      "key": "draw-and-return",
+      "path": "assets/artwork/draw-and-return.png"
+    },
+    {
+      "key": "sample-notebook",
+      "path": "assets/artwork/sample-notebook.png"
+    }
+  ]
+}

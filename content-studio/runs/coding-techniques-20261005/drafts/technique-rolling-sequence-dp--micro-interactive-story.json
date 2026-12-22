@@ -1,0 +1,12 @@
+{
+  "id": "technique-rolling-sequence-dp--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Maintain the adjacent Fibonacci pair without overwriting a needed value.",
+  "status": "skipped",
+  "reason": "The learner can step through which earlier answers can a linear recurrence forget? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

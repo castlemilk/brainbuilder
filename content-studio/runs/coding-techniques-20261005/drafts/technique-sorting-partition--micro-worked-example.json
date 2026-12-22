@@ -1,0 +1,39 @@
+{
+  "id": "technique-sorting-partition--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-sorting"
+  ],
+  "objective": "Explain the progress invariant of bubble, merge, and quick sorting.",
+  "status": "draft",
+  "content": {
+    "title": "What becomes permanently ordered after a sorting step?",
+    "question": "What does partitionSort return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[5,2,4,1,3]]. Bubble sort swaps adjacent inversions; one full pass moves the largest remaining value to the end, fixing a suffix. Merge sort recursively sorts halves, then chooses the smaller exposed head: its emitted prefix is sorted and no unchosen value is smaller. Quicksort instead partitions before sorting children. The two-pointer partition here makes all values in the left child ≤ pivot and all in the right child ≥ pivot; it need not put a particular pivot occurrence in its final position. Recursively sorting those children completes the order. During partition, indices before i are ≤ pivot and indices after j are ≥ pivot. When i>j, only the two smaller child intervals need further sorting.",
+    "answer": "Result: [1,2,3,4,5]. During partition, indices before i are ≤ pivot and indices after j are ≥ pivot. When i>j, only the two smaller child intervals need further sorting.",
+    "steps": [
+      {
+        "title": "Compare one bubble pass",
+        "body": "Teaching input [5,2,4,1,3]. A left-to-right adjacent-swap pass changes it to [2,4,1,3,5]. The 5 suffix is final, while the prefix still needs passes. A pass with no swaps proves the remaining prefix is already sorted."
+      },
+      {
+        "title": "See what merging promises",
+        "body": "Merging sorted runs [2,5] and [1,3,4] emits 1,2,3,4,5 by comparing current heads. Each emission extends a sorted prefix. Merge sort can obtain those runs by recursively splitting until runs have length at most 1."
+      },
+      {
+        "title": "Partition the original input",
+        "body": "For quicksort, choose midpoint value 4 as pivot. The first scans stop at 5 on the left and 3 on the right; swap to [3,2,4,1,5]. Next the left scan stops at 4 and right at 1; swap to [3,2,1,4,5]. The pointers cross at i=3, j=2."
+      },
+      {
+        "title": "Sort only the child intervals",
+        "body": "Partition [0,2] around 2 to obtain [1,2,3]; partition [3,4] around 4 leaves [4,5]. The verified final array is [1,2,3,4,5]. Equal-to-pivot swaps still advance both pointers, so duplicates cannot cause an infinite loop."
+      },
+      {
+        "title": "Account for guarantees",
+        "body": "Bubble is O(n²) worst case and O(n) with an early exit on sorted input. Merge is O(n log(n+1)) with O(n) peak auxiliary storage and is stable when ties choose the left run. Quicksort has O(n log n) expected/average work under suitable input or randomized pivot assumptions, but deterministic midpoint selection still permits O(n²) worst cases. This copied-array implementation also stores pending intervals."
+      }
+    ]
+  }
+}

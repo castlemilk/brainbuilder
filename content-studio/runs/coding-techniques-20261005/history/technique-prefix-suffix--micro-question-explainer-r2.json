@@ -1,0 +1,16 @@
+{
+  "id": "technique-prefix-suffix--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Define an exclusive prefix and suffix product.",
+  "status": "draft",
+  "content": {
+    "title": "How can every position exclude itself without division?",
+    "question": "How can every position exclude itself without division?",
+    "explanation": "For position i, the required product splits into the product of positions below i and the product of positions above i. Store the first factor in the output on a left-to-right pass, then multiply the second factor on a right-to-left pass. Updating an accumulator after using it is what excludes the current value. The multiplicative identity is 1: before the first item and after the last item there are no factors. Unlike total-product division, this decomposition remains valid when any input is zero.",
+    "answer": "Before writing out[i] in the forward pass, prefix is the product of values[0..i-1]. Before multiplying out[i] in the backward pass, suffix is the product of values[i+1..n-1]."
+  }
+}

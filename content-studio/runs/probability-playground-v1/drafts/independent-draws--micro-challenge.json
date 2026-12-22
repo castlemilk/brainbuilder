@@ -1,0 +1,60 @@
+{
+  "id": "independent-draws--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "openstax-replacement",
+    "authoring-checks"
+  ],
+  "objective": "Explain why replacing and remixing a drawn counter leaves the next-draw probability unchanged, even after a streak.",
+  "content": {
+    "title": "Do streaks change a returned bag?",
+    "question": "A 3-blue, 3-non-blue bag produces blue three times. Every counter is returned and remixed. Predict the next blue chance.",
+    "explanation": "The learner must use the replacement rule rather than a streak intuition. The choice tests the next ratio, the match connects replacement with independence and removal with dependence, and the order task traces why the same state returns before the next draw.",
+    "answer": "The next blue chance is 3/6=1/2. Each returned counter restores the original six-counter sample space, so the streak does not make blue due or make it more likely."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "After blue, blue, blue, with each counter returned and remixed, what is P(blue) next?",
+      "options": [
+        "3/6 = 1/2",
+        "0/6 because blue is due to stop",
+        "4/6 because blue has a streak"
+      ],
+      "answer": 0,
+      "explanation": "Replacement returns the same three blue counters to the same six-counter bag before the next draw. A streak records earlier outcomes but does not add or remove a blue counter."
+    },
+    {
+      "kind": "match",
+      "prompt": "Match the drawing rule to what happens to the next-draw probability.",
+      "pairs": [
+        {
+          "term": "Return and remix",
+          "meaning": "Same 3 blue among 6; next chance stays 1/2"
+        },
+        {
+          "term": "Set a known blue aside",
+          "meaning": "2 blue among 5; next chance becomes 2/5"
+        },
+        {
+          "term": "A run of blue results",
+          "meaning": "A record of outcomes, not a changed bag by itself"
+        }
+      ],
+      "explanation": "Independence depends on whether knowing the earlier event changes the next sample space. Replacement preserves the state; known removal changes it. A streak alone is not a physical change."
+    },
+    {
+      "kind": "order",
+      "prompt": "Track the actions through this replacement draw, ending with the next draw.",
+      "items": [
+        "Draw B1 from the bag",
+        "Return B1 to the remaining five counters",
+        "Remix the restored six-counter bag",
+        "Draw the next counter from the remixed bag"
+      ],
+      "explanation": "B1 must be drawn before it can be returned. Returning it restores all six counters; remix before the next draw so the model again gives each counter an equal chance. P(blue) remains 3/6=1/2."
+    }
+  ]
+}

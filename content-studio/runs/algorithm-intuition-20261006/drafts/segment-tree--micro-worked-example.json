@@ -1,0 +1,30 @@
+{
+  "id": "segment-tree--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 2,
+  "objective": "Select a minimal disjoint cover of a range and identify exactly which stored intervals a point assignment must recompute.",
+  "sourceIds": [
+    "cmu-range-queries"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Cover the middle without borrowing neighbors",
+    "question": "Values are [8,3,6,2]. Query minimum on [1,3): indices 1 and 2 only. Select the FEWEST available disjoint node intervals that cover this range exactly. No selected interval may include an outside index.",
+    "explanation": "Each label shows its half-open interval and stored minimum. Values by index: 0→8, 1→3, 2→6, 3→2. This is an original constructed teaching case.",
+    "steps": [
+      {
+        "title": "Read the exact board",
+        "body": "[0,4) · min 2; [0,2) · min 3; [2,4) · min 2; [0,1) · min 8; [1,2) · min 3; [2,3) · min 6; [3,4) · min 2"
+      },
+      {
+        "title": "Apply the rule",
+        "body": "Both length-two halves include an unwanted neighbor. The two middle leaves are the exact cover."
+      },
+      {
+        "title": "Check the result",
+        "body": "The exact disjoint cover is [1,2) plus [2,3). Read minima 3 and 6 and combine them as min(3,6)=3. The overall minimum 2 belongs to excluded index 3, so the whole-row summary is not an answer to this query."
+      }
+    ],
+    "answer": "[1,2) · min 3 and [2,3) · min 6. The exact disjoint cover is [1,2) plus [2,3). Read minima 3 and 6 and combine them as min(3,6)=3. The overall minimum 2 belongs to excluded index 3, so the whole-row summary is not an answer to this query."
+  }
+}

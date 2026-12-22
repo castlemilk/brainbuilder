@@ -1,0 +1,12 @@
+{
+  "id": "dp-capstone--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-prefixes",
+    "mit-dp-costs"
+  ],
+  "objective": "Select state information from a changed objective.",
+  "status": "skipped",
+  "reason": "The dp-capstone trace already changes exact labelled states under Previous/Next, and its three challenges expose prediction, remediation, help and continuation. A second story would repeat those state changes and branch consequences; the selected table/workshop host supplies the relevant interaction and a reachable explained solution."
+}

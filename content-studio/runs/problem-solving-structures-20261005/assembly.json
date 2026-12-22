@@ -1,0 +1,2129 @@
+{
+  "version": 1,
+  "host": "Shared CourseLesson text, structure-diagram, code-trace and three quiz blocks; not a MicroLesson import pack.",
+  "lessons": [
+    {
+      "lessonId": "technique-dfs-bfs-choice",
+      "contentFrom": "technique-dfs-bfs-choice--micro-question-explainer",
+      "workedFrom": "technique-dfs-bfs-choice--micro-worked-example",
+      "checkFrom": "technique-dfs-bfs-choice--micro-challenge",
+      "presentationFrom": [
+        "technique-dfs-bfs-choice--micro-visual-concept",
+        "technique-dfs-bfs-choice--micro-comparison"
+      ],
+      "selectionReason": "Resolve a concrete choice, show topology and exact transitions, implement both languages, then require guided/application/transfer decisions."
+    },
+    {
+      "lessonId": "technique-red-black-insertion",
+      "contentFrom": "technique-red-black-insertion--micro-question-explainer",
+      "workedFrom": "technique-red-black-insertion--micro-worked-example",
+      "checkFrom": "technique-red-black-insertion--micro-challenge",
+      "presentationFrom": [
+        "technique-red-black-insertion--micro-visual-concept",
+        "technique-red-black-insertion--micro-comparison"
+      ],
+      "selectionReason": "Resolve a concrete choice, show topology and exact transitions, implement both languages, then require guided/application/transfer decisions."
+    },
+    {
+      "lessonId": "technique-segment-tree",
+      "contentFrom": "technique-segment-tree--micro-question-explainer",
+      "workedFrom": "technique-segment-tree--micro-worked-example",
+      "checkFrom": "technique-segment-tree--micro-challenge",
+      "presentationFrom": [
+        "technique-segment-tree--micro-visual-concept",
+        "technique-segment-tree--micro-comparison"
+      ],
+      "selectionReason": "Resolve a concrete choice, show topology and exact transitions, implement both languages, then require guided/application/transfer decisions."
+    }
+  ],
+  "reviewedMaterial": {
+    "sources": [
+      {
+        "id": "princeton-hash",
+        "title": "Princeton: Hash Tables",
+        "url": "https://algs4.cs.princeton.edu/34hash/",
+        "section": "Hash functions, collisions and uniform hashing assumptions",
+        "scope": "Expected lookup cost and key equality; not guaranteed worst-case constant lookup."
+      },
+      {
+        "id": "princeton-pq",
+        "title": "Princeton: Priority Queues",
+        "url": "https://algs4.cs.princeton.edu/24pq/",
+        "section": "Binary heaps, swim/sink, TopM and multiway merging",
+        "scope": "Heap representation and logarithmic insert/remove operations."
+      },
+      {
+        "id": "princeton-graph",
+        "title": "Princeton: Graphs and Shortest Paths",
+        "url": "https://algs4.cs.princeton.edu/41graph/",
+        "section": "Adjacency lists, depth-first and breadth-first search; linked chapters 4.2 and 4.4",
+        "scope": "Traversal costs, directed ordering and weighted path relaxation."
+      },
+      {
+        "id": "princeton-shortest-paths",
+        "title": "Princeton: Shortest Paths",
+        "url": "https://algs4.cs.princeton.edu/44sp/",
+        "section": "Edge relaxation and Dijkstra's algorithm",
+        "scope": "Nonnegative edge requirement and settled-distance proof."
+      },
+      {
+        "id": "princeton-balanced",
+        "title": "Princeton: Balanced Search Trees",
+        "url": "https://algs4.cs.princeton.edu/33balanced/",
+        "section": "Red-black BSTs: color representation, rotations, flipping colors and height bounds",
+        "scope": "Left-leaning 2–3 tree representation and logarithmic balanced search."
+      },
+      {
+        "id": "princeton-red-black-code",
+        "title": "Princeton: RedBlackBST implementation",
+        "url": "https://algs4.cs.princeton.edu/33balanced/RedBlackBST.java.html",
+        "section": "put, rotateLeft, rotateRight, flipColors and invariant checks",
+        "scope": "Insertion repair order and explicit checks for the left-leaning variant; deletion is outside this lesson."
+      },
+      {
+        "id": "princeton-bfs-paths",
+        "title": "Princeton: BreadthFirstPaths implementation",
+        "url": "https://algs4.cs.princeton.edu/41graph/BreadthFirstPaths.java.html",
+        "section": "bfs and pathTo",
+        "scope": "Discovery on enqueue, parent links and reconstruction of fewest-edge paths."
+      },
+      {
+        "id": "princeton-dfs-frames",
+        "title": "Princeton: NonrecursiveDFS implementation",
+        "url": "https://algs4.cs.princeton.edu/41graph/NonrecursiveDFS.java.html",
+        "section": "Iterator and stack traversal loop",
+        "scope": "Explicit frames resume the next neighbor, preserve recursive traversal order and bound the active stack."
+      },
+      {
+        "id": "cmu-range-queries",
+        "title": "CMU 15-451: Range Queries",
+        "url": "https://www.cs.cmu.edu/~15451-s24/notes.pdf",
+        "section": "Lecture 8 §§8.2–8.3 and §8.5.1, printed pp. 86–90 and 92–93",
+        "scope": "Balanced aggregate blocks, associative range queries and point updates; minima do not require an inverse."
+      }
+    ],
+    "lessons": [
+      {
+        "id": "technique-dfs-bfs-choice",
+        "title": "DFS versus BFS: which first route is shortest?",
+        "group": "Graphs",
+        "summary": "Compare the same graph through a BFS queue and a DFS frame stack; reconstruct each route and choose by the required guarantee.",
+        "prerequisites": [
+          "technique-graph-frontiers"
+        ],
+        "objectives": [
+          "Explain why BFS's first parent gives a fewest-edge route when edges have equal cost.",
+          "Resume the next neighbor after a DFS branch finishes, preserving a real depth-first parent tree.",
+          "Handle a directed cycle and an unreachable target without inventing a route."
+        ],
+        "recognition": "Ask what the result must mean. Fewest moves through equal-cost links suggests BFS. Exploring a branch fully before returning suggests DFS. Both find reachable vertices; a DFS discovery route need not minimize its edge count. Weighted costs require another proof and algorithm, such as Dijkstra with nonnegative weights.",
+        "why": "BFS finishes expanding earlier distance layers before later ones. Discovering a vertex from layer d fixes its distance at d+1: a shorter route would already have discovered it. DFS instead pauses a parent's unfinished neighbor scan, follows one child, then resumes the parent. Recording the first discovery parent in either traversal gives a valid route, but only BFS's layer order proves it is shortest in hops. The code below stores a DFS frame [vertex,nextNeighbor] to express that pause explicitly; merely changing a queue into a stack while premarking all its neighbors does not reproduce this parent tree.",
+        "invariant": "BFS marks when enqueuing and sets distance and parent once. Its pending queue has nondecreasing distances. DFS marks when entering a child frame; each frame remembers the next unexplored adjacency index, and stack frames form the active source-to-current path. A marked vertex is never entered again.",
+        "resolution": "BFS's first route [0,2,5] is shortest in this graph: two edges, compared with the four-edge first DFS route [0,1,3,4,5]. FIFO distance layers prove the minimum hop count when every edge has equal cost. DFS's parent route proves reachability without that guarantee; differing edge costs require a weighted-path algorithm.",
+        "diagram": {
+          "alt": "Directed graph: 0 points to 1 and 2; 1 to 3; 3 to 4; 4 to 5; 2 to 5; 5 to 1. Vertex 6 is isolated. BFS's route to 5 is 0→2→5; ordered DFS's first route is 0→1→3→4→5.",
+          "caption": "The same directed graph gives a two-edge BFS route and a four-edge first DFS route. Arrows labeled BFS and DFS show the reconstructed routes; the cycle arrow returns from 5 to 1.",
+          "nodes": [
+            {
+              "id": "v0",
+              "label": "0 start",
+              "x": 70,
+              "y": 160
+            },
+            {
+              "id": "v1",
+              "label": "1",
+              "x": 200,
+              "y": 60
+            },
+            {
+              "id": "v2",
+              "label": "2",
+              "x": 200,
+              "y": 240
+            },
+            {
+              "id": "v3",
+              "label": "3",
+              "x": 320,
+              "y": 60
+            },
+            {
+              "id": "v4",
+              "label": "4",
+              "x": 450,
+              "y": 60
+            },
+            {
+              "id": "v5",
+              "label": "5 target",
+              "x": 450,
+              "y": 240
+            },
+            {
+              "id": "v6",
+              "label": "6 isolated",
+              "x": 75,
+              "y": 300
+            }
+          ],
+          "edges": [
+            {
+              "from": "v0",
+              "to": "v1",
+              "label": "DFS"
+            },
+            {
+              "from": "v0",
+              "to": "v2",
+              "label": "BFS"
+            },
+            {
+              "from": "v1",
+              "to": "v3",
+              "label": "DFS"
+            },
+            {
+              "from": "v3",
+              "to": "v4",
+              "label": "DFS"
+            },
+            {
+              "from": "v4",
+              "to": "v5",
+              "label": "DFS"
+            },
+            {
+              "from": "v2",
+              "to": "v5",
+              "label": "BFS"
+            },
+            {
+              "from": "v5",
+              "to": "v1",
+              "label": "cycle"
+            }
+          ]
+        },
+        "comparison": {
+          "question": "Which traversal matches the required route and exploration behavior?",
+          "steps": [
+            {
+              "title": "Guarantee: fewest hops versus a reachable route",
+              "body": "BFS's FIFO distance layers prove a first-discovery route uses fewest edges when every edge costs the same. DFS's first-discovery route proves reachability; branch order can make it longer. Neither layer order nor depth-first order alone proves minimum weighted cost."
+            },
+            {
+              "title": "Exploration and parents on the same graph",
+              "body": "BFS records parent[5]=2 and expands [0,1,2,3,5,4]. Frame-based DFS records parent[5]=4 and enters [0,1,3,4,5,2]. Both ignore the 5→1 cycle after 1 is marked, and both leave vertex 6 unreachable. Input neighbor order determines which equal-distance parent BFS picks and which DFS branch is first."
+            },
+            {
+              "title": "Memory: compare the actual state",
+              "body": "A tree with a broad layer can need many pending BFS vertices; a long chain can need many DFS frames. In a general graph, either frontier can grow to O(V), and visited/parent arrays already use O(V). This queue implementation retains processed entries too. DFS is not automatically cheaper in memory; iterative frames avoid a language call-stack limit but still store the current depth."
+            }
+          ],
+          "answer": "Choose BFS for fewest equal-cost moves. Choose DFS when full branch exploration supplies the needed structure or reachability. State neighbor order, mark timing, and the meaning of parents before treating a traversal's first route as the required answer."
+        },
+        "steps": [
+          {
+            "title": "Use one graph and one neighbor order",
+            "body": "Original directed graph, vertices 0–6: 0→1, 0→2, 1→3, 3→4, 4→5, 2→5, 5→1. Adjacency of 0 is [1,2]; other neighbors follow this edge order. Vertex 6 is isolated. We seek a route from 0 to 5. There is a cycle 1→3→4→5→1."
+          },
+          {
+            "title": "Trace BFS's pending queue",
+            "body": "Start pending [0], distance[0]=0. Expanding 0 leaves [1,2], both at distance 1 with parent 0. Expanding 1 leaves [2,3], with parent[3]=1 and distance[3]=2. Expanding 2 leaves [3,5], with parent[5]=2 and distance[5]=2. These are the unprocessed entries, not the already-consumed prefix of the code's array."
+          },
+          {
+            "title": "Finish BFS and reconstruct",
+            "body": "Expanding 3 discovers 4, leaving [5,4]. Expanding 5 sees already-marked 1 and leaves [4]; expanding 4 skips already-marked 5. Removal order is [0,1,2,3,5,4]. Final distances are [0,1,1,2,3,2,-1]; parents are [-1,0,0,1,3,2,-1]. Follow 5's parents backward: 5←2←0; reverse to obtain [0,2,5], two edges."
+          },
+          {
+            "title": "Trace DFS's suspended frames",
+            "body": "Start frame stack [[0,0]]. Enter 1, then 3, then 4, then 5 before returning to 0's neighbor 2. At first entry to 5 the frames are [[0,1],[1,1],[3,1],[4,1],[5,0]], with the top at the right. Each ancestor's 1 means its first adjacency entry has been examined. Parents[1]=0, parents[3]=1, parents[4]=3, parents[5]=4, so the first DFS route is [0,1,3,4,5], four edges."
+          },
+          {
+            "title": "Skip the cycle and resume the branch",
+            "body": "At 5, skip neighbor 1 because it is marked. Pop exhausted frames 5,4,3,1, then resume frame [0,1] and enter 2. At 2, skip already-marked 5. DFS order is [0,1,3,4,5,2], with parents [-1,0,0,1,3,4,-1]. The parent of 5 stays 4; finding another incoming edge does not rewrite a first-discovery tree."
+          },
+          {
+            "title": "Choose the guarantee and the boundary",
+            "body": "BFS returns [0,2,5]; DFS returns [0,1,3,4,5]. If the target is 6, both return null; a source-only traversal does not cover disconnected vertices. If target equals source, both routes are [source], with zero edges. Reordering neighbors can change discovery order and chosen parents; it cannot change BFS's minimum hop count. To traverse every vertex, start another traversal from each remaining unmarked vertex."
+          }
+        ],
+        "javascript": "function compareTraversalRoutes(n, edges, source, target) {\n  // Preconditions: n >= 1; vertices are integers in [0,n).\n  const adj = Array.from({length: n}, () => []);\n  for (const [a,b] of edges) adj[a].push(b);\n  const distance = Array(n).fill(-1), bfsParent = Array(n).fill(-1);\n  const queue = [source], bfsOrder = [];\n  distance[source] = 0;\n  for (let head = 0; head < queue.length; head++) {\n    const v = queue[head]; bfsOrder.push(v);\n    for (const w of adj[v]) if (distance[w] === -1) {\n      distance[w] = distance[v] + 1; bfsParent[w] = v;\n      queue.push(w);\n    }\n  }\n  const seen = Array(n).fill(false), dfsParent = Array(n).fill(-1);\n  const stack = [[source,0]], dfsOrder = [source]; seen[source] = true;\n  while (stack.length) {\n    const frame = stack[stack.length-1], v = frame[0];\n    if (frame[1] === adj[v].length) { stack.pop(); continue; }\n    const w = adj[v][frame[1]++];\n    if (seen[w]) continue;\n    seen[w] = true; dfsParent[w] = v; dfsOrder.push(w);\n    stack.push([w,0]);\n  }\n  function route(parent, reachable) {\n    if (!reachable) return null;\n    const path = [];\n    for (let v = target; v !== -1; v = parent[v]) path.push(v);\n    return path.reverse();\n  }\n  return {\n    bfs: {order:bfsOrder, distance, parent:bfsParent, path:route(bfsParent,distance[target] !== -1)},\n    dfs: {order:dfsOrder, parent:dfsParent, path:route(dfsParent,seen[target])}\n  };\n}",
+        "python": "def compareTraversalRoutes(n, edges, source, target):\n    # Preconditions: n >= 1; vertices are integers in [0,n).\n    adj = [[] for _ in range(n)]\n    for a, b in edges:\n        adj[a].append(b)\n    distance, bfs_parent = [-1] * n, [-1] * n\n    queue, bfs_order, head = [source], [], 0\n    distance[source] = 0\n    while head < len(queue):\n        v = queue[head]\n        head += 1\n        bfs_order.append(v)\n        for w in adj[v]:\n            if distance[w] == -1:\n                distance[w] = distance[v] + 1\n                bfs_parent[w] = v\n                queue.append(w)\n    seen, dfs_parent = [False] * n, [-1] * n\n    stack, dfs_order = [[source, 0]], [source]\n    seen[source] = True\n    while stack:\n        frame = stack[-1]\n        v = frame[0]\n        if frame[1] == len(adj[v]):\n            stack.pop()\n            continue\n        w = adj[v][frame[1]]\n        frame[1] += 1\n        if seen[w]:\n            continue\n        seen[w] = True\n        dfs_parent[w] = v\n        dfs_order.append(w)\n        stack.append([w, 0])\n    def route(parent, reachable):\n        if not reachable:\n            return None\n        path, v = [], target\n        while v != -1:\n            path.append(v)\n            v = parent[v]\n        return path[::-1]\n    return {\n        \"bfs\": {\"order\": bfs_order, \"distance\": distance, \"parent\": bfs_parent,\n                \"path\": route(bfs_parent, distance[target] != -1)},\n        \"dfs\": {\"order\": dfs_order, \"parent\": dfs_parent,\n                \"path\": route(dfs_parent, seen[target])}\n    }",
+        "example": {
+          "functionName": "compareTraversalRoutes",
+          "args": [
+            7,
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            0,
+            5
+          ],
+          "expected": {
+            "bfs": {
+              "order": [
+                0,
+                1,
+                2,
+                3,
+                5,
+                4
+              ],
+              "distance": [
+                0,
+                1,
+                1,
+                2,
+                3,
+                2,
+                -1
+              ],
+              "parent": [
+                -1,
+                0,
+                0,
+                1,
+                3,
+                2,
+                -1
+              ],
+              "path": [
+                0,
+                2,
+                5
+              ]
+            },
+            "dfs": {
+              "order": [
+                0,
+                1,
+                3,
+                4,
+                5,
+                2
+              ],
+              "parent": [
+                -1,
+                0,
+                0,
+                1,
+                3,
+                4,
+                -1
+              ],
+              "path": [
+                0,
+                1,
+                3,
+                4,
+                5
+              ]
+            }
+          }
+        },
+        "complexity": {
+          "time": "O(V + E) to build adjacency and run both traversals; reconstructing two routes adds O(V) worst case",
+          "space": "O(V + E) including adjacency and results; O(V) traversal arrays, retained queue entries, and DFS frames. On a tree, the pending BFS frontier can reflect width and DFS frames depth, but visited storage still matters."
+        },
+        "pitfalls": [
+          "The first DFS route is a reachability witness, not a minimum-hop guarantee.",
+          "Mark BFS on enqueue, and DFS on frame entry; this prevents repeated discovery through cycles and parallel edges.",
+          "A vertex stack that marks all neighbors immediately can change DFS parents; keep a next-neighbor frame if recursive DFS behavior matters.",
+          "Equal hop counts imply equal cost only when edge costs are equal; a cheapest weighted route can have more edges.",
+          "A directed edge is not automatically traversable backward, and a source-only run leaves disconnected vertices unvisited."
+        ],
+        "check": {
+          "question": "Guided check: in the worked graph, BFS has just expanded 0 then 1. Which pending queue and parent of 3 follow?",
+          "correctOptionId": "fifo",
+          "options": [
+            {
+              "id": "fifo",
+              "label": "Pending [2,3]; parent[3]=1",
+              "feedback": "Vertex 2 was already waiting when 1 discovered 3. FIFO keeps 2 ahead of 3, and discovery records 1 as 3's parent."
+            },
+            {
+              "id": "branch",
+              "label": "Pending [3,2]; parent[3]=1",
+              "feedback": "Putting the newly discovered 3 ahead of waiting 2 follows the branch immediately. A BFS queue appends 3 behind 2."
+            },
+            {
+              "id": "source",
+              "label": "Pending [2,3]; parent[3]=0",
+              "feedback": "The pending queue is right, but there is no 0→3 edge. A parent records the actual vertex that discovered 3: vertex 1."
+            }
+          ]
+        },
+        "challenges": [
+          {
+            "question": "Apply: ordered directed edges are 0→1, 0→2, 1→3, 3→2. Starting at 0, which routes to 2 does this BFS and frame-based DFS record?",
+            "correctOptionId": "different",
+            "options": [
+              {
+                "id": "different",
+                "label": "BFS [0,2]; DFS [0,1,3,2]",
+                "feedback": "BFS discovers both direct neighbors of 0 before expanding 1. Frame-based DFS suspends 0's scan after entering 1, so it first discovers 2 through 3."
+              },
+              {
+                "id": "both-direct",
+                "label": "Both [0,2]",
+                "feedback": "That would premark 2 while entering 1. These DFS frames first finish the 1→3 branch, reaching 2 there before resuming 0's second neighbor."
+              },
+              {
+                "id": "both-long",
+                "label": "Both [0,1,3,2]",
+                "feedback": "DFS takes that branch, but BFS already discovers 2 by the direct edge. It never rewrites 2's parent through a longer route."
+              }
+            ]
+          },
+          {
+            "question": "Transfer: route 0→2 costs 9. Route 0→1→2 costs 1+1. All costs are nonnegative. Which guarantee selects the cheapest route?",
+            "correctOptionId": "weighted",
+            "options": [
+              {
+                "id": "weighted",
+                "label": "A weighted shortest-path method, such as Dijkstra",
+                "feedback": "The two-edge route costs 2, less than the direct edge's 9. Dijkstra's nonnegative-weight relaxation proof targets cost; BFS's layer proof targets edge count."
+              },
+              {
+                "id": "bfs",
+                "label": "BFS, because one edge is always cheapest",
+                "feedback": "One edge is fewest hops, but costs differ. BFS would choose the edge costing 9 rather than the two edges totaling 2."
+              },
+              {
+                "id": "dfs",
+                "label": "DFS, because its first route always minimizes cost",
+                "feedback": "This neighbor order might happen to visit the cheaper branch first. Changing the order defeats that coincidence; DFS supplies no minimum-cost guarantee."
+              }
+            ]
+          }
+        ],
+        "sourceIds": [
+          "princeton-graph",
+          "princeton-bfs-paths",
+          "princeton-dfs-frames",
+          "princeton-shortest-paths"
+        ]
+      },
+      {
+        "id": "technique-red-black-insertion",
+        "title": "How do red links keep an ordered tree short?",
+        "group": "Trees & Heaps",
+        "summary": "Trace left-leaning red-black insertion, repair rotations and color splits, then check every ordering and balance invariant.",
+        "prerequisites": [
+          "technique-bst-rotations"
+        ],
+        "objectives": [
+          "Interpret a red link as the two-key node of a 2–3 search tree.",
+          "Apply the ordered left rotation, right rotation and color-flip repairs during insertion.",
+          "Check BST ordering, left-leaning red links and equal black height after a complete insertion.",
+          "Choose an ordered tree when predecessor, successor or range operations matter."
+        ],
+        "recognition": "Choose a balanced search tree for changing keys that must remain ordered, especially neighbor or range queries. A hash table suits exact-key membership; a heap suits repeatedly taking the smallest or largest key. Their operations answer different questions. This lesson implements a left-leaning red-black (LLRB) set with insertion, membership and sorted traversal; deletion and augmented rank/select need additional algorithms.",
+        "why": "An ordinary BST can become a chain when sorted keys arrive. In this LLRB variant, one left red link joins two keys into a conceptual 2–3-tree node. Contracting red links leaves a tree whose root-to-null paths have the same black height. Red links cannot be consecutive, so an actual path has at most about twice as many links as the contracted path. This gives logarithmic height and logarithmic worst-case search and insertion. A node’s red field describes its incoming link, not a separate ordering rule. Null links are black and the public root is black. The left-leaning restriction belongs to this variant; general red-black trees may allow right red links.",
+        "invariant": "After each complete insertion: all left-subtree keys are smaller and all right-subtree keys larger; the root and null links are black; no right link is red; no red node has a red child; every root-to-null path has equal black height. Temporary violations during the recursive return are repaired before the operation finishes. Rotations preserve inorder order and transfer the old subtree root’s color to the promoted node.",
+        "resolution": "Red left links join two keys into conceptual 2–3-tree nodes. Equal black height keeps that contracted tree balanced, and the ban on consecutive reds limits how much each path can expand. Rotations preserve key order while transferring link colors; color splits restore the representation after insertion. These rules keep search and insertion logarithmic. This lesson's left-leaning insertion repairs do not implement deletion.",
+        "diagram": {
+          "alt": "Finished tree after inserting 30,20,10,25,27: root 27B; left child 20R with children 10B and 25B; right child 30B. Each of 10,25,30 has two black NIL children. B means black incoming link, R means red incoming link. Every root-to-NIL path has three black entries including the root and NIL; paths through 20R count no black entry at 20.",
+          "caption": "Exact finished insertion state. B = black, R = red; NIL is a black terminal link. The red link joins 20 and 27 into a conceptual two-key node. All six root-to-NIL paths have black height 3.",
+          "nodes": [
+            {
+              "id": "root27",
+              "label": "27B",
+              "x": 300,
+              "y": 35
+            },
+            {
+              "id": "node20",
+              "label": "20R",
+              "x": 180,
+              "y": 115
+            },
+            {
+              "id": "node30",
+              "label": "30B",
+              "x": 460,
+              "y": 115
+            },
+            {
+              "id": "node10",
+              "label": "10B",
+              "x": 90,
+              "y": 205
+            },
+            {
+              "id": "node25",
+              "label": "25B",
+              "x": 260,
+              "y": 205
+            },
+            {
+              "id": "nil30l",
+              "label": "NIL B",
+              "x": 415,
+              "y": 205
+            },
+            {
+              "id": "nil30r",
+              "label": "NIL B",
+              "x": 510,
+              "y": 205
+            },
+            {
+              "id": "nil10l",
+              "label": "NIL B",
+              "x": 45,
+              "y": 300
+            },
+            {
+              "id": "nil10r",
+              "label": "NIL B",
+              "x": 135,
+              "y": 300
+            },
+            {
+              "id": "nil25l",
+              "label": "NIL B",
+              "x": 215,
+              "y": 300
+            },
+            {
+              "id": "nil25r",
+              "label": "NIL B",
+              "x": 305,
+              "y": 300
+            }
+          ],
+          "edges": [
+            {
+              "from": "root27",
+              "to": "node20",
+              "label": "red"
+            },
+            {
+              "from": "root27",
+              "to": "node30"
+            },
+            {
+              "from": "node20",
+              "to": "node10"
+            },
+            {
+              "from": "node20",
+              "to": "node25"
+            },
+            {
+              "from": "node30",
+              "to": "nil30l"
+            },
+            {
+              "from": "node30",
+              "to": "nil30r"
+            },
+            {
+              "from": "node10",
+              "to": "nil10l"
+            },
+            {
+              "from": "node10",
+              "to": "nil10r"
+            },
+            {
+              "from": "node25",
+              "to": "nil25l"
+            },
+            {
+              "from": "node25",
+              "to": "nil25r"
+            }
+          ]
+        },
+        "comparison": {
+          "question": "A changing schedule needs exact-key lookup, the next later key, and sorted ranges. Which operations does each structure actually make easy?",
+          "steps": [
+            {
+              "title": "Balanced ordered tree",
+              "body": "Membership, predecessor and successor can follow ordering in O(log(n+1)) worst-case time. Range traversal can take O(log(n+1)+k) for k reported keys with suitable traversal methods. Minimum or maximum can be found in O(log(n+1)); augmented or cached extremes can change that bound. These are capabilities of the ordered-tree structure, not all methods implemented by this lesson’s insertion-only set."
+            },
+            {
+              "title": "Hash table",
+              "body": "Exact-key membership and insertion are expected O(1) under a suitable hashing and resizing model. There is no search-tree ordering to guide successor or a sorted range: an ordinary hash table needs a scan or a separate ordered index. Worst-case collision behavior is a different guarantee from the tree’s logarithmic worst-case operations."
+            },
+            {
+              "title": "Binary heap",
+              "body": "Peeking at its chosen extreme is O(1), and insertion or removing that extreme is O(log(n+1)). Its partial ordering does not guide arbitrary exact-key membership, predecessor or successor. Without an extra index, finding an arbitrary key can require O(n) scanning; sorted output generally requires repeated removal or additional sorting."
+            }
+          ],
+          "answer": "For frequently changing keys plus next-later-key and sorted-range queries, choose a balanced ordered tree or an ordered-map library with those methods. For exact membership alone, a hash table often fits; for repeatedly taking the next minimum, a heap often fits. Decide from required operations and guarantees, then add the relevant methods rather than assuming one structure wins every workload."
+        },
+        "practiceNote": "This extension teaches red-black insertion and invariant checks. The public coding runner currently offers BST search/insertion and a single-root-rotation exercise; it has no full red-black insertion or deletion coding challenge. The graded checks here assess the stated tree states and operation choices, and do not mark a red-black coding problem solved.",
+        "steps": [
+          {
+            "title": "Read the notation and insert 30",
+            "body": "Write 30B for a node with a black incoming link and 20R for a red one; omitted children are black null links. Start empty, insert 30 as red, then blacken the public root: 30B. A new red link adds a key without initially adding a black level."
+          },
+          {
+            "title": "Attach 20 as a left red link",
+            "body": "Insert 20 left of 30. The finished tree is 30B(left 20R). No repair is needed: this encodes one 2–3-tree node containing [20,30]. Search still compares one key at a time using the ordinary BST rule."
+          },
+          {
+            "title": "Insert 10, rotate right and split",
+            "body": "Inserting 10 produces 30B →left 20R →left 10R, two consecutive red links. Rotate right at 30: the local root becomes 20B with children 10R and 30R. Flip these three colors to 20R with 10B and 30B, then blacken the public root. Finished tree: 20B(left 10B, right 30B). The temporary three-key node split raises the black level uniformly."
+          },
+          {
+            "title": "Insert 25 without inventing a split",
+            "body": "25 belongs left of 30, giving 20B(left 10B, right 30B(left 25R)). Each root-to-null path still crosses two real black nodes. Do not recolor merely because a red link exists: this left red link is a valid two-key encoding."
+          },
+          {
+            "title": "Insert 27 and repair the local return",
+            "body": "27 first attaches right of 25. On returning through 25, rotate left: 27R(left 25R). On returning through 30, the consecutive left reds trigger a right rotation: 27B(left 25R, right 30R). Flip colors: 27R(left 25B, right 30B). Apply these checks in left-rotate, right-rotate, color-flip order at each return."
+          },
+          {
+            "title": "Repair the parent and inspect the result",
+            "body": "At 20, the right child 27 is red and the left child 10 is black, so rotate left at 20. Final tree: 27B(left 20R(left 10B, right 25B), right 30B). Inorder is [10,20,25,27,30]. Counting the terminal null as one black entry, every root-to-null path has black height 3; the longest path contains three real nodes."
+          },
+          {
+            "title": "Check duplicates and choose the operation",
+            "body": "Inserting 20 again keeps the same five distinct keys: this implementation is a set, so duplicates add no node. Membership for 25 follows 27→20→25 and succeeds. Rotations do not change which keys exist. Ordered traversal visits every key, so it costs O(n), even though one membership query costs O(log(n+1)). The code includes a whole-tree validator for learning; running that validator after every production update would itself cost O(n) per update."
+          }
+        ],
+        "javascript": "function llrbRed(node) { return node !== null && node.red; }\n\nfunction llrbRotateLeft(node) {\n  const pivot = node.right;\n  node.right = pivot.left;\n  pivot.left = node;\n  pivot.red = node.red;\n  node.red = true;\n  return pivot;\n}\n\nfunction llrbRotateRight(node) {\n  const pivot = node.left;\n  node.left = pivot.right;\n  pivot.right = node;\n  pivot.red = node.red;\n  node.red = true;\n  return pivot;\n}\n\nfunction llrbInsert(root, key) {\n  function add(node) {\n    if (node === null) return {key, red: true, left: null, right: null};\n    if (key < node.key) node.left = add(node.left);\n    else if (key > node.key) node.right = add(node.right);\n    // Equality keeps the existing node: distinct-key set semantics.\n    if (llrbRed(node.right) && !llrbRed(node.left))\n      node = llrbRotateLeft(node);\n    if (llrbRed(node.left) && llrbRed(node.left.left))\n      node = llrbRotateRight(node);\n    if (llrbRed(node.left) && llrbRed(node.right)) {\n      node.red = !node.red;\n      node.left.red = !node.left.red;\n      node.right.red = !node.right.red;\n    }\n    return node;\n  }\n  const next = add(root);\n  next.red = false;\n  return next;\n}\n\nfunction llrbHas(root, key) {\n  while (root !== null) {\n    if (key === root.key) return true;\n    root = key < root.key ? root.left : root.right;\n  }\n  return false;\n}\n\nfunction llrbInorder(root) {\n  const result = [];\n  function visit(node) {\n    if (node === null) return;\n    visit(node.left); result.push(node.key); visit(node.right);\n  }\n  visit(root);\n  return result;\n}\n\nfunction llrbInspect(root) {\n  let valid = !llrbRed(root);\n  function visit(node, lower, upper) {\n    if (node === null) return {blackHeight: 1, height: 0};\n    if (!Number.isFinite(node.key) || !(lower < node.key && node.key < upper)) valid = false;\n    if (llrbRed(node.right)) valid = false;\n    if (node.red && (llrbRed(node.left) || llrbRed(node.right))) valid = false;\n    const left = visit(node.left, lower, node.key);\n    const right = visit(node.right, node.key, upper);\n    if (left.blackHeight !== right.blackHeight) valid = false;\n    return {\n      blackHeight: left.blackHeight + (node.red ? 0 : 1),\n      height: 1 + Math.max(left.height, right.height)\n    };\n  }\n  const shape = visit(root, -Infinity, Infinity);\n  return {valid, ...shape};\n}\n\nfunction redBlackSummary(keys, query) {\n  // Contract: keys and query are finite numbers. No deletion operation here.\n  let root = null;\n  for (const key of keys) root = llrbInsert(root, key);\n  return {\n    ordered: llrbInorder(root), contains: llrbHas(root, query),\n    root: root === null ? null : root.key, ...llrbInspect(root)\n  };\n}",
+        "python": "def llrbRed(node):\n    return node is not None and node[\"red\"]\n\ndef llrbRotateLeft(node):\n    pivot = node[\"right\"]\n    node[\"right\"] = pivot[\"left\"]\n    pivot[\"left\"] = node\n    pivot[\"red\"] = node[\"red\"]\n    node[\"red\"] = True\n    return pivot\n\ndef llrbRotateRight(node):\n    pivot = node[\"left\"]\n    node[\"left\"] = pivot[\"right\"]\n    pivot[\"right\"] = node\n    pivot[\"red\"] = node[\"red\"]\n    node[\"red\"] = True\n    return pivot\n\ndef llrbInsert(root, key):\n    def add(node):\n        if node is None:\n            return {\"key\": key, \"red\": True, \"left\": None, \"right\": None}\n        if key < node[\"key\"]:\n            node[\"left\"] = add(node[\"left\"])\n        elif key > node[\"key\"]:\n            node[\"right\"] = add(node[\"right\"])\n        # Equality keeps the existing node: distinct-key set semantics.\n        if llrbRed(node[\"right\"]) and not llrbRed(node[\"left\"]):\n            node = llrbRotateLeft(node)\n        if llrbRed(node[\"left\"]) and llrbRed(node[\"left\"][\"left\"]):\n            node = llrbRotateRight(node)\n        if llrbRed(node[\"left\"]) and llrbRed(node[\"right\"]):\n            node[\"red\"] = not node[\"red\"]\n            node[\"left\"][\"red\"] = not node[\"left\"][\"red\"]\n            node[\"right\"][\"red\"] = not node[\"right\"][\"red\"]\n        return node\n    result = add(root)\n    result[\"red\"] = False\n    return result\n\ndef llrbHas(root, key):\n    while root is not None:\n        if key == root[\"key\"]:\n            return True\n        root = root[\"left\"] if key < root[\"key\"] else root[\"right\"]\n    return False\n\ndef llrbInorder(root):\n    result = []\n    def visit(node):\n        if node is None:\n            return\n        visit(node[\"left\"])\n        result.append(node[\"key\"])\n        visit(node[\"right\"])\n    visit(root)\n    return result\n\ndef llrbInspect(root):\n    import math\n    valid = not llrbRed(root)\n    def visit(node, lower, upper):\n        nonlocal valid\n        if node is None:\n            return {\"blackHeight\": 1, \"height\": 0}\n        if not math.isfinite(node[\"key\"]) or not lower < node[\"key\"] < upper:\n            valid = False\n        if llrbRed(node[\"right\"]):\n            valid = False\n        if node[\"red\"] and (llrbRed(node[\"left\"]) or llrbRed(node[\"right\"])):\n            valid = False\n        left = visit(node[\"left\"], lower, node[\"key\"])\n        right = visit(node[\"right\"], node[\"key\"], upper)\n        if left[\"blackHeight\"] != right[\"blackHeight\"]:\n            valid = False\n        return {\n            \"blackHeight\": left[\"blackHeight\"] + (0 if node[\"red\"] else 1),\n            \"height\": 1 + max(left[\"height\"], right[\"height\"])\n        }\n    shape = visit(root, float(\"-inf\"), float(\"inf\"))\n    return {\"valid\": valid, **shape}\n\ndef redBlackSummary(keys, query):\n    # Contract: keys and query are finite numbers. No deletion operation here.\n    root = None\n    for key in keys:\n        root = llrbInsert(root, key)\n    return {\n        \"ordered\": llrbInorder(root), \"contains\": llrbHas(root, query),\n        \"root\": None if root is None else root[\"key\"], **llrbInspect(root)\n    }",
+        "example": {
+          "functionName": "redBlackSummary",
+          "args": [
+            [
+              30,
+              20,
+              10,
+              25,
+              27,
+              20
+            ],
+            25
+          ],
+          "expected": {
+            "ordered": [
+              10,
+              20,
+              25,
+              27,
+              30
+            ],
+            "contains": true,
+            "root": 27,
+            "valid": true,
+            "blackHeight": 3,
+            "height": 3
+          }
+        },
+        "complexity": {
+          "time": "Each insertion or membership query: O(log(n+1)) worst case for n distinct keys. Building m supplied keys: O(m log(n+1)); sorted traversal and whole-tree validation: O(n).",
+          "space": "O(n) stored nodes; insertion recursion O(log(n+1)). The demonstration summary stores O(n) traversal output; validation uses O(log(n+1)) stack on a valid tree."
+        },
+        "pitfalls": [
+          "A red node’s field represents its incoming link. A promoted pivot inherits the old root’s color; simply swapping pointers is insufficient.",
+          "Test the repair conditions in their stated order on the returned subtree, then blacken the public root.",
+          "A general red-black tree may have right red links; this lesson deliberately checks the stronger left-leaning 2–3 variant.",
+          "Equal black height includes every terminal null path, even a missing child directly below an internal node.",
+          "Repeated keys are ignored in this set. A key/value map should replace the existing value; a multiset needs an explicit count policy.",
+          "Insertion repairs do not implement deletion. Removing a black node requires a different balance-preservation algorithm."
+        ],
+        "check": {
+          "question": "During an insertion return, a subtree is rooted at 8B, with only a right child 12R. Which repair restores the left-leaning form?",
+          "correctOptionId": "left",
+          "options": [
+            {
+              "id": "left",
+              "label": "Rotate left: 12B becomes root with left child 8R.",
+              "feedback": "The right red child is promoted and inherits the old black color. The lowered 8 becomes red, preserving both ordering and black height."
+            },
+            {
+              "id": "paint",
+              "label": "Paint 12 black and leave the shape unchanged.",
+              "feedback": "That adds a black entry only on the right path. The left null path then has a different black height."
+            },
+            {
+              "id": "right",
+              "label": "Rotate right at 8.",
+              "feedback": "A right rotation promotes a left child. This subtree has no left child, so that repair cannot apply."
+            }
+          ]
+        },
+        "challenges": [
+          {
+            "question": "Use the lesson’s insertion rules for fresh keys [9,7,5]. After the entire third insertion and root blackening, which tree is valid?",
+            "correctOptionId": "split",
+            "options": [
+              {
+                "id": "split",
+                "label": "7B with left child 5B and right child 9B.",
+                "feedback": "The consecutive left reds trigger a right rotation, two red children trigger a color flip, and the final root is blackened."
+              },
+              {
+                "id": "reds",
+                "label": "7B with left child 5R and right child 9R.",
+                "feedback": "This is a temporary state before the color split. A finished 2–3 LLRB tree cannot retain a right red link."
+              },
+              {
+                "id": "chain",
+                "label": "9B →left 7R →left 5R.",
+                "feedback": "Two consecutive red links remain. The right rotation must repair this chain on the recursive return."
+              }
+            ]
+          },
+          {
+            "question": "New keys arrive throughout the day. You need the greatest stored key below each query and occasional sorted ranges. Which structure directly supports this operation mix?",
+            "correctOptionId": "ordered",
+            "options": [
+              {
+                "id": "ordered",
+                "label": "A balanced ordered search tree with predecessor and range methods.",
+                "feedback": "Tree ordering guides predecessor search in logarithmic time and lets a range traversal skip irrelevant subtrees. Those methods extend the same ordered-tree structure."
+              },
+              {
+                "id": "hash",
+                "label": "A hash set alone, using its exact-key lookup for predecessor.",
+                "feedback": "Exact-key membership does not locate the closest smaller key. A hash set would need additional scanning or an ordered structure."
+              },
+              {
+                "id": "heap",
+                "label": "A minimum heap alone, because its root is sorted.",
+                "feedback": "The root exposes one extreme. Arbitrary predecessor and range queries do not follow a heap’s partial-order invariant."
+              }
+            ]
+          }
+        ],
+        "sourceIds": [
+          "princeton-balanced",
+          "princeton-red-black-code",
+          "princeton-hash",
+          "princeton-pq"
+        ]
+      },
+      {
+        "id": "technique-segment-tree",
+        "title": "Segment trees: what if a range needs a minimum?",
+        "group": "Greedy & Advanced Structures",
+        "summary": "Combine disjoint interval minima, repair one root path after an assignment, and distinguish associative aggregation from prefix subtraction.",
+        "prerequisites": [
+          "technique-fenwick-blocks"
+        ],
+        "objectives": [
+          "State what every internal node summarizes and rebuild its ancestors after either an increase or a decrease.",
+          "Trace a half-open query [left,right) using disjoint blocks and an identity value.",
+          "Choose between fixed prefixes, a sum Fenwick tree, and a segment tree based on operations and aggregate."
+        ],
+        "recognition": "Many point assignments interleaved with interval min, max, or other associative aggregates suggest a segment tree. For only static sums, prefix sums already give constant-time range answers after a linear build. For dynamic sums, the Fenwick pattern you learned is compact and suitable. Arbitrary dynamic minimum cannot be recovered by subtracting two prefix minima.",
+        "why": "Store each interval's minimum above the minima of its two halves. min(min(A),min(B)) equals the minimum of their union; regrouping is safe because min is associative. A point assignment changes only its leaf and ancestors. A query combines a small disjoint cover of the requested interval, so it needs no inverse. For example, [1,9,4] and [1,9,7] both have prefix minima 1 through position 0 and through position 2, yet their minima on [1,3) differ: 4 versus 7. Those identical prefix summaries have discarded the information a subtraction trick would need.",
+        "invariant": "Every internal node is the minimum of its two children over a fixed interval. Query accumulator best summarizes already-selected disjoint blocks; the moving bounds enclose exactly the unselected part. Positive infinity is the identity for min, including padded leaves and an empty query.",
+        "resolution": "A segment-tree parent stores the minimum of its two child intervals. A range query combines disjoint blocks that cover exactly the requested interval, so associativity preserves its minimum without prefix subtraction. Point assignments recompute every affected ancestor; this works for both increases and decreases. Use this pattern for dynamic range minima, prefix sums for fixed sums, and the taught Fenwick tree for dynamic sums.",
+        "diagram": {
+          "alt": "A smaller four-value range-minimum tree for [8,3,6,2]. Leaves are index 0 value 8, index 1 value 3, index 2 value 6, index 3 value 2. The left parent covers [0,2) with minimum 3, the right parent covers [2,4) with minimum 2, and the root covers [0,4) with minimum 2.",
+          "caption": "A four-leaf illustration of the same rule: each parent stores its interval's minimum. The worked five-value case adds padding to eight leaves; the meaning of every parent remains the same.",
+          "nodes": [
+            {
+              "id": "root",
+              "label": "min=2 [0,4)",
+              "x": 300,
+              "y": 45
+            },
+            {
+              "id": "left",
+              "label": "min=3 [0,2)",
+              "x": 150,
+              "y": 135
+            },
+            {
+              "id": "right",
+              "label": "min=2 [2,4)",
+              "x": 450,
+              "y": 135
+            },
+            {
+              "id": "a0",
+              "label": "i=0: 8",
+              "x": 75,
+              "y": 245
+            },
+            {
+              "id": "a1",
+              "label": "i=1: 3",
+              "x": 225,
+              "y": 245
+            },
+            {
+              "id": "a2",
+              "label": "i=2: 6",
+              "x": 375,
+              "y": 245
+            },
+            {
+              "id": "a3",
+              "label": "i=3: 2",
+              "x": 525,
+              "y": 245
+            }
+          ],
+          "edges": [
+            {
+              "from": "root",
+              "to": "left"
+            },
+            {
+              "from": "root",
+              "to": "right"
+            },
+            {
+              "from": "left",
+              "to": "a0"
+            },
+            {
+              "from": "left",
+              "to": "a1"
+            },
+            {
+              "from": "right",
+              "to": "a2"
+            },
+            {
+              "from": "right",
+              "to": "a3"
+            }
+          ]
+        },
+        "comparison": {
+          "question": "Which structure fits many interval queries, and what changes when values are assigned?",
+          "steps": [
+            {
+              "title": "Shared operations: what needs to stay current?",
+              "body": "All three candidates store summaries over the same numeric sequence. A fixed prefix array is good when assignments are absent. Both Fenwick and segment trees avoid a full rebuild after a point changes. The relevant aggregate is part of the choice, not just the update frequency."
+            },
+            {
+              "title": "Aggregate and inverse",
+              "body": "A sum Fenwick query subtracts two prefix sums; addition permits that inverse. Minimum has no equivalent prefix subtraction: two identical prefix minima can hide different values inside the requested range. A segment tree combines disjoint blocks using associativity; min works with identity ∞ and needs no subtraction. Specialized Fenwick variants exist, but the sum pattern from the preceding lesson does not implement arbitrary minimum assignments."
+            },
+            {
+              "title": "Costs under the taught implementations",
+              "body": "Static prefix sums build in O(n), use O(n) space, answer sums in O(1), and need O(n) work in the worst case to refresh after assignment. The preceding Fenwick code builds by n additions in O(n log(n+1)); assignments and sums take O(log(n+1)), using O(n) space. This segment tree builds in O(n+1), uses O(n+1) padded space, and handles assignments and minima in O(1+log(n+1)). A specialized linear Fenwick build is possible; it is not the code being compared."
+            }
+          ],
+          "answer": "For a fixed array of sums, use prefix sums. For dynamic point assignments and sums, the taught Fenwick tree fits. For arbitrary point assignments and minimum queries, use an associative range structure such as this segment tree; its point-update API does not by itself provide efficient range updates."
+        },
+        "practiceNote": "The three checks here practice range minimum and structure choice. The related mutable-range-sums coding exercise grades sums; its Fenwick operations transfer the dynamic-query idea, but it does not grade this minimum API. A full range-update or lazy-propagation implementation is a further extension.",
+        "steps": [
+          {
+            "title": "Define the contract and pad leaves",
+            "body": "Original values [8,3,6,2,7], zero-based. Operations are set(index,value) or min(left,right) over [left,right), including left and excluding right. Inputs are finite numbers, with valid integer bounds 0≤left≤right≤n and 0≤index<n. Leaf capacity is the next power of two, size=8. Nodes 8–15 hold [8,3,6,2,7,∞,∞,∞]. Node 0 is unused."
+          },
+          {
+            "title": "Build bottom-up",
+            "body": "Nodes 4,5,6,7 hold [3,2,7,∞]; nodes 2,3 hold [2,7]; root 1 holds 2. Each value is the minimum of the two children, so the root covers all eight leaves while padding cannot lower a real answer."
+          },
+          {
+            "title": "Select disjoint query blocks",
+            "body": "Query [1,5): start l=9,r=13,best=∞. Odd l selects node 9, interval [1,2), value 3, then l=10. Odd r first decrements to 12 and selects [4,5), value 7. Move parents to l=5,r=6. Odd l selects node 5, interval [2,4), value 2, then l=6. Move to l=3,r=3 and stop. The selected [1,2),[4,5),[2,4) cover exactly [1,5); minimum is 2."
+          },
+          {
+            "title": "Repair an increased minimum",
+            "body": "Assign index 3 from 2 to 9. Leaf 11 becomes 9, node 5=min(6,9)=6, node 2=min(3,6)=3, root 1=min(3,7)=3. Query [1,5) now returns 3; query [2,4) returns 6. Keeping an ancestor's old minimum 2 would be wrong: increases can remove the previous winning value."
+          },
+          {
+            "title": "Repair a decrease and handle no elements",
+            "body": "Assign index 1 from 3 to -4. Leaf 9=-4, node 4=-4, node 2=-4, root 1=-4. Query [0,5) returns -4. Query [2,2) selects no block, so its internal result is ∞; this wrapper returns null to express an empty interval in portable JSON. A valid nonempty interval always returns a finite minimum. An empty input permits only min(0,0), also null."
+          },
+          {
+            "title": "Resolve the structure choice",
+            "body": "The complete operations return [2,null,3,6,null,-4,null]. Null on set means no query result; null on an empty min means there is no element to minimize. Build costs linear space and time; each assignment repairs one logarithmic path and each query selects at most two blocks per level. This pattern supports point assignment and range minimum only; range updates need an additional design such as lazy propagation."
+          }
+        ],
+        "javascript": "function updatedRangeMinima(values, operations) {\n  // Finite numbers; valid integer indices and half-open bounds.\n  let size = 1;\n  while (size < values.length) size *= 2;\n  const tree = Array(2*size).fill(Infinity), out = [];\n  values.forEach((value,index) => { tree[size+index] = value; });\n  for (let p = size-1; p >= 1; p--)\n    tree[p] = Math.min(tree[2*p], tree[2*p+1]);\n  for (const [op,a,b] of operations) {\n    if (op === 'set') {\n      let p = size+a; tree[p] = b;\n      while (p > 1) {\n        p = Math.floor(p/2);\n        tree[p] = Math.min(tree[2*p], tree[2*p+1]);\n      }\n      out.push(null);\n    } else {\n      let l = size+a, r = size+b, best = Infinity;\n      while (l < r) {\n        if (l % 2 === 1) best = Math.min(best, tree[l++]);\n        if (r % 2 === 1) best = Math.min(best, tree[--r]);\n        l = Math.floor(l/2); r = Math.floor(r/2);\n      }\n      out.push(a === b ? null : best);\n    }\n  }\n  return out;\n}",
+        "python": "def updatedRangeMinima(values, operations):\n    # Finite numbers; valid integer indices and half-open bounds.\n    size = 1\n    while size < len(values):\n        size *= 2\n    tree, out = [float(\"inf\")] * (2*size), []\n    for index, value in enumerate(values):\n        tree[size+index] = value\n    for p in range(size-1, 0, -1):\n        tree[p] = min(tree[2*p], tree[2*p+1])\n    for op, a, b in operations:\n        if op == \"set\":\n            p = size+a\n            tree[p] = b\n            while p > 1:\n                p //= 2\n                tree[p] = min(tree[2*p], tree[2*p+1])\n            out.append(None)\n        else:\n            l, r, best = size+a, size+b, float(\"inf\")\n            while l < r:\n                if l % 2 == 1:\n                    best = min(best, tree[l])\n                    l += 1\n                if r % 2 == 1:\n                    r -= 1\n                    best = min(best, tree[r])\n                l //= 2\n                r //= 2\n            out.append(None if a == b else best)\n    return out",
+        "example": {
+          "functionName": "updatedRangeMinima",
+          "args": [
+            [
+              8,
+              3,
+              6,
+              2,
+              7
+            ],
+            [
+              [
+                "min",
+                1,
+                5
+              ],
+              [
+                "set",
+                3,
+                9
+              ],
+              [
+                "min",
+                1,
+                5
+              ],
+              [
+                "min",
+                2,
+                4
+              ],
+              [
+                "set",
+                1,
+                -4
+              ],
+              [
+                "min",
+                0,
+                5
+              ],
+              [
+                "min",
+                2,
+                2
+              ]
+            ]
+          ],
+          "expected": [
+            2,
+            null,
+            3,
+            6,
+            null,
+            -4,
+            null
+          ]
+        },
+        "complexity": {
+          "time": "O(n + 1) build; O(1 + log(n + 1)) per point assignment or query; O(n + 1 + q(1 + log(n + 1))) overall, including empty-array queries",
+          "space": "O(n + 1) tree plus O(q) returned outputs; next-power-of-two padding is less than twice n for n>0. Numeric parent division avoids JavaScript's 32-bit bitwise index coercion."
+        },
+        "pitfalls": [
+          "This lesson uses half-open [left,right); the previous Fenwick exercise used inclusive endpoints. Translate the contract deliberately.",
+          "Prefix minima cannot be subtracted to obtain arbitrary range minima; min has no inverse that restores discarded values.",
+          "After an assignment, recompute ancestors from both children. Merely taking min(old,new) fails when the previous minimum increases.",
+          "Use ∞, not 0, for empty/padded min blocks; zero would corrupt a positive-valued answer.",
+          "This tree returns minimum values, not their indices. Finding an index requires storing a (value,index) pair and defining tie handling."
+        ],
+        "check": {
+          "question": "Guided check: after assigning index 3 from 2 to 9 in [8,3,6,2,7], what are node 5 over [2,4) and root 1?",
+          "correctOptionId": "repair",
+          "options": [
+            {
+              "id": "repair",
+              "label": "Node 5=6; root=3",
+              "feedback": "Node 5 recomputes min(6,9)=6. Node 2 then becomes min(3,6)=3, and root min(3,7)=3; the old winner 2 was removed."
+            },
+            {
+              "id": "keep",
+              "label": "Node 5=2; root=2",
+              "feedback": "The old value 2 no longer exists at index 3. Keeping old minima after an increase violates each node's current-interval summary."
+            },
+            {
+              "id": "replace",
+              "label": "Node 5=9; root=9",
+              "feedback": "An ancestor covers more than the changed leaf. The sibling value 6 keeps node 5 at 6, and value 3 keeps the root lower still."
+            }
+          ]
+        },
+        "challenges": [
+          {
+            "question": "Apply: values are [5,-2,4,8]. Set index 1 to 6, then query min(1,3). What is returned under this lesson's half-open contract?",
+            "correctOptionId": "four",
+            "options": [
+              {
+                "id": "four",
+                "label": "4",
+                "feedback": "The update makes the values [5,6,4,8]. Half-open [1,3) includes indices 1 and 2, so min(6,4)=4. Index 3 is excluded."
+              },
+              {
+                "id": "old",
+                "label": "-2",
+                "feedback": "That was the removed leaf value. A point assignment must rebuild affected ancestor minima, including when the new value is larger."
+              },
+              {
+                "id": "six",
+                "label": "6",
+                "feedback": "The range includes both index 1 and index 2. Taking only the updated element misses the smaller current value 4."
+              }
+            ]
+          },
+          {
+            "question": "Transfer: a fixed array needs many range-sum queries and never changes. Which of these approaches gives O(n) preprocessing and O(1) per query?",
+            "correctOptionId": "prefix",
+            "options": [
+              {
+                "id": "prefix",
+                "label": "Prefix sums with prefix(right)−prefix(left)",
+                "feedback": "With no assignments, one prefix-sum build remains valid. Subtracting two sums gives the requested interval in constant time; dynamic machinery buys no update benefit here."
+              },
+              {
+                "id": "segment",
+                "label": "This segment-tree query loop",
+                "feedback": "A sum version would work, but its query loop still takes logarithmic work. The fixed input permits the simpler constant-time prefix difference."
+              },
+              {
+                "id": "min",
+                "label": "Prefix minima with prefix(right)−prefix(left)",
+                "feedback": "The requested aggregate is sum, and minima discard values. Subtraction recovers a range from sums; it does not turn prefix minima into sums or arbitrary minima."
+              }
+            ]
+          }
+        ],
+        "sourceIds": [
+          "cmu-range-queries"
+        ]
+      }
+    ],
+    "compiledLessons": [
+      {
+        "id": "technique-dfs-bfs-choice",
+        "title": "DFS versus BFS: which first route is shortest?",
+        "summary": "Compare the same graph through a BFS queue and a DFS frame stack; reconstruct each route and choose by the required guarantee.",
+        "estimatedMinutes": 12,
+        "outcomes": [
+          "Explain why BFS's first parent gives a fewest-edge route when edges have equal cost.",
+          "Resume the next neighbor after a DFS branch finishes, preserving a real depth-first parent tree.",
+          "Handle a directed cycle and an unreachable target without inventing a route."
+        ],
+        "prerequisites": [
+          "technique-graph-frontiers"
+        ],
+        "sources": [
+          {
+            "id": "princeton-graph",
+            "title": "Princeton: Graphs and Shortest Paths",
+            "url": "https://algs4.cs.princeton.edu/41graph/",
+            "section": "Adjacency lists, depth-first and breadth-first search; linked chapters 4.2 and 4.4",
+            "scope": "Traversal costs, directed ordering and weighted path relaxation."
+          },
+          {
+            "id": "princeton-bfs-paths",
+            "title": "Princeton: BreadthFirstPaths implementation",
+            "url": "https://algs4.cs.princeton.edu/41graph/BreadthFirstPaths.java.html",
+            "section": "bfs and pathTo",
+            "scope": "Discovery on enqueue, parent links and reconstruction of fewest-edge paths."
+          },
+          {
+            "id": "princeton-dfs-frames",
+            "title": "Princeton: NonrecursiveDFS implementation",
+            "url": "https://algs4.cs.princeton.edu/41graph/NonrecursiveDFS.java.html",
+            "section": "Iterator and stack traversal loop",
+            "scope": "Explicit frames resume the next neighbor, preserve recursive traversal order and bound the active stack."
+          },
+          {
+            "id": "princeton-shortest-paths",
+            "title": "Princeton: Shortest Paths",
+            "url": "https://algs4.cs.princeton.edu/44sp/",
+            "section": "Edge relaxation and Dijkstra's algorithm",
+            "scope": "Nonnegative edge requirement and settled-distance proof."
+          }
+        ],
+        "learningGuide": {
+          "why": "BFS finishes expanding earlier distance layers before later ones. Discovering a vertex from layer d fixes its distance at d+1: a shorter route would already have discovered it. DFS instead pauses a parent's unfinished neighbor scan, follows one child, then resumes the parent. Recording the first discovery parent in either traversal gives a valid route, but only BFS's layer order proves it is shortest in hops. The code below stores a DFS frame [vertex,nextNeighbor] to express that pause explicitly; merely changing a queue into a stack while premarking all its neighbors does not reproduce this parent tree.",
+          "mentalModel": "BFS marks when enqueuing and sets distance and parent once. Its pending queue has nondecreasing distances. DFS marks when entering a child frame; each frame remembers the next unexplored adjacency index, and stack frames form the active source-to-current path. A marked vertex is never entered again.",
+          "workedExample": "Original directed graph, vertices 0–6: 0→1, 0→2, 1→3, 3→4, 4→5, 2→5, 5→1. Adjacency of 0 is [1,2]; other neighbors follow this edge order. Vertex 6 is isolated. We seek a route from 0 to 5. There is a cycle 1→3→4→5→1. BFS returns [0,2,5]; DFS returns [0,1,3,4,5]. If the target is 6, both return null; a source-only traversal does not cover disconnected vertices. If target equals source, both routes are [source], with zero edges. Reordering neighbors can change discovery order and chosen parents; it cannot change BFS's minimum hop count. To traverse every vertex, start another traversal from each remaining unmarked vertex.",
+          "commonTrap": "The first DFS route is a reachability witness, not a minimum-hop guarantee. Mark BFS on enqueue, and DFS on frame entry; this prevents repeated discovery through cycles and parallel edges. A vertex stack that marks all neighbors immediately can change DFS parents; keep a next-neighbor frame if recursive DFS behavior matters. Equal hop counts imply equal cost only when edge costs are equal; a cheapest weighted route can have more edges. A directed edge is not automatically traversable backward, and a source-only run leaves disconnected vertices unvisited.",
+          "practicePrompt": "Guided check: in the worked graph, BFS has just expanded 0 then 1. Which pending queue and parent of 3 follow?",
+          "explainBack": "Explain the signal (Ask what the result must mean. Fewest moves through equal-cost links suggests BFS. Exploring a branch fully before returning suggests DFS. Both find reachable vertices; a DFS discovery route need not minimize its edge count. Weighted costs require another proof and algorithm, such as Dijkstra with nonnegative weights.), the state you keep, and why the next update preserves it."
+        },
+        "explainer": {
+          "question": "DFS versus BFS: which first route is shortest?",
+          "explanation": "BFS finishes expanding earlier distance layers before later ones. Discovering a vertex from layer d fixes its distance at d+1: a shorter route would already have discovered it. DFS instead pauses a parent's unfinished neighbor scan, follows one child, then resumes the parent. Recording the first discovery parent in either traversal gives a valid route, but only BFS's layer order proves it is shortest in hops. The code below stores a DFS frame [vertex,nextNeighbor] to express that pause explicitly; merely changing a queue into a stack while premarking all its neighbors does not reproduce this parent tree.",
+          "steps": [
+            {
+              "title": "Use one graph and one neighbor order",
+              "body": "Original directed graph, vertices 0–6: 0→1, 0→2, 1→3, 3→4, 4→5, 2→5, 5→1. Adjacency of 0 is [1,2]; other neighbors follow this edge order. Vertex 6 is isolated. We seek a route from 0 to 5. There is a cycle 1→3→4→5→1."
+            },
+            {
+              "title": "Trace BFS's pending queue",
+              "body": "Start pending [0], distance[0]=0. Expanding 0 leaves [1,2], both at distance 1 with parent 0. Expanding 1 leaves [2,3], with parent[3]=1 and distance[3]=2. Expanding 2 leaves [3,5], with parent[5]=2 and distance[5]=2. These are the unprocessed entries, not the already-consumed prefix of the code's array."
+            },
+            {
+              "title": "Finish BFS and reconstruct",
+              "body": "Expanding 3 discovers 4, leaving [5,4]. Expanding 5 sees already-marked 1 and leaves [4]; expanding 4 skips already-marked 5. Removal order is [0,1,2,3,5,4]. Final distances are [0,1,1,2,3,2,-1]; parents are [-1,0,0,1,3,2,-1]. Follow 5's parents backward: 5←2←0; reverse to obtain [0,2,5], two edges."
+            },
+            {
+              "title": "Trace DFS's suspended frames",
+              "body": "Start frame stack [[0,0]]. Enter 1, then 3, then 4, then 5 before returning to 0's neighbor 2. At first entry to 5 the frames are [[0,1],[1,1],[3,1],[4,1],[5,0]], with the top at the right. Each ancestor's 1 means its first adjacency entry has been examined. Parents[1]=0, parents[3]=1, parents[4]=3, parents[5]=4, so the first DFS route is [0,1,3,4,5], four edges."
+            },
+            {
+              "title": "Skip the cycle and resume the branch",
+              "body": "At 5, skip neighbor 1 because it is marked. Pop exhausted frames 5,4,3,1, then resume frame [0,1] and enter 2. At 2, skip already-marked 5. DFS order is [0,1,3,4,5,2], with parents [-1,0,0,1,3,4,-1]. The parent of 5 stays 4; finding another incoming edge does not rewrite a first-discovery tree."
+            },
+            {
+              "title": "Choose the guarantee and the boundary",
+              "body": "BFS returns [0,2,5]; DFS returns [0,1,3,4,5]. If the target is 6, both return null; a source-only traversal does not cover disconnected vertices. If target equals source, both routes are [source], with zero edges. Reordering neighbors can change discovery order and chosen parents; it cannot change BFS's minimum hop count. To traverse every vertex, start another traversal from each remaining unmarked vertex."
+            }
+          ],
+          "answer": "BFS's first route [0,2,5] is shortest in this graph: two edges, compared with the four-edge first DFS route [0,1,3,4,5]. FIFO distance layers prove the minimum hop count when every edge has equal cost. DFS's parent route proves reachability without that guarantee; differing edge costs require a weighted-path algorithm."
+        },
+        "blocks": [
+          {
+            "id": "technique-dfs-bfs-choice-idea",
+            "title": "Recognize the technique",
+            "kind": "text",
+            "modality": "read",
+            "body": [
+              "Ask what the result must mean. Fewest moves through equal-cost links suggests BFS. Exploring a branch fully before returning suggests DFS. Both find reachable vertices; a DFS discovery route need not minimize its edge count. Weighted costs require another proof and algorithm, such as Dijkstra with nonnegative weights.",
+              "BFS finishes expanding earlier distance layers before later ones. Discovering a vertex from layer d fixes its distance at d+1: a shorter route would already have discovered it. DFS instead pauses a parent's unfinished neighbor scan, follows one child, then resumes the parent. Recording the first discovery parent in either traversal gives a valid route, but only BFS's layer order proves it is shortest in hops. The code below stores a DFS frame [vertex,nextNeighbor] to express that pause explicitly; merely changing a queue into a stack while premarking all its neighbors does not reproduce this parent tree.",
+              "Invariant: BFS marks when enqueuing and sets distance and parent once. Its pending queue has nondecreasing distances. DFS marks when entering a child frame; each frame remembers the next unexplored adjacency index, and stack frames form the active source-to-current path. A marked vertex is never entered again."
+            ]
+          },
+          {
+            "id": "technique-dfs-bfs-choice-diagram",
+            "title": "See the structure",
+            "kind": "diagram",
+            "modality": "read",
+            "renderer": {
+              "family": "svg",
+              "component": "structure-diagram",
+              "fallback": "Directed graph: 0 points to 1 and 2; 1 to 3; 3 to 4; 4 to 5; 2 to 5; 5 to 1. Vertex 6 is isolated. BFS's route to 5 is 0→2→5; ordered DFS's first route is 0→1→3→4→5.",
+              "nativeTarget": "both"
+            },
+            "data": {
+              "alt": "Directed graph: 0 points to 1 and 2; 1 to 3; 3 to 4; 4 to 5; 2 to 5; 5 to 1. Vertex 6 is isolated. BFS's route to 5 is 0→2→5; ordered DFS's first route is 0→1→3→4→5.",
+              "caption": "The same directed graph gives a two-edge BFS route and a four-edge first DFS route. Arrows labeled BFS and DFS show the reconstructed routes; the cycle arrow returns from 5 to 1.",
+              "nodes": [
+                {
+                  "id": "v0",
+                  "label": "0 start",
+                  "x": 70,
+                  "y": 160
+                },
+                {
+                  "id": "v1",
+                  "label": "1",
+                  "x": 200,
+                  "y": 60
+                },
+                {
+                  "id": "v2",
+                  "label": "2",
+                  "x": 200,
+                  "y": 240
+                },
+                {
+                  "id": "v3",
+                  "label": "3",
+                  "x": 320,
+                  "y": 60
+                },
+                {
+                  "id": "v4",
+                  "label": "4",
+                  "x": 450,
+                  "y": 60
+                },
+                {
+                  "id": "v5",
+                  "label": "5 target",
+                  "x": 450,
+                  "y": 240
+                },
+                {
+                  "id": "v6",
+                  "label": "6 isolated",
+                  "x": 75,
+                  "y": 300
+                }
+              ],
+              "edges": [
+                {
+                  "from": "v0",
+                  "to": "v1",
+                  "label": "DFS"
+                },
+                {
+                  "from": "v0",
+                  "to": "v2",
+                  "label": "BFS"
+                },
+                {
+                  "from": "v1",
+                  "to": "v3",
+                  "label": "DFS"
+                },
+                {
+                  "from": "v3",
+                  "to": "v4",
+                  "label": "DFS"
+                },
+                {
+                  "from": "v4",
+                  "to": "v5",
+                  "label": "DFS"
+                },
+                {
+                  "from": "v2",
+                  "to": "v5",
+                  "label": "BFS"
+                },
+                {
+                  "from": "v5",
+                  "to": "v1",
+                  "label": "cycle"
+                }
+              ]
+            },
+            "prompt": "The same directed graph gives a two-edge BFS route and a four-edge first DFS route. Arrows labeled BFS and DFS show the reconstructed routes; the cycle arrow returns from 5 to 1."
+          },
+          {
+            "id": "technique-dfs-bfs-choice-worked",
+            "title": "Worked example",
+            "kind": "text",
+            "modality": "read",
+            "body": [
+              "Use one graph and one neighbor order\nOriginal directed graph, vertices 0–6: 0→1, 0→2, 1→3, 3→4, 4→5, 2→5, 5→1. Adjacency of 0 is [1,2]; other neighbors follow this edge order. Vertex 6 is isolated. We seek a route from 0 to 5. There is a cycle 1→3→4→5→1.",
+              "Trace BFS's pending queue\nStart pending [0], distance[0]=0. Expanding 0 leaves [1,2], both at distance 1 with parent 0. Expanding 1 leaves [2,3], with parent[3]=1 and distance[3]=2. Expanding 2 leaves [3,5], with parent[5]=2 and distance[5]=2. These are the unprocessed entries, not the already-consumed prefix of the code's array.",
+              "Finish BFS and reconstruct\nExpanding 3 discovers 4, leaving [5,4]. Expanding 5 sees already-marked 1 and leaves [4]; expanding 4 skips already-marked 5. Removal order is [0,1,2,3,5,4]. Final distances are [0,1,1,2,3,2,-1]; parents are [-1,0,0,1,3,2,-1]. Follow 5's parents backward: 5←2←0; reverse to obtain [0,2,5], two edges.",
+              "Trace DFS's suspended frames\nStart frame stack [[0,0]]. Enter 1, then 3, then 4, then 5 before returning to 0's neighbor 2. At first entry to 5 the frames are [[0,1],[1,1],[3,1],[4,1],[5,0]], with the top at the right. Each ancestor's 1 means its first adjacency entry has been examined. Parents[1]=0, parents[3]=1, parents[4]=3, parents[5]=4, so the first DFS route is [0,1,3,4,5], four edges.",
+              "Skip the cycle and resume the branch\nAt 5, skip neighbor 1 because it is marked. Pop exhausted frames 5,4,3,1, then resume frame [0,1] and enter 2. At 2, skip already-marked 5. DFS order is [0,1,3,4,5,2], with parents [-1,0,0,1,3,4,-1]. The parent of 5 stays 4; finding another incoming edge does not rewrite a first-discovery tree.",
+              "Choose the guarantee and the boundary\nBFS returns [0,2,5]; DFS returns [0,1,3,4,5]. If the target is 6, both return null; a source-only traversal does not cover disconnected vertices. If target equals source, both routes are [source], with zero edges. Reordering neighbors can change discovery order and chosen parents; it cannot change BFS's minimum hop count. To traverse every vertex, start another traversal from each remaining unmarked vertex."
+            ]
+          },
+          {
+            "id": "technique-dfs-bfs-choice-comparison",
+            "title": "Which traversal matches the required route and exploration behavior?",
+            "kind": "text",
+            "modality": "read",
+            "body": [
+              "Guarantee: fewest hops versus a reachable route\nBFS's FIFO distance layers prove a first-discovery route uses fewest edges when every edge costs the same. DFS's first-discovery route proves reachability; branch order can make it longer. Neither layer order nor depth-first order alone proves minimum weighted cost.",
+              "Exploration and parents on the same graph\nBFS records parent[5]=2 and expands [0,1,2,3,5,4]. Frame-based DFS records parent[5]=4 and enters [0,1,3,4,5,2]. Both ignore the 5→1 cycle after 1 is marked, and both leave vertex 6 unreachable. Input neighbor order determines which equal-distance parent BFS picks and which DFS branch is first.",
+              "Memory: compare the actual state\nA tree with a broad layer can need many pending BFS vertices; a long chain can need many DFS frames. In a general graph, either frontier can grow to O(V), and visited/parent arrays already use O(V). This queue implementation retains processed entries too. DFS is not automatically cheaper in memory; iterative frames avoid a language call-stack limit but still store the current depth.",
+              "Choose BFS for fewest equal-cost moves. Choose DFS when full branch exploration supplies the needed structure or reachability. State neighbor order, mark timing, and the meaning of parents before treating a traversal's first route as the required answer."
+            ]
+          },
+          {
+            "id": "technique-dfs-bfs-choice-javascript",
+            "title": "JavaScript pattern",
+            "kind": "code-trace",
+            "modality": "interact",
+            "language": "javascript",
+            "code": "function compareTraversalRoutes(n, edges, source, target) {\n  // Preconditions: n >= 1; vertices are integers in [0,n).\n  const adj = Array.from({length: n}, () => []);\n  for (const [a,b] of edges) adj[a].push(b);\n  const distance = Array(n).fill(-1), bfsParent = Array(n).fill(-1);\n  const queue = [source], bfsOrder = [];\n  distance[source] = 0;\n  for (let head = 0; head < queue.length; head++) {\n    const v = queue[head]; bfsOrder.push(v);\n    for (const w of adj[v]) if (distance[w] === -1) {\n      distance[w] = distance[v] + 1; bfsParent[w] = v;\n      queue.push(w);\n    }\n  }\n  const seen = Array(n).fill(false), dfsParent = Array(n).fill(-1);\n  const stack = [[source,0]], dfsOrder = [source]; seen[source] = true;\n  while (stack.length) {\n    const frame = stack[stack.length-1], v = frame[0];\n    if (frame[1] === adj[v].length) { stack.pop(); continue; }\n    const w = adj[v][frame[1]++];\n    if (seen[w]) continue;\n    seen[w] = true; dfsParent[w] = v; dfsOrder.push(w);\n    stack.push([w,0]);\n  }\n  function route(parent, reachable) {\n    if (!reachable) return null;\n    const path = [];\n    for (let v = target; v !== -1; v = parent[v]) path.push(v);\n    return path.reverse();\n  }\n  return {\n    bfs: {order:bfsOrder, distance, parent:bfsParent, path:route(bfsParent,distance[target] !== -1)},\n    dfs: {order:dfsOrder, parent:dfsParent, path:route(dfsParent,seen[target])}\n  };\n}",
+            "tracePoints": [
+              "Use one graph and one neighbor order: Original directed graph, vertices 0–6: 0→1, 0→2, 1→3, 3→4, 4→5, 2→5, 5→1. Adjacency of 0 is [1,2]; other neighbors follow this edge order. Vertex 6 is isolated. We seek a route from 0 to 5. There is a cycle 1→3→4→5→1.",
+              "Trace BFS's pending queue: Start pending [0], distance[0]=0. Expanding 0 leaves [1,2], both at distance 1 with parent 0. Expanding 1 leaves [2,3], with parent[3]=1 and distance[3]=2. Expanding 2 leaves [3,5], with parent[5]=2 and distance[5]=2. These are the unprocessed entries, not the already-consumed prefix of the code's array.",
+              "Finish BFS and reconstruct: Expanding 3 discovers 4, leaving [5,4]. Expanding 5 sees already-marked 1 and leaves [4]; expanding 4 skips already-marked 5. Removal order is [0,1,2,3,5,4]. Final distances are [0,1,1,2,3,2,-1]; parents are [-1,0,0,1,3,2,-1]. Follow 5's parents backward: 5←2←0; reverse to obtain [0,2,5], two edges.",
+              "Trace DFS's suspended frames: Start frame stack [[0,0]]. Enter 1, then 3, then 4, then 5 before returning to 0's neighbor 2. At first entry to 5 the frames are [[0,1],[1,1],[3,1],[4,1],[5,0]], with the top at the right. Each ancestor's 1 means its first adjacency entry has been examined. Parents[1]=0, parents[3]=1, parents[4]=3, parents[5]=4, so the first DFS route is [0,1,3,4,5], four edges.",
+              "Skip the cycle and resume the branch: At 5, skip neighbor 1 because it is marked. Pop exhausted frames 5,4,3,1, then resume frame [0,1] and enter 2. At 2, skip already-marked 5. DFS order is [0,1,3,4,5,2], with parents [-1,0,0,1,3,4,-1]. The parent of 5 stays 4; finding another incoming edge does not rewrite a first-discovery tree.",
+              "Choose the guarantee and the boundary: BFS returns [0,2,5]; DFS returns [0,1,3,4,5]. If the target is 6, both return null; a source-only traversal does not cover disconnected vertices. If target equals source, both routes are [source], with zero edges. Reordering neighbors can change discovery order and chosen parents; it cannot change BFS's minimum hop count. To traverse every vertex, start another traversal from each remaining unmarked vertex."
+            ]
+          },
+          {
+            "id": "technique-dfs-bfs-choice-python",
+            "title": "Python pattern",
+            "kind": "code-trace",
+            "modality": "interact",
+            "language": "python",
+            "code": "def compareTraversalRoutes(n, edges, source, target):\n    # Preconditions: n >= 1; vertices are integers in [0,n).\n    adj = [[] for _ in range(n)]\n    for a, b in edges:\n        adj[a].append(b)\n    distance, bfs_parent = [-1] * n, [-1] * n\n    queue, bfs_order, head = [source], [], 0\n    distance[source] = 0\n    while head < len(queue):\n        v = queue[head]\n        head += 1\n        bfs_order.append(v)\n        for w in adj[v]:\n            if distance[w] == -1:\n                distance[w] = distance[v] + 1\n                bfs_parent[w] = v\n                queue.append(w)\n    seen, dfs_parent = [False] * n, [-1] * n\n    stack, dfs_order = [[source, 0]], [source]\n    seen[source] = True\n    while stack:\n        frame = stack[-1]\n        v = frame[0]\n        if frame[1] == len(adj[v]):\n            stack.pop()\n            continue\n        w = adj[v][frame[1]]\n        frame[1] += 1\n        if seen[w]:\n            continue\n        seen[w] = True\n        dfs_parent[w] = v\n        dfs_order.append(w)\n        stack.append([w, 0])\n    def route(parent, reachable):\n        if not reachable:\n            return None\n        path, v = [], target\n        while v != -1:\n            path.append(v)\n            v = parent[v]\n        return path[::-1]\n    return {\n        \"bfs\": {\"order\": bfs_order, \"distance\": distance, \"parent\": bfs_parent,\n                \"path\": route(bfs_parent, distance[target] != -1)},\n        \"dfs\": {\"order\": dfs_order, \"parent\": dfs_parent,\n                \"path\": route(dfs_parent, seen[target])}\n    }",
+            "tracePoints": [
+              "Use one graph and one neighbor order: Original directed graph, vertices 0–6: 0→1, 0→2, 1→3, 3→4, 4→5, 2→5, 5→1. Adjacency of 0 is [1,2]; other neighbors follow this edge order. Vertex 6 is isolated. We seek a route from 0 to 5. There is a cycle 1→3→4→5→1.",
+              "Trace BFS's pending queue: Start pending [0], distance[0]=0. Expanding 0 leaves [1,2], both at distance 1 with parent 0. Expanding 1 leaves [2,3], with parent[3]=1 and distance[3]=2. Expanding 2 leaves [3,5], with parent[5]=2 and distance[5]=2. These are the unprocessed entries, not the already-consumed prefix of the code's array.",
+              "Finish BFS and reconstruct: Expanding 3 discovers 4, leaving [5,4]. Expanding 5 sees already-marked 1 and leaves [4]; expanding 4 skips already-marked 5. Removal order is [0,1,2,3,5,4]. Final distances are [0,1,1,2,3,2,-1]; parents are [-1,0,0,1,3,2,-1]. Follow 5's parents backward: 5←2←0; reverse to obtain [0,2,5], two edges.",
+              "Trace DFS's suspended frames: Start frame stack [[0,0]]. Enter 1, then 3, then 4, then 5 before returning to 0's neighbor 2. At first entry to 5 the frames are [[0,1],[1,1],[3,1],[4,1],[5,0]], with the top at the right. Each ancestor's 1 means its first adjacency entry has been examined. Parents[1]=0, parents[3]=1, parents[4]=3, parents[5]=4, so the first DFS route is [0,1,3,4,5], four edges.",
+              "Skip the cycle and resume the branch: At 5, skip neighbor 1 because it is marked. Pop exhausted frames 5,4,3,1, then resume frame [0,1] and enter 2. At 2, skip already-marked 5. DFS order is [0,1,3,4,5,2], with parents [-1,0,0,1,3,4,-1]. The parent of 5 stays 4; finding another incoming edge does not rewrite a first-discovery tree.",
+              "Choose the guarantee and the boundary: BFS returns [0,2,5]; DFS returns [0,1,3,4,5]. If the target is 6, both return null; a source-only traversal does not cover disconnected vertices. If target equals source, both routes are [source], with zero edges. Reordering neighbors can change discovery order and chosen parents; it cannot change BFS's minimum hop count. To traverse every vertex, start another traversal from each remaining unmarked vertex."
+            ]
+          },
+          {
+            "id": "technique-dfs-bfs-choice-costs",
+            "title": "Costs and common traps",
+            "kind": "text",
+            "modality": "read",
+            "body": [
+              "Time: O(V + E) to build adjacency and run both traversals; reconstructing two routes adds O(V) worst case\nSpace: O(V + E) including adjacency and results; O(V) traversal arrays, retained queue entries, and DFS frames. On a tree, the pending BFS frontier can reflect width and DFS frames depth, but visited storage still matters.",
+              "The first DFS route is a reachability witness, not a minimum-hop guarantee.",
+              "Mark BFS on enqueue, and DFS on frame entry; this prevents repeated discovery through cycles and parallel edges.",
+              "A vertex stack that marks all neighbors immediately can change DFS parents; keep a next-neighbor frame if recursive DFS behavior matters.",
+              "Equal hop counts imply equal cost only when edge costs are equal; a cheapest weighted route can have more edges.",
+              "A directed edge is not automatically traversable backward, and a source-only run leaves disconnected vertices unvisited."
+            ]
+          },
+          {
+            "id": "technique-dfs-bfs-choice-check",
+            "title": "1. Guided prediction",
+            "kind": "quiz",
+            "modality": "practice",
+            "question": "Guided check: in the worked graph, BFS has just expanded 0 then 1. Which pending queue and parent of 3 follow?",
+            "options": [
+              {
+                "id": "fifo",
+                "label": "Pending [2,3]; parent[3]=1"
+              },
+              {
+                "id": "branch",
+                "label": "Pending [3,2]; parent[3]=1"
+              },
+              {
+                "id": "source",
+                "label": "Pending [2,3]; parent[3]=0"
+              }
+            ],
+            "correctOptionId": "fifo",
+            "feedback": "Vertex 2 was already waiting when 1 discovered 3. FIFO keeps 2 ahead of 3, and discovery records 1 as 3's parent.",
+            "incorrectFeedback": "Use the invariant to trace this case. Read the explanation for your choice before trying again.",
+            "optionFeedback": {
+              "fifo": "Vertex 2 was already waiting when 1 discovered 3. FIFO keeps 2 ahead of 3, and discovery records 1 as 3's parent.",
+              "branch": "Putting the newly discovered 3 ahead of waiting 2 follows the branch immediately. A BFS queue appends 3 behind 2.",
+              "source": "The pending queue is right, but there is no 0→3 edge. A parent records the actual vertex that discovered 3: vertex 1."
+            },
+            "xp": 12
+          },
+          {
+            "id": "technique-dfs-bfs-choice-check-2",
+            "title": "2. Apply a changed case",
+            "kind": "quiz",
+            "modality": "practice",
+            "question": "Apply: ordered directed edges are 0→1, 0→2, 1→3, 3→2. Starting at 0, which routes to 2 does this BFS and frame-based DFS record?",
+            "options": [
+              {
+                "id": "both-direct",
+                "label": "Both [0,2]"
+              },
+              {
+                "id": "both-long",
+                "label": "Both [0,1,3,2]"
+              },
+              {
+                "id": "different",
+                "label": "BFS [0,2]; DFS [0,1,3,2]"
+              }
+            ],
+            "correctOptionId": "different",
+            "feedback": "BFS discovers both direct neighbors of 0 before expanding 1. Frame-based DFS suspends 0's scan after entering 1, so it first discovers 2 through 3.",
+            "incorrectFeedback": "Use the invariant to trace this case. Read the explanation for your choice before trying again.",
+            "optionFeedback": {
+              "different": "BFS discovers both direct neighbors of 0 before expanding 1. Frame-based DFS suspends 0's scan after entering 1, so it first discovers 2 through 3.",
+              "both-direct": "That would premark 2 while entering 1. These DFS frames first finish the 1→3 branch, reaching 2 there before resuming 0's second neighbor.",
+              "both-long": "DFS takes that branch, but BFS already discovers 2 by the direct edge. It never rewrites 2's parent through a longer route."
+            },
+            "xp": 12
+          },
+          {
+            "id": "technique-dfs-bfs-choice-check-3",
+            "title": "3. Transfer the idea",
+            "kind": "quiz",
+            "modality": "practice",
+            "question": "Transfer: route 0→2 costs 9. Route 0→1→2 costs 1+1. All costs are nonnegative. Which guarantee selects the cheapest route?",
+            "options": [
+              {
+                "id": "dfs",
+                "label": "DFS, because its first route always minimizes cost"
+              },
+              {
+                "id": "weighted",
+                "label": "A weighted shortest-path method, such as Dijkstra"
+              },
+              {
+                "id": "bfs",
+                "label": "BFS, because one edge is always cheapest"
+              }
+            ],
+            "correctOptionId": "weighted",
+            "feedback": "The two-edge route costs 2, less than the direct edge's 9. Dijkstra's nonnegative-weight relaxation proof targets cost; BFS's layer proof targets edge count.",
+            "incorrectFeedback": "Use the invariant to trace this case. Read the explanation for your choice before trying again.",
+            "optionFeedback": {
+              "weighted": "The two-edge route costs 2, less than the direct edge's 9. Dijkstra's nonnegative-weight relaxation proof targets cost; BFS's layer proof targets edge count.",
+              "bfs": "One edge is fewest hops, but costs differ. BFS would choose the edge costing 9 rather than the two edges totaling 2.",
+              "dfs": "This neighbor order might happen to visit the cheaper branch first. Changing the order defeats that coincidence; DFS supplies no minimum-cost guarantee."
+            },
+            "xp": 12
+          },
+          {
+            "id": "technique-dfs-bfs-choice-reflect",
+            "title": "Transfer the technique",
+            "kind": "reflection",
+            "modality": "reflect",
+            "prompt": "What constraint would make this technique unsuitable? Explain the change in state or proof you would need."
+          }
+        ]
+      },
+      {
+        "id": "technique-red-black-insertion",
+        "title": "How do red links keep an ordered tree short?",
+        "summary": "Trace left-leaning red-black insertion, repair rotations and color splits, then check every ordering and balance invariant.",
+        "estimatedMinutes": 12,
+        "outcomes": [
+          "Interpret a red link as the two-key node of a 2–3 search tree.",
+          "Apply the ordered left rotation, right rotation and color-flip repairs during insertion.",
+          "Check BST ordering, left-leaning red links and equal black height after a complete insertion.",
+          "Choose an ordered tree when predecessor, successor or range operations matter."
+        ],
+        "prerequisites": [
+          "technique-bst-rotations"
+        ],
+        "sources": [
+          {
+            "id": "princeton-balanced",
+            "title": "Princeton: Balanced Search Trees",
+            "url": "https://algs4.cs.princeton.edu/33balanced/",
+            "section": "Red-black BSTs: color representation, rotations, flipping colors and height bounds",
+            "scope": "Left-leaning 2–3 tree representation and logarithmic balanced search."
+          },
+          {
+            "id": "princeton-red-black-code",
+            "title": "Princeton: RedBlackBST implementation",
+            "url": "https://algs4.cs.princeton.edu/33balanced/RedBlackBST.java.html",
+            "section": "put, rotateLeft, rotateRight, flipColors and invariant checks",
+            "scope": "Insertion repair order and explicit checks for the left-leaning variant; deletion is outside this lesson."
+          },
+          {
+            "id": "princeton-hash",
+            "title": "Princeton: Hash Tables",
+            "url": "https://algs4.cs.princeton.edu/34hash/",
+            "section": "Hash functions, collisions and uniform hashing assumptions",
+            "scope": "Expected lookup cost and key equality; not guaranteed worst-case constant lookup."
+          },
+          {
+            "id": "princeton-pq",
+            "title": "Princeton: Priority Queues",
+            "url": "https://algs4.cs.princeton.edu/24pq/",
+            "section": "Binary heaps, swim/sink, TopM and multiway merging",
+            "scope": "Heap representation and logarithmic insert/remove operations."
+          }
+        ],
+        "learningGuide": {
+          "why": "An ordinary BST can become a chain when sorted keys arrive. In this LLRB variant, one left red link joins two keys into a conceptual 2–3-tree node. Contracting red links leaves a tree whose root-to-null paths have the same black height. Red links cannot be consecutive, so an actual path has at most about twice as many links as the contracted path. This gives logarithmic height and logarithmic worst-case search and insertion. A node’s red field describes its incoming link, not a separate ordering rule. Null links are black and the public root is black. The left-leaning restriction belongs to this variant; general red-black trees may allow right red links.",
+          "mentalModel": "After each complete insertion: all left-subtree keys are smaller and all right-subtree keys larger; the root and null links are black; no right link is red; no red node has a red child; every root-to-null path has equal black height. Temporary violations during the recursive return are repaired before the operation finishes. Rotations preserve inorder order and transfer the old subtree root’s color to the promoted node.",
+          "workedExample": "Write 30B for a node with a black incoming link and 20R for a red one; omitted children are black null links. Start empty, insert 30 as red, then blacken the public root: 30B. A new red link adds a key without initially adding a black level. Inserting 20 again keeps the same five distinct keys: this implementation is a set, so duplicates add no node. Membership for 25 follows 27→20→25 and succeeds. Rotations do not change which keys exist. Ordered traversal visits every key, so it costs O(n), even though one membership query costs O(log(n+1)). The code includes a whole-tree validator for learning; running that validator after every production update would itself cost O(n) per update.",
+          "commonTrap": "A red node’s field represents its incoming link. A promoted pivot inherits the old root’s color; simply swapping pointers is insufficient. Test the repair conditions in their stated order on the returned subtree, then blacken the public root. A general red-black tree may have right red links; this lesson deliberately checks the stronger left-leaning 2–3 variant. Equal black height includes every terminal null path, even a missing child directly below an internal node. Repeated keys are ignored in this set. A key/value map should replace the existing value; a multiset needs an explicit count policy. Insertion repairs do not implement deletion. Removing a black node requires a different balance-preservation algorithm.",
+          "practicePrompt": "During an insertion return, a subtree is rooted at 8B, with only a right child 12R. Which repair restores the left-leaning form?",
+          "explainBack": "Explain the signal (Choose a balanced search tree for changing keys that must remain ordered, especially neighbor or range queries. A hash table suits exact-key membership; a heap suits repeatedly taking the smallest or largest key. Their operations answer different questions. This lesson implements a left-leaning red-black (LLRB) set with insertion, membership and sorted traversal; deletion and augmented rank/select need additional algorithms.), the state you keep, and why the next update preserves it."
+        },
+        "explainer": {
+          "question": "How do red links keep an ordered tree short?",
+          "explanation": "An ordinary BST can become a chain when sorted keys arrive. In this LLRB variant, one left red link joins two keys into a conceptual 2–3-tree node. Contracting red links leaves a tree whose root-to-null paths have the same black height. Red links cannot be consecutive, so an actual path has at most about twice as many links as the contracted path. This gives logarithmic height and logarithmic worst-case search and insertion. A node’s red field describes its incoming link, not a separate ordering rule. Null links are black and the public root is black. The left-leaning restriction belongs to this variant; general red-black trees may allow right red links.",
+          "steps": [
+            {
+              "title": "Read the notation and insert 30",
+              "body": "Write 30B for a node with a black incoming link and 20R for a red one; omitted children are black null links. Start empty, insert 30 as red, then blacken the public root: 30B. A new red link adds a key without initially adding a black level."
+            },
+            {
+              "title": "Attach 20 as a left red link",
+              "body": "Insert 20 left of 30. The finished tree is 30B(left 20R). No repair is needed: this encodes one 2–3-tree node containing [20,30]. Search still compares one key at a time using the ordinary BST rule."
+            },
+            {
+              "title": "Insert 10, rotate right and split",
+              "body": "Inserting 10 produces 30B →left 20R →left 10R, two consecutive red links. Rotate right at 30: the local root becomes 20B with children 10R and 30R. Flip these three colors to 20R with 10B and 30B, then blacken the public root. Finished tree: 20B(left 10B, right 30B). The temporary three-key node split raises the black level uniformly."
+            },
+            {
+              "title": "Insert 25 without inventing a split",
+              "body": "25 belongs left of 30, giving 20B(left 10B, right 30B(left 25R)). Each root-to-null path still crosses two real black nodes. Do not recolor merely because a red link exists: this left red link is a valid two-key encoding."
+            },
+            {
+              "title": "Insert 27 and repair the local return",
+              "body": "27 first attaches right of 25. On returning through 25, rotate left: 27R(left 25R). On returning through 30, the consecutive left reds trigger a right rotation: 27B(left 25R, right 30R). Flip colors: 27R(left 25B, right 30B). Apply these checks in left-rotate, right-rotate, color-flip order at each return."
+            },
+            {
+              "title": "Repair the parent and inspect the result",
+              "body": "At 20, the right child 27 is red and the left child 10 is black, so rotate left at 20. Final tree: 27B(left 20R(left 10B, right 25B), right 30B). Inorder is [10,20,25,27,30]. Counting the terminal null as one black entry, every root-to-null path has black height 3; the longest path contains three real nodes."
+            },
+            {
+              "title": "Check duplicates and choose the operation",
+              "body": "Inserting 20 again keeps the same five distinct keys: this implementation is a set, so duplicates add no node. Membership for 25 follows 27→20→25 and succeeds. Rotations do not change which keys exist. Ordered traversal visits every key, so it costs O(n), even though one membership query costs O(log(n+1)). The code includes a whole-tree validator for learning; running that validator after every production update would itself cost O(n) per update."
+            }
+          ],
+          "answer": "Red left links join two keys into conceptual 2–3-tree nodes. Equal black height keeps that contracted tree balanced, and the ban on consecutive reds limits how much each path can expand. Rotations preserve key order while transferring link colors; color splits restore the representation after insertion. These rules keep search and insertion logarithmic. This lesson's left-leaning insertion repairs do not implement deletion."
+        },
+        "blocks": [
+          {
+            "id": "technique-red-black-insertion-idea",
+            "title": "Recognize the technique",
+            "kind": "text",
+            "modality": "read",
+            "body": [
+              "Choose a balanced search tree for changing keys that must remain ordered, especially neighbor or range queries. A hash table suits exact-key membership; a heap suits repeatedly taking the smallest or largest key. Their operations answer different questions. This lesson implements a left-leaning red-black (LLRB) set with insertion, membership and sorted traversal; deletion and augmented rank/select need additional algorithms.",
+              "An ordinary BST can become a chain when sorted keys arrive. In this LLRB variant, one left red link joins two keys into a conceptual 2–3-tree node. Contracting red links leaves a tree whose root-to-null paths have the same black height. Red links cannot be consecutive, so an actual path has at most about twice as many links as the contracted path. This gives logarithmic height and logarithmic worst-case search and insertion. A node’s red field describes its incoming link, not a separate ordering rule. Null links are black and the public root is black. The left-leaning restriction belongs to this variant; general red-black trees may allow right red links.",
+              "Invariant: After each complete insertion: all left-subtree keys are smaller and all right-subtree keys larger; the root and null links are black; no right link is red; no red node has a red child; every root-to-null path has equal black height. Temporary violations during the recursive return are repaired before the operation finishes. Rotations preserve inorder order and transfer the old subtree root’s color to the promoted node."
+            ]
+          },
+          {
+            "id": "technique-red-black-insertion-diagram",
+            "title": "See the structure",
+            "kind": "diagram",
+            "modality": "read",
+            "renderer": {
+              "family": "svg",
+              "component": "structure-diagram",
+              "fallback": "Finished tree after inserting 30,20,10,25,27: root 27B; left child 20R with children 10B and 25B; right child 30B. Each of 10,25,30 has two black NIL children. B means black incoming link, R means red incoming link. Every root-to-NIL path has three black entries including the root and NIL; paths through 20R count no black entry at 20.",
+              "nativeTarget": "both"
+            },
+            "data": {
+              "alt": "Finished tree after inserting 30,20,10,25,27: root 27B; left child 20R with children 10B and 25B; right child 30B. Each of 10,25,30 has two black NIL children. B means black incoming link, R means red incoming link. Every root-to-NIL path has three black entries including the root and NIL; paths through 20R count no black entry at 20.",
+              "caption": "Exact finished insertion state. B = black, R = red; NIL is a black terminal link. The red link joins 20 and 27 into a conceptual two-key node. All six root-to-NIL paths have black height 3.",
+              "nodes": [
+                {
+                  "id": "root27",
+                  "label": "27B",
+                  "x": 300,
+                  "y": 35
+                },
+                {
+                  "id": "node20",
+                  "label": "20R",
+                  "x": 180,
+                  "y": 115
+                },
+                {
+                  "id": "node30",
+                  "label": "30B",
+                  "x": 460,
+                  "y": 115
+                },
+                {
+                  "id": "node10",
+                  "label": "10B",
+                  "x": 90,
+                  "y": 205
+                },
+                {
+                  "id": "node25",
+                  "label": "25B",
+                  "x": 260,
+                  "y": 205
+                },
+                {
+                  "id": "nil30l",
+                  "label": "NIL B",
+                  "x": 415,
+                  "y": 205
+                },
+                {
+                  "id": "nil30r",
+                  "label": "NIL B",
+                  "x": 510,
+                  "y": 205
+                },
+                {
+                  "id": "nil10l",
+                  "label": "NIL B",
+                  "x": 45,
+                  "y": 300
+                },
+                {
+                  "id": "nil10r",
+                  "label": "NIL B",
+                  "x": 135,
+                  "y": 300
+                },
+                {
+                  "id": "nil25l",
+                  "label": "NIL B",
+                  "x": 215,
+                  "y": 300
+                },
+                {
+                  "id": "nil25r",
+                  "label": "NIL B",
+                  "x": 305,
+                  "y": 300
+                }
+              ],
+              "edges": [
+                {
+                  "from": "root27",
+                  "to": "node20",
+                  "label": "red"
+                },
+                {
+                  "from": "root27",
+                  "to": "node30"
+                },
+                {
+                  "from": "node20",
+                  "to": "node10"
+                },
+                {
+                  "from": "node20",
+                  "to": "node25"
+                },
+                {
+                  "from": "node30",
+                  "to": "nil30l"
+                },
+                {
+                  "from": "node30",
+                  "to": "nil30r"
+                },
+                {
+                  "from": "node10",
+                  "to": "nil10l"
+                },
+                {
+                  "from": "node10",
+                  "to": "nil10r"
+                },
+                {
+                  "from": "node25",
+                  "to": "nil25l"
+                },
+                {
+                  "from": "node25",
+                  "to": "nil25r"
+                }
+              ]
+            },
+            "prompt": "Exact finished insertion state. B = black, R = red; NIL is a black terminal link. The red link joins 20 and 27 into a conceptual two-key node. All six root-to-NIL paths have black height 3."
+          },
+          {
+            "id": "technique-red-black-insertion-worked",
+            "title": "Worked example",
+            "kind": "text",
+            "modality": "read",
+            "body": [
+              "Read the notation and insert 30\nWrite 30B for a node with a black incoming link and 20R for a red one; omitted children are black null links. Start empty, insert 30 as red, then blacken the public root: 30B. A new red link adds a key without initially adding a black level.",
+              "Attach 20 as a left red link\nInsert 20 left of 30. The finished tree is 30B(left 20R). No repair is needed: this encodes one 2–3-tree node containing [20,30]. Search still compares one key at a time using the ordinary BST rule.",
+              "Insert 10, rotate right and split\nInserting 10 produces 30B →left 20R →left 10R, two consecutive red links. Rotate right at 30: the local root becomes 20B with children 10R and 30R. Flip these three colors to 20R with 10B and 30B, then blacken the public root. Finished tree: 20B(left 10B, right 30B). The temporary three-key node split raises the black level uniformly.",
+              "Insert 25 without inventing a split\n25 belongs left of 30, giving 20B(left 10B, right 30B(left 25R)). Each root-to-null path still crosses two real black nodes. Do not recolor merely because a red link exists: this left red link is a valid two-key encoding.",
+              "Insert 27 and repair the local return\n27 first attaches right of 25. On returning through 25, rotate left: 27R(left 25R). On returning through 30, the consecutive left reds trigger a right rotation: 27B(left 25R, right 30R). Flip colors: 27R(left 25B, right 30B). Apply these checks in left-rotate, right-rotate, color-flip order at each return.",
+              "Repair the parent and inspect the result\nAt 20, the right child 27 is red and the left child 10 is black, so rotate left at 20. Final tree: 27B(left 20R(left 10B, right 25B), right 30B). Inorder is [10,20,25,27,30]. Counting the terminal null as one black entry, every root-to-null path has black height 3; the longest path contains three real nodes.",
+              "Check duplicates and choose the operation\nInserting 20 again keeps the same five distinct keys: this implementation is a set, so duplicates add no node. Membership for 25 follows 27→20→25 and succeeds. Rotations do not change which keys exist. Ordered traversal visits every key, so it costs O(n), even though one membership query costs O(log(n+1)). The code includes a whole-tree validator for learning; running that validator after every production update would itself cost O(n) per update."
+            ]
+          },
+          {
+            "id": "technique-red-black-insertion-comparison",
+            "title": "A changing schedule needs exact-key lookup, the next later key, and sorted ranges. Which operations does each structure actually make easy?",
+            "kind": "text",
+            "modality": "read",
+            "body": [
+              "Balanced ordered tree\nMembership, predecessor and successor can follow ordering in O(log(n+1)) worst-case time. Range traversal can take O(log(n+1)+k) for k reported keys with suitable traversal methods. Minimum or maximum can be found in O(log(n+1)); augmented or cached extremes can change that bound. These are capabilities of the ordered-tree structure, not all methods implemented by this lesson’s insertion-only set.",
+              "Hash table\nExact-key membership and insertion are expected O(1) under a suitable hashing and resizing model. There is no search-tree ordering to guide successor or a sorted range: an ordinary hash table needs a scan or a separate ordered index. Worst-case collision behavior is a different guarantee from the tree’s logarithmic worst-case operations.",
+              "Binary heap\nPeeking at its chosen extreme is O(1), and insertion or removing that extreme is O(log(n+1)). Its partial ordering does not guide arbitrary exact-key membership, predecessor or successor. Without an extra index, finding an arbitrary key can require O(n) scanning; sorted output generally requires repeated removal or additional sorting.",
+              "For frequently changing keys plus next-later-key and sorted-range queries, choose a balanced ordered tree or an ordered-map library with those methods. For exact membership alone, a hash table often fits; for repeatedly taking the next minimum, a heap often fits. Decide from required operations and guarantees, then add the relevant methods rather than assuming one structure wins every workload."
+            ]
+          },
+          {
+            "id": "technique-red-black-insertion-javascript",
+            "title": "JavaScript pattern",
+            "kind": "code-trace",
+            "modality": "interact",
+            "language": "javascript",
+            "code": "function llrbRed(node) { return node !== null && node.red; }\n\nfunction llrbRotateLeft(node) {\n  const pivot = node.right;\n  node.right = pivot.left;\n  pivot.left = node;\n  pivot.red = node.red;\n  node.red = true;\n  return pivot;\n}\n\nfunction llrbRotateRight(node) {\n  const pivot = node.left;\n  node.left = pivot.right;\n  pivot.right = node;\n  pivot.red = node.red;\n  node.red = true;\n  return pivot;\n}\n\nfunction llrbInsert(root, key) {\n  function add(node) {\n    if (node === null) return {key, red: true, left: null, right: null};\n    if (key < node.key) node.left = add(node.left);\n    else if (key > node.key) node.right = add(node.right);\n    // Equality keeps the existing node: distinct-key set semantics.\n    if (llrbRed(node.right) && !llrbRed(node.left))\n      node = llrbRotateLeft(node);\n    if (llrbRed(node.left) && llrbRed(node.left.left))\n      node = llrbRotateRight(node);\n    if (llrbRed(node.left) && llrbRed(node.right)) {\n      node.red = !node.red;\n      node.left.red = !node.left.red;\n      node.right.red = !node.right.red;\n    }\n    return node;\n  }\n  const next = add(root);\n  next.red = false;\n  return next;\n}\n\nfunction llrbHas(root, key) {\n  while (root !== null) {\n    if (key === root.key) return true;\n    root = key < root.key ? root.left : root.right;\n  }\n  return false;\n}\n\nfunction llrbInorder(root) {\n  const result = [];\n  function visit(node) {\n    if (node === null) return;\n    visit(node.left); result.push(node.key); visit(node.right);\n  }\n  visit(root);\n  return result;\n}\n\nfunction llrbInspect(root) {\n  let valid = !llrbRed(root);\n  function visit(node, lower, upper) {\n    if (node === null) return {blackHeight: 1, height: 0};\n    if (!Number.isFinite(node.key) || !(lower < node.key && node.key < upper)) valid = false;\n    if (llrbRed(node.right)) valid = false;\n    if (node.red && (llrbRed(node.left) || llrbRed(node.right))) valid = false;\n    const left = visit(node.left, lower, node.key);\n    const right = visit(node.right, node.key, upper);\n    if (left.blackHeight !== right.blackHeight) valid = false;\n    return {\n      blackHeight: left.blackHeight + (node.red ? 0 : 1),\n      height: 1 + Math.max(left.height, right.height)\n    };\n  }\n  const shape = visit(root, -Infinity, Infinity);\n  return {valid, ...shape};\n}\n\nfunction redBlackSummary(keys, query) {\n  // Contract: keys and query are finite numbers. No deletion operation here.\n  let root = null;\n  for (const key of keys) root = llrbInsert(root, key);\n  return {\n    ordered: llrbInorder(root), contains: llrbHas(root, query),\n    root: root === null ? null : root.key, ...llrbInspect(root)\n  };\n}",
+            "tracePoints": [
+              "Read the notation and insert 30: Write 30B for a node with a black incoming link and 20R for a red one; omitted children are black null links. Start empty, insert 30 as red, then blacken the public root: 30B. A new red link adds a key without initially adding a black level.",
+              "Attach 20 as a left red link: Insert 20 left of 30. The finished tree is 30B(left 20R). No repair is needed: this encodes one 2–3-tree node containing [20,30]. Search still compares one key at a time using the ordinary BST rule.",
+              "Insert 10, rotate right and split: Inserting 10 produces 30B →left 20R →left 10R, two consecutive red links. Rotate right at 30: the local root becomes 20B with children 10R and 30R. Flip these three colors to 20R with 10B and 30B, then blacken the public root. Finished tree: 20B(left 10B, right 30B). The temporary three-key node split raises the black level uniformly.",
+              "Insert 25 without inventing a split: 25 belongs left of 30, giving 20B(left 10B, right 30B(left 25R)). Each root-to-null path still crosses two real black nodes. Do not recolor merely because a red link exists: this left red link is a valid two-key encoding.",
+              "Insert 27 and repair the local return: 27 first attaches right of 25. On returning through 25, rotate left: 27R(left 25R). On returning through 30, the consecutive left reds trigger a right rotation: 27B(left 25R, right 30R). Flip colors: 27R(left 25B, right 30B). Apply these checks in left-rotate, right-rotate, color-flip order at each return.",
+              "Repair the parent and inspect the result: At 20, the right child 27 is red and the left child 10 is black, so rotate left at 20. Final tree: 27B(left 20R(left 10B, right 25B), right 30B). Inorder is [10,20,25,27,30]. Counting the terminal null as one black entry, every root-to-null path has black height 3; the longest path contains three real nodes.",
+              "Check duplicates and choose the operation: Inserting 20 again keeps the same five distinct keys: this implementation is a set, so duplicates add no node. Membership for 25 follows 27→20→25 and succeeds. Rotations do not change which keys exist. Ordered traversal visits every key, so it costs O(n), even though one membership query costs O(log(n+1)). The code includes a whole-tree validator for learning; running that validator after every production update would itself cost O(n) per update."
+            ]
+          },
+          {
+            "id": "technique-red-black-insertion-python",
+            "title": "Python pattern",
+            "kind": "code-trace",
+            "modality": "interact",
+            "language": "python",
+            "code": "def llrbRed(node):\n    return node is not None and node[\"red\"]\n\ndef llrbRotateLeft(node):\n    pivot = node[\"right\"]\n    node[\"right\"] = pivot[\"left\"]\n    pivot[\"left\"] = node\n    pivot[\"red\"] = node[\"red\"]\n    node[\"red\"] = True\n    return pivot\n\ndef llrbRotateRight(node):\n    pivot = node[\"left\"]\n    node[\"left\"] = pivot[\"right\"]\n    pivot[\"right\"] = node\n    pivot[\"red\"] = node[\"red\"]\n    node[\"red\"] = True\n    return pivot\n\ndef llrbInsert(root, key):\n    def add(node):\n        if node is None:\n            return {\"key\": key, \"red\": True, \"left\": None, \"right\": None}\n        if key < node[\"key\"]:\n            node[\"left\"] = add(node[\"left\"])\n        elif key > node[\"key\"]:\n            node[\"right\"] = add(node[\"right\"])\n        # Equality keeps the existing node: distinct-key set semantics.\n        if llrbRed(node[\"right\"]) and not llrbRed(node[\"left\"]):\n            node = llrbRotateLeft(node)\n        if llrbRed(node[\"left\"]) and llrbRed(node[\"left\"][\"left\"]):\n            node = llrbRotateRight(node)\n        if llrbRed(node[\"left\"]) and llrbRed(node[\"right\"]):\n            node[\"red\"] = not node[\"red\"]\n            node[\"left\"][\"red\"] = not node[\"left\"][\"red\"]\n            node[\"right\"][\"red\"] = not node[\"right\"][\"red\"]\n        return node\n    result = add(root)\n    result[\"red\"] = False\n    return result\n\ndef llrbHas(root, key):\n    while root is not None:\n        if key == root[\"key\"]:\n            return True\n        root = root[\"left\"] if key < root[\"key\"] else root[\"right\"]\n    return False\n\ndef llrbInorder(root):\n    result = []\n    def visit(node):\n        if node is None:\n            return\n        visit(node[\"left\"])\n        result.append(node[\"key\"])\n        visit(node[\"right\"])\n    visit(root)\n    return result\n\ndef llrbInspect(root):\n    import math\n    valid = not llrbRed(root)\n    def visit(node, lower, upper):\n        nonlocal valid\n        if node is None:\n            return {\"blackHeight\": 1, \"height\": 0}\n        if not math.isfinite(node[\"key\"]) or not lower < node[\"key\"] < upper:\n            valid = False\n        if llrbRed(node[\"right\"]):\n            valid = False\n        if node[\"red\"] and (llrbRed(node[\"left\"]) or llrbRed(node[\"right\"])):\n            valid = False\n        left = visit(node[\"left\"], lower, node[\"key\"])\n        right = visit(node[\"right\"], node[\"key\"], upper)\n        if left[\"blackHeight\"] != right[\"blackHeight\"]:\n            valid = False\n        return {\n            \"blackHeight\": left[\"blackHeight\"] + (0 if node[\"red\"] else 1),\n            \"height\": 1 + max(left[\"height\"], right[\"height\"])\n        }\n    shape = visit(root, float(\"-inf\"), float(\"inf\"))\n    return {\"valid\": valid, **shape}\n\ndef redBlackSummary(keys, query):\n    # Contract: keys and query are finite numbers. No deletion operation here.\n    root = None\n    for key in keys:\n        root = llrbInsert(root, key)\n    return {\n        \"ordered\": llrbInorder(root), \"contains\": llrbHas(root, query),\n        \"root\": None if root is None else root[\"key\"], **llrbInspect(root)\n    }",
+            "tracePoints": [
+              "Read the notation and insert 30: Write 30B for a node with a black incoming link and 20R for a red one; omitted children are black null links. Start empty, insert 30 as red, then blacken the public root: 30B. A new red link adds a key without initially adding a black level.",
+              "Attach 20 as a left red link: Insert 20 left of 30. The finished tree is 30B(left 20R). No repair is needed: this encodes one 2–3-tree node containing [20,30]. Search still compares one key at a time using the ordinary BST rule.",
+              "Insert 10, rotate right and split: Inserting 10 produces 30B →left 20R →left 10R, two consecutive red links. Rotate right at 30: the local root becomes 20B with children 10R and 30R. Flip these three colors to 20R with 10B and 30B, then blacken the public root. Finished tree: 20B(left 10B, right 30B). The temporary three-key node split raises the black level uniformly.",
+              "Insert 25 without inventing a split: 25 belongs left of 30, giving 20B(left 10B, right 30B(left 25R)). Each root-to-null path still crosses two real black nodes. Do not recolor merely because a red link exists: this left red link is a valid two-key encoding.",
+              "Insert 27 and repair the local return: 27 first attaches right of 25. On returning through 25, rotate left: 27R(left 25R). On returning through 30, the consecutive left reds trigger a right rotation: 27B(left 25R, right 30R). Flip colors: 27R(left 25B, right 30B). Apply these checks in left-rotate, right-rotate, color-flip order at each return.",
+              "Repair the parent and inspect the result: At 20, the right child 27 is red and the left child 10 is black, so rotate left at 20. Final tree: 27B(left 20R(left 10B, right 25B), right 30B). Inorder is [10,20,25,27,30]. Counting the terminal null as one black entry, every root-to-null path has black height 3; the longest path contains three real nodes.",
+              "Check duplicates and choose the operation: Inserting 20 again keeps the same five distinct keys: this implementation is a set, so duplicates add no node. Membership for 25 follows 27→20→25 and succeeds. Rotations do not change which keys exist. Ordered traversal visits every key, so it costs O(n), even though one membership query costs O(log(n+1)). The code includes a whole-tree validator for learning; running that validator after every production update would itself cost O(n) per update."
+            ]
+          },
+          {
+            "id": "technique-red-black-insertion-costs",
+            "title": "Costs and common traps",
+            "kind": "text",
+            "modality": "read",
+            "body": [
+              "Time: Each insertion or membership query: O(log(n+1)) worst case for n distinct keys. Building m supplied keys: O(m log(n+1)); sorted traversal and whole-tree validation: O(n).\nSpace: O(n) stored nodes; insertion recursion O(log(n+1)). The demonstration summary stores O(n) traversal output; validation uses O(log(n+1)) stack on a valid tree.",
+              "A red node’s field represents its incoming link. A promoted pivot inherits the old root’s color; simply swapping pointers is insufficient.",
+              "Test the repair conditions in their stated order on the returned subtree, then blacken the public root.",
+              "A general red-black tree may have right red links; this lesson deliberately checks the stronger left-leaning 2–3 variant.",
+              "Equal black height includes every terminal null path, even a missing child directly below an internal node.",
+              "Repeated keys are ignored in this set. A key/value map should replace the existing value; a multiset needs an explicit count policy.",
+              "Insertion repairs do not implement deletion. Removing a black node requires a different balance-preservation algorithm."
+            ]
+          },
+          {
+            "id": "technique-red-black-insertion-check",
+            "title": "1. Guided prediction",
+            "kind": "quiz",
+            "modality": "practice",
+            "question": "During an insertion return, a subtree is rooted at 8B, with only a right child 12R. Which repair restores the left-leaning form?",
+            "options": [
+              {
+                "id": "right",
+                "label": "Rotate right at 8."
+              },
+              {
+                "id": "left",
+                "label": "Rotate left: 12B becomes root with left child 8R."
+              },
+              {
+                "id": "paint",
+                "label": "Paint 12 black and leave the shape unchanged."
+              }
+            ],
+            "correctOptionId": "left",
+            "feedback": "The right red child is promoted and inherits the old black color. The lowered 8 becomes red, preserving both ordering and black height.",
+            "incorrectFeedback": "Use the invariant to trace this case. Read the explanation for your choice before trying again.",
+            "optionFeedback": {
+              "left": "The right red child is promoted and inherits the old black color. The lowered 8 becomes red, preserving both ordering and black height.",
+              "paint": "That adds a black entry only on the right path. The left null path then has a different black height.",
+              "right": "A right rotation promotes a left child. This subtree has no left child, so that repair cannot apply."
+            },
+            "xp": 12
+          },
+          {
+            "id": "technique-red-black-insertion-check-2",
+            "title": "2. Apply a changed case",
+            "kind": "quiz",
+            "modality": "practice",
+            "question": "Use the lesson’s insertion rules for fresh keys [9,7,5]. After the entire third insertion and root blackening, which tree is valid?",
+            "options": [
+              {
+                "id": "split",
+                "label": "7B with left child 5B and right child 9B."
+              },
+              {
+                "id": "reds",
+                "label": "7B with left child 5R and right child 9R."
+              },
+              {
+                "id": "chain",
+                "label": "9B →left 7R →left 5R."
+              }
+            ],
+            "correctOptionId": "split",
+            "feedback": "The consecutive left reds trigger a right rotation, two red children trigger a color flip, and the final root is blackened.",
+            "incorrectFeedback": "Use the invariant to trace this case. Read the explanation for your choice before trying again.",
+            "optionFeedback": {
+              "split": "The consecutive left reds trigger a right rotation, two red children trigger a color flip, and the final root is blackened.",
+              "reds": "This is a temporary state before the color split. A finished 2–3 LLRB tree cannot retain a right red link.",
+              "chain": "Two consecutive red links remain. The right rotation must repair this chain on the recursive return."
+            },
+            "xp": 12
+          },
+          {
+            "id": "technique-red-black-insertion-check-3",
+            "title": "3. Transfer the idea",
+            "kind": "quiz",
+            "modality": "practice",
+            "question": "New keys arrive throughout the day. You need the greatest stored key below each query and occasional sorted ranges. Which structure directly supports this operation mix?",
+            "options": [
+              {
+                "id": "hash",
+                "label": "A hash set alone, using its exact-key lookup for predecessor."
+              },
+              {
+                "id": "heap",
+                "label": "A minimum heap alone, because its root is sorted."
+              },
+              {
+                "id": "ordered",
+                "label": "A balanced ordered search tree with predecessor and range methods."
+              }
+            ],
+            "correctOptionId": "ordered",
+            "feedback": "Tree ordering guides predecessor search in logarithmic time and lets a range traversal skip irrelevant subtrees. Those methods extend the same ordered-tree structure.",
+            "incorrectFeedback": "Use the invariant to trace this case. Read the explanation for your choice before trying again.",
+            "optionFeedback": {
+              "ordered": "Tree ordering guides predecessor search in logarithmic time and lets a range traversal skip irrelevant subtrees. Those methods extend the same ordered-tree structure.",
+              "hash": "Exact-key membership does not locate the closest smaller key. A hash set would need additional scanning or an ordered structure.",
+              "heap": "The root exposes one extreme. Arbitrary predecessor and range queries do not follow a heap’s partial-order invariant."
+            },
+            "xp": 12
+          },
+          {
+            "id": "technique-red-black-insertion-practice-scope",
+            "title": "Where to apply it",
+            "kind": "text",
+            "modality": "read",
+            "body": [
+              "This extension teaches red-black insertion and invariant checks. The public coding runner currently offers BST search/insertion and a single-root-rotation exercise; it has no full red-black insertion or deletion coding challenge. The graded checks here assess the stated tree states and operation choices, and do not mark a red-black coding problem solved."
+            ]
+          },
+          {
+            "id": "technique-red-black-insertion-reflect",
+            "title": "Transfer the technique",
+            "kind": "reflection",
+            "modality": "reflect",
+            "prompt": "What constraint would make this technique unsuitable? Explain the change in state or proof you would need."
+          }
+        ]
+      },
+      {
+        "id": "technique-segment-tree",
+        "title": "Segment trees: what if a range needs a minimum?",
+        "summary": "Combine disjoint interval minima, repair one root path after an assignment, and distinguish associative aggregation from prefix subtraction.",
+        "estimatedMinutes": 12,
+        "outcomes": [
+          "State what every internal node summarizes and rebuild its ancestors after either an increase or a decrease.",
+          "Trace a half-open query [left,right) using disjoint blocks and an identity value.",
+          "Choose between fixed prefixes, a sum Fenwick tree, and a segment tree based on operations and aggregate."
+        ],
+        "prerequisites": [
+          "technique-fenwick-blocks"
+        ],
+        "sources": [
+          {
+            "id": "cmu-range-queries",
+            "title": "CMU 15-451: Range Queries",
+            "url": "https://www.cs.cmu.edu/~15451-s24/notes.pdf",
+            "section": "Lecture 8 §§8.2–8.3 and §8.5.1, printed pp. 86–90 and 92–93",
+            "scope": "Balanced aggregate blocks, associative range queries and point updates; minima do not require an inverse."
+          }
+        ],
+        "learningGuide": {
+          "why": "Store each interval's minimum above the minima of its two halves. min(min(A),min(B)) equals the minimum of their union; regrouping is safe because min is associative. A point assignment changes only its leaf and ancestors. A query combines a small disjoint cover of the requested interval, so it needs no inverse. For example, [1,9,4] and [1,9,7] both have prefix minima 1 through position 0 and through position 2, yet their minima on [1,3) differ: 4 versus 7. Those identical prefix summaries have discarded the information a subtraction trick would need.",
+          "mentalModel": "Every internal node is the minimum of its two children over a fixed interval. Query accumulator best summarizes already-selected disjoint blocks; the moving bounds enclose exactly the unselected part. Positive infinity is the identity for min, including padded leaves and an empty query.",
+          "workedExample": "Original values [8,3,6,2,7], zero-based. Operations are set(index,value) or min(left,right) over [left,right), including left and excluding right. Inputs are finite numbers, with valid integer bounds 0≤left≤right≤n and 0≤index<n. Leaf capacity is the next power of two, size=8. Nodes 8–15 hold [8,3,6,2,7,∞,∞,∞]. Node 0 is unused. The complete operations return [2,null,3,6,null,-4,null]. Null on set means no query result; null on an empty min means there is no element to minimize. Build costs linear space and time; each assignment repairs one logarithmic path and each query selects at most two blocks per level. This pattern supports point assignment and range minimum only; range updates need an additional design such as lazy propagation.",
+          "commonTrap": "This lesson uses half-open [left,right); the previous Fenwick exercise used inclusive endpoints. Translate the contract deliberately. Prefix minima cannot be subtracted to obtain arbitrary range minima; min has no inverse that restores discarded values. After an assignment, recompute ancestors from both children. Merely taking min(old,new) fails when the previous minimum increases. Use ∞, not 0, for empty/padded min blocks; zero would corrupt a positive-valued answer. This tree returns minimum values, not their indices. Finding an index requires storing a (value,index) pair and defining tie handling.",
+          "practicePrompt": "Guided check: after assigning index 3 from 2 to 9 in [8,3,6,2,7], what are node 5 over [2,4) and root 1?",
+          "explainBack": "Explain the signal (Many point assignments interleaved with interval min, max, or other associative aggregates suggest a segment tree. For only static sums, prefix sums already give constant-time range answers after a linear build. For dynamic sums, the Fenwick pattern you learned is compact and suitable. Arbitrary dynamic minimum cannot be recovered by subtracting two prefix minima.), the state you keep, and why the next update preserves it."
+        },
+        "explainer": {
+          "question": "Segment trees: what if a range needs a minimum?",
+          "explanation": "Store each interval's minimum above the minima of its two halves. min(min(A),min(B)) equals the minimum of their union; regrouping is safe because min is associative. A point assignment changes only its leaf and ancestors. A query combines a small disjoint cover of the requested interval, so it needs no inverse. For example, [1,9,4] and [1,9,7] both have prefix minima 1 through position 0 and through position 2, yet their minima on [1,3) differ: 4 versus 7. Those identical prefix summaries have discarded the information a subtraction trick would need.",
+          "steps": [
+            {
+              "title": "Define the contract and pad leaves",
+              "body": "Original values [8,3,6,2,7], zero-based. Operations are set(index,value) or min(left,right) over [left,right), including left and excluding right. Inputs are finite numbers, with valid integer bounds 0≤left≤right≤n and 0≤index<n. Leaf capacity is the next power of two, size=8. Nodes 8–15 hold [8,3,6,2,7,∞,∞,∞]. Node 0 is unused."
+            },
+            {
+              "title": "Build bottom-up",
+              "body": "Nodes 4,5,6,7 hold [3,2,7,∞]; nodes 2,3 hold [2,7]; root 1 holds 2. Each value is the minimum of the two children, so the root covers all eight leaves while padding cannot lower a real answer."
+            },
+            {
+              "title": "Select disjoint query blocks",
+              "body": "Query [1,5): start l=9,r=13,best=∞. Odd l selects node 9, interval [1,2), value 3, then l=10. Odd r first decrements to 12 and selects [4,5), value 7. Move parents to l=5,r=6. Odd l selects node 5, interval [2,4), value 2, then l=6. Move to l=3,r=3 and stop. The selected [1,2),[4,5),[2,4) cover exactly [1,5); minimum is 2."
+            },
+            {
+              "title": "Repair an increased minimum",
+              "body": "Assign index 3 from 2 to 9. Leaf 11 becomes 9, node 5=min(6,9)=6, node 2=min(3,6)=3, root 1=min(3,7)=3. Query [1,5) now returns 3; query [2,4) returns 6. Keeping an ancestor's old minimum 2 would be wrong: increases can remove the previous winning value."
+            },
+            {
+              "title": "Repair a decrease and handle no elements",
+              "body": "Assign index 1 from 3 to -4. Leaf 9=-4, node 4=-4, node 2=-4, root 1=-4. Query [0,5) returns -4. Query [2,2) selects no block, so its internal result is ∞; this wrapper returns null to express an empty interval in portable JSON. A valid nonempty interval always returns a finite minimum. An empty input permits only min(0,0), also null."
+            },
+            {
+              "title": "Resolve the structure choice",
+              "body": "The complete operations return [2,null,3,6,null,-4,null]. Null on set means no query result; null on an empty min means there is no element to minimize. Build costs linear space and time; each assignment repairs one logarithmic path and each query selects at most two blocks per level. This pattern supports point assignment and range minimum only; range updates need an additional design such as lazy propagation."
+            }
+          ],
+          "answer": "A segment-tree parent stores the minimum of its two child intervals. A range query combines disjoint blocks that cover exactly the requested interval, so associativity preserves its minimum without prefix subtraction. Point assignments recompute every affected ancestor; this works for both increases and decreases. Use this pattern for dynamic range minima, prefix sums for fixed sums, and the taught Fenwick tree for dynamic sums."
+        },
+        "blocks": [
+          {
+            "id": "technique-segment-tree-idea",
+            "title": "Recognize the technique",
+            "kind": "text",
+            "modality": "read",
+            "body": [
+              "Many point assignments interleaved with interval min, max, or other associative aggregates suggest a segment tree. For only static sums, prefix sums already give constant-time range answers after a linear build. For dynamic sums, the Fenwick pattern you learned is compact and suitable. Arbitrary dynamic minimum cannot be recovered by subtracting two prefix minima.",
+              "Store each interval's minimum above the minima of its two halves. min(min(A),min(B)) equals the minimum of their union; regrouping is safe because min is associative. A point assignment changes only its leaf and ancestors. A query combines a small disjoint cover of the requested interval, so it needs no inverse. For example, [1,9,4] and [1,9,7] both have prefix minima 1 through position 0 and through position 2, yet their minima on [1,3) differ: 4 versus 7. Those identical prefix summaries have discarded the information a subtraction trick would need.",
+              "Invariant: Every internal node is the minimum of its two children over a fixed interval. Query accumulator best summarizes already-selected disjoint blocks; the moving bounds enclose exactly the unselected part. Positive infinity is the identity for min, including padded leaves and an empty query."
+            ]
+          },
+          {
+            "id": "technique-segment-tree-diagram",
+            "title": "See the structure",
+            "kind": "diagram",
+            "modality": "read",
+            "renderer": {
+              "family": "svg",
+              "component": "structure-diagram",
+              "fallback": "A smaller four-value range-minimum tree for [8,3,6,2]. Leaves are index 0 value 8, index 1 value 3, index 2 value 6, index 3 value 2. The left parent covers [0,2) with minimum 3, the right parent covers [2,4) with minimum 2, and the root covers [0,4) with minimum 2.",
+              "nativeTarget": "both"
+            },
+            "data": {
+              "alt": "A smaller four-value range-minimum tree for [8,3,6,2]. Leaves are index 0 value 8, index 1 value 3, index 2 value 6, index 3 value 2. The left parent covers [0,2) with minimum 3, the right parent covers [2,4) with minimum 2, and the root covers [0,4) with minimum 2.",
+              "caption": "A four-leaf illustration of the same rule: each parent stores its interval's minimum. The worked five-value case adds padding to eight leaves; the meaning of every parent remains the same.",
+              "nodes": [
+                {
+                  "id": "root",
+                  "label": "min=2 [0,4)",
+                  "x": 300,
+                  "y": 45
+                },
+                {
+                  "id": "left",
+                  "label": "min=3 [0,2)",
+                  "x": 150,
+                  "y": 135
+                },
+                {
+                  "id": "right",
+                  "label": "min=2 [2,4)",
+                  "x": 450,
+                  "y": 135
+                },
+                {
+                  "id": "a0",
+                  "label": "i=0: 8",
+                  "x": 75,
+                  "y": 245
+                },
+                {
+                  "id": "a1",
+                  "label": "i=1: 3",
+                  "x": 225,
+                  "y": 245
+                },
+                {
+                  "id": "a2",
+                  "label": "i=2: 6",
+                  "x": 375,
+                  "y": 245
+                },
+                {
+                  "id": "a3",
+                  "label": "i=3: 2",
+                  "x": 525,
+                  "y": 245
+                }
+              ],
+              "edges": [
+                {
+                  "from": "root",
+                  "to": "left"
+                },
+                {
+                  "from": "root",
+                  "to": "right"
+                },
+                {
+                  "from": "left",
+                  "to": "a0"
+                },
+                {
+                  "from": "left",
+                  "to": "a1"
+                },
+                {
+                  "from": "right",
+                  "to": "a2"
+                },
+                {
+                  "from": "right",
+                  "to": "a3"
+                }
+              ]
+            },
+            "prompt": "A four-leaf illustration of the same rule: each parent stores its interval's minimum. The worked five-value case adds padding to eight leaves; the meaning of every parent remains the same."
+          },
+          {
+            "id": "technique-segment-tree-worked",
+            "title": "Worked example",
+            "kind": "text",
+            "modality": "read",
+            "body": [
+              "Define the contract and pad leaves\nOriginal values [8,3,6,2,7], zero-based. Operations are set(index,value) or min(left,right) over [left,right), including left and excluding right. Inputs are finite numbers, with valid integer bounds 0≤left≤right≤n and 0≤index<n. Leaf capacity is the next power of two, size=8. Nodes 8–15 hold [8,3,6,2,7,∞,∞,∞]. Node 0 is unused.",
+              "Build bottom-up\nNodes 4,5,6,7 hold [3,2,7,∞]; nodes 2,3 hold [2,7]; root 1 holds 2. Each value is the minimum of the two children, so the root covers all eight leaves while padding cannot lower a real answer.",
+              "Select disjoint query blocks\nQuery [1,5): start l=9,r=13,best=∞. Odd l selects node 9, interval [1,2), value 3, then l=10. Odd r first decrements to 12 and selects [4,5), value 7. Move parents to l=5,r=6. Odd l selects node 5, interval [2,4), value 2, then l=6. Move to l=3,r=3 and stop. The selected [1,2),[4,5),[2,4) cover exactly [1,5); minimum is 2.",
+              "Repair an increased minimum\nAssign index 3 from 2 to 9. Leaf 11 becomes 9, node 5=min(6,9)=6, node 2=min(3,6)=3, root 1=min(3,7)=3. Query [1,5) now returns 3; query [2,4) returns 6. Keeping an ancestor's old minimum 2 would be wrong: increases can remove the previous winning value.",
+              "Repair a decrease and handle no elements\nAssign index 1 from 3 to -4. Leaf 9=-4, node 4=-4, node 2=-4, root 1=-4. Query [0,5) returns -4. Query [2,2) selects no block, so its internal result is ∞; this wrapper returns null to express an empty interval in portable JSON. A valid nonempty interval always returns a finite minimum. An empty input permits only min(0,0), also null.",
+              "Resolve the structure choice\nThe complete operations return [2,null,3,6,null,-4,null]. Null on set means no query result; null on an empty min means there is no element to minimize. Build costs linear space and time; each assignment repairs one logarithmic path and each query selects at most two blocks per level. This pattern supports point assignment and range minimum only; range updates need an additional design such as lazy propagation."
+            ]
+          },
+          {
+            "id": "technique-segment-tree-comparison",
+            "title": "Which structure fits many interval queries, and what changes when values are assigned?",
+            "kind": "text",
+            "modality": "read",
+            "body": [
+              "Shared operations: what needs to stay current?\nAll three candidates store summaries over the same numeric sequence. A fixed prefix array is good when assignments are absent. Both Fenwick and segment trees avoid a full rebuild after a point changes. The relevant aggregate is part of the choice, not just the update frequency.",
+              "Aggregate and inverse\nA sum Fenwick query subtracts two prefix sums; addition permits that inverse. Minimum has no equivalent prefix subtraction: two identical prefix minima can hide different values inside the requested range. A segment tree combines disjoint blocks using associativity; min works with identity ∞ and needs no subtraction. Specialized Fenwick variants exist, but the sum pattern from the preceding lesson does not implement arbitrary minimum assignments.",
+              "Costs under the taught implementations\nStatic prefix sums build in O(n), use O(n) space, answer sums in O(1), and need O(n) work in the worst case to refresh after assignment. The preceding Fenwick code builds by n additions in O(n log(n+1)); assignments and sums take O(log(n+1)), using O(n) space. This segment tree builds in O(n+1), uses O(n+1) padded space, and handles assignments and minima in O(1+log(n+1)). A specialized linear Fenwick build is possible; it is not the code being compared.",
+              "For a fixed array of sums, use prefix sums. For dynamic point assignments and sums, the taught Fenwick tree fits. For arbitrary point assignments and minimum queries, use an associative range structure such as this segment tree; its point-update API does not by itself provide efficient range updates."
+            ]
+          },
+          {
+            "id": "technique-segment-tree-javascript",
+            "title": "JavaScript pattern",
+            "kind": "code-trace",
+            "modality": "interact",
+            "language": "javascript",
+            "code": "function updatedRangeMinima(values, operations) {\n  // Finite numbers; valid integer indices and half-open bounds.\n  let size = 1;\n  while (size < values.length) size *= 2;\n  const tree = Array(2*size).fill(Infinity), out = [];\n  values.forEach((value,index) => { tree[size+index] = value; });\n  for (let p = size-1; p >= 1; p--)\n    tree[p] = Math.min(tree[2*p], tree[2*p+1]);\n  for (const [op,a,b] of operations) {\n    if (op === 'set') {\n      let p = size+a; tree[p] = b;\n      while (p > 1) {\n        p = Math.floor(p/2);\n        tree[p] = Math.min(tree[2*p], tree[2*p+1]);\n      }\n      out.push(null);\n    } else {\n      let l = size+a, r = size+b, best = Infinity;\n      while (l < r) {\n        if (l % 2 === 1) best = Math.min(best, tree[l++]);\n        if (r % 2 === 1) best = Math.min(best, tree[--r]);\n        l = Math.floor(l/2); r = Math.floor(r/2);\n      }\n      out.push(a === b ? null : best);\n    }\n  }\n  return out;\n}",
+            "tracePoints": [
+              "Define the contract and pad leaves: Original values [8,3,6,2,7], zero-based. Operations are set(index,value) or min(left,right) over [left,right), including left and excluding right. Inputs are finite numbers, with valid integer bounds 0≤left≤right≤n and 0≤index<n. Leaf capacity is the next power of two, size=8. Nodes 8–15 hold [8,3,6,2,7,∞,∞,∞]. Node 0 is unused.",
+              "Build bottom-up: Nodes 4,5,6,7 hold [3,2,7,∞]; nodes 2,3 hold [2,7]; root 1 holds 2. Each value is the minimum of the two children, so the root covers all eight leaves while padding cannot lower a real answer.",
+              "Select disjoint query blocks: Query [1,5): start l=9,r=13,best=∞. Odd l selects node 9, interval [1,2), value 3, then l=10. Odd r first decrements to 12 and selects [4,5), value 7. Move parents to l=5,r=6. Odd l selects node 5, interval [2,4), value 2, then l=6. Move to l=3,r=3 and stop. The selected [1,2),[4,5),[2,4) cover exactly [1,5); minimum is 2.",
+              "Repair an increased minimum: Assign index 3 from 2 to 9. Leaf 11 becomes 9, node 5=min(6,9)=6, node 2=min(3,6)=3, root 1=min(3,7)=3. Query [1,5) now returns 3; query [2,4) returns 6. Keeping an ancestor's old minimum 2 would be wrong: increases can remove the previous winning value.",
+              "Repair a decrease and handle no elements: Assign index 1 from 3 to -4. Leaf 9=-4, node 4=-4, node 2=-4, root 1=-4. Query [0,5) returns -4. Query [2,2) selects no block, so its internal result is ∞; this wrapper returns null to express an empty interval in portable JSON. A valid nonempty interval always returns a finite minimum. An empty input permits only min(0,0), also null.",
+              "Resolve the structure choice: The complete operations return [2,null,3,6,null,-4,null]. Null on set means no query result; null on an empty min means there is no element to minimize. Build costs linear space and time; each assignment repairs one logarithmic path and each query selects at most two blocks per level. This pattern supports point assignment and range minimum only; range updates need an additional design such as lazy propagation."
+            ]
+          },
+          {
+            "id": "technique-segment-tree-python",
+            "title": "Python pattern",
+            "kind": "code-trace",
+            "modality": "interact",
+            "language": "python",
+            "code": "def updatedRangeMinima(values, operations):\n    # Finite numbers; valid integer indices and half-open bounds.\n    size = 1\n    while size < len(values):\n        size *= 2\n    tree, out = [float(\"inf\")] * (2*size), []\n    for index, value in enumerate(values):\n        tree[size+index] = value\n    for p in range(size-1, 0, -1):\n        tree[p] = min(tree[2*p], tree[2*p+1])\n    for op, a, b in operations:\n        if op == \"set\":\n            p = size+a\n            tree[p] = b\n            while p > 1:\n                p //= 2\n                tree[p] = min(tree[2*p], tree[2*p+1])\n            out.append(None)\n        else:\n            l, r, best = size+a, size+b, float(\"inf\")\n            while l < r:\n                if l % 2 == 1:\n                    best = min(best, tree[l])\n                    l += 1\n                if r % 2 == 1:\n                    r -= 1\n                    best = min(best, tree[r])\n                l //= 2\n                r //= 2\n            out.append(None if a == b else best)\n    return out",
+            "tracePoints": [
+              "Define the contract and pad leaves: Original values [8,3,6,2,7], zero-based. Operations are set(index,value) or min(left,right) over [left,right), including left and excluding right. Inputs are finite numbers, with valid integer bounds 0≤left≤right≤n and 0≤index<n. Leaf capacity is the next power of two, size=8. Nodes 8–15 hold [8,3,6,2,7,∞,∞,∞]. Node 0 is unused.",
+              "Build bottom-up: Nodes 4,5,6,7 hold [3,2,7,∞]; nodes 2,3 hold [2,7]; root 1 holds 2. Each value is the minimum of the two children, so the root covers all eight leaves while padding cannot lower a real answer.",
+              "Select disjoint query blocks: Query [1,5): start l=9,r=13,best=∞. Odd l selects node 9, interval [1,2), value 3, then l=10. Odd r first decrements to 12 and selects [4,5), value 7. Move parents to l=5,r=6. Odd l selects node 5, interval [2,4), value 2, then l=6. Move to l=3,r=3 and stop. The selected [1,2),[4,5),[2,4) cover exactly [1,5); minimum is 2.",
+              "Repair an increased minimum: Assign index 3 from 2 to 9. Leaf 11 becomes 9, node 5=min(6,9)=6, node 2=min(3,6)=3, root 1=min(3,7)=3. Query [1,5) now returns 3; query [2,4) returns 6. Keeping an ancestor's old minimum 2 would be wrong: increases can remove the previous winning value.",
+              "Repair a decrease and handle no elements: Assign index 1 from 3 to -4. Leaf 9=-4, node 4=-4, node 2=-4, root 1=-4. Query [0,5) returns -4. Query [2,2) selects no block, so its internal result is ∞; this wrapper returns null to express an empty interval in portable JSON. A valid nonempty interval always returns a finite minimum. An empty input permits only min(0,0), also null.",
+              "Resolve the structure choice: The complete operations return [2,null,3,6,null,-4,null]. Null on set means no query result; null on an empty min means there is no element to minimize. Build costs linear space and time; each assignment repairs one logarithmic path and each query selects at most two blocks per level. This pattern supports point assignment and range minimum only; range updates need an additional design such as lazy propagation."
+            ]
+          },
+          {
+            "id": "technique-segment-tree-costs",
+            "title": "Costs and common traps",
+            "kind": "text",
+            "modality": "read",
+            "body": [
+              "Time: O(n + 1) build; O(1 + log(n + 1)) per point assignment or query; O(n + 1 + q(1 + log(n + 1))) overall, including empty-array queries\nSpace: O(n + 1) tree plus O(q) returned outputs; next-power-of-two padding is less than twice n for n>0. Numeric parent division avoids JavaScript's 32-bit bitwise index coercion.",
+              "This lesson uses half-open [left,right); the previous Fenwick exercise used inclusive endpoints. Translate the contract deliberately.",
+              "Prefix minima cannot be subtracted to obtain arbitrary range minima; min has no inverse that restores discarded values.",
+              "After an assignment, recompute ancestors from both children. Merely taking min(old,new) fails when the previous minimum increases.",
+              "Use ∞, not 0, for empty/padded min blocks; zero would corrupt a positive-valued answer.",
+              "This tree returns minimum values, not their indices. Finding an index requires storing a (value,index) pair and defining tie handling."
+            ]
+          },
+          {
+            "id": "technique-segment-tree-check",
+            "title": "1. Guided prediction",
+            "kind": "quiz",
+            "modality": "practice",
+            "question": "Guided check: after assigning index 3 from 2 to 9 in [8,3,6,2,7], what are node 5 over [2,4) and root 1?",
+            "options": [
+              {
+                "id": "replace",
+                "label": "Node 5=9; root=9"
+              },
+              {
+                "id": "repair",
+                "label": "Node 5=6; root=3"
+              },
+              {
+                "id": "keep",
+                "label": "Node 5=2; root=2"
+              }
+            ],
+            "correctOptionId": "repair",
+            "feedback": "Node 5 recomputes min(6,9)=6. Node 2 then becomes min(3,6)=3, and root min(3,7)=3; the old winner 2 was removed.",
+            "incorrectFeedback": "Use the invariant to trace this case. Read the explanation for your choice before trying again.",
+            "optionFeedback": {
+              "repair": "Node 5 recomputes min(6,9)=6. Node 2 then becomes min(3,6)=3, and root min(3,7)=3; the old winner 2 was removed.",
+              "keep": "The old value 2 no longer exists at index 3. Keeping old minima after an increase violates each node's current-interval summary.",
+              "replace": "An ancestor covers more than the changed leaf. The sibling value 6 keeps node 5 at 6, and value 3 keeps the root lower still."
+            },
+            "xp": 12
+          },
+          {
+            "id": "technique-segment-tree-check-2",
+            "title": "2. Apply a changed case",
+            "kind": "quiz",
+            "modality": "practice",
+            "question": "Apply: values are [5,-2,4,8]. Set index 1 to 6, then query min(1,3). What is returned under this lesson's half-open contract?",
+            "options": [
+              {
+                "id": "four",
+                "label": "4"
+              },
+              {
+                "id": "old",
+                "label": "-2"
+              },
+              {
+                "id": "six",
+                "label": "6"
+              }
+            ],
+            "correctOptionId": "four",
+            "feedback": "The update makes the values [5,6,4,8]. Half-open [1,3) includes indices 1 and 2, so min(6,4)=4. Index 3 is excluded.",
+            "incorrectFeedback": "Use the invariant to trace this case. Read the explanation for your choice before trying again.",
+            "optionFeedback": {
+              "four": "The update makes the values [5,6,4,8]. Half-open [1,3) includes indices 1 and 2, so min(6,4)=4. Index 3 is excluded.",
+              "old": "That was the removed leaf value. A point assignment must rebuild affected ancestor minima, including when the new value is larger.",
+              "six": "The range includes both index 1 and index 2. Taking only the updated element misses the smaller current value 4."
+            },
+            "xp": 12
+          },
+          {
+            "id": "technique-segment-tree-check-3",
+            "title": "3. Transfer the idea",
+            "kind": "quiz",
+            "modality": "practice",
+            "question": "Transfer: a fixed array needs many range-sum queries and never changes. Which of these approaches gives O(n) preprocessing and O(1) per query?",
+            "options": [
+              {
+                "id": "segment",
+                "label": "This segment-tree query loop"
+              },
+              {
+                "id": "min",
+                "label": "Prefix minima with prefix(right)−prefix(left)"
+              },
+              {
+                "id": "prefix",
+                "label": "Prefix sums with prefix(right)−prefix(left)"
+              }
+            ],
+            "correctOptionId": "prefix",
+            "feedback": "With no assignments, one prefix-sum build remains valid. Subtracting two sums gives the requested interval in constant time; dynamic machinery buys no update benefit here.",
+            "incorrectFeedback": "Use the invariant to trace this case. Read the explanation for your choice before trying again.",
+            "optionFeedback": {
+              "prefix": "With no assignments, one prefix-sum build remains valid. Subtracting two sums gives the requested interval in constant time; dynamic machinery buys no update benefit here.",
+              "segment": "A sum version would work, but its query loop still takes logarithmic work. The fixed input permits the simpler constant-time prefix difference.",
+              "min": "The requested aggregate is sum, and minima discard values. Subtraction recovers a range from sums; it does not turn prefix minima into sums or arbitrary minima."
+            },
+            "xp": 12
+          },
+          {
+            "id": "technique-segment-tree-practice-scope",
+            "title": "Where to apply it",
+            "kind": "text",
+            "modality": "read",
+            "body": [
+              "The three checks here practice range minimum and structure choice. The related mutable-range-sums coding exercise grades sums; its Fenwick operations transfer the dynamic-query idea, but it does not grade this minimum API. A full range-update or lazy-propagation implementation is a further extension."
+            ]
+          },
+          {
+            "id": "technique-segment-tree-reflect",
+            "title": "Transfer the technique",
+            "kind": "reflection",
+            "modality": "reflect",
+            "prompt": "What constraint would make this technique unsuitable? Explain the change in state or proof you would need."
+          }
+        ]
+      }
+    ],
+    "catalogHash": "2ea0ae46fcd0544be063e286e40d8a0595d859e232ff21e91816242e57296b90",
+    "converterSource": "import type { Course, CourseLesson, CourseUnit, QuizBlock } from \"./index\";\nimport { foundationTechniques } from \"./content/techniques-foundations\";\nimport { algorithmTechniques } from \"./content/techniques-algorithms\";\nimport { graphRangeTechniques } from \"./content/techniques-graph-range\";\nimport { redBlackTechniques } from \"./content/techniques-red-black\";\nimport type { TechniqueLesson } from \"./technique-types\";\n\nexport type { TechniqueLesson } from \"./technique-types\";\n\nexport const techniqueSources = [\n  { id: \"public-catalog\", title: \"Brainbuilder exercise contracts\", url: \"/practice\", section: \"Public examples, constraints and reference approaches\", scope: \"Exercise conventions; original constructed examples are independently executed.\" },\n  { id: \"princeton-basics\", title: \"Princeton: Stacks and Queues\", url: \"https://algs4.cs.princeton.edu/13stacks/\", section: \"Linked lists, stacks, queues and resizing arrays\", scope: \"Operation contracts and amortized array/stack behavior.\" },\n  { id: \"princeton-hash\", title: \"Princeton: Hash Tables\", url: \"https://algs4.cs.princeton.edu/34hash/\", section: \"Hash functions, collisions and uniform hashing assumptions\", scope: \"Expected lookup cost and key equality; not guaranteed worst-case constant lookup.\" },\n  { id: \"princeton-pq\", title: \"Princeton: Priority Queues\", url: \"https://algs4.cs.princeton.edu/24pq/\", section: \"Binary heaps, swim/sink, TopM and multiway merging\", scope: \"Heap representation and logarithmic insert/remove operations.\" },\n  { id: \"princeton-bst\", title: \"Princeton: Binary Search Trees\", url: \"https://algs4.cs.princeton.edu/32bst/\", section: \"Search, insert and ordered operations\", scope: \"Search-tree order and height-dependent costs.\" },\n  { id: \"princeton-trie\", title: \"Princeton: Tries\", url: \"https://algs4.cs.princeton.edu/52trie/\", section: \"Trie symbol tables and prefix matching\", scope: \"Character paths, terminal values and collecting matching prefixes.\" },\n  { id: \"princeton-graph\", title: \"Princeton: Graphs and Shortest Paths\", url: \"https://algs4.cs.princeton.edu/41graph/\", section: \"Adjacency lists, depth-first and breadth-first search; linked chapters 4.2 and 4.4\", scope: \"Traversal costs, directed ordering and weighted path relaxation.\" },\n  { id: \"princeton-directed\", title: \"Princeton: Directed Graphs\", url: \"https://algs4.cs.princeton.edu/42digraph/\", section: \"Directed reachability, cycles and topological order\", scope: \"Dependency ordering and directed frontier semantics.\" },\n  { id: \"princeton-shortest-paths\", title: \"Princeton: Shortest Paths\", url: \"https://algs4.cs.princeton.edu/44sp/\", section: \"Edge relaxation and Dijkstra's algorithm\", scope: \"Nonnegative edge requirement and settled-distance proof.\" },\n  { id: \"princeton-sorting\", title: \"Princeton: Quicksort\", url: \"https://algs4.cs.princeton.edu/23quicksort/\", section: \"Partitioning and recursive subarray sorting\", scope: \"Partition invariants, duplicates and worst-case recursion.\" },\n  { id: \"princeton-union-find\", title: \"Princeton: Union-Find\", url: \"https://algs4.cs.princeton.edu/15uf/\", section: \"Weighted quick-union with path compression\", scope: \"Root equivalence, redundant connections and amortized connectivity costs.\" },\n  { id: \"mit-algorithms\", title: \"MIT 6.006: Algorithm Lecture Notes\", url: \"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/\", section: \"Lectures 2–4, 9, 13–16 and 19–22: models, sorting, trees, graph search and dynamic programming\", scope: \"Problem decomposition, memoization, table dependencies, edit distance and knapsack.\" },\n  { id: \"mit-greedy\", title: \"MIT 6.046J: Greedy Algorithms\", url: \"https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/pages/lecture-notes/\", section: \"Lecture 1: interval scheduling\", scope: \"Earliest-finish exchange argument for maximum-cardinality compatible intervals.\" },\n  { id: \"fenwick-reference\", title: \"CP-Algorithms: Fenwick Tree\", url: \"https://cp-algorithms.com/data_structures/fenwick.html\", section: \"Overview and one-based indexing approach\", scope: \"Lowbit blocks, prefix aggregation, update paths and range subtraction.\" },\n  { id: \"ecma-map\", title: \"ECMAScript: Map Objects\", url: \"https://tc39.es/ecma262/multipage/keyed-collections.html#sec-map-objects\", section: \"24.1 Map Objects\", scope: \"Insertion order and the average sublinear access requirement; constant lookup depends on the implementation model.\" },\n  { id: \"princeton-balanced\", title: \"Princeton: Balanced Search Trees\", url: \"https://algs4.cs.princeton.edu/33balanced/\", section: \"Red-black BSTs: color representation, rotations, flipping colors and height bounds\", scope: \"Left-leaning 2–3 tree representation and logarithmic balanced search.\" },\n  { id: \"princeton-red-black-code\", title: \"Princeton: RedBlackBST implementation\", url: \"https://algs4.cs.princeton.edu/33balanced/RedBlackBST.java.html\", section: \"put, rotateLeft, rotateRight, flipColors and invariant checks\", scope: \"Insertion repair order and explicit checks for the left-leaning variant; deletion is outside this lesson.\" },\n  { id: \"princeton-bfs-paths\", title: \"Princeton: BreadthFirstPaths implementation\", url: \"https://algs4.cs.princeton.edu/41graph/BreadthFirstPaths.java.html\", section: \"bfs and pathTo\", scope: \"Discovery on enqueue, parent links and reconstruction of fewest-edge paths.\" },\n  { id: \"princeton-dfs-frames\", title: \"Princeton: NonrecursiveDFS implementation\", url: \"https://algs4.cs.princeton.edu/41graph/NonrecursiveDFS.java.html\", section: \"Iterator and stack traversal loop\", scope: \"Explicit frames resume the next neighbor, preserve recursive traversal order and bound the active stack.\" },\n  { id: \"cmu-range-queries\", title: \"CMU 15-451: Range Queries\", url: \"https://www.cs.cmu.edu/~15451-s24/notes.pdf\", section: \"Lecture 8 §§8.2–8.3 and §8.5.1, printed pp. 86–90 and 92–93\", scope: \"Balanced aggregate blocks, associative range queries and point updates; minima do not require an inverse.\" }\n];\n\nexport const techniqueLessons: TechniqueLesson[] = [...foundationTechniques, ...algorithmTechniques, ...redBlackTechniques, ...graphRangeTechniques];\nexport function getTechniqueLesson(id: string): TechniqueLesson | undefined {\n  return techniqueLessons.find(lesson => lesson.id === id);\n}\n\nconst technique = (id: string) => `technique-${id}`;\nconst problemTechniques: Record<string, string[]> = {\n  \"pair-indices\": [\"hash-membership\"], \"merge-runs\": [\"sequence-cursors\"], \"deduplicate-run\": [\"sequence-cursors\"],\n  \"rotate-array\": [\"modular-reversal\"], \"maximum-subarray\": [\"rolling-sequence-dp\"], \"products-without-self\": [\"prefix-suffix\"],\n  \"consecutive-span\": [\"hash-membership\"], \"clean-palindrome\": [\"sequence-cursors\"], \"first-unique\": [\"frequency-signatures\"],\n  \"distinct-window\": [\"distinct-window\"], \"run-encoding\": [\"sequence-cursors\"], \"anagram-groups\": [\"frequency-signatures\"],\n  \"balanced-brackets\": [\"stack-nesting\"], \"warmer-days\": [\"monotonic-stack\"], \"queue-from-stacks\": [\"two-stack-queue\"],\n  \"minimum-stack\": [\"augmented-stack\"], \"reverse-links\": [\"linked-rewiring\"], \"middle-link\": [\"fast-slow\"], \"cycle-entry\": [\"floyd-entry\"],\n  \"tree-orders\": [\"tree-visit-order\"], \"tree-height\": [\"tree-recursion\"], \"mirror-tree\": [\"tree-recursion\"],\n  \"validate-search-tree\": [\"bst-ancestor-bounds\"], \"closest-search-value\": [\"bst-search-insert\"], \"insert-search-value\": [\"bst-search-insert\"],\n  \"left-rotation\": [\"bst-rotations\"], \"kth-largest\": [\"heap-top-k\"], \"merge-streams\": [\"heap-streams\"],\n  \"hop-distances\": [\"graph-frontiers\", \"dfs-bfs-choice\"], \"depth-first-order\": [\"graph-frontiers\", \"dfs-bfs-choice\"], \"count-islands\": [\"grid-components\"],\n  \"weighted-distances\": [\"dijkstra-settling\"], \"dependency-order\": [\"topological-ready\"], \"linear-lookup\": [\"sequence-cursors\", \"@linear-search\"],\n  \"binary-first\": [\"lower-bound\"], \"jump-lookup\": [\"lower-bound\", \"@jump-search\"], \"rotated-lookup\": [\"rotated-search\"],\n  \"bubble-sort\": [\"sorting-partition\", \"@bubble-sort\"], \"merge-sort\": [\"sorting-partition\", \"@merge-sort\"], \"quick-sort\": [\"sorting-partition\", \"@quick-sort\"],\n  \"target-subsets\": [\"backtracking-undo\"], \"unique-permutations\": [\"duplicate-permutations\"], \"queen-placements\": [\"constraint-queens\"],\n  \"fibonacci-value\": [\"rolling-sequence-dp\"], \"zero-one-knapsack\": [\"capacity-dp\"], \"common-subsequence\": [\"paired-prefix-dp\"],\n  \"fewest-coins\": [\"capacity-dp\"], \"edit-distance\": [\"paired-prefix-dp\"], \"obstacle-paths\": [\"grid-counting-dp\"],\n  \"word-segmentation\": [\"boundary-feasibility-dp\"], \"meeting-schedule\": [\"greedy-exchange\"], \"jump-reachability\": [\"greedy-reach\"],\n  \"prefix-suggestions\": [\"trie-prefix\"], \"connected-components\": [\"union-find\"], \"first-redundant-edge\": [\"union-find\"],\n  \"least-recent-cache\": [\"lru-recency\"], \"mutable-range-sums\": [\"fenwick-blocks\"], \"search-path\": [\"bst-search-insert\"]\n};\nexport function getProblemTechniqueIds(problemId: string): string[] {\n  return (problemTechniques[problemId] ?? []).map(id => id.startsWith(\"@\") ? id.slice(1) : technique(id));\n}\n/** Includes exercises that use a lesson as a necessary prerequisite. */\nexport function techniqueProblemIds(lessonId: string): string[] {\n  const requires = (id: string, seen = new Set<string>()): boolean => {\n    if (id === lessonId) return true;\n    if (seen.has(id)) return false;\n    seen.add(id);\n    return (getTechniqueLesson(id)?.prerequisites ?? []).some(prerequisite => requires(prerequisite, seen));\n  };\n  return Object.keys(problemTechniques).filter(id => getProblemTechniqueIds(id).some(lesson => requires(lesson)));\n}\n\nexport function techniqueCourseLesson(item: TechniqueLesson): CourseLesson {\n  const check = item.check;\n  const checks: QuizBlock[] = [check, ...(item.challenges ?? [])].map((challenge, index) => {\n    const offset = [...item.id].reduce((sum, char) => sum + char.charCodeAt(0), index) % challenge.options.length;\n    const options = [...challenge.options.slice(offset), ...challenge.options.slice(0, offset)];\n    return {\n      id: `${item.id}-check${index ? `-${index + 1}` : \"\"}`,\n      title: item.challenges?.length ? [\"1. Guided prediction\", \"2. Apply a changed case\", \"3. Transfer the idea\"][index] : \"Apply it to a fresh case\",\n      kind: \"quiz\", modality: \"practice\", question: challenge.question,\n      options: options.map(({ id, label }) => ({ id, label })), correctOptionId: challenge.correctOptionId,\n      feedback: challenge.options.find(option => option.id === challenge.correctOptionId)!.feedback,\n      incorrectFeedback: \"Use the invariant to trace this case. Read the explanation for your choice before trying again.\",\n      optionFeedback: Object.fromEntries(challenge.options.map(option => [option.id, option.feedback])), xp: 12\n    };\n  });\n  return {\n    id: item.id, title: item.title, summary: item.summary, estimatedMinutes: 12,\n    outcomes: item.objectives, prerequisites: item.prerequisites,\n    sources: item.sourceIds.map(id => techniqueSources.find(source => source.id === id)!).filter(Boolean),\n    learningGuide: {\n      why: item.why, mentalModel: item.invariant,\n      workedExample: `${item.steps[0].body} ${item.steps[item.steps.length - 1].body}`,\n      commonTrap: item.pitfalls.join(\" \"), practicePrompt: check.question,\n      explainBack: `Explain the signal (${item.recognition}), the state you keep, and why the next update preserves it.`\n    },\n    explainer: {\n      question: item.title, explanation: item.why,\n      steps: item.steps, answer: item.resolution ?? `${item.summary} ${item.invariant}`\n    },\n    blocks: [\n      { id: `${item.id}-idea`, title: \"Recognize the technique\", kind: \"text\", modality: \"read\", body: [item.recognition, item.why, `Invariant: ${item.invariant}`] },\n      ...(item.diagram ? [{ id: `${item.id}-diagram`, title: \"See the structure\", kind: \"diagram\" as const, modality: \"read\" as const,\n        renderer: { family: \"svg\" as const, component: \"structure-diagram\", fallback: item.diagram.alt, nativeTarget: \"both\" as const }, data: item.diagram, prompt: item.diagram.caption }] : []),\n      { id: `${item.id}-worked`, title: \"Worked example\", kind: \"text\", modality: \"read\", body: item.steps.map(step => `${step.title}\\n${step.body}`) },\n      ...(item.comparison ? [{ id: `${item.id}-comparison`, title: item.comparison.question, kind: \"text\" as const, modality: \"read\" as const,\n        body: [...item.comparison.steps.map(step => `${step.title}\\n${step.body}`), item.comparison.answer] }] : []),\n      { id: `${item.id}-javascript`, title: \"JavaScript pattern\", kind: \"code-trace\", modality: \"interact\", language: \"javascript\", code: item.javascript, tracePoints: item.steps.map(step => `${step.title}: ${step.body}`) },\n      { id: `${item.id}-python`, title: \"Python pattern\", kind: \"code-trace\", modality: \"interact\", language: \"python\", code: item.python, tracePoints: item.steps.map(step => `${step.title}: ${step.body}`) },\n      { id: `${item.id}-costs`, title: \"Costs and common traps\", kind: \"text\", modality: \"read\", body: [`Time: ${item.complexity.time}\\nSpace: ${item.complexity.space}`, ...item.pitfalls] },\n      ...checks,\n      ...(item.practiceNote ? [{ id: `${item.id}-practice-scope`, title: \"Where to apply it\", kind: \"text\" as const, modality: \"read\" as const, body: [item.practiceNote] }] : []),\n      { id: `${item.id}-reflect`, title: \"Transfer the technique\", kind: \"reflection\", modality: \"reflect\", prompt: \"What constraint would make this technique unsuitable? Explain the change in state or proof you would need.\" }\n    ]\n  };\n}\n\nconst groups: TechniqueLesson[\"group\"][] = [\"Sequences & Hashing\", \"Stacks & Linked Structures\", \"Trees & Heaps\", \"Graphs\", \"Search & Backtracking\", \"Dynamic Programming\", \"Greedy & Advanced Structures\"];\nexport function buildTechniqueUnits(): CourseUnit[] {\n  return groups.map((group, index) => ({ id: `techniques-${index + 1}`, title: `${group}: Problem-Solving Techniques`,\n    summary: \"Recognize the problem signal, trace the invariant, implement the pattern, then apply it in coding practice.\",\n    lessons: techniqueLessons.filter(lesson => lesson.group === group).map(techniqueCourseLesson) }));\n}\nexport function planTechniqueLessons(problemId: string, course: Course): CourseLesson[] {\n  const lessons = new Map(course.units.flatMap(unit => unit.lessons).map(lesson => [lesson.id, lesson]));\n  const result: CourseLesson[] = [];\n  const visited = new Set<string>();\n  const visiting = new Set<string>();\n  const visit = (id: string) => {\n    if (visited.has(id)) return;\n    if (visiting.has(id)) throw new Error(`Technique prerequisite cycle at ${id}`);\n    const lesson = lessons.get(id);\n    if (!lesson) throw new Error(`Missing technique prerequisite: ${id}`);\n    visiting.add(id);\n    for (const prerequisite of lesson.prerequisites ?? []) visit(prerequisite);\n    visiting.delete(id); visited.add(id); result.push(lesson);\n  };\n  for (const id of getProblemTechniqueIds(problemId)) visit(id);\n  return result;\n}\n",
+    "existingCurriculum": "The earlier 42 technique records and 16 dedicated DP records retain their independently reviewed authoring runs."
+  }
+}

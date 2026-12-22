@@ -1,0 +1,12 @@
+{
+  "id": "technique-bst-rotations--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-bst"
+  ],
+  "objective": "Perform one left rotation without dropping the pivot’s left subtree.",
+  "status": "skipped",
+  "reason": "The learner can step through where does the pivot’s middle subtree go in a left rotation? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

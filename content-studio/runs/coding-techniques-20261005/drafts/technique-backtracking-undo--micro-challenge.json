@@ -1,0 +1,35 @@
+{
+  "id": "technique-backtracking-undo--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Trace include and exclude branches for a subset.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: How do you explore a choice without leaking it into the next branch?",
+    "question": "A subset search has total 8, target 6, and remaining values may be negative. Is total>target alone a safe prune?",
+    "explanation": "Overshoot pruning depends on all remaining additions being positive or nonnegative under a matching contract. With -2 available, 8 can reach 6.",
+    "answer": "No; a later -2 could complete the target. Overshoot pruning depends on all remaining additions being positive or nonnegative under a matching contract. With -2 available, 8 can reach 6."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "A subset search has total 8, target 6, and remaining values may be negative. Is total>target alone a safe prune?",
+      "options": [
+        "No; a later -2 could complete the target",
+        "Yes; every overshoot is permanently impossible",
+        "Emit the path because it passed the target"
+      ],
+      "answer": 0,
+      "explanation": "Overshoot pruning depends on all remaining additions being positive or nonnegative under a matching contract. With -2 available, 8 can reach 6."
+    }
+  ],
+  "feedback": {
+    "no": "Overshoot pruning depends on all remaining additions being positive or nonnegative under a matching contract. With -2 available, 8 can reach 6.",
+    "yes": "That reasoning assumes totals can only increase. Negative values invalidate it.",
+    "emit": "The goal is exact equality, so an oversized current path is not a solution."
+  }
+}

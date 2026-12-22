@@ -1,0 +1,11 @@
+{
+  "id": "union-find--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "objective": "Distinguish a merge from a redundant edge and trace one path-halving shortcut without confusing parent pointers with roads.",
+  "sourceIds": [
+    "princeton-union-find"
+  ],
+  "status": "skipped",
+  "reason": "The Union-find: merge clubs without rebuilding the map relationship is already directly inspectable and selectable in three fully labelled interactive boards (Before the new road: three disjoint components. B↔C is the only new edge.), with exact connections/amounts and a native text equivalent. A separate static image would repeat that board and cannot add a distinct explanatory relationship; the existing linked formal lesson retains its original diagrams. The selected challenge draft owns this visual interaction."
+}

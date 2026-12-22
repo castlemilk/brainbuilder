@@ -1,0 +1,61 @@
+.notification-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-sm);
+  padding-block: var(--bb-space-lg);
+}
+
+.notification-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--bb-space-xs) var(--bb-space-lg);
+}
+
+.notification-meta h2 {
+  flex-basis: 100%;
+  margin-bottom: var(--bb-space-sm);
+}
+
+.notification-meta small {
+  color: var(--bb-muted);
+  font-size: var(--bb-type-caption-size);
+}
+
+.reminder-days:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--bb-space-xs) var(--bb-space-sm);
+}
+
+.reminder-days legend {
+  margin-bottom: var(--bb-space-sm);
+  font-weight: var(--bb-type-label-weight);
+}
+
+.reminder-days label {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-sm);
+  min-height: var(--bb-control-min-height);
+  cursor: pointer;
+}
+
+.reminder-days > div {
+  grid-column: 1 / -1;
+}
+
+.reminder-time .bb-field input {
+  max-width: 15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.reminder-time .state-notice {
+  margin-top: var(--bb-space-sm);
+}
+
+.reminder-days:disabled,
+.reminder-time input:disabled {
+  opacity: .65;
+}

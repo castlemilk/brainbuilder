@@ -1,0 +1,20 @@
+{
+  "id": "sample-variation--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-long-run", "openstax-sample-proportion", "psu-sampling-distributions", "authoring-checks"],
+  "objective": "Distinguish a model probability from an observed sample proportion and explain why a finite sample need not match the model exactly.",
+  "content": {
+    "title": "Two fractions, two meanings",
+    "question": "Why can a bag's model fraction and one recorded run's fraction both be correct?",
+    "explanation": "The left panel describes the bag before a draw: three blue among six gives model p=0.5. The right panel records ten outcomes and counts four blue, giving observed p-hat=0.4. They use the same fraction structure but different objects: possible counters in the model versus results in one finite sample. Random variation allows the numbers to differ.",
+    "answer": "The model probability is p=3/6=0.5; the pictured ten-draw sample proportion is p-hat=4/10=0.4. Both are correct descriptions of different things. A finite sample need not match its model exactly."
+  },
+  "media": {
+    "status": "ready",
+    "path": "assets/sample-variation-model-observed.svg",
+    "alt": "The left model panel shows three blue and three non-blue counters with p=3/6=0.5. The right ten-draw record shows four blue markers and six non-blue markers with p-hat=4/10=0.4.",
+    "caption": "A model probability describes the bag; an observed sample proportion describes one finite record."
+  }
+}

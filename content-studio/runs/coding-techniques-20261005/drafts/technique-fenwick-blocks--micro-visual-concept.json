@@ -1,0 +1,12 @@
+{
+  "id": "technique-fenwick-blocks--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "fenwick-reference"
+  ],
+  "objective": "Explain lowbit(i)=i&−i as a block length.",
+  "status": "skipped",
+  "reason": "The exact states for which binary blocks change when one value is assigned? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Each tree[i] equals the sum of underlying one-based positions i−lowbit(i)+1 through i. prefix(end) returns the sum of the first end zero-based values, excluding index end.)."
+}

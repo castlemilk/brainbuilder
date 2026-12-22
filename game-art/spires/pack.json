@@ -1,0 +1,10 @@
+{
+  "name": "Factor fort · Elemental spires",
+  "maxBytes": 320000,
+  "models": {
+    "twin": { "label": "Twin tides · 2", "recipe": "towers.twin", "triangles": 3200, "parts": ["twin-crystal"] },
+    "lunar": { "label": "Moon observatory · 3", "recipe": "towers.lunar", "triangles": 3200, "parts": ["lunar-crystal"] },
+    "solar": { "label": "Star garden · 5", "recipe": "towers.solar", "triangles": 3200, "parts": ["solar-crystal"] },
+    "ember": { "label": "Phoenix aerie · 7", "recipe": "towers.ember", "triangles": 3200, "parts": ["ember-crystal"] }
+  }
+}

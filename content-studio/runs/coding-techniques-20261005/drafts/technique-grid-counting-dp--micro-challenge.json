@@ -1,0 +1,35 @@
+{
+  "id": "technique-grid-counting-dp--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Derive route counts from the final move.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Why does a blocked cell erase every route through it?",
+    "question": "Before a free cell is updated, top contributes 2 routes and left contributes 3. If this cell is instead blocked, what count belongs there?",
+    "explanation": "No route may enter a blocked cell. Clear both potential predecessor contributions rather than carrying a stale count.",
+    "answer": "0. No route may enter a blocked cell. Clear both potential predecessor contributions rather than carrying a stale count."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Before a free cell is updated, top contributes 2 routes and left contributes 3. If this cell is instead blocked, what count belongs there?",
+      "options": [
+        "0",
+        "5",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "No route may enter a blocked cell. Clear both potential predecessor contributions rather than carrying a stale count."
+    }
+  ],
+  "feedback": {
+    "zero": "No route may enter a blocked cell. Clear both potential predecessor contributions rather than carrying a stale count.",
+    "five": "Summing predecessors is valid only for a free cell. These five potential approaches cannot enter the block.",
+    "two": "Leaving the old top count unchanged counts routes through the obstacle. The entry must be reset."
+  }
+}

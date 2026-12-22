@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "reviewer": "micro-content-review",
+  "runDigest": "1b6f90e2e5230c8267cb7db55df845676a0941630eefadb80b21cae01c43abd7",
+  "decisions": [
+    {
+      "taskId": "choose-linear-search--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The question establishes an unsorted one-off lookup without preprocessing, the explanation traces the existing order, and the answer resolves the result and comparison/setup trade-off without claiming universal speed superiority.",
+      "evidence": [
+        "run.json sources linear-definition and linear-loop agree with packages/courseware/src/content/searching.ts linear-search-read, linear-search-trace, linear-search-check and the lesson explainer: sequential first-match return, -1 when absent, constant extra space and linear worst-case work.",
+        "Independent execution of the supplied loop for [9,3,6,1], target 6 inspected only [9,3,6], returned zero-based index 2 and counted three equality comparisons.",
+        "binary-contract and packages/courseware/src/content/searching.ts binary-search-code-read support the sorted-input condition; the draft preserves that condition and the repeated-lookup qualification. parseExplainer accepts and preserves the complete question/explanation/answer.",
+        "Final common-formula review: the concrete one-off lookup supplies a useful opening, the checked prose trace supplies reasoning, and the direct result plus preprocessing/cost qualification closes the question. The design skill permits this complete explanatory text without compulsory art, gameplay or formula headings."
+      ]
+    },
+    {
+      "taskId": "choose-linear-search--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The constructed duplicate-target example states its array, target and index convention, explains each meaningful transition, and uses the first-match boundary to teach why scanning stops.",
+      "evidence": [
+        "Independent execution for [8,4,2,4], target 4 inspected [8,4], returned index 1 and counted two comparisons; neither index 2 nor the later duplicate at index 3 was visited.",
+        "The three steps distinguish values from zero-based indices and explain continue versus return. The final answer correctly generalizes no-match return -1 and worst-case n comparisons from the supplied loop.",
+        "The substantive explanation, steps and final answer are readable without timed playback and are accepted intact by the actual parseExplainer implementation.",
+        "Final common-formula review: the duplicate-target question has a meaningful stopping boundary, the same array and index convention persist across reasoned steps, and the checked result generalizes to first-match and absent-target cases. No redesign or extra format is needed to express the common formula."
+      ]
+    },
+    {
+      "taskId": "choose-linear-search--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The included SVG teaches the relationship between comparison order, zero-based result and early stopping, with an equivalent text explanation and labels that do not depend on color.",
+      "evidence": [
+        "Read media/linear-search-scan.svg and inspected its rendered preview at /private/tmp/brainbuilder-library-run/linear-search-scan-preview.png. It visibly shows values [9,3,6,1], indices 0–3, comparisons 1–3, return index 2 and the dashed final cell labelled NOT READ; no clipping or contradictory labels were observed in that preview.",
+        "Independent execution of the supplied linear-loop source confirms three comparisons and return index 2, leaving value 1 uninspected.",
+        "media.alt, media.caption, content.explanation and content.answer preserve the same complete insight without the image. Both asset metadata and learner-facing prose identify the diagram as a constructed teaching example; the source facts, not the illustration, support the claims.",
+        "The ready path exists inside the run and was included by the structural digest check. Assembly explicitly retains this asset separately because the current lesson import schema has no per-lesson image-path field.",
+        "Final common-formula review: the included original SVG has an explicit teaching role and matched text alternative: distinguish zero-based result from comparison count and show the unread final value. Its disclosed answer is appropriate in this explanatory visual, not presented as an independent prediction. No generated exploration art is used as factual evidence."
+      ]
+    },
+    {
+      "taskId": "choose-linear-search--micro-comparison",
+      "verdict": "approved",
+      "reason": "The comparison uses one concrete lookup and aligned dimensions of input requirement, next action and search comparison cost. It reaches a conditional choice and explains which changed input/workload conditions could change that choice.",
+      "evidence": [
+        "run.json linear-definition and binary-contract, checked against searching.ts, support direct linear scanning on unsorted input and binary elimination only under sorted ordering.",
+        "All five slides retain the shared scenario or comparison frame. They distinguish O(log n) search comparison cost on valid sorted input from preprocessing work, avoiding a misleading total-cost comparison.",
+        "The worked decision independently resolves to index 2 after three comparisons for target 6 in [9,3,6,1]. The final answer names both the unsorted/no-preprocessing constraint and the already-sorted or repeated-lookup alternatives.",
+        "The actual parsePresentation implementation accepts and preserves the five authored slides, while the content fields independently preserve the complete question and answer.",
+        "The authored numbered slide titles name actual comparison dimensions and a scenario/conclusion across a five-slide deck. They are compatible with the retained allowance for useful slide progress; they do not turn question/explanation/answer into 01/02/03 sections. The conclusion belongs in the deck rather than an added reveal box.",
+        "Final common-formula review: each relevant slide names both methods against shared input/action/cost criteria and reaches a conditional recommendation. Its ordered dimensions are useful content organization rather than literal numbered question/explanation/answer stages. The alternatives are not hidden on separate comparison slides."
+      ]
+    },
+    {
+      "taskId": "choose-linear-search--micro-interactive-story",
+      "verdict": "approved",
+      "reason": "The authored scene graph supplies complete reader-paced carousel pages, a meaningful next-step checkpoint, explanatory feedback and remediation, and a retained final answer on every selected branch. Required timestamps remain compatible authoring metadata and do not require timed delivery.",
+      "evidence": [
+        "Independently read all four revised resources: knowledge-course-authoring/references/storyboards.md, learning-chunks.md and brainbuilder.md, and micro-interactive-story/SKILL.md. They consistently specify swipe/Previous/Next text carousels without Play, timers or automatic advancement; retain chosen-path feedback and the final answer; and reserve actual timed delivery for separately verified media or staged content.",
+        "Prior independent trace remains valid: [8,2,4,9], target 4 checks 8, 2 and 4, returns index 2 after three comparisons and leaves 9 unchecked. The unchanged complete captions and visual snapshots still agree with the supplied loop.",
+        "Executed the actual parseStoryboard and storyCarouselPages against this revision-2 draft. With no answer, available pages are start:0, start:4000 and predict, complete=false. The answer and later scene pages are not exposed past that unanswered checkpoint.",
+        "Executed all three actual checkpoint choices. next-item yields 7 pages; last-item and sort-now each yield 8 pages including reframe:0. Each path retains the exact selected feedback, ends at answer:12000 with complete=true, and contains the full canonical answer once. No duplicate canonical-answer page is appended.",
+        "Re-deriving each selected path preserves its pages and feedback. Changing only authoring durations and beat timestamps in an in-memory copy leaves page contents, branch selection and conclusions unchanged. This verifies compatible metadata rather than any timed reading rate.",
+        "Read-only web StoryPlayer.tsx and native NativeDiscovery.tsx inspection shows swipe/Previous/Next controls, checkpoint choice storage and retained feedback, with no timer or Play controls in their story carousels. This is source inspection, not browser/native execution or a claim of measured display readability.",
+        "npm run test -w packages/learning-model -- src/content-library.test.ts src/story-carousel.test.ts passed: 13 tests across 2 files. The tests cover actual import preservation, existing story paths and carousel derivation. The corrected brainbuilder.md helper source reference now matches story-carousel.ts and the package-index re-export.",
+        "The longer revision-2 timestamps remain valid schema fields, but previous pacing commentary is superseded by reader-controlled progression. No video/audio asset exists or is implied; scrolling, path completion and answer access do not independently establish mastery.",
+        "Final common-formula review: complete stable snapshots, a reachable next-item decision, diagnostic feedback, forward remediation and an explained terminal answer fulfill the shared formula within the existing story schema. Reader-controlled carousel presentation treats timestamps as compatible authoring metadata. Existing explanation and practice remain guided rather than falsely independent."
+      ]
+    },
+    {
+      "taskId": "choose-linear-search--micro-challenge",
+      "verdict": "approved",
+      "reason": "The choice, match and order games have defensible unique evaluations and explanatory solutions. Their prompts correctly frame the repeated material as guided practice.",
+      "evidence": [
+        "Independent execution for [8,2,4,9], target 4 returns index 2 after three comparisons, making choice answer index 0 correct. The other options incorrectly substitute position/count or ignore early return; the explanation addresses both errors.",
+        "Independently checked matching boundaries: a first-item match returns index 0 after one comparison; no match in four items returns -1 after four comparisons; an empty array returns -1 after zero comparisons. The three relationships are distinct.",
+        "For [9,3,6,1], target 6, the only valid listed order is compare 9, compare 3, compare 6, then return index 2. Sequential array traversal and immediate return justify the ordering, and the explanation explicitly identifies the unvisited final value.",
+        "The host parser accepts the three games in the assembled pack. Complete content.answer and game explanations provide the solution; neither the draft nor assembly claims that reading or answer reveal demonstrates independent mastery.",
+        "Final common-formula review: the actual actions require tracing, matching distinct boundary cases and ordering a necessary algorithm sequence; the game explanations diagnose errors and expose correct reasoning. Guided-practice prompts preserve the assistance distinction. The formula adds no decorative game, scoring claim or seventh task."
+      ]
+    }
+  ],
+  "pack": {
+    "verdict": "approved",
+    "reason": "Approved for the current six-draft run and selected import pack after independent review against the final canonical design skill, format consumers, reviewer, preparation registry and dependency contract. The actual brief, source excerpts, six current drafts and assembly were reread. Fresh assertions confirm that the packed explainer, title, fallback explanation/steps/answer and games exactly match their mapped worked-example and challenge drafts. The actual content-library and carousel test run passes 13 tests across 2 files; the bounded dependency audit also passes all 13 pipeline tests. The old run retains its version-1 registry snapshot, no preparation field and exactly six original task IDs. The current registry is version 2 with micro-content-design only in preparation, while eight consuming skills declare it in dependencies.json. The checker incorporates the shared skill and its transitive resources into this old run’s digest without adding a draft or rewriting history; temporary-copy tests verified changed shared instructions invalidate the digest, and missing/cyclic dependencies reject. This is current-content approval against new guidance, not proof that the original author invoked a later-created skill. Formula principles remain flexible, source-supported editorial guidance rather than literal headings, a required page count, a seventh format or demonstrated learning gains. The asset remains an included authoring diagram outside the lesson image-import schema. No repository edits, new authoring run, browser/native execution or publication occurred during this refresh."
+  }
+}

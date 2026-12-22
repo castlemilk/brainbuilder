@@ -1,0 +1,35 @@
+{
+  "id": "technique-greedy-exchange--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-greedy"
+  ],
+  "objective": "Apply the half-open meeting compatibility rule.",
+  "status": "draft",
+  "content": {
+    "title": "Why does the earliest finishing meeting leave the most room?",
+    "question": "What does compatibleMeetingCount return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[0,1,3,5],[8,3,5,7]]. Let g be the available meeting finishing earliest, and o the first meeting in an optimal schedule. Since end(g)≤end(o), replacing o with g leaves every later optimal meeting compatible and preserves the meeting count. Therefore some optimal schedule begins with g. Repeat the same argument among meetings starting after g ends. This proves a safe local choice for the unweighted count objective; it does not maximize unequal rewards. Accepted meetings are compatible and last is their final finish time. There is an optimal full schedule whose accepted prefix matches these greedy choices.",
+    "answer": "Result: 3. Accepted meetings are compatible and last is their final finish time. There is an optimal full schedule whose accepted prefix matches these greedy choices.",
+    "steps": [
+      {
+        "title": "State a teaching contract",
+        "body": "Meetings are [0,8], [1,3], [3,5], [5,7]. A meeting starting exactly when the previous ends is compatible: start≥lastFinish. All meetings count equally."
+      },
+      {
+        "title": "Order by the proven criterion",
+        "body": "Finish-time sorting gives [1,3], [3,5], [5,7], [0,8]. Accept [1,3] first. Choosing earliest start [0,8] instead would block the other three."
+      },
+      {
+        "title": "Continue with the remainder",
+        "body": "Accept [3,5] because 3≥3, then [5,7] because 5≥5. Reject [0,8] because 0<7. The checked maximum count is 3."
+      },
+      {
+        "title": "Resolve the proof's limits",
+        "body": "The first optimal choice can be exchanged for the earliest finish without harming later choices, and that proof repeats. If [0,8] were worth 100 and the other meetings worth 1 each, count-maximizing greedy would miss the best reward; weighted interval scheduling needs a different state and recurrence."
+      }
+    ]
+  }
+}

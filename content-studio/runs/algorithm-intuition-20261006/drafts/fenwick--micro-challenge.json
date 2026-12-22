@@ -1,0 +1,228 @@
+{
+  "id": "fenwick--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 2,
+  "objective": "Follow prefix-query blocks and point-update blocks in one-based indexing, using an assignment delta correctly.",
+  "sourceIds": [
+    "fenwick-original"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Three decisions: Fenwick trees: add clever receipt bundles",
+    "question": "One-based receipt values are [3,1,4,2,5,6,7,8]. For prefix(6), start at i=6 and repeatedly set i=i−lowbit(i) until 0. Select ALL entries read by that path.",
+    "explanation": "Select actual board objects in three increasingly demanding cases. Commit an answer before feedback. A hint or worked answer stays recorded through restart; success records only this bounded decision practice.",
+    "answer": "Total six receipts with two bundles: tree[6] and tree[4]. tree[6]=5+6=11 covers positions 5–6. tree[4]=3+1+4+2=10 covers positions 1–4. The query jumps clear one set bit at a time: binary 110→100→0. Sum 11+10=21 matches the first six receipts.\nAdd one more receipt without overlap: tree[7] and tree[6] and tree[4]. Read 7's one-position block, then 6's positions 5–6, then 4's positions 1–4. They partition the desired prefix, so 7+11+10=28. A stored block's endpoint is not its sum and is not always its length.\nUpdate every bundle containing the changed receipt: tree[3] and tree[4] and tree[8]. The update path is 3→4→8→16, then stop because n=8. The changed entries become tree[3]=9, tree[4]=15 and tree[8]=41. All other stored intervals exclude position 3, so their sums remain valid."
+  },
+  "games": [
+    {
+      "kind": "intuition-board",
+      "id": "fenwick-prefix-six",
+      "title": "Total six receipts with two bundles",
+      "level": "guided",
+      "prompt": "One-based receipt values are [3,1,4,2,5,6,7,8]. For prefix(6), start at i=6 and repeatedly set i=i−lowbit(i) until 0. Select ALL entries read by that path.",
+      "hint": "lowbit(6)=2, so read tree[6] and jump to 4. lowbit(4)=4, so read tree[4] and then stop at 0.",
+      "success": "Read tree[6] and tree[4]. Their disjoint bundles total 21.",
+      "misconception": "tree[6] covers only positions 5–6, not the first six. Adding tree[5] would overlap it; tree[8] includes unwanted positions 7–8. Follow 6→4→0, reading no entry at 0.",
+      "board": {
+        "caption": "Internal positions are one-based. Entry labels show inclusive bundle endpoints, not half-open intervals.",
+        "tiles": [
+          {
+            "id": "t1",
+            "label": "tree[1]",
+            "detail": "Positions 1–1 · sum 3",
+            "amount": 3
+          },
+          {
+            "id": "t2",
+            "label": "tree[2]",
+            "detail": "Positions 1–2 · sum 4",
+            "amount": 4
+          },
+          {
+            "id": "t3",
+            "label": "tree[3]",
+            "detail": "Positions 3–3 · sum 4",
+            "amount": 4
+          },
+          {
+            "id": "t4",
+            "label": "tree[4]",
+            "detail": "Positions 1–4 · sum 10",
+            "amount": 10
+          },
+          {
+            "id": "t5",
+            "label": "tree[5]",
+            "detail": "Positions 5–5 · sum 5",
+            "amount": 5
+          },
+          {
+            "id": "t6",
+            "label": "tree[6]",
+            "detail": "Positions 5–6 · sum 11",
+            "amount": 11
+          },
+          {
+            "id": "t7",
+            "label": "tree[7]",
+            "detail": "Positions 7–7 · sum 7",
+            "amount": 7
+          },
+          {
+            "id": "t8",
+            "label": "tree[8]",
+            "detail": "Positions 1–8 · sum 36",
+            "amount": 36
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "t6",
+        "t4"
+      ],
+      "metrics": {
+        "label": "Selected bundle sum",
+        "target": 21
+      },
+      "explanation": "tree[6]=5+6=11 covers positions 5–6. tree[4]=3+1+4+2=10 covers positions 1–4. The query jumps clear one set bit at a time: binary 110→100→0. Sum 11+10=21 matches the first six receipts."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "fenwick-prefix-seven",
+      "title": "Add one more receipt without overlap",
+      "level": "apply",
+      "prompt": "Use the same one-based values [3,1,4,2,5,6,7,8]. Select ALL entries visited by prefix(7), following i=i−lowbit(i). Do not select arbitrary bundles with the same total.",
+      "hint": "7 has lowbit 1. After reading its one-receipt bundle, jump to 6 and continue the earlier prefix path.",
+      "success": "The path reads tree[7], tree[6], tree[4], giving 28.",
+      "misconception": "A prefix walk is uniquely determined: 7→6→4→0. tree[8] includes position 8, and extra entries such as tree[5] overlap bundles already read. Numerical coincidence is not a valid query path.",
+      "board": {
+        "caption": "Entry endpoints are inclusive and one-based. Prefix(7) includes positions 1 through 7.",
+        "tiles": [
+          {
+            "id": "t1",
+            "label": "tree[1]",
+            "detail": "Positions 1–1 · sum 3",
+            "amount": 3
+          },
+          {
+            "id": "t2",
+            "label": "tree[2]",
+            "detail": "Positions 1–2 · sum 4",
+            "amount": 4
+          },
+          {
+            "id": "t3",
+            "label": "tree[3]",
+            "detail": "Positions 3–3 · sum 4",
+            "amount": 4
+          },
+          {
+            "id": "t4",
+            "label": "tree[4]",
+            "detail": "Positions 1–4 · sum 10",
+            "amount": 10
+          },
+          {
+            "id": "t5",
+            "label": "tree[5]",
+            "detail": "Positions 5–5 · sum 5",
+            "amount": 5
+          },
+          {
+            "id": "t6",
+            "label": "tree[6]",
+            "detail": "Positions 5–6 · sum 11",
+            "amount": 11
+          },
+          {
+            "id": "t7",
+            "label": "tree[7]",
+            "detail": "Positions 7–7 · sum 7",
+            "amount": 7
+          },
+          {
+            "id": "t8",
+            "label": "tree[8]",
+            "detail": "Positions 1–8 · sum 36",
+            "amount": 36
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "t7",
+        "t6",
+        "t4"
+      ],
+      "metrics": {
+        "label": "Selected bundle sum",
+        "target": 28
+      },
+      "explanation": "Read 7's one-position block, then 6's positions 5–6, then 4's positions 1–4. They partition the desired prefix, so 7+11+10=28. A stored block's endpoint is not its sum and is not always its length."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "fenwick-set-delta",
+      "title": "Update every bundle containing the changed receipt",
+      "level": "transfer",
+      "prompt": "Start again with [3,1,4,2,5,6,7,8]. Assign ONE-BASED position 3 from 4 to 9, so the delta is +5. Select ALL tree entries visited by the update path i=i+lowbit(i), stopping beyond 8.",
+      "hint": "Start at 3. Add lowbit(3)=1 to reach 4, then add lowbit(4)=4 to reach 8.",
+      "success": "Update tree[3], tree[4] and tree[8], adding 5 to each.",
+      "misconception": "The query path moves left; an update moves to larger containing bundles. tree[2] does not contain position 3, and tree[6] covers only positions 5–6. Add delta 5, not new value 9, or the old 4 gets counted again.",
+      "board": {
+        "caption": "Old entries before assignment. New receipt values will be [3,1,9,2,5,6,7,8].",
+        "tiles": [
+          {
+            "id": "t1",
+            "label": "tree[1]",
+            "detail": "Positions 1–1 · old sum 3"
+          },
+          {
+            "id": "t2",
+            "label": "tree[2]",
+            "detail": "Positions 1–2 · old sum 4"
+          },
+          {
+            "id": "t3",
+            "label": "tree[3]",
+            "detail": "Positions 3–3 · old sum 4"
+          },
+          {
+            "id": "t4",
+            "label": "tree[4]",
+            "detail": "Positions 1–4 · old sum 10"
+          },
+          {
+            "id": "t5",
+            "label": "tree[5]",
+            "detail": "Positions 5–5 · old sum 5"
+          },
+          {
+            "id": "t6",
+            "label": "tree[6]",
+            "detail": "Positions 5–6 · old sum 11"
+          },
+          {
+            "id": "t7",
+            "label": "tree[7]",
+            "detail": "Positions 7–7 · old sum 7"
+          },
+          {
+            "id": "t8",
+            "label": "tree[8]",
+            "detail": "Positions 1–8 · old sum 36"
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "t3",
+        "t4",
+        "t8"
+      ],
+      "explanation": "The update path is 3→4→8→16, then stop because n=8. The changed entries become tree[3]=9, tree[4]=15 and tree[8]=41. All other stored intervals exclude position 3, so their sums remain valid."
+    }
+  ],
+  "hostContract": "IntuitionPuzzle serializable selection-board contract, not a MicroGame import. Actual board manipulation and exact-set evaluation are preserved in assembly and shared rules; no artificial choice/match/order trio is fabricated."
+}

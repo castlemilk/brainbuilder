@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Deslop screenshot review</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: clamp(16px, 3vw, 40px); max-width: 1680px; font: 16px/1.5 system-ui, sans-serif; color: #202824; background: #f6f7f4; }
+h1, h2 { margin: 0; line-height: 1.2; }
+p { margin: 0; }
+a { color: #165747; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid #165747; outline-offset: 4px; }
+main { overflow-wrap: anywhere; }
+nav ul { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 0; list-style: none; }
+header, section { display: grid; gap: 12px; }
+section { margin-top: 32px; padding-top: 20px; border-top: 1px solid #cbd4ce; }
+.summary { max-width: 80ch; white-space: pre-line; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+figure { margin: 0; }
+figcaption { margin-bottom: 6px; font-weight: 600; }
+img { display: block; max-width: 100%; height: auto; border: 1px solid #cbd4ce; }
+.missing { padding: 12px; border: 1px dashed #8b9790; }
+@media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body><main>
+<header><h1>Deslop screenshot review</h1><p class="summary">For you now shows one lesson and waits for the learner. The Reading column direction keeps the idea and study action together, with room for the existing illustrations.
+
+12 initial issues. Four findings were open at the first recheck, including sidebar navigation, phone spacing, long-session history and sample progress. Zero known issues remain from that list after the second recheck, a 100% reduction from the initial count.
+
+319 web tests and 305 learning-model tests passed. Both typechecks and the production web build passed. The in-app browser checked 38 routes at five widths. See the first and feed pairs for the reader changes.
+
+Verification is incomplete for the standalone Playwright suite because Chromium could not start. The review covered visual cleanup, React behaviour, component composition, interaction states, visual hierarchy and responsive app layout. Composition was reviewed manually because the dedicated guide was unavailable. The landing-page gate does not apply. The direction notes include the evidence, decisions and remaining limits.</p></header>
+<nav aria-label="Review sections"><ul><li><a href="#comparison-1">browse 1440</a></li><li><a href="#comparison-2">browse 390</a></li><li><a href="#comparison-3">course 1440</a></li><li><a href="#comparison-4">course 390</a></li><li><a href="#comparison-5">feed 1440</a></li><li><a href="#comparison-6">feed 390</a></li><li><a href="#comparison-7">first 1440</a></li><li><a href="#comparison-8">first 390</a></li><li><a href="#comparison-9">home 1440</a></li><li><a href="#comparison-10">home 390</a></li><li><a href="#comparison-11">learn 1440</a></li><li><a href="#comparison-12">learn 390</a></li><li><a href="#comparison-13">play 1440</a></li><li><a href="#comparison-14">play 390</a></li><li><a href="#comparison-15">practice 1440</a></li><li><a href="#comparison-16">practice 390</a></li><li><a href="#comparison-17">progress 1440</a></li><li><a href="#comparison-18">progress 390</a></li><li><a href="#comparison-19">saved 1440</a></li><li><a href="#comparison-20">saved 390</a></li><li><a href="#comparison-21">settings 1440</a></li><li><a href="#comparison-22">settings 390</a></li><li><a href="#comparison-23">topic 1440</a></li><li><a href="#comparison-24">topic 390</a></li><li><a href="#directions">Creative directions</a></li></ul></nav>
+<section id="comparison-1"><h2>browse 1440</h2>
+<p>The title leads each result. Search, type and subject controls share a single list.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/browse-1440.png"><img src="before/browse-1440.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/browse-1440.png"><img src="after/browse-1440.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-2"><h2>browse 390</h2>
+<p>Shorter rows leave more space for results and keep the custom path builder available.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/browse-390.png"><img src="before/browse-390.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/browse-390.png"><img src="after/browse-390.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-3"><h2>course 1440</h2>
+<p>The next unit is open and the other units can be expanded. A new learner sees 3 of 92 lesson links initially.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/course-1440.png"><img src="before/course-1440.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/course-1440.png"><img src="after/course-1440.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-4"><h2>course 390</h2>
+<p>The next lesson, enrolment and first three lesson links are easy to reach.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/course-390.png"><img src="before/course-390.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/course-390.png"><img src="after/course-390.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-5"><h2>feed 1440</h2>
+<p>The old stream continued appending articles on its own. The new reader shows one idea after one deliberate advance. The next idea in this run was a probability challenge.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/feed-1440.png"><img src="before/feed-1440.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/feed-1440.png"><img src="after/feed-1440.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-6"><h2>feed 390</h2>
+<p>A single challenge and a link to its lesson replace the scrolling stack. The counter reads 2 / 108.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/feed-390.png"><img src="before/feed-390.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/feed-390.png"><img src="after/feed-390.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-7"><h2>first 1440</h2>
+<p>For you opens directly on the first lesson. Interests remain available in the header.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/first-1440.png"><img src="before/first-1440.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/first-1440.png"><img src="after/first-1440.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-8"><h2>first 390</h2>
+<p>The study action now fits above the bottom navigation at 390 × 844.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/first-390.png"><img src="before/first-390.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/first-390.png"><img src="after/first-390.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-9"><h2>home 1440</h2>
+<p>The actual session title and its start action lead. Additional paths are grouped under Explore.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/home-1440.png"><img src="before/home-1440.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/home-1440.png"><img src="after/home-1440.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-10"><h2>home 390</h2>
+<p>The lesson and start action fit ahead of the list of other destinations.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/home-390.png"><img src="before/home-390.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/home-390.png"><img src="after/home-390.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-11"><h2>learn 1440</h2>
+<p>The session controls and next two ideas sit side by side. More ideas opens the longer list.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/learn-1440.png"><img src="before/learn-1440.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/learn-1440.png"><img src="after/learn-1440.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-12"><h2>learn 390</h2>
+<p>Both planned ideas are visible without repeating the same artwork and labels.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/learn-390.png"><img src="before/learn-390.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/learn-390.png"><img src="after/learn-390.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-13"><h2>play 1440</h2>
+<p>Games identify what they teach. Practice labs wait for an explicit choice.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/play-1440.png"><img src="before/play-1440.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/play-1440.png"><img src="after/play-1440.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-14"><h2>play 390</h2>
+<p>The four quick games use shorter subject labels and compact illustrations.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/play-390.png"><img src="before/play-390.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/play-390.png"><img src="after/play-390.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-15"><h2>practice 1440</h2>
+<p>The first 12 exercises are listed. Search still covers all 58.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/practice-1440.png"><img src="before/practice-1440.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/practice-1440.png"><img src="after/practice-1440.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-16"><h2>practice 390</h2>
+<p>Title-first rows and on-demand filters leave room for the exercise list.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/practice-390.png"><img src="before/practice-390.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/practice-390.png"><img src="after/practice-390.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-17"><h2>progress 1440</h2>
+<p>Course completion is separate from the links to review and planning tools.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/progress-1440.png"><img src="before/progress-1440.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/progress-1440.png"><img src="after/progress-1440.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-18"><h2>progress 390</h2>
+<p>The first session action and actual course progress lead the page.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/progress-390.png"><img src="before/progress-390.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/progress-390.png"><img src="after/progress-390.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-19"><h2>saved 1440</h2>
+<p>A single empty state links to lessons. Import remains available separately.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/saved-1440.png"><img src="before/saved-1440.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/saved-1440.png"><img src="after/saved-1440.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-20"><h2>saved 390</h2>
+<p>Empty collections and repeated tabs are out of the way.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/saved-390.png"><img src="before/saved-390.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/saved-390.png"><img src="after/saved-390.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-21"><h2>settings 1440</h2>
+<p>Five settings destinations now share a single list.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/settings-1440.png"><img src="before/settings-1440.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/settings-1440.png"><img src="after/settings-1440.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-22"><h2>settings 390</h2>
+<p>The settings list fits on one screen, with fewer headings and repeated descriptions.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/settings-390.png"><img src="before/settings-390.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/settings-390.png"><img src="after/settings-390.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-23"><h2>topic 1440</h2>
+<p>The catalogue lists modules in order. Sample completion percentages and premature check marks have been removed.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/topic-1440.png"><img src="before/topic-1440.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/topic-1440.png"><img src="after/topic-1440.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="comparison-24"><h2>topic 390</h2>
+<p>The first module and its lesson link now fit below the five choices.</p>
+<div class="pair"><figure><figcaption>Before</figcaption><a href="before/topic-390.png"><img src="before/topic-390.png" alt="Before screenshot, open full size" loading="lazy"></a></figure><figure><figcaption>After</figcaption><a href="after/topic-390.png"><img src="after/topic-390.png" alt="After screenshot, open full size" loading="lazy"></a></figure></div></section>
+<section id="directions"><h2>Creative directions</h2><div class="pair"><figure><figcaption>open book</figcaption><a href="directions/open-book.png"><img src="directions/open-book.png" alt="Generated concept, open full size" loading="lazy"></a></figure><figure><figcaption>Selected · reading column</figcaption><a href="directions/selected-reading-column.png"><img src="directions/selected-reading-column.png" alt="Generated concept, open full size" loading="lazy"></a></figure></div><p><a href="directions/notes.md">Prompts and direction decision</a></p></section>
+</main></body></html>

@@ -1,0 +1,35 @@
+{
+  "id": "technique-monotonic-stack--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Maintain a stack of indices rather than values.",
+  "status": "draft",
+  "content": {
+    "title": "Which unresolved readings can this warmer day settle?",
+    "question": "What does nextGreaterDistances return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[6,5,5,8,7]]. Unresolved indices in the stack have nonincreasing readings from bottom to top. A new reading greater than the top is the first greater reading for that index: no intervening reading settled it, or it would already have been removed. Pop that index, write the index distance, and repeat until the new reading cannot settle the top. Lower readings hidden deeper can be reached only after all later, no-higher top readings have been settled. Each index is pushed once and popped at most once, giving O(n) total work even though one arrival can pop many indices. The stack holds increasing indices with nonincreasing reading values. None has seen a strictly greater value to its right among positions already processed; resolved answers record the first such position.",
+    "answer": "Result: [3,2,1,0,0]. The stack holds increasing indices with nonincreasing reading values. None has seen a strictly greater value to its right among positions already processed; resolved answers record the first such position.",
+    "steps": [
+      {
+        "title": "Store positions that still need answers",
+        "body": "Teaching example: readings=[6,5,5,8,7]. At i=0 push 0; at i=1 push 1. At i=2, 5 is not greater than 5, so push 2. Stack indices [0,1,2] represent readings [6,5,5]."
+      },
+      {
+        "title": "Settle the newest unresolved position",
+        "body": "At i=3, reading 8>reading[2]=5. Pop j=2 and write answer[2]=3-2=1."
+      },
+      {
+        "title": "Settle every newly eligible position",
+        "body": "Still at i=3, pop j=1 with answer 2, then j=0 with answer 3. Push index 3. The same warmer arrival is first for all three earlier positions."
+      },
+      {
+        "title": "Leave unresolved answers zero",
+        "body": "At i=4, 7 is not greater than 8, so push 4. No later readings remain. Indices 3 and 4 keep 0. Verified output: [3,2,1,0,0]."
+      }
+    ]
+  }
+}

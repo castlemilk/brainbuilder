@@ -1,0 +1,68 @@
+{
+  "id": "sample-variation--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-long-run", "openstax-sample-proportion", "psu-sampling-distributions", "authoring-checks"],
+  "objective": "Distinguish a model probability from an observed sample proportion and explain why a finite sample need not match the model exactly.",
+  "content": {
+    "title": "A model meets a finite record",
+    "question": "The bag model is 0.5 blue, but a ten-draw record is 0.4. What does each number mean?",
+    "explanation": "The story distinguishes a fixed model from a variable sample statistic. The checkpoint asks the learner to label the two numbers, then the final scene explains the careful long-run tendency: repeated larger samples generally show less spread around the model, while no single sample is guaranteed to be closer.",
+    "answer": "0.5 is the model probability from the bag; 0.4 is the observed proportion in one ten-draw sample. The sample need not match the model exactly. Larger repeated samples tend to stabilise around the model, without a per-sample guarantee."
+  },
+  "story": {
+    "version": 1,
+    "id": "sample-variation-two-numbers-story",
+    "revision": 1,
+    "title": "Model, record, and variation",
+    "entry": "model-state",
+    "scenes": [
+      {
+        "id": "model-state",
+        "kind": "explain",
+        "title": "Start with the model",
+        "durationMs": 6000,
+        "beats": [
+          {"atMs": 0, "caption": "Before a replacement draw, three of six counters are blue. The model probability is p=3/6=0.5.", "visual": {"kind": "statement", "items": ["model", "3 blue", "6 total", "p=0.5"], "emphasis": 3}},
+          {"atMs": 2000, "caption": "Now record ten replacement draws. The constructed record contains four blue results.", "visual": {"kind": "steps", "items": ["10 draws", "4 blue results", "record one finite sample"], "emphasis": 1}},
+          {"atMs": 4000, "caption": "The record's proportion is 4/10=0.4. It may differ because random samples vary.", "visual": {"kind": "statement", "items": ["model p=0.5", "sample p-hat=0.4", "same bag, different meaning"], "emphasis": 2}}
+        ],
+        "next": "label-numbers"
+      },
+      {
+        "id": "label-numbers",
+        "kind": "checkpoint",
+        "title": "Label the two fractions",
+        "prompt": "Which statement correctly labels 0.5 and 0.4?",
+        "options": [
+          {"id": "model-sample", "label": "0.5 is the model; 0.4 is this sample's observed proportion", "feedback": "Correct. The bag fixes the model, while the ten recorded outcomes produce this sample proportion.", "correct": true, "next": "finish-variation"},
+          {"id": "sample-model", "label": "0.4 is the model; 0.5 is this sample's proportion", "feedback": "The counts point the other way: 3/6 describes the bag, while 4/10 describes the ten-draw record.", "correct": false, "next": "repair-variation"},
+          {"id": "changed-model", "label": "The sample changed the model to 0.4", "feedback": "A finite record does not rewrite the bag model. It is an observation that can differ from the model.", "correct": false, "next": "repair-variation"}
+        ]
+      },
+      {
+        "id": "repair-variation",
+        "kind": "explain",
+        "title": "Keep the objects separate",
+        "durationMs": 4000,
+        "beats": [
+          {"atMs": 0, "caption": "Ask 'what was possible before a draw?' That is the model: 3 blue out of 6, or 0.5.", "visual": {"kind": "statement", "items": ["possible counters", "3/6", "model p=0.5"], "emphasis": 2}},
+          {"atMs": 2000, "caption": "Ask 'what happened in ten draws?' That is the sample: 4 blue out of 10, or 0.4.", "visual": {"kind": "statement", "items": ["recorded results", "4/10", "sample p-hat=0.4"], "emphasis": 2}}
+        ],
+        "next": "finish-variation"
+      },
+      {
+        "id": "finish-variation",
+        "kind": "explain",
+        "title": "A finite sample can vary",
+        "durationMs": 4000,
+        "beats": [
+          {"atMs": 0, "caption": "0.4 does not have to equal 0.5. The sample is finite, so chance can put its proportion above or below the model.", "visual": {"kind": "statement", "items": ["p=0.5", "p-hat=0.4", "finite samples vary"], "emphasis": 2}},
+          {"atMs": 2000, "caption": "Across repeated independent samples, larger samples tend to show less spread around the model. That is a tendency, not a promise for each run.", "visual": {"kind": "steps", "items": ["repeat samples", "larger n tends to stabilise", "no guaranteed closest run"], "emphasis": 1}}
+        ],
+        "next": null
+      }
+    ]
+  }
+}

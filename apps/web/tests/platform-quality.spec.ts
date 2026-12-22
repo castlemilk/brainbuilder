@@ -1,7 +1,11 @@
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
-import { buildAlgorithmsDataStructuresCourse, type CourseBlock } from "@brainbuilder/courseware";
+import { buildAlgorithmsDataStructuresCourse, computeCourseCoverage, getTechniqueLesson, type CourseBlock } from "@brainbuilder/courseware";
 
-const coreRoutes = ["/", "/signin", "/browse", "/feed", "/play", "/library", "/progress", "/courses/algorithms-data-structures"] as const;
+const course = buildAlgorithmsDataStructuresCourse();
+const coreRoutes = [
+  "/", "/signin", "/browse", "/learn", "/feed", "/play", "/library", "/progress",
+  "/courses/dynamic-programming", `/courses/${course.id}`
+];
 
 function routeLabel(path: string, testInfo: TestInfo) {
   return `${testInfo.project.name} ${path}`;
@@ -19,10 +23,12 @@ async function expectNoConsoleOrPageErrors(page: Page, action: () => Promise<unk
 
   page.on("console", onConsole);
   page.on("pageerror", onPageError);
-  await action();
-  await page.waitForLoadState("networkidle");
-  page.off("console", onConsole);
-  page.off("pageerror", onPageError);
+  try {
+    await action();
+  } finally {
+    page.off("console", onConsole);
+    page.off("pageerror", onPageError);
+  }
 
   expect({ consoleErrors, pageErrors }, label).toEqual({ consoleErrors: [], pageErrors: [] });
 }
@@ -63,9 +69,9 @@ async function expectInteractiveElementsNamed(page: Page, label: string) {
       }
 
       if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement) {
-        const label = element.id ? document.querySelector(`label[for="${CSS.escape(element.id)}"]`)?.textContent?.trim() : "";
+        const label = Array.from(element.labels ?? []).map(item => item.textContent?.trim()).join(" ");
         const placeholder = element instanceof HTMLSelectElement ? "" : element.placeholder;
-        return label || placeholder || element.value;
+        return label || placeholder || element.title;
       }
 
       const text = element.textContent?.replace(/\s+/g, " ").trim();
@@ -98,8 +104,12 @@ async function expectMobileTouchTargets(page: Page, label: string) {
     return Array.from(document.querySelectorAll("button, a, input, textarea, select, [role='button'], [role='link']"))
       .filter(isVisible)
       .map((element) => {
-        const rect = element.getBoundingClientRect();
-        const text = element.getAttribute("aria-label") || element.textContent?.replace(/\s+/g, " ").trim() || element.tagName.toLowerCase();
+        // A wrapped radio or checkbox can be activated anywhere in its label.
+        const target = element instanceof HTMLInputElement && ["radio", "checkbox"].includes(element.type)
+          ? element.closest("label") ?? element
+          : element;
+        const rect = target.getBoundingClientRect();
+        const text = target.getAttribute("aria-label") || element.textContent?.replace(/\s+/g, " ").trim() || element.tagName.toLowerCase();
         return {
           text: text.slice(0, 80),
           width: Math.round(rect.width),
@@ -114,16 +124,17 @@ async function expectMobileTouchTargets(page: Page, label: string) {
 
 async function expectRouteQuality(page: Page, path: string, testInfo: TestInfo) {
   const label = routeLabel(path, testInfo);
-  await expectNoConsoleOrPageErrors(page, () => page.goto(path), label);
-  await expect(page.locator("main h1").first(), `${label} has a visible page heading`).toBeVisible();
-  await expect(page.locator("main"), `${label} has meaningful rendered content`).toContainText(/[A-Za-z0-9].{120,}/);
-  await expect(page.getByText(/lesson not found|course lesson unavailable|not implemented|coming soon/i), label).toHaveCount(0);
-  await expectNoHorizontalOverflow(page, label);
-  await expectInteractiveElementsNamed(page, label);
-
-  if (testInfo.project.name.includes("mobile")) {
-    await expectMobileTouchTargets(page, label);
-  }
+  await expectNoConsoleOrPageErrors(page, async () => {
+    await page.goto(path);
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 1 }).first(), `${label} has a visible page heading`).toBeVisible();
+    await expect(main, `${label} has meaningful rendered content`).toContainText(/[A-Za-z0-9][\s\S]{120,}/);
+    await expect(main.getByText(/lesson not found|course lesson unavailable|not implemented|coming soon/i), label).toHaveCount(0);
+    await page.evaluate(() => document.fonts.ready);
+    await expectNoHorizontalOverflow(page, label);
+    await expectInteractiveElementsNamed(page, label);
+    if (testInfo.project.use.isMobile) await expectMobileTouchTargets(page, label);
+  }, label);
 }
 
 function blockTeachesMaterial(block: CourseBlock) {
@@ -141,30 +152,24 @@ function blockTeachesMaterial(block: CourseBlock) {
 function visibleBlockAnchor(block: CourseBlock) {
   if (block.kind === "quiz") return block.question;
   if (block.kind === "reflection") return block.prompt;
-  if (block.kind === "project") return block.title;
   return block.title;
 }
 
 test("learning platform routes are navigable, responsive, accessible, and error-free", async ({ page }, testInfo) => {
-  const course = buildAlgorithmsDataStructuresCourse();
-  const lessonRoutes = course.units.flatMap((unit) => unit.lessons.map((lesson) => `/courses/${course.id}/lessons/${lesson.id}`));
-
-  for (const path of [...coreRoutes, ...lessonRoutes]) {
-    await expectRouteQuality(page, path, testInfo);
-
-    if (path.includes("/lessons/")) {
-      await expect(page.locator("[data-animated-stage], [data-animated-diagram]").first(), routeLabel(path, testInfo)).toBeVisible();
-      await expect(page.locator("section[aria-label='Lesson teaching notes']").first(), routeLabel(path, testInfo)).toBeVisible();
-    }
+  test.setTimeout(120_000);
+  for (const path of coreRoutes) {
+    await test.step(path, () => expectRouteQuality(page, path, testInfo));
   }
 });
 
-test("algorithms course inventory contains real multimodal learning material for every lesson", async ({ page }) => {
-  const course = buildAlgorithmsDataStructuresCourse();
-  const lessons = course.units.flatMap((unit) => unit.lessons);
+test("algorithms course inventory contains real multimodal learning material for every lesson", () => {
+  const lessons = course.units.flatMap(unit => unit.lessons);
+  const coverage = computeCourseCoverage(course);
 
-  expect(course.units, "course has enough scaffold for a full learning path").toHaveLength(8);
-  expect(lessons, "course exposes 24 micro lessons").toHaveLength(24);
+  expect(coverage.unitCount).toBeGreaterThanOrEqual(21);
+  expect(coverage.lessonCount).toBeGreaterThanOrEqual(92);
+  expect(new Set(lessons.map(lesson => lesson.id)).size).toBe(lessons.length);
+  expect(coverage.rendererFamilies).toEqual(expect.arrayContaining(["d3", "three", "skia", "anime", "svg"]));
 
   for (const lesson of lessons) {
     const blockKinds = new Set(lesson.blocks.map((block) => block.kind));
@@ -177,13 +182,32 @@ test("algorithms course inventory contains real multimodal learning material for
     expect([...blockKinds].some((kind) => ["diagram", "simulation", "code-trace", "lab", "project"].includes(kind)), `${lesson.title} has a visual or interactive block`).toBe(true);
     expect([...blockKinds].some((kind) => ["quiz", "lab", "project"].includes(kind)), `${lesson.title} has reinforcement`).toBe(true);
     expect(modalities.size, `${lesson.title} uses multiple modalities`).toBeGreaterThanOrEqual(3);
-
-    await page.goto(`/courses/${course.id}/lessons/${lesson.id}`);
-    await expect(page.getByRole("heading", { level: 1, name: lesson.title })).toBeVisible();
-    await expect(page.getByText(lesson.summary).first()).toBeVisible();
-    for (const block of lesson.blocks) {
-      const visibleAnchor = visibleBlockAnchor(block);
-      await expect(page.getByText(visibleAnchor).first(), `${lesson.title} renders ${visibleAnchor}`).toBeVisible();
-    }
   }
 });
+
+// Visit each lesson once. Group by unit to isolate failures and give larger
+// catalogues a fresh timeout for each unit, without increasing startup costs per lesson.
+for (const unit of course.units) {
+  test(`course content and interactive stages render throughout ${unit.title}`, async ({ page }, testInfo) => {
+    test.setTimeout(120_000);
+    for (const lesson of unit.lessons) {
+      await test.step(lesson.title, async () => {
+        await expectRouteQuality(page, `/courses/${course.id}/lessons/${lesson.id}`, testInfo);
+        await expect(page.getByRole("heading", { level: 1, name: lesson.title, exact: true })).toBeVisible();
+        await expect(page.getByText(lesson.summary, { exact: true }).first()).toBeVisible();
+        await expect(page.locator("[data-animated-stage], [data-animated-diagram]").first()).toBeVisible();
+        if (getTechniqueLesson(lesson.id)) {
+          await expect(page.getByRole("region", { name: "JavaScript pattern source" })).toBeVisible();
+          await expect(page.getByRole("region", { name: "Python pattern source" })).toBeVisible();
+        } else {
+          await expect(page.getByRole("region", { name: "Lesson teaching notes" })).toBeVisible();
+        }
+        for (const block of lesson.blocks) {
+          const article = page.locator(`article[id="${block.id}"]`);
+          const anchor = visibleBlockAnchor(block);
+          await expect(article.getByText(anchor, { exact: true }).first(), `${lesson.title} renders ${anchor}`).toBeVisible();
+        }
+      });
+    }
+  });
+}

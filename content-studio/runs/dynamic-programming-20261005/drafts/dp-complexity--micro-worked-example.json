@@ -1,0 +1,34 @@
+{
+  "id": "dp-complexity--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-costs"
+  ],
+  "objective": "Derive work from state count and candidates per state.",
+  "status": "draft",
+  "content": {
+    "title": "Why is O(nW) not always polynomial in input length?",
+    "question": "What does knapsackAccounting return for the constructed teaching input, and why?",
+    "explanation": "Input: [[2,4],[3,8],6]. The teaching function computes the ordinary once-only at-most knapsack table and also returns [optimalValue, allocatedCells, nonbaseCellsEvaluated]. For n items and capacity W, the table has (n+1)(W+1) cells and evaluates n(W+1) nonbase cells. Each cell tries at most skip and take. The no-items row is initialized to zero, and every other table cell is allocated before evaluation. Counters record cells, not exact CPU instructions.",
+    "steps": [
+      {
+        "title": "Count allocation separately",
+        "body": "There are 3 rows and 7 capacities, so 21 cells are allocated. No nonbase row has yet been evaluated."
+      },
+      {
+        "title": "Count one row of states",
+        "body": "Processing item (2,3) evaluates capacities 0 through 6, seven cells. Each checks skip and, if legal, take."
+      },
+      {
+        "title": "Count the completed computation",
+        "body": "Two item rows evaluate 2×7 = 14 cells. Both items fit at total weight 6, giving optimal value 11."
+      },
+      {
+        "title": "Interpret the bound",
+        "body": "The returned record is [11,21,14]. These exact counters verify the state dimensions; asymptotic time is O(nW) under constant-cost numeric operations, not O(n log W)."
+      }
+    ],
+    "answer": "Verified result: [11,21,14]. After i item rows, evaluated = i(W+1) and the first i rows have correct optimal values; allocated remains (n+1)(W+1)."
+  }
+}

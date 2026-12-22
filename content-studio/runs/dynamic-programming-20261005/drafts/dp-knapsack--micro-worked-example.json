@@ -1,0 +1,34 @@
+{
+  "id": "dp-knapsack--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "mit-knapsack"
+  ],
+  "objective": "Define a prefix-of-items and capacity state.",
+  "status": "draft",
+  "content": {
+    "title": "Why does choosing an item move to the previous row?",
+    "question": "What does itemValue return for the constructed teaching input, and why?",
+    "explanation": "Input: [[2,3,4],[4,5,7],5]. value[i][w] is the maximum total value using only the first i items with total weight at most w. Skip item i-1: value[i-1][w]. If its weight fits, take it: itemValue + value[i-1][w-itemWeight]. Store the larger candidate. value[0][w] = 0 for every w: no items produce value zero under an at-most capacity. value[i][0] = 0 for positive-weight items.",
+    "steps": [
+      {
+        "title": "Define unused capacity",
+        "body": "The no-items row is all zeros. Unused capacity is allowed, so capacity 5 with no items still has attainable value zero."
+      },
+      {
+        "title": "Consider the first item once",
+        "body": "For capacities 2 through 5, item (2,4) improves value to 4. Taking it reads the no-items row, so it is never taken twice."
+      },
+      {
+        "title": "Compare take and skip",
+        "body": "At capacity 5, skipping item (3,5) gives 4. Taking it gives 5 + value[1][2] = 9, using the first two items once each."
+      },
+      {
+        "title": "A later item need not win",
+        "body": "At capacity 5, taking (4,7) gives 7 + value[2][1] = 7; skipping gives 9. The optimum stays 9 with weights 2 and 3."
+      }
+    ],
+    "answer": "Verified result: 9. After row i, every capacity cell gives the best value available from exactly the first i permitted items."
+  }
+}

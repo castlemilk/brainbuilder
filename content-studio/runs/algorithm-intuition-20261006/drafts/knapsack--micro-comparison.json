@@ -1,0 +1,12 @@
+{
+  "id": "knapsack--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "objective": "Choose an optimal legal pack and identify the previous-item states that keep an item from being reused.",
+  "sourceIds": [
+    "mit-algorithms",
+    "mit-knapsack"
+  ],
+  "status": "skipped",
+  "reason": "The bounded objective here is to choose an optimal legal pack and identify the previous-item states that keep an item from being reused.. Its everyday/formal correspondence and exact boundary already appear together in the selected explainer; the changed-board cases test conditions rather than declare a universal winner. A second comparison would duplicate that same distinction instead of add a new shared-operation decision."
+}

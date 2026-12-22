@@ -1,0 +1,128 @@
+{
+  "catalog": {
+    "slug": "elastic-segment",
+    "name": "Elastic segment",
+    "category": "Inputs",
+    "summary": "A compact selector whose thumb stretches between choices.",
+    "sourceFile": "ElasticSegment.tsx",
+    "status": "New",
+    "props": [
+      {
+        "name": "items",
+        "type": "string[]",
+        "default": "—",
+        "description": "Distinct choices in visual order."
+      },
+      {
+        "name": "value / defaultValue",
+        "type": "string",
+        "default": "First item",
+        "description": "Controlled or initial choice."
+      },
+      {
+        "name": "onChange",
+        "type": "(value, index) => void",
+        "default": "—",
+        "description": "Called when selection changes."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Blocks selection and keyboard interaction."
+      }
+    ],
+    "notes": [
+      "Arrow keys, Home, and End move the selected radio and focus together.",
+      "The selected thumb and short trail settle in about 400 ms.",
+      "Use short, distinct labels; this control does not support dragging across slots."
+    ]
+  },
+  "source": "\"use client\";\n\nimport {\n  useEffect,\n  useRef,\n  useState,\n  type CSSProperties,\n  type KeyboardEvent,\n} from \"react\";\n\nexport type ElasticSegmentProps = {\n  items: string[];\n  value?: string;\n  defaultValue?: string;\n  onChange?: (value: string, index: number) => void;\n  label?: string;\n  disabled?: boolean;\n  className?: string;\n};\n\n/** A compact single-choice control with a stretching selection trail. */\nexport function ElasticSegment({\n  items,\n  value,\n  defaultValue,\n  onChange,\n  label = \"View period\",\n  disabled = false,\n  className = \"\",\n}: ElasticSegmentProps) {\n  const [internalValue, setInternalValue] = useState(\n    defaultValue ?? items[0] ?? \"\",\n  );\n  const selected = value ?? internalValue;\n  const index = Math.max(0, items.indexOf(selected));\n  const [trail, setTrail] = useState<{ from: number; to: number } | null>(null);\n  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);\n  const buttons = useRef<(HTMLButtonElement | null)[]>([]);\n\n  useEffect(\n    () => () => {\n      if (timer.current) clearTimeout(timer.current);\n    },\n    [],\n  );\n\n  function choose(nextIndex: number) {\n    if (disabled || !items[nextIndex] || nextIndex === index) return;\n    if (timer.current) clearTimeout(timer.current);\n    setTrail({ from: index, to: nextIndex });\n    timer.current = setTimeout(() => setTrail(null), 420);\n    if (value === undefined) setInternalValue(items[nextIndex]);\n    onChange?.(items[nextIndex], nextIndex);\n  }\n\n  function handleKey(\n    event: KeyboardEvent<HTMLButtonElement>,\n    currentIndex: number,\n  ) {\n    const key = event.key;\n    if (\n      ![\n        \"ArrowRight\",\n        \"ArrowLeft\",\n        \"ArrowDown\",\n        \"ArrowUp\",\n        \"Home\",\n        \"End\",\n      ].includes(key)\n    )\n      return;\n    event.preventDefault();\n    const next =\n      key === \"Home\"\n        ? 0\n        : key === \"End\"\n          ? items.length - 1\n          : (currentIndex +\n              (key === \"ArrowRight\" || key === \"ArrowDown\" ? 1 : -1) +\n              items.length) %\n            items.length;\n    choose(next);\n    buttons.current[next]?.focus();\n  }\n\n  if (!items.length) return null;\n  const start = trail ? Math.min(trail.from, trail.to) : index;\n  const span = trail ? Math.abs(trail.to - trail.from) + 1 : 1;\n  const vars = {\n    \"--segment-count\": items.length,\n    \"--segment-index\": index,\n    \"--trail-start\": start,\n    \"--trail-span\": span,\n  } as CSSProperties;\n\n  return (\n    <div\n      className={`elastic-segment ${trail ? \"is-moving\" : \"\"} ${className}`}\n      role=\"radiogroup\"\n      aria-label={label}\n      aria-disabled={disabled || undefined}\n      style={vars}\n    >\n      <span className=\"elastic-segment-trail\" aria-hidden=\"true\" />\n      <span className=\"elastic-segment-thumb\" aria-hidden=\"true\" />\n      {items.map((item, itemIndex) => (\n        <button\n          key={item}\n          ref={(node) => {\n            buttons.current[itemIndex] = node;\n          }}\n          type=\"button\"\n          role=\"radio\"\n          aria-checked={itemIndex === index}\n          tabIndex={itemIndex === index ? 0 : -1}\n          disabled={disabled}\n          onClick={() => choose(itemIndex)}\n          onKeyDown={(event) => handleKey(event, itemIndex)}\n        >\n          {item}\n        </button>\n      ))}\n    </div>\n  );\n}\n",
+  "example": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { useState } from \"react\";\nimport { ElasticSegment } from \"@/components\";\nimport \"./example.css\";\n\nexport default function Example(): ReactElement {\n  const [period, setPeriod] = useState(\"Week\");\n  return (\n    <main className=\"gamma-example\">\n      <ElasticSegment items={[\"Day\", \"Week\", \"Month\", \"Year\"]} value={period} onChange={setPeriod} label=\"Analytics period\" />\n    </main>\n  );\n}\n",
+  "references": [
+    {
+      "label": "React Bits",
+      "url": "https://www.reactbits.dev/micro/rubber-segment",
+      "role": "Elastic selection reference"
+    }
+  ],
+  "brief": {
+    "slug": "elastic-segment",
+    "name": "Elastic segment",
+    "category": "Inputs",
+    "status": "New",
+    "summary": "A compact selector whose thumb stretches between choices.",
+    "bestFor": "Choose Elastic segment when the interface needs a compact selector whose thumb stretches between choices.",
+    "avoidWhen": "Avoid it when the value is not user-editable or when one clear action is enough.",
+    "keywords": [
+      "elastic-segment",
+      "Elastic segment",
+      "Inputs",
+      "A compact selector whose thumb stretches between choices.",
+      "items",
+      "value / defaultValue",
+      "onChange",
+      "disabled"
+    ],
+    "pairsWith": [
+      "Hold button",
+      "Slide commit",
+      "Fuse button"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "string[]",
+        "default": "—",
+        "description": "Distinct choices in visual order."
+      },
+      {
+        "name": "value / defaultValue",
+        "type": "string",
+        "default": "First item",
+        "description": "Controlled or initial choice."
+      },
+      {
+        "name": "onChange",
+        "type": "(value, index) => void",
+        "default": "—",
+        "description": "Called when selection changes."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Blocks selection and keyboard interaction."
+      }
+    ],
+    "notes": [
+      "Arrow keys, Home, and End move the selected radio and focus together.",
+      "The selected thumb and short trail settle in about 400 ms.",
+      "Use short, distinct labels; this control does not support dragging across slots."
+    ],
+    "usage": {
+      "filename": "Example.tsx",
+      "language": "typescript",
+      "styling": "css",
+      "code": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { useState } from \"react\";\nimport { ElasticSegment } from \"@/components\";\nimport \"./example.css\";\n\nexport default function Example(): ReactElement {\n  const [period, setPeriod] = useState(\"Week\");\n  return (\n    <main className=\"gamma-example\">\n      <ElasticSegment items={[\"Day\", \"Week\", \"Month\", \"Year\"]} value={period} onChange={setPeriod} label=\"Analytics period\" />\n    </main>\n  );\n}\n"
+    },
+    "designSystem": "gamma",
+    "references": [
+      {
+        "label": "React Bits",
+        "url": "https://www.reactbits.dev/micro/rubber-segment",
+        "role": "Elastic selection reference"
+      }
+    ],
+    "validation": {
+      "state": "catalogued",
+      "loop": "catalogued",
+      "score": null,
+      "openFeedback": 0,
+      "designReview": "missing",
+      "evidenceGate": false
+    },
+    "markdown": "# Elastic segment\n\nA compact selector whose thumb stretches between choices.\n\n**Category:** Inputs · **Status:** New · **Default system:** gamma\n\n## Choose it when\n\nChoose Elastic segment when the interface needs a compact selector whose thumb stretches between choices.\n\n## Avoid it when\n\nAvoid it when the value is not user-editable or when one clear action is enough.\n\n## Pairs with\n\n- Hold button\n- Slide commit\n- Fuse button\n\n## Usage\n\n```tsx\n\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { useState } from \"react\";\nimport { ElasticSegment } from \"@/components\";\nimport \"./example.css\";\n\nexport default function Example(): ReactElement {\n  const [period, setPeriod] = useState(\"Week\");\n  return (\n    <main className=\"gamma-example\">\n      <ElasticSegment items={[\"Day\", \"Week\", \"Month\", \"Year\"]} value={period} onChange={setPeriod} label=\"Analytics period\" />\n    </main>\n  );\n}\n```\n\n## Props\n\n- `items` · string[] · default — — Distinct choices in visual order.\n- `value / defaultValue` · string · default First item — Controlled or initial choice.\n- `onChange` · (value, index) => void · default — — Called when selection changes.\n- `disabled` · boolean · default false — Blocks selection and keyboard interaction.\n\n## Behavior and accessibility\n\n- Arrow keys, Home, and End move the selected radio and focus together.\n- The selected thumb and short trail settle in about 400 ms.\n- Use short, distinct labels; this control does not support dragging across slots.\n\n## Evidence\n\n- State: catalogued\n- Validation loop: catalogued\n- Reproduction score: not scored\n- Design review: missing\n- Open feedback: 0\n\n### References\n\n- [React Bits](https://www.reactbits.dev/micro/rubber-segment) — Elastic selection reference\n"
+  }
+}

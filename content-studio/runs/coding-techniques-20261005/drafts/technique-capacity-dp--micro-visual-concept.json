@@ -1,0 +1,12 @@
+{
+  "id": "technique-capacity-dp--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Explain descending capacity updates for 0/1 items.",
+  "status": "skipped",
+  "reason": "The exact states for why does loop direction decide whether an item can be reused? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (While processing a 0/1 item descending, lower capacities still describe earlier items. While processing exact coin amounts increasing, every smaller predecessor already has its optimal unlimited-coin answer.)."
+}

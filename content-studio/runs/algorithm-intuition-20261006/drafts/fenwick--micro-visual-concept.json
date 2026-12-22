@@ -1,0 +1,11 @@
+{
+  "id": "fenwick--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 2,
+  "objective": "Follow prefix-query blocks and point-update blocks in one-based indexing, using an assignment delta correctly.",
+  "sourceIds": [
+    "fenwick-original"
+  ],
+  "status": "skipped",
+  "reason": "The Fenwick trees: add clever receipt bundles relationship is already directly inspectable and selectable in three fully labelled interactive boards (Internal positions are one-based. Entry labels show inclusive bundle endpoints, not half-open intervals.), with exact connections/amounts and a native text equivalent. A separate static image would repeat that board and cannot add a distinct explanatory relationship. The selected challenge draft owns this visual interaction."
+}

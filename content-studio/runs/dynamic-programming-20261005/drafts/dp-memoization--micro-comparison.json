@@ -1,0 +1,16 @@
+{
+  "id": "dp-memoization--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Distinguish a missing result from a zero result.",
+  "status": "draft",
+  "content": {
+    "title": "How do you reuse an answer safely?",
+    "question": "When should the same recurrence be evaluated on demand or in table order?",
+    "explanation": "Both memoized recursion and bottom-up tabulation reuse the same subproblem definition and base cases. Memoization follows demanded states and carries a recursive call stack; tabulation explicitly iterates a valid dependency order and can avoid that stack. Fibonacci requests essentially every smaller index, so an iterative table works naturally. A sparse reachable state space can favor on-demand computation, while deep recursion can exceed a runtime's stack limit.",
+    "answer": "Use memoization when on-demand state exploration simplifies the recurrence and recursion depth is acceptable; use tabulation when a clear dependency order and iterative evaluation suit the state space. Neither changes the mathematical recurrence or repairs an invalid state."
+  }
+}

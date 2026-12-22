@@ -9,6 +9,7 @@ import (
 	learningv1 "github.com/benebsworth/brainbuilder/backend/gen/learning/v1"
 	"github.com/benebsworth/brainbuilder/backend/gen/learning/v1/learningv1connect"
 	"github.com/benebsworth/brainbuilder/backend/internal/catalog"
+	"github.com/benebsworth/brainbuilder/backend/internal/coderunner"
 )
 
 const readMaxBytes = 1 << 20
@@ -22,8 +23,11 @@ type learningHandler struct {
 	catalog catalogService
 }
 
-func NewHandler(catalogSvc catalogService) http.Handler {
+func NewHandler(catalogSvc catalogService, runners ...*coderunner.Service) http.Handler {
 	mux := http.NewServeMux()
+	if len(runners) > 0 && runners[0] != nil {
+		runners[0].Register(mux)
+	}
 	path, handler := learningv1connect.NewLearningServiceHandler(
 		&learningHandler{catalog: catalogSvc},
 		connect.WithReadMaxBytes(readMaxBytes),

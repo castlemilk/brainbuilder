@@ -1,0 +1,111 @@
+.micro-workspace .session-reflection,
+.micro-workspace .session-completion {
+  display: grid;
+  gap: 24px;
+  max-width: var(--bb-layout-reading-width);
+  color: var(--bb-ink);
+}
+.micro-workspace .session-reflection h2,
+.micro-workspace .session-completion h1 {
+  font: 600 2rem/1.25 var(--bb-font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.micro-workspace .session-reflection blockquote {
+  margin: 0;
+  padding: 24px 0;
+  border-block: 1px solid var(--bb-line);
+  font: 400 1.375rem/1.5 var(--bb-font-display);
+  color: var(--bb-ink);
+}
+.micro-workspace .session-reflection p,
+.micro-workspace .session-completion p {
+  font: 400 1.0625rem/1.6 var(--bb-font-body);
+  max-width: 65ch;
+  margin: 0;
+  color: var(--bb-muted);
+}
+.micro-workspace .reflection-choices {
+  display: grid;
+  border-top: 1px solid var(--bb-line);
+}
+.micro-workspace .reflection-choices button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 88px;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid var(--bb-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--bb-action);
+  text-align: left;
+}
+.micro-workspace .reflection-choices button > span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.micro-workspace .reflection-choices strong {
+  font: 600 1.125rem/1.5 var(--bb-font-body);
+  color: var(--bb-ink);
+}
+.micro-workspace .reflection-choices span span {
+  font: 400 1.0625rem/1.5 var(--bb-font-body);
+  color: var(--bb-muted);
+}
+.micro-workspace .reflection-choices svg {
+  flex-shrink: 0;
+}
+.micro-workspace .reflection-choices button:hover {
+  background: var(--bb-selection);
+}
+
+.micro-workspace .session-completion {
+  margin: 0 auto;
+}
+.micro-workspace .session-completion > .learning-art {
+  width: 180px;
+  height: 100px;
+  object-fit: contain;
+  justify-self: start;
+  margin: 0;
+  border-radius: 12px;
+}
+.micro-workspace .session-completion ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.micro-workspace .session-completion li {
+  display: grid;
+  gap: 8px;
+  padding-block: 24px;
+  border-block-start: 1px solid var(--bb-line);
+}
+.micro-workspace .session-completion li:last-child {
+  border-bottom: 1px solid var(--bb-line);
+}
+.micro-workspace .session-completion li h2 {
+  font: 600 1.375rem/1.4 var(--bb-font-display);
+  color: var(--bb-ink);
+}
+.micro-workspace .session-completion .session-save {
+  color: var(--bb-action);
+}
+.micro-workspace .session-completion .micro-button {
+  justify-self: start;
+  min-height: 52px;
+  border-radius: 12px;
+}
+@container learn (max-width: 40rem) {
+  .micro-workspace .session-reflection h2,
+  .micro-workspace .session-completion h1 {
+    font-size: 1.75rem;
+  }
+  .micro-workspace .session-completion .micro-button {
+    width: 100%;
+  }
+}

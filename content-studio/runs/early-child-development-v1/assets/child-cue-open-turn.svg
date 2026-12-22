@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="940" viewBox="0 0 720 940" role="img" aria-labelledby="title desc">
+  <title id="title">A return leaves the child’s next turn open</title>
+  <desc id="desc">An original diagram of a fictional exchange. A child points at a passing bus. An adult says “A bus!” and shares that focus. The adult then leaves room. A look, movement or sound can be a contribution; signals for a change or a break should be respected. The arrows show a relationship, not a required sequence or predicted child response.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#245548" stroke-width="2"/></marker>
+  </defs>
+  <rect width="720" height="940" fill="#f7f4e8"/>
+  <g fill="#292b25" font-family="Arial, sans-serif">
+    <text x="40" y="62" font-size="37" font-weight="700">A turn leaves room</text>
+    <text x="40" y="106" font-size="25">One fictional window moment</text>
+    <rect x="40" y="148" width="640" height="152" rx="22" fill="#fffdf6" stroke="#292b25" stroke-width="2"/>
+    <text x="64" y="191" font-size="23" font-weight="700" fill="#245548">THE CHILD OFFERS A CUE</text>
+    <text x="64" y="238" font-size="30">Points at a passing bus.</text>
+    <text x="64" y="276" font-size="25">This interest can start an exchange.</text>
+    <path d="M360 312 V353" fill="none" stroke="#245548" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="40" y="377" width="640" height="152" rx="22" fill="#fffdf6" stroke="#292b25" stroke-width="2"/>
+    <text x="64" y="420" font-size="23" font-weight="700" fill="#245548">THE ADULT RETURNS THAT FOCUS</text>
+    <text x="64" y="467" font-size="30">“A bus!”</text>
+    <text x="64" y="505" font-size="25">Acknowledges what caught their eye.</text>
+    <path d="M360 541 V582" fill="none" stroke="#245548" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="40" y="606" width="640" height="250" rx="22" fill="#e0efe4" stroke="#245548" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="64" y="650" font-size="23" font-weight="700" fill="#245548">LEAVE THE NEXT TURN OPEN</text>
+    <text x="64" y="699" font-size="28">A look, movement or sound</text>
+    <text x="64" y="737" font-size="28">can contribute.</text>
+    <path d="M64 761 H656" stroke="#7b9482" stroke-width="1"/>
+    <text x="64" y="799" font-size="26">Respect signals for a change or break.</text>
+    <text x="64" y="833" font-size="25">No particular reply is required.</text>
+    <text x="40" y="904" font-size="23">An illustration, not a prediction or age norm.</text>
+  </g>
+</svg>

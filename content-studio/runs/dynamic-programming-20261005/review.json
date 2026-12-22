@@ -1,0 +1,967 @@
+{
+  "version": 1,
+  "reviewer": "micro-content-review",
+  "runDigest": "ffb54727a7c1eea1a06454c8b1353b20ad498d9068a1748f84b27b2b1ad4bd1d",
+  "decisions": [
+    {
+      "taskId": "dp-state--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. Counting an empty route gives ways[0]=1; a minimum-cost objective instead gives cost[0]=0. The state output meaning determines that base.",
+      "evidence": [
+        "Resolved opening question independently: Why does the empty stair-climbing state count as one way instead of zero?",
+        "Enumerated routes to stair 4 using moves 1/2 give [1,1,2,3,5]. Changing moves to 1/3 gives ways[3]=2 and ways[4]=3. A forbidden landing at stair 2 gives ways[2]=0 and ways[4]=1 when jumping over it remains legal.",
+        "The final-move partition is disjoint and reversible, and negative stair positions contribute zero."
+      ]
+    },
+    {
+      "taskId": "dp-state--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. Counting an empty route gives ways[0]=1; a minimum-cost objective instead gives cost[0]=0. The state output meaning determines that base.",
+      "evidence": [
+        "Reviewed original example inputs [4] and result 5.",
+        "Enumerated routes to stair 4 using moves 1/2 give [1,1,2,3,5]. Changing moves to 1/3 gives ways[3]=2 and ways[4]=3. A forbidden landing at stair 2 gives ways[2]=0 and ways[4]=1 when jumping over it remains legal.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-state--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. Counting an empty route gives ways[0]=1; a minimum-cost objective instead gives cost[0]=0. The state output meaning determines that base.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-state.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. Enumerated routes to stair 4 using moves 1/2 give [1,1,2,3,5]. Changing moves to 1/3 gives ways[3]=2 and ways[4]=3. A forbidden landing at stair 2 gives ways[2]=0 and ways[4]=1 when jumping over it remains legal.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "The final-move partition is disjoint and reversible, and negative stair positions contribute zero."
+      ]
+    },
+    {
+      "taskId": "dp-state--micro-comparison",
+      "verdict": "skipped",
+      "reason": "The proposed additional comparison repeats a boundary already taught by this lesson's explanation and changed-case challenges: The final-move partition is disjoint and reversible, and negative stair positions contribute zero. Skipping it preserves a focused objective without removing that teaching.",
+      "evidence": [
+        "Enumerated routes to stair 4 using moves 1/2 give [1,1,2,3,5]. Changing moves to 1/3 gives ways[3]=2 and ways[4]=3. A forbidden landing at stair 2 gives ways[2]=0 and ways[4]=1 when jumping over it remains legal.",
+        "The actual skip identifies this existing pitfall: Starting ways[0] at zero prevents every later route from starting.",
+        "Checked the three actual challenges and their solutions; this objective already has a concrete decision and a changed assumption."
+      ]
+    },
+    {
+      "taskId": "dp-state--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for What does one cell actually mean?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "Enumerated routes to stair 4 using moves 1/2 give [1,1,2,3,5]. Changing moves to 1/3 gives ways[3]=2 and ways[4]=3. A forbidden landing at stair 2 gives ways[2]=0 and ways[4]=1 when jumping over it remains legal.",
+        "Actual first workshop decision: For a minimum-toll route, what should cost[0] mean and contain?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-state--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. Counting an empty route gives ways[0]=1; a minimum-cost objective instead gives cost[0]=0. The state output meaning determines that base.",
+      "evidence": [
+        "Independently resolved guided prompt: For a minimum-toll route, what should cost[0] mean and contain? Correct option: 0: reaching the start requires no paid move..",
+        "Enumerated routes to stair 4 using moves 1/2 give [1,1,2,3,5]. Changing moves to 1/3 gives ways[3]=2 and ways[4]=3. A forbidden landing at stair 2 gives ways[2]=0 and ways[4]=1 when jumping over it remains legal.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-overlap--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. Requests reuse a result when every state input agrees; two branches requesting F(5) with the same recurrence are the same subproblem, regardless of call depth.",
+      "evidence": [
+        "Resolved opening question independently: Why does a smaller recursive argument still lead to repeated Fibonacci work?",
+        "Independent Fibonacci values give F(6)=8 and F(8)=21. The naive F(6) call tree has 25 calls, including five requests for F(2); states 0 through 8 give nine unique keys.",
+        "A short recursive function can still make exponentially many calls; its linear maximum depth is a different cost."
+      ]
+    },
+    {
+      "taskId": "dp-overlap--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. Requests reuse a result when every state input agrees; two branches requesting F(5) with the same recurrence are the same subproblem, regardless of call depth.",
+      "evidence": [
+        "Reviewed original example inputs [6] and result 8.",
+        "Independent Fibonacci values give F(6)=8 and F(8)=21. The naive F(6) call tree has 25 calls, including five requests for F(2); states 0 through 8 give nine unique keys.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-overlap--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. Requests reuse a result when every state input agrees; two branches requesting F(5) with the same recurrence are the same subproblem, regardless of call depth.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-overlap.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. Independent Fibonacci values give F(6)=8 and F(8)=21. The naive F(6) call tree has 25 calls, including five requests for F(2); states 0 through 8 give nine unique keys.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "A short recursive function can still make exponentially many calls; its linear maximum depth is a different cost."
+      ]
+    },
+    {
+      "taskId": "dp-overlap--micro-comparison",
+      "verdict": "skipped",
+      "reason": "The proposed additional comparison repeats a boundary already taught by this lesson's explanation and changed-case challenges: A short recursive function can still make exponentially many calls; its linear maximum depth is a different cost. Skipping it preserves a focused objective without removing that teaching.",
+      "evidence": [
+        "Independent Fibonacci values give F(6)=8 and F(8)=21. The naive F(6) call tree has 25 calls, including five requests for F(2); states 0 through 8 give nine unique keys.",
+        "The actual skip identifies this existing pitfall: A short recursive function can still do exponential work.",
+        "Checked the three actual challenges and their solutions; this objective already has a concrete decision and a changed assumption."
+      ]
+    },
+    {
+      "taskId": "dp-overlap--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for Why does recursion repeat the same work?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "Independent Fibonacci values give F(6)=8 and F(8)=21. The naive F(6) call tree has 25 calls, including five requests for F(2); states 0 through 8 give nine unique keys.",
+        "Actual first workshop decision: In F(7), two branches request F(5). What makes those requests the same subproblem?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-overlap--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. Requests reuse a result when every state input agrees; two branches requesting F(5) with the same recurrence are the same subproblem, regardless of call depth.",
+      "evidence": [
+        "Independently resolved guided prompt: In F(7), two branches request F(5). What makes those requests the same subproblem? Correct option: Both have the same input k = 5 and the same output meaning..",
+        "Independent Fibonacci values give F(6)=8 and F(8)=21. The naive F(6) call tree has 25 calls, including five requests for F(2); states 0 through 8 give nine unique keys.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-memoization--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. Membership distinguishes a saved zero from a missing entry. The seeded key 0 must return the stored 0 without relying on truthiness.",
+      "evidence": [
+        "Resolved opening question independently: How can a stored zero be distinguished from a state that has never been computed?",
+        "Independent evaluation gives F(7)=13 and F(9)=34, with eight new nonbase states 2 through 9 for the latter. The item index and remaining capacity must both appear in a knapsack cache key.",
+        "Memoization reuses a valid complete state; it does not repair omitted state inputs and retains recursive stack cost."
+      ]
+    },
+    {
+      "taskId": "dp-memoization--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. Membership distinguishes a saved zero from a missing entry. The seeded key 0 must return the stored 0 without relying on truthiness.",
+      "evidence": [
+        "Reviewed original example inputs [7] and result 13.",
+        "Independent evaluation gives F(7)=13 and F(9)=34, with eight new nonbase states 2 through 9 for the latter. The item index and remaining capacity must both appear in a knapsack cache key.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-memoization--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. Membership distinguishes a saved zero from a missing entry. The seeded key 0 must return the stored 0 without relying on truthiness.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-memoization.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. Independent evaluation gives F(7)=13 and F(9)=34, with eight new nonbase states 2 through 9 for the latter. The item index and remaining capacity must both appear in a knapsack cache key.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "Memoization reuses a valid complete state; it does not repair omitted state inputs and retains recursive stack cost."
+      ]
+    },
+    {
+      "taskId": "dp-memoization--micro-comparison",
+      "verdict": "approved",
+      "reason": "The comparison holds recurrence and bases constant, contrasts demand/iteration and stack cost, and gives a conditional choice for sparse reachable states versus a clear deep dependency order.",
+      "evidence": [
+        "Independent evaluation gives F(7)=13 and F(9)=34, with eight new nonbase states 2 through 9 for the latter. The item index and remaining capacity must both appear in a knapsack cache key.",
+        "Memoization reuses a valid complete state; it does not repair omitted state inputs and retains recursive stack cost.",
+        "Read shared comparison dimensions and conditional conclusion: Use memoization when on-demand state exploration simplifies the recurrence and recursion depth is acceptable; use tabulation when a clear dependency order and iterative evaluation suit the state space. Neither changes the mathematical recurrence or repairs an invalid state."
+      ]
+    },
+    {
+      "taskId": "dp-memoization--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for How do you reuse an answer safely?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "Independent evaluation gives F(7)=13 and F(9)=34, with eight new nonbase states 2 through 9 for the latter. The item index and remaining capacity must both appear in a knapsack cache key.",
+        "Actual first workshop decision: A cache contains {0: 0}. Which lookup preserves that saved answer?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-memoization--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. Membership distinguishes a saved zero from a missing entry. The seeded key 0 must return the stored 0 without relying on truthiness.",
+      "evidence": [
+        "Independently resolved guided prompt: A cache contains {0: 0}. Which lookup preserves that saved answer? Correct option: Check whether the cache has key 0..",
+        "Independent evaluation gives F(7)=13 and F(9)=34, with eight new nonbase states 2 through 9 for the latter. The item index and remaining capacity must both appear in a knapsack cache key.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-tabulation--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. A cell must be evaluated after its dependencies. Reads at i-1/i-3 require increasing indices, while suffix reads at i+1/i+2 require decreasing indices from established bases.",
+      "evidence": [
+        "Resolved opening question independently: Which stair-route cell can be computed next when the allowed moves are 1 or 3?",
+        "Enumerating routes with moves 1/3 gives [1,1,1,2,3,4,6] through target 6, then ways[7]=9 and ways[8]=13. The revised opening question correctly names these stair routes rather than Fibonacci.",
+        "A cyclic A/B dependency without a base cannot be made valid by zero initialization or by choosing an arbitrary order."
+      ]
+    },
+    {
+      "taskId": "dp-tabulation--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. A cell must be evaluated after its dependencies. Reads at i-1/i-3 require increasing indices, while suffix reads at i+1/i+2 require decreasing indices from established bases.",
+      "evidence": [
+        "Reviewed original example inputs [6] and result 6.",
+        "Enumerating routes with moves 1/3 gives [1,1,1,2,3,4,6] through target 6, then ways[7]=9 and ways[8]=13. The revised opening question correctly names these stair routes rather than Fibonacci.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-tabulation--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. A cell must be evaluated after its dependencies. Reads at i-1/i-3 require increasing indices, while suffix reads at i+1/i+2 require decreasing indices from established bases.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-tabulation.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. Enumerating routes with moves 1/3 gives [1,1,1,2,3,4,6] through target 6, then ways[7]=9 and ways[8]=13. The revised opening question correctly names these stair routes rather than Fibonacci.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "A cyclic A/B dependency without a base cannot be made valid by zero initialization or by choosing an arbitrary order."
+      ]
+    },
+    {
+      "taskId": "dp-tabulation--micro-comparison",
+      "verdict": "skipped",
+      "reason": "The proposed additional comparison repeats a boundary already taught by this lesson's explanation and changed-case challenges: A cyclic A/B dependency without a base cannot be made valid by zero initialization or by choosing an arbitrary order. Skipping it preserves a focused objective without removing that teaching.",
+      "evidence": [
+        "Enumerating routes with moves 1/3 gives [1,1,1,2,3,4,6] through target 6, then ways[7]=9 and ways[8]=13. The revised opening question correctly names these stair routes rather than Fibonacci.",
+        "The actual skip identifies this existing pitfall: A zero-filled array contains placeholders until a cell is evaluated.",
+        "Checked the three actual challenges and their solutions; this objective already has a concrete decision and a changed assumption."
+      ]
+    },
+    {
+      "taskId": "dp-tabulation--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for Which cell must be solved first?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "Enumerating routes with moves 1/3 gives [1,1,1,2,3,4,6] through target 6, then ways[7]=9 and ways[8]=13. The revised opening question correctly names these stair routes rather than Fibonacci.",
+        "Actual first workshop decision: best[i] reads best[i+1] and best[i+2]. Bases at n and n+1 are complete. Which order is safe?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-tabulation--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. A cell must be evaluated after its dependencies. Reads at i-1/i-3 require increasing indices, while suffix reads at i+1/i+2 require decreasing indices from established bases.",
+      "evidence": [
+        "Independently resolved guided prompt: best[i] reads best[i+1] and best[i+2]. Bases at n and n+1 are complete. Which order is safe? Correct option: Compute i from n-1 down to 0..",
+        "Enumerating routes with moves 1/3 gives [1,1,1,2,3,4,6] through target 6, then ways[7]=9 and ways[8]=13. The revised opening question correctly names these stair routes rather than Fibonacci.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-rolling--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. Compute the next value from both old registers before shifting them. Two live predecessors suffice for the scalar Fibonacci recurrence.",
+      "evidence": [
+        "Resolved opening question independently: Which two Fibonacci values must survive when an earlier table entry is discarded?",
+        "The final F(8) update explicitly shows old [8,13] and new [13,21]. Fresh registers [21,34] become [34,55]; a three-predecessor recurrence needs three live values.",
+        "O(1) numeric registers is a bounded-operation model, not a constant-bit exact-integer claim; recovery or later random access can require retained information."
+      ]
+    },
+    {
+      "taskId": "dp-rolling--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. Compute the next value from both old registers before shifting them. Two live predecessors suffice for the scalar Fibonacci recurrence.",
+      "evidence": [
+        "Reviewed original example inputs [8] and result 21.",
+        "The final F(8) update explicitly shows old [8,13] and new [13,21]. Fresh registers [21,34] become [34,55]; a three-predecessor recurrence needs three live values.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-rolling--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. Compute the next value from both old registers before shifting them. Two live predecessors suffice for the scalar Fibonacci recurrence.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-rolling.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. The final F(8) update explicitly shows old [8,13] and new [13,21]. Fresh registers [21,34] become [34,55]; a three-predecessor recurrence needs three live values.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "O(1) numeric registers is a bounded-operation model, not a constant-bit exact-integer claim; recovery or later random access can require retained information."
+      ]
+    },
+    {
+      "taskId": "dp-rolling--micro-comparison",
+      "verdict": "approved",
+      "reason": "The comparison holds Fibonacci output and linear arithmetic work constant, and makes register versus full-table space conditional on live dependencies, later access and recovery needs.",
+      "evidence": [
+        "The final F(8) update explicitly shows old [8,13] and new [13,21]. Fresh registers [21,34] become [34,55]; a three-predecessor recurrence needs three live values.",
+        "O(1) numeric registers is a bounded-operation model, not a constant-bit exact-integer claim; recovery or later random access can require retained information.",
+        "Read shared comparison dimensions and conditional conclusion: Two registers suffice for this scalar recurrence because its live dependency width is two. Keep a full table or additional recovery information when later operations need discarded states; compression is a consequence of dependencies, not a universal DP rule."
+      ]
+    },
+    {
+      "taskId": "dp-rolling--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for When can the old cells be forgotten?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "The final F(8) update explicitly shows old [8,13] and new [13,21]. Fresh registers [21,34] become [34,55]; a three-predecessor recurrence needs three live values.",
+        "Actual first workshop decision: Before an update previous = 5 and current = 8. Which update is safe?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-rolling--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. Compute the next value from both old registers before shifting them. Two live predecessors suffice for the scalar Fibonacci recurrence.",
+      "evidence": [
+        "Independently resolved guided prompt: Before an update previous = 5 and current = 8. Which update is safe? Correct option: Compute next first; assign previous = old current, current = next..",
+        "The final F(8) update explicitly shows old [8,13] and new [13,21]. Fresh registers [21,34] become [34,55]; a three-predecessor recurrence needs three live values.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-ending-here--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. An ending-at-i state must include the next element contiguously: restart or extend the preceding endpoint. The overall best is a separate state.",
+      "evidence": [
+        "Resolved opening question independently: Why can the best subarray ending at the current element differ from the best seen anywhere?",
+        "For [-4,5,-2,4,-8,3], endpoint sums are [-4,5,3,7,-1,3] and running bests [-4,5,5,7,7,7]. A previous endpoint -3 followed by 4 restarts at 4 while an earlier best 9 remains 9. For [-6,-2,-7], final endpoint is -7 and best is -2.",
+        "Extending the global best can join nonadjacent segments. Empty input returns the explicitly documented 0; nonempty all-negative input cannot assume an empty subarray."
+      ]
+    },
+    {
+      "taskId": "dp-ending-here--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. An ending-at-i state must include the next element contiguously: restart or extend the preceding endpoint. The overall best is a separate state.",
+      "evidence": [
+        "Reviewed original example inputs [[-4, 5, -2, 4, -8, 3]] and result 7.",
+        "For [-4,5,-2,4,-8,3], endpoint sums are [-4,5,3,7,-1,3] and running bests [-4,5,5,7,7,7]. A previous endpoint -3 followed by 4 restarts at 4 while an earlier best 9 remains 9. For [-6,-2,-7], final endpoint is -7 and best is -2.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-ending-here--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. An ending-at-i state must include the next element contiguously: restart or extend the preceding endpoint. The overall best is a separate state.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-ending-here.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. For [-4,5,-2,4,-8,3], endpoint sums are [-4,5,3,7,-1,3] and running bests [-4,5,5,7,7,7]. A previous endpoint -3 followed by 4 restarts at 4 while an earlier best 9 remains 9. For [-6,-2,-7], final endpoint is -7 and best is -2.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "Extending the global best can join nonadjacent segments. Empty input returns the explicitly documented 0; nonempty all-negative input cannot assume an empty subarray."
+      ]
+    },
+    {
+      "taskId": "dp-ending-here--micro-comparison",
+      "verdict": "skipped",
+      "reason": "The proposed additional comparison repeats a boundary already taught by this lesson's explanation and changed-case challenges: Extending the global best can join nonadjacent segments. Empty input returns the explicitly documented 0; nonempty all-negative input cannot assume an empty subarray. Skipping it preserves a focused objective without removing that teaching.",
+      "evidence": [
+        "For [-4,5,-2,4,-8,3], endpoint sums are [-4,5,3,7,-1,3] and running bests [-4,5,5,7,7,7]. A previous endpoint -3 followed by 4 restarts at 4 while an earlier best 9 remains 9. For [-6,-2,-7], final endpoint is -7 and best is -2.",
+        "The actual skip identifies this existing pitfall: Extending best instead of ending can join nonadjacent segments.",
+        "Checked the three actual challenges and their solutions; this objective already has a concrete decision and a changed assumption."
+      ]
+    },
+    {
+      "taskId": "dp-ending-here--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for Why is ending here different from best so far?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "For [-4,5,-2,4,-8,3], endpoint sums are [-4,5,3,7,-1,3] and running bests [-4,5,5,7,7,7]. A previous endpoint -3 followed by 4 restarts at 4 while an earlier best 9 remains 9. For [-6,-2,-7], final endpoint is -7 and best is -2.",
+        "Actual first workshop decision: The previous ending sum is -3, the next value is 4, and the previous overall best is 9. What happens?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-ending-here--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. An ending-at-i state must include the next element contiguously: restart or extend the preceding endpoint. The overall best is a separate state.",
+      "evidence": [
+        "Independently resolved guided prompt: The previous ending sum is -3, the next value is 4, and the previous overall best is 9. What happens? Correct option: New ending = 4, overall best = 9..",
+        "For [-4,5,-2,4,-8,3], endpoint sums are [-4,5,3,7,-1,3] and running bests [-4,5,5,7,7,7]. A previous endpoint -3 followed by 4 restarts at 4 while an earlier best 9 remains 9. For [-6,-2,-7], final endpoint is -7 and best is -2.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-min-coins--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. The state minimizes coins for an exact amount. Amount zero is reachable with zero coins; other amounts begin unreachable, and unreachable predecessor amounts contribute no legal candidate.",
+      "evidence": [
+        "Resolved opening question independently: Why must minimum-coin DP try every reachable final coin rather than always take the largest?",
+        "Shortest-path amount enumeration for coins 3/5 gives amount 11 a minimum of 3. Coins 2/5 give amounts 7 and 9 minima 2 and 3. Coins 1/3/4 at amount 6 have optimum 2 via 3+3, while the greedy 4+1+1 uses 3.",
+        "The positive integer coin and nonnegative integer amount assumptions, unreachable sentinel, and O(target times coin-count) numeric-capacity cost are explicit."
+      ]
+    },
+    {
+      "taskId": "dp-min-coins--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. The state minimizes coins for an exact amount. Amount zero is reachable with zero coins; other amounts begin unreachable, and unreachable predecessor amounts contribute no legal candidate.",
+      "evidence": [
+        "Reviewed original example inputs [[3, 5], 11] and result 3.",
+        "Shortest-path amount enumeration for coins 3/5 gives amount 11 a minimum of 3. Coins 2/5 give amounts 7 and 9 minima 2 and 3. Coins 1/3/4 at amount 6 have optimum 2 via 3+3, while the greedy 4+1+1 uses 3.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-min-coins--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. The state minimizes coins for an exact amount. Amount zero is reachable with zero coins; other amounts begin unreachable, and unreachable predecessor amounts contribute no legal candidate.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-min-coins.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. Shortest-path amount enumeration for coins 3/5 gives amount 11 a minimum of 3. Coins 2/5 give amounts 7 and 9 minima 2 and 3. Coins 1/3/4 at amount 6 have optimum 2 via 3+3, while the greedy 4+1+1 uses 3.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "The positive integer coin and nonnegative integer amount assumptions, unreachable sentinel, and O(target times coin-count) numeric-capacity cost are explicit."
+      ]
+    },
+    {
+      "taskId": "dp-min-coins--micro-comparison",
+      "verdict": "skipped",
+      "reason": "The proposed additional comparison repeats a boundary already taught by this lesson's explanation and changed-case challenges: The positive integer coin and nonnegative integer amount assumptions, unreachable sentinel, and O(target times coin-count) numeric-capacity cost are explicit. Skipping it preserves a focused objective without removing that teaching.",
+      "evidence": [
+        "Shortest-path amount enumeration for coins 3/5 gives amount 11 a minimum of 3. Coins 2/5 give amounts 7 and 9 minima 2 and 3. Coins 1/3/4 at amount 6 have optimum 2 via 3+3, while the greedy 4+1+1 uses 3.",
+        "The actual skip identifies this existing pitfall: Zero initialization falsely marks positive amounts reachable with no coins.",
+        "Checked the three actual challenges and their solutions; this objective already has a concrete decision and a changed assumption."
+      ]
+    },
+    {
+      "taskId": "dp-min-coins--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for How does an unreachable amount behave?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "Shortest-path amount enumeration for coins 3/5 gives amount 11 a minimum of 3. Coins 2/5 give amounts 7 and 9 minima 2 and 3. Coins 1/3/4 at amount 6 have optimum 2 via 3+3, while the greedy 4+1+1 uses 3.",
+        "Actual first workshop decision: For coins [4,6], minimum[3] is infinity. What does a final coin 4 contribute when evaluating amount 7?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-min-coins--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. The state minimizes coins for an exact amount. Amount zero is reachable with zero coins; other amounts begin unreachable, and unreachable predecessor amounts contribute no legal candidate.",
+      "evidence": [
+        "Independently resolved guided prompt: For coins [4,6], minimum[3] is infinity. What does a final coin 4 contribute when evaluating amount 7? Correct option: No reachable candidate from that final coin..",
+        "Shortest-path amount enumeration for coins 3/5 gives amount 11 a minimum of 3. Coins 2/5 give amounts 7 and 9 minima 2 and 3. Coins 1/3/4 at amount 6 have optimum 2 via 3+3, while the greedy 4+1+1 uses 3.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-grid--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. A right/down route count uses above and left predecessors only at an unblocked cell. A blocked cell remains zero even when incoming neighbors are reachable.",
+      "evidence": [
+        "Resolved opening question independently: How does a blocked grid cell change the count of paths through its neighbors?",
+        "For the 3-by-4 grid blocked at (1,1), rows are [1,1,1,1], [1,0,1,2], [1,1,2,4]. For a 2-by-3 grid blocked at (0,1), top-right is 0 and destination is 1. Adding diagonal movement on a fresh 2-by-2 grid creates 3 routes.",
+        "Blocked start remains zero; an unblocked start has the one empty route. Boundary reads contribute zero rather than wrapping negative indices."
+      ]
+    },
+    {
+      "taskId": "dp-grid--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. A right/down route count uses above and left predecessors only at an unblocked cell. A blocked cell remains zero even when incoming neighbors are reachable.",
+      "evidence": [
+        "Reviewed original example inputs [[[0, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 0]]] and result 4.",
+        "For the 3-by-4 grid blocked at (1,1), rows are [1,1,1,1], [1,0,1,2], [1,1,2,4]. For a 2-by-3 grid blocked at (0,1), top-right is 0 and destination is 1. Adding diagonal movement on a fresh 2-by-2 grid creates 3 routes.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-grid--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. A right/down route count uses above and left predecessors only at an unblocked cell. A blocked cell remains zero even when incoming neighbors are reachable.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-grid.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. For the 3-by-4 grid blocked at (1,1), rows are [1,1,1,1], [1,0,1,2], [1,1,2,4]. For a 2-by-3 grid blocked at (0,1), top-right is 0 and destination is 1. Adding diagonal movement on a fresh 2-by-2 grid creates 3 routes.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "Blocked start remains zero; an unblocked start has the one empty route. Boundary reads contribute zero rather than wrapping negative indices."
+      ]
+    },
+    {
+      "taskId": "dp-grid--micro-comparison",
+      "verdict": "skipped",
+      "reason": "The proposed additional comparison repeats a boundary already taught by this lesson's explanation and changed-case challenges: Blocked start remains zero; an unblocked start has the one empty route. Boundary reads contribute zero rather than wrapping negative indices. Skipping it preserves a focused objective without removing that teaching.",
+      "evidence": [
+        "For the 3-by-4 grid blocked at (1,1), rows are [1,1,1,1], [1,0,1,2], [1,1,2,4]. For a 2-by-3 grid blocked at (0,1), top-right is 0 and destination is 1. Adding diagonal movement on a fresh 2-by-2 grid creates 3 routes.",
+        "The actual skip identifies this existing pitfall: A blocked start must remain zero rather than being overwritten by a special start case.",
+        "Checked the three actual challenges and their solutions; this objective already has a concrete decision and a changed assumption."
+      ]
+    },
+    {
+      "taskId": "dp-grid--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for Why do paths enter from above or left?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "For the 3-by-4 grid blocked at (1,1), rows are [1,1,1,1], [1,0,1,2], [1,1,2,4]. For a 2-by-3 grid blocked at (0,1), top-right is 0 and destination is 1. Adding diagonal movement on a fresh 2-by-2 grid creates 3 routes.",
+        "Actual first workshop decision: A blocked cell has 3 routes to its above neighbor and 2 to its left neighbor. What value is stored at the blocked cell?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-grid--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. A right/down route count uses above and left predecessors only at an unblocked cell. A blocked cell remains zero even when incoming neighbors are reachable.",
+      "evidence": [
+        "Independently resolved guided prompt: A blocked cell has 3 routes to its above neighbor and 2 to its left neighbor. What value is stored at the blocked cell? Correct option: 0, because no legal route may end there..",
+        "For the 3-by-4 grid blocked at (1,1), rows are [1,1,1,1], [1,0,1,2], [1,1,2,4]. For a 2-by-3 grid blocked at (0,1), top-right is 0 and destination is 1. Adding diagonal movement on a fresh 2-by-2 grid creates 3 routes.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-knapsack--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. A once-only take candidate reads the preceding item row at reduced capacity, so the chosen item cannot already be present in that predecessor.",
+      "evidence": [
+        "Resolved opening question independently: Why must an at-most-once knapsack transition read the previous item layer?",
+        "For weights [2,3,4], values [4,5,7], capacity 5, the final row is [0,0,4,5,7,9] and optimum 9. Fresh items (2,3),(3,6) give capacity 4 value 6 and capacity 5 value 9. A weight-3 value-8 item at capacity 7 adds 8 to the preceding row at capacity 4.",
+        "All-zero capacity bases fit the at-most-capacity objective; exact fill instead marks positive empty-item weights unreachable. Positive weights and item-prefix state are stated."
+      ]
+    },
+    {
+      "taskId": "dp-knapsack--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. A once-only take candidate reads the preceding item row at reduced capacity, so the chosen item cannot already be present in that predecessor.",
+      "evidence": [
+        "Reviewed original example inputs [[2, 3, 4], [4, 5, 7], 5] and result 9.",
+        "For weights [2,3,4], values [4,5,7], capacity 5, the final row is [0,0,4,5,7,9] and optimum 9. Fresh items (2,3),(3,6) give capacity 4 value 6 and capacity 5 value 9. A weight-3 value-8 item at capacity 7 adds 8 to the preceding row at capacity 4.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-knapsack--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. A once-only take candidate reads the preceding item row at reduced capacity, so the chosen item cannot already be present in that predecessor.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-knapsack.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. For weights [2,3,4], values [4,5,7], capacity 5, the final row is [0,0,4,5,7,9] and optimum 9. Fresh items (2,3),(3,6) give capacity 4 value 6 and capacity 5 value 9. A weight-3 value-8 item at capacity 7 adds 8 to the preceding row at capacity 4.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "All-zero capacity bases fit the at-most-capacity objective; exact fill instead marks positive empty-item weights unreachable. Positive weights and item-prefix state are stated."
+      ]
+    },
+    {
+      "taskId": "dp-knapsack--micro-comparison",
+      "verdict": "skipped",
+      "reason": "The proposed additional comparison repeats a boundary already taught by this lesson's explanation and changed-case challenges: All-zero capacity bases fit the at-most-capacity objective; exact fill instead marks positive empty-item weights unreachable. Positive weights and item-prefix state are stated. Skipping it preserves a focused objective without removing that teaching.",
+      "evidence": [
+        "For weights [2,3,4], values [4,5,7], capacity 5, the final row is [0,0,4,5,7,9] and optimum 9. Fresh items (2,3),(3,6) give capacity 4 value 6 and capacity 5 value 9. A weight-3 value-8 item at capacity 7 adds 8 to the preceding row at capacity 4.",
+        "The actual skip identifies this existing pitfall: Taking from the current item row can permit the same item more than once.",
+        "Checked the three actual challenges and their solutions; this objective already has a concrete decision and a changed assumption."
+      ]
+    },
+    {
+      "taskId": "dp-knapsack--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for Why does choosing an item move to the previous row?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "For weights [2,3,4], values [4,5,7], capacity 5, the final row is [0,0,4,5,7,9] and optimum 9. Fresh items (2,3),(3,6) give capacity 4 value 6 and capacity 5 value 9. A weight-3 value-8 item at capacity 7 adds 8 to the preceding row at capacity 4.",
+        "Actual first workshop decision: For a once-only item of weight 3 and value 8, what is the take candidate at capacity 7 in row i?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-knapsack--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. A once-only take candidate reads the preceding item row at reduced capacity, so the chosen item cannot already be present in that predecessor.",
+      "evidence": [
+        "Independently resolved guided prompt: For a once-only item of weight 3 and value 8, what is the take candidate at capacity 7 in row i? Correct option: 8 + value[i-1][4]..",
+        "For weights [2,3,4], values [4,5,7], capacity 5, the final row is [0,0,4,5,7,9] and optimum 9. Fresh items (2,3),(3,6) give capacity 4 value 6 and capacity 5 value 9. A weight-3 value-8 item at capacity 7 adds 8 to the preceding row at capacity 4.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-loop-direction--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. Descending capacities preserve old lower-capacity entries for a once-only item; ascending reads may already include that item and therefore implement reuse.",
+      "evidence": [
+        "Resolved opening question independently: How can reversing a capacity loop prevent a single item from being used twice?",
+        "The repaired final board has explicit before-item [0,0,3,3,3,3,3] and after-item [0,0,3,4,4,7,7] rows. Capacity 6 reads old capacity 3=3 and combines value 4 to get 7. A single (3,5) item at capacity 6 yields 5 once-only and 10 with upward reuse.",
+        "The diagram now identifies dependency provenance correctly. Unlimited reuse legitimately uses the ascending recurrence; compressed time is O(items times capacity) and numeric storage is O(capacity)."
+      ]
+    },
+    {
+      "taskId": "dp-loop-direction--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. Descending capacities preserve old lower-capacity entries for a once-only item; ascending reads may already include that item and therefore implement reuse.",
+      "evidence": [
+        "Reviewed original example inputs [[2, 3], [3, 4], 6] and result 7.",
+        "The repaired final board has explicit before-item [0,0,3,3,3,3,3] and after-item [0,0,3,4,4,7,7] rows. Capacity 6 reads old capacity 3=3 and combines value 4 to get 7. A single (3,5) item at capacity 6 yields 5 once-only and 10 with upward reuse.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-loop-direction--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. Descending capacities preserve old lower-capacity entries for a once-only item; ascending reads may already include that item and therefore implement reuse.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-loop-direction.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. The repaired final board has explicit before-item [0,0,3,3,3,3,3] and after-item [0,0,3,4,4,7,7] rows. Capacity 6 reads old capacity 3=3 and combines value 4 to get 7. A single (3,5) item at capacity 6 yields 5 once-only and 10 with upward reuse.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "The diagram now identifies dependency provenance correctly. Unlimited reuse legitimately uses the ascending recurrence; compressed time is O(items times capacity) and numeric storage is O(capacity)."
+      ]
+    },
+    {
+      "taskId": "dp-loop-direction--micro-comparison",
+      "verdict": "approved",
+      "reason": "The same single item (weight 2, value 5) and capacity 4 yield 5 once-only versus 10 with reuse; the conclusion ties loop direction to changed item availability.",
+      "evidence": [
+        "The repaired final board has explicit before-item [0,0,3,3,3,3,3] and after-item [0,0,3,4,4,7,7] rows. Capacity 6 reads old capacity 3=3 and combines value 4 to get 7. A single (3,5) item at capacity 6 yields 5 once-only and 10 with upward reuse.",
+        "The diagram now identifies dependency provenance correctly. Unlimited reuse legitimately uses the ascending recurrence; compressed time is O(items times capacity) and numeric storage is O(capacity).",
+        "Read shared comparison dimensions and conditional conclusion: Descend capacities for this compressed 0/1 state; ascend when the intended recurrence permits unlimited reuse. The shared input yields 5 versus 10 because item availability changed. A two-dimensional item-layer table can make the distinction explicit before compression."
+      ]
+    },
+    {
+      "taskId": "dp-loop-direction--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for How can one loop accidentally reuse an item?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "The repaired final board has explicit before-item [0,0,3,3,3,3,3] and after-item [0,0,3,4,4,7,7] rows. Capacity 6 reads old capacity 3=3 and combines value 4 to get 7. A single (3,5) item at capacity 6 yields 5 once-only and 10 with upward reuse.",
+        "Actual first workshop decision: Why is capacity processed downward for a once-only positive-weight item?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-loop-direction--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. Descending capacities preserve old lower-capacity entries for a once-only item; ascending reads may already include that item and therefore implement reuse.",
+      "evidence": [
+        "Independently resolved guided prompt: Why is capacity processed downward for a once-only positive-weight item? Correct option: The lower entry has not yet been updated with the current item..",
+        "The repaired final board has explicit before-item [0,0,3,3,3,3,3] and after-item [0,0,3,4,4,7,7] rows. Capacity 6 reads old capacity 3=3 and combines value 4 to get 7. A single (3,5) item at capacity 6 yields 5 once-only and 10 with upward reuse.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-word-boundaries--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. An exclusive prefix endpoint is reachable only if some preceding prefix is reachable and its following slice is a dictionary word. A matching suffix alone is insufficient.",
+      "evidence": [
+        "Resolved opening question independently: Why is a dictionary word insufficient unless the preceding prefix is also reachable?",
+        "For pinecone with pin/pine/cone, reachable endpoints are 0,3,4,8; the pin-first greedy choice fails but pine+cone succeeds. For redo with re/red/do, endpoint 1 is false and endpoint 4 true. A two-word limit requires count information beyond a boolean.",
+        "There are O(n squared) candidate slices; copied/hash-checked slices can require O(n cubed) character work. Dictionary characters and temporary slice storage are included."
+      ]
+    },
+    {
+      "taskId": "dp-word-boundaries--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. An exclusive prefix endpoint is reachable only if some preceding prefix is reachable and its following slice is a dictionary word. A matching suffix alone is insufficient.",
+      "evidence": [
+        "Reviewed original example inputs [\"pinecone\", [\"pin\", \"pine\", \"cone\"]] and result true.",
+        "For pinecone with pin/pine/cone, reachable endpoints are 0,3,4,8; the pin-first greedy choice fails but pine+cone succeeds. For redo with re/red/do, endpoint 1 is false and endpoint 4 true. A two-word limit requires count information beyond a boolean.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-word-boundaries--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. An exclusive prefix endpoint is reachable only if some preceding prefix is reachable and its following slice is a dictionary word. A matching suffix alone is insufficient.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-word-boundaries.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. For pinecone with pin/pine/cone, reachable endpoints are 0,3,4,8; the pin-first greedy choice fails but pine+cone succeeds. For redo with re/red/do, endpoint 1 is false and endpoint 4 true. A two-word limit requires count information beyond a boolean.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "There are O(n squared) candidate slices; copied/hash-checked slices can require O(n cubed) character work. Dictionary characters and temporary slice storage are included."
+      ]
+    },
+    {
+      "taskId": "dp-word-boundaries--micro-comparison",
+      "verdict": "skipped",
+      "reason": "The proposed additional comparison repeats a boundary already taught by this lesson's explanation and changed-case challenges: There are O(n squared) candidate slices; copied/hash-checked slices can require O(n cubed) character work. Dictionary characters and temporary slice storage are included. Skipping it preserves a focused objective without removing that teaching.",
+      "evidence": [
+        "For pinecone with pin/pine/cone, reachable endpoints are 0,3,4,8; the pin-first greedy choice fails but pine+cone succeeds. For redo with re/red/do, endpoint 1 is false and endpoint 4 true. A two-word limit requires count information beyond a boolean.",
+        "The actual skip identifies this existing pitfall: A dictionary suffix is insufficient if its starting prefix is unreachable.",
+        "Checked the three actual challenges and their solutions; this objective already has a concrete decision and a changed assumption."
+      ]
+    },
+    {
+      "taskId": "dp-word-boundaries--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for Which prefixes can end at a word boundary?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "For pinecone with pin/pine/cone, reachable endpoints are 0,3,4,8; the pin-first greedy choice fails but pine+cone succeeds. For redo with re/red/do, endpoint 1 is false and endpoint 4 true. A two-word limit requires count information beyond a boolean.",
+        "Actual first workshop decision: The substring text[2:5] is a dictionary word, but ok[2] is false. What can this candidate establish about ok[5]?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-word-boundaries--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. An exclusive prefix endpoint is reachable only if some preceding prefix is reachable and its following slice is a dictionary word. A matching suffix alone is insufficient.",
+      "evidence": [
+        "Independently resolved guided prompt: The substring text[2:5] is a dictionary word, but ok[2] is false. What can this candidate establish about ok[5]? Correct option: This candidate cannot establish true; another reachable start may..",
+        "For pinecone with pin/pine/cone, reachable endpoints are 0,3,4,8; the pin-first greedy choice fails but pine+cone succeeds. For redo with re/red/do, endpoint 1 is false and endpoint 4 true. A two-word limit requires count information beyond a boolean.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-lcs--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. A common subsequence permits gaps. A matching final character extends the diagonal by one; a mismatch chooses the larger shorter-prefix value without forcing a reset.",
+      "evidence": [
+        "Resolved opening question independently: How can skipping a character preserve a subsequence when contiguous matching would fail?",
+        "CAB versus ACB gives rows [0,0,0,0], [0,0,1,1], [0,1,1,1], [0,1,1,2] and length 2. DOG versus DIG has prefix-two length 1 and final length 2. Contiguous substring uses a different mismatch rule.",
+        "The examples use the stated simple character-indexing model. Empty borders are zero and O(mn) state work is distinct from string storage/output."
+      ]
+    },
+    {
+      "taskId": "dp-lcs--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. A common subsequence permits gaps. A matching final character extends the diagonal by one; a mismatch chooses the larger shorter-prefix value without forcing a reset.",
+      "evidence": [
+        "Reviewed original example inputs [\"CAB\", \"ACB\"] and result 2.",
+        "CAB versus ACB gives rows [0,0,0,0], [0,0,1,1], [0,1,1,1], [0,1,1,2] and length 2. DOG versus DIG has prefix-two length 1 and final length 2. Contiguous substring uses a different mismatch rule.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-lcs--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. A common subsequence permits gaps. A matching final character extends the diagonal by one; a mismatch chooses the larger shorter-prefix value without forcing a reset.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-lcs.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. CAB versus ACB gives rows [0,0,0,0], [0,0,1,1], [0,1,1,1], [0,1,1,2] and length 2. DOG versus DIG has prefix-two length 1 and final length 2. Contiguous substring uses a different mismatch rule.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "The examples use the stated simple character-indexing model. Empty borders are zero and O(mn) state work is distinct from string storage/output."
+      ]
+    },
+    {
+      "taskId": "dp-lcs--micro-comparison",
+      "verdict": "skipped",
+      "reason": "The proposed additional comparison repeats a boundary already taught by this lesson's explanation and changed-case challenges: The examples use the stated simple character-indexing model. Empty borders are zero and O(mn) state work is distinct from string storage/output. Skipping it preserves a focused objective without removing that teaching.",
+      "evidence": [
+        "CAB versus ACB gives rows [0,0,0,0], [0,0,1,1], [0,1,1,1], [0,1,1,2] and length 2. DOG versus DIG has prefix-two length 1 and final length 2. Contiguous substring uses a different mismatch rule.",
+        "The actual skip identifies this existing pitfall: A subsequence permits gaps; a common substring requires contiguous matches and a different state.",
+        "Checked the three actual challenges and their solutions; this objective already has a concrete decision and a changed assumption."
+      ]
+    },
+    {
+      "taskId": "dp-lcs--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for How do two prefixes share a subsequence?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "CAB versus ACB gives rows [0,0,0,0], [0,0,1,1], [0,1,1,1], [0,1,1,2] and length 2. DOG versus DIG has prefix-two length 1 and final length 2. Contiguous substring uses a different mismatch rule.",
+        "Actual first workshop decision: Two nonempty prefixes end in the same character. Which recurrence gives their LCS length?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-lcs--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. A common subsequence permits gaps. A matching final character extends the diagonal by one; a mismatch chooses the larger shorter-prefix value without forcing a reset.",
+      "evidence": [
+        "Independently resolved guided prompt: Two nonempty prefixes end in the same character. Which recurrence gives their LCS length? Correct option: 1 + the diagonally smaller prefix cell..",
+        "CAB versus ACB gives rows [0,0,0,0], [0,0,1,1], [0,1,1,1], [0,1,1,2] and length 2. DOG versus DIG has prefix-two length 1 and final length 2. Contiguous substring uses a different mismatch rule.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-edits--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. For unit insertion/deletion/replacement costs, a matching final character takes the diagonal unchanged. Mismatches minimize paid candidates, and empty-prefix borders count necessary edits.",
+      "evidence": [
+        "Resolved opening question independently: Why do empty-prefix edit costs differ from empty-prefix common-subsequence lengths?",
+        "cat to cut costs 1 with rows [0,1,2,3], [1,0,1,2], [2,1,1,2], [3,2,2,1]. ca to cu has deletion/insertion/replacement candidates 2,2,1. ab to acb costs 1. Weighted replacement cost 3 can lose to delete plus insert costing 2.",
+        "The minimum recurrence and nonzero empty borders answer a transformation objective; equal-character free matching and stated unit operation costs delimit this example."
+      ]
+    },
+    {
+      "taskId": "dp-edits--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. For unit insertion/deletion/replacement costs, a matching final character takes the diagonal unchanged. Mismatches minimize paid candidates, and empty-prefix borders count necessary edits.",
+      "evidence": [
+        "Reviewed original example inputs [\"cat\", \"cut\"] and result 1.",
+        "cat to cut costs 1 with rows [0,1,2,3], [1,0,1,2], [2,1,1,2], [3,2,2,1]. ca to cu has deletion/insertion/replacement candidates 2,2,1. ab to acb costs 1. Weighted replacement cost 3 can lose to delete plus insert costing 2.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-edits--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. For unit insertion/deletion/replacement costs, a matching final character takes the diagonal unchanged. Mismatches minimize paid candidates, and empty-prefix borders count necessary edits.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-edits.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. cat to cut costs 1 with rows [0,1,2,3], [1,0,1,2], [2,1,1,2], [3,2,2,1]. ca to cu has deletion/insertion/replacement candidates 2,2,1. ab to acb costs 1. Weighted replacement cost 3 can lose to delete plus insert costing 2.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "The minimum recurrence and nonzero empty borders answer a transformation objective; equal-character free matching and stated unit operation costs delimit this example."
+      ]
+    },
+    {
+      "taskId": "dp-edits--micro-comparison",
+      "verdict": "approved",
+      "reason": "For ab and cab, LCS length is 2 while edit distance is 1; shared strings expose distinct objectives, transition operations and empty-prefix borders.",
+      "evidence": [
+        "cat to cut costs 1 with rows [0,1,2,3], [1,0,1,2], [2,1,1,2], [3,2,2,1]. ca to cu has deletion/insertion/replacement candidates 2,2,1. ab to acb costs 1. Weighted replacement cost 3 can lose to delete plus insert costing 2.",
+        "The minimum recurrence and nonzero empty borders answer a transformation objective; equal-character free matching and stated unit operation costs delimit this example.",
+        "Read shared comparison dimensions and conditional conclusion: Use the objective to choose the recurrence and borders: preserve the longest shared ordered sequence for LCS, or pay the fewest unit-cost edits for transformation. Here the respective outputs are 2 and 1, answering different questions."
+      ]
+    },
+    {
+      "taskId": "dp-edits--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for Which final edit explains the cheapest transformation?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "cat to cut costs 1 with rows [0,1,2,3], [1,0,1,2], [2,1,1,2], [3,2,2,1]. ca to cu has deletion/insertion/replacement candidates 2,2,1. ab to acb costs 1. Weighted replacement cost 3 can lose to delete plus insert costing 2.",
+        "Actual first workshop decision: Two prefixes end in the same character. Which unit-cost edit transition is justified?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-edits--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. For unit insertion/deletion/replacement costs, a matching final character takes the diagonal unchanged. Mismatches minimize paid candidates, and empty-prefix borders count necessary edits.",
+      "evidence": [
+        "Independently resolved guided prompt: Two prefixes end in the same character. Which unit-cost edit transition is justified? Correct option: Use the diagonal predecessor with no additional cost..",
+        "cat to cut costs 1 with rows [0,1,2,3], [1,0,1,2], [2,1,1,2], [3,2,2,1]. ca to cu has deletion/insertion/replacement candidates 2,2,1. ab to acb costs 1. Weighted replacement cost 3 can lose to delete plus insert costing 2.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-reconstruct--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. A scalar optimum does not identify its realizing sequence. The direct backwalk follows an optimal predecessor, emits only on matches, and reverses collected characters.",
+      "evidence": [
+        "Resolved opening question independently: How can an optimal table value be traced back to an actual common subsequence?",
+        "ABC versus BAC has optimum length 2. The specified tie policy collects C then A and reverses to AC; BC is another valid optimum under another tie. DOG versus DIG collects GD and returns DG. At mismatch with above 3 and left 2, above preserves the optimum without emitting.",
+        "The full table or retained decisions support the described backwalk; the lesson avoids claiming that every reconstruction algorithm requires that table. Output length and recovery cost are separated."
+      ]
+    },
+    {
+      "taskId": "dp-reconstruct--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. A scalar optimum does not identify its realizing sequence. The direct backwalk follows an optimal predecessor, emits only on matches, and reverses collected characters.",
+      "evidence": [
+        "Reviewed original example inputs [\"ABC\", \"BAC\"] and result \"AC\".",
+        "ABC versus BAC has optimum length 2. The specified tie policy collects C then A and reverses to AC; BC is another valid optimum under another tie. DOG versus DIG collects GD and returns DG. At mismatch with above 3 and left 2, above preserves the optimum without emitting.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-reconstruct--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. A scalar optimum does not identify its realizing sequence. The direct backwalk follows an optimal predecessor, emits only on matches, and reverses collected characters.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-reconstruct.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. ABC versus BAC has optimum length 2. The specified tie policy collects C then A and reverses to AC; BC is another valid optimum under another tie. DOG versus DIG collects GD and returns DG. At mismatch with above 3 and left 2, above preserves the optimum without emitting.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "The full table or retained decisions support the described backwalk; the lesson avoids claiming that every reconstruction algorithm requires that table. Output length and recovery cost are separated."
+      ]
+    },
+    {
+      "taskId": "dp-reconstruct--micro-comparison",
+      "verdict": "approved",
+      "reason": "The comparison distinguishes length output from one realizing subsequence, and makes retained table or decisions a condition of the stated direct backtracking method.",
+      "evidence": [
+        "ABC versus BAC has optimum length 2. The specified tie policy collects C then A and reverses to AC; BC is another valid optimum under another tie. DOG versus DIG collects GD and returns DG. At mismatch with above 3 and left 2, above preserves the optimum without emitting.",
+        "The full table or retained decisions support the described backwalk; the lesson avoids claiming that every reconstruction algorithm requires that table. Output length and recovery cost are separated.",
+        "Read shared comparison dimensions and conditional conclusion: For the direct backtracking procedure, retain the table or explicit decision records and follow an optimal predecessor path. Treat a returned subsequence and its length as separate output contracts; do not claim that a scalar optimum already reconstructs the chosen solution."
+      ]
+    },
+    {
+      "taskId": "dp-reconstruct--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for How does a length table recover an actual subsequence?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "ABC versus BAC has optimum length 2. The specified tie policy collects C then A and reverses to AC; BC is another valid optimum under another tie. DOG versus DIG collects GD and returns DG. At mismatch with above 3 and left 2, above preserves the optimum without emitting.",
+        "Actual first workshop decision: At a mismatching recovery cell, the above neighbor has length 3 and the left neighbor has length 2. Which move preserves the optimum?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-reconstruct--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. A scalar optimum does not identify its realizing sequence. The direct backwalk follows an optimal predecessor, emits only on matches, and reverses collected characters.",
+      "evidence": [
+        "Independently resolved guided prompt: At a mismatching recovery cell, the above neighbor has length 3 and the left neighbor has length 2. Which move preserves the optimum? Correct option: Move above without collecting a character..",
+        "ABC versus BAC has optimum length 2. The specified tie policy collects C then A and reverses to AC; BC is another valid optimum under another tie. DOG versus DIG collects GD and returns DG. At mismatch with above 3 and left 2, above preserves the optimum without emitting.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-complexity--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. Count states and work per state explicitly. n states considering n splits require O(n squared) bounded-operation work, rather than linear work inferred from the state count alone.",
+      "evidence": [
+        "Resolved opening question independently: Why does a numeric capacity create more DP states than its encoded bit length suggests?",
+        "For two items and capacity 6, the table allocates 3 times 7=21 cells, evaluates 2 times 7=14 nonbase cells, and obtains value 11. Three items and capacity 8 allocate 36 cells and evaluate 27. A b-bit capacity can reach 2 to the b minus 1.",
+        "O(nW) is measured in numeric W and is pseudo-polynomial in binary encoding length. These state counts are calculations rather than measured benchmarks."
+      ]
+    },
+    {
+      "taskId": "dp-complexity--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. Count states and work per state explicitly. n states considering n splits require O(n squared) bounded-operation work, rather than linear work inferred from the state count alone.",
+      "evidence": [
+        "Reviewed original example inputs [[2, 4], [3, 8], 6] and result [11, 21, 14].",
+        "For two items and capacity 6, the table allocates 3 times 7=21 cells, evaluates 2 times 7=14 nonbase cells, and obtains value 11. Three items and capacity 8 allocate 36 cells and evaluate 27. A b-bit capacity can reach 2 to the b minus 1.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-complexity--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. Count states and work per state explicitly. n states considering n splits require O(n squared) bounded-operation work, rather than linear work inferred from the state count alone.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-complexity.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. For two items and capacity 6, the table allocates 3 times 7=21 cells, evaluates 2 times 7=14 nonbase cells, and obtains value 11. Three items and capacity 8 allocate 36 cells and evaluate 27. A b-bit capacity can reach 2 to the b minus 1.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "O(nW) is measured in numeric W and is pseudo-polynomial in binary encoding length. These state counts are calculations rather than measured benchmarks."
+      ]
+    },
+    {
+      "taskId": "dp-complexity--micro-comparison",
+      "verdict": "approved",
+      "reason": "The comparison uses numeric capacity versus binary encoding length on the same recurrence; W can be exponential in its bit count, so pseudo-polynomial wording is necessary.",
+      "evidence": [
+        "For two items and capacity 6, the table allocates 3 times 7=21 cells, evaluates 2 times 7=14 nonbase cells, and obtains value 11. Three items and capacity 8 allocate 36 cells and evaluate 27. A b-bit capacity can reach 2 to the b minus 1.",
+        "O(nW) is measured in numeric W and is pseudo-polynomial in binary encoding length. These state counts are calculations rather than measured benchmarks.",
+        "Read shared comparison dimensions and conditional conclusion: Count work in numeric W explicitly and distinguish it from encoding length. O(nW) can be useful for bounded capacities, but the word 'polynomial' requires stating the size measure; the lesson's constructed state counts are calculations, not benchmarks."
+      ]
+    },
+    {
+      "taskId": "dp-complexity--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for Why is O(nW) not always polynomial in input length?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "For two items and capacity 6, the table allocates 3 times 7=21 cells, evaluates 2 times 7=14 nonbase cells, and obtains value 11. Three items and capacity 8 allocate 36 cells and evaluate 27. A b-bit capacity can reach 2 to the b minus 1.",
+        "Actual first workshop decision: A DP has n states and tries up to n split positions in each state. Assuming O(1) work per split, what time bound follows?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-complexity--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. Count states and work per state explicitly. n states considering n splits require O(n squared) bounded-operation work, rather than linear work inferred from the state count alone.",
+      "evidence": [
+        "Independently resolved guided prompt: A DP has n states and tries up to n split positions in each state. Assuming O(1) work per split, what time bound follows? Correct option: O(n²)..",
+        "For two items and capacity 6, the table allocates 3 times 7=21 cells, evaluates 2 times 7=14 nonbase cells, and obtains value 11. Three items and capacity 8 allocate 36 cells and evaluate 27. A b-bit capacity can reach 2 to the b minus 1.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    },
+    {
+      "taskId": "dp-capstone--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The opening question has a direct causal answer, with the state meaning and changed conditions explained. Changing from possible segmentation to minimum word count changes the state output: boolean reachability loses the comparison between one-word and many-word solutions.",
+      "evidence": [
+        "Resolved opening question independently: How must boolean word segmentation change when the objective becomes the fewest words?",
+        "For bluebirdblue with blue/bird/bluebird, the minimum count at endpoint 8 is 1 and at endpoint 12 is 2. For replayre with re/play/replay/playre, endpoint 6 has count 1 and endpoint 8 has count 2. Empty prefix count is 0 and unreachable prefixes remain infinite.",
+        "Once-only dictionary supply changes future choices, so endpoint alone is insufficient; used-entry information or equivalent state is required and can increase the state space substantially."
+      ]
+    },
+    {
+      "taskId": "dp-capstone--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The concrete inputs, four labelled trace steps and checked result teach the recurrence rather than presenting an unexplained correctness badge. Changing from possible segmentation to minimum word count changes the state output: boolean reachability loses the comparison between one-word and many-word solutions.",
+      "evidence": [
+        "Reviewed original example inputs [\"bluebirdblue\", [\"blue\", \"bird\", \"bluebird\"]] and result 2.",
+        "For bluebirdblue with blue/bird/bluebird, the minimum count at endpoint 8 is 1 and at endpoint 12 is 2. For replayre with re/play/replay/playre, endpoint 6 has count 1 and endpoint 8 has count 2. Empty prefix count is 0 and unreachable prefixes remain infinite.",
+        "The assembled trace and worked-example explanation/answer preserve this actual draft; both language snippets were independently executed against enumeration/BFS/subset/string oracles."
+      ]
+    },
+    {
+      "taskId": "dp-capstone--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The actual SVG makes this dependency/state transition visible, and the text and causal answer provide its explained payoff. Changing from possible segmentation to minimum word count changes the state output: boolean reachability loses the comparison between one-word and many-word solutions.",
+      "evidence": [
+        "Rendered and visually inspected the final asset media/dp-capstone.svg at actual dimensions; labels, values, active/dependency markers and headers are legible. For bluebirdblue with blue/bird/bluebird, the minimum count at endpoint 8 is 1 and at endpoint 12 is 2. For replayre with re/play/replay/playre, endpoint 6 has count 1 and endpoint 8 has count 2. Empty prefix count is 0 and unreachable prefixes remain infinite.",
+        "Read the final equivalent alt text and caption; they preserve labelled values and transition meaning for offline/text access.",
+        "Once-only dictionary supply changes future choices, so endpoint alone is insufficient; used-entry information or equivalent state is required and can increase the state space substantially."
+      ]
+    },
+    {
+      "taskId": "dp-capstone--micro-comparison",
+      "verdict": "skipped",
+      "reason": "The proposed additional comparison repeats a boundary already taught by this lesson's explanation and changed-case challenges: Once-only dictionary supply changes future choices, so endpoint alone is insufficient; used-entry information or equivalent state is required and can increase the state space substantially. Skipping it preserves a focused objective without removing that teaching.",
+      "evidence": [
+        "For bluebirdblue with blue/bird/bluebird, the minimum count at endpoint 8 is 1 and at endpoint 12 is 2. For replayre with re/play/replay/playre, endpoint 6 has count 1 and endpoint 8 has count 2. Empty prefix count is 0 and unreachable prefixes remain infinite.",
+        "The actual skip identifies this existing pitfall: A boolean table cannot distinguish one-word and many-word segmentations.",
+        "Checked the three actual challenges and their solutions; this objective already has a concrete decision and a changed assumption."
+      ]
+    },
+    {
+      "taskId": "dp-capstone--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "A separate interactive story would duplicate the actual labelled manual trace and sequential workshop decisions for How do you derive the method when the objective changes?. The chosen host already provides prediction, feedback, help and a reachable causal resolution.",
+      "evidence": [
+        "For bluebirdblue with blue/bird/bluebird, the minimum count at endpoint 8 is 1 and at endpoint 12 is 2. For replayre with re/play/replay/playre, endpoint 6 has count 1 and endpoint 8 has count 2. Empty prefix count is 0 and unreachable prefixes remain infinite.",
+        "Actual first workshop decision: A learner replaces minimum word counts by boolean reachability. What information is lost?",
+        "Reviewed the hashed workshop rules and actual native controls: wrong checks, hints and reveals never advance or count as a pass; correct answers permit explicit Next."
+      ]
+    },
+    {
+      "taskId": "dp-capstone--micro-challenge",
+      "verdict": "approved",
+      "reason": "The changed-case decision has an unambiguous evaluated answer, relevant distractor feedback, non-passing help and a reachable causal solution. Changing from possible segmentation to minimum word count changes the state output: boolean reachability loses the comparison between one-word and many-word solutions.",
+      "evidence": [
+        "Independently resolved guided prompt: A learner replaces minimum word counts by boolean reachability. What information is lost? Correct option: How many words are needed by the best segmentation..",
+        "For bluebirdblue with blue/bird/bluebird, the minimum count at endpoint 8 is 1 and at endpoint 12 is 2. For replayre with re/play/replay/playre, endpoint 6 has count 1 and endpoint 8 has count 2. Empty prefix count is 0 and unreachable prefixes remain infinite.",
+        "The game option order and indexed answer match the actual authored challenge. All 48 actual workshop challenges were completed through native choice/numeric controls; hints/reveals do not complete a challenge or imply coding-suite success."
+      ]
+    }
+  ]
+}

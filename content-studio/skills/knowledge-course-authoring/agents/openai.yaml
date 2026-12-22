@@ -1,0 +1,4 @@
+interface:
+  display_name: "Knowledge Course Authoring"
+  short_description: "Author sourced courses and mixed-format lessons"
+  default_prompt: "Use $knowledge-course-authoring to turn source material into a knowledge map, a finite course, and mixed-format discovery lessons with storyboards and checks."

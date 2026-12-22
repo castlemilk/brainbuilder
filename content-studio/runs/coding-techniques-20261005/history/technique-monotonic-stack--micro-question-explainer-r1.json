@@ -1,0 +1,17 @@
+{
+  "id": "technique-monotonic-stack--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Maintain a stack of indices rather than values.",
+  "status": "draft",
+  "content": {
+    "title": "Which unresolved readings can this warmer day settle?",
+    "question": "What does nextGreaterDistances return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[6,5,5,8,7]]. Unresolved indices in the stack have nonincreasing readings from bottom to top. A new reading greater than the top is the first greater reading for that index: no intervening reading settled it, or it would already have been removed. Pop that index, write the index distance, and repeat until the new reading cannot settle the top. Lower readings hidden deeper can be reached only after all later, no-higher top readings have been settled. Each index is pushed once and popped at most once, giving O(n) total work even though one arrival can pop many indices. The stack holds increasing indices with nonincreasing reading values. None has seen a strictly greater value to its right among positions already processed; resolved answers record the first such position.",
+    "answer": "Result: [3,2,1,0,0]. The stack holds increasing indices with nonincreasing reading values. None has seen a strictly greater value to its right among positions already processed; resolved answers record the first such position."
+  }
+}

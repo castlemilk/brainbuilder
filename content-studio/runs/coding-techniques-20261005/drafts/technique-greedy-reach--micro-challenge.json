@@ -1,0 +1,35 @@
+{
+  "id": "technique-greedy-reach--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Explain the continuous reachable-prefix invariant.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Why can reachability forget which jump reached a position?",
+    "question": "For [1,0,5], scanning reaches index 2 with farthest=1. May its value 5 extend the frontier?",
+    "explanation": "Only reachable positions can contribute jumps. The frontier stops at 1 and cannot cross the gap to 2.",
+    "answer": "No; index 2 is unreachable, so return false. Only reachable positions can contribute jumps. The frontier stops at 1 and cannot cross the gap to 2."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "For [1,0,5], scanning reaches index 2 with farthest=1. May its value 5 extend the frontier?",
+      "options": [
+        "No; index 2 is unreachable, so return false",
+        "Yes; 2+5 reaches well past the end",
+        "No; every array containing zero must fail"
+      ],
+      "answer": 0,
+      "explanation": "Only reachable positions can contribute jumps. The frontier stops at 1 and cannot cross the gap to 2."
+    }
+  ],
+  "feedback": {
+    "blocked": "Only reachable positions can contribute jumps. The frontier stops at 1 and cannot cross the gap to 2.",
+    "extend": "That jump cannot be taken without first reaching index 2. Inspect the reachability guard before using its value.",
+    "zero": "Zero alone is not decisive. In [2,0,1], index 0 can skip the zero and reach the end."
+  }
+}

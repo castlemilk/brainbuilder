@@ -1,0 +1,36 @@
+{
+  "id": "support-play--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "unicef-play-small-hint",
+    "harvard-play-scaffolding",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Choose a small, responsive amount of help during safe play while leaving the child an active role in exploring.",
+  "content": {
+    "title": "A hint without placing the piece",
+    "question": "Fictional setup: a child can move the large puzzle pieces but asks where a curved piece might fit. What useful help leaves the child an active part?",
+    "explanation": "The pieces and activity fit this child’s abilities and safe supervised play. The child asks where to look and can move the piece themselves. Pointing out a matching curve can offer that clue while leaving the child something to try. Use the next cue to decide whether to add support, step back or finish.",
+    "steps": [
+      {
+        "title": "Identify the requested help",
+        "body": "The child is holding a curved piece and asks, “Where could this go?” They can move the piece themselves. The immediate problem is finding a place to investigate."
+      },
+      {
+        "title": "Make the relevant feature visible",
+        "body": "The adult points to a curved gap and says, “This space has a curve too.” That is a clue about where to look, without placing the piece."
+      },
+      {
+        "title": "Leave the active part",
+        "body": "The child still has the opportunity to move and try the piece. The adult leaves room for that attempt rather than carrying out the whole task."
+      },
+      {
+        "title": "Adjust to the next cue",
+        "body": "If more help is requested, the adult can offer support for that part. If the child wants to manage alone or stop, the adult adjusts. The first hint is an invitation, not a demand to finish."
+      }
+    ],
+    "answer": "Point out the curved gap and leave the piece with the child to investigate. That provides a clue while preserving an active part. Adjust to the next cue: more help, room to try, or a wish to stop."
+  }
+}

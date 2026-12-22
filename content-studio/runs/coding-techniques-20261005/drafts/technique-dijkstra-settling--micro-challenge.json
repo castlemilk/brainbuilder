@@ -1,0 +1,36 @@
+{
+  "id": "technique-dijkstra-settling--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-shortest-paths",
+    "princeton-pq"
+  ],
+  "objective": "Distinguish tentative relaxation from final settlement.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: When can a tentative distance become final?",
+    "question": "The only unsettled vertices A and B have distances 4 and 6, with only nonnegative edges. Which can Dijkstra settle next?",
+    "explanation": "Any remaining route through B or another frontier with cost at least 4 cannot reduce A below 4 using nonnegative edges.",
+    "answer": "A, because its tentative cost is smallest. Any remaining route through B or another frontier with cost at least 4 cannot reduce A below 4 using nonnegative edges."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "The only unsettled vertices A and B have distances 4 and 6, with only nonnegative edges. Which can Dijkstra settle next?",
+      "options": [
+        "A, because its tentative cost is smallest",
+        "B, because it was discovered earlier",
+        "Both, because their distances are finite"
+      ],
+      "answer": 0,
+      "explanation": "Any remaining route through B or another frontier with cost at least 4 cannot reduce A below 4 using nonnegative edges."
+    }
+  ],
+  "feedback": {
+    "a": "Any remaining route through B or another frontier with cost at least 4 cannot reduce A below 4 using nonnegative edges.",
+    "b": "Discovery time proves BFS hop order, not weighted cost. Choosing B before cheaper A can finalize the wrong value.",
+    "both": "Finite means a path is known. Only the minimum tentative frontier cost is justified for immediate settlement."
+  }
+}

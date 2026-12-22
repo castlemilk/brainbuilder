@@ -1,0 +1,65 @@
+{
+  "id": "return-a-childs-cue--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "harvard-serve-return",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Choose a responsive next turn that follows a young child's cue and leaves room for their response or a break.",
+  "content": {
+    "title": "Practise returning the cue",
+    "question": "Which adult choices follow the child’s interest, leave room for a turn and respect a signal to finish?",
+    "explanation": "Use three short fictional cases to practise recognising responsive adult turns. The choice supplies a bird-at-the-window case, the pairs distinguish roles in an exchange, and the ordering activity reconstructs one explicitly described chronology. Choose each response, then read why the distinction matters. This is guided practice in adult understanding, not a child assessment or a sequence every family must follow.",
+    "answer": "Follow the interest the child shows, acknowledge it and leave room for a contribution. A look, movement or sound can be a turn; speech is not the admission price. Respect a signal to change or finish. The ordered case illustrates that idea in one fictional exchange, not a sequence every child must complete."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Fictional case: Lea points at a bird and looks toward Sam. Which adult turn follows that interest and leaves room without requiring a spoken answer?",
+      "options": [
+        "Sam says “A bird!” and pauses for Lea’s turn.",
+        "Sam waits for Lea to repeat “bird” correctly before continuing.",
+        "Sam immediately starts naming several unrelated animals."
+      ],
+      "answer": 0,
+      "explanation": "“A bird!” acknowledges Lea’s focus, and the pause leaves room for a look, movement, sound or new cue. Requiring the word treats speech as the only acceptable contribution; Lea’s pointing and look already count as cues. Naming unrelated animals takes the adult away from the focus Lea supplied. No response from Lea is guaranteed."
+    },
+    {
+      "kind": "match",
+      "prompt": "Match each detail of a fictional bus exchange to the role it plays. These are descriptions of adult understanding, not a test of a child’s development.",
+      "pairs": [
+        {
+          "term": "The child points at the bus.",
+          "meaning": "An interest the adult can notice and follow."
+        },
+        {
+          "term": "The adult says “A bus!”",
+          "meaning": "An acknowledgement of the same focus."
+        },
+        {
+          "term": "The adult leaves space after speaking.",
+          "meaning": "Room for the child’s contribution without prescribing it."
+        },
+        {
+          "term": "The child signals they want to finish.",
+          "meaning": "A cue to respect an ending rather than insist on another turn."
+        }
+      ],
+      "explanation": "Noticing identifies the child’s focus; acknowledging returns it; leaving space keeps the next contribution open. A signal to finish is also meaningful. It is not an instruction to press for a spoken response, and none of these details establishes a developmental score."
+    },
+    {
+      "kind": "order",
+      "prompt": "Rebuild this specified fictional exchange: Amir first notices pointing, responds to that focus, then leaves space. After that, the child signals they want to finish and Amir lets it end. Order these recorded moments; this is not a required parenting protocol.",
+      "items": [
+        "Amir noticed the child pointing at a bus.",
+        "Amir acknowledged that focus: “A bus!”",
+        "Amir left room for the child’s next turn.",
+        "The child signalled that they wanted to finish.",
+        "Amir let the bus exchange end."
+      ],
+      "explanation": "The case supplies this chronology: cue, adult acknowledgement, open turn, new cue, adult ending. Responding before the recorded cue or ending before the recorded signal would change this fictional account. The useful principle is to follow the cue that is present; real exchanges need not follow this exact sequence or produce the same child response."
+    }
+  ]
+}

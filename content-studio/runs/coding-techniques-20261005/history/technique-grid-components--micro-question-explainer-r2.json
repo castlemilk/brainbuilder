@@ -1,0 +1,17 @@
+{
+  "id": "technique-grid-components--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-graph"
+  ],
+  "objective": "Translate a grid into an implicit four-neighbor graph.",
+  "status": "draft",
+  "content": {
+    "title": "Why count a region only when its flood starts?",
+    "question": "Why count a region only when its flood starts?",
+    "explanation": "A full scan finds a starting cell for every component. Flood fill visits every cell connected to that start, so none can start another flood. No adjacency list is necessary: calculate at most four candidate neighbors from coordinates. Encode a coordinate as r×columns+c to give every cell a unique key on a rectangular grid.",
+    "answer": "Every marked cell belongs to an already counted region. Each pending cell is marked before it enters the stack, so a region cannot add the same coordinate twice."
+  }
+}

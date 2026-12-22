@@ -1,0 +1,39 @@
+{
+  "id": "without-replacement--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-replacement", "openstax-equally-likely", "authoring-checks"],
+  "objective": "Update the next-draw probability when a known counter is removed without replacement.",
+  "content": {
+    "title": "Recount after B1 leaves",
+    "question": "A 3-blue, 3-non-blue bag loses known blue B1 without replacement. What is the next blue probability?",
+    "explanation": "The challenge makes the removed identity explicit. The choice tests the updated ratio, the match distinguishes numerator and denominator changes, and the order task follows the state transition from removal to calculation.",
+    "answer": "After B1 leaves, two blue counters remain among five total, so P(blue next)=2/5=0.4. Without replacement, update both the favourable count and the total count."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Known blue B1 is removed from a bag with 3 blue and 3 non-blue counters. What is P(blue) next?",
+      "options": ["2/5", "3/5", "2/6"],
+      "answer": 0,
+      "explanation": "Removing B1 leaves B2 and B3 as two favourable counters, and one of six counters has left, so five total remain. The updated ratio is 2/5."
+    },
+    {
+      "kind": "match",
+      "prompt": "Match each update after known blue B1 is set aside.",
+      "pairs": [
+        {"term": "Favourable count", "meaning": "Falls from 3 to 2 because B1 was blue"},
+        {"term": "Total count", "meaning": "Falls from 6 to 5 because one counter left"},
+        {"term": "Next probability", "meaning": "2/5 = 0.4 from the remaining bag"}
+      ],
+      "explanation": "A removed counter is no longer a possible next outcome. Because B1 belongs to the blue event, it disappears from both the favourable set and the total sample space."
+    },
+    {
+      "kind": "order",
+      "prompt": "Order the state changes after known blue B1 is drawn without replacement.",
+      "items": ["Draw B1 and set it aside", "Write the remaining list [R1, R2, B2, B3, Y1]", "Mark B2 and B3 as the two remaining blue outcomes", "Divide the 2 marked outcomes by the 5 outcomes still listed"],
+      "explanation": "The remaining list is created by the removal, the blue count comes from marking that new list, and only then can the updated 2/5 probability be formed."
+    }
+  ]
+}

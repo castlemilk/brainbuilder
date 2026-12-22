@@ -1,0 +1,17 @@
+{
+  "id": "technique-rolling-sequence-dp--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Maintain the adjacent Fibonacci pair without overwriting a needed value.",
+  "status": "draft",
+  "content": {
+    "title": "Which earlier answers can a linear recurrence forget?",
+    "question": "What does rollingAnswers return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [6,[-4,3,-1,5,-8,2]]. F(i+1)=F(i)+F(i−1), so store previous/current and update both together. For a maximum contiguous nonempty subarray ending at index i, the final element either starts a new subarray or extends the best subarray ending at i−1. Thus ending=max(value,oldEnding+value). The answer might end earlier, so keep best=max(oldBest,ending) too. Initializing both from the first value preserves all-negative answers; zero is returned only for empty input under this exercise's contract. After processing index i, ending is the largest sum of a nonempty subarray ending exactly there, and best is the largest sum ending anywhere through i. In the Fibonacci loop, the pair before step i is (F(i),F(i+1)).",
+    "answer": "Result: {\"fibonacci\":8,\"maximum\":7}. After processing index i, ending is the largest sum of a nonempty subarray ending exactly there, and best is the largest sum ending anywhere through i. In the Fibonacci loop, the pair before step i is (F(i),F(i+1))."
+  }
+}

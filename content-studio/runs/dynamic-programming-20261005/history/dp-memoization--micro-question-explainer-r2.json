@@ -1,0 +1,16 @@
+{
+  "id": "dp-memoization--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Distinguish a missing result from a zero result.",
+  "status": "draft",
+  "content": {
+    "title": "How do you reuse an answer safely?",
+    "question": "How can a stored zero be distinguished from a state that has never been computed?",
+    "explanation": "The first request for k performs its work; later requests perform a lookup. For target 7 there are six nonbase keys, 2 through 7. Each is computed once, although it may be requested several times. State: memo[k] stores F(k) after it has been fully solved. An absent key means not solved yet, while zero is a legitimate saved value. Recurrence: On a cache hit return memo[k]. Otherwise solve F(k-1) and F(k-2), add them, save the completed result, then return it. Base: Seed memo[0] = 0 and memo[1] = 1. Use a membership test, not a truthiness test. Order: Top-down requests descend to smaller indices. Save a state after its dependencies return. This acyclic dependency order eventually reaches a base.",
+    "answer": "Cache completed results by the full state key, including valid zero answers. Every key present in memo maps to the correct completed Fibonacci value; every absent key remains unsolved."
+  }
+}

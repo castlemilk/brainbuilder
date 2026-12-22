@@ -1,0 +1,30 @@
+{
+  "id": "union-find--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 2,
+  "objective": "Distinguish a merge from a redundant edge and trace one path-halving shortcut without confusing parent pointers with roads.",
+  "sourceIds": [
+    "princeton-union-find"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Merge only the two clubs the road joins",
+    "question": "Current components are {A,B}, {C}, {D,E}. New undirected road B↔C arrives. Select the TWO existing components that merge.",
+    "explanation": "Before the new road: three disjoint components. B↔C is the only new edge. This is an original constructed teaching case.",
+    "steps": [
+      {
+        "title": "Read the exact board",
+        "body": "{A, B}: Root A · size 2; {C}: Root C · size 1; {D, E}: Root D · size 2"
+      },
+      {
+        "title": "Apply the rule",
+        "body": "Find the component containing each endpoint. The D,E club has no endpoint on the new road."
+      },
+      {
+        "title": "Check the result",
+        "body": "find(B)=A and find(C)=C differ. A size-based union can point C's root to A, giving one component {A,B,C} while {D,E} remains separate. Exactly one successful merge decreases the count by one."
+      }
+    ],
+    "answer": "{A, B} and {C}. find(B)=A and find(C)=C differ. A size-based union can point C's root to A, giving one component {A,B,C} while {D,E} remains separate. Exactly one successful merge decreases the count by one."
+  }
+}

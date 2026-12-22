@@ -1,0 +1,35 @@
+{
+  "id": "technique-bst-search-insert--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-bst"
+  ],
+  "objective": "Use the whole-subtree BST contract to justify branch elimination.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Which branch can a BST comparison rule out?",
+    "question": "A strict BST has root 7 and right leaf 11. For target 9, what does the closest-value tie rule return?",
+    "explanation": "Both 7 and 11 are distance 2 from 9. The required tie rule selects the smaller value, 7.",
+    "answer": "7.. Both 7 and 11 are distance 2 from 9. The required tie rule selects the smaller value, 7."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "A strict BST has root 7 and right leaf 11. For target 9, what does the closest-value tie rule return?",
+      "options": [
+        "7.",
+        "11.",
+        "null."
+      ],
+      "answer": 0,
+      "explanation": "Both 7 and 11 are distance 2 from 9. The required tie rule selects the smaller value, 7."
+    }
+  ],
+  "feedback": {
+    "a": "Both 7 and 11 are distance 2 from 9. The required tie rule selects the smaller value, 7.",
+    "b": "Being visited later does not win a tie. Compare the values when distances are equal.",
+    "c": "Null is reserved for an empty input tree; this tree contains two candidate values."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "dp-edits--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 2,
+  "sourceIds": [
+    "mit-dp-prefixes"
+  ],
+  "objective": "Interpret all three edit dependencies.",
+  "status": "draft",
+  "content": {
+    "title": "Which final edit explains the cheapest transformation?",
+    "question": "Why do empty-prefix edit costs differ from empty-prefix common-subsequence lengths?",
+    "explanation": "cost[i][j] is the minimum unit-cost edits to transform source[0:i] into target[0:j]. Insert, delete, and replace each cost 1; matching costs 0. The three candidates enumerate the possible final paid operation. Deletion consumes a source character, insertion consumes a target character, and replacement consumes both. Keeping the cheapest candidate gives an optimal transformation; a matching character needs no paid edit. cat and cut end with matching t, so use cost[2][2] = 1 unchanged. One replacement a → u solves the original case.",
+    "answer": "Minimize unit-cost insertions, deletions, and replacements over paired prefixes. Every completed cost cell is the cheapest transformation for its exact pair of labelled prefixes."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-edits.svg",
+    "alt": "Original transformation cat → cut; unit edit costs. Rows [\"∅\",\"c\",\"ca\",\"cat\"], columns [\"∅\",\"c\",\"cu\",\"cut\"], values [[0,1,2,3],[1,0,1,2],[2,1,1,2],[3,2,2,1]]. cat and cut end with matching t, so use cost[2][2] = 1 unchanged. One replacement a → u solves the original case.",
+    "caption": "cat and cut end with matching t, so use cost[2][2] = 1 unchanged. One replacement a → u solves the original case."
+  }
+}

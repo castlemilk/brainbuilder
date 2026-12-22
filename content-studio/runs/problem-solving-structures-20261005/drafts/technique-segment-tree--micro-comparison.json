@@ -1,0 +1,30 @@
+{
+  "id": "technique-segment-tree--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "cmu-range-queries"
+  ],
+  "objective": "State what every internal node summarizes and rebuild its ancestors after either an increase or a decrease.",
+  "status": "draft",
+  "content": {
+    "title": "Segment trees: what if a range needs a minimum?",
+    "question": "Which structure fits many interval queries, and what changes when values are assigned?",
+    "explanation": "Shared operations: what needs to stay current?: All three candidates store summaries over the same numeric sequence. A fixed prefix array is good when assignments are absent. Both Fenwick and segment trees avoid a full rebuild after a point changes. The relevant aggregate is part of the choice, not just the update frequency.\nAggregate and inverse: A sum Fenwick query subtracts two prefix sums; addition permits that inverse. Minimum has no equivalent prefix subtraction: two identical prefix minima can hide different values inside the requested range. A segment tree combines disjoint blocks using associativity; min works with identity ∞ and needs no subtraction. Specialized Fenwick variants exist, but the sum pattern from the preceding lesson does not implement arbitrary minimum assignments.\nCosts under the taught implementations: Static prefix sums build in O(n), use O(n) space, answer sums in O(1), and need O(n) work in the worst case to refresh after assignment. The preceding Fenwick code builds by n additions in O(n log(n+1)); assignments and sums take O(log(n+1)), using O(n) space. This segment tree builds in O(n+1), uses O(n+1) padded space, and handles assignments and minima in O(1+log(n+1)). A specialized linear Fenwick build is possible; it is not the code being compared.",
+    "steps": [
+      {
+        "title": "Shared operations: what needs to stay current?",
+        "body": "All three candidates store summaries over the same numeric sequence. A fixed prefix array is good when assignments are absent. Both Fenwick and segment trees avoid a full rebuild after a point changes. The relevant aggregate is part of the choice, not just the update frequency."
+      },
+      {
+        "title": "Aggregate and inverse",
+        "body": "A sum Fenwick query subtracts two prefix sums; addition permits that inverse. Minimum has no equivalent prefix subtraction: two identical prefix minima can hide different values inside the requested range. A segment tree combines disjoint blocks using associativity; min works with identity ∞ and needs no subtraction. Specialized Fenwick variants exist, but the sum pattern from the preceding lesson does not implement arbitrary minimum assignments."
+      },
+      {
+        "title": "Costs under the taught implementations",
+        "body": "Static prefix sums build in O(n), use O(n) space, answer sums in O(1), and need O(n) work in the worst case to refresh after assignment. The preceding Fenwick code builds by n additions in O(n log(n+1)); assignments and sums take O(log(n+1)), using O(n) space. This segment tree builds in O(n+1), uses O(n+1) padded space, and handles assignments and minima in O(1+log(n+1)). A specialized linear Fenwick build is possible; it is not the code being compared."
+      }
+    ],
+    "answer": "For a fixed array of sums, use prefix sums. For dynamic point assignments and sums, the taught Fenwick tree fits. For arbitrary point assignments and minimum queries, use an associative range structure such as this segment tree; its point-update API does not by itself provide efficient range updates."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "support-big-feelings--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "rcn-support-strong-feelings",
+    "rcn-regulation-develops"
+  ],
+  "objective": "Respond to a young child's big feelings with calm support and a safe boundary before trying to teach a new solution.",
+  "content": {
+    "title": "Support now, solve when ready",
+    "question": "When a toddler is overwhelmed, should a caregiver explain how to fix the tower or help them settle first?",
+    "explanation": "Both support and problem solving can be useful. Compare the same situation by readiness: during intense distress, use brief reassurance and a safety limit; when the child can attend and participate, a small rebuilding choice can be useful. “Ready” is a response cue, not a number of minutes.",
+    "answer": "During overwhelm, prioritise safety and calm support. Once the child can participate, discuss a next step. This is a change in the task to fit their current capacity, not a rule to ignore either feelings or boundaries."
+  },
+  "slides": [
+    {
+      "title": "The tower has fallen",
+      "body": "A fictional toddler is crying and reaching to throw a block. Keep others safe while acknowledging the frustration."
+    },
+    {
+      "title": "While they are overwhelmed",
+      "body": "Keep your response short and calm. Stay nearby and offer comfort without insisting on touch. A long rebuilding explanation may be too much right now."
+    },
+    {
+      "title": "When they can join in",
+      "body": "If the child is ready to engage, offer a small choice about rebuilding. If they remain overwhelmed, continue support. Read their cues; there is no countdown."
+    },
+    {
+      "title": "Match the help to the moment",
+      "body": "Use support and a safe limit during overwhelm; invite problem solving when the child can participate. Both have a place."
+    }
+  ]
+}

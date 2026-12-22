@@ -1,0 +1,12 @@
+{
+  "id": "technique-tree-recursion--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Distinguish node-count height from edge-count height.",
+  "status": "skipped",
+  "reason": "The exact states for what answer must each subtree return? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Every completed height call returns the correct node-count height of its subtree. Every completed mirror call returns a new subtree with all child directions exchanged recursively and all values preserved.)."
+}

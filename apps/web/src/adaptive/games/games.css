@@ -1,0 +1,708 @@
+.interactive-lab {
+  container: lab / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--bb-ink);
+  gap: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.interactive-lab h2 {
+  font: 600 clamp(1.5rem, 3vw, 2rem)/1.2 var(--bb-font-display);
+}
+.interactive-lab h2:focus,
+.lab-completion h3:focus {
+  outline: none;
+}
+.lab-instruction {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  max-width: 65ch;
+}
+.lab-scoreline,
+.lab-table-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+}
+.lab-scoreline {
+  font-size: 0.875rem;
+  color: var(--micro-muted);
+}
+.interactive-lab > progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--bb-action);
+  border: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--bb-line);
+}
+.interactive-lab > progress::-webkit-progress-bar {
+  background: var(--bb-line);
+}
+.interactive-lab > progress::-webkit-progress-value {
+  background: var(--bb-action);
+}
+.interactive-lab .micro-button.quiet {
+  padding-inline: 12px;
+  border-color: var(--bb-boundary);
+}
+.interactive-lab .micro-game-meta {
+  margin-bottom: 0;
+}
+.lab-table {
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius-panel);
+  overflow: clip;
+  min-width: 0;
+  background: var(--bb-selection);
+  color: var(--bb-ink);
+}
+.lab-table-heading {
+  padding: 16px 20px 0;
+}
+.lab-table-heading strong {
+  font-size: 1.15rem;
+}
+.lab-table-heading > span {
+  font-size: 0.875rem;
+  color: var(--bb-muted);
+}
+.lab-viewport {
+  height: clamp(220px, 26vw, 300px);
+  width: 100%;
+  touch-action: pan-y;
+}
+.lab-viewport canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.lab-loading {
+  display: grid;
+  place-items: center;
+  color: var(--bb-muted);
+}
+.lab-render-note {
+  padding: 20px;
+  color: var(--bb-muted);
+  font-size: 0.85rem;
+}
+.lab-candidates {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(max(48px, 3.5rem), 1fr));
+  overflow-x: auto;
+  scroll-padding-inline: 8px;
+  gap: 6px;
+  padding: 16px;
+}
+.lab-scroll-note {
+  display: none;
+}
+.lab-candidates button {
+  min-height: 60px;
+  min-width: 0;
+  border: 1px solid var(--bb-boundary);
+  background: var(--bb-surface);
+  border-radius: var(--bb-radius-control);
+  display: grid;
+  place-content: center;
+  gap: 3px;
+}
+.lab-candidates button strong {
+  font-size: 1.2rem;
+}
+.lab-candidates button small {
+  font-size: 0.75rem;
+  color: var(--bb-muted);
+}
+.lab-candidates button[aria-pressed="true"] {
+  background: var(--bb-selection);
+  border: 2px solid var(--bb-action);
+}
+.lab-candidates button:disabled {
+  opacity: 0.5;
+}
+.lab-stacks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 16px 20px 20px;
+}
+.lab-stacks h3 {
+  font-size: 0.875rem;
+  margin-bottom: 10px;
+}
+.lab-stack-tiles,
+.lab-target {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 152px;
+  gap: 6px;
+}
+.lab-stack-tiles button,
+.lab-target li {
+  min-height: 46px;
+  border: 1px solid var(--bb-line);
+  padding: 10px 12px;
+  background: var(--bb-surface);
+  border-radius: var(--bb-radius-control);
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lab-stack-tiles small {
+  font-size: 0.875rem;
+  color: var(--bb-muted);
+  margin-left: 8px;
+}
+.lab-water-path {
+  display: flex;
+  padding: 16px;
+  gap: 8px;
+  justify-content: space-between;
+}
+.lab-water-path li {
+  flex: 1;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--bb-muted);
+}
+.lab-water-path li span {
+  display: grid;
+  place-items: center;
+  width: max(26px, 1.625rem);
+  height: max(26px, 1.625rem);
+  flex-shrink: 0;
+  background: var(--bb-line);
+  border-radius: 50%;
+  margin-bottom: 8px;
+}
+.lab-water-path li[data-visited="true"] span {
+  background: var(--bb-action);
+  color: var(--bb-on-action);
+}
+.lab-water-path li[aria-current="step"] {
+  color: var(--bb-action);
+  font-weight: 700;
+}
+.lab-feedback {
+  padding: 16px 18px;
+  border-radius: var(--bb-radius-control);
+  background: var(--bb-selection);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lab-controls > button {
+  flex: 1 1 150px;
+  justify-content: center;
+}
+.lab-utilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lab-help {
+  font-size: 0.875rem;
+  color: var(--micro-muted);
+  line-height: 1.6;
+}
+.lab-completion {
+  display: grid;
+  gap: 14px;
+}
+.lab-completion h3 {
+  font: 600 1.625rem/1.25 var(--bb-font-display);
+}
+.lab-completion p {
+  line-height: 1.65;
+}
+.probability-build-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 18px 20px 14px;
+}
+.probability-adjuster {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--bb-line);
+  border-radius: 14px;
+  background: var(--bb-surface);
+}
+.probability-counter-group {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.probability-counter-group > strong {
+  font-size: 0.9rem;
+}
+.probability-counter-strip,
+.probability-mini-counters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+}
+.probability-counter {
+  display: grid;
+  place-items: center;
+  width: max(30px, 1.875rem);
+  height: max(30px, 1.875rem);
+  border: 2px solid #006b63;
+  border-radius: 50%;
+  background: #e5eee7;
+  color: #174b45;
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+.probability-counter.is-coral,
+.probability-counter-group.is-coral .probability-counter {
+  border-color: #a84e3a;
+  background: #f7dfd5;
+  color: #6f2d1d;
+}
+.probability-counter-empty {
+  color: var(--bb-muted);
+  font-size: 0.875rem;
+}
+.probability-count {
+  color: var(--bb-muted);
+  font-size: 0.875rem;
+}
+.probability-adjuster-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.probability-adjuster-buttons button {
+  min-width: 46px;
+  min-height: 44px;
+  padding: 4px 12px;
+  font-size: 1.25rem;
+}
+.probability-equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 20px 18px;
+  border-top: 1px solid var(--bb-line);
+}
+.probability-equation strong {
+  font: 600 1.25rem/1.2 var(--bb-font-display);
+}
+.probability-equation span {
+  color: var(--bb-muted);
+  font-size: 0.875rem;
+}
+.probability-prediction-board {
+  display: grid;
+  gap: 18px;
+  padding: 18px 20px 20px;
+}
+.probability-before-after {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.probability-before-after > div {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--bb-line);
+  border-radius: 12px;
+  background: var(--bb-surface);
+}
+.probability-before-after strong {
+  font-size: 0.85rem;
+}
+.probability-before-after span:not(.probability-counter) {
+  color: var(--bb-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+.probability-removal {
+  display: grid;
+  place-items: center;
+  min-height: 30px;
+  color: var(--bb-danger);
+  font-weight: 800;
+}
+.probability-options {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.probability-options legend {
+  margin-bottom: 9px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.probability-options > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.probability-option {
+  display: grid;
+  gap: 4px;
+  min-height: 68px;
+  padding: 10px;
+  border: 1px solid var(--bb-boundary);
+  border-radius: var(--bb-radius-control);
+  background: var(--bb-surface);
+  text-align: left;
+}
+.probability-option strong {
+  font-size: 1.1rem;
+}
+.probability-option span {
+  color: var(--bb-muted);
+  font-size: 0.7rem;
+}
+.probability-option[aria-pressed="true"] {
+  border-color: var(--bb-action);
+  background: var(--bb-selection);
+  outline: 2px solid var(--bb-action);
+  outline-offset: 1px;
+}
+.probability-solution {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--bb-action);
+  background: var(--bb-surface);
+  color: var(--bb-ink);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.game-drag-handle {
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+  color: var(--micro-muted);
+}
+.game-drag-handle:active {
+  cursor: grabbing;
+}
+.game-drag-ghost {
+  position: fixed;
+  max-width: min(270px, 70vw);
+  z-index: 100;
+  pointer-events: none;
+  border: 1px solid var(--micro-action);
+  background: var(--bb-surface);
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px #29251f30;
+  font-size: 0.9rem;
+}
+.sequence-board .micro-order-slots {
+  display: grid;
+  gap: 9px;
+  margin: 16px 0;
+}
+.sequence-slot {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  min-height: 64px;
+  border: 1px dashed var(--bb-boundary);
+  border-radius: 12px;
+  padding: 4px 8px;
+}
+.sequence-slot.has-tile {
+  border-style: solid;
+  background: var(--bb-selection);
+}
+.sequence-position {
+  width: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+  color: var(--micro-muted);
+}
+.sequence-empty {
+  align-self: center;
+  font-size: 0.85rem;
+  color: var(--micro-muted);
+}
+.sequence-tile {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  background: var(--bb-surface);
+  border-radius: var(--bb-radius-control);
+}
+.sequence-board .sequence-tile > button:not(.game-drag-handle) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  text-align: left;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.sequence-tile > button svg {
+  flex-shrink: 0;
+}
+.sequence-board .micro-order-bank {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.sequence-bank .sequence-tile {
+  border: 1px solid var(--bb-boundary);
+}
+.sequence-board .game-drag-handle {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.sequence-move {
+  display: flex;
+  flex-direction: column;
+}
+.sequence-move button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+}
+.sequence-move button:disabled {
+  opacity: 0.3;
+}
+.connection-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 60px);
+  position: relative;
+  margin: 18px 0;
+}
+.connection-board > div {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  min-width: 0;
+}
+.connection-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.connection-wire {
+  stroke: var(--micro-action);
+  stroke-width: 2.5;
+  fill: none;
+  stroke-dasharray: 7 3;
+}
+.connection-wire.is-dragging {
+  stroke: var(--bb-action);
+  stroke-width: 3;
+}
+.connection-endpoint,
+.connection-meaning {
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--bb-boundary);
+  background: var(--bb-surface);
+  border-radius: 12px;
+  min-height: 76px;
+}
+.connection-endpoint {
+  display: flex;
+  align-items: stretch;
+}
+.connection-endpoint > button:first-child {
+  flex: 1;
+  padding: 12px 4px 12px 12px;
+  min-width: 0;
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.connection-endpoint > button:first-child > span {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--micro-muted);
+  margin-bottom: 4px;
+}
+.connection-endpoint:has([aria-pressed="true"]) {
+  outline: 2px solid var(--micro-action);
+  outline-offset: 2px;
+}
+.connection-port span {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--micro-action);
+  border: 3px solid var(--bb-surface);
+  outline: 1px solid var(--micro-action);
+}
+.connection-meaning {
+  padding: 12px;
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.connection-meaning:disabled {
+  opacity: 1;
+}
+.connection-meaning[data-paired="true"],
+.connection-endpoint[data-paired="true"] {
+  border-color: var(--micro-action);
+  background: var(--bb-selection);
+}
+.connection-number {
+  display: block;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--micro-action);
+}
+.micro-game {
+  container: exercise / inline-size;
+}
+@container lab (max-width: 35rem) {
+  .probability-build-board,
+  .probability-before-after {
+    grid-template-columns: 1fr;
+  }
+  .probability-options > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lab-candidates {
+    padding: 12px 8px;
+    gap: 4px;
+  }
+  .lab-stacks {
+    gap: 14px;
+    padding: 12px;
+  }
+  .lab-controls > button {
+    flex-basis: max(130px, 9rem);
+  }
+  .lab-water-path {
+    flex-direction: column;
+  }
+  .lab-water-path li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .lab-water-path li span {
+    margin: 0;
+  }
+}
+@container lab (width < calc(24.5rem + 42px)) {
+  .lab-scroll-note {
+    display: block;
+    padding: 0 12px 12px;
+    font-size: 0.875rem;
+    color: var(--bb-muted);
+  }
+}
+@container lab (max-width: 26rem) {
+  .lab-utilities {
+    flex-direction: column;
+  }
+}
+@container lab (width < 17rem) {
+  .lab-stacks,
+  .probability-options > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container exercise (max-width: 35rem) {
+  .connection-meaning,
+  .connection-endpoint > button:first-child {
+    font-size: 0.875rem;
+  }
+}
+@container exercise (max-width: 26rem) {
+  .connection-endpoint {
+    flex-direction: column;
+  }
+  .connection-endpoint > button:first-child {
+    padding: 8px;
+  }
+  .connection-port {
+    align-self: end;
+  }
+  .sequence-slot {
+    padding-inline: 4px;
+    gap: 4px;
+  }
+}
+@container exercise (width < 17rem) {
+  /* The pair numbers preserve the connection when long terms need a full row. */
+  .connection-board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .connection-board > div {
+    gap: 8px;
+  }
+  .connection-meaning,
+  .connection-endpoint {
+    min-height: 48px;
+  }
+  .connection-port,
+  .connection-drag-help,
+  .connection-wires {
+    display: none;
+  }
+  .sequence-slot .sequence-tile {
+    display: grid;
+    grid-template-columns: minmax(44px, 1fr) auto;
+  }
+  .sequence-slot [data-item-button] {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .sequence-move {
+    flex-direction: row;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-drag-ghost {
+    transition: none;
+  }
+}

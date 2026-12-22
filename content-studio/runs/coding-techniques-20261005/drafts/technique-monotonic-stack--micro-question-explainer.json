@@ -1,0 +1,17 @@
+{
+  "id": "technique-monotonic-stack--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Maintain a stack of indices rather than values.",
+  "status": "draft",
+  "content": {
+    "title": "Which unresolved readings can this warmer day settle?",
+    "question": "Which unresolved readings can this warmer day settle?",
+    "explanation": "Unresolved indices in the stack have nonincreasing readings from bottom to top. A new reading greater than the top is the first greater reading for that index: no intervening reading settled it, or it would already have been removed. Pop that index, write the index distance, and repeat until the new reading cannot settle the top. Older unresolved readings deeper in the stack can be reached only after the later top entries have been settled; their values are at least as high as the values above them. Each index is pushed once and popped at most once, giving O(n) total work even though one arrival can pop many indices.",
+    "answer": "Keep unresolved positions in decreasing-value order so one new reading can settle several next-greater queries. The stack holds increasing indices with nonincreasing reading values. None has seen a strictly greater value to its right among positions already processed; resolved answers record the first such position."
+  }
+}

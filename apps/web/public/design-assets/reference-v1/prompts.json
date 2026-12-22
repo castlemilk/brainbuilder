@@ -1,0 +1,32 @@
+{
+  "mode": "built-in imagegen",
+  "generated": [
+    {
+      "file": "composition-reference.png",
+      "useCase": "ui-mockup",
+      "prompt": "Use case: ui-mockup. Asset type: high-fidelity Brainbuilder design-system composition reference, landscape sheet. Primary request: design a beautifully resolved editorial learning interface specimen sheet in the approved paper/sage/teal and evergreen dark visual family. Flat restrained UI, expressive Fraunces-like short serif headings, precise humanist sans body/control type, fine dividers, generous purposeful rhythm. Show four clearly separated realistic specimen compositions: a phone lesson reading view headed 'Why sorted order matters', with a slim meaningful three-step trail 'Read / Predict / Explain', one small abstract porcelain folio teaching illustration and brief body prose; a web lesson prediction question headed 'Which values can we exclude?' with three large wrapping radio answer rows, a clear 'Check answer' action, and a second checked-answer state that pairs an explicit explanatory message with muted semantic success styling; a quiet course contents list with numbered actual sequence, title and brief detail, one 'Current lesson' text marker and no invented percentages; a compact glossary term definition and source attribution set beside an evergreen dark lesson excerpt. Colors daylight #F6F1E7, surface #FFFCF7, ink #252820, teal #006B63; evergreen #151C19, text #EDF0E7, mint #8BD4C4. One carefully crafted material illustration, never glossy controls. 48-52 minimum control targets and readable body type. Keep hierarchy and alignment exact. No fake mastery, scores, streaks, dashboards, gradients, glass, glow, floating disconnected icons, or giant blank gaps. This sheet guides layouts only; do not invent teaching diagrams or rely on its text as source."
+    },
+    {
+      "file": "learning-folio.png",
+      "useCase": "stylized-concept",
+      "prompt": "Use case: stylized-concept. Asset type: standalone transparent editorial 3D illustration for the Brainbuilder learning design system. Primary request: a refined small study object made from four unmarked upright ivory porcelain folios arranged in a gently fanned sequence on a thin pale sage base; one central folio is edged in deep teal, suggesting choosing one idea to study. A single coherent sculptural object, no separate floating pieces. Warm matte ivory #FFFCF7, pale sage #E5EEE7 and muted forest teal #006B63. Three-quarter orthographic view, soft studio light from upper left, extremely subtle material grain, shallow grounded ambient shadows, precise crisp edges and quiet premium educational feel. Composition centered with generous clear padding, all object edges inside frame. Actual transparent background, no floor plane or colored backdrop, no text, letters, numbers, logos, badges, starbursts, sparkles or decorative gradients. This is metaphorical editorial artwork, not an algorithm diagram or progress claim. Must read clearly at 160px and sit comfortably on paper and evergreen app surfaces."
+    },
+    {
+      "file": "connected-study.png",
+      "useCase": "stylized-concept",
+      "prompt": "Use case: stylized-concept. Asset type: standalone transparent editorial 3D illustration for Brainbuilder design-system reference assets. Primary request: a small sculptural learning object: three broad matte ivory ceramic stepping blocks arranged as a gentle rising path, joined by a single restrained deep teal ribbon inset into their upper surfaces. The connector visibly links all three blocks, implying a sequence of related ideas, with one pale sage insert at the final block. Quiet geometric editorial still life, not a chart, not an algorithm, no implied achievement. Same visual family as finely crafted matte porcelain folios: warm ivory #FFFCF7, sage #E5EEE7, teal #006B63. Three-quarter orthographic viewpoint, soft upper-left studio light, crisp geometry, very subtle grain and shallow grounded contact shadows. A single centered coherent object with generous padding, all edges within frame, readable at160px. Actual transparent background, no floor or colored backdrop. No text, numbers, arrows, logos, icons, glass, glows, badges, trophies or sparkles. Preserve a restrained elevated educational feel."
+    }
+  ],
+  "refinements": [
+    {
+      "file": "learning-folio.png",
+      "source": "exec-9fc2a3b5-95ca-4260-989a-32a52cb27bce.png",
+      "prompt": "Use case: precise-object-edit. Refine only the transparency and compositing of this Brainbuilder porcelain folio illustration. Preserve the exact object geometry, four folios, sage base, teal-edged central folio, colors, camera and matte material. Remove the broad white/gray cloudy glow and bloom around and behind the object completely. Remove all detached pixels and white fringing. Produce a clean crisp alpha cutout against actual transparency, with only a very tight subtle contact shadow immediately below the sage base; no ambient white haze, no glow, no floor, no background. Keep generous padding and all object edges inside frame. Do not add text or elements. Must composite cleanly on both warm paper and very dark evergreen."
+    },
+    {
+      "file": "connected-study.png",
+      "source": "exec-8fa4c4fc-a449-4932-a36c-c8292ce711ce.png",
+      "prompt": "Use case: precise-object-edit. Refine only the cutout edges and transparency of this Brainbuilder three-step porcelain study object. Preserve exact three-block geometry, continuous teal inset ribbon, sage end insert, matte ivory material, camera, lighting and color. Remove every speckle, white crumb, detached grain and jagged white halo outside the actual blocks. Clean antialiased alpha silhouette against actual transparency. Only a tight subtle contact shadow immediately under the object, no broad haze, no white background residue, no added floor. Keep object comfortably inside frame with clear padding. No new text or elements. Must composite cleanly on warm paper and evergreen."
+    }
+  ]
+}

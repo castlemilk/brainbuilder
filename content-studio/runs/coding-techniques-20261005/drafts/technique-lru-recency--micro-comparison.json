@@ -1,0 +1,14 @@
+{
+  "id": "technique-lru-recency--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash",
+    "princeton-basics",
+    "ecma-map"
+  ],
+  "objective": "Separate lookup order from recency order.",
+  "status": "skipped",
+  "reason": "The objective applies how do you find a key quickly and move it to most recent? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A successful get refreshes recency; a miss does not.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

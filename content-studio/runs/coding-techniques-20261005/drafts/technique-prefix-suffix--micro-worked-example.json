@@ -1,0 +1,34 @@
+{
+  "id": "technique-prefix-suffix--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Define an exclusive prefix and suffix product.",
+  "status": "draft",
+  "content": {
+    "title": "How can every position exclude itself without division?",
+    "question": "What does exclusiveProducts return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[3,0,-2,4]]. For position i, the required product splits into the product of positions below i and the product of positions above i. Store the first factor in the output on a left-to-right pass, then multiply the second factor on a right-to-left pass. Updating an accumulator after using it is what excludes the current value. The multiplicative identity is 1: before the first item and after the last item there are no factors. Unlike total-product division, this decomposition remains valid when any input is zero. Before writing out[i] in the forward pass, prefix is the product of values[0..i-1]. Before multiplying out[i] in the backward pass, suffix is the product of values[i+1..n-1].",
+    "answer": "Result: [0,-24,0,0]. Before writing out[i] in the forward pass, prefix is the product of values[0..i-1]. Before multiplying out[i] in the backward pass, suffix is the product of values[i+1..n-1].",
+    "steps": [
+      {
+        "title": "Store exclusive left products",
+        "body": "Teaching example: [3,0,-2,4]. Start prefix=1. Store 1,3,0,0 at indices 0,1,2,3, updating prefix only after each store. out=[1,3,0,0]."
+      },
+      {
+        "title": "Walk backward from the identity",
+        "body": "Start suffix=1 at i=3: out[3]=0×1=0; suffix becomes 4. At i=2: out[2]=0×4=0; suffix becomes -8."
+      },
+      {
+        "title": "Exclude the zero at its own position",
+        "body": "At i=1: out[1]=3×(-8)=-24; suffix becomes 0 after multiplying the input zero. At i=0: out[0]=1×0=0. Result: [0,-24,0,0]."
+      },
+      {
+        "title": "Check the boundary rule",
+        "body": "For a one-element input [9], both exclusive products are empty, hence 1×1=1 and the output is [1]. With two zeros, every excluded-position product still includes at least one zero, so every result is zero."
+      }
+    ]
+  }
+}

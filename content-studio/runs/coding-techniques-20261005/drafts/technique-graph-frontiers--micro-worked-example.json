@@ -1,0 +1,39 @@
+{
+  "id": "technique-graph-frontiers--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-graph"
+  ],
+  "objective": "Build directed adjacency lists without inventing reverse edges.",
+  "status": "draft",
+  "content": {
+    "title": "Which frontier finds the fewest hops?",
+    "question": "What does graphFrontiers return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [5,[[0,1],[0,2],[1,3],[2,3],[3,4]],0]. An adjacency list stores only actual neighbors, so traversal examines V vertices and E edges rather than every possible pair. A FIFO queue processes distance 0 before 1 before 2: if a shorter route existed, its predecessor would have been processed first. A LIFO stack follows the most recently discovered branch. In the coding questions, [a,b] means a directed a→b edge; an undirected graph requires storing both directions. BFS marks a vertex when enqueuing it, once, with its final minimum hop count. This DFS variant marks on removal, ignores later duplicate removals, and reverses neighbor pushes to preserve input-order exploration.",
+    "answer": "Result: {\"distance\":[0,1,1,2,3],\"order\":[0,1,3,4,2]}. BFS marks a vertex when enqueuing it, once, with its final minimum hop count. This DFS variant marks on removal, ignores later duplicate removals, and reverses neighbor pushes to preserve input-order exploration.",
+    "steps": [
+      {
+        "title": "Construct the directed case",
+        "body": "Teaching graph: vertices 0–4, edges 0→1, 0→2, 1→3, 2→3, 3→4. Starting at 0, initialize distance [0,-1,-1,-1,-1] and queue [0]. The -1 entries mean unreachable so far."
+      },
+      {
+        "title": "Discover one layer",
+        "body": "Remove 0. Enqueue 1 and 2 and immediately mark their distances 1. Queue [0,1,2] uses a head cursor; removing from the front of a JavaScript array with shift would add avoidable movement."
+      },
+      {
+        "title": "Prevent duplicate discovery",
+        "body": "Remove 1 and discover 3 at distance 2. When 2 later sees 3, skip it: another path of length 2 cannot improve its first discovery. Remove 3 and discover 4 at distance 3."
+      },
+      {
+        "title": "Compare DFS order",
+        "body": "DFS pushes 2 then 1 from 0, so 1 is removed first. It follows 1→3→4 before returning to pending 2, producing [0,1,3,4,2]. Marking on removal requires the seen check before recording output, because a vertex may already be pending through another parent."
+      },
+      {
+        "title": "Resolve the choice",
+        "body": "The checked result is distances [0,1,1,2,3] and DFS order [0,1,3,4,2]. Both discover the same reachable vertices, but only the BFS layer rule proves minimum unweighted hops. Vertices with no source path keep -1."
+      }
+    ]
+  }
+}

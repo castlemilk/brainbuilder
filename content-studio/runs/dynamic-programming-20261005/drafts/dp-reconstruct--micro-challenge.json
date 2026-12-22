@@ -1,0 +1,29 @@
+{
+  "id": "dp-reconstruct--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-reconstruction"
+  ],
+  "objective": "Recover one optimal LCS from a full length table.",
+  "status": "draft",
+  "content": {
+    "title": "Follow an optimal mismatch",
+    "question": "At a mismatching recovery cell, the above neighbor has length 3 and the left neighbor has length 2. Which move preserves the optimum?",
+    "explanation": "The current length is 3. No character is collected on a mismatch skip.",
+    "answer": "The cell’s optimum came from the larger neighboring value. Move above, preserving length 3, then continue recovery; emit only a matching pair."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "At a mismatching recovery cell, the above neighbor has length 3 and the left neighbor has length 2. Which move preserves the optimum?",
+      "options": [
+        "Move above without collecting a character.",
+        "Move left and collect either mismatching character.",
+        "Stop because only equal characters allow a move."
+      ],
+      "answer": 0,
+      "explanation": "Move above, preserving length 3, then continue recovery; emit only a matching pair."
+    }
+  ]
+}

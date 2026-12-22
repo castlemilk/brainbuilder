@@ -1,0 +1,12 @@
+{
+  "id": "technique-capacity-dp--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Explain descending capacity updates for 0/1 items.",
+  "status": "skipped",
+  "reason": "The learner can step through why does loop direction decide whether an item can be reused? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

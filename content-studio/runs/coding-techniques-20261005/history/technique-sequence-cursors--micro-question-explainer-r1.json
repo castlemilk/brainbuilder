@@ -1,0 +1,17 @@
+{
+  "id": "technique-sequence-cursors--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Merge two sorted runs without sorting again.",
+  "status": "draft",
+  "content": {
+    "title": "Which cursor can safely move next?",
+    "question": "What does mergeHeads return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[1,4,4],[2,4,7]]. A sorted run’s first unused value is its smallest remaining value. Therefore the smaller of two unused heads must be the smallest remaining value across both runs; taking it never hides a smaller candidate. Adjacent duplicate removal and run encoding rely instead on equal items being next to one another: a sorted sequence can discard a value equal to the last retained value, while an unsorted string starts a new run whenever the character changes. A palindrome uses inward cursors because every outer pair must match before its inside can matter. For the coding exercises, normalize only ASCII letters and digits, ignoring case; do not apply that normalization to case-sensitive run encoding. For merging, out is a sorted prefix of the complete result, and each cursor identifies the first unconsumed input item. For run compaction, out contains one representative of every finished run. For an inward comparison, all already passed outer pairs match.",
+    "answer": "Result: [1,2,4,4,4,7]. For merging, out is a sorted prefix of the complete result, and each cursor identifies the first unconsumed input item. For run compaction, out contains one representative of every finished run. For an inward comparison, all already passed outer pairs match."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "dp-knapsack--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 2,
+  "sourceIds": [
+    "mit-knapsack"
+  ],
+  "objective": "Define a prefix-of-items and capacity state.",
+  "status": "draft",
+  "content": {
+    "title": "Why does choosing an item move to the previous row?",
+    "question": "Why must an at-most-once knapsack transition read the previous item layer?",
+    "explanation": "value[i][w] is the maximum total value using only the first i items with total weight at most w. An optimal subset either contains the current item or does not. If taken, all remaining items must come from the previous prefix, preventing reuse. The best legal subset from that prefix supplies the optimal remainder. At capacity 5, taking (4,7) gives 7 + value[2][1] = 7; skipping gives 9. The optimum stays 9 with weights 2 and 3.",
+    "answer": "Model take-or-skip choices while enforcing that each item is available once. After row i, every capacity cell gives the best value available from exactly the first i permitted items."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-knapsack.svg",
+    "alt": "Items (weight,value): (2,4), (3,5), (4,7); capacity 5. Rows [\"0 items\",\"1 item\",\"2 items\",\"3 items\"], columns [\"0\",\"1\",\"2\",\"3\",\"4\",\"5\"], values [[0,0,0,0,0,0],[0,0,4,4,4,4],[0,0,4,5,5,9],[0,0,4,5,7,9]]. At capacity 5, taking (4,7) gives 7 + value[2][1] = 7; skipping gives 9. The optimum stays 9 with weights 2 and 3.",
+    "caption": "At capacity 5, taking (4,7) gives 7 + value[2][1] = 7; skipping gives 9. The optimum stays 9 with weights 2 and 3."
+  }
+}

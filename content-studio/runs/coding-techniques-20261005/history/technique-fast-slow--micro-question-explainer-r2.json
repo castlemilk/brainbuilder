@@ -1,0 +1,16 @@
+{
+  "id": "technique-fast-slow--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Find the middle by following links rather than using array length.",
+  "status": "draft",
+  "content": {
+    "title": "Why does a two-speed walk find the second middle?",
+    "question": "Why does a two-speed walk find the second middle?",
+    "explanation": "After t complete iterations, slow has moved t links and fast has moved 2t links. Continue only if fast and its successor both exist. For an even chain of length 2m, m iterations make fast null and place slow at zero-based position m, the second middle. For an odd chain of length 2m+1, m iterations leave fast at the final node and slow at position m, the unique middle. A null head needs no special movement. This assumes the reachable chain is acyclic; a cycle never supplies an end.",
+    "answer": "After each iteration, fast has traversed twice as many links as slow. The next two-link fast move occurs only when both intermediate nodes are valid."
+  }
+}

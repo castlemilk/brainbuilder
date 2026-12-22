@@ -1,0 +1,289 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.981
+Imagine scanning eight, three, five, three while looking for a total of six.
+
+2
+00:00:04.981 --> 00:00:10.788
+The answer uses the two threes, but why should the algorithm choose these positions, and how do we
+
+3
+00:00:10.788 --> 00:00:12.844
+avoid checking every combination?
+
+4
+00:00:12.844 --> 00:00:16.577
+We will build the exact twoSum function from the public exercise.
+
+5
+00:00:16.577 --> 00:00:19.271
+It accepts an integer array and an integer target.
+
+6
+00:00:19.271 --> 00:00:22.928
+Return two different indices, with the smaller index first.
+
+7
+00:00:22.928 --> 00:00:27.797
+The chosen pair must have the smallest ending index, then the smallest starting index.
+
+8
+00:00:27.797 --> 00:00:30.770
+If no pair exists, return an empty array.
+
+9
+00:00:30.770 --> 00:00:34.893
+These ordering rules are part of correctness, not optional presentation.
+
+10
+00:00:34.893 --> 00:00:41.082
+A simple solution considers each ending position in increasing order and scans earlier positions from left to right.
+
+11
+00:00:41.082 --> 00:00:42.977
+That would respect both tie rules.
+
+12
+00:00:42.977 --> 00:00:46.317
+But it repeatedly asks whether a needed value appeared earlier.
+
+13
+00:00:46.317 --> 00:00:49.682
+On a long input, the number of pairs grows quadratically.
+
+14
+00:00:49.682 --> 00:00:55.244
+Instead, ask one focused question: what value would complete the target at the current position?
+
+15
+00:00:55.244 --> 00:00:57.608
+Subtract the current value from the target.
+
+16
+00:00:57.608 --> 00:01:00.534
+A map can tell us whether that complement has appeared.
+
+17
+00:01:00.534 --> 00:01:06.705
+We exchange extra memory for an expected constant-time lookup, so we can make one pass through the array.
+
+18
+00:01:06.705 --> 00:01:09.329
+Here is the invariant that makes the map useful.
+
+19
+00:01:09.329 --> 00:01:16.537
+Just before processing position j, seen contains only values strictly to its left, and each stored value points
+
+20
+00:01:16.537 --> 00:01:18.085
+to its earliest index.
+
+21
+00:01:18.085 --> 00:01:21.408
+The empty map satisfies this before the first iteration.
+
+22
+00:01:21.408 --> 00:01:24.814
+The loop then computes the complement and checks the existing map.
+
+23
+00:01:24.814 --> 00:01:28.205
+If there is a match, both positions are different automatically.
+
+24
+00:01:28.205 --> 00:01:33.391
+Because j moves from left to right, the first match has the smallest possible ending index.
+
+25
+00:01:33.391 --> 00:01:39.158
+Because we keep the first occurrence of each value, its starting index is the smallest possible one too.
+
+26
+00:01:39.158 --> 00:01:41.778
+Let's trace the supplied example exactly.
+
+27
+00:01:41.778 --> 00:01:45.819
+At index zero, the value is eight and its complement is negative two.
+
+28
+00:01:45.819 --> 00:01:49.132
+The map is empty, so we record eight at index zero.
+
+29
+00:01:49.132 --> 00:01:52.546
+At index one, the value is three and the complement is three.
+
+30
+00:01:52.546 --> 00:01:56.221
+We have not seen a three yet, so we record it at index one.
+
+31
+00:01:56.221 --> 00:01:59.681
+At index two, the value is five and the complement is one.
+
+32
+00:01:59.681 --> 00:02:03.248
+There is no one in the map, so we record five at index two.
+
+33
+00:02:03.248 --> 00:02:06.579
+No earlier ending position could produce the required sum.
+
+34
+00:02:06.579 --> 00:02:10.805
+At index three, the value is three again, so the complement is three.
+
+35
+00:02:10.805 --> 00:02:13.689
+The map already associates three with index one.
+
+36
+00:02:13.689 --> 00:02:15.825
+Return one, three immediately.
+
+37
+00:02:15.825 --> 00:02:19.765
+The two values sum to six, and the indices are in increasing order.
+
+38
+00:02:19.765 --> 00:02:25.868
+Notice what we did not do: overwrite the earlier three, sort the input, or keep searching for a
+
+39
+00:02:25.868 --> 00:02:26.701
+later pair.
+
+40
+00:02:26.701 --> 00:02:29.879
+Overwriting would risk losing the smallest starting index.
+
+41
+00:02:29.879 --> 00:02:33.102
+Sorting would change the positions we are required to return.
+
+42
+00:02:33.102 --> 00:02:37.192
+Continuing after this match would work against the smallest-ending-index rule.
+
+43
+00:02:37.192 --> 00:02:40.738
+The second public example is two, two with target four.
+
+44
+00:02:40.738 --> 00:02:45.545
+At index zero, the map does not contain two, so we record it and continue.
+
+45
+00:02:45.545 --> 00:02:50.549
+At index one, lookup finds the two at index zero, giving zero, one.
+
+46
+00:02:50.549 --> 00:02:54.881
+If we inserted before checking, a lone two could incorrectly match itself.
+
+47
+00:02:54.881 --> 00:03:01.224
+The conditional insertion also matters: seen.has prevents later duplicates from replacing the original index.
+
+48
+00:03:01.224 --> 00:03:07.034
+Finally, if the loop finishes without a match, the empty array is the contract's no-solution result.
+
+49
+00:03:07.034 --> 00:03:10.889
+An empty input and a single-element input naturally take that path.
+
+50
+00:03:10.889 --> 00:03:15.465
+In the supplied Python version, a dictionary replaces the JavaScript Map.
+
+51
+00:03:15.465 --> 00:03:18.217
+enumerate supplies both the index and the value.
+
+52
+00:03:18.217 --> 00:03:25.087
+Membership testing checks the complement before storing the current value, and the second membership test preserves the earliest
+
+53
+00:03:25.087 --> 00:03:25.912
+occurrence.
+
+54
+00:03:25.912 --> 00:03:28.900
+The return is still a list of indices or an empty list.
+
+55
+00:03:28.900 --> 00:03:35.603
+The syntax changes, but the proof does not: the dictionary contains exactly the earliest positions to the left.
+
+56
+00:03:35.603 --> 00:03:42.682
+Negative integers need no special branch, since subtraction and dictionary keys already support them under the stated integer
+
+57
+00:03:42.682 --> 00:03:43.603
+constraints.
+
+58
+00:03:43.603 --> 00:03:50.760
+When implementing this exercise, run the two public examples and compare the exact returned indices, not just whether
+
+59
+00:03:50.760 --> 00:03:51.924
+their values add up.
+
+60
+00:03:51.924 --> 00:03:55.397
+The expected results are one, three and zero, one.
+
+61
+00:03:55.397 --> 00:04:03.345
+Also reason about empty input, one element, missing complements, duplicates, negative values, and competing pairs.
+
+62
+00:04:03.345 --> 00:04:08.397
+Those are contract considerations; this narration is not reporting a test execution.
+
+63
+00:04:08.397 --> 00:04:13.530
+In the practice editor, use Run for visible examples and Submit for the full grading suite.
+
+64
+00:04:13.530 --> 00:04:18.368
+Only the actual runner response can establish that your current code passed those checks.
+
+65
+00:04:18.368 --> 00:04:24.957
+For n values, the reference performs at most n iterations and uses expected constant-time map operations.
+
+66
+00:04:24.957 --> 00:04:30.890
+Its expected runtime is linear, and its extra space is linear in the number of distinct values visited.
+
+67
+00:04:30.890 --> 00:04:32.830
+It leaves the input order intact.
+
+68
+00:04:32.830 --> 00:04:37.873
+The key idea is to make past information directly searchable without losing the tie rules.
+
+69
+00:04:37.873 --> 00:04:43.767
+Before you move on, pause and explain why replacing the first stored index with a later duplicate could
+
+70
+00:04:43.767 --> 00:04:44.884
+change the answer.
+
+71
+00:04:44.884 --> 00:04:52.653
+Then try the exercise yourself: compute a complement, check before inserting, preserve the earliest index, and return on
+
+72
+00:04:52.653 --> 00:04:53.691
+the first match.

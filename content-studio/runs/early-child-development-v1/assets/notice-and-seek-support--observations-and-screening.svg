@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="900" viewBox="0 0 760 900" role="img" aria-labelledby="title description">
+  <title id="title">Everyday observations and formal screening have different roles</title>
+  <desc id="description">Everyday observation notices what a child does and changes over time. Formal screening uses a research-based tool with a trained professional to consider whether further evaluation is needed. A separate concern panel says to contact a GP or child-health professional when concerned or when a child loses a skill, without first collecting more notes or completing a checklist. This conceptual diagram is not a clinical sequence.</desc>
+  <rect width="760" height="900" rx="28" fill="#f7f2e6"/>
+  <g fill="#263c36" font-family="Arial, sans-serif">
+    <text x="36" y="58" font-size="17" letter-spacing="2">UNDERSTANDING DEVELOPMENT</text>
+    <text x="36" y="106" font-family="Georgia, serif" font-size="36">Two different roles</text>
+    <rect x="32" y="141" width="337" height="440" rx="20" fill="#fffdf6" stroke="#263c36" stroke-width="2"/>
+    <rect x="391" y="141" width="337" height="440" rx="20" fill="#fffdf6" stroke="#263c36" stroke-width="2"/>
+    <text x="55" y="188" font-family="Georgia, serif" font-size="29"><tspan x="55">Everyday</tspan><tspan x="55" dy="35">observation</tspan></text>
+    <text x="414" y="188" font-family="Georgia, serif" font-size="29"><tspan x="414">Formal</tspan><tspan x="414" dy="35">screening</tspan></text>
+    <path d="M55 247H346 M414 247H705" stroke="#afa993" stroke-width="1.5"/>
+    <text x="55" y="281" font-size="16" letter-spacing="1">WHO</text>
+    <text x="55" y="313" font-size="23"><tspan x="55">Families and</tspan><tspan x="55" dy="29">other caregivers</tspan></text>
+    <text x="414" y="281" font-size="16" letter-spacing="1">WHO</text>
+    <text x="414" y="313" font-size="23"><tspan x="414">A trained</tspan><tspan x="414" dy="29">professional</tspan></text>
+    <text x="55" y="388" font-size="16" letter-spacing="1">WHAT HAPPENS</text>
+    <text x="55" y="420" font-size="23"><tspan x="55">Notice everyday</tspan><tspan x="55" dy="29">actions and changes</tspan><tspan x="55" dy="29">over time.</tspan></text>
+    <text x="414" y="388" font-size="16" letter-spacing="1">WHAT HAPPENS</text>
+    <text x="414" y="420" font-size="23"><tspan x="414">Use a research-based</tspan><tspan x="414" dy="29">tool to consider</tspan><tspan x="414" dy="29">whether further</tspan><tspan x="414" dy="29">evaluation is needed.</tspan></text>
+    <rect x="32" y="603" width="696" height="246" rx="20" fill="#d7f2ec" stroke="#08796f" stroke-width="2"/>
+    <text x="56" y="649" font-family="Georgia, serif" font-size="30">Concern or a lost skill?</text>
+    <text x="56" y="689" font-size="24"><tspan x="56">Contact a GP or child-health professional</tspan><tspan x="56" dy="31">and ask about screening.</tspan></text>
+    <text x="56" y="779" font-size="23"><tspan x="56">You do not need more notes or a</tspan><tspan x="56" dy="30">completed checklist first.</tspan></text>
+    <text x="36" y="878" font-size="16">A checklist does not replace a validated screening tool.</text>
+  </g>
+</svg>

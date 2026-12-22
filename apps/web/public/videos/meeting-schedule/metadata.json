@@ -1,0 +1,780 @@
+{
+  "problemId": "meeting-schedule",
+  "title": "Choose the Most Compatible Meetings",
+  "language": "javascript",
+  "src": "/videos/meeting-schedule/walkthrough.mp4",
+  "watchUrl": "/videos/meeting-schedule/index.html",
+  "poster": "/videos/meeting-schedule/poster.jpg",
+  "captions": "/videos/meeting-schedule/captions.vtt",
+  "transcript": "/videos/meeting-schedule/transcript.md",
+  "durationSeconds": 324.18,
+  "chapters": [
+    {
+      "id": "contract",
+      "title": "Which meeting leaves room for the next?",
+      "startSeconds": 0.0,
+      "endSeconds": 30.225,
+      "narration": "Four meetings run from one to three, two to four, three to five, and five to seven. Can we attend three of them? The supplied maxMeetings function takes matching start and end arrays and returns the largest number of meetings that fit without overlap. It returns a count, not a list of selected meetings. Every meeting has a start strictly before its end. A new meeting may start at exactly the time the previous one finishes. Inputs need not arrive sorted. We will use that precise boundary rule to derive and trace the reference solution."
+    },
+    {
+      "id": "baseline",
+      "title": "Why the most tempting first choice can fail",
+      "startSeconds": 30.225,
+      "endSeconds": 60.949,
+      "narration": "Trying every subset could find the best count, but the number of subsets grows exponentially. We want a safe decision we can repeat instead. Choosing by earliest start can reserve a long block of time and exclude many later meetings. Choosing the shortest duration alone can also place a meeting awkwardly in the middle of a useful schedule. The useful question is which available meeting finishes first. Once it ends, any later opportunity that could follow a slower-finishing first meeting can also follow this one. That is the property the greedy algorithm needs."
+    },
+    {
+      "id": "proof",
+      "title": "Exchange the first choice without losing a meeting",
+      "startSeconds": 60.949,
+      "endSeconds": 93.096,
+      "narration": "Take any optimal schedule and consider its first meeting. Replace that first meeting with an available meeting that finishes earliest. The replacement ends no later, so every remaining meeting in the optimal schedule is still able to start after it. The count stays the same. Therefore some optimal schedule begins with our greedy choice. Apply the same exchange argument to the remaining compatible meetings after each selection. This proves the count stays optimal as we build the schedule. The proof depends on counting meetings equally; different rewards would create a different optimization problem."
+    },
+    {
+      "id": "pair-and-sort",
+      "title": "Keep starts and ends paired while sorting",
+      "startSeconds": 93.096,
+      "endSeconds": 124.057,
+      "narration": "The reference first maps each start into a pair containing its corresponding end. Pairing before sorting matters: independently sorting the two arrays would invent meetings that were never supplied. It then sorts the paired copy by ascending end time. If two end times are equal, it sorts by start time, providing a consistent order. That tie break does not improve the count; earliest finish is the key decision. The original input arrays remain in place because map creates a new outer array, and the sort changes only that newly constructed meeting list."
+    },
+    {
+      "id": "scan",
+      "title": "Record only count and the last finish time",
+      "startSeconds": 124.057,
+      "endSeconds": 155.743,
+      "narration": "After sorting, count starts at zero and last starts at negative Infinity. The sentinel lets the first meeting qualify even when valid meeting times are negative. For each pair, compare its start with last. Greater than or equal means compatible, because touching endpoints are allowed. Accepting increments the count and moves last to that meeting's end. Skipping leaves both unchanged. At every step, our accepted meetings form a compatible schedule, and last is the finish time of its most recent meeting. It describes the boundary any future choice must respect."
+    },
+    {
+      "id": "trace-first",
+      "title": "Choose A and skip B",
+      "startSeconds": 155.743,
+      "endSeconds": 187.745,
+      "narration": "Let's follow the first public example. The paired meetings are one to three, two to four, three to five, and five to seven. They already appear in finish-time order, though the function also handles unsorted input. Meeting A starts at one, which is after negative Infinity, so accept it. Count becomes one and last becomes three. Meeting B starts at two, before last, so it overlaps the meeting already selected. Skip B. Count remains one and last remains three. We do not move the boundary just because a rejected meeting finishes later."
+    },
+    {
+      "id": "trace-touching",
+      "title": "Equality allows the next two meetings",
+      "startSeconds": 187.745,
+      "endSeconds": 217.324,
+      "narration": "Meeting C starts at three, exactly when A ends. The comparison uses greater than or equal, so accept C. Count becomes two and last becomes five. Meeting D starts at five, exactly when C ends, so accept it as well. Count becomes three and last becomes seven. Return three. Replacing this comparison with strict greater than would reject both valid back-to-back choices and produce a wrong answer. The diagram shows A, C, and D meeting at their endpoints without occupying the same time interval."
+    },
+    {
+      "id": "python",
+      "title": "Python preserves the same pairs and boundary",
+      "startSeconds": 217.324,
+      "endSeconds": 252.995,
+      "narration": "The supplied Python version pairs starts and ends with zip, sorts by end and then start, and uses negative Infinity for the initial boundary. Its loop applies exactly the same greater-than-or-equal comparison. It increments count and updates last only for accepted meetings. The function relies on the stated equal-length arrays and valid positive-duration intervals; it does not add validation for excluded inputs. Although JavaScript and Python express pairing and sorting differently, both preserve meeting identity and the same exchange argument. Returning the final count is enough; neither reference needs to build an output schedule."
+    },
+    {
+      "id": "tests",
+      "title": "Check boundaries, empty input, and the actual result",
+      "startSeconds": 252.995,
+      "endSeconds": 287.188,
+      "narration": "The second visible example contains no meetings. The paired list is empty, the loop makes no selections, and the function returns zero. Use both public examples when implementing: the first checks touching boundaries and overlap rejection; the second checks the empty case. Also reason about negative times, unsorted meetings, equal finish times, and fully overlapping choices under the contract. These are suggested correctness checks, not claimed results from hidden tests. Run the visible examples in the editor and inspect the runner response before submitting the full suite."
+    },
+    {
+      "id": "cost-and-recap",
+      "title": "Sorting makes the safe choice easy to repeat",
+      "startSeconds": 287.188,
+      "endSeconds": 324.18,
+      "narration": "The paired copy uses linear extra space. Sorting dominates runtime, with the catalog giving O of n log of n plus one to include the empty case cleanly; the acceptance scan is linear. The catalog's space bound describes the explicit paired copy; a built-in sort may also use implementation-dependent workspace. The decisive idea is to keep the earliest possible finishing boundary while preserving an optimal count. Pause and explain why accepting C when it starts at three is correct. Then implement the four decisions: keep endpoints paired, sort by finish, accept starts at or after last, and return the count."
+    }
+  ],
+  "sourceHash": "2ea0ae46fcd0544be063e286e40d8a0595d859e232ff21e91816242e57296b90",
+  "scriptHash": "da4365e17755e5dc6ec1870f08e5058a99ed75d5f81ec352b67c980c8dadf265",
+  "mediaHash": "d38ed0ae75c7432f712bcaca691b2a8b867b7c5b7fe40daf9017d90bba9ca52c",
+  "production": {
+    "renderer": "Pillow + FFmpeg",
+    "narration": "macOS Samantha synthetic speech",
+    "speechRate": 155,
+    "comfyUsed": false,
+    "transcription": {
+      "workflow": "comfyui-local",
+      "sourceAudioHash": "2bbb1bbfcd750cb3c1c29db915194675809235e4cb30ef9d0862ed215a9ca006",
+      "promptId": "d4fb5b36-e3e2-4c54-8866-040b8db81450",
+      "workflowHash": "2b23978f575458601bb442dd28318f292c74c2dfd9ec7ab051d170445d912da7",
+      "comfyuiVersion": "0.38.0",
+      "engine": "mlx-whisper",
+      "model": {
+        "name": "mlx-community/whisper-small.en-mlx",
+        "revision": "52a88bf6e98b114a210c21bb83e22d6e1505cb73"
+      },
+      "elapsedSeconds": 4.365,
+      "scriptComparison": {
+        "normalization": "Lowercase alphanumeric words; punctuation ignored; spoken numbers are not rewritten",
+        "referenceWordCount": 931,
+        "recognizedWordCount": 932,
+        "wordEdits": 40,
+        "wordErrorRate": 0.043
+      }
+    }
+  },
+  "audioTranscript": {
+    "src": "/videos/meeting-schedule/audio-transcript.txt",
+    "json": "/videos/meeting-schedule/audio-transcript.json",
+    "captions": "/videos/meeting-schedule/audio-captions.vtt",
+    "srt": "/videos/meeting-schedule/audio-captions.srt",
+    "engine": "mlx-whisper",
+    "model": "mlx-community/whisper-small.en-mlx",
+    "language": "en",
+    "durationSeconds": 324.17975,
+    "sourceMediaHash": "d38ed0ae75c7432f712bcaca691b2a8b867b7c5b7fe40daf9017d90bba9ca52c",
+    "reviewed": false,
+    "segments": [
+      {
+        "id": 1,
+        "startSeconds": 0.0,
+        "endSeconds": 5.08,
+        "text": "Four meetings run from 1 to 3, 2 to 4, 3 to 5, and 5 to 7."
+      },
+      {
+        "id": 2,
+        "startSeconds": 5.28,
+        "endSeconds": 6.64,
+        "text": "Can we attend three of them?"
+      },
+      {
+        "id": 3,
+        "startSeconds": 6.86,
+        "endSeconds": 10.88,
+        "text": "The supplied maxMeetings function takes matching start and end arrays and returns"
+      },
+      {
+        "id": 4,
+        "startSeconds": 10.88,
+        "endSeconds": 14.04,
+        "text": "the largest number of meetings that fit without overlap."
+      },
+      {
+        "id": 5,
+        "startSeconds": 14.3,
+        "endSeconds": 17.14,
+        "text": "It returns a count, not a list of selected meetings."
+      },
+      {
+        "id": 6,
+        "startSeconds": 17.52,
+        "endSeconds": 20.08,
+        "text": "Every meeting has a start strictly before its end."
+      },
+      {
+        "id": 7,
+        "startSeconds": 20.28,
+        "endSeconds": 23.86,
+        "text": "A new meeting may start at exactly the time the previous one finishes."
+      },
+      {
+        "id": 8,
+        "startSeconds": 24.28,
+        "endSeconds": 25.58,
+        "text": "Inputs need not arrive sorted."
+      },
+      {
+        "id": 9,
+        "startSeconds": 25.58,
+        "endSeconds": 29.96,
+        "text": "We will use that precise boundary rule to derive and trace the reference solution."
+      },
+      {
+        "id": 10,
+        "startSeconds": 30.4,
+        "endSeconds": 34.34,
+        "text": "Trying every subset could find the best count, but the number of subsets grows"
+      },
+      {
+        "id": 11,
+        "startSeconds": 34.34,
+        "endSeconds": 35.06,
+        "text": "exponentially."
+      },
+      {
+        "id": 12,
+        "startSeconds": 35.58,
+        "endSeconds": 38.06,
+        "text": "We want a safe decision we can repeat instead."
+      },
+      {
+        "id": 13,
+        "startSeconds": 38.34,
+        "endSeconds": 42.44,
+        "text": "Choosing by earliest start can reserve a long block of time and exclude many later"
+      },
+      {
+        "id": 14,
+        "startSeconds": 42.44,
+        "endSeconds": 42.78,
+        "text": "meetings."
+      },
+      {
+        "id": 15,
+        "startSeconds": 43.22,
+        "endSeconds": 46.96,
+        "text": "Choosing the shortest duration alone can also place a meeting awkwardly in the"
+      },
+      {
+        "id": 16,
+        "startSeconds": 46.96,
+        "endSeconds": 48.26,
+        "text": "middle of a useful schedule."
+      },
+      {
+        "id": 17,
+        "startSeconds": 48.58,
+        "endSeconds": 51.6,
+        "text": "The useful question is which available meeting finishes first."
+      },
+      {
+        "id": 18,
+        "startSeconds": 51.6,
+        "endSeconds": 56.16,
+        "text": "Once it ends, any later opportunity that could follow a slower finishing first"
+      },
+      {
+        "id": 19,
+        "startSeconds": 56.16,
+        "endSeconds": 58.12,
+        "text": "meeting can also follow this one."
+      },
+      {
+        "id": 20,
+        "startSeconds": 58.3,
+        "endSeconds": 60.7,
+        "text": "That is the property the greedy algorithm needs."
+      },
+      {
+        "id": 21,
+        "startSeconds": 61.0,
+        "endSeconds": 63.82,
+        "text": "Take any optimal schedule and consider its first meeting."
+      },
+      {
+        "id": 22,
+        "startSeconds": 64.14,
+        "endSeconds": 67.56,
+        "text": "Replace that first meeting with an available meeting that finishes earliest."
+      },
+      {
+        "id": 23,
+        "startSeconds": 68.0,
+        "endSeconds": 72.3,
+        "text": "The replacement ends no later, so every remaining meeting in the optimal schedule is"
+      },
+      {
+        "id": 24,
+        "startSeconds": 72.3,
+        "endSeconds": 73.32,
+        "text": "still able to start."
+      },
+      {
+        "id": 25,
+        "startSeconds": 73.64,
+        "endSeconds": 75.66,
+        "text": "After it, the count stays the same."
+      },
+      {
+        "id": 26,
+        "startSeconds": 75.9,
+        "endSeconds": 78.82,
+        "text": "Therefore, some optimal schedule begins with our greedy choice."
+      },
+      {
+        "id": 27,
+        "startSeconds": 78.82,
+        "endSeconds": 83.24,
+        "text": "Apply the same exchange argument to the remaining compatible meetings after each"
+      },
+      {
+        "id": 28,
+        "startSeconds": 83.24,
+        "endSeconds": 83.82,
+        "text": "selection."
+      },
+      {
+        "id": 29,
+        "startSeconds": 84.14,
+        "endSeconds": 86.92,
+        "text": "This proves the count stays optimal as we build the schedule."
+      },
+      {
+        "id": 30,
+        "startSeconds": 87.18,
+        "endSeconds": 89.48,
+        "text": "The proof depends on counting meetings equally."
+      },
+      {
+        "id": 31,
+        "startSeconds": 89.88,
+        "endSeconds": 92.8,
+        "text": "Different rewards would create a different optimization problem."
+      },
+      {
+        "id": 32,
+        "startSeconds": 93.1,
+        "endSeconds": 97.2,
+        "text": "The reference first maps each start into a pair containing its corresponding end."
+      },
+      {
+        "id": 33,
+        "startSeconds": 97.54,
+        "endSeconds": 98.86,
+        "text": "Pairing before sorting matters."
+      },
+      {
+        "id": 34,
+        "startSeconds": 99.34,
+        "endSeconds": 103.04,
+        "text": "Independently sorting the two arrays would invent meetings that were never supplied."
+      },
+      {
+        "id": 35,
+        "startSeconds": 103.34,
+        "endSeconds": 106.14,
+        "text": "It then sorts the paired copy by ascending end time."
+      },
+      {
+        "id": 36,
+        "startSeconds": 106.14,
+        "endSeconds": 111.38,
+        "text": "If two end times are equal, it sorts by start time, providing a consistent order."
+      },
+      {
+        "id": 37,
+        "startSeconds": 111.62,
+        "endSeconds": 113.62,
+        "text": "That tie break does not improve the count."
+      },
+      {
+        "id": 38,
+        "startSeconds": 113.92,
+        "endSeconds": 115.7,
+        "text": "Earliest finish is the key decision."
+      },
+      {
+        "id": 39,
+        "startSeconds": 116.0,
+        "endSeconds": 120.48,
+        "text": "The original input arrays remain in place because map creates a new outer array, and"
+      },
+      {
+        "id": 40,
+        "startSeconds": 120.48,
+        "endSeconds": 121.36,
+        "text": "the sort changes."
+      },
+      {
+        "id": 41,
+        "startSeconds": 121.7,
+        "endSeconds": 123.8,
+        "text": "Only that newly constructed meeting list."
+      },
+      {
+        "id": 42,
+        "startSeconds": 124.12,
+        "endSeconds": 128.08,
+        "text": "After sorting, count starts at zero and last starts at negative infinity."
+      },
+      {
+        "id": 43,
+        "startSeconds": 128.48,
+        "endSeconds": 132.44,
+        "text": "The sentinel lets the first meeting qualify even when valid meeting times are"
+      },
+      {
+        "id": 44,
+        "startSeconds": 132.44,
+        "endSeconds": 132.78,
+        "text": "negative."
+      },
+      {
+        "id": 45,
+        "startSeconds": 132.78,
+        "endSeconds": 137.6,
+        "text": "for each pair compare its start with last greater than or equal means compatible"
+      },
+      {
+        "id": 46,
+        "startSeconds": 137.6,
+        "endSeconds": 142.16,
+        "text": "because touching endpoints are allowed accepting increments the count and moves last"
+      },
+      {
+        "id": 47,
+        "startSeconds": 142.16,
+        "endSeconds": 142.84,
+        "text": "to that meetings"
+      },
+      {
+        "id": 48,
+        "startSeconds": 142.84,
+        "endSeconds": 147.8,
+        "text": "and skipping leaves both unchanged at every step are accepted meetings form a"
+      },
+      {
+        "id": 49,
+        "startSeconds": 147.8,
+        "endSeconds": 148.8,
+        "text": "compatible schedule"
+      },
+      {
+        "id": 50,
+        "startSeconds": 148.8,
+        "endSeconds": 153.8,
+        "text": "and last is the finish time of its most recent meeting it describes the boundary any"
+      },
+      {
+        "id": 51,
+        "startSeconds": 153.8,
+        "endSeconds": 155.5,
+        "text": "future choice must respect"
+      },
+      {
+        "id": 52,
+        "startSeconds": 155.5,
+        "endSeconds": 157.84,
+        "text": "Let's follow the first public example."
+      },
+      {
+        "id": 53,
+        "startSeconds": 158.18,
+        "endSeconds": 163.08,
+        "text": "The paired meetings are 1 to 3, 2 to 4, 3 to 5, and 5 to 7."
+      },
+      {
+        "id": 54,
+        "startSeconds": 163.24,
+        "endSeconds": 167.54,
+        "text": "They already appear in finish time order, though the function also handles unsorted"
+      },
+      {
+        "id": 55,
+        "startSeconds": 167.54,
+        "endSeconds": 167.96,
+        "text": "input."
+      },
+      {
+        "id": 56,
+        "startSeconds": 168.32,
+        "endSeconds": 172.76,
+        "text": "Meeting A starts at 1, which is after negative infinity, so accept it."
+      },
+      {
+        "id": 57,
+        "startSeconds": 173.1,
+        "endSeconds": 175.04,
+        "text": "Count becomes 1 and last becomes 3."
+      },
+      {
+        "id": 58,
+        "startSeconds": 175.34,
+        "endSeconds": 180.28,
+        "text": "Meeting B starts at 2, before last, so it overlaps the meeting already selected."
+      },
+      {
+        "id": 59,
+        "startSeconds": 180.7,
+        "endSeconds": 181.12,
+        "text": "Skip B."
+      },
+      {
+        "id": 60,
+        "startSeconds": 181.52,
+        "endSeconds": 183.42,
+        "text": "Count remains 1 and last remains 3."
+      },
+      {
+        "id": 61,
+        "startSeconds": 183.42,
+        "endSeconds": 187.54,
+        "text": "we do not move the boundary just because a rejected meeting finishes later."
+      },
+      {
+        "id": 62,
+        "startSeconds": 188.0,
+        "endSeconds": 192.78,
+        "text": "Meeting C starts at 3. Exactly when A ends, the comparison uses greater than or"
+      },
+      {
+        "id": 63,
+        "startSeconds": 192.78,
+        "endSeconds": 193.2,
+        "text": "equal."
+      },
+      {
+        "id": 64,
+        "startSeconds": 193.64,
+        "endSeconds": 199.4,
+        "text": "So accept C. Count becomes 2 and last becomes 5. Meeting D starts at 5. Exactly when"
+      },
+      {
+        "id": 65,
+        "startSeconds": 199.4,
+        "endSeconds": 200.02,
+        "text": "C ends."
+      },
+      {
+        "id": 66,
+        "startSeconds": 200.44,
+        "endSeconds": 203.84,
+        "text": "So accept it as well. Count becomes 3 and last becomes 7."
+      },
+      {
+        "id": 67,
+        "startSeconds": 204.18,
+        "endSeconds": 208.82,
+        "text": "Return 3. Replacing this comparison with strict greater than would reject both valid"
+      },
+      {
+        "id": 68,
+        "startSeconds": 208.82,
+        "endSeconds": 209.42,
+        "text": "back-to-back"
+      },
+      {
+        "id": 69,
+        "startSeconds": 209.52,
+        "endSeconds": 214.5,
+        "text": "choices and produce a wrong answer. The diagram shows A, C, and D meeting at their"
+      },
+      {
+        "id": 70,
+        "startSeconds": 214.5,
+        "endSeconds": 214.9,
+        "text": "endpoints"
+      },
+      {
+        "id": 71,
+        "startSeconds": 214.9,
+        "endSeconds": 219.44,
+        "text": "without occupying the same time interval. The supplied Python version pairs starts"
+      },
+      {
+        "id": 72,
+        "startSeconds": 219.44,
+        "endSeconds": 219.66,
+        "text": "and"
+      },
+      {
+        "id": 73,
+        "startSeconds": 219.66,
+        "endSeconds": 224.44,
+        "text": "ends with zip, sorts by end and end start, and uses negative infinity for the"
+      },
+      {
+        "id": 74,
+        "startSeconds": 224.44,
+        "endSeconds": 224.8,
+        "text": "initial"
+      },
+      {
+        "id": 75,
+        "startSeconds": 224.8,
+        "endSeconds": 229.44,
+        "text": "boundary. Its loop applies exactly the same greater than or equal comparison. It"
+      },
+      {
+        "id": 76,
+        "startSeconds": 229.44,
+        "endSeconds": 229.92,
+        "text": "increments"
+      },
+      {
+        "id": 77,
+        "startSeconds": 229.92,
+        "endSeconds": 234.32,
+        "text": "count and updates last only for accepted meetings. The function relies on the state"
+      },
+      {
+        "id": 78,
+        "startSeconds": 234.32,
+        "endSeconds": 234.72,
+        "text": "at equal"
+      },
+      {
+        "id": 79,
+        "startSeconds": 234.72,
+        "endSeconds": 239.4,
+        "text": "length arrays and valid positive duration intervals. It does not add validation for"
+      },
+      {
+        "id": 80,
+        "startSeconds": 239.4,
+        "endSeconds": 243.92,
+        "text": "excluded inputs. Although JavaScript and Python express pairing and sorting"
+      },
+      {
+        "id": 81,
+        "startSeconds": 243.92,
+        "endSeconds": 244.46,
+        "text": "differently,"
+      },
+      {
+        "id": 82,
+        "startSeconds": 244.9,
+        "endSeconds": 249.26,
+        "text": "both preserve meeting identity and the same exchange argument. Returning the final"
+      },
+      {
+        "id": 83,
+        "startSeconds": 249.26,
+        "endSeconds": 249.52,
+        "text": "count"
+      },
+      {
+        "id": 84,
+        "startSeconds": 249.52,
+        "endSeconds": 253.88,
+        "text": "is enough. Neither reference needs to build an output schedule. The second visible"
+      },
+      {
+        "id": 85,
+        "startSeconds": 253.88,
+        "endSeconds": 254.34,
+        "text": "example"
+      },
+      {
+        "id": 86,
+        "startSeconds": 254.34,
+        "endSeconds": 259.32,
+        "text": "contains no meetings. The paired list is empty. The loop makes no selections. And"
+      },
+      {
+        "id": 87,
+        "startSeconds": 259.32,
+        "endSeconds": 259.78,
+        "text": "the function"
+      },
+      {
+        "id": 88,
+        "startSeconds": 259.78,
+        "endSeconds": 264.82,
+        "text": "returns zero. Use both public examples when implementing. The first checks touching"
+      },
+      {
+        "id": 89,
+        "startSeconds": 264.82,
+        "endSeconds": 265.28,
+        "text": "boundaries"
+      },
+      {
+        "id": 90,
+        "startSeconds": 265.28,
+        "endSeconds": 270.8,
+        "text": "and overlap rejection. The second checks the empty case. Also reason about negative"
+      },
+      {
+        "id": 91,
+        "startSeconds": 270.8,
+        "endSeconds": 271.28,
+        "text": "times,"
+      },
+      {
+        "id": 92,
+        "startSeconds": 271.74,
+        "endSeconds": 276.46,
+        "text": "unsorted meetings, equal finish times, and fully overlapping choices under the"
+      },
+      {
+        "id": 93,
+        "startSeconds": 276.46,
+        "endSeconds": 276.96,
+        "text": "contract."
+      },
+      {
+        "id": 94,
+        "startSeconds": 277.32,
+        "endSeconds": 281.52,
+        "text": "These are suggested correctness checks. Not claimed results from hidden tests."
+      },
+      {
+        "id": 95,
+        "startSeconds": 281.82,
+        "endSeconds": 285.64,
+        "text": "Run the visible examples in the editor and inspect the runner response before"
+      },
+      {
+        "id": 96,
+        "startSeconds": 285.64,
+        "endSeconds": 286.12,
+        "text": "submitting"
+      },
+      {
+        "id": 97,
+        "startSeconds": 286.12,
+        "endSeconds": 291.38,
+        "text": "the full suite. The paired copy uses linear extra space. Sorting dominates runtime,"
+      },
+      {
+        "id": 98,
+        "startSeconds": 291.76,
+        "endSeconds": 291.94,
+        "text": "with"
+      },
+      {
+        "id": 99,
+        "startSeconds": 291.94,
+        "endSeconds": 297.06,
+        "text": "the catalog giving O of n log of n plus 1 to include the empty case cleanly. The"
+      },
+      {
+        "id": 100,
+        "startSeconds": 297.06,
+        "endSeconds": 297.5,
+        "text": "acceptance"
+      },
+      {
+        "id": 101,
+        "startSeconds": 297.5,
+        "endSeconds": 302.84,
+        "text": "scan is linear. The catalog space bound describes the explicit paired copy. A built-in"
+      },
+      {
+        "id": 102,
+        "startSeconds": 302.84,
+        "endSeconds": 303.06,
+        "text": "sort"
+      },
+      {
+        "id": 103,
+        "startSeconds": 303.06,
+        "endSeconds": 308.1,
+        "text": "may also use implementation-dependent workspace. The decisive idea is to keep the"
+      },
+      {
+        "id": 104,
+        "startSeconds": 308.1,
+        "endSeconds": 308.54,
+        "text": "earliest"
+      },
+      {
+        "id": 105,
+        "startSeconds": 308.54,
+        "endSeconds": 313.18,
+        "text": "possible finishing boundary while preserving an optimal count. Pause and explain why"
+      },
+      {
+        "id": 106,
+        "startSeconds": 313.18,
+        "endSeconds": 313.64,
+        "text": "accepting"
+      },
+      {
+        "id": 107,
+        "startSeconds": 313.64,
+        "endSeconds": 318.5,
+        "text": "see when it starts at 3 is correct, then implement the 4 decisions, keep endpoints"
+      },
+      {
+        "id": 108,
+        "startSeconds": 318.5,
+        "endSeconds": 319.5,
+        "text": "paired, sort"
+      },
+      {
+        "id": 109,
+        "startSeconds": 319.5,
+        "endSeconds": 323.9,
+        "text": "by finish, accept starts at or after last, and, return the count."
+      }
+    ]
+  }
+}

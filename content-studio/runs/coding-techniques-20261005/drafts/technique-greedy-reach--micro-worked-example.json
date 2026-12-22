@@ -1,0 +1,35 @@
+{
+  "id": "technique-greedy-reach--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Explain the continuous reachable-prefix invariant.",
+  "status": "draft",
+  "content": {
+    "title": "Why can reachability forget which jump reached a position?",
+    "question": "What does reachableEnd return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[2,0,2,0,1,0]]. If position i is reachable and its maximum jump is k, every index through i+k is reachable: shorter jumps are allowed. The union of these reachable intervals remains a prefix from 0, so one farthest value summarizes all alternatives. When i>farthest, no previously reachable position can reach i or bridge the gap, and later positions cannot be used to rescue it. Treating the value as a forced exact jump would break this prefix argument. Before examining i, every index from 0 through farthest is reachable using processed reachable positions, and no processed position can reach beyond farthest.",
+    "answer": "Result: true. Before examining i, every index from 0 through farthest is reachable using processed reachable positions, and no processed position can reach beyond farthest.",
+    "steps": [
+      {
+        "title": "Build a teaching frontier",
+        "body": "Input [2,0,2,0,1,0]. At index 0, farthest expands from 0 to 2. Both indices 1 and 2 are reachable because a jump of 1 or 2 is allowed."
+      },
+      {
+        "title": "Ignore harmless zeros",
+        "body": "Index 1 has value 0 but i=1≤farthest=2. It cannot extend the frontier, yet it does not block a route through index 2."
+      },
+      {
+        "title": "Extend from a reachable choice",
+        "body": "Index 2 extends farthest to 4. Index 3 adds nothing; index 4 then extends to 5, the final index, so return true. One witness route is 0→2→4→5."
+      },
+      {
+        "title": "Recognize a permanent gap",
+        "body": "For [1,0,3], index 0 reaches only 1. Index 1 cannot extend. At index 2, i>farthest, so return false before inspecting its 3. The empty input is false under the exercise contract; a one-position input is already at its destination."
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "technique-frequency-signatures--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash"
+  ],
+  "objective": "Construct an unambiguous lowercase-letter frequency signature.",
+  "status": "draft",
+  "content": {
+    "title": "Why is a frequency signature stronger than a letter set?",
+    "question": "Why is a frequency signature stronger than a letter set?",
+    "explanation": "Anagrams have equal multiplicity for every letter: \"abb\" and \"aab\" contain the same letter set but different counts. A fixed 26-entry vector is a complete signature for lowercase ASCII words. Delimit counts when encoding the vector; concatenation can confuse adjacent counts such as [1,11] and [11,1]. Map each signature to its group’s first creation index so groups retain first-appearance order and words retain insertion order. For first-unique, one pass obtains final counts and a second pass finds the smallest input index with count one. Case and spaces count literally there; do not reuse anagram normalization.",
+    "answer": "Count occurrences to distinguish anagrams and first unique characters while preserving required input order. After counting a processed prefix, each count equals that character’s occurrences in that prefix. During grouping, each group contains exactly previously seen words with its signature, in their original order."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "technique-fast-slow--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Find the middle by following links rather than using array length.",
+  "status": "skipped",
+  "reason": "The objective applies why does a two-speed walk find the second middle? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Array midpoint is unrelated when node indices are not in chain order or unreachable nodes exist.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

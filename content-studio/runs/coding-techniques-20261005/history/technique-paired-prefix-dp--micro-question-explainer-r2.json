@@ -1,0 +1,17 @@
+{
+  "id": "technique-paired-prefix-dp--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Interpret state (i,j) as a pair of prefix lengths.",
+  "status": "draft",
+  "content": {
+    "title": "Do two prefixes need a shared subsequence or a set of edits?",
+    "question": "Do two prefixes need a shared subsequence or a set of edits?",
+    "explanation": "For LCS, matching final characters extend the diagonal answer by 1; mismatching finals let one side be skipped, giving max(up,left). An empty prefix has shared length 0. For unit-cost edit distance, matching finals reuse the diagonal cost, while a mismatch chooses 1+min(diagonal substitution,up deletion,left insertion). Empty-to-length-j costs j insertions and length-i-to-empty costs i deletions. Each current row uses the previous row for up/diagonal and already filled current cells for left, so left-to-right order is required.",
+    "answer": "Before current[j] is assigned, previous describes prefixes ending before the current character, and current[j−1] describes the current first-string prefix against a shorter second-string prefix."
+  }
+}

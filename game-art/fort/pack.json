@@ -1,0 +1,11 @@
+{
+  "name": "Factor fort",
+  "maxBytes": 1200000,
+  "models": {
+    "keep": { "label": "Tidemark Keep", "recipe": "keep.build", "triangles": 14000, "parts": [] },
+    "gate": { "label": "Violet Gate", "recipe": "arcana.gate", "triangles": 4500, "parts": ["vortex"] },
+    "tower": { "label": "Crystal tower", "recipe": "arcana.tower", "triangles": 4500, "parts": ["inlay"] },
+    "mill": { "label": "Orchard mill", "recipe": "coast.mill", "triangles": 5500, "parts": ["sails"] },
+    "boat": { "label": "Tide skiff", "recipe": "coast.boat", "triangles": 5500, "parts": [] }
+  }
+}

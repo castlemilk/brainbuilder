@@ -1,0 +1,35 @@
+{
+  "id": "technique-rolling-sequence-dp--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Maintain the adjacent Fibonacci pair without overwriting a needed value.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Which earlier answers can a linear recurrence forget?",
+    "question": "After processing [4,-7], Kadane's ending=-3 and best=4. The next value is 2. What are the new ending and best?",
+    "explanation": "Starting at 2 beats extending -3+2=-1. The earlier subarray [4] remains the global best.",
+    "answer": "ending=2, best=4. Starting at 2 beats extending -3+2=-1. The earlier subarray [4] remains the global best."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "After processing [4,-7], Kadane's ending=-3 and best=4. The next value is 2. What are the new ending and best?",
+      "options": [
+        "ending=2, best=4",
+        "ending=-1, best=4",
+        "ending=2, best=2"
+      ],
+      "answer": 0,
+      "explanation": "Starting at 2 beats extending -3+2=-1. The earlier subarray [4] remains the global best."
+    }
+  ],
+  "feedback": {
+    "restart": "Starting at 2 beats extending -3+2=-1. The earlier subarray [4] remains the global best.",
+    "extend": "That computes only extension and misses the legal option to start a new subarray at 2.",
+    "replace": "Ending resets to 2, but global best must retain the earlier sum 4."
+  }
+}

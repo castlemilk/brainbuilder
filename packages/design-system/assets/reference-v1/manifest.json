@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "source": "packages/design-system/assets/reference-v1",
+  "scope": "reference assets; no learner records",
+  "assets": [
+    {
+      "file": "README.md",
+      "role": "asset usage and platform guidance",
+      "bytes": 2959,
+      "sha256": "6ac7b458e47ed4918a90c46a19884b73202fdc25c24feb2b2bed36fb09c51de1"
+    },
+    {
+      "file": "Fraunces-OFL.txt",
+      "role": "embedded display font license",
+      "bytes": 4391,
+      "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b"
+    },
+    {
+      "file": "Outfit-OFL.txt",
+      "role": "embedded body font license",
+      "bytes": 4389,
+      "sha256": "c676351bf8576b9aba743cd5eaa8c0e7ee0d51f805d720447b4df4ddb6a2e416"
+    },
+    {
+      "file": "composition-reference.png",
+      "role": "imagegen direction study",
+      "alpha": false,
+      "bytes": 1746069,
+      "sha256": "e963b9527d13ccc308ad18c96f4fda2c0b66b12ea9190b0f8b16ade0b227bdd3",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "learning-folio.png",
+      "role": "editorial artwork; focus metaphor",
+      "alpha": true,
+      "bytes": 1451240,
+      "sha256": "3a28d3cfddc7a6ea6dc7843d5721f158bf37185c9c61e7f173104b5db286dd1c",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "connected-study.png",
+      "role": "editorial artwork; sequence metaphor",
+      "alpha": true,
+      "bytes": 1246678,
+      "sha256": "b958f2b3179e8b6e897c24fdea862faa2cbd459ce0bdfc0edd66789861641c42",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "component-states.svg",
+      "role": "deterministic static answer-state reference",
+      "bytes": 643396,
+      "sha256": "9b9e652d42eb30dc9d1d617d1238671672d3a60227064e4fea59d229197250fd"
+    },
+    {
+      "file": "style-foundations.svg",
+      "role": "deterministic token reference",
+      "bytes": 647451,
+      "sha256": "9366783a1e8d34efe9bc5d241cfc4bf2f85a0f0f78d60dc9b2540cef0603bef5"
+    },
+    {
+      "file": "prompts.json",
+      "role": "exact built-in imagegen prompts and refinement prompts",
+      "bytes": 6007,
+      "sha256": "9e7d15b25b311eddf360d59199c8c01c12e4e476ebf5fc0cc7f652fd7d0d1bb3"
+    }
+  ]
+}

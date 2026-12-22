@@ -1,0 +1,188 @@
+{
+  "id": "choose-linear-search--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "linear-definition",
+    "linear-loop"
+  ],
+  "objective": "Choose a direct scan for an unsorted array without preprocessing, trace its first-match result, and explain its comparison cost.",
+  "content": {
+    "title": "Follow the first match",
+    "question": "How can you find a target in an unsorted array without sorting, and what does that cost?",
+    "explanation": "Trace a direct scan for 4 in [8, 2, 4, 9]. Compare 8, then 2, then 4. The third comparison finds the target and returns index 2. The story pauses after the first mismatch so you can choose the next move.",
+    "answer": "Choose linear search when you want to scan an existing unsorted array without preprocessing. Check values in order and stop at the first match. It uses constant extra space, but may inspect all n elements in the worst case."
+  },
+  "story": {
+    "version": 1,
+    "id": "linear-search-first-match-story",
+    "revision": 2,
+    "title": "Follow the first match",
+    "entry": "start",
+    "scenes": [
+      {
+        "id": "start",
+        "kind": "explain",
+        "title": "One lookup. No sorting.",
+        "durationMs": 9000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Find 4 in [8, 2, 4, 9]. The array is unsorted, and we will search it as it is.",
+            "visual": {
+              "kind": "steps",
+              "items": [
+                "Index 0: 8",
+                "Index 1: 2",
+                "Index 2: 4",
+                "Index 3: 9"
+              ],
+              "emphasis": 0
+            }
+          },
+          {
+            "atMs": 4000,
+            "caption": "Start at index 0. Compare 8 with 4: no match. One comparison is complete.",
+            "visual": {
+              "kind": "steps",
+              "items": [
+                "8 \u2260 4",
+                "2 not checked",
+                "4 not checked",
+                "9 not checked"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "predict"
+      },
+      {
+        "id": "predict",
+        "kind": "checkpoint",
+        "title": "Choose the next move",
+        "prompt": "The value 8 did not match 4. What does linear search do next?",
+        "options": [
+          {
+            "id": "next-item",
+            "label": "Compare the value 2 at index 1",
+            "correct": true,
+            "feedback": "Yes. Advance one index after a mismatch. Every earlier position has been checked.",
+            "next": "scan"
+          },
+          {
+            "id": "last-item",
+            "label": "Jump to the value 9 at index 3",
+            "correct": false,
+            "feedback": "That would skip unchecked values, including the target. Linear search advances one index after a mismatch.",
+            "next": "reframe"
+          },
+          {
+            "id": "sort-now",
+            "label": "Sort the array before continuing",
+            "correct": false,
+            "feedback": "Sorting is not required for this scan. Compare values in the existing order; sorting would also change the positions.",
+            "next": "reframe"
+          }
+        ]
+      },
+      {
+        "id": "reframe",
+        "kind": "explain",
+        "title": "Leave no unchecked gap",
+        "durationMs": 7000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "We only know that index 0 does not match. The next unchecked position is index 1, so compare it next.",
+            "visual": {
+              "kind": "steps",
+              "items": [
+                "Index 0 checked",
+                "Index 1 next",
+                "Index 2 later",
+                "Index 3 later"
+              ],
+              "emphasis": 1
+            }
+          }
+        ],
+        "next": "scan"
+      },
+      {
+        "id": "scan",
+        "kind": "explain",
+        "title": "Two more comparisons",
+        "durationMs": 11000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "At index 1, compare 2 with 4. No match: this is comparison 2.",
+            "visual": {
+              "kind": "steps",
+              "items": [
+                "8 \u2260 4",
+                "2 \u2260 4",
+                "4 not checked",
+                "9 not checked"
+              ],
+              "emphasis": 1
+            }
+          },
+          {
+            "atMs": 5000,
+            "caption": "At index 2, compare 4 with 4. Found: return index 2 after comparison 3. The value 9 is never checked.",
+            "visual": {
+              "kind": "steps",
+              "items": [
+                "8 \u2260 4",
+                "2 \u2260 4",
+                "4 = 4 \u2192 return 2",
+                "9 never checked"
+              ],
+              "emphasis": 2
+            }
+          }
+        ],
+        "next": "answer"
+      },
+      {
+        "id": "answer",
+        "kind": "explain",
+        "title": "The answer and its cost",
+        "durationMs": 20000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Choose linear search when you want to scan an existing unsorted array without preprocessing. Check values in order and stop at the first match. It uses constant extra space, but may inspect all n elements in the worst case.",
+            "visual": {
+              "kind": "steps",
+              "items": [
+                "No preprocessing",
+                "Stop at the first match",
+                "Worst case: n comparisons",
+                "Extra space: O(1)"
+              ],
+              "emphasis": 0
+            }
+          },
+          {
+            "atMs": 12000,
+            "caption": "Here the result is index 2 after three comparisons. If no item matched, the loop would check every element and return -1.",
+            "visual": {
+              "kind": "steps",
+              "items": [
+                "Return index 2",
+                "Three comparisons",
+                "If absent: return -1"
+              ],
+              "emphasis": 1
+            }
+          }
+        ],
+        "next": null
+      }
+    ]
+  }
+}

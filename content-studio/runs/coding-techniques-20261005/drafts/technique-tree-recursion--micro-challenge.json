@@ -1,0 +1,35 @@
+{
+  "id": "technique-tree-recursion--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Distinguish node-count height from edge-count height.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: What answer must each subtree return?",
+    "question": "A root has a leaf on one side and a subtree of node-count height 4 on the other. What is the root’s height?",
+    "explanation": "The longest path goes through the height-4 child and includes the root: 1+max(1,4)=5.",
+    "answer": "5.. The longest path goes through the height-4 child and includes the root: 1+max(1,4)=5."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "A root has a leaf on one side and a subtree of node-count height 4 on the other. What is the root’s height?",
+      "options": [
+        "5.",
+        "6.",
+        "4."
+      ],
+      "answer": 0,
+      "explanation": "The longest path goes through the height-4 child and includes the root: 1+max(1,4)=5."
+    }
+  ],
+  "feedback": {
+    "a": "The longest path goes through the height-4 child and includes the root: 1+max(1,4)=5.",
+    "b": "1+1+4 adds both branches. A single root-to-leaf path uses only one child at each node.",
+    "c": "That omits the root itself under the required node-count convention."
+  }
+}

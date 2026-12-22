@@ -1,0 +1,33 @@
+.achievements-page .achievement-summary {
+  margin-bottom: var(--bb-space-lg);
+  color: var(--bb-ink);
+  font-weight: 600;
+}
+.achievement-symbol {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--bb-action);
+}
+.achievements-page .milestone-status {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-md);
+  color: var(--bb-action);
+}
+.milestone-measure {
+  margin-block: var(--bb-space-lg);
+  max-width: var(--bb-layout-reading-width);
+}
+.milestone-measure p { margin-bottom: var(--bb-space-sm); }
+@container records (min-width: 38rem) {
+  .achievements-page .record-row-copy {
+    grid-template-columns: minmax(0,1fr) auto;
+    column-gap: var(--bb-space-md);
+  }
+  .achievements-page .record-row-copy span:last-child {
+    grid-area: 1 / 2;
+    align-self: center;
+    color: var(--bb-action);
+  }
+}

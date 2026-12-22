@@ -1,0 +1,17 @@
+{
+  "id": "monotonic-stack--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "objective": "Select which unresolved indices a new arrival settles and preserve equal-valued or already-resolved cases correctly.",
+  "sourceIds": [
+    "princeton-basics",
+    "public-catalog"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Monotonic stacks: settle the waiting days",
+    "question": "How does monotonic stacks: settle the waiting days turn a familiar idea into a useful algorithm?",
+    "explanation": "Each day leaves a note asking, 'When will a warmer day arrive?' Put unresolved notes on a stack, newest on top. A new temperature can answer the top note, then the next, until it meets a note it cannot answer. Cooler or equal days add another waiting note; they do not count as warmer.\nStore indices, not just temperatures, so answers can be index distances. Unresolved temperatures are nonincreasing from bottom to top. Pop while the new temperature is strictly greater than the top; this arrival is the first warmer day for each popped index. Every index is pushed once and popped at most once.",
+    "answer": "A new value settles only the eligible top suffix. Keep positions to measure distances, and match strictness to the question. This stack is not a queue of every past day. Resolved notes leave permanently. Equal temperatures stay unresolved for a strictly-warmer question. One arrival can pop many notes even though the whole scan has linear total stack work."
+  }
+}

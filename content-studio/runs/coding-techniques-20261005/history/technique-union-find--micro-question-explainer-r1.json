@@ -1,0 +1,17 @@
+{
+  "id": "technique-union-find--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-union-find"
+  ],
+  "objective": "Distinguish a parent link from an original graph edge.",
+  "status": "draft",
+  "content": {
+    "title": "When does an edge merge two components rather than close a cycle?",
+    "question": "What does componentEvidence return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [5,[[0,1],[1,2],[0,2],[3,4]]]. Each component has a representative root. find follows parent links; path halving points a vertex to its grandparent along the way. When two roots differ, attach the smaller tree under the larger and combine sizes. This prevents long chains, while compression shortens repeated searches further. If roots are already equal, an undirected path already joins the endpoints: this edge is redundant and does not reduce the component count. These parent pointers are an internal forest, not the graph's original edges. Vertices share a root exactly when processed undirected edges connect them. The component count equals the number of roots; only a successful merge decreases it.",
+    "answer": "Result: {\"components\":2,\"firstRedundant\":[0,2]}. Vertices share a root exactly when processed undirected edges connect them. The component count equals the number of roots; only a successful merge decreases it."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "technique-red-black-insertion--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "princeton-balanced",
+    "princeton-red-black-code",
+    "princeton-hash",
+    "princeton-pq"
+  ],
+  "objective": "Interpret a red link as the two-key node of a 2–3 search tree.",
+  "status": "draft",
+  "content": {
+    "title": "Predict, apply, transfer: How do red links keep an ordered tree short?",
+    "question": "During an insertion return, a subtree is rooted at 8B, with only a right child 12R. Which repair restores the left-leaning form?",
+    "explanation": "Three increasingly demanding decisions: guided prediction, a changed state, then choosing under changed constraints. Every option has causal feedback. Retry assistance is learning activity, not a claim of unassisted mastery.",
+    "answer": "Rotate left: 12B becomes root with left child 8R.. The right red child is promoted and inherits the old black color. The lowered 8 becomes red, preserving both ordering and black height.\n7B with left child 5B and right child 9B.. The consecutive left reds trigger a right rotation, two red children trigger a color flip, and the final root is blackened.\nA balanced ordered search tree with predecessor and range methods.. Tree ordering guides predecessor search in logarithmic time and lets a range traversal skip irrelevant subtrees. Those methods extend the same ordered-tree structure."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "During an insertion return, a subtree is rooted at 8B, with only a right child 12R. Which repair restores the left-leaning form?",
+      "options": [
+        "Rotate left: 12B becomes root with left child 8R.",
+        "Paint 12 black and leave the shape unchanged.",
+        "Rotate right at 8."
+      ],
+      "answer": 0,
+      "explanation": "Rotate left: 12B becomes root with left child 8R.. The right red child is promoted and inherits the old black color. The lowered 8 becomes red, preserving both ordering and black height."
+    },
+    {
+      "kind": "choice",
+      "prompt": "Use the lesson’s insertion rules for fresh keys [9,7,5]. After the entire third insertion and root blackening, which tree is valid?",
+      "options": [
+        "7B with left child 5B and right child 9B.",
+        "7B with left child 5R and right child 9R.",
+        "9B →left 7R →left 5R."
+      ],
+      "answer": 0,
+      "explanation": "7B with left child 5B and right child 9B.. The consecutive left reds trigger a right rotation, two red children trigger a color flip, and the final root is blackened."
+    },
+    {
+      "kind": "choice",
+      "prompt": "New keys arrive throughout the day. You need the greatest stored key below each query and occasional sorted ranges. Which structure directly supports this operation mix?",
+      "options": [
+        "A balanced ordered search tree with predecessor and range methods.",
+        "A hash set alone, using its exact-key lookup for predecessor.",
+        "A minimum heap alone, because its root is sorted."
+      ],
+      "answer": 0,
+      "explanation": "A balanced ordered search tree with predecessor and range methods.. Tree ordering guides predecessor search in logarithmic time and lets a range traversal skip irrelevant subtrees. Those methods extend the same ordered-tree structure."
+    }
+  ],
+  "feedback": [
+    {
+      "left": "The right red child is promoted and inherits the old black color. The lowered 8 becomes red, preserving both ordering and black height.",
+      "paint": "That adds a black entry only on the right path. The left null path then has a different black height.",
+      "right": "A right rotation promotes a left child. This subtree has no left child, so that repair cannot apply."
+    },
+    {
+      "split": "The consecutive left reds trigger a right rotation, two red children trigger a color flip, and the final root is blackened.",
+      "reds": "This is a temporary state before the color split. A finished 2–3 LLRB tree cannot retain a right red link.",
+      "chain": "Two consecutive red links remain. The right rotation must repair this chain on the recursive return."
+    },
+    {
+      "ordered": "Tree ordering guides predecessor search in logarithmic time and lets a range traversal skip irrelevant subtrees. Those methods extend the same ordered-tree structure.",
+      "hash": "Exact-key membership does not locate the closest smaller key. A hash set would need additional scanning or an ordered structure.",
+      "heap": "The root exposes one extreme. Arbitrary predecessor and range queries do not follow a heap’s partial-order invariant."
+    }
+  ]
+}

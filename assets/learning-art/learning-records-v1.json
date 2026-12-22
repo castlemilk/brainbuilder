@@ -1,0 +1,20 @@
+{
+  "generator": "built-in imagegen",
+  "prompt": "source/saved-bookmark-v1.json",
+  "directionStudy": ".impeccable/mocks/records/progress-saved-v1.png",
+  "use": "Decorative Progress and Saved learning empty-state artwork",
+  "assets": [
+    {
+      "path": "assets/learning-art/source/saved-bookmark-v1.png",
+      "sha256": "5e238c17e91e837975b141b56a39f5121b675d4a25d039a982d91fbda8f7a7c5"
+    },
+    {
+      "path": "apps/mobile/assets/learning-art/saved-bookmark-v1.png",
+      "sha256": "592ce63fa53c312244f6c8c3bed34da5bfcac855d118552f7819c2bf3af57780"
+    },
+    {
+      "path": "apps/web/public/images/art/saved-bookmark-v1.png",
+      "sha256": "592ce63fa53c312244f6c8c3bed34da5bfcac855d118552f7819c2bf3af57780"
+    }
+  ]
+}

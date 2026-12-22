@@ -1,0 +1,16 @@
+{
+  "id": "dp-lcs--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "mit-dp-prefixes"
+  ],
+  "objective": "Distinguish subsequence from contiguous substring.",
+  "status": "draft",
+  "content": {
+    "title": "How do two prefixes share a subsequence?",
+    "question": "How can skipping a character preserve a subsequence when contiguous matching would fail?",
+    "explanation": "On a mismatch, the final two characters cannot be the same selected subsequence element, so at least one must be skipped. On a match, an optimal common subsequence can include that matching pair, extending the best smaller two-prefix answer by one. State: length[i][j] is the longest common subsequence length of a[0:i] and b[0:j]. These are prefix lengths, not character positions. Recurrence: If a[i-1] equals b[j-1], length[i][j] = 1 + length[i-1][j-1]. Otherwise take max(length[i-1][j], length[i][j-1]). Base: length[0][j] = length[i][0] = 0: an empty string shares no characters with another string. Order: Fill rows i = 1..a.length and columns j = 1..b.length. Above, left, and diagonal states are already complete.",
+    "answer": "A subsequence permits gaps while preserving order, so a mismatch can skip the final character of either prefix and retain the larger result. A match extends the diagonal by one. A contiguous substring cannot retain characters across such a gap and therefore needs a different state and transition."
+  }
+}

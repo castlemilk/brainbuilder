@@ -1,0 +1,7 @@
+{
+  "mode": "built-in image_gen",
+  "prompt": "Use case: stylized-concept\nAsset type: reusable transparent Brainbuilder session illustration for native mobile and responsive web.\nPrimary request: Create the tactile selection sculpture from the reference screen as a standalone production illustration. Exactly five upright rectangular ivory board planes in an evenly spaced row, set into one low sage green rail. A deep teal rounded rectangular selection frame surrounds the centre plane and the selected plane advances slightly forward. Shallow three-quarter view; restrained thickness, crisp edges, matte ivory board, subtle natural texture. Soft upper-left studio light, gentle local shading.\nComposition/framing: landscape object silhouette, approximately 3:2 canvas, whole object centred, generous transparent margin on every side. Should read clearly at 300px wide. Confine shadows to the sculpture and its contact area.\nColor palette: warm ivory #FFFCF7, sage #BACBB6, deep teal #006B63.\nInput image: use the last screen only as a material and object reference; exclude ALL interface and typography.\nConstraints: genuinely transparent background with clean alpha. No background plane beyond the sage rail, no backdrop, no letters, numbers, text, logo, buttons, UI, extra objects, symbols, sparkle or ornament. The sculpture is conceptual brand artwork, not an algorithm diagram.",
+  "created": "2026-11-12",
+  "approved": true,
+  "role": "production brand illustration"
+}

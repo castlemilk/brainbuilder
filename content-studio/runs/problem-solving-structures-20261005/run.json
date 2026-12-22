@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "brief": {
+    "id": "problem-solving-structures-20261005",
+    "topic": "Choose and maintain problem-solving frontiers and balanced aggregates",
+    "subject": "Algorithms and data structures",
+    "audience": "Learners who can read arrays, loops, adjacency lists and BST rotations. Each lesson links its prerequisites, solves a concrete teaching input, and moves through guided prediction, changed-case application and conditional transfer.",
+    "objectives": [
+      {
+        "id": "technique-dfs-bfs-choice",
+        "statement": "Explain why BFS's first parent gives a fewest-edge route when edges have equal cost.",
+        "prerequisites": [
+          "technique-graph-frontiers"
+        ]
+      },
+      {
+        "id": "technique-red-black-insertion",
+        "statement": "Interpret a red link as the two-key node of a 2–3 search tree.",
+        "prerequisites": [
+          "technique-bst-rotations"
+        ]
+      },
+      {
+        "id": "technique-segment-tree",
+        "statement": "State what every internal node summarizes and rebuild its ancestors after either an increase or a decrease.",
+        "prerequisites": [
+          "technique-fenwick-blocks"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "princeton-hash",
+        "location": "https://algs4.cs.princeton.edu/34hash/ — Hash functions, collisions and uniform hashing assumptions",
+        "text": "Princeton Chapter 3.4: hash functions, collision resolution and maintained load underpin expected fast exact-key lookup. An ordinary hash table does not provide a key ordering for predecessor or sorted range queries. Worst-case collisions do not provide the same guarantee as a balanced search tree."
+      },
+      {
+        "id": "princeton-pq",
+        "location": "https://algs4.cs.princeton.edu/24pq/ — Binary heaps, swim/sink, TopM and multiway merging",
+        "text": "Princeton Chapter 2.4: a binary heap exposes its extreme at the root, inserts/removes that extreme along logarithmic paths, and maintains partial rather than full key order. Without an additional index, arbitrary-key membership can require examining the stored entries."
+      },
+      {
+        "id": "princeton-graph",
+        "location": "https://algs4.cs.princeton.edu/41graph/ — Adjacency lists, depth-first and breadth-first search; linked chapters 4.2 and 4.4",
+        "text": "Chapter 4.1, Depth-first search and Breadth-first search: DFS finds reachability paths without a fewest-edge guarantee; BFS discovers vertices in distance layers and gives shortest unweighted paths. Adjacency-list construction and traversal use O(V+E) work. Directed teaching edges are explicitly labelled; the underlying FIFO/LIFO arguments do not require adding reverse edges."
+      },
+      {
+        "id": "princeton-shortest-paths",
+        "location": "https://algs4.cs.princeton.edu/44sp/ — Edge relaxation and Dijkstra's algorithm",
+        "text": "Princeton Chapter 4.4: relaxation compares source distance plus edge cost with a destination estimate. Dijkstra repeatedly settles the minimum tentative cost under nonnegative weights. Unlike BFS edge counts or DFS first discovery, its guarantee concerns total weighted cost."
+      },
+      {
+        "id": "princeton-balanced",
+        "location": "https://algs4.cs.princeton.edu/33balanced/ — Red-black BSTs: color representation, rotations, flipping colors and height bounds",
+        "text": "Chapter 3.3, Red-black BSTs: red links represent paired nodes of a 2–3 tree, lean left in this representation, and may not form consecutive red links; every root-to-null path has equal black-link count. Rotations and color flips maintain that representation. Height is at most 2 lg N, giving logarithmic search and insertion paths. Red-right absence is a left-leaning rule, not a universal red-black convention."
+      },
+      {
+        "id": "princeton-red-black-code",
+        "location": "https://algs4.cs.princeton.edu/33balanced/RedBlackBST.java.html — put, rotateLeft, rotateRight, flipColors and invariant checks",
+        "text": "RedBlackBST.put inserts a red leaf, rotates left on an isolated red right link, rotates right on two consecutive red left links, and flips colors when both child links are red, then blackens the root. Helpers transfer incoming link colors correctly. check includes isBST, is23 and isBalanced. The authored insertion pattern deliberately omits deletion."
+      },
+      {
+        "id": "princeton-bfs-paths",
+        "location": "https://algs4.cs.princeton.edu/41graph/BreadthFirstPaths.java.html — bfs and pathTo",
+        "text": "BreadthFirstPaths.bfs marks a vertex and saves edgeTo/distTo when it is enqueued; pathTo follows edgeTo from the target back to the source and reverses that chain. First discovery is final for the fewest-edge distance. The loop visits each reachable adjacency list once."
+      },
+      {
+        "id": "princeton-dfs-frames",
+        "location": "https://algs4.cs.princeton.edu/41graph/NonrecursiveDFS.java.html — Iterator and stack traversal loop",
+        "text": "NonrecursiveDFS retains an iterator for each adjacency list and a stack of active vertices. It peeks the current vertex, visits the next unmarked neighbor, and pops a vertex only after exhausting its iterator. Marking on first descent prevents repeated visits; active frames take O(V) space."
+      },
+      {
+        "id": "cmu-range-queries",
+        "location": "https://www.cs.cmu.edu/~15451-s24/notes.pdf — Lecture 8 §§8.2–8.3 and §8.5.1, printed pp. 86–90 and 92–93",
+        "text": "CMU 15-451 Spring 2024, Lecture 8 §§8.2–8.3, pp.86–90, and §8.5.1 pp.92–93: binary aggregate trees combine disjoint blocks using associative operations such as minimum. Range endpoints decompose into logarithmically many blocks; point updates recompute ancestors. Minimum lacks a subtraction inverse, unlike sums. The authored iterative power-of-two build is independently counted and executed."
+      }
+    ],
+    "design": "Concrete choice → exact labelled states → learner-controlled walkthrough → three assessed decisions with misconception feedback. Vector diagrams expose topology/range membership with a complete text equivalent. Compare methods on the same requested operation; there is no universally best data structure.",
+    "provenance": {
+      "catalogHash": "2ea0ae46fcd0544be063e286e40d8a0595d859e232ff21e91816242e57296b90",
+      "accessedAt": "2026-10-05",
+      "examples": "Original constructed instructional graphs, integer keys and arrays; independent JavaScript/Python execution, not copied provider prose or media."
+    }
+  },
+  "library": {
+    "version": 2,
+    "orchestrator": "knowledge-course-authoring",
+    "reviewer": "micro-content-review",
+    "generators": [
+      {
+        "skill": "micro-question-explainer",
+        "format": "Question → explanation → answer"
+      },
+      {
+        "skill": "micro-worked-example",
+        "format": "Worked example"
+      },
+      {
+        "skill": "micro-visual-concept",
+        "format": "Concept + image or diagram"
+      },
+      {
+        "skill": "micro-comparison",
+        "format": "Comparison slides"
+      },
+      {
+        "skill": "micro-interactive-story",
+        "format": "Directed interactive story"
+      },
+      {
+        "skill": "micro-challenge",
+        "format": "Games, quizzes and puzzles"
+      }
+    ],
+    "preparation": [
+      "micro-content-design"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "technique-dfs-bfs-choice--micro-question-explainer",
+      "objectiveId": "technique-dfs-bfs-choice",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/technique-dfs-bfs-choice--micro-question-explainer.json"
+    },
+    {
+      "id": "technique-dfs-bfs-choice--micro-worked-example",
+      "objectiveId": "technique-dfs-bfs-choice",
+      "skill": "micro-worked-example",
+      "draft": "drafts/technique-dfs-bfs-choice--micro-worked-example.json"
+    },
+    {
+      "id": "technique-dfs-bfs-choice--micro-visual-concept",
+      "objectiveId": "technique-dfs-bfs-choice",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/technique-dfs-bfs-choice--micro-visual-concept.json"
+    },
+    {
+      "id": "technique-dfs-bfs-choice--micro-comparison",
+      "objectiveId": "technique-dfs-bfs-choice",
+      "skill": "micro-comparison",
+      "draft": "drafts/technique-dfs-bfs-choice--micro-comparison.json"
+    },
+    {
+      "id": "technique-dfs-bfs-choice--micro-interactive-story",
+      "objectiveId": "technique-dfs-bfs-choice",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/technique-dfs-bfs-choice--micro-interactive-story.json"
+    },
+    {
+      "id": "technique-dfs-bfs-choice--micro-challenge",
+      "objectiveId": "technique-dfs-bfs-choice",
+      "skill": "micro-challenge",
+      "draft": "drafts/technique-dfs-bfs-choice--micro-challenge.json"
+    },
+    {
+      "id": "technique-red-black-insertion--micro-question-explainer",
+      "objectiveId": "technique-red-black-insertion",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/technique-red-black-insertion--micro-question-explainer.json"
+    },
+    {
+      "id": "technique-red-black-insertion--micro-worked-example",
+      "objectiveId": "technique-red-black-insertion",
+      "skill": "micro-worked-example",
+      "draft": "drafts/technique-red-black-insertion--micro-worked-example.json"
+    },
+    {
+      "id": "technique-red-black-insertion--micro-visual-concept",
+      "objectiveId": "technique-red-black-insertion",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/technique-red-black-insertion--micro-visual-concept.json"
+    },
+    {
+      "id": "technique-red-black-insertion--micro-comparison",
+      "objectiveId": "technique-red-black-insertion",
+      "skill": "micro-comparison",
+      "draft": "drafts/technique-red-black-insertion--micro-comparison.json"
+    },
+    {
+      "id": "technique-red-black-insertion--micro-interactive-story",
+      "objectiveId": "technique-red-black-insertion",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/technique-red-black-insertion--micro-interactive-story.json"
+    },
+    {
+      "id": "technique-red-black-insertion--micro-challenge",
+      "objectiveId": "technique-red-black-insertion",
+      "skill": "micro-challenge",
+      "draft": "drafts/technique-red-black-insertion--micro-challenge.json"
+    },
+    {
+      "id": "technique-segment-tree--micro-question-explainer",
+      "objectiveId": "technique-segment-tree",
+      "skill": "micro-question-explainer",
+      "draft": "drafts/technique-segment-tree--micro-question-explainer.json"
+    },
+    {
+      "id": "technique-segment-tree--micro-worked-example",
+      "objectiveId": "technique-segment-tree",
+      "skill": "micro-worked-example",
+      "draft": "drafts/technique-segment-tree--micro-worked-example.json"
+    },
+    {
+      "id": "technique-segment-tree--micro-visual-concept",
+      "objectiveId": "technique-segment-tree",
+      "skill": "micro-visual-concept",
+      "draft": "drafts/technique-segment-tree--micro-visual-concept.json"
+    },
+    {
+      "id": "technique-segment-tree--micro-comparison",
+      "objectiveId": "technique-segment-tree",
+      "skill": "micro-comparison",
+      "draft": "drafts/technique-segment-tree--micro-comparison.json"
+    },
+    {
+      "id": "technique-segment-tree--micro-interactive-story",
+      "objectiveId": "technique-segment-tree",
+      "skill": "micro-interactive-story",
+      "draft": "drafts/technique-segment-tree--micro-interactive-story.json"
+    },
+    {
+      "id": "technique-segment-tree--micro-challenge",
+      "objectiveId": "technique-segment-tree",
+      "skill": "micro-challenge",
+      "draft": "drafts/technique-segment-tree--micro-challenge.json"
+    }
+  ]
+}

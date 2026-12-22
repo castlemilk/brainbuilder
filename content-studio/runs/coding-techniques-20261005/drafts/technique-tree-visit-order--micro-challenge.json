@@ -1,0 +1,35 @@
+{
+  "id": "technique-tree-visit-order--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Trace preorder, inorder, and postorder through the same tree.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Where should the root be recorded in a traversal?",
+    "question": "For root 4 with left leaf 9 and right leaf 2, which list is postorder with left visited before right?",
+    "explanation": "Finish the left leaf, then right leaf, then root. The root is recorded after both child calls.",
+    "answer": "[9,2,4].. Finish the left leaf, then right leaf, then root. The root is recorded after both child calls."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "For root 4 with left leaf 9 and right leaf 2, which list is postorder with left visited before right?",
+      "options": [
+        "[9,2,4].",
+        "[4,9,2].",
+        "[9,4,2]."
+      ],
+      "answer": 0,
+      "explanation": "Finish the left leaf, then right leaf, then root. The root is recorded after both child calls."
+    }
+  ],
+  "feedback": {
+    "a": "Finish the left leaf, then right leaf, then root. The root is recorded after both child calls.",
+    "b": "That records the root first and is preorder.",
+    "c": "That places the root between its children and is inorder; the tree need not be a BST."
+  }
+}

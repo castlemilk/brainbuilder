@@ -1,0 +1,200 @@
+.account-page {
+  min-width: 0;
+  max-width: var(--bb-layout-reading-width);
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  font: var(--bb-type-body-weight) var(--bb-type-body-size)/1.6 var(--bb-font-body);
+}
+
+.account-page :is(fieldset, legend, .bb-field, .bb-search) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.account-page .account-back {
+  gap: var(--bb-space-sm);
+  text-decoration: none;
+}
+
+.account-page .account-back:hover {
+  text-decoration: underline;
+}
+
+.settings-section {
+  border-top: 1px solid var(--bb-line);
+  padding-block: var(--bb-space-xl);
+}
+
+.settings-section h2 + p {
+  margin-top: var(--bb-space-sm);
+}
+
+.settings-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-block: 1px solid var(--bb-line);
+}
+
+/* Account and Help destinations use a single full-width link per row. */
+.account-page .settings-row {
+  width: 100%;
+  gap: var(--bb-space-lg);
+  padding: var(--bb-space-lg) 0;
+  border: 0;
+  border-radius: 0;
+  text-align: start;
+  text-decoration: none;
+}
+
+.account-page .settings-row + .settings-row,
+.account-list li {
+  border-top: 1px solid var(--bb-line);
+}
+
+.account-list {
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--bb-line);
+}
+
+.settings-row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-links .settings-row > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 var(--bb-space-lg);
+}
+
+.account-page :is(.settings-row, .account-option) :is(h2, strong) {
+  display: block;
+  color: var(--bb-ink);
+  font: var(--bb-type-label-weight) var(--bb-type-label-size)/1.45 var(--bb-font-body);
+}
+
+.account-page :is(.settings-row, .account-option) small {
+  display: block;
+  margin-top: var(--bb-space-xs);
+  color: var(--bb-muted);
+  font: var(--bb-type-caption-weight) var(--bb-type-caption-size)/1.5 var(--bb-font-body);
+}
+
+.account-page .settings-row[href]:hover {
+  background: var(--bb-selection);
+  filter: none;
+}
+
+.account-form,
+.account-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-xl);
+}
+
+.account-form .state-notice {
+  margin-block: 0;
+}
+
+.account-options {
+  gap: 0;
+  border-block: 1px solid var(--bb-line);
+}
+
+.account-form .account-option {
+  display: flex;
+  align-items: start;
+  gap: var(--bb-space-md);
+  padding: var(--bb-space-lg) var(--bb-space-md);
+  text-align: start;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.account-option + .account-option {
+  border-top: 1px solid var(--bb-line);
+}
+
+.account-option > span {
+  min-width: 0;
+}
+
+.account-form .account-option:is([aria-pressed=true], :has(:checked), :hover) {
+  background: var(--bb-selection);
+}
+
+.account-form :is(input[type=radio], input[type=checkbox]) {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  accent-color: var(--bb-action);
+  cursor: inherit;
+}
+
+.account-option input {
+  margin-top: 2px;
+}
+
+.account-form fieldset:disabled label,
+.account-form label:has(input:disabled) {
+  cursor: default;
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bb-space-sm) var(--bb-space-xl);
+}
+
+.account-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--bb-space-md) var(--bb-space-lg);
+  margin-bottom: var(--bb-space-lg);
+}
+
+.account-filters .bb-choices {
+  margin-bottom: 0;
+  max-width: 100%;
+}
+
+.account-filters p {
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .account-actions {
+    gap: var(--bb-space-xs) var(--bb-space-lg);
+  }
+
+  .account-page .settings-row {
+    gap: var(--bb-space-md);
+  }
+
+  .account-page .account-actions .bb-button--primary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .account-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* PreferencesProvider sets this override for all application routes. */
+:root[data-bb-reduced-motion="true"] *,
+:root[data-bb-reduced-motion="true"] *::before,
+:root[data-bb-reduced-motion="true"] *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+  scroll-behavior: auto !important;
+}

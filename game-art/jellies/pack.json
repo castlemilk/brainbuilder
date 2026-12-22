@@ -1,0 +1,10 @@
+{
+  "name": "Orchard jellies",
+  "maxBytes": 450000,
+  "models": {
+    "sprout": { "label": "Peach Sprout", "recipe": "orchard.sprout", "triangles": 4000, "parts": ["sprout-eyes", "sprout-crest"] },
+    "scout": { "label": "Citrus Scout", "recipe": "orchard.scout", "triangles": 4000, "parts": ["scout-eyes", "scout-crest"] },
+    "wing": { "label": "Twilight Wing", "recipe": "orchard.wing", "triangles": 4000, "parts": ["wing-eyes", "wing-crest"] },
+    "monarch": { "label": "Rose Monarch", "recipe": "orchard.monarch", "triangles": 4000, "parts": ["monarch-eyes", "monarch-crest"] }
+  }
+}

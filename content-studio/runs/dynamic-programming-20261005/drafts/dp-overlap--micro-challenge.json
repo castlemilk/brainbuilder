@@ -1,0 +1,29 @@
+{
+  "id": "dp-overlap--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Recognize repeated subproblems in a recursion tree.",
+  "status": "draft",
+  "content": {
+    "title": "Identify one state",
+    "question": "In F(7), two branches request F(5). What makes those requests the same subproblem?",
+    "explanation": "F(0) = 0 and F(1) = 1. There are no changing parameters besides k.",
+    "answer": "The function depends only on k. Both requests are for the identical value F(5), so one saved answer can serve both."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "In F(7), two branches request F(5). What makes those requests the same subproblem?",
+      "options": [
+        "Both have the same input k = 5 and the same output meaning.",
+        "Both occur at the same recursion depth.",
+        "They return a number smaller than F(7)."
+      ],
+      "answer": 0,
+      "explanation": "Both requests are for the identical value F(5), so one saved answer can serve both."
+    }
+  ]
+}

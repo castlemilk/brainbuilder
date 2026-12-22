@@ -1,0 +1,35 @@
+{
+  "id": "technique-stack-nesting--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Represent unfinished nesting with a stack.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: Why must a closer match the most recent opener?",
+    "question": "After accepting the prefix \"{[\", which next character can close the current innermost region?",
+    "explanation": "The top is [. Only ] closes that innermost region; the outer { remains unfinished afterward.",
+    "answer": "]. The top is [. Only ] closes that innermost region; the outer { remains unfinished afterward."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "After accepting the prefix \"{[\", which next character can close the current innermost region?",
+      "options": [
+        "]",
+        "}",
+        ")"
+      ],
+      "answer": 0,
+      "explanation": "The top is [. Only ] closes that innermost region; the outer { remains unfinished afterward."
+    }
+  ],
+  "feedback": {
+    "a": "The top is [. Only ] closes that innermost region; the outer { remains unfinished afterward.",
+    "b": "That would close the outer region while [ is still unfinished, crossing the nesting order.",
+    "c": "There is no unmatched ( on top. A closer must match both the position and the type of the latest opening."
+  }
+}

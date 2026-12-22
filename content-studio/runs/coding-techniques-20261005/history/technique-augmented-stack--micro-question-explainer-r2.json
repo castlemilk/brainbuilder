@@ -1,0 +1,17 @@
+{
+  "id": "technique-augmented-stack--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Maintain one minimum summary per stack entry.",
+  "status": "draft",
+  "content": {
+    "title": "How can a popped minimum restore the previous minimum?",
+    "question": "How can a popped minimum restore the previous minimum?",
+    "explanation": "A single global minimum is easy to update when pushing but insufficient when popping that minimum: the earlier minimum must be recovered. Instead each entry stores [value,minimum-so-far]. A new entry’s minimum is min(value,old-top-minimum). Popping reveals the previous prefix and its already-correct summary. Duplicate minima are naturally preserved because each stack depth has its own summary. This achieves constant-time min without rescanning or searching a separate structure.",
+    "answer": "Entry i’s second field equals the minimum of values from entry 0 through i. Therefore the top summary is exactly the current stack minimum."
+  }
+}

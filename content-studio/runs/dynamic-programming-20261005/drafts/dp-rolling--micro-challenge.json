@@ -1,0 +1,29 @@
+{
+  "id": "dp-rolling--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 2,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Explain what two rolling registers represent.",
+  "status": "draft",
+  "content": {
+    "title": "Preserve both old values",
+    "question": "Before an update previous = 5 and current = 8. Which update is safe?",
+    "explanation": "The next value is old previous + old current. Both registers must shift forward by one Fibonacci index.",
+    "answer": "Form the sum while both old predecessors still exist. The new pair is (8,13); storing next temporarily or using simultaneous assignment preserves the recurrence."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Before an update previous = 5 and current = 8. Which update is safe?",
+      "options": [
+        "Set previous = current; then current = previous + current.",
+        "Keep previous unchanged and only increase current.",
+        "Compute next first; assign previous = old current, current = next."
+      ],
+      "answer": 2,
+      "explanation": "The new pair is (8,13); storing next temporarily or using simultaneous assignment preserves the recurrence."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "catalog": {
+    "slug": "guided-steps",
+    "name": "Guided steps",
+    "category": "Navigation",
+    "summary": "A short choice flow that shows progress, preserves answers, and confirms completion.",
+    "sourceFile": "GuidedSteps.tsx",
+    "status": "New",
+    "props": [
+      {
+        "name": "steps",
+        "type": "GuidedStep[]",
+        "default": "—",
+        "description": "Step content and optional radio choices."
+      },
+      {
+        "name": "onComplete",
+        "type": "(answers) => void",
+        "default": "—",
+        "description": "Receives the finished selections."
+      },
+      {
+        "name": "completeTitle",
+        "type": "string",
+        "default": "You’re ready to begin.",
+        "description": "Success heading."
+      }
+    ],
+    "notes": [
+      "Continue waits for a selection on choice steps.",
+      "Back keeps earlier answers so they can be reviewed.",
+      "Completion can be restarted without reloading."
+    ]
+  },
+  "source": "\"use client\";\n\nimport { useId, useState } from \"react\";\nimport { ArrowLeft, ArrowRight, Check, RotateCcw } from \"lucide-react\";\n\nexport type GuidedChoice = { value: string; label: string; detail?: string };\nexport type GuidedStep = {\n  id: string;\n  title: string;\n  description: string;\n  choices?: GuidedChoice[];\n};\nexport type GuidedStepsProps = {\n  steps: GuidedStep[];\n  onComplete?: (answers: Record<string, string>) => void;\n  completeTitle?: string;\n};\n\n/** Short, data-driven step flow with reviewable choices and completion state. */\nexport function GuidedSteps({\n  steps,\n  onComplete,\n  completeTitle = \"You’re ready to begin.\",\n}: GuidedStepsProps) {\n  const id = useId();\n  const [index, setIndex] = useState(0);\n  const [answers, setAnswers] = useState<Record<string, string>>({});\n  const [complete, setComplete] = useState(false);\n  const step = steps[index];\n  if (!step) return null;\n  const requiresChoice = Boolean(step.choices?.length);\n  const canContinue = !requiresChoice || Boolean(answers[step.id]);\n\n  function next() {\n    if (!canContinue) return;\n    if (index < steps.length - 1) setIndex(index + 1);\n    else {\n      setComplete(true);\n      onComplete?.(answers);\n    }\n  }\n  function reset() {\n    setIndex(0);\n    setAnswers({});\n    setComplete(false);\n  }\n\n  return (\n    <section className=\"guided-steps\" aria-label=\"Guided steps\">\n      <div className=\"guided-steps-progress\">\n        <span>Setup guide</span>\n        <strong>\n          {complete ? \"Complete\" : `Step ${index + 1} of ${steps.length}`}\n        </strong>\n      </div>\n      <div className=\"guided-steps-track\" aria-hidden=\"true\">\n        {steps.map((item, itemIndex) => (\n          <span\n            className={complete || itemIndex <= index ? \"is-current\" : \"\"}\n            key={item.id}\n          />\n        ))}\n      </div>\n      {complete ? (\n        <div className=\"guided-steps-complete\" role=\"status\">\n          <span className=\"guided-steps-success\">\n            <Check size={20} />\n          </span>\n          <h3>{completeTitle}</h3>\n          <p>\n            Your choices are saved in this preview. You can start over to try\n            another path.\n          </p>\n          <button type=\"button\" onClick={reset}>\n            <RotateCcw size={15} /> Start again\n          </button>\n        </div>\n      ) : (\n        <>\n          <div className=\"guided-steps-content\" key={step.id}>\n            <h3>{step.title}</h3>\n            <p>{step.description}</p>\n            {step.choices && (\n              <fieldset className=\"guided-steps-choices\">\n                <legend className=\"sr-only\">\n                  Choose one option for {step.title}\n                </legend>\n                {step.choices.map((choice) => (\n                  <label\n                    key={choice.value}\n                    className={\n                      answers[step.id] === choice.value ? \"is-selected\" : \"\"\n                    }\n                  >\n                    <input\n                      type=\"radio\"\n                      name={`${id}-${step.id}`}\n                      value={choice.value}\n                      checked={answers[step.id] === choice.value}\n                      onChange={() =>\n                        setAnswers((current) => ({\n                          ...current,\n                          [step.id]: choice.value,\n                        }))\n                      }\n                    />\n                    <span>\n                      <strong>{choice.label}</strong>\n                      {choice.detail && <small>{choice.detail}</small>}\n                    </span>\n                    <span className=\"guided-steps-radio\" aria-hidden=\"true\" />\n                  </label>\n                ))}\n              </fieldset>\n            )}\n          </div>\n          <div className=\"guided-steps-actions\">\n            <button\n              type=\"button\"\n              className=\"guided-steps-back\"\n              onClick={() => setIndex(index - 1)}\n              disabled={index === 0}\n            >\n              <ArrowLeft size={15} /> Back\n            </button>\n            <button\n              type=\"button\"\n              className=\"guided-steps-next\"\n              onClick={next}\n              disabled={!canContinue}\n            >\n              {index === steps.length - 1 ? \"Finish\" : \"Continue\"}{\" \"}\n              <ArrowRight size={15} />\n            </button>\n          </div>\n        </>\n      )}\n    </section>\n  );\n}\n",
+  "example": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { GuidedSteps } from \"@/components\";\nimport \"./example.css\";\n\nconst steps = [{ id: \"welcome\", title: \"Welcome\", description: \"A short introduction.\" }, { id: \"role\", title: \"Choose a role\", description: \"Pick one focus.\", choices: [{ value: \"design\", label: \"Design\" }, { value: \"build\", label: \"Build\" }] }];\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <GuidedSteps steps={steps} onComplete={(answers) => console.info(answers)} />\n    </main>\n  );\n}\n",
+  "references": [
+    {
+      "label": "Cult UI",
+      "url": "https://www.cult-ui.com/docs/components/onboarding",
+      "role": "Step flow reference"
+    }
+  ],
+  "brief": {
+    "slug": "guided-steps",
+    "name": "Guided steps",
+    "category": "Navigation",
+    "status": "New",
+    "summary": "A short choice flow that shows progress, preserves answers, and confirms completion.",
+    "bestFor": "Choose Guided steps when the interface needs a short choice flow that shows progress, preserves answers, and confirms completion.",
+    "avoidWhen": "Avoid it when there is only one destination or a flat list would be faster to scan.",
+    "keywords": [
+      "guided-steps",
+      "Guided steps",
+      "Navigation",
+      "A short choice flow that shows progress, preserves answers, and confirms completion.",
+      "steps",
+      "onComplete",
+      "completeTitle",
+      "Guided steps is a short setup flow: current position, one decision at a time, and a completion state that can be restarted."
+    ],
+    "pairsWith": [
+      "Focus dock",
+      "Shift detail card",
+      "Toast"
+    ],
+    "props": [
+      {
+        "name": "steps",
+        "type": "GuidedStep[]",
+        "default": "—",
+        "description": "Step content and optional radio choices."
+      },
+      {
+        "name": "onComplete",
+        "type": "(answers) => void",
+        "default": "—",
+        "description": "Receives the finished selections."
+      },
+      {
+        "name": "completeTitle",
+        "type": "string",
+        "default": "You’re ready to begin.",
+        "description": "Success heading."
+      }
+    ],
+    "notes": [
+      "Continue waits for a selection on choice steps.",
+      "Back keeps earlier answers so they can be reviewed.",
+      "Completion can be restarted without reloading."
+    ],
+    "usage": {
+      "filename": "Example.tsx",
+      "language": "typescript",
+      "styling": "css",
+      "code": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { GuidedSteps } from \"@/components\";\nimport \"./example.css\";\n\nconst steps = [{ id: \"welcome\", title: \"Welcome\", description: \"A short introduction.\" }, { id: \"role\", title: \"Choose a role\", description: \"Pick one focus.\", choices: [{ value: \"design\", label: \"Design\" }, { value: \"build\", label: \"Build\" }] }];\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <GuidedSteps steps={steps} onComplete={(answers) => console.info(answers)} />\n    </main>\n  );\n}\n"
+    },
+    "designSystem": "gamma",
+    "references": [
+      {
+        "label": "Cult UI",
+        "url": "https://www.cult-ui.com/docs/components/onboarding",
+        "role": "Step flow reference"
+      }
+    ],
+    "validation": {
+      "state": "reviewed",
+      "loop": "catalogued",
+      "score": null,
+      "openFeedback": 0,
+      "designReview": "pass",
+      "evidenceGate": false
+    },
+    "markdown": "# Guided steps\n\nA short choice flow that shows progress, preserves answers, and confirms completion.\n\n**Category:** Navigation · **Status:** New · **Default system:** gamma\n\n## Choose it when\n\nChoose Guided steps when the interface needs a short choice flow that shows progress, preserves answers, and confirms completion.\n\n## Avoid it when\n\nAvoid it when there is only one destination or a flat list would be faster to scan.\n\n## Pairs with\n\n- Focus dock\n- Shift detail card\n- Toast\n\n## Usage\n\n```tsx\n\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { GuidedSteps } from \"@/components\";\nimport \"./example.css\";\n\nconst steps = [{ id: \"welcome\", title: \"Welcome\", description: \"A short introduction.\" }, { id: \"role\", title: \"Choose a role\", description: \"Pick one focus.\", choices: [{ value: \"design\", label: \"Design\" }, { value: \"build\", label: \"Build\" }] }];\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <GuidedSteps steps={steps} onComplete={(answers) => console.info(answers)} />\n    </main>\n  );\n}\n```\n\n## Props\n\n- `steps` · GuidedStep[] · default — — Step content and optional radio choices.\n- `onComplete` · (answers) => void · default — — Receives the finished selections.\n- `completeTitle` · string · default You’re ready to begin. — Success heading.\n\n## Behavior and accessibility\n\n- Continue waits for a selection on choice steps.\n- Back keeps earlier answers so they can be reviewed.\n- Completion can be restarted without reloading.\n\n### Design intent\n\nGuided steps is a short setup flow: current position, one decision at a time, and a completion state that can be restarted.\n\n## Evidence\n\n- State: reviewed\n- Validation loop: catalogued\n- Reproduction score: not scored\n- Design review: pass\n- Open feedback: 0\n\n### References\n\n- [Cult UI](https://www.cult-ui.com/docs/components/onboarding) — Step flow reference\n"
+  }
+}

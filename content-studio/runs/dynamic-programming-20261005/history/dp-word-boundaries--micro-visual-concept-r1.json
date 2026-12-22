@@ -1,0 +1,22 @@
+{
+  "id": "dp-word-boundaries--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-prefixes"
+  ],
+  "objective": "Define an exclusive-prefix state.",
+  "status": "draft",
+  "content": {
+    "title": "Which prefixes can end at a word boundary?",
+    "question": "Which prefixes can end at a word boundary?",
+    "explanation": "ok[end] is true exactly when text[0:end] can be divided completely into dictionary words. end is an exclusive index, so ok[0] describes the empty prefix. Every valid segmentation ends in one dictionary word. Removing that word leaves a reachable prefix. Conversely, a reachable prefix plus a dictionary word yields a full segmentation of the longer prefix. Trying all boundaries preserves alternatives that greedy can discard. \"cone\" spans indices [4,8), and ok[4] is true. Therefore ok[8] is true via \"pine\" + \"cone\"; the original question is resolved.",
+    "answer": "Model segmentation as boolean reachability and avoid greedy prefix selection. After evaluating end, ok[0] through ok[end] accurately mark complete segmentations, not merely prefixes that contain a word somewhere."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-word-boundaries.svg",
+    "alt": "Exclusive prefix lengths of pinecone; null is not evaluated yet. Rows [\"ok (1=true, 0=false)\"], columns [\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\"], values [[1,0,0,1,1,0,0,0,1]]. \"cone\" spans indices [4,8), and ok[4] is true. Therefore ok[8] is true via \"pine\" + \"cone\"; the original question is resolved.",
+    "caption": "\"cone\" spans indices [4,8), and ok[4] is true. Therefore ok[8] is true via \"pine\" + \"cone\"; the original question is resolved."
+  }
+}

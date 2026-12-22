@@ -1,0 +1,12 @@
+{
+  "id": "technique-duplicate-permutations--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Separate repeated values from repeated item indices.",
+  "status": "skipped",
+  "reason": "The exact states for which equal choice should be skipped at this depth? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Each input index is used at most once in path. Equal unused candidates at the same depth have one canonical first representative, but their remaining copies remain usable at deeper depths.)."
+}

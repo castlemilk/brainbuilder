@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" role="img" aria-labelledby="title desc">
+  <title id="title">Model probability compared with one observed sample</title>
+  <desc id="desc">A model panel shows 3 blue counters out of 6 and labels probability one half. An observed sample panel shows ten recorded draw markers, four blue and six non-blue, and labels sample proportion four tenths. The two numbers differ but describe different things.</desc>
+  <rect width="840" height="320" fill="#f7f4ee"/>
+  <text x="28" y="38" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#24323d">The model and a sample can disagree</text>
+  <rect x="28" y="68" width="350" height="210" rx="16" fill="#e9f0f5" stroke="#2b6d77" stroke-width="3"/>
+  <text x="52" y="103" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#24323d">Model before a draw</text>
+  <g font-family="Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="700">
+    <circle cx="78" cy="154" r="22" fill="#3f8fc4"/><text x="78" y="159" fill="white">B</text>
+    <circle cx="132" cy="154" r="22" fill="#3f8fc4"/><text x="132" y="159" fill="white">B</text>
+    <circle cx="186" cy="154" r="22" fill="#3f8fc4"/><text x="186" y="159" fill="white">B</text>
+    <circle cx="240" cy="154" r="22" fill="#df786d"/><text x="240" y="159" fill="#24323d">N</text>
+    <circle cx="294" cy="154" r="22" fill="#df786d"/><text x="294" y="159" fill="#24323d">N</text>
+    <circle cx="348" cy="154" r="22" fill="#e2b647"/><text x="348" y="159" fill="#24323d">N</text>
+  </g>
+  <text x="52" y="211" font-family="Arial, sans-serif" font-size="20" fill="#24323d">3 blue / 6 total</text>
+  <text x="52" y="250" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#24323d">p = 3/6 = 0.5</text>
+  <rect x="462" y="68" width="350" height="210" rx="16" fill="#fff2dc" stroke="#b47b27" stroke-width="3"/>
+  <text x="486" y="103" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#24323d">One ten-draw record</text>
+  <g font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="700">
+    <circle cx="505" cy="154" r="16" fill="#3f8fc4"/><text x="505" y="159" fill="white">B</text>
+    <circle cx="548" cy="154" r="16" fill="#3f8fc4"/><text x="548" y="159" fill="white">B</text>
+    <circle cx="591" cy="154" r="16" fill="#df786d"/><text x="591" y="159" fill="#24323d">N</text>
+    <circle cx="634" cy="154" r="16" fill="#3f8fc4"/><text x="634" y="159" fill="white">B</text>
+    <circle cx="677" cy="154" r="16" fill="#e2b647"/><text x="677" y="159" fill="#24323d">N</text>
+    <circle cx="720" cy="154" r="16" fill="#df786d"/><text x="720" y="159" fill="#24323d">N</text>
+    <circle cx="763" cy="154" r="16" fill="#3f8fc4"/><text x="763" y="159" fill="white">B</text>
+    <circle cx="505" cy="202" r="16" fill="#e2b647"/><text x="505" y="207" fill="#24323d">N</text>
+    <circle cx="548" cy="202" r="16" fill="#df786d"/><text x="548" y="207" fill="#24323d">N</text>
+    <circle cx="591" cy="202" r="16" fill="#df786d"/><text x="591" y="207" fill="#24323d">N</text>
+  </g>
+  <text x="638" y="250" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#24323d">p̂ = 4/10 = 0.4</text>
+</svg>

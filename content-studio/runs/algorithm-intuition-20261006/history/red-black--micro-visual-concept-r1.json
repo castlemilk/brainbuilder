@@ -1,0 +1,12 @@
+{
+  "id": "red-black--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "objective": "Locate the node where each left-leaning insertion repair applies and explain how the repair preserves search-tree order.",
+  "sourceIds": [
+    "princeton-balanced",
+    "princeton-red-black-code"
+  ],
+  "status": "skipped",
+  "reason": "The Red-black trees: keep an ordered bookshelf short relationship is already directly inspectable and selectable in three fully labelled interactive boards (Temporary subtree: 8 black →right 12 red. All omitted children are black null links.), with exact connections/amounts and a native text equivalent. A separate static image would repeat that board and cannot add a distinct explanatory relationship; the existing linked formal lesson retains its original diagrams. The selected challenge draft owns this visual interaction."
+}

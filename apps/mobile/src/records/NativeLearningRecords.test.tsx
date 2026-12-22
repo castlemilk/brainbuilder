@@ -1,0 +1,31 @@
+import { fireEvent, render, waitFor } from "@testing-library/react-native";
+import { emptyAdaptiveState, microLessons, recordMicroLesson } from "@brainbuilder/learning-model";
+import { NativeLearningRecords } from "./NativeLearningRecords";
+import { loadNativeLearning, saveNativeLearning } from "../adaptive/storage";
+jest.mock("../adaptive/storage", () => ({ loadNativeLearning: jest.fn(), saveNativeLearning: jest.fn() }));
+const props = { course: { title: "Algorithms & Data Structures", total: 92, completed: 1 }, onCourse: jest.fn(), onLesson: jest.fn(), onMaterial: jest.fn() };
+beforeEach(() => { jest.clearAllMocks(); jest.mocked(loadNativeLearning).mockResolvedValue({ state: emptyAdaptiveState(), custom: [] }); jest.mocked(saveNativeLearning).mockResolvedValue(undefined); });
+it("shows an indeterminate loading state instead of an empty record",async()=>{jest.mocked(loadNativeLearning).mockReturnValue(new Promise(()=>{}));const app=await render(<NativeLearningRecords {...props}/>);expect(app.getByRole("progressbar",{name:/Loading your learning/})).toBeTruthy();expect(app.queryByText("Nothing saved yet.")).toBeNull();});
+it("distinguishes unreadable data from an empty shelf and offers Help",async()=>{const onHelp=jest.fn();jest.mocked(loadNativeLearning).mockResolvedValue({state:emptyAdaptiveState(),custom:[],recoveryNotice:"Existing data is preserved."});const app=await render(<NativeLearningRecords {...props} onHelp={onHelp}/>);await waitFor(()=>expect(app.getByText("Learning unavailable")).toBeTruthy());await fireEvent.press(app.getByRole("tab",{name:"Saved"}));expect(app.queryByText("Nothing saved yet.")).toBeNull();await fireEvent.press(app.getByLabelText("Open Help"));expect(onHelp).toHaveBeenCalled();expect(saveNativeLearning).not.toHaveBeenCalled();});
+it("keeps known practice visible with a working Help action when other data is unreadable",async()=>{const onHelp=jest.fn();const state=recordMicroLesson(emptyAdaptiveState(),microLessons[0].id,0.5,"again");jest.mocked(loadNativeLearning).mockResolvedValue({state,custom:[],recoveryNotice:"Some imported material could not be read."});const app=await render(<NativeLearningRecords {...props} onHelp={onHelp}/>);await waitFor(()=>expect(app.getByText(microLessons[0].title)).toBeTruthy());expect(app.queryByText("Your first session starts the story.")).toBeNull();await fireEvent.press(app.getByLabelText("Open Help"));expect(onHelp).toHaveBeenCalledTimes(1);});
+it("connects the empty shelf, material import, and course progress", async () => {
+  const app = await render(<NativeLearningRecords {...props} />);
+  await waitFor(() => expect(app.getByText("1 of 92 lessons complete")).toBeTruthy());
+  await fireEvent.press(app.getByText("Algorithms & Data Structures")); expect(props.onCourse).toHaveBeenCalled();
+  await fireEvent.press(app.getByRole("tab", { name: "Saved" }));
+  expect(app.getByText("Nothing saved yet.")).toBeTruthy();
+  await fireEvent.press(app.getByText("Add your own learning material")); expect(props.onMaterial).toHaveBeenCalled();
+});
+it("opens due practice and removes a saved idea while preserving recorded attempts", async () => {
+  const state = recordMicroLesson(emptyAdaptiveState(), microLessons[0].id, 1, "confident", Date.now() - 3 * 86400000);
+  jest.mocked(loadNativeLearning).mockResolvedValue({ state, custom: [], savedLessonIds: [microLessons[0].id] });
+  const app = await render(<NativeLearningRecords {...props} />);
+  await waitFor(() => expect(app.getByText("1 practice · Review ready")).toBeTruthy());
+  await fireEvent.press(app.getByText(microLessons[0].title)); expect(props.onLesson).toHaveBeenCalledWith(microLessons[0].id);
+  await fireEvent.press(app.getByRole("tab", { name: "Saved" }));
+  jest.mocked(saveNativeLearning).mockRejectedValueOnce(new Error("Full"));
+  await fireEvent.press(app.getByLabelText(`Remove ${microLessons[0].title} from Saved`));
+  await waitFor(() => expect(app.getByText(/could not save the change/)).toBeTruthy());
+  expect(app.getByText("Nothing saved yet.")).toBeTruthy();
+  expect(saveNativeLearning).toHaveBeenCalledWith(expect.objectContaining({ state, savedLessonIds: [] }));
+});

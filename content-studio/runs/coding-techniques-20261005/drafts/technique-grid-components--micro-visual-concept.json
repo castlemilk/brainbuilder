@@ -1,0 +1,12 @@
+{
+  "id": "technique-grid-components--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-graph"
+  ],
+  "objective": "Translate a grid into an implicit four-neighbor graph.",
+  "status": "skipped",
+  "reason": "The exact states for why count a region only when its flood starts? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Every marked cell belongs to an already counted region. Each pending cell is marked before it enters the stack, so a region cannot add the same coordinate twice.)."
+}

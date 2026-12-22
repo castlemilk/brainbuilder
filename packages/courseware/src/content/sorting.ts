@@ -1,10 +1,7 @@
 import {
   audio,
   codeTrace,
-  diagram,
-  lab,
   lesson,
-  project,
   quiz,
   reflection,
   simulation,
@@ -25,6 +22,7 @@ export const sortingLessons: CourseLesson[] = [
         "The largest unsorted value bubbles to its final position at the end of the pass.",
         "An early-exit optimization stops once a full pass makes no swaps."
       ]),
+      audio("bubble-sort-audio", "Bubble sort audio", "Bubble sort is the simplest swap machine. Each pass walks adjacent pairs and swaps whenever the left value is bigger, so the largest unsorted value bubbles to the end. The pass boundary shrinks by one each time. The early exit is the trick: a pass with zero swaps proves the array is already sorted, so stop.", 57),
       codeTrace(
         "bubble-sort-trace",
         "Bubble sort implementation",
@@ -59,12 +57,12 @@ export const sortingLessons: CourseLesson[] = [
         undefined,
         {
           options: [
-            { id: "opt-n2", label: "O(n^2)" },
-            { id: "opt-n", label: "O(n)" },
-            { id: "opt-logn", label: "O(log n)" }
+            { id: "opt-n2", label: "O(n^2) — every adjacent pair compared across passes" },
+            { id: "opt-n", label: "O(n) — one pass when the array is already sorted" },
+            { id: "opt-logn", label: "O(log n) — halving the unknown region each pass" }
           ],
-          feedback: "Right. Roughly n^2 / 2 comparisons happen across all passes in the worst case.",
-          incorrectFeedback: "Not yet. Count the nested comparisons across every pass."
+          incorrectFeedback: "Not yet. Count the nested work: each of the n−1 passes can compare nearly n adjacent pairs in the worst case.",
+          feedback: "Right. Every pass compares adjacent pairs across the unknown region, so worst-case comparisons grow with n squared."
         }
       ),
       reflection("bubble-sort-reflection", "When would you actually choose bubble sort over a faster algorithm?")
@@ -82,6 +80,7 @@ export const sortingLessons: CourseLesson[] = [
         "It recursively sorts the left and right subarrays.",
         "Pivot choice matters: a bad pivot (e.g. always the last element on sorted input) causes worst-case behavior."
       ]),
+      audio("quick-sort-audio", "Quick sort audio", "Quick sort works by placement. Pick a pivot, swap everything smaller to its left and larger to its right, and the pivot is finished forever. Then recurse on both sides, never touching the placed pivot again. The catch is the pivot pick: a bad one splits lopsidedly, and the whole idea degrades to quadratic.", 55),
       codeTrace(
         "quick-sort-trace",
         "Quick sort implementation",
@@ -121,12 +120,12 @@ function partition(arr: number[], low: number, high: number): number {
         undefined,
         {
           options: [
-            { id: "opt-nlogn", label: "O(n log n)" },
-            { id: "opt-n2", label: "O(n^2)" },
-            { id: "opt-n", label: "O(n)" }
+            { id: "opt-nlogn", label: "O(n log n) — balanced partitions split the work evenly" },
+            { id: "opt-n2", label: "O(n^2) — degenerate partitions peel one element at a time" },
+            { id: "opt-n", label: "O(n) — a single partition on a lucky pivot" }
           ],
-          feedback: "Right. Balanced partitions give a recursion depth of about log n with n work per level.",
-          incorrectFeedback: "Not yet. Think about balanced recursion depth times the work per level."
+          incorrectFeedback: "Not yet. Average depth is log n with n comparisons per level; ask what lopsided partitions do to that depth.",
+          feedback: "Right. Balanced partitions give log n levels of n comparisons each, so average work is n log n."
         }
       ),
       reflection("quick-sort-reflection", "Why can quick sort degrade to O(n^2), and what pivot choice prevents it?")
@@ -144,6 +143,7 @@ function partition(arr: number[], low: number, high: number): number {
         "The merge step walks both halves and emits the smaller front element.",
         "It is stable and needs extra space proportional to the input."
       ]),
+      audio("merge-sort-audio", "Merge sort audio", "Merge sort is divide, conquer, then combine. Split the array in half until each piece holds one element — those are sorted by definition. Then merge pairs: two fingers, one output, always take the smaller head. Each level of merging walks the whole array, and there are log of n levels, so the total stays linearithmic.", 55),
       codeTrace(
         "merge-sort-trace",
         "Merge sort implementation",
@@ -171,7 +171,7 @@ function merge(left: number[], right: number[]): number[] {
           "Append any remaining elements"
         ]
       ),
-      simulation("merge-sort-sim", "Merge walkthrough", "svg", "sorting-bars", ["step", "play", "reset"], "Sorted halves merge in O(n)."),
+      simulation("merge-sort-sim", "Merge walkthrough", "svg", "sorting-bars", ["step", "play", "reset"], "Each merge takes the smaller head from two sorted runs, so one level of merging costs linear work."),
       quiz(
         "merge-sort-check",
         "What extra space does merge sort require?",
@@ -184,7 +184,7 @@ function merge(left: number[], right: number[]): number[] {
             { id: "opt-ologn", label: "O(log n) stack only" }
           ],
           feedback: "Right. Merging needs a temporary array of size proportional to n.",
-          incorrectFeedback: "Not yet. The merge step copies values into a new array."
+          incorrectFeedback: "Not yet. Every level of splitting produces runs that must be copied into a new merged array — track where the output lives."
         }
       ),
       reflection("merge-sort-reflection", "Why is merge sort preferred over quick sort when stability matters?")
@@ -202,6 +202,7 @@ function merge(left: number[], right: number[]): number[] {
         "Merge sort is stable with guaranteed O(n log n) but needs O(n) extra space.",
         "When memory is tight and average speed matters, quick sort; when stability or guaranteed worst case matters, merge sort."
       ]),
+      audio("choose-sort-audio", "Choosing sorts audio", "Choosing a sort is a tradeoff argument, not a popularity contest. Merge sort promises stable, guaranteed linearithmic work but rents memory per level. Quick sort sorts in place and is fast on average, yet unstable and pivot-sensitive. Bubble sort is a teaching tool: simple, stable, quadratic. Match the constraint you cannot bend.", 56),
       simulation("choose-sort-sim", "Pick the right sort", "svg", "sorting-bars", ["step", "play", "reset"], "Match the sort to stability, space, and speed."),
       quiz(
         "choose-sort-check",
@@ -210,9 +211,9 @@ function merge(left: number[], right: number[]): number[] {
         undefined,
         {
           options: [
-            { id: "opt-merge", label: "Merge sort" },
-            { id: "opt-quick", label: "Quick sort" },
-            { id: "opt-bubble", label: "Bubble sort" }
+            { id: "opt-merge", label: "Merge sort — stable with guaranteed O(n log n)" },
+            { id: "opt-quick", label: "Quick sort — fast on average, not stable" },
+            { id: "opt-bubble", label: "Bubble sort — stable but quadratic in practice" }
           ],
           feedback: "Right. Merge sort is the only one of the three that is both stable and guaranteed O(n log n).",
           incorrectFeedback: "Not yet. Check stability and worst-case guarantee, not just average speed."

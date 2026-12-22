@@ -1,0 +1,25 @@
+{
+  "id": "technique-red-black-insertion--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 2,
+  "sourceIds": [
+    "princeton-balanced",
+    "princeton-red-black-code",
+    "princeton-hash",
+    "princeton-pq"
+  ],
+  "objective": "Interpret a red link as the two-key node of a 2–3 search tree.",
+  "status": "draft",
+  "content": {
+    "title": "How do red links keep an ordered tree short?",
+    "question": "How do red links keep an ordered tree short?",
+    "explanation": "Exact finished insertion state. B = black, R = red; NIL is a black terminal link. The red link joins 20 and 27 into a conceptual two-key node. All six root-to-NIL paths have black height 3. An ordinary BST can become a chain when sorted keys arrive. In this LLRB variant, one left red link joins two keys into a conceptual 2–3-tree node. Contracting red links leaves a tree whose root-to-null paths have the same black height. Red links cannot be consecutive, so an actual path has at most about twice as many links as the contracted path. This gives logarithmic height and logarithmic worst-case search and insertion. A node’s red field describes its incoming link, not a separate ordering rule. Null links are black and the public root is black. The left-leaning restriction belongs to this variant; general red-black trees may allow right red links.",
+    "answer": "Red left links join two keys into conceptual 2–3-tree nodes. Equal black height keeps that contracted tree balanced, and the ban on consecutive reds limits how much each path can expand. Rotations preserve key order while transferring link colors; color splits restore the representation after insertion. These rules keep search and insertion logarithmic. This lesson's left-leaning insertion repairs do not implement deletion."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/technique-red-black-insertion.svg",
+    "alt": "Finished tree after inserting 30,20,10,25,27: root 27B; left child 20R with children 10B and 25B; right child 30B. Each of 10,25,30 has two black NIL children. B means black incoming link, R means red incoming link. Every root-to-NIL path has three black entries including the root and NIL; paths through 20R count no black entry at 20.",
+    "caption": "Exact finished insertion state. B = black, R = red; NIL is a black terminal link. The red link joins 20 and 27 into a conceptual two-key node. All six root-to-NIL paths have black height 3."
+  }
+}

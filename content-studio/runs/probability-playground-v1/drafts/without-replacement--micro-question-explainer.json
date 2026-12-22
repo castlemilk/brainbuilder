@@ -1,0 +1,14 @@
+{
+  "id": "without-replacement--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-replacement", "openstax-equally-likely", "authoring-checks"],
+  "objective": "Update the next-draw probability when a known counter is removed without replacement.",
+  "content": {
+    "title": "What changed after removal?",
+    "question": "The bag has 3 blue and 3 non-blue counters. A known blue counter is removed and not returned. What is the next blue probability?",
+    "explanation": "Removal changes both counts. One of the three blue counters is gone, leaving 2 blue counters. One counter has also left the total, leaving 5 counters. The next draw is still uniform over the remaining counters, so count favourable remaining outcomes over total remaining outcomes: 2/5. A known blue removal lowers the blue chance because the favourable count fell as well as the total.",
+    "answer": "The next blue probability is 2/5, or 40%. Remove the known blue from the original 3/6 model: 2 favourable blue counters remain among 5 total counters. Without replacement, update the counts before dividing."
+  }
+}

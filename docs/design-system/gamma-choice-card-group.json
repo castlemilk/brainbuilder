@@ -1,0 +1,204 @@
+{
+  "source": {
+    "catalog": {
+      "slug": "choice-card-group",
+      "name": "Choice card group",
+      "category": "Inputs",
+      "summary": "A native radio group with clear labels and descriptions for choices that need more context.",
+      "sourceFile": "ChoiceCardGroup.tsx",
+      "status": "New",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "—",
+          "description": "Visible fieldset legend naming the choice group."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "—",
+          "description": "Optional group guidance linked to the fieldset."
+        },
+        {
+          "name": "options",
+          "type": "ChoiceCardOption[]",
+          "default": "—",
+          "description": "Unique value, visible label, optional description and disabled flag for each choice."
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "default": "\"\"",
+          "description": "Controlled or initial selection. The empty string leaves the group unselected."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "default": "—",
+          "description": "Receives the selected option value."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": "false",
+          "description": "Uses native radio validation to require one choice."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "\"\"",
+          "description": "Additional class on the root fieldset."
+        },
+        {
+          "name": "Native fieldset attributes",
+          "type": "FieldsetHTMLAttributes<HTMLFieldSetElement>",
+          "default": "disabled=false; name=generated",
+          "description": "Pass id, disabled and aria attributes to the fieldset. name groups the radios; form associates both the fieldset and its inputs."
+        }
+      ],
+      "notes": [
+        "Operated single choice: the checked radio and selected surface change together. Tab enters the native group, arrow keys choose another enabled radio, and Space selects the focused choice.",
+        "Each full card is a native label, so its description and visible radio are clickable. Use unique option values and supply concise descriptions only where they help a decision.",
+        "Disabled choices remain visible for context and cannot be selected. required uses native form validation; use aria-invalid and an associated message for application errors.",
+        "No animation is required for the selected state, and reduced motion preserves the same immediate feedback. Controlled state can be reset by its parent; remount to reset defaultValue."
+      ]
+    },
+    "source": "\"use client\";\n\nimport { useId, useState, type FieldsetHTMLAttributes } from \"react\";\n\nexport type ChoiceCardOption = {\n  value: string;\n  label: string;\n  description?: string;\n  disabled?: boolean;\n};\n\nexport type ChoiceCardGroupProps = Omit<\n  FieldsetHTMLAttributes<HTMLFieldSetElement>,\n  \"onChange\" | \"children\"\n> & {\n  label: string;\n  description?: string;\n  options: ChoiceCardOption[];\n  value?: string;\n  defaultValue?: string;\n  onChange?: (value: string) => void;\n  required?: boolean;\n};\n\n/** A native radio group with enough space to explain each choice. */\nexport function ChoiceCardGroup({\n  label,\n  description,\n  options,\n  value,\n  defaultValue = \"\",\n  onChange,\n  name,\n  form,\n  required = false,\n  disabled = false,\n  className = \"\",\n  ...fieldsetProps\n}: ChoiceCardGroupProps) {\n  const generatedId = useId();\n  const [internalValue, setInternalValue] = useState(defaultValue);\n  const selected = value ?? internalValue;\n  const groupName = name ?? generatedId;\n  const descriptionId = `${generatedId}-description`;\n\n  return (\n    <fieldset\n      {...fieldsetProps}\n      className={`choice-card-group ${className}`}\n      disabled={disabled}\n      form={form}\n      aria-describedby={\n        [fieldsetProps[\"aria-describedby\"], description ? descriptionId : \"\"]\n          .filter(Boolean)\n          .join(\" \") || undefined\n      }\n    >\n      <legend>{label}</legend>\n      {description && (\n        <p className=\"choice-card-group-description\" id={descriptionId}>\n          {description}\n        </p>\n      )}\n      <div className=\"choice-card-options\">\n        {options.map((option, index) => {\n          const optionId = `${generatedId}-${index}`;\n          return (\n            <label\n              key={option.value}\n              className=\"choice-card\"\n              data-disabled={disabled || option.disabled}\n            >\n              <input\n                id={optionId}\n                type=\"radio\"\n                name={groupName}\n                form={form}\n                value={option.value}\n                checked={selected === option.value}\n                disabled={option.disabled}\n                required={required}\n                aria-labelledby={`${optionId}-label`}\n                aria-describedby={\n                  option.description ? `${optionId}-description` : undefined\n                }\n                onChange={() => {\n                  if (value === undefined) setInternalValue(option.value);\n                  onChange?.(option.value);\n                }}\n              />\n              <span className=\"choice-card-copy\">\n                <strong id={`${optionId}-label`}>{option.label}</strong>\n                {option.description && (\n                  <span id={`${optionId}-description`}>\n                    {option.description}\n                  </span>\n                )}\n              </span>\n            </label>\n          );\n        })}\n      </div>\n    </fieldset>\n  );\n}\n",
+    "example": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { useState } from \"react\";\nimport { ChoiceCardGroup } from \"@/components\";\nimport \"./example.css\";\n\nconst scopes = [\n  { value: \"project\", label: \"This project\", description: \"Keep references in the current workspace.\" },\n  { value: \"personal\", label: \"Personal references\", description: \"Carry useful patterns between projects.\" },\n  { value: \"public\", label: \"Public gallery\", description: \"Available after review.\", disabled: true },\n];\n\nexport default function Example(): ReactElement {\n  const [scope, setScope] = useState(\"project\");\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-stack\">\n        <ChoiceCardGroup label=\"Collection workspace\" options={scopes} value={scope} onChange={setScope} name=\"scope\" required />\n        <p className=\"gamma-example-caption\">Selected workspace: {scope}</p>\n      </div>\n    </main>\n  );\n}\n",
+    "references": [
+      {
+        "label": "Original",
+        "url": "/components/choice-card-group",
+        "role": "Original Gamma radio-card layout and token styling; no external source or assets imported"
+      },
+      {
+        "label": "MDN HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio",
+        "role": "Native radio grouping, labels, disabled choices and form validation"
+      }
+    ]
+  },
+  "brief": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"slug\": \"choice-card-group\",\n  \"name\": \"Choice card group\",\n  \"category\": \"Inputs\",\n  \"status\": \"New\",\n  \"summary\": \"A native radio group with clear labels and descriptions for choices that need more context.\",\n  \"bestFor\": \"Choose Choice card group when the interface needs a native radio group with clear labels and descriptions for choices that need more context.\",\n  \"avoidWhen\": \"Avoid it when the value is not user-editable or when one clear action is enough.\",\n  \"keywords\": [\n    \"choice-card-group\",\n    \"Choice card group\",\n    \"Inputs\",\n    \"A native radio group with clear labels and descriptions for choices that need more context.\",\n    \"label\",\n    \"description\",\n    \"options\",\n    \"value / defaultValue\",\n    \"onChange\",\n    \"required\",\n    \"className\",\n    \"Native fieldset attributes\",\n    \"Choice cards make a set of options comparable: one selected card, a title and detail, and a disabled state that explains itself.\"\n  ],\n  \"pairsWith\": [\n    \"Inline edit\",\n    \"Range slider\",\n    \"Tag input\"\n  ],\n  \"props\": [\n    {\n      \"name\": \"label\",\n      \"type\": \"string\",\n      \"default\": \"—\",\n      \"description\": \"Visible fieldset legend naming the choice group.\"\n    },\n    {\n      \"name\": \"description\",\n      \"type\": \"string\",\n      \"default\": \"—\",\n      \"description\": \"Optional group guidance linked to the fieldset.\"\n    },\n    {\n      \"name\": \"options\",\n      \"type\": \"ChoiceCardOption[]\",\n      \"default\": \"—\",\n      \"description\": \"Unique value, visible label, optional description and disabled flag for each choice.\"\n    },\n    {\n      \"name\": \"value / defaultValue\",\n      \"type\": \"string\",\n      \"default\": \"\\\"\\\"\",\n      \"description\": \"Controlled or initial selection. The empty string leaves the group unselected.\"\n    },\n    {\n      \"name\": \"onChange\",\n      \"type\": \"(value: string) => void\",\n      \"default\": \"—\",\n      \"description\": \"Receives the selected option value.\"\n    },\n    {\n      \"name\": \"required\",\n      \"type\": \"boolean\",\n      \"default\": \"false\",\n      \"description\": \"Uses native radio validation to require one choice.\"\n    },\n    {\n      \"name\": \"className\",\n      \"type\": \"string\",\n      \"default\": \"\\\"\\\"\",\n      \"description\": \"Additional class on the root fieldset.\"\n    },\n    {\n      \"name\": \"Native fieldset attributes\",\n      \"type\": \"FieldsetHTMLAttributes<HTMLFieldSetElement>\",\n      \"default\": \"disabled=false; name=generated\",\n      \"description\": \"Pass id, disabled and aria attributes to the fieldset. name groups the radios; form associates both the fieldset and its inputs.\"\n    }\n  ],\n  \"notes\": [\n    \"Operated single choice: the checked radio and selected surface change together. Tab enters the native group, arrow keys choose another enabled radio, and Space selects the focused choice.\",\n    \"Each full card is a native label, so its description and visible radio are clickable. Use unique option values and supply concise descriptions only where they help a decision.\",\n    \"Disabled choices remain visible for context and cannot be selected. required uses native form validation; use aria-invalid and an associated message for application errors.\",\n    \"No animation is required for the selected state, and reduced motion preserves the same immediate feedback. Controlled state can be reset by its parent; remount to reset defaultValue.\"\n  ],\n  \"usage\": {\n    \"filename\": \"Example.tsx\",\n    \"language\": \"typescript\",\n    \"styling\": \"css\",\n    \"code\": \"\\\"use client\\\";\\n\\nimport type { ReactElement } from \\\"react\\\";\\nimport { useState } from \\\"react\\\";\\nimport { ChoiceCardGroup } from \\\"@/components\\\";\\nimport \\\"./example.css\\\";\\n\\nconst scopes = [\\n  { value: \\\"project\\\", label: \\\"This project\\\", description: \\\"Keep references in the current workspace.\\\" },\\n  { value: \\\"personal\\\", label: \\\"Personal references\\\", description: \\\"Carry useful patterns between projects.\\\" },\\n  { value: \\\"public\\\", label: \\\"Public gallery\\\", description: \\\"Available after review.\\\", disabled: true },\\n];\\n\\nexport default function Example(): ReactElement {\\n  const [scope, setScope] = useState(\\\"project\\\");\\n  return (\\n    <main className=\\\"gamma-example\\\">\\n      <div className=\\\"gamma-example-stack\\\">\\n        <ChoiceCardGroup label=\\\"Collection workspace\\\" options={scopes} value={scope} onChange={setScope} name=\\\"scope\\\" required />\\n        <p className=\\\"gamma-example-caption\\\">Selected workspace: {scope}</p>\\n      </div>\\n    </main>\\n  );\\n}\\n\"\n  },\n  \"designSystem\": \"gamma\",\n  \"references\": [\n    {\n      \"label\": \"Original\",\n      \"url\": \"/components/choice-card-group\",\n      \"role\": \"Original Gamma radio-card layout and token styling; no external source or assets imported\"\n    },\n    {\n      \"label\": \"MDN HTML\",\n      \"url\": \"https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio\",\n      \"role\": \"Native radio grouping, labels, disabled choices and form validation\"\n    }\n  ],\n  \"validation\": {\n    \"state\": \"reviewed\",\n    \"loop\": \"catalogued\",\n    \"score\": null,\n    \"openFeedback\": 0,\n    \"designReview\": \"pass\",\n    \"evidenceGate\": false\n  },\n  \"markdown\": \"# Choice card group\\n\\nA native radio group with clear labels and descriptions for choices that need more context.\\n\\n**Category:** Inputs · **Status:** New · **Default system:** gamma\\n\\n## Choose it when\\n\\nChoose Choice card group when the interface needs a native radio group with clear labels and descriptions for choices that need more context.\\n\\n## Avoid it when\\n\\nAvoid it when the value is not user-editable or when one clear action is enough.\\n\\n## Pairs with\\n\\n- Inline edit\\n- Range slider\\n- Tag input\\n\\n## Usage\\n\\n```tsx\\n\\\"use client\\\";\\n\\nimport type { ReactElement } from \\\"react\\\";\\nimport { useState } from \\\"react\\\";\\nimport { ChoiceCardGroup } from \\\"@/components\\\";\\nimport \\\"./example.css\\\";\\n\\nconst scopes = [\\n  { value: \\\"project\\\", label: \\\"This project\\\", description: \\\"Keep references in the current workspace.\\\" },\\n  { value: \\\"personal\\\", label: \\\"Personal references\\\", description: \\\"Carry useful patterns between projects.\\\" },\\n  { value: \\\"public\\\", label: \\\"Public gallery\\\", description: \\\"Available after review.\\\", disabled: true },\\n];\\n\\nexport default function Example(): ReactElement {\\n  const [scope, setScope] = useState(\\\"project\\\");\\n  return (\\n    <main className=\\\"gamma-example\\\">\\n      <div className=\\\"gamma-example-stack\\\">\\n        <ChoiceCardGroup label=\\\"Collection workspace\\\" options={scopes} value={scope} onChange={setScope} name=\\\"scope\\\" required />\\n        <p className=\\\"gamma-example-caption\\\">Selected workspace: {scope}</p>\\n      </div>\\n    </main>\\n  );\\n}\\n```\\n\\n## Props\\n\\n- `label` · string · default — — Visible fieldset legend naming the choice group.\\n- `description` · string · default — — Optional group guidance linked to the fieldset.\\n- `options` · ChoiceCardOption[] · default — — Unique value, visible label, optional description and disabled flag for each choice.\\n- `value / defaultValue` · string · default \\\"\\\" — Controlled or initial selection. The empty string leaves the group unselected.\\n- `onChange` · (value: string) => void · default — — Receives the selected option value.\\n- `required` · boolean · default false — Uses native radio validation to require one choice.\\n- `className` · string · default \\\"\\\" — Additional class on the root fieldset.\\n- `Native fieldset attributes` · FieldsetHTMLAttributes<HTMLFieldSetElement> · default disabled=false; name=generated — Pass id, disabled and aria attributes to the fieldset. name groups the radios; form associates both the fieldset and its inputs.\\n\\n## Behavior and accessibility\\n\\n- Operated single choice: the checked radio and selected surface change together. Tab enters the native group, arrow keys choose another enabled radio, and Space selects the focused choice.\\n- Each full card is a native label, so its description and visible radio are clickable. Use unique option values and supply concise descriptions only where they help a decision.\\n- Disabled choices remain visible for context and cannot be selected. required uses native form validation; use aria-invalid and an associated message for application errors.\\n- No animation is required for the selected state, and reduced motion preserves the same immediate feedback. Controlled state can be reset by its parent; remount to reset defaultValue.\\n\\n### Design intent\\n\\nChoice cards make a set of options comparable: one selected card, a title and detail, and a disabled state that explains itself.\\n\\n## Evidence\\n\\n- State: reviewed\\n- Validation loop: catalogued\\n- Reproduction score: not scored\\n- Design review: pass\\n- Open feedback: 0\\n\\n### References\\n\\n- [Original](/components/choice-card-group) — Original Gamma radio-card layout and token styling; no external source or assets imported\\n- [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio) — Native radio grouping, labels, disabled choices and form validation\\n\"\n}"
+      }
+    ],
+    "structuredContent": {
+      "slug": "choice-card-group",
+      "name": "Choice card group",
+      "category": "Inputs",
+      "status": "New",
+      "summary": "A native radio group with clear labels and descriptions for choices that need more context.",
+      "bestFor": "Choose Choice card group when the interface needs a native radio group with clear labels and descriptions for choices that need more context.",
+      "avoidWhen": "Avoid it when the value is not user-editable or when one clear action is enough.",
+      "keywords": [
+        "choice-card-group",
+        "Choice card group",
+        "Inputs",
+        "A native radio group with clear labels and descriptions for choices that need more context.",
+        "label",
+        "description",
+        "options",
+        "value / defaultValue",
+        "onChange",
+        "required",
+        "className",
+        "Native fieldset attributes",
+        "Choice cards make a set of options comparable: one selected card, a title and detail, and a disabled state that explains itself."
+      ],
+      "pairsWith": [
+        "Inline edit",
+        "Range slider",
+        "Tag input"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "—",
+          "description": "Visible fieldset legend naming the choice group."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "—",
+          "description": "Optional group guidance linked to the fieldset."
+        },
+        {
+          "name": "options",
+          "type": "ChoiceCardOption[]",
+          "default": "—",
+          "description": "Unique value, visible label, optional description and disabled flag for each choice."
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "default": "\"\"",
+          "description": "Controlled or initial selection. The empty string leaves the group unselected."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "default": "—",
+          "description": "Receives the selected option value."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": "false",
+          "description": "Uses native radio validation to require one choice."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "\"\"",
+          "description": "Additional class on the root fieldset."
+        },
+        {
+          "name": "Native fieldset attributes",
+          "type": "FieldsetHTMLAttributes<HTMLFieldSetElement>",
+          "default": "disabled=false; name=generated",
+          "description": "Pass id, disabled and aria attributes to the fieldset. name groups the radios; form associates both the fieldset and its inputs."
+        }
+      ],
+      "notes": [
+        "Operated single choice: the checked radio and selected surface change together. Tab enters the native group, arrow keys choose another enabled radio, and Space selects the focused choice.",
+        "Each full card is a native label, so its description and visible radio are clickable. Use unique option values and supply concise descriptions only where they help a decision.",
+        "Disabled choices remain visible for context and cannot be selected. required uses native form validation; use aria-invalid and an associated message for application errors.",
+        "No animation is required for the selected state, and reduced motion preserves the same immediate feedback. Controlled state can be reset by its parent; remount to reset defaultValue."
+      ],
+      "usage": {
+        "filename": "Example.tsx",
+        "language": "typescript",
+        "styling": "css",
+        "code": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { useState } from \"react\";\nimport { ChoiceCardGroup } from \"@/components\";\nimport \"./example.css\";\n\nconst scopes = [\n  { value: \"project\", label: \"This project\", description: \"Keep references in the current workspace.\" },\n  { value: \"personal\", label: \"Personal references\", description: \"Carry useful patterns between projects.\" },\n  { value: \"public\", label: \"Public gallery\", description: \"Available after review.\", disabled: true },\n];\n\nexport default function Example(): ReactElement {\n  const [scope, setScope] = useState(\"project\");\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-stack\">\n        <ChoiceCardGroup label=\"Collection workspace\" options={scopes} value={scope} onChange={setScope} name=\"scope\" required />\n        <p className=\"gamma-example-caption\">Selected workspace: {scope}</p>\n      </div>\n    </main>\n  );\n}\n"
+      },
+      "designSystem": "gamma",
+      "references": [
+        {
+          "label": "Original",
+          "url": "/components/choice-card-group",
+          "role": "Original Gamma radio-card layout and token styling; no external source or assets imported"
+        },
+        {
+          "label": "MDN HTML",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio",
+          "role": "Native radio grouping, labels, disabled choices and form validation"
+        }
+      ],
+      "validation": {
+        "state": "reviewed",
+        "loop": "catalogued",
+        "score": null,
+        "openFeedback": 0,
+        "designReview": "pass",
+        "evidenceGate": false
+      },
+      "markdown": "# Choice card group\n\nA native radio group with clear labels and descriptions for choices that need more context.\n\n**Category:** Inputs · **Status:** New · **Default system:** gamma\n\n## Choose it when\n\nChoose Choice card group when the interface needs a native radio group with clear labels and descriptions for choices that need more context.\n\n## Avoid it when\n\nAvoid it when the value is not user-editable or when one clear action is enough.\n\n## Pairs with\n\n- Inline edit\n- Range slider\n- Tag input\n\n## Usage\n\n```tsx\n\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { useState } from \"react\";\nimport { ChoiceCardGroup } from \"@/components\";\nimport \"./example.css\";\n\nconst scopes = [\n  { value: \"project\", label: \"This project\", description: \"Keep references in the current workspace.\" },\n  { value: \"personal\", label: \"Personal references\", description: \"Carry useful patterns between projects.\" },\n  { value: \"public\", label: \"Public gallery\", description: \"Available after review.\", disabled: true },\n];\n\nexport default function Example(): ReactElement {\n  const [scope, setScope] = useState(\"project\");\n  return (\n    <main className=\"gamma-example\">\n      <div className=\"gamma-example-stack\">\n        <ChoiceCardGroup label=\"Collection workspace\" options={scopes} value={scope} onChange={setScope} name=\"scope\" required />\n        <p className=\"gamma-example-caption\">Selected workspace: {scope}</p>\n      </div>\n    </main>\n  );\n}\n```\n\n## Props\n\n- `label` · string · default — — Visible fieldset legend naming the choice group.\n- `description` · string · default — — Optional group guidance linked to the fieldset.\n- `options` · ChoiceCardOption[] · default — — Unique value, visible label, optional description and disabled flag for each choice.\n- `value / defaultValue` · string · default \"\" — Controlled or initial selection. The empty string leaves the group unselected.\n- `onChange` · (value: string) => void · default — — Receives the selected option value.\n- `required` · boolean · default false — Uses native radio validation to require one choice.\n- `className` · string · default \"\" — Additional class on the root fieldset.\n- `Native fieldset attributes` · FieldsetHTMLAttributes<HTMLFieldSetElement> · default disabled=false; name=generated — Pass id, disabled and aria attributes to the fieldset. name groups the radios; form associates both the fieldset and its inputs.\n\n## Behavior and accessibility\n\n- Operated single choice: the checked radio and selected surface change together. Tab enters the native group, arrow keys choose another enabled radio, and Space selects the focused choice.\n- Each full card is a native label, so its description and visible radio are clickable. Use unique option values and supply concise descriptions only where they help a decision.\n- Disabled choices remain visible for context and cannot be selected. required uses native form validation; use aria-invalid and an associated message for application errors.\n- No animation is required for the selected state, and reduced motion preserves the same immediate feedback. Controlled state can be reset by its parent; remount to reset defaultValue.\n\n### Design intent\n\nChoice cards make a set of options comparable: one selected card, a title and detail, and a disabled state that explains itself.\n\n## Evidence\n\n- State: reviewed\n- Validation loop: catalogued\n- Reproduction score: not scored\n- Design review: pass\n- Open feedback: 0\n\n### References\n\n- [Original](/components/choice-card-group) — Original Gamma radio-card layout and token styling; no external source or assets imported\n- [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio) — Native radio grouping, labels, disabled choices and form validation\n"
+    },
+    "isError": false
+  }
+}

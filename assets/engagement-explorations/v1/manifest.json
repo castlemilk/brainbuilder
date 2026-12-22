@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "mode": "built-in image_gen",
+  "backend_model": "not exposed by tool",
+  "prompts": [
+    "prompts.json",
+    "layout-prompt.txt"
+  ],
+  "artifacts": [
+    {
+      "path": "everyday-keys-v1.png",
+      "source_path": "/Users/benebsworth/.codex/generated_images/01a07a96-f6d0-7870-be5b-fd912de3f2cb/exec-034af8bf-7b92-4916-a58b-1635f0698559.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "5523316499439cdd5cb8fa02a9f2948396c7fe4190241a06348752753aa572f6",
+      "status": "design-exploration",
+      "generated": true
+    },
+    {
+      "path": "key-tray-v1.png",
+      "source_path": "/Users/benebsworth/.codex/generated_images/01a07a96-f6d0-7870-be5b-fd912de3f2cb/exec-c20bfad7-c412-45e2-ae19-33f6f25c0e52.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "716f00d31f5a95623344867d60e04e3120b7518a25b012bf03142ba7386bc7be",
+      "status": "design-exploration",
+      "generated": true
+    },
+    {
+      "path": "key-tray-v2.png",
+      "source_path": "/Users/benebsworth/.codex/generated_images/01a07a96-f6d0-7870-be5b-fd912de3f2cb/exec-1c7912cf-66aa-4552-9d5c-5e83456882a9.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "8fa51b2b3415a2c19b7f541084fd71c718004e384868fad81ec88e6a5d9cc7d9",
+      "status": "design-exploration",
+      "generated": true
+    },
+    {
+      "path": "linear-search-layout-study-v1.png",
+      "source_path": "/Users/benebsworth/.codex/generated_images/01a07a96-f6d0-7870-be5b-fd912de3f2cb/exec-bb3a9a40-6282-4eb9-bd2c-6c7fa0bc6f9d.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "88a29479a6675f6a994c95a23f476903521fde24da1f07fa54860a41780ce9a9",
+      "status": "design-exploration",
+      "generated": true
+    }
+  ]
+}

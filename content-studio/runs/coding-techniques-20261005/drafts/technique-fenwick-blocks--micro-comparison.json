@@ -1,0 +1,12 @@
+{
+  "id": "technique-fenwick-blocks--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "fenwick-reference"
+  ],
+  "objective": "Explain lowbit(i)=i&−i as a block length.",
+  "status": "skipped",
+  "reason": "The objective applies which binary blocks change when one value is assigned? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Internal index 0 has lowbit 0 and would make an update loop stall; start at index+1.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "technique-paired-prefix-dp--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Interpret state (i,j) as a pair of prefix lengths.",
+  "status": "skipped",
+  "reason": "The objective applies do two prefixes need a shared subsequence or a set of edits? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (A subsequence may skip characters; a substring must be contiguous.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

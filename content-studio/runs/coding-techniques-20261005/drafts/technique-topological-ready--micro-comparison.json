@@ -1,0 +1,12 @@
+{
+  "id": "technique-topological-ready--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-directed"
+  ],
+  "objective": "Interpret a→b as a prerequisite of b.",
+  "status": "skipped",
+  "reason": "The objective applies what makes a dependency safe to run? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Add edges prerequisite→dependent, not the reverse.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

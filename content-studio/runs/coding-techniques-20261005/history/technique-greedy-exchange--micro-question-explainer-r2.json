@@ -1,0 +1,17 @@
+{
+  "id": "technique-greedy-exchange--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "public-catalog",
+    "mit-greedy"
+  ],
+  "objective": "Apply the half-open meeting compatibility rule.",
+  "status": "draft",
+  "content": {
+    "title": "Why does the earliest finishing meeting leave the most room?",
+    "question": "Why does the earliest finishing meeting leave the most room?",
+    "explanation": "Let g be the available meeting finishing earliest, and o the first meeting in an optimal schedule. Since end(g)≤end(o), replacing o with g leaves every later optimal meeting compatible and preserves the meeting count. Therefore some optimal schedule begins with g. Repeat the same argument among meetings starting after g ends. This proves a safe local choice for the unweighted count objective; it does not maximize unequal rewards.",
+    "answer": "Accepted meetings are compatible and last is their final finish time. There is an optimal full schedule whose accepted prefix matches these greedy choices."
+  }
+}

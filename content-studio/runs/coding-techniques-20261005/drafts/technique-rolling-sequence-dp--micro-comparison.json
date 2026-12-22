@@ -1,0 +1,12 @@
+{
+  "id": "technique-rolling-sequence-dp--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Maintain the adjacent Fibonacci pair without overwriting a needed value.",
+  "status": "skipped",
+  "reason": "The objective applies which earlier answers can a linear recurrence forget? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Ending-here and global-best are different quantities.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

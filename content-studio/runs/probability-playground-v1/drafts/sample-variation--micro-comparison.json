@@ -1,0 +1,28 @@
+{
+  "id": "sample-variation--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-long-run", "openstax-sample-proportion", "psu-sampling-distributions", "authoring-checks"],
+  "objective": "Distinguish a model probability from an observed sample proportion and explain why a finite sample need not match the model exactly.",
+  "content": {
+    "title": "Probability, sample, or trend?",
+    "question": "Which statement describes the model, which describes one sample, and which describes repeated samples?",
+    "explanation": "Keep the time scales and objects separate. The model is the bag's rule before drawing. A sample proportion is a count from one finite record. A long-run statement summarises what tends to happen across many repeated independent samples as their size grows. The last statement is a tendency, not a promise that every single larger sample is closer.",
+    "answer": "Model: the fixed p=3/6=0.5. One sample: an observed proportion such as 4/10=0.4. Repeated larger samples: proportions tend to vary less and cluster around 0.5. These are different claims, so do not replace one with another."
+  },
+  "slides": [
+    {
+      "title": "The model",
+      "body": "The bag has 3 blue among 6 counters before each replacement draw. P(blue)=3/6=0.5 is the model probability. It is not a count from one run."
+    },
+    {
+      "title": "One observed sample",
+      "body": "Ten recorded draws with 4 blue give a sample proportion of 4/10=0.4. It can differ above or below 0.5 because the sample is finite."
+    },
+    {
+      "title": "What repetition can change",
+      "body": "Across repeated independent samples, larger sample sizes tend to produce a tighter spread around the model. This is a tendency, so no particular larger run is guaranteed to be closer than a smaller one."
+    }
+  ]
+}

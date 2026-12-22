@@ -1,0 +1,15 @@
+{
+  "id": "lru--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 2,
+  "objective": "Track successful reads, misses and overwrites to identify the true least-recent resident and final cache membership.",
+  "sourceIds": [
+    "public-catalog",
+    "mit-lru",
+    "princeton-basics",
+    "princeton-hash",
+    "ecma-map"
+  ],
+  "status": "skipped",
+  "reason": "The LRU caches: keep the recently used books handy learner changes a selection on a concrete board, receives causal remediation and can reveal a worked solution before explicitly checking it. Three distinct cases already expose the consequences. A separate branching character story would repeat these same decisions and make the real mechanism harder to locate; the selected challenge remains a complete playable activity."
+}

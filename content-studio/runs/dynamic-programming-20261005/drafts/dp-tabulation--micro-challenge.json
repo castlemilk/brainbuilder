@@ -1,0 +1,29 @@
+{
+  "id": "dp-tabulation--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Read dependencies as an evaluation order.",
+  "status": "draft",
+  "content": {
+    "title": "A suffix reverses the order",
+    "question": "best[i] reads best[i+1] and best[i+2]. Bases at n and n+1 are complete. Which order is safe?",
+    "explanation": "The required result is best[0]. Every nonbase cell needs its larger-index successors.",
+    "answer": "Safe order is determined by dependency direction. Because this suffix recurrence reads larger indices, move downward from the bases to best[0]."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "best[i] reads best[i+1] and best[i+2]. Bases at n and n+1 are complete. Which order is safe?",
+      "options": [
+        "Compute i from n-1 down to 0.",
+        "Compute i from 0 up to n-1.",
+        "Any order is safe because an array exists."
+      ],
+      "answer": 0,
+      "explanation": "Because this suffix recurrence reads larger indices, move downward from the bases to best[0]."
+    }
+  ]
+}

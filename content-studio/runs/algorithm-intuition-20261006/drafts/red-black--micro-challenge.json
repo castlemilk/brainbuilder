@@ -1,0 +1,166 @@
+{
+  "id": "red-black--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "objective": "Locate the node where each left-leaning insertion repair applies and explain how the repair preserves search-tree order.",
+  "sourceIds": [
+    "princeton-balanced",
+    "princeton-red-black-code"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Three decisions: Red-black trees: keep an ordered bookshelf short",
+    "question": "Insertion has produced 8 black with a right child 12 red and no left child. The next repair is a LEFT rotation. Select the ONE node at which to perform that rotation.",
+    "explanation": "Select actual board objects in three increasingly demanding cases. Commit an answer before feedback. A hint or worked answer stays recorded through restart; success records only this bounded decision practice.",
+    "answer": "Turn a right-leaning clip to the left: 8 black. Promote 12, let 12 inherit 8's black incoming color, and make lowered 8 red. The finished local order is still 8,12; the red link now leans left. Null children keep the same black-height contribution.\nBreak two consecutive red clips: 30 black. Promoting 20 gives inorder 10,20,30 unchanged, with 20 black and two red children. Flip those three colors, then blacken the public root when insertion finishes: the complete three-key tree is 20 black with 10 and 30 black.\nSplit the overfull unit inside a larger tree: 20 black. The flip makes 20 red and both children black. 40 remains black with left 20 red and right 60 black. Every root-to-null path has three black entries when counting the root and terminal null, and there are no right red links or consecutive reds."
+  },
+  "games": [
+    {
+      "kind": "intuition-board",
+      "id": "llrb-left-pivot",
+      "title": "Turn a right-leaning clip to the left",
+      "level": "guided",
+      "prompt": "Insertion has produced 8 black with a right child 12 red and no left child. The next repair is a LEFT rotation. Select the ONE node at which to perform that rotation.",
+      "hint": "Rotate at the parent of the right red child. The child is promoted, while the old parent moves below it.",
+      "success": "Rotate at 8: 12 becomes the local root and 8 becomes its left red child.",
+      "misconception": "Rotating at the leaf 12 cannot promote its right child because it has none. The repair acts at 8, the node whose right link is red; simply painting 12 black would unbalance black height.",
+      "board": {
+        "caption": "Temporary subtree: 8 black →right 12 red. All omitted children are black null links.",
+        "tiles": [
+          {
+            "id": "n8",
+            "label": "8 black",
+            "detail": "Local root"
+          },
+          {
+            "id": "n12",
+            "label": "12 red",
+            "detail": "Right child of 8"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n8",
+            "to": "n12",
+            "label": "right, red"
+          }
+        ]
+      },
+      "selection": "single",
+      "answer": [
+        "n8"
+      ],
+      "explanation": "Promote 12, let 12 inherit 8's black incoming color, and make lowered 8 red. The finished local order is still 8,12; the red link now leans left. Null children keep the same black-height contribution."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "llrb-right-pivot",
+      "title": "Break two consecutive red clips",
+      "level": "apply",
+      "prompt": "Insertion has produced 30 black →left 20 red →left 10 red. The next repair is a RIGHT rotation. Select the ONE node at which it applies.",
+      "hint": "Find the grandparent of the two consecutive left red links. Promote its left child.",
+      "success": "Rotate at 30. The local root becomes 20 black with children 10 red and 30 red.",
+      "misconception": "Rotating only at 20 acts too low and leaves the grandparent's two-red chain unrepaired. 10 is a leaf. Rotate at 30 to move the middle key above both extremes; the following color split is still required.",
+      "board": {
+        "caption": "Temporary insertion chain. 30 is black; 20 and 10 have red incoming links.",
+        "tiles": [
+          {
+            "id": "n30",
+            "label": "30 black",
+            "detail": "Local root"
+          },
+          {
+            "id": "n20",
+            "label": "20 red",
+            "detail": "Left child of 30"
+          },
+          {
+            "id": "n10",
+            "label": "10 red",
+            "detail": "Left child of 20"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n30",
+            "to": "n20",
+            "label": "left, red"
+          },
+          {
+            "from": "n20",
+            "to": "n10",
+            "label": "left, red"
+          }
+        ]
+      },
+      "selection": "single",
+      "answer": [
+        "n30"
+      ],
+      "explanation": "Promoting 20 gives inorder 10,20,30 unchanged, with 20 black and two red children. Flip those three colors, then blacken the public root when insertion finishes: the complete three-key tree is 20 black with 10 and 30 black."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "llrb-split-unit",
+      "title": "Split the overfull unit inside a larger tree",
+      "level": "transfer",
+      "prompt": "Insert 30 into the shown tree. On the recursive return, both children of node 20 are now red. Select the ONE node whose color AND both children's colors must be flipped next.",
+      "hint": "Inspect each node's immediate children, not every red node anywhere below it. A color split is centered on a parent with two red children.",
+      "success": "Flip at 20: it becomes red, and 10 and 30 become black. The larger tree is valid after this return.",
+      "misconception": "40's immediate children are black before this split, so flipping there targets the wrong level. Flipping only a red leaf is not the three-node repair. Center the split on 20 with its two red children 10 and 30.",
+      "board": {
+        "caption": "Temporary tree after adding 30: 40 black; left 20 black with 10 red and 30 red; right 60 black. Omitted children are black null links.",
+        "tiles": [
+          {
+            "id": "n40",
+            "label": "40 black"
+          },
+          {
+            "id": "n20",
+            "label": "20 black"
+          },
+          {
+            "id": "n60",
+            "label": "60 black"
+          },
+          {
+            "id": "n10",
+            "label": "10 red"
+          },
+          {
+            "id": "n30",
+            "label": "30 red"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n40",
+            "to": "n20",
+            "label": "left, black"
+          },
+          {
+            "from": "n40",
+            "to": "n60",
+            "label": "right, black"
+          },
+          {
+            "from": "n20",
+            "to": "n10",
+            "label": "left, red"
+          },
+          {
+            "from": "n20",
+            "to": "n30",
+            "label": "right, red"
+          }
+        ]
+      },
+      "selection": "single",
+      "answer": [
+        "n20"
+      ],
+      "explanation": "The flip makes 20 red and both children black. 40 remains black with left 20 red and right 60 black. Every root-to-null path has three black entries when counting the root and terminal null, and there are no right red links or consecutive reds."
+    }
+  ],
+  "hostContract": "IntuitionPuzzle serializable selection-board contract, not a MicroGame import. Actual board manipulation and exact-set evaluation are preserved in assembly and shared rules; no artificial choice/match/order trio is fabricated."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "technique-topological-ready--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-directed"
+  ],
+  "objective": "Interpret a→b as a prerequisite of b.",
+  "status": "draft",
+  "content": {
+    "title": "What makes a dependency safe to run?",
+    "question": "What does readyOrder return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [5,[[0,2],[1,2],[2,3]]]. Indegree counts incoming dependencies. A zero-indegree vertex has no remaining prerequisite, so it is safe to schedule. Removing its outgoing edges can make other vertices ready. If a nonempty remainder has no ready vertex, following prerequisites within the finite remainder eventually repeats a vertex: a directed cycle blocks completion. Different ready-vertex orders can all be valid; deterministic output requires a specified queue policy. For every unprocessed vertex, degree equals incoming edges from unprocessed vertices. Queue entries have reached degree zero, and each vertex enters once.",
+    "answer": "Result: [0,1,4,2,3]. For every unprocessed vertex, degree equals incoming edges from unprocessed vertices. Queue entries have reached degree zero, and each vertex enters once."
+  }
+}

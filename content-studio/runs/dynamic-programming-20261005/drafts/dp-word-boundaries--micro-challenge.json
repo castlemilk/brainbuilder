@@ -1,0 +1,29 @@
+{
+  "id": "dp-word-boundaries--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-prefixes"
+  ],
+  "objective": "Define an exclusive-prefix state.",
+  "status": "draft",
+  "content": {
+    "title": "A word needs a reachable start",
+    "question": "The substring text[2:5] is a dictionary word, but ok[2] is false. What can this candidate establish about ok[5]?",
+    "explanation": "ok[end] requires the entire prefix to be segmented. Another candidate boundary might still work.",
+    "answer": "The transition requires both the dictionary test and ok[start]. This boundary fails because ok[2] is false; keep searching other starts before deciding ok[5]."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "The substring text[2:5] is a dictionary word, but ok[2] is false. What can this candidate establish about ok[5]?",
+      "options": [
+        "This candidate cannot establish true; another reachable start may.",
+        "ok[5] must be true because the final substring is a word.",
+        "ok[5] must be false regardless of all other candidates."
+      ],
+      "answer": 0,
+      "explanation": "This boundary fails because ok[2] is false; keep searching other starts before deciding ok[5]."
+    }
+  ]
+}

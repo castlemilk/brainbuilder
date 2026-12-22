@@ -1,0 +1,31 @@
+{
+  "id": "choose-linear-search--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "linear-definition",
+    "linear-loop"
+  ],
+  "objective": "Choose a direct scan for an unsorted array without preprocessing, trace its first-match result, and explain its comparison cost.",
+  "content": {
+    "title": "Stop at the first match",
+    "question": "Search the unsorted list [8, 4, 2, 4] once for target 4 without preprocessing. What index does linear search return, how many comparisons does it make, and why does it stop there?",
+    "explanation": "This is a constructed teaching example using the supplied linearSearch loop. The input is [8, 4, 2, 4], the target is 4, and indices begin at zero. We want the first matching index in the existing list. A direct scan needs no sorting or index setup: compare the current value with 4, advance after a mismatch, and return immediately on a match.",
+    "steps": [
+      {
+        "title": "Set up the direct scan",
+        "body": "Keep [8, 4, 2, 4] in its existing order. Its indices are 0, 1, 2 and 3. Set the target to 4 and start at index 0; no comparisons have been made."
+      },
+      {
+        "title": "First comparison: continue",
+        "body": "At index 0 the value is 8. Compare 8 with 4: they differ. One comparison has been made, so the loop advances to index 1."
+      },
+      {
+        "title": "Second comparison: return",
+        "body": "At index 1 the value is 4. Compare 4 with 4: they match. The loop returns index 1 after two comparisons. It never inspects the 2 at index 2 or the later 4 at index 3, because returning ends the search."
+      }
+    ],
+    "answer": "The result is zero-based index 1 after two comparisons. Index 1 is the first match, so the later 4 does not change the answer. The rule is to advance only after a mismatch and stop on the first match; if the loop reaches the end without one, return -1. This works directly on unsorted data with O(1) extra space, but finding a match late or finding none can require n comparisons in the worst case."
+  }
+}

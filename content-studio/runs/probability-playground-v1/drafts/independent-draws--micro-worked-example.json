@@ -1,0 +1,28 @@
+{
+  "id": "independent-draws--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-replacement", "authoring-checks"],
+  "objective": "Explain why replacing and remixing a drawn counter leaves the next-draw probability unchanged, even after a streak.",
+  "content": {
+    "title": "Three blues, same next draw",
+    "question": "A bag has R1, R2, B1, B2, B3 and Y1. Three draws are blue; each counter is returned and the bag remixed. What is P(blue) on draw four?",
+    "explanation": "The result sequence is surprising to some learners, but the probability calculation depends on the state of the bag before draw four. Replacement puts the drawn counter back every time, so the bag is again the original six counters. Remixing keeps the next counter uniformly selected from those six.",
+    "steps": [
+      {
+        "title": "Record the streak",
+        "body": "The first three outcomes are blue, blue, blue. This describes what happened; it does not remove any counter because each one was returned."
+      },
+      {
+        "title": "Rebuild the next-draw state",
+        "body": "Before draw four, the bag still contains three blue counters and six counters altogether: B1, B2, B3 among R1, R2, B1, B2, B3, Y1."
+      },
+      {
+        "title": "Calculate again",
+        "body": "There are 3 favourable counters out of 6, so P(blue on draw four | the streak) = 3/6 = 1/2. The replacement is the reason the fraction is unchanged."
+      }
+    ],
+    "answer": "Draw four still has P(blue)=3/6=1/2. A returned and remixed counter restores the same bag state, so the next-draw probability is independent of the preceding streak. The streak can happen without making blue more or less likely next."
+  }
+}

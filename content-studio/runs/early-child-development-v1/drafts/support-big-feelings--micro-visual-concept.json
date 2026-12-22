@@ -1,0 +1,24 @@
+{
+  "id": "support-big-feelings--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "rcn-support-strong-feelings",
+    "rcn-regulation-develops"
+  ],
+  "objective": "Respond to a young child's big feelings with calm support and a safe boundary before trying to teach a new solution.",
+  "content": {
+    "title": "Two things can be true",
+    "question": "Does accepting a toddler’s frustration mean allowing them to throw a block?",
+    "explanation": "Young children can need help managing strong feelings. In this fictional situation, keep people safe, stay nearby and use a few calm words: “That fell. You’re upset. I won’t let the block hit anyone.” Offer comfort in a way the child accepts. A longer conversation about rebuilding can wait until they are ready to engage. Acknowledging a feeling does not remove a safety boundary.",
+    "answer": "No. You can recognise the frustration and prevent harm at the same time. Support and a safety limit are compatible; a rebuilding lesson can wait until the child is able to engage."
+  },
+  "media": {
+    "status": "ready",
+    "path": "assets/feelings-and-boundaries.svg",
+    "alt": "Acknowledge the frustration while preventing harm. Offer nearby support and comfort without forcing touch. Save rebuilding discussion for a point when the child can engage; there is no fixed countdown.",
+    "caption": "Support and limits work together. These are compatible responses, not a timed script or guaranteed route to calm.",
+    "brief": "This diagram helps the caregiver see that acceptance of emotion and prevention of harm can coexist. Plain text statements, no emotion score, countdown, restraints or guaranteed child response."
+  }
+}

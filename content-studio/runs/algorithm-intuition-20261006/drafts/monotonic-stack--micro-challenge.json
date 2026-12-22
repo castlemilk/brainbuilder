@@ -1,0 +1,175 @@
+{
+  "id": "monotonic-stack--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 2,
+  "objective": "Select which unresolved indices a new arrival settles and preserve equal-valued or already-resolved cases correctly.",
+  "sourceIds": [
+    "princeton-basics",
+    "public-catalog"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Three decisions: Monotonic stacks: settle the waiting days",
+    "question": "Processed temperatures are [73,71]; the unresolved stack is [day 0, day 1], bottom to top. Day 2 arrives with 72. Select ALL earlier days that this arrival settles for the strictly-warmer question.",
+    "explanation": "Select actual board objects in three increasingly demanding cases. Commit an answer before feedback. A hint or worked answer stays recorded through restart; success records only this bounded decision practice.",
+    "answer": "Answer the newest eligible note: Day 1 · 71. Pop day 1 because 72>71 and record distance 1. Stop at day 0 because 72≤73, then push day 2. The new unresolved stack is [0,2], representing temperatures [73,72].\nOne arrival can answer several notes: Day 1 · 75 and Day 2 · 75 and Day 3 · 70. Pop in stack order 3,2,1 and write distances 1,2,3 respectively. 76 cannot settle day 0's 80. Push day 4, leaving [0,4]. Storing indices keeps the two equal temperatures distinct and computes their different waiting times.\nDo not revive old notes or settle equal temperatures: Day 0 · 77 and Day 3 · 76 and Day 4 · 76. The pop condition 76>76 is false, so no existing stack entry is removed. Push 4 onto [0,3], giving [0,3,4]. The resulting nonincreasing temperatures permit equality; using ≥ would falsely call an equal day warmer."
+  },
+  "games": [
+    {
+      "kind": "intuition-board",
+      "id": "stack-one-warmer",
+      "title": "Answer the newest eligible note",
+      "level": "guided",
+      "prompt": "Processed temperatures are [73,71]; the unresolved stack is [day 0, day 1], bottom to top. Day 2 arrives with 72. Select ALL earlier days that this arrival settles for the strictly-warmer question.",
+      "hint": "72 is greater than the top 71, but not greater than the older 73. The arriving day cannot already have a future warmer answer.",
+      "success": "Only day 1 is settled, with a wait of 2−1=1 day.",
+      "misconception": "72 warms day 1's 71 but not day 0's 73. The new day 2 becomes unresolved after the pops; it is not an earlier note to settle.",
+      "board": {
+        "caption": "Before processing day 2: stack bottom day 0 (73), top day 1 (71).",
+        "tiles": [
+          {
+            "id": "d0",
+            "label": "Day 0 · 73",
+            "detail": "Unresolved · bottom"
+          },
+          {
+            "id": "d1",
+            "label": "Day 1 · 71",
+            "detail": "Unresolved · top"
+          },
+          {
+            "id": "d2",
+            "label": "Day 2 · 72",
+            "detail": "Arriving now"
+          }
+        ],
+        "edges": [
+          {
+            "from": "d0",
+            "to": "d1",
+            "label": "Above in stack"
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "d1"
+      ],
+      "explanation": "Pop day 1 because 72>71 and record distance 1. Stop at day 0 because 72≤73, then push day 2. The new unresolved stack is [0,2], representing temperatures [73,72]."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "stack-pop-many",
+      "title": "One arrival can answer several notes",
+      "level": "apply",
+      "prompt": "The unresolved stack is days [0,1,2,3] with temperatures [80,75,75,70], bottom to top. Day 4 arrives with 76. Select ALL earlier days that are popped and settled by this arrival.",
+      "hint": "Compare 76 with the top 70, then with each exposed 75. Stop when the newly exposed top is 80.",
+      "success": "Days 1,2,3 are settled. Day 0 stays unresolved because 76 is not warmer than 80.",
+      "misconception": "A single arrival can pop more than the current top. Both separate 75-valued days get an answer, but with different distances. Do not pop day 0's 80 or treat the arriving day 4 as an earlier unresolved day.",
+      "board": {
+        "caption": "Unresolved stack order is day 0→1→2→3 from bottom to top. Day 4 has not yet been pushed.",
+        "tiles": [
+          {
+            "id": "d0",
+            "label": "Day 0 · 80",
+            "detail": "Bottom"
+          },
+          {
+            "id": "d1",
+            "label": "Day 1 · 75"
+          },
+          {
+            "id": "d2",
+            "label": "Day 2 · 75"
+          },
+          {
+            "id": "d3",
+            "label": "Day 3 · 70",
+            "detail": "Top"
+          },
+          {
+            "id": "d4",
+            "label": "Day 4 · 76",
+            "detail": "Arriving now"
+          }
+        ],
+        "edges": [
+          {
+            "from": "d0",
+            "to": "d1"
+          },
+          {
+            "from": "d1",
+            "to": "d2"
+          },
+          {
+            "from": "d2",
+            "to": "d3"
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "explanation": "Pop in stack order 3,2,1 and write distances 1,2,3 respectively. 76 cannot settle day 0's 80. Push day 4, leaving [0,4]. Storing indices keeps the two equal temperatures distinct and computes their different waiting times."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "stack-equal-and-resolved",
+      "title": "Do not revive old notes or settle equal temperatures",
+      "level": "transfer",
+      "prompt": "Processed temperatures are [77,74,74,76]. Days 1 and 2 were already settled by day 3, so the current stack is [0,3]. Day 4 arrives with 76. Select ALL indices that will be in the unresolved stack AFTER processing day 4.",
+      "hint": "Equality is not warmer: day 3 stays. Already settled days 1 and 2 do not come back. Push the arriving day 4.",
+      "success": "The unresolved stack becomes [0,3,4], with temperatures [77,76,76].",
+      "misconception": "Day 4's 76 cannot settle the equal 76 at day 3 or the greater 77 at day 0. Days 1 and 2 already have first-warmer answers and are not put back. The arriving day 4 must join the unresolved stack.",
+      "board": {
+        "caption": "Current stack: [0,3]. Day 4 is arriving; days 1 and 2 are historical entries already resolved.",
+        "tiles": [
+          {
+            "id": "d0",
+            "label": "Day 0 · 77",
+            "detail": "Unresolved · bottom"
+          },
+          {
+            "id": "d1",
+            "label": "Day 1 · 74",
+            "detail": "Already settled at day 3"
+          },
+          {
+            "id": "d2",
+            "label": "Day 2 · 74",
+            "detail": "Already settled at day 3"
+          },
+          {
+            "id": "d3",
+            "label": "Day 3 · 76",
+            "detail": "Unresolved · top"
+          },
+          {
+            "id": "d4",
+            "label": "Day 4 · 76",
+            "detail": "Arriving now"
+          }
+        ],
+        "edges": [
+          {
+            "from": "d0",
+            "to": "d3",
+            "label": "Current stack"
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "d0",
+        "d3",
+        "d4"
+      ],
+      "explanation": "The pop condition 76>76 is false, so no existing stack entry is removed. Push 4 onto [0,3], giving [0,3,4]. The resulting nonincreasing temperatures permit equality; using ≥ would falsely call an equal day warmer."
+    }
+  ],
+  "hostContract": "IntuitionPuzzle serializable selection-board contract, not a MicroGame import. Actual board manipulation and exact-set evaluation are preserved in assembly and shared rules; no artificial choice/match/order trio is fabricated."
+}

@@ -1,0 +1,29 @@
+{
+  "summary": "For you now shows one lesson and waits for the learner. The Reading column direction keeps the idea and study action together, with room for the existing illustrations.\n\n12 initial issues. Four findings were open at the first recheck, including sidebar navigation, phone spacing, long-session history and sample progress. Zero known issues remain from that list after the second recheck, a 100% reduction from the initial count.\n\n319 web tests and 305 learning-model tests passed. Both typechecks and the production web build passed. The in-app browser checked 38 routes at five widths. See the first and feed pairs for the reader changes.\n\nVerification is incomplete for the standalone Playwright suite because Chromium could not start. The review covered visual cleanup, React behaviour, component composition, interaction states, visual hierarchy and responsive app layout. Composition was reviewed manually because the dedicated guide was unavailable. The landing-page gate does not apply. The direction notes include the evidence, decisions and remaining limits.",
+  "comparisons": {
+    "first-1440.png": "For you opens directly on the first lesson. Interests remain available in the header.",
+    "first-390.png": "The study action now fits above the bottom navigation at 390 × 844.",
+    "feed-1440.png": "The old stream continued appending articles on its own. The new reader shows one idea after one deliberate advance. The next idea in this run was a probability challenge.",
+    "feed-390.png": "A single challenge and a link to its lesson replace the scrolling stack. The counter reads 2 / 108.",
+    "home-1440.png": "The actual session title and its start action lead. Additional paths are grouped under Explore.",
+    "home-390.png": "The lesson and start action fit ahead of the list of other destinations.",
+    "learn-1440.png": "The session controls and next two ideas sit side by side. More ideas opens the longer list.",
+    "learn-390.png": "Both planned ideas are visible without repeating the same artwork and labels.",
+    "play-1440.png": "Games identify what they teach. Practice labs wait for an explicit choice.",
+    "play-390.png": "The four quick games use shorter subject labels and compact illustrations.",
+    "browse-1440.png": "The title leads each result. Search, type and subject controls share a single list.",
+    "browse-390.png": "Shorter rows leave more space for results and keep the custom path builder available.",
+    "progress-1440.png": "Course completion is separate from the links to review and planning tools.",
+    "progress-390.png": "The first session action and actual course progress lead the page.",
+    "saved-1440.png": "A single empty state links to lessons. Import remains available separately.",
+    "saved-390.png": "Empty collections and repeated tabs are out of the way.",
+    "settings-1440.png": "Five settings destinations now share a single list.",
+    "settings-390.png": "The settings list fits on one screen, with fewer headings and repeated descriptions.",
+    "course-1440.png": "The next unit is open and the other units can be expanded. A new learner sees 3 of 92 lesson links initially.",
+    "course-390.png": "The next lesson, enrolment and first three lesson links are easy to reach.",
+    "topic-1440.png": "The catalogue lists modules in order. Sample completion percentages and premature check marks have been removed.",
+    "topic-390.png": "The first module and its lesson link now fit below the five choices.",
+    "practice-1440.png": "The first 12 exercises are listed. Search still covers all 58.",
+    "practice-390.png": "Title-first rows and on-demand filters leave room for the exercise list."
+  }
+}

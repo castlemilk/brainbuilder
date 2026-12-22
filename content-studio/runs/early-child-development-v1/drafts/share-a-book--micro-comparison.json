@@ -1,0 +1,31 @@
+{
+  "id": "share-a-book--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "rcn-shared-reading",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Turn a shared-book moment into a two-way exchange by following the child's interest and responding without requiring a correct spoken answer.",
+  "content": {
+    "title": "An invitation or a test?",
+    "question": "A child points at a dog in a book and does not answer “What is it?” Which next response keeps the exchange open?",
+    "explanation": "Compare two adult responses to the same cue. “I’ll turn the page when you say dog” makes a correct spoken label the condition for continuing. “You spotted the dog. It looks like Nana’s dog” follows the picture and offers a connection without requiring a word back. Both adults are talking about the dog; the difference is what they require from the child. Questions can be invitations when they fit the child’s interest and the adult listens. If a child wants to name pictures, join that interest; if the child wants to stop, neither approach needs to continue.",
+    "answer": "Offer a comment or an invitation that leaves room for the child’s kind of response. Questions are welcome when they fit the moment; making a correct spoken label the price of continuing turns this exchange into a test."
+  },
+  "slides": [
+    {
+      "title": "Same picture, different demands",
+      "body": "Fictional setup: a child points at a dog and does not answer “What is it?” One adult waits for the word “dog” before continuing. Another comments on the dog and accepts a look, gesture, sound or words."
+    },
+    {
+      "title": "What counts as a contribution?",
+      "body": "In the label test, only the correct word meets the adult’s condition. In the invitation, the adult follows the child’s focus and leaves several ways to contribute. The distinction is the demand, not whether a sentence ends with a question mark."
+    },
+    {
+      "title": "Let the cue change the choice",
+      "body": "A child who wants to name pictures can enjoy that exchange. A child who wants to finish can stop. Here, offer a connected comment or invitation without requiring a correct spoken label."
+    }
+  ]
+}

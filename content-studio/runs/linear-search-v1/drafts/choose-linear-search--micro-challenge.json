@@ -1,0 +1,60 @@
+{
+  "id": "choose-linear-search--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "linear-definition",
+    "linear-loop"
+  ],
+  "objective": "Choose a direct scan for an unsorted array without preprocessing, trace its first-match result, and explain its comparison cost.",
+  "content": {
+    "title": "Find it, then explain the cost",
+    "question": "When scanning [8, 2, 4, 9] for 4, which index is returned and how many comparisons are needed?",
+    "explanation": "Use the existing unsorted order. Compare each value with 4 and stop at the first match. Count comparisons from one, while array indices start at zero.",
+    "answer": "Return index 2 after three comparisons: 8 fails, 2 fails, then 4 matches. Do not inspect 9. If every item failed to match, return -1 after checking the whole array."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Guided practice: find 4 in [8, 2, 4, 9]. Which index is returned, after how many comparisons?",
+      "options": [
+        "Index 2 after three comparisons",
+        "Index 3 after three comparisons",
+        "Index 2 after four comparisons"
+      ],
+      "answer": 0,
+      "explanation": "Compare 8, then 2, then 4. The third comparison matches at zero-based index 2. The loop returns immediately, so 9 is never checked. Index 3 confuses position with comparison count; four comparisons ignores the early return."
+    },
+    {
+      "kind": "match",
+      "prompt": "Guided practice: connect each scan result to its cost.",
+      "pairs": [
+        {
+          "term": "The first item matches",
+          "meaning": "Return index 0 after one comparison"
+        },
+        {
+          "term": "No item matches in a four-item array",
+          "meaning": "Return -1 after four comparisons"
+        },
+        {
+          "term": "The array is empty",
+          "meaning": "Return -1 after zero comparisons"
+        }
+      ],
+      "explanation": "The loop stops at its first match. With no match it reaches the end; an empty array has no iterations, so it immediately returns -1."
+    },
+    {
+      "kind": "order",
+      "prompt": "Guided practice: order the actions when finding 6 in [9, 3, 6, 1].",
+      "items": [
+        "Compare 9 with 6: no match",
+        "Compare 3 with 6: no match",
+        "Compare 6 with 6: match",
+        "Return index 2 and stop"
+      ],
+      "explanation": "Check indices 0, 1 and 2 in that order. The third comparison finds 6. Returning index 2 stops the loop, so 1 is not checked."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "technique-bst-search-insert--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-bst"
+  ],
+  "objective": "Use the whole-subtree BST contract to justify branch elimination.",
+  "status": "draft",
+  "content": {
+    "title": "Which branch can a BST comparison rule out?",
+    "question": "What does orderedInsert return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [{\"value\":6,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":{\"value\":10,\"left\":null,\"right\":null}},4]. If target is smaller than the current value, the entire right subtree is too large to contain it; choose left. Insert uses the same descent until a null child can become a new leaf, returning the original node for an equal value. For a new tree representation, construct replacement nodes along that path and reuse untouched subtrees. Closest-value search also follows one path: after considering the current value, every value on the discarded side is at least as far from target as that current boundary value. Compare absolute distance first and smaller value on an equal distance. Tree height controls descent cost; an unbalanced tree may be a length-n chain, and ordered repeated insertion can take O(n²) overall. The current subtree is the only one that can contain target or improve on the considered boundary along the chosen side. During immutable insertion, only the search path changes; all other subtree positions and values are preserved.",
+    "answer": "Result: {\"value\":6,\"left\":{\"value\":2,\"left\":null,\"right\":{\"value\":4,\"left\":null,\"right\":null}},\"right\":{\"value\":10,\"left\":null,\"right\":null}}. The current subtree is the only one that can contain target or improve on the considered boundary along the chosen side. During immutable insertion, only the search path changes; all other subtree positions and values are preserved.",
+    "steps": [
+      {
+        "title": "Choose the legal branch",
+        "body": "Teaching tree: root 6, left leaf 2, right leaf 10. Insert 4. Since 4<6 choose left, then since 4>2 choose right."
+      },
+      {
+        "title": "Create one leaf at the missing child",
+        "body": "Node 2’s right child is null, so create leaf 4. Rebuild the path as new nodes 2 and 6, retaining the original leaf 10. New structure is root 6, left 2 with right 4, right 10."
+      },
+      {
+        "title": "Trace exact and absent lookups",
+        "body": "Searching 4 in the new tree visits [6,2,4]. Searching 5 visits the same values, then stops at 4’s missing right child. The visited path does not include a null placeholder."
+      },
+      {
+        "title": "Apply closest-value ties explicitly",
+        "body": "For target 8, consider 6 (distance 2), then 10 (distance 2). Return 6 because the tie prefers the smaller value. Inserting 6 again leaves the structure unchanged rather than adding a duplicate node."
+      }
+    ]
+  }
+}

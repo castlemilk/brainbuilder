@@ -1,0 +1,16 @@
+{
+  "id": "dp-edits--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-prefixes"
+  ],
+  "objective": "Interpret all three edit dependencies.",
+  "status": "draft",
+  "content": {
+    "title": "Which final edit explains the cheapest transformation?",
+    "question": "What distinguishes a longest shared subsequence from cheapest string edits?",
+    "explanation": "Constructed comparison: 'ab' and 'cab' share subsequence 'ab' of length 2, while transforming the first string into the second costs one insertion. Both problems pair prefix lengths. LCS maximizes retained matching length, with zero empty borders; unit-cost edits minimize insertion/deletion/substitution costs, with prefix-length empty borders. Equal coordinates do not make their values interchangeable.",
+    "answer": "Use the objective to choose the recurrence and borders: preserve the longest shared ordered sequence for LCS, or pay the fewest unit-cost edits for transformation. Here the respective outputs are 2 and 1, answering different questions."
+  }
+}

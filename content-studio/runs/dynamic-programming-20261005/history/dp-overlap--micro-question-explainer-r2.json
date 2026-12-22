@@ -1,0 +1,16 @@
+{
+  "id": "dp-overlap--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Recognize repeated subproblems in a recursion tree.",
+  "status": "draft",
+  "content": {
+    "title": "Why does recursion repeat the same work?",
+    "question": "Why does a smaller recursive argument still lead to repeated Fibonacci work?",
+    "explanation": "Repeating F(4) does not create a new state. A recursion tree duplicates the request along different branches; the state graph has only one vertex for each k. Saving the answer at that vertex is the change that removes repeated computation. State: F(k) is the k-th Fibonacci value under F(0) = 0 and F(1) = 1. Calls with the same k ask the same question. Recurrence: F(k) = F(k-1) + F(k-2) for k >= 2. Base: F(0) = 0 and F(1) = 1; these differ from the stair-route base because they define a different sequence. Order: Naive recursion follows each branch separately. A table can instead evaluate distinct indices in increasing order.",
+    "answer": "Separate the number of calls from the number of distinct Fibonacci states. Every call F(k) returns the same value for a fixed k; without a cache, that fact does not prevent recomputing it."
+  }
+}

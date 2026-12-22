@@ -1,0 +1,71 @@
+{
+  "collection": "brainbuilder-probability-art",
+  "generated_at_utc": "2026-09-20T09:11:10Z",
+  "generation_mode": "built-in image_gen",
+  "requested_model": "gpt-image-2.5",
+  "actual_model_variant": "unknown",
+  "model_note": "The built-in image_gen tool does not expose model selection. These outputs are recorded as built-in image_gen results; gpt-image-2.5 was not verified.",
+  "style_identity": "Warm ivory paper, ink-like gouache brushwork, deep teal, ochre, modest terracotta, natural soft shadows, sophisticated adult editorial learning art.",
+  "shared_constraints": [
+    "Landscape 3:2 output; generated files are 1536 x 1024 PNGs.",
+    "Main learning objects are composed toward the center for responsive/mobile cropping where possible.",
+    "No logos, watermarks, badges, words, numbers, UI, or legible text.",
+    "Illustrative context only; no puzzle-answer cues, winner labels, percentages, perfect outcomes, or asserted data amounts."
+  ],
+  "assets": [
+    {
+      "id": "chance-table",
+      "role": "Probability context illustration showing a pouch and mixed token shapes.",
+      "file": "assets/learning-art/source/chance-table-v1.png",
+      "source_original": "/Users/benebsworth/.codex/generated_images/01a0be12-4faf-7953-b1e9-b59de53ecfe3/exec-0516b27e-30ad-4cb9-854b-650d2a5c2d5f.png",
+      "prompt_file": "assets/learning-art/probability-prompts.json",
+      "sha256": "e57d253af22f46b9715ada983b6d9f0983f1fd244c0d360aec92c7a96af6989e",
+      "dimensions": "1536x1024",
+      "alt": "Editorial gouache illustration of an open cloth pouch with smooth teal circular tokens and ochre triangular tokens on an ivory tabletop.",
+      "caption": "A cloth pouch holds smooth teal circles and ochre triangles, with a few tokens resting nearby.",
+      "crop_notes": "Pouch and token cluster sit within the central composition; drawstrings and the outer scattered tokens extend toward the wider margins. Preserve the pouch and central token grouping for a square mobile crop.",
+      "visual_inspection": "Pass: warm gouache/paper identity, recognizable pouch and shapes, no visible text or marks. Exact counts are not stated in the asset.",
+      "web_paths": [
+        "apps/web/public/images/art/chance-table-v1-320.webp",
+        "apps/web/public/images/art/chance-table-v1-960.webp"
+      ],
+      "native_path": "apps/mobile/assets/learning-art/chance-table-v1.png"
+    },
+    {
+      "id": "draw-and-return",
+      "role": "Probability context illustration showing an ordinary pause before returning a drawn token.",
+      "file": "assets/learning-art/source/draw-and-return-v1.png",
+      "source_original": "/Users/benebsworth/.codex/generated_images/01a0be12-4faf-7953-b1e9-b59de53ecfe3/exec-25e435c7-53c6-4e63-b4b0-46e544d90d40.png",
+      "prompt_file": "assets/learning-art/probability-prompts.json",
+      "sha256": "32fa24c91d610ca932666b79b8d2a5d93c7e832cbde0597b94b869432ba18deb",
+      "dimensions": "1536x1024",
+      "alt": "Editorial gouache illustration of an adult hand holding one teal circular token above an open cloth pouch with teal circles and ochre triangles.",
+      "caption": "An adult hand pauses with one teal circle above the pouch before returning it.",
+      "crop_notes": "The pouch, held circle, and hand are the focal group; calm ivory negative space occupies the left side for app copy. Keep the full wide crop when possible so the hand gesture is retained; a tight square crop may clip the forearm entering from the right.",
+      "visual_inspection": "Pass: matching warm gouache/paper identity, one adult hand and one held teal circle, no visible text or marks.",
+      "web_paths": [
+        "apps/web/public/images/art/draw-and-return-v1-320.webp",
+        "apps/web/public/images/art/draw-and-return-v1-960.webp"
+      ],
+      "native_path": "apps/mobile/assets/learning-art/draw-and-return-v1.png"
+    },
+    {
+      "id": "sample-notebook",
+      "role": "Probability context illustration suggesting comparison of observations without reporting data.",
+      "file": "assets/learning-art/source/sample-notebook-v1.png",
+      "source_original": "/Users/benebsworth/.codex/generated_images/01a0be12-4faf-7953-b1e9-b59de53ecfe3/exec-992c5f1d-887a-4e14-a807-f6e01492706c.png",
+      "prompt_file": "assets/learning-art/probability-prompts.json",
+      "sha256": "454aaee7737c2eaaeaa24512e7c888b1f50761ebfa509dd842a742a7595c2e56",
+      "dimensions": "1536x1024",
+      "alt": "Editorial gouache illustration of two shallow trays holding mixed teal circular and ochre triangular tokens beside an open notebook with faint abstract pencil marks.",
+      "caption": "Two shallow trays of mixed tokens sit beside an open notebook with faint abstract marks.",
+      "crop_notes": "Both trays and the open notebook occupy the central composition. A plant, cloth, and cup appear only at the outer margins and can be trimmed for a tighter mobile crop while retaining the trays and notebook.",
+      "visual_inspection": "Pass: matching warm gouache/paper identity, notebook marks are faint and non-legible with no data or numbers, no logos or watermarks. Peripheral lifestyle props are present outside the main learning-object group.",
+      "web_paths": [
+        "apps/web/public/images/art/sample-notebook-v1-320.webp",
+        "apps/web/public/images/art/sample-notebook-v1-960.webp"
+      ],
+      "native_path": "apps/mobile/assets/learning-art/sample-notebook-v1.png"
+    }
+  ]
+}

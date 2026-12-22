@@ -1,0 +1,16 @@
+{
+  "id": "dp-rolling--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Explain what two rolling registers represent.",
+  "status": "draft",
+  "content": {
+    "title": "When can the old cells be forgotten?",
+    "question": "What changes when a full Fibonacci table is replaced by two registers?",
+    "explanation": "For the scalar Fibonacci value, each update reads only the preceding two values. A full table retains all earlier answers with O(n) entries; two registers keep the same O(n) additions in O(1) entries, provided both old values are read before overwriting. The registers no longer offer random access to discarded earlier values. Arithmetic-bit costs are separate from counting retained entries.",
+    "answer": "Two registers suffice for this scalar recurrence because its live dependency width is two. Keep a full table or additional recovery information when later operations need discarded states; compression is a consequence of dependencies, not a universal DP rule."
+  }
+}

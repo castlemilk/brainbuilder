@@ -1,0 +1,12 @@
+{
+  "id": "technique-bst-search-insert--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-bst"
+  ],
+  "objective": "Use the whole-subtree BST contract to justify branch elimination.",
+  "status": "skipped",
+  "reason": "The exact states for which branch can a bst comparison rule out? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (The current subtree is the only one that can contain target or improve on the considered boundary along the chosen side. During immutable insertion, only the search path changes; all other subtree positions and values are preserved.)."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "choose-linear-search--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "linear-definition",
+    "linear-loop",
+    "binary-contract"
+  ],
+  "objective": "Choose a direct scan for an unsorted array without preprocessing, trace its first-match result, and explain its comparison cost.",
+  "content": {
+    "title": "Search the list you already have",
+    "question": "You need to find 6 once in [9, 3, 6, 1], without sorting or building an index first. How can you search, and what is the trade-off?",
+    "explanation": "Linear search compares each value with the target in the list's existing order. It needs no sorted-input assumption. In this constructed example, compare 9, then 3, then 6. The third comparison matches, so the loop returns zero-based index 2 without inspecting 1. If nothing matches, it checks every element and returns -1. The same scan can work on sorted input, but binary search's rule for discarding half specifically requires sorted data.",
+    "answer": "Use linear search for this direct lookup: it finds 6 at index 2 after three comparisons, without preprocessing. It uses O(1) extra space. A first-element match needs one comparison, but the worst case needs n comparisons for n elements, or O(n) time. That is the trade-off for searching the existing list directly. Repeated lookups may justify sorting or building an index; this is not a claim that linear search is always fastest."
+  }
+}

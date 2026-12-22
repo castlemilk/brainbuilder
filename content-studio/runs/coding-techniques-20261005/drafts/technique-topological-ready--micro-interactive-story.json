@@ -1,0 +1,12 @@
+{
+  "id": "technique-topological-ready--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-directed"
+  ],
+  "objective": "Interpret a→b as a prerequisite of b.",
+  "status": "skipped",
+  "reason": "The learner can step through what makes a dependency safe to run? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

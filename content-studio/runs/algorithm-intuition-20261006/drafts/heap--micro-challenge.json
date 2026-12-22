@@ -1,0 +1,208 @@
+{
+  "id": "heap--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "objective": "Find the min-heap root, choose the next local sift-up comparison and evict the correct boundary when maintaining the largest k values.",
+  "sourceIds": [
+    "princeton-pq"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Three decisions: Heaps: keep the next winner at the top",
+    "question": "This is a valid min-heap. Select the ONE entry removed by extract-min. Read the parent/child relationships rather than expecting every array position to be sorted.",
+    "explanation": "Select actual board objects in three increasingly demanding cases. Commit an answer before feedback. A hint or worked answer stays recorded through restart; success records only this bounded decision practice.",
+    "answer": "Take the tournament's next winner: 2. The root is 2. Values 5 and 4 are siblings and are allowed to appear in that order: no rule sorts siblings. After removing 2, an implementation moves the last value to the root and sifts down to restore parent/child order.\nClimb one parent at a time: 4. First exchange 1 and 4, producing [2,5,1,9,7,4]. Then compare 1 with its new parent 2 and exchange again: [1,5,2,9,7,4]. The local rule restores the heap without sorting unrelated siblings.\nKeep three winners, evict the weakest winner: 6. 9 exceeds boundary 6, so replace 6 and repair the heap. One valid resulting heap is [8,10,9]. Its root 8 is the third-largest value; it is not the stream's overall minimum. Peek at the boundary after deciding which k values belong."
+  },
+  "games": [
+    {
+      "kind": "intuition-board",
+      "id": "heap-next-winner",
+      "title": "Take the tournament's next winner",
+      "level": "guided",
+      "prompt": "This is a valid min-heap. Select the ONE entry removed by extract-min. Read the parent/child relationships rather than expecting every array position to be sorted.",
+      "hint": "Every parent is at most its children. Following that rule up any branch leads to the minimum at the root.",
+      "success": "The root value 2 is the next minimum.",
+      "misconception": "A leaf can be large or small relative to a different branch, but it cannot beat its ancestors in a valid min-heap. Extract-min removes the root 2; it does not remove the last array entry 7.",
+      "board": {
+        "caption": "Min-heap array [2,5,4,9,7]. Labels show zero-based positions.",
+        "tiles": [
+          {
+            "id": "p0",
+            "label": "2",
+            "detail": "Position 0 · root"
+          },
+          {
+            "id": "p1",
+            "label": "5",
+            "detail": "Position 1"
+          },
+          {
+            "id": "p2",
+            "label": "4",
+            "detail": "Position 2"
+          },
+          {
+            "id": "p3",
+            "label": "9",
+            "detail": "Position 3"
+          },
+          {
+            "id": "p4",
+            "label": "7",
+            "detail": "Position 4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "p0",
+            "to": "p1",
+            "label": "child"
+          },
+          {
+            "from": "p0",
+            "to": "p2",
+            "label": "child"
+          },
+          {
+            "from": "p1",
+            "to": "p3",
+            "label": "child"
+          },
+          {
+            "from": "p1",
+            "to": "p4",
+            "label": "child"
+          }
+        ]
+      },
+      "selection": "single",
+      "answer": [
+        "p0"
+      ],
+      "explanation": "The root is 2. Values 5 and 4 are siblings and are allowed to appear in that order: no rule sorts siblings. After removing 2, an implementation moves the last value to the root and sifts down to restore parent/child order."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "heap-swim-parent",
+      "title": "Climb one parent at a time",
+      "level": "apply",
+      "prompt": "Append value 1 to the min-heap, producing temporary array [2,5,4,9,7,1]. Select the ONE entry that must swap with the new 1 in the NEXT sift-up step.",
+      "hint": "The new item's position is 5. Its parent position is floor((5−1)/2)=2. Compare with that parent before considering the root.",
+      "success": "Swap with value 4 at position 2. Then the new 1 can continue toward the root.",
+      "misconception": "Sift-up follows the new item's ancestor path, not a scan of smaller values or an immediate jump to the root. Position 2 is its parent; 5,9,7 are on other branches, and 1 cannot swap with itself.",
+      "board": {
+        "caption": "Temporary insertion array [2,5,4,9,7,1]. Only the new item's ancestor path can need a sift-up repair.",
+        "tiles": [
+          {
+            "id": "p0",
+            "label": "2",
+            "detail": "Position 0 · root"
+          },
+          {
+            "id": "p1",
+            "label": "5",
+            "detail": "Position 1"
+          },
+          {
+            "id": "p2",
+            "label": "4",
+            "detail": "Position 2"
+          },
+          {
+            "id": "p3",
+            "label": "9",
+            "detail": "Position 3"
+          },
+          {
+            "id": "p4",
+            "label": "7",
+            "detail": "Position 4"
+          },
+          {
+            "id": "p5",
+            "label": "1",
+            "detail": "Position 5 · new item"
+          }
+        ],
+        "edges": [
+          {
+            "from": "p0",
+            "to": "p1"
+          },
+          {
+            "from": "p0",
+            "to": "p2"
+          },
+          {
+            "from": "p1",
+            "to": "p3"
+          },
+          {
+            "from": "p1",
+            "to": "p4"
+          },
+          {
+            "from": "p2",
+            "to": "p5"
+          }
+        ]
+      },
+      "selection": "single",
+      "answer": [
+        "p2"
+      ],
+      "explanation": "First exchange 1 and 4, producing [2,5,1,9,7,4]. Then compare 1 with its new parent 2 and exchange again: [1,5,2,9,7,4]. The local rule restores the heap without sorting unrelated siblings."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "heap-top-k-boundary",
+      "title": "Keep three winners, evict the weakest winner",
+      "level": "transfer",
+      "prompt": "A min-heap holds the three largest values seen so far: [6,10,8]. New value 9 arrives. To keep exactly the largest THREE values, select the ONE old resident to evict.",
+      "hint": "A newcomer must beat the smallest retained winner. That smallest winner is the min-heap root.",
+      "success": "Evict 6, retaining 8,9,10. The new third-largest boundary is 8.",
+      "misconception": "Evicting 10 or 8 throws away a stronger retained winner while leaving 6. Rejecting the new 9 would also lose a stronger candidate. A largest-k heap deliberately exposes its smallest resident as the boundary.",
+      "board": {
+        "caption": "Old winners: root 6 with children 10 and 8. Incoming 9 is not an old resident.",
+        "tiles": [
+          {
+            "id": "six",
+            "label": "6",
+            "detail": "Old root"
+          },
+          {
+            "id": "ten",
+            "label": "10",
+            "detail": "Old child"
+          },
+          {
+            "id": "eight",
+            "label": "8",
+            "detail": "Old child"
+          },
+          {
+            "id": "nine",
+            "label": "9",
+            "detail": "Incoming value"
+          }
+        ],
+        "edges": [
+          {
+            "from": "six",
+            "to": "ten"
+          },
+          {
+            "from": "six",
+            "to": "eight"
+          }
+        ]
+      },
+      "selection": "single",
+      "answer": [
+        "six"
+      ],
+      "explanation": "9 exceeds boundary 6, so replace 6 and repair the heap. One valid resulting heap is [8,10,9]. Its root 8 is the third-largest value; it is not the stream's overall minimum. Peek at the boundary after deciding which k values belong."
+    }
+  ],
+  "hostContract": "IntuitionPuzzle serializable selection-board contract, not a MicroGame import. Actual board manipulation and exact-set evaluation are preserved in assembly and shared rules; no artificial choice/match/order trio is fabricated."
+}

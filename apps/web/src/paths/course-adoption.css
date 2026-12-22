@@ -1,0 +1,31 @@
+/* Assessment and position components shared by both course players. */
+:is(.course-lesson-view, .dp-course) .bb-lesson-position { min-width: 0; margin-block: var(--bb-space-md); }
+:is(.course-lesson-view, .dp-course) .bb-lesson-position p {
+  margin-top: var(--bb-space-sm);
+  font: 400 .9375rem/1.5 var(--bb-font-body);
+  color: var(--bb-muted);
+}
+.course-lesson-view .bb-course-check { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--bb-space-lg); }
+.course-lesson-view .bb-course-check .bb-button { justify-self: start; }
+:is(.course-lesson-view, .dp-course) .bb-answer-group legend { color: var(--bb-ink); }
+:is(.course-lesson-view, .dp-course) .bb-answer-option { font-size: 1.0625rem; line-height: 1.5; }
+:is(.course-lesson-view, .dp-course) .bb-course-feedback {
+  font: 400 1.0625rem/1.6 var(--bb-font-body);
+  padding: var(--bb-space-lg);
+  margin: 0;
+  border-radius: var(--bb-radius-control);
+  color: var(--bb-muted);
+  background: var(--bb-canvas);
+}
+:is(.course-lesson-view, .dp-course) .bb-course-feedback[data-result=correct] {
+  color: var(--bb-success);
+  background: var(--bb-success-surface);
+}
+:is(.course-lesson-view, .dp-course) .bb-course-feedback[data-result=incorrect] {
+  color: var(--bb-danger);
+  background: var(--bb-danger-surface);
+}
+@media (max-width: 639px) {
+  .course-lesson-view .bb-course-check .bb-button { width: 100%; }
+  :is(.course-lesson-view, .dp-course) .bb-answer-option { padding: var(--bb-space-md); gap: var(--bb-space-md); }
+}

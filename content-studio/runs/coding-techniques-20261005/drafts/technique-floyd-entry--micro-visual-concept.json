@@ -1,0 +1,11 @@
+{
+  "id": "technique-floyd-entry--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Distinguish node identity from repeated payload values.",
+  "status": "skipped",
+  "reason": "The exact states for why is the collision not necessarily the cycle entrance? are exposed in the worked steps and both code patterns. A separate static picture would duplicate those values; no image is required to follow the state invariant (Detection uses node identity with two speeds. After resetting one cursor to the head, both move one link per step; they converge at the cycle entrance because the collision distance traveled by slow is a multiple of the cycle length.)."
+}

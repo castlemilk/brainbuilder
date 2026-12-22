@@ -1,0 +1,31 @@
+Use case: ui-mockup
+Asset type: high-fidelity mobile microlearning layout exploration, a single wide presentation board with three equal-width mobile content panels side by side. This is a design study, not production UI.
+Input image: Image 1 is a visual reference for the opening illustration only. Preserve its four-key tray and natural materials when placing it inside the left panel. Do not use it as the entire background.
+Primary request: Show a coherent Brainbuilder learning-card design that feels like a refined field notebook: a visual question, a precise worked example, and a readable conclusion. Keep the surrounding UI quiet, with one primary focus in each panel. No phone hardware, no fake time or battery bar.
+Visual system: warm ivory paper, dark brown-black ink, restrained deep teal #08796f for actions and active state, sage for helpful evidence. Characterful Fraunces-style serif headings, clear Outfit-style humanist sans body, monospace array values. Comfortable mobile type, generous but compact spacing, subtly rounded 20px panels and thin structural borders. No gradient fills, no decorative 01/02/03 numbers, no gamification metrics.
+Composition: three tall flat UI panels filling most of the wide board, approximately 420px wide each, with comfortable gutters. Above them only the quiet board title "Brainbuilder · Content design study". The three panels represent moments in the same learning chunk, not three unrelated articles. Prioritize very readable exact text over ornamental detail.
+LEFT PANEL:
+small eyebrow "Linear search"
+headline "Would you sort first?"
+Place the referenced key-tray illustration below the headline, landscape crop keeping all four keys visible.
+Text below the image: "One item to find. No preparation."
+A clear compact data strip with exactly four values, in order: "9" "3" "6" "1"
+Short prompt: "Find 6 in this unsorted list."
+Bottom: quiet left chevron, three small pagination dots with first active, a teal "Next" button. No Play control.
+MIDDLE PANEL:
+small eyebrow "Follow the scan"
+headline "Stop at the first match."
+A dominant precise diagram with exactly four square tiles in a horizontal row. Their values, left to right, are "9" "3" "6" "1". Immediately beneath each tile its zero-based index: "0" "1" "2" "3". Values 9 and 3 have a small cross and caption "No match". Value 6 has a teal outline and checkmark, caption "Match". Value 1 is neutral and caption "Not checked". The checks and color reinforce text; the value 6 is highlighted only in this resolved example.
+Below diagram a generous result line: "Return index 2."
+Caption: "Three comparisons. The final item is never checked."
+Bottom: "Previous" button, small progress dots with second active, teal "Next" button.
+RIGHT PANEL:
+small eyebrow "The answer"
+headline "A small list. A single lookup."
+A clean reading layout with three short paragraphs and a simple thin separator before the final paragraph. Exact text:
+"Linear search checks items in their existing order."
+"It is a good fit for a small collection or a one-off lookup in unsorted data."
+"For repeated lookups, consider an index. A sorted list may benefit from binary search."
+Use a small restrained hand-drawn key silhouette as a margin detail only, not a second hero image.
+Bottom: quiet "Previous" and an outlined "Try another example" button.
+Constraints: fully readable English text, no invented badges or claims, no clipped text, no text over photographs, no repeated answer box, no scroll-time or autoplay claims. No extra panels or repeated words. The diagrams must use exactly the listed values and indexes. Flat polished UI design, not a photograph of a screen.

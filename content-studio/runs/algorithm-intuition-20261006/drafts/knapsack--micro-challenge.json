@@ -1,0 +1,147 @@
+{
+  "id": "knapsack--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 2,
+  "objective": "Choose an optimal legal pack and identify the previous-item states that keep an item from being reused.",
+  "sourceIds": [
+    "mit-algorithms",
+    "mit-knapsack"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Three decisions: Knapsack: pack the best backpack",
+    "question": "Capacity is 5 weight units, and there is ONE of each item. Select the pack with the highest total value without exceeding 5. You may leave capacity unused.",
+    "explanation": "Select actual board objects in three increasingly demanding cases. Commit an answer before feedback. A hint or worked answer stays recorded through restart; success records only this bounded decision practice.",
+    "answer": "Two small items can beat one big item: Art supplies and Water. Legal nonempty packs are art=3, water=4, blanket=5 and art+water=7. Their weights are 2,3,4 and 5. The remaining pairs and the triple exceed capacity. Choosing the largest single value misses the better pair.\nThe best pack can leave space: Compass and Tent. Legal values are 3,7,9,10 for compass+coat, and 12 for compass+tent. Coat+tent and all three are too heavy. Ratios 3,7/3,9/4 lead a ratio-first rule to compass+coat=10; the optimal legal pack is compass+tent=12.\nRead the old row to use the item once: Previous dp[4] = 0 and Previous dp[2] = 0. dp[current][4]=max(dp[previous][4], dp[previous][2]+5)=max(0,5)=5. Using current dp[2]+5 would give 10 by taking one physical item twice. Descending capacities preserve the previous-row meaning in a one-row implementation."
+  },
+  "games": [
+    {
+      "kind": "intuition-board",
+      "id": "knapsack-small-pack",
+      "title": "Two small items can beat one big item",
+      "level": "guided",
+      "prompt": "Capacity is 5 weight units, and there is ONE of each item. Select the pack with the highest total value without exceeding 5. You may leave capacity unused.",
+      "hint": "Compare the blanket alone with art supplies plus water. Add weights first, then values.",
+      "success": "Art supplies and water weigh 5 and give value 7, the unique best legal pack.",
+      "misconception": "A legal pack must weigh at most 5, not simply contain the highest-value item. Blanket plus either other item is too heavy. Blanket alone gives 5, while art supplies plus water gives 7.",
+      "board": {
+        "caption": "One copy of each. Capacity 5. The score below adds value, not weight.",
+        "tiles": [
+          {
+            "id": "art",
+            "label": "Art supplies",
+            "detail": "Weight 2 · value 3",
+            "amount": 3
+          },
+          {
+            "id": "water",
+            "label": "Water",
+            "detail": "Weight 3 · value 4",
+            "amount": 4
+          },
+          {
+            "id": "blanket",
+            "label": "Blanket",
+            "detail": "Weight 4 · value 5",
+            "amount": 5
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "art",
+        "water"
+      ],
+      "metrics": {
+        "label": "Selected value",
+        "target": 7
+      },
+      "explanation": "Legal nonempty packs are art=3, water=4, blanket=5 and art+water=7. Their weights are 2,3,4 and 5. The remaining pairs and the triple exceed capacity. Choosing the largest single value misses the better pair."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "knapsack-spare-space",
+      "title": "The best pack can leave space",
+      "level": "apply",
+      "prompt": "Capacity is 6. You own one compass, coat and tent. Select the unique highest-value legal pack. A greedy rule that picks the best value per weight first is not guaranteed to win.",
+      "hint": "After taking the compass, compare adding the coat with adding the tent. An unused unit of capacity is fine.",
+      "success": "Compass plus tent weighs 5 and gives value 12. Leaving one unit unused beats the tempting coat combination.",
+      "misconception": "Coat plus tent weighs 7 and does not fit. Compass plus coat gives only 10, despite those items having the two best value/weight ratios. Full capacity is not required; compare legal total values.",
+      "board": {
+        "caption": "Capacity 6; each item can be used once. Scores are original teaching values.",
+        "tiles": [
+          {
+            "id": "compass",
+            "label": "Compass",
+            "detail": "Weight 1 · value 3",
+            "amount": 3
+          },
+          {
+            "id": "coat",
+            "label": "Coat",
+            "detail": "Weight 3 · value 7",
+            "amount": 7
+          },
+          {
+            "id": "tent",
+            "label": "Tent",
+            "detail": "Weight 4 · value 9",
+            "amount": 9
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "compass",
+        "tent"
+      ],
+      "metrics": {
+        "label": "Selected value",
+        "target": 12
+      },
+      "explanation": "Legal values are 3,7,9,10 for compass+coat, and 12 for compass+tent. Coat+tent and all three are too heavy. Ratios 3,7/3,9/4 lead a ratio-first rule to compass+coat=10; the optimal legal pack is compass+tent=12."
+    },
+    {
+      "kind": "intuition-board",
+      "id": "knapsack-old-row",
+      "title": "Read the old row to use the item once",
+      "level": "transfer",
+      "prompt": "There were no earlier items, so the previous row is all zero. The current item has weight 2 and value 5. To calculate current-row dp[4], select the TWO previous-row cells used for skip and take. Do not read a current-row cell.",
+      "hint": "Skip reads the old answer at capacity 4. Take reads the old answer at remaining capacity 4−2, then adds 5.",
+      "success": "Previous dp[4] and previous dp[2] are the two dependencies. The result is 5, not 10.",
+      "misconception": "Current dp[2]=5 already includes this item. Reading it for another take would invent a second copy. Previous dp[0] is a valid cell but is not the remaining capacity for an item of weight 2 in capacity 4.",
+      "board": {
+        "caption": "Previous item row: every capacity is 0. Current dp[2] would be 5 after taking the item once.",
+        "tiles": [
+          {
+            "id": "old4",
+            "label": "Previous dp[4] = 0",
+            "detail": "Earlier items only"
+          },
+          {
+            "id": "old2",
+            "label": "Previous dp[2] = 0",
+            "detail": "Earlier items only"
+          },
+          {
+            "id": "old0",
+            "label": "Previous dp[0] = 0",
+            "detail": "Earlier items only"
+          },
+          {
+            "id": "new2",
+            "label": "Current dp[2] = 5",
+            "detail": "Includes the current item"
+          }
+        ]
+      },
+      "selection": "multiple",
+      "answer": [
+        "old4",
+        "old2"
+      ],
+      "explanation": "dp[current][4]=max(dp[previous][4], dp[previous][2]+5)=max(0,5)=5. Using current dp[2]+5 would give 10 by taking one physical item twice. Descending capacities preserve the previous-row meaning in a one-row implementation."
+    }
+  ],
+  "hostContract": "IntuitionPuzzle serializable selection-board contract, not a MicroGame import. Actual board manipulation and exact-set evaluation are preserved in assembly and shared rules; no artificial choice/match/order trio is fabricated."
+}

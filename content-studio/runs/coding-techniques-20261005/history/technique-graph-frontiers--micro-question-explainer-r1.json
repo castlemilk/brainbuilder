@@ -1,0 +1,17 @@
+{
+  "id": "technique-graph-frontiers--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-graph"
+  ],
+  "objective": "Build directed adjacency lists without inventing reverse edges.",
+  "status": "draft",
+  "content": {
+    "title": "Which frontier finds the fewest hops?",
+    "question": "What does graphFrontiers return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [5,[[0,1],[0,2],[1,3],[2,3],[3,4]],0]. An adjacency list stores only actual neighbors, so traversal examines V vertices and E edges rather than every possible pair. A FIFO queue processes distance 0 before 1 before 2: if a shorter route existed, its predecessor would have been processed first. A LIFO stack follows the most recently discovered branch. In the coding questions, [a,b] means a directed a→b edge; an undirected graph requires storing both directions. BFS marks a vertex when enqueuing it, once, with its final minimum hop count. This DFS variant marks on removal, ignores later duplicate removals, and reverses neighbor pushes to preserve input-order exploration.",
+    "answer": "Result: {\"distance\":[0,1,1,2,3],\"order\":[0,1,3,4,2]}. BFS marks a vertex when enqueuing it, once, with its final minimum hop count. This DFS variant marks on removal, ignores later duplicate removals, and reverses neighbor pushes to preserve input-order exploration."
+  }
+}

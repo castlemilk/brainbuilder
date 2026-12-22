@@ -1,0 +1,35 @@
+{
+  "id": "technique-constraint-queens--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Derive row−column and row+column diagonal identifiers.",
+  "status": "draft",
+  "content": {
+    "title": "Apply: How can three small sets reject a queen conflict?",
+    "question": "A queen is at row 1, column 3. Would row 3, column 1 share one of its diagonals?",
+    "explanation": "The shared sum identifies the diagonal along which row rises as column falls. Different columns do not prevent this attack.",
+    "answer": "Yes; both have row+column = 4. The shared sum identifies the diagonal along which row rises as column falls. Different columns do not prevent this attack."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "A queen is at row 1, column 3. Would row 3, column 1 share one of its diagonals?",
+      "options": [
+        "Yes; both have row+column = 4",
+        "No; they have different columns",
+        "Yes; both have row−column = -2"
+      ],
+      "answer": 0,
+      "explanation": "The shared sum identifies the diagonal along which row rises as column falls. Different columns do not prevent this attack."
+    }
+  ],
+  "feedback": {
+    "sum": "The shared sum identifies the diagonal along which row rises as column falls. Different columns do not prevent this attack.",
+    "none": "Queens also attack diagonally. Check both row−column and row+column.",
+    "difference": "The differences are -2 and 2, so they differ. The conflict is correctly detected by the equal sums instead."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "dp-min-coins--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define an exact-amount minimum state.",
+  "status": "draft",
+  "content": {
+    "title": "How does an unreachable amount behave?",
+    "question": "How does an unreachable amount behave?",
+    "explanation": "minimum[a] is the fewest coins whose values sum to exactly a; infinity means no such multiset exists. Every solution has a final coin. Removing it leaves an exact smaller amount, whose optimal solution cannot use more coins than the chosen prefix. Try every legal final coin and keep the smallest reachable count. For 11, coin 3 reads amount 8 = 2 and coin 5 reads amount 6 = 2. Both yield 3; one solution is [3,3,5].",
+    "answer": "Minimize a count for an exact target, while keeping unreachable distinct from zero. After amount a is evaluated, each earlier cell is either the correct minimum coin count or correctly unreachable."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-min-coins.svg",
+    "alt": "Exact amounts with reusable coins [3,5]; ∞ is unreachable. Rows [\"minimum\"], columns [\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\"], values [[0,\"∞\",\"∞\",1,\"∞\",1,2,\"∞\",2,3,2,3]]. For 11, coin 3 reads amount 8 = 2 and coin 5 reads amount 6 = 2. Both yield 3; one solution is [3,3,5].",
+    "caption": "For 11, coin 3 reads amount 8 = 2 and coin 5 reads amount 6 = 2. Both yield 3; one solution is [3,3,5]."
+  }
+}

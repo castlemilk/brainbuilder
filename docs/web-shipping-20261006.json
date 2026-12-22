@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "checkedAt": "2026-10-06T03:22:38.983Z",
+  "url": "https://brainbuilder.apps.deephost.benebsworth.com",
+  "courseUrl": "https://brainbuilder.apps.deephost.benebsworth.com/courses/algorithms-data-structures",
+  "shipStatus": "Current approved web release is already deployed and publicly served; no redeployment needed.",
+  "webImage": "ghcr.io/castlemilk/brainbuilder-web@sha256:7ac1cc7bc3011c4f66c05b87fdc38bcd301e3a75bd8a515001edbf6c7632e5cd",
+  "imageTag": "ghcr.io/castlemilk/brainbuilder-web:20261006-intuition-a1",
+  "authoringReview": {
+    "run": "content-studio/runs/algorithm-intuition-20261006",
+    "digest": "f320229cfe846a256696dd60e0a53acb685d436c93af83df92edef513b9728ae",
+    "verdict": "current and approved",
+    "runtimeSourcesExact": true,
+    "hostValidation": {
+      "drafts": 30,
+      "lessons": 10,
+      "hostParser": "shared IntuitionTopic rules passed",
+      "assembly": "passed"
+    }
+  },
+  "currentLocalDist": {
+    "matchesApprovedImageManifest": true,
+    "files": 72,
+    "bytes": 25879735,
+    "intuitionSha256": "1b214a4e5ed231c469b9156d9ef42af048f9a284d2f11995f5953c93f688734b"
+  },
+  "hostedChecks": {
+    "algorithmIntuition": {
+      "exitCode": 0,
+      "output": "Verified 10 public intuition games, 30 decision boards and 15 hosted routes; SHA-256 1b214a4e5ed231c469b9156d9ef42af048f9a284d2f11995f5953c93f688734b.\n"
+    },
+    "techniques": {
+      "exitCode": 0,
+      "output": "Verified 45 complete public lessons, 58 exercise mappings, 47 SPA routes and execution readiness.\n"
+    },
+    "dynamicProgramming": {
+      "exitCode": 0,
+      "output": "Verified 16 public DP lessons, 48 graded challenges, 8 code links, and 17 SPA routes.\n"
+    },
+    "videoAndAudio": {
+      "exitCode": 0,
+      "output": "PASS published three-video manifest\nPASS meeting-schedule recognized text/JSON/VTT/SRT, Comfy provenance and ordered timestamps\nPASS meeting-schedule MP4/ranges, captions, poster, transcript, watch page and SPA\nPASS pair-indices recognized text/JSON/VTT/SRT, Comfy provenance and ordered timestamps\nPASS pair-indices MP4/ranges, captions, poster, transcript, watch page and SPA\nPASS weighted-distances recognized text/JSON/VTT/SRT, Comfy provenance and ordered timestamps\nPASS weighted-distances MP4/ranges, captions, poster, transcript, watch page and SPA\nPASS missing media returns 404\nPASS runner readiness and learning RPC\nPASS published solution videos\n"
+    }
+  },
+  "cluster": {
+    "evidenceSource": "Native kubectl through the existing authorized Vultr kubeconfig; Paprika MCP not called (prior connector OAuth invalid_client).",
+    "context": "admin@vke-40ee226a-9fd0-43fc-9571-e4a44668098d",
+    "application": {
+      "name": "brainbuilder",
+      "namespace": "brainbuilder",
+      "generation": 7,
+      "observedGeneration": 7,
+      "phase": "Healthy",
+      "health": "Healthy",
+      "releaseRef": "brainbuilder-release-154da152c2-1791248445",
+      "healthChecks": [
+        {
+          "name": "execution-api",
+          "status": "Healthy",
+          "checkedAt": "2026-10-06T03:21:30Z",
+          "httpStatusCode": 200,
+          "message": "check passed"
+        }
+      ],
+      "resources": [
+        {
+          "kind": "Deployment",
+          "name": "brainbuilder-api",
+          "namespace": "brainbuilder",
+          "status": "Synced"
+        },
+        {
+          "kind": "Deployment",
+          "name": "brainbuilder-web",
+          "namespace": "brainbuilder",
+          "status": "Synced"
+        },
+        {
+          "kind": "HTTPRoute",
+          "name": "brainbuilder",
+          "namespace": "brainbuilder",
+          "status": "Synced"
+        },
+        {
+          "kind": "Service",
+          "name": "brainbuilder-api",
+          "namespace": "brainbuilder",
+          "status": "Synced"
+        },
+        {
+          "kind": "Service",
+          "name": "brainbuilder-web",
+          "namespace": "brainbuilder",
+          "status": "Synced"
+        },
+        {
+          "kind": "ServiceAccount",
+          "name": "brainbuilder-api",
+          "namespace": "brainbuilder",
+          "status": "Synced"
+        }
+      ],
+      "resourceHealth": [
+        {
+          "health": "Healthy",
+          "kind": "Deployment",
+          "message": "1/1 replicas ready",
+          "name": "brainbuilder-api",
+          "namespace": "brainbuilder"
+        },
+        {
+          "health": "Healthy",
+          "kind": "Deployment",
+          "message": "1/1 replicas ready",
+          "name": "brainbuilder-web",
+          "namespace": "brainbuilder"
+        },
+        {
+          "health": "Healthy",
+          "kind": "HTTPRoute",
+          "message": "resource exists",
+          "name": "brainbuilder",
+          "namespace": "brainbuilder"
+        },
+        {
+          "health": "Healthy",
+          "kind": "Service",
+          "message": "resource exists",
+          "name": "brainbuilder-api",
+          "namespace": "brainbuilder"
+        },
+        {
+          "health": "Healthy",
+          "kind": "Service",
+          "message": "resource exists",
+          "name": "brainbuilder-web",
+          "namespace": "brainbuilder"
+        },
+        {
+          "health": "Healthy",
+          "kind": "ServiceAccount",
+          "message": "resource exists",
+          "name": "brainbuilder-api",
+          "namespace": "brainbuilder"
+        }
+      ]
+    },
+    "release": {
+      "name": "brainbuilder-release-154da152c2-1791248445",
+      "namespace": "brainbuilder",
+      "generation": 1,
+      "observedGeneration": 1,
+      "phase": "Complete",
+      "createdAt": "2026-10-06T01:02:57Z"
+    },
+    "deployments": [
+      {
+        "name": "brainbuilder-web",
+        "generation": 7,
+        "observedGeneration": 7,
+        "desiredReplicas": 1,
+        "readyReplicas": 1,
+        "updatedReplicas": 1,
+        "image": "ghcr.io/castlemilk/brainbuilder-web@sha256:7ac1cc7bc3011c4f66c05b87fdc38bcd301e3a75bd8a515001edbf6c7632e5cd",
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-10-05T00:50:19Z",
+            "lastUpdateTime": "2026-10-05T00:50:19Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          },
+          {
+            "lastTransitionTime": "2026-10-05T00:50:09Z",
+            "lastUpdateTime": "2026-10-06T01:03:04Z",
+            "message": "ReplicaSet \"brainbuilder-web-cbdbf5d69\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          }
+        ]
+      },
+      {
+        "name": "brainbuilder-api",
+        "generation": 1,
+        "observedGeneration": 1,
+        "desiredReplicas": 1,
+        "readyReplicas": 1,
+        "updatedReplicas": 1,
+        "image": "ghcr.io/castlemilk/brainbuilder-api@sha256:2e248cd52ed591ad35e9519db97de448761bfcdbb0276c5da330e3af89158069",
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-10-05T00:50:23Z",
+            "lastUpdateTime": "2026-10-05T00:50:23Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          },
+          {
+            "lastTransitionTime": "2026-10-05T00:50:09Z",
+            "lastUpdateTime": "2026-10-05T00:50:23Z",
+            "message": "ReplicaSet \"brainbuilder-api-78d68886c4\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          }
+        ]
+      }
+    ],
+    "driftEvidence": "Not collected; no zero-drift claim."
+  },
+  "scope": "Web shipment verification only. TestFlight shipping is handled independently. No mixed-workspace Git commit/push or new deployment mutation was performed.",
+  "liveAssetManifest": {
+    "checkedAt": "2026-10-06T03:22:20.192387+00:00",
+    "allLiveStaticAssetsMatchReviewedImage": true,
+    "files": 72,
+    "bytes": 25879735
+  }
+}

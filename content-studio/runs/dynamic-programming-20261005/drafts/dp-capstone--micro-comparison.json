@@ -1,0 +1,12 @@
+{
+  "id": "dp-capstone--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-prefixes",
+    "mit-dp-costs"
+  ],
+  "objective": "Select state information from a changed objective.",
+  "status": "skipped",
+  "reason": "The objective Select state information from a changed objective. is resolved through its state transition and changed-case application. The existing pitfall (A boolean table cannot distinguish one-word and many-word segmentations.) supplies the relevant boundary; a standalone alternatives card would repeat that boundary without adding a new decision for this objective."
+}

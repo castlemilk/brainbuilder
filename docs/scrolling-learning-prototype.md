@@ -1,6 +1,6 @@
 # Scrolling learning prototype
 
-Brainbuilder needs a way to explore a useful idea during a short break, try it without pressure, and return after an interruption. This web prototype makes that loop reviewable at `/learn`.
+Brainbuilder needs a way to explore a useful idea during a short break, try it without pressure, and return after an interruption. This web prototype makes that loop reviewable at `/learn/scroll`.
 
 The Home screen and existing Feed link to it. The prototype has its own responsive layout, with Discover and My path. The existing course, feed, account and completion flows remain separate. This change is based on `main` and does not depend on the course-completion or discovery-foundations pull requests.
 
@@ -13,7 +13,7 @@ npm ci --ignore-scripts --no-audit --fund=false
 npm run dev --workspace apps/web
 ```
 
-Open `http://127.0.0.1:5173/learn` for the scrolling interaction. Open `/learn?navigation=buttons` for the same content and order with paging gestures disabled. Both variants retain visible Previous and Next controls. Use a fresh browser profile for each research participant; the two variants share this prototype's checkpoint on the same origin.
+Open `http://127.0.0.1:5173/learn/scroll` for the scrolling interaction. Open `/learn/scroll?navigation=buttons` for the same content and order with paging gestures disabled. Both variants retain visible Previous and Next controls. Use a fresh browser profile for each research participant; the two variants share this prototype's checkpoint on the same origin.
 
 The app needs no API server for this experience. Its diagrams are interactive HTML and CSS; there is no simulated video or audio player.
 

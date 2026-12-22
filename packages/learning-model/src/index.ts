@@ -1,3 +1,23 @@
+export * from "./browse";
+export * from "./preferences";
+export * from "./storyboard";
+export * from "./story-carousel";
+export * from "./learning-stream";
+export * from "./interactive-labs";
+export * from "./quick-games";
+export * from "./shelf";
+export * from "./parcel-hunt";
+export * from "./island-links";
+export * from "./fort-battle";
+export * from "./probability-lab";
+export * from "./exploration-worlds";
+export * from "./artwork";
+export * from "./adaptive";
+export * from "./micro-content";
+export * from "./coding";
+export * from "./coding-client";
+export * from "./coding-videos";
+
 export type LearningMode = "audio" | "text" | "visual" | "interactive";
 
 export type Learner = {
@@ -63,7 +83,7 @@ export type Playground = {
   id: string;
   title: string;
   concept: string;
-  interaction: "swap-bars" | "trace-tree" | "fill-table";
+  interaction: "swap-bars" | "trace-tree" | "fill-table" | "dp-memo" | "dijkstra-frontier" | "greedy-interval" | "union-find" | "topo-peel" | "collapse-tree" | "pick-state" | "build-recurrence";
   description: string;
   xpReward: number;
 };
@@ -187,7 +207,8 @@ export function buildLearningHome(userId: string): LearningHome {
           { id: "big-o", title: "Big-O basics", status: "complete", progress: 1 },
           { id: "searching", title: "Searching", status: "complete", progress: 1 },
           { id: "sorting", title: "Sorting", status: "current", progress: 0.35 },
-          { id: "recursion", title: "Recursion", status: "locked", progress: 0 }
+          { id: "recursion", title: "Recursion", status: "locked", progress: 0 },
+          { id: "advanced-patterns", title: "Advanced patterns", status: "locked", progress: 0 }
         ]
       },
       {
@@ -221,6 +242,70 @@ export function buildLearningHome(userId: string): LearningHome {
         interaction: "trace-tree",
         description: "Follow a search path through a tree and feel why height matters.",
         xpReward: 12
+      },
+      {
+        id: "dp-memo-lab",
+        title: "Memoize the grid",
+        concept: "dynamic programming",
+        interaction: "dp-memo",
+        description: "Unlock each subproblem after its dependencies are solved, then watch exponential work collapse into a table.",
+        xpReward: 25
+      },
+      {
+        id: "collapse-tree-lab",
+        title: "Collapse the tree",
+        concept: "dynamic programming",
+        interaction: "collapse-tree",
+        description: "Pay for every repeated subproblem the naive way, then unlock the memo and watch repeats become free lookups.",
+        xpReward: 30
+      },
+      {
+        id: "state-key-lab",
+        title: "Name the state",
+        concept: "dynamic programming",
+        interaction: "pick-state",
+        description: "Pick the memo key that fully identifies each subproblem — wrong keys meet concrete counterexamples.",
+        xpReward: 25
+      },
+      {
+        id: "recurrence-builder-lab",
+        title: "Build the recurrence",
+        concept: "dynamic programming",
+        interaction: "build-recurrence",
+        description: "Assemble the take-or-skip recurrence from tiles and run it on a live knapsack table.",
+        xpReward: 30
+      },
+      {
+        id: "dijkstra-frontier-lab",
+        title: "Settle the frontier",
+        concept: "graph algorithms",
+        interaction: "dijkstra-frontier",
+        description: "Choose the cheapest tentative node, relax its neighbors, and route a weighted graph without guessing.",
+        xpReward: 30
+      },
+      {
+        id: "greedy-interval-lab",
+        title: "Schedule the intervals",
+        concept: "greedy algorithms",
+        interaction: "greedy-interval",
+        description: "Commit to the earliest-finishing option each round and feel why the exchange proof keeps the schedule optimal.",
+        xpReward: 25
+      },
+      {
+        id: "union-find-lab",
+        title: "Merge the clusters",
+        concept: "union-find",
+        interaction: "union-find",
+        description: "Union two components at a time, watch roots take over, and flag the redundant edge that cannot merge anything.",
+        xpReward: 25
+      },
+      {
+        id: "topo-peel-lab",
+        title: "Peel the prerequisites",
+        concept: "topological sort",
+        interaction: "topo-peel",
+        description: "Take only zero in-degree nodes, unlock their dependents, and line up a valid dependency order.",
+        xpReward: 30
       }
     ],
     quests: [
@@ -290,3 +375,24 @@ function incorrectFeedbackForQuiz(quizId: string) {
   }
   return "Linear scan checks items one by one. On sorted data, binary search can skip half the list after every comparison.";
 }
+export * from "./search-trace";
+
+export * from "./for-you";
+export * from "./today-session";
+export * from "./learning-record";
+export * from "./learner-profile";
+export * from "./reminders";
+export * from "./help";
+export * from "./screen-states";
+export * from "./session-review";
+export * from "./achievements";
+
+export * from "./daily-goals";
+
+export * from "./activity-calendar";
+
+export * from "./learning-insights";
+
+export * from "./study-plans";
+
+export * from "./review-queue";

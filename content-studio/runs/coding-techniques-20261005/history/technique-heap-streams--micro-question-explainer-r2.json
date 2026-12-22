@@ -1,0 +1,17 @@
+{
+  "id": "technique-heap-streams--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-pq"
+  ],
+  "objective": "Represent heap candidates with value, stream index, and item index.",
+  "status": "draft",
+  "content": {
+    "title": "Why is one head per sorted stream enough?",
+    "question": "Why is one head per sorted stream enough?",
+    "explanation": "Every later value in a sorted stream is at least its current head, so the smallest value remaining anywhere must be among the current heads. Pop the smallest head, emit it, and replace its candidacy with its stream’s next value. Other streams remain unchanged. Candidate metadata identifies which stream and position to advance. Ties compare stream index after value for deterministic processing; duplicates are still emitted as separate occurrences. The root is repaired with the same parent/child rules as a numeric heap, now using a tuple comparator. Empty streams contribute no candidate.",
+    "answer": "The heap contains exactly one current head from each nonexhausted stream. Output is the sorted prefix of all input occurrences, and each stream position before its head has been emitted exactly once."
+  }
+}

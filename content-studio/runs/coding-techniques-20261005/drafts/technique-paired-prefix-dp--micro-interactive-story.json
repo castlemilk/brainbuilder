@@ -1,0 +1,12 @@
+{
+  "id": "technique-paired-prefix-dp--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "mit-algorithms"
+  ],
+  "objective": "Interpret state (i,j) as a pair of prefix lengths.",
+  "status": "skipped",
+  "reason": "The learner can step through do two prefixes need a shared subsequence or a set of edits? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

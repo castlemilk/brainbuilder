@@ -1,0 +1,17 @@
+{
+  "id": "technique-graph-frontiers--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 3,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-graph"
+  ],
+  "objective": "Build directed adjacency lists without inventing reverse edges.",
+  "status": "draft",
+  "content": {
+    "title": "Which frontier finds the fewest hops?",
+    "question": "Which frontier finds the fewest hops?",
+    "explanation": "An adjacency list stores only actual neighbors, so traversal examines V vertices and E edges rather than every possible pair. A FIFO queue processes distance 0 before 1 before 2: if a shorter route existed, its predecessor would have been processed first. A LIFO stack follows the most recently discovered branch. In the coding questions, [a,b] means a directed a→b edge; an undirected graph requires storing both directions.",
+    "answer": "Represent edges with adjacency lists, then choose a queue for shortest hop counts or a stack for depth-first exploration. BFS marks a vertex when enqueuing it, once, with its final minimum hop count. This DFS variant marks on removal, ignores later duplicate removals, and reverses neighbor pushes to preserve input-order exploration."
+  }
+}

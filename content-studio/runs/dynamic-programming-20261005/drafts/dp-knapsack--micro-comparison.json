@@ -1,0 +1,11 @@
+{
+  "id": "dp-knapsack--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "mit-knapsack"
+  ],
+  "objective": "Define a prefix-of-items and capacity state.",
+  "status": "skipped",
+  "reason": "The objective Define a prefix-of-items and capacity state. is resolved through its state transition and changed-case application. The existing pitfall (Taking from the current item row can permit the same item more than once.) supplies the relevant boundary; a standalone alternatives card would repeat that boundary without adding a new decision for this objective."
+}

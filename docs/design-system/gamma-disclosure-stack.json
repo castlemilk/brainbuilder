@@ -1,0 +1,127 @@
+{
+  "catalog": {
+    "slug": "disclosure-stack",
+    "name": "Disclosure stack",
+    "category": "Navigation",
+    "summary": "A compact set of disclosures for layered supporting information.",
+    "sourceFile": "DisclosureStack.tsx",
+    "status": "New",
+    "props": [
+      {
+        "name": "items",
+        "type": "DisclosureItem[]",
+        "default": "—",
+        "description": "Unique IDs, titles, and panel content."
+      },
+      {
+        "name": "mode",
+        "type": "single | multiple",
+        "default": "single",
+        "description": "How many panels may be open."
+      },
+      {
+        "name": "defaultOpen / openIds",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Uncontrolled or controlled open panels."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(ids: string[]) => void",
+        "default": "—",
+        "description": "Respond to open panel changes."
+      }
+    ],
+    "notes": [
+      "Native buttons expose each panel's expanded state.",
+      "Single mode can allow closing the active panel or keep one open.",
+      "Reduced motion makes panel changes immediate."
+    ]
+  },
+  "source": "\"use client\";\n\nimport { useId, useState, type ReactNode } from \"react\";\nimport { Plus } from \"lucide-react\";\n\nexport type DisclosureItem = {\n  id: string;\n  title: ReactNode;\n  content: ReactNode;\n  meta?: string;\n};\n\nexport type DisclosureStackProps = {\n  items: DisclosureItem[];\n  mode?: \"single\" | \"multiple\";\n  defaultOpen?: string[];\n  openIds?: string[];\n  collapsible?: boolean;\n  onOpenChange?: (ids: string[]) => void;\n};\n\n/** Accessible disclosure list with single or multiple open panels. */\nexport function DisclosureStack({\n  items,\n  mode = \"single\",\n  defaultOpen = [],\n  openIds,\n  collapsible = true,\n  onOpenChange,\n}: DisclosureStackProps) {\n  const rootId = useId();\n  const [internalOpen, setInternalOpen] = useState(defaultOpen);\n  const currentOpen = openIds ?? internalOpen;\n\n  function toggle(id: string) {\n    const isOpen = currentOpen.includes(id);\n    if (isOpen && mode === \"single\" && !collapsible) return;\n    const next =\n      mode === \"single\"\n        ? isOpen\n          ? []\n          : [id]\n        : isOpen\n          ? currentOpen.filter((candidate) => candidate !== id)\n          : [...currentOpen, id];\n    if (openIds === undefined) setInternalOpen(next);\n    onOpenChange?.(next);\n  }\n\n  return (\n    <div className=\"disclosure-stack\">\n      {items.map((item, index) => {\n        const expanded = currentOpen.includes(item.id);\n        const triggerId = `${rootId}-trigger-${index}`;\n        const panelId = `${rootId}-panel-${index}`;\n        return (\n          <section\n            className={`disclosure-item ${expanded ? \"is-open\" : \"\"}`}\n            key={item.id}\n          >\n            <h3>\n              <button\n                type=\"button\"\n                id={triggerId}\n                aria-controls={panelId}\n                aria-expanded={expanded}\n                onClick={() => toggle(item.id)}\n              >\n                <span className=\"disclosure-title\">{item.title}</span>\n                {item.meta && (\n                  <span className=\"disclosure-meta\">{item.meta}</span>\n                )}\n                <Plus\n                  className=\"disclosure-plus\"\n                  size={17}\n                  aria-hidden=\"true\"\n                />\n              </button>\n            </h3>\n            <div\n              className=\"disclosure-panel\"\n              id={panelId}\n              role=\"region\"\n              aria-labelledby={triggerId}\n              aria-hidden={!expanded}\n              inert={!expanded}\n            >\n              <div className=\"disclosure-panel-inner\">\n                <div className=\"disclosure-content\">{item.content}</div>\n              </div>\n            </div>\n          </section>\n        );\n      })}\n    </div>\n  );\n}\n",
+  "example": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { DisclosureStack } from \"@/components\";\nimport \"./example.css\";\n\nconst items = [{ id: \"overview\", title: \"Overview\", content: \"A concise opening answer.\" }, { id: \"behavior\", title: \"Behavior\", content: \"Only one answer stays open at a time.\" }, { id: \"access\", title: \"Accessibility\", content: \"Native buttons announce each state.\" }];\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <DisclosureStack items={items} defaultOpen={[\"overview\"]} />\n    </main>\n  );\n}\n",
+  "references": [
+    {
+      "label": "Nexvyn/UI",
+      "url": "https://ui.nexvyn.dev/components/accordion",
+      "role": "Disclosure behavior reference"
+    }
+  ],
+  "brief": {
+    "slug": "disclosure-stack",
+    "name": "Disclosure stack",
+    "category": "Navigation",
+    "status": "New",
+    "summary": "A compact set of disclosures for layered supporting information.",
+    "bestFor": "Choose Disclosure stack when the interface needs a compact set of disclosures for layered supporting information.",
+    "avoidWhen": "Avoid it when there is only one destination or a flat list would be faster to scan.",
+    "keywords": [
+      "disclosure-stack",
+      "Disclosure stack",
+      "Navigation",
+      "A compact set of disclosures for layered supporting information.",
+      "items",
+      "mode",
+      "defaultOpen / openIds",
+      "onOpenChange",
+      "A disclosure stack is a small library of answers: each row names a question, exposes its state, and opens one panel at a time without losing the others."
+    ],
+    "pairsWith": [
+      "Section navigator"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "DisclosureItem[]",
+        "default": "—",
+        "description": "Unique IDs, titles, and panel content."
+      },
+      {
+        "name": "mode",
+        "type": "single | multiple",
+        "default": "single",
+        "description": "How many panels may be open."
+      },
+      {
+        "name": "defaultOpen / openIds",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Uncontrolled or controlled open panels."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(ids: string[]) => void",
+        "default": "—",
+        "description": "Respond to open panel changes."
+      }
+    ],
+    "notes": [
+      "Native buttons expose each panel's expanded state.",
+      "Single mode can allow closing the active panel or keep one open.",
+      "Reduced motion makes panel changes immediate."
+    ],
+    "usage": {
+      "filename": "Example.tsx",
+      "language": "typescript",
+      "styling": "css",
+      "code": "\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { DisclosureStack } from \"@/components\";\nimport \"./example.css\";\n\nconst items = [{ id: \"overview\", title: \"Overview\", content: \"A concise opening answer.\" }, { id: \"behavior\", title: \"Behavior\", content: \"Only one answer stays open at a time.\" }, { id: \"access\", title: \"Accessibility\", content: \"Native buttons announce each state.\" }];\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <DisclosureStack items={items} defaultOpen={[\"overview\"]} />\n    </main>\n  );\n}\n"
+    },
+    "designSystem": "gamma",
+    "references": [
+      {
+        "label": "Nexvyn/UI",
+        "url": "https://ui.nexvyn.dev/components/accordion",
+        "role": "Disclosure behavior reference"
+      }
+    ],
+    "validation": {
+      "state": "reviewed",
+      "loop": "catalogued",
+      "score": null,
+      "openFeedback": 0,
+      "designReview": "pass",
+      "evidenceGate": false
+    },
+    "markdown": "# Disclosure stack\n\nA compact set of disclosures for layered supporting information.\n\n**Category:** Navigation · **Status:** New · **Default system:** gamma\n\n## Choose it when\n\nChoose Disclosure stack when the interface needs a compact set of disclosures for layered supporting information.\n\n## Avoid it when\n\nAvoid it when there is only one destination or a flat list would be faster to scan.\n\n## Pairs with\n\n- Section navigator\n\n## Usage\n\n```tsx\n\"use client\";\n\nimport type { ReactElement } from \"react\";\nimport { DisclosureStack } from \"@/components\";\nimport \"./example.css\";\n\nconst items = [{ id: \"overview\", title: \"Overview\", content: \"A concise opening answer.\" }, { id: \"behavior\", title: \"Behavior\", content: \"Only one answer stays open at a time.\" }, { id: \"access\", title: \"Accessibility\", content: \"Native buttons announce each state.\" }];\n\nexport default function Example(): ReactElement {\n  return (\n    <main className=\"gamma-example\">\n      <DisclosureStack items={items} defaultOpen={[\"overview\"]} />\n    </main>\n  );\n}\n```\n\n## Props\n\n- `items` · DisclosureItem[] · default — — Unique IDs, titles, and panel content.\n- `mode` · single | multiple · default single — How many panels may be open.\n- `defaultOpen / openIds` · string[] · default [] — Uncontrolled or controlled open panels.\n- `onOpenChange` · (ids: string[]) => void · default — — Respond to open panel changes.\n\n## Behavior and accessibility\n\n- Native buttons expose each panel's expanded state.\n- Single mode can allow closing the active panel or keep one open.\n- Reduced motion makes panel changes immediate.\n\n### Design intent\n\nA disclosure stack is a small library of answers: each row names a question, exposes its state, and opens one panel at a time without losing the others.\n\n## Evidence\n\n- State: reviewed\n- Validation loop: catalogued\n- Reproduction score: not scored\n- Design review: pass\n- Open feedback: 0\n\n### References\n\n- [Nexvyn/UI](https://ui.nexvyn.dev/components/accordion) — Disclosure behavior reference\n"
+  }
+}

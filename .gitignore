@@ -1,9 +1,25 @@
 node_modules/
 dist/
 coverage/
+.expo/
 playwright-report/
 playwright-report-scroll/
 test-results/
 output/
+apps/mobile/build/
 .DS_Store
+.agents/
+.impeccable/
+skills-lock.json
 backend/bin/
+
+artifacts/
+
+# Trusted grading data is provisioned separately from public images and source.
+packages/learning-model/src/coding-catalog.json
+__pycache__/
+*.pyc
+
+# Local video intermediates and reproducible public-source prompt packs.
+video-studio/work/
+video-studio/briefs/

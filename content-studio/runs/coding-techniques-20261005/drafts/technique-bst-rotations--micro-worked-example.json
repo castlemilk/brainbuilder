@@ -1,0 +1,35 @@
+{
+  "id": "technique-bst-rotations--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-bst"
+  ],
+  "objective": "Perform one left rotation without dropping the pivot’s left subtree.",
+  "status": "draft",
+  "content": {
+    "title": "Where does the pivot’s middle subtree go in a left rotation?",
+    "question": "What does rotateLeftCopy return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [{\"value\":4,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":{\"value\":9,\"left\":{\"value\":6,\"left\":null,\"right\":null},\"right\":{\"value\":12,\"left\":null,\"right\":null}}}]. Let old root be x and its right child y. Before rotation, x.left contains A with values<x, y.left contains B with x<values<y, and y.right contains C with values>y. Promote y, place x as y.left, and place B as x.right. The same inequalities now hold for both new nodes, so inorder remains A,x,B,y,C. Losing B or attaching it to x.left would respectively discard values or violate ordering. If x or its right child is null, there is no pivot to lift and the existing structure is returned. The pattern constructs two new nodes while reusing unchanged subtrees. The inorder sequence and every value occurrence remain unchanged. The middle subtree B remains between old root x and pivot y in the ordered sequence.",
+    "answer": "Result: {\"value\":9,\"left\":{\"value\":4,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":{\"value\":6,\"left\":null,\"right\":null}},\"right\":{\"value\":12,\"left\":null,\"right\":null}}. The inorder sequence and every value occurrence remain unchanged. The middle subtree B remains between old root x and pivot y in the ordered sequence.",
+    "steps": [
+      {
+        "title": "Name the three regions",
+        "body": "Teaching tree: root 4 with left leaf 2, right node 9 with left leaf 6 and right leaf 12. Inorder is [2,4,6,9,12]. Set x=4,y=9,A=2,B=6,C=12."
+      },
+      {
+        "title": "Promote the pivot",
+        "body": "New root is 9, and its right child remains leaf 12. The old root 4 becomes the new left child."
+      },
+      {
+        "title": "Reconnect the middle subtree",
+        "body": "Node 4 keeps left leaf 2 and gains right leaf 6, the pivot’s old left subtree. Because 4<6<9, leaf 6 belongs exactly there."
+      },
+      {
+        "title": "Verify preservation",
+        "body": "New inorder is still [2,4,6,9,12]. Only two parent nodes need construction; leaves are reused. Without a right child, return the original shape."
+      }
+    ]
+  }
+}

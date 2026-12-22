@@ -1,0 +1,16 @@
+{
+  "id": "segment-tree--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "objective": "Select a minimal disjoint cover of a range and identify exactly which stored intervals a point assignment must recompute.",
+  "sourceIds": [
+    "cmu-range-queries"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Segment trees: answer from labeled boxes",
+    "question": "How does segment trees: answer from labeled boxes turn a familiar idea into a useful algorithm?",
+    "explanation": "Imagine a row of numbered boxes. A big label summarizes the whole row, smaller labels summarize halves, and tiny labels summarize single boxes. To answer a question about part of the row, pick labels that cover exactly that part without overlap. If one box changes, repair the labels on its path back to the whole-row label.\nA segment-tree node stores an aggregate for one interval. A range query combines fully contained, disjoint node intervals; a point assignment recomputes the changed leaf and its ancestors. These boards store minima and use half-open intervals [left,right), so the right endpoint is excluded.",
+    "answer": "Use whole summaries only when their intervals fit inside the query. Update the leaf-to-root path, even when some summary values end up unchanged. This game uses minimum, whose summaries combine with min; adding those labels would answer the wrong question. You cannot subtract two prefix minima to recover an arbitrary range minimum. The boards cover point assignments, not lazy updates of entire ranges."
+  }
+}

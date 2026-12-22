@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "reviewer": "micro-content-review",
+  "runDigest": "5115b675280053b3aea3a31f3856252885513f8c826b3562d201d5c41f9c2d0f",
+  "decisions": [
+    {
+      "taskId": "notice-the-whole-child--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Opening yes/no question is resolved with an explanation of four connected perspectives on the same ball game.",
+      "evidence": [
+        "Rolling, watching, requesting another turn and sharing the activity each support the stated perspective; answer explicitly rejects a single-moment developmental score."
+      ]
+    },
+    {
+      "taskId": "notice-the-whole-child--micro-worked-example",
+      "verdict": "approved",
+      "reason": "Revision 2 directly resolves what can reasonably be concluded about Jo’s ball game, without the earlier mismatched yes/no opener.",
+      "evidence": [
+        "Re-read full revision 2: the answer now states several connected perspectives on Jo’s ball game and explicitly excludes overall development, school readiness and diagnosis.",
+        "The three steps themselves are valid: fictional observation, overlapping interpretations, then a limit excluding overall-development, school-readiness and diagnostic inference."
+      ]
+    },
+    {
+      "taskId": "notice-the-whole-child--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "Asset exists and its four observation-to-perspective rows match the explanation; caption and equivalent text explain overlap and the assessment limit.",
+      "evidence": [
+        "SVG rows preserve the ball-game facts: rolling, watching where it stops, requesting another turn, sharing the activity.",
+        "No ages, scores, rank, brain anatomy or causal arrows appear. Alt text and caption carry the non-assessment boundary.",
+        "Reviewer rendered the actual SVG with sharp and inspected its image: readable labels, no clipping, equivalent information preserved; no browser/native-device claim."
+      ]
+    },
+    {
+      "taskId": "notice-the-whole-child--micro-comparison",
+      "verdict": "skipped",
+      "reason": "Concrete teaching choice preserves simultaneous connected perspectives and avoids packaging developmental areas as competing choices; the visual and worked case already explain the relationship.",
+      "evidence": [
+        "Skip is justified by overlap and avoiding a false winner, with monitoring-versus-screening identified as a later comparison. This is an editorial selection, not a claim that comparisons of interpretations could never be authored."
+      ]
+    },
+    {
+      "taskId": "notice-the-whole-child--micro-interactive-story",
+      "verdict": "skipped",
+      "reason": "The selected insight is simultaneous rather than a change over time; the skip avoids adding another caregiver-action objective or an exclusive-domain choice merely to create branching.",
+      "evidence": [
+        "Skip identifies the specific instructional mismatch and locates substantive responsive-choice branching in another course objective."
+      ]
+    },
+    {
+      "taskId": "notice-the-whole-child--micro-challenge",
+      "verdict": "approved",
+      "reason": "Revision 2 now resolves Rae’s block-play question using the same facts as the games, preserving the non-assessment boundary.",
+      "evidence": [
+        "Re-read full revision 2: question, corrected block-play conclusion and all three game definitions agree.",
+        "Choice answer index 1 is correct: several areas can occur together; the other options incorrectly restrict the event to movement or claim a developmental rank.",
+        "Matching pairs have distinct lens-to-focus meanings, with overlap explicitly acknowledged.",
+        "Ordering has a defensible requested argument structure: observed event, multi-area interpretation, limit on inference. It does not impose an order on child development."
+      ]
+    },
+    {
+      "taskId": "return-a-childs-cue--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Directly answers how to return the bus cue without requiring speech and explains why the existing pointing/look count.",
+      "evidence": [
+        "Fictional setup identifies the shared bus focus; suggested acknowledgement and open turn match source IDs harvard-serve-return and harvard-responsive-turns.",
+        "No prescribed wait, promised reply or perfect-parenting demand; finish/change cues and caregiver constraints remain explicit."
+      ]
+    },
+    {
+      "taskId": "return-a-childs-cue--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The worked exchange uses each supplied cue to select a defensible adult response and reaches a transferable conclusion.",
+      "evidence": [
+        "Mina’s pointing/sound establishes the initial focus; Jo acknowledges it, leaves space and respects the later explicit finish signal.",
+        "Ending is a fictional setup fact, not an inference that every glance away means finish; no age norm or universal protocol is asserted."
+      ]
+    },
+    {
+      "taskId": "return-a-childs-cue--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The open-turn diagram explains the promised relationship and has equivalent text.",
+      "evidence": [
+        "child-cue-open-turn.svg shows child bus cue, adult acknowledgement and an explicitly open next turn, including signals for change/break.",
+        "Caption, alt text and prose distinguish explanatory arrows from a developmental timeline or required outcome; parent reviewer handles rendered fit.",
+        "Reviewer rendered the actual SVG with sharp and inspected its image: readable labels, no clipping, equivalent information preserved; no browser/native-device claim."
+      ]
+    },
+    {
+      "taskId": "return-a-childs-cue--micro-comparison",
+      "verdict": "approved",
+      "reason": "Revision 2 compares the same bus focus on shared dimensions and gives a conditional conclusion.",
+      "evidence": [
+        "Both alternatives refer to the bus; slides distinguish the room left for a contribution from requiring a specific spoken response.",
+        "Final slide directly resolves the choice and changes the recommendation when the current cue is to change or finish."
+      ]
+    },
+    {
+      "taskId": "return-a-childs-cue--micro-interactive-story",
+      "verdict": "approved",
+      "reason": "Revision 2 has two meaningful caregiver decisions, explanatory remediation and one reachable complete resolution.",
+      "evidence": [
+        "First checkpoint accepts acknowledgement/open turn; requiring a word and listing vehicles explain their mismatch and rejoin through reframe.",
+        "Second checkpoint respects the explicit finish signal; repeated prompting receives ending-reframe. All 6 complete option paths reach answer.",
+        "Integrated captions retain the fictional setup and no guaranteed response; timing fields are authoring metadata, with runtime pacing outside this review."
+      ]
+    },
+    {
+      "taskId": "return-a-childs-cue--micro-challenge",
+      "verdict": "approved",
+      "reason": "The three activities fairly practise adult recognition of a responsive exchange.",
+      "evidence": [
+        "Choice index 0 matches the bird focus and leaves room; both distractors fail the stated same-focus/open-contribution criteria, with explanatory feedback.",
+        "Four matching roles are distinct, including an ending cue. Order is the five moments of an explicitly supplied fictional chronology, not an asserted universal developmental or parenting sequence.",
+        "Content identifies guided practice; the conclusion recognises nonverbal contributions and the possibility of a break."
+      ]
+    },
+    {
+      "taskId": "share-a-book--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "The bus-picture question resolves with a relevant comment and room for nonverbal participation, without requiring a spoken label or finishing the book.",
+      "evidence": [
+        "RCN shared-reading guidance supports picture talk, flexible endings and comfortable family language; Harvard responsive-turns supports gestures and open turns."
+      ]
+    },
+    {
+      "taskId": "share-a-book--micro-worked-example",
+      "verdict": "approved",
+      "reason": "Maya's repeated cat-picture cue is followed through a concrete caregiver decision, comment, pause and conditional ending; the answer resolves that exact case.",
+      "evidence": [
+        "The steps preserve the supplied pointing input and leave the child's response unspecified. The completed result is a responsive caregiver choice, not a promised language gain."
+      ]
+    },
+    {
+      "taskId": "share-a-book--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "The rendered diagram maps a child's pictured-duck focus to a relevant adult comment and an open next turn, with equivalent text and clearly possible responses.",
+      "evidence": [
+        "Inspected share-a-book-exchange.svg: no clipped text; labels and open-turn alternatives agree with caption and answer. Arrows are explicitly illustrative rather than mandatory or causal outcomes.",
+        "Reviewer rendered the actual SVG with sharp and inspected its image: readable labels, no clipping, equivalent information preserved; no browser/native-device claim."
+      ]
+    },
+    {
+      "taskId": "share-a-book--micro-comparison",
+      "verdict": "approved",
+      "reason": "Compares responses to the same dog-picture cue on the demand placed on the child, with a conditional conclusion that leaves genuine questions and naming available when wanted.",
+      "evidence": [
+        "The text distinguishes invitation from required correct label instead of declaring all questions wrong; all three slides retain the shared scenario and resolved decision."
+      ]
+    },
+    {
+      "taskId": "share-a-book--micro-interactive-story",
+      "verdict": "approved",
+      "reason": "Two checkpoints teach following the initial train cue and respecting the later end cue. All choices receive specific feedback and reach the explained resolution.",
+      "evidence": [
+        "Re-read revision 2 after moving the later caption into the actual beat. All six choice combinations completed through the actual director and untimed carousel; no duplicate canonical answer page was added."
+      ]
+    },
+    {
+      "taskId": "share-a-book--micro-challenge",
+      "verdict": "approved",
+      "reason": "Choice index 1 follows the moon cue without a speech condition; matching uses distinct cue content; the ordered duck exchange is explicitly guided reconstruction.",
+      "evidence": [
+        "Independently solved the alternatives and checked all game validators. The story's supplied chronology determines its order; it is not presented as a mandatory parenting routine or child assessment."
+      ]
+    },
+    {
+      "taskId": "support-play--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Directly answers how to support a tricky part while preserving the child's active step, and adjusts support or ending to changing cues.",
+      "evidence": [
+        "UNICEF's hint example and Harvard's scaffolding guidance support the principle; the constructed toy search is an application with no predicted gain, required wait or prolonged struggle."
+      ]
+    },
+    {
+      "taskId": "support-play--micro-worked-example",
+      "verdict": "approved",
+      "reason": "The curved-piece example supplies the child's physical ability and request, then gives a relevant curve clue while leaving the attempt to the child.",
+      "evidence": [
+        "The verified qualitative result is the fit between the requested hint and the adult action. No successful placement is invented; more help, independent effort and ending remain conditional next options."
+      ]
+    },
+    {
+      "taskId": "support-play--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "Rendered block-play diagram clearly assigns support for the base and an active next-block role, with scope and equivalents intact.",
+      "evidence": [
+        "Inspected support-play-shared-task.svg: readable labels and shared-task connection, no clipped text. Caption/alt preserve adapting help and safe play rather than guaranteed completion.",
+        "Reviewer rendered the actual SVG with sharp and inspected its image: readable labels, no clipping, equivalent information preserved; no browser/native-device claim."
+      ]
+    },
+    {
+      "taskId": "support-play--micro-comparison",
+      "verdict": "approved",
+      "reason": "Revision 2 compares watching, hinting and revealing against the same request and remaining child task, then changes the recommendation when the cue changes.",
+      "evidence": [
+        "For a child explicitly asking for a hint, a relevant clue addresses that request while leaving a search; the final slide exactly preserves the conditional answer and does not force independence."
+      ]
+    },
+    {
+      "taskId": "support-play--micro-interactive-story",
+      "verdict": "approved",
+      "reason": "Two meaningful decisions match support to a base-stabilising request and a later request to try alone, with complete corrective feedback.",
+      "evidence": [
+        "Re-read revision 2 after the later request was placed in the actual beat. All six option combinations completed through actual director/carousel; the later scene is part of an explicitly fictional setup."
+      ]
+    },
+    {
+      "taskId": "support-play--micro-challenge",
+      "verdict": "approved",
+      "reason": "Choice index 0 gives the requested hint while retaining search; distinct match pairs separate independent effort, a hint and an ending.",
+      "evidence": [
+        "The ordered hiding episode has a supplied chronology and is framed as guided reconstruction. Correct and incorrect answers agree with actual validators; no universal or timed protocol is inferred."
+      ]
+    },
+    {
+      "taskId": "support-big-feelings--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Directly resolves the fallen-tower question with support plus a safety boundary, without requiring a child explanation or a fixed calming time.",
+      "evidence": [
+        "rcn-support-strong-feelings: support while distressed, maintain safety, talk about alternatives after settling; rcn-regulation-develops: individual capacity and context.",
+        "Actual draft bytes read; parseExplainer/parsePresentation accepted. All 3 story branches completed at answer; both challenge validator trios accepted using actual learning-model exports."
+      ]
+    },
+    {
+      "taskId": "support-big-feelings--micro-worked-example",
+      "verdict": "approved",
+      "reason": "Concrete fictional setup and caregiver choices show immediate safety, acknowledging distress, and a later participation cue; the later child response is a supplied assumption rather than an outcome promise.",
+      "evidence": [
+        "rcn-support-strong-feelings: support while distressed, maintain safety, talk about alternatives after settling; rcn-regulation-develops: individual capacity and context.",
+        "Actual draft bytes read; parseExplainer/parsePresentation accepted. All 3 story branches completed at answer; both challenge validator trios accepted using actual learning-model exports."
+      ]
+    },
+    {
+      "taskId": "support-big-feelings--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "Rendered SVG makes the compatibility of emotional support and a boundary legible. Alt, caption and prose retain the same insight and the no-forced-touch/no-countdown limits.",
+      "evidence": [
+        "rcn-support-strong-feelings: support while distressed, maintain safety, talk about alternatives after settling; rcn-regulation-develops: individual capacity and context.",
+        "Actual draft bytes read; parseExplainer/parsePresentation accepted. All 3 story branches completed at answer; both challenge validator trios accepted using actual learning-model exports.",
+        "Reviewer rendered the actual SVG with sharp and inspected its image: readable labels, no clipping, equivalent information preserved; no browser/native-device claim."
+      ]
+    },
+    {
+      "taskId": "support-big-feelings--micro-comparison",
+      "verdict": "approved",
+      "reason": "Compares support during overwhelm with problem solving after a readiness cue on the same task, retaining both responses and a conditional conclusion.",
+      "evidence": [
+        "rcn-support-strong-feelings: support while distressed, maintain safety, talk about alternatives after settling; rcn-regulation-develops: individual capacity and context.",
+        "Actual draft bytes read; parseExplainer/parsePresentation accepted. All 3 story branches completed at answer; both challenge validator trios accepted using actual learning-model exports."
+      ]
+    },
+    {
+      "taskId": "support-big-feelings--micro-interactive-story",
+      "verdict": "approved",
+      "reason": "All three checkpoint choices include misconception-specific feedback and reach the explained answer through valid forward branches; the possible later response is explicitly fictional.",
+      "evidence": [
+        "rcn-support-strong-feelings: support while distressed, maintain safety, talk about alternatives after settling; rcn-regulation-develops: individual capacity and context.",
+        "Actual draft bytes read; parseExplainer/parsePresentation accepted. All 3 story branches completed at answer; both challenge validator trios accepted using actual learning-model exports."
+      ]
+    },
+    {
+      "taskId": "support-big-feelings--micro-challenge",
+      "verdict": "approved",
+      "reason": "Revision-2 answer now resolves the crayon scenario. Choice and distinct match pairs are defensible; order uses the stated immediate risk and later cue, and explains that safety/reassurance may overlap.",
+      "evidence": [
+        "rcn-support-strong-feelings: support while distressed, maintain safety, talk about alternatives after settling; rcn-regulation-develops: individual capacity and context.",
+        "Actual draft bytes read; parseExplainer/parsePresentation accepted. All 3 story branches completed at answer; both challenge validator trios accepted using actual learning-model exports."
+      ]
+    },
+    {
+      "taskId": "notice-and-seek-support--micro-question-explainer",
+      "verdict": "approved",
+      "reason": "Revision 2 directly says a completed checklist is unnecessary before raising a concern and distinguishes the information types.",
+      "evidence": [
+        "Observation describes a change; screening uses research-based tools with trained professionals; the checklist is not equated with diagnosis.",
+        "Answer names a GP route and explicitly excludes more notes/checklist as prerequisites. No US age schedule or waiting interval is imported."
+      ]
+    },
+    {
+      "taskId": "notice-and-seek-support--micro-worked-example",
+      "verdict": "approved",
+      "reason": "Revision 2 turns Jo’s concrete concern into a complete, bounded conversation opener.",
+      "evidence": [
+        "Supplied fictional loss of waving supports contacting a professional; steps distinguish description from cause or diagnosis.",
+        "Worked message names the change and requests discussion/screening without claiming a condition or requiring further observation first."
+      ]
+    },
+    {
+      "taskId": "notice-and-seek-support--micro-visual-concept",
+      "verdict": "approved",
+      "reason": "Revision 2 uses parallel information panels plus a separate concern action rather than a mandatory clinical pathway.",
+      "evidence": [
+        "SVG source aligns who/method for ordinary observation and formal screening; no clinical sequence arrows, ages, scores or diagnoses appear.",
+        "The separate action panel explicitly permits contact without more notes/checklist. Explanation, alt text and caption preserve this relationship; parent reviewer handles rendered fit.",
+        "Reviewer rendered the actual SVG with sharp and inspected its image: readable labels, no clipping, equivalent information preserved; no browser/native-device claim."
+      ]
+    },
+    {
+      "taskId": "notice-and-seek-support--micro-comparison",
+      "verdict": "approved",
+      "reason": "Revision 3 compares compatible purpose/method/meaning dimensions and resolves Mara’s actual situation.",
+      "evidence": [
+        "Integrated slides pair observations and screening on the same criteria, retaining their shared developmental subject and distinct evidential roles.",
+        "Final slide says Mara’s notes/checklist are not formal screening and permits timely contact without further collection."
+      ]
+    },
+    {
+      "taskId": "notice-and-seek-support--micro-interactive-story",
+      "verdict": "approved",
+      "reason": "Revision 2 makes seeking help available on every branch, with complete corrective feedback and a bounded resolution.",
+      "evidence": [
+        "Three choices distinguish timely contact, delaying for notes and using a checklist diagnostically; only timely contact is accepted.",
+        "Wrong paths pass through no-gate then conversation/distinguish/resolution; all 3 complete option paths reach the answer.",
+        "Conversation opener describes the lost gesture and asks about screening; no branch assigns a diagnosis, waits for a birthday or imposes a checklist requirement."
+      ]
+    },
+    {
+      "taskId": "notice-and-seek-support--micro-challenge",
+      "verdict": "approved",
+      "reason": "Revision 2 gives defensible answers and clearly limits the ordered activity to guided message-writing.",
+      "evidence": [
+        "Choice index 2 is correct for the explicitly lost skill. Index 0 improperly delays contact; index 1 improperly uses a milestone checklist to determine cause.",
+        "Matching separates observation, screening and seeking a conversation. Ordered concern/change/request clauses follow the stated message structure and are not represented as a required care sequence.",
+        "Final answer matches Tali’s setup and excludes more notes/checklist prerequisites."
+      ]
+    }
+  ],
+  "pack": {
+    "verdict": "approved",
+    "reason": "Six ordered lessons and 18 guided games preserve the selected drafts through explicit assembly mappings. Checked exact question/explanation/answer/steps, selected slides and stories, game definitions, course order and source task IDs; the worked example fallback text is the unchanged joined step bodies. Actual parseLearningMaterial and microStreamCourses accept the pack; all 34 authored drafts parse, both skips are justified, and all 24 paths across five authored stories reach one explained answer while retaining selected feedback and blocking at unanswered checkpoints. Six SVGs were rendered and inspected; the portable app pack carries complete equivalent text, while diagrams are provided in the accompanying reader. Three course-specific model tests pass. This is independent AI-assisted editorial/source review, not clinical certification, native/browser QA, or evidence of learner mastery."
+  }
+}

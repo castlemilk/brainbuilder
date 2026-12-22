@@ -1,0 +1,11 @@
+{
+  "id": "dp-word-boundaries--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-prefixes"
+  ],
+  "objective": "Define an exclusive-prefix state.",
+  "status": "skipped",
+  "reason": "The objective Define an exclusive-prefix state. is resolved through its state transition and changed-case application. The existing pitfall (A dictionary suffix is insufficient if its starting prefix is unreachable.) supplies the relevant boundary; a standalone alternatives card would repeat that boundary without adding a new decision for this objective."
+}

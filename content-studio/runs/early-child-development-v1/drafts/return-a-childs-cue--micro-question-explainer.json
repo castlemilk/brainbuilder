@@ -1,0 +1,17 @@
+{
+  "id": "return-a-childs-cue--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "harvard-serve-return",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Choose a responsive next turn that follows a young child's cue and leaves room for their response or a break.",
+  "content": {
+    "title": "What if the child does not say a word?",
+    "question": "A child points at a passing bus and looks toward you. How could you return that cue without requiring a spoken answer?",
+    "explanation": "In this fictional moment, the pointing and look already give the adult something to respond to: the bus has caught the child’s interest. A return could be a warm acknowledgement and a few relevant words, such as “A bus!” Then leave room for the child’s turn. A look, movement or sound can contribute; a spoken answer is not required. If the child signals a change or an ending, the adult can follow that cue too.\n\nThe purpose is an exchange around the child’s focus, not a test of whether they can repeat a word. There is no prescribed waiting interval or guaranteed response. Ordinary moments offer opportunities, and no caregiver needs to respond perfectly every time. Stress and access to support can affect those opportunities.",
+    "answer": "Acknowledge the bus, perhaps with “A bus!”, and leave a turn open. A look, movement or sound can be a contribution; do not require a spoken reply. Follow signals for a change or a break. Responsive exchanges are small opportunities to connect, not a demand for perfect parenting or a guaranteed child response."
+  }
+}

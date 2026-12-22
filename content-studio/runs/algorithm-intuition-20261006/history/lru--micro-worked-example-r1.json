@@ -1,0 +1,33 @@
+{
+  "id": "lru--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "objective": "Track successful reads, misses and overwrites to identify the true least-recent resident and final cache membership.",
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics",
+    "princeton-hash",
+    "ecma-map"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "A read changes who gets put away",
+    "question": "Capacity is 2. Initial recency is [C,A], most recent first. get(A) succeeds; then put(B) inserts a new key. Select the ONE key evicted.",
+    "explanation": "Initial resident order: most recent C → least recent A. Operations: get(A) hit, put(B) new. This is an original constructed teaching case.",
+    "steps": [
+      {
+        "title": "Read the exact board",
+        "body": "C: Initially most recent; A: Initially least recent; read succeeds; B: New key arriving"
+      },
+      {
+        "title": "Apply the rule",
+        "body": "After the successful read, A goes to the front. C is now the least-recent resident when B arrives."
+      },
+      {
+        "title": "Check the result",
+        "body": "get(A) turns [C,A] into [A,C]. Insert B at the front: [B,A,C]. Capacity 2 removes tail C, leaving [B,A]. Recent successful use, not original insertion order, decides eviction."
+      }
+    ],
+    "answer": "C. get(A) turns [C,A] into [A,C]. Insert B at the front: [B,A,C]. Capacity 2 removes tail C, leaving [B,A]. Recent successful use, not original insertion order, decides eviction."
+  }
+}

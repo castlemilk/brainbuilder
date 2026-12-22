@@ -1,0 +1,22 @@
+{
+  "id": "dp-tabulation--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 2,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Read dependencies as an evaluation order.",
+  "status": "draft",
+  "content": {
+    "title": "Which cell must be solved first?",
+    "question": "Which Fibonacci cell can be computed next, and why must its dependencies come first?",
+    "explanation": "ways[i] counts ordered routes to exactly i using moves of 1 or 3. For original target 6 the table holds [1,1,1,2,3,4,6]. An increasing order is safe because a route must start at an earlier position. A descending loop would read zeros that are merely uncomputed, not proved unreachable. ways[6] = ways[5] + ways[3] = 4 + 2 = 6. No recursion is needed because all dependencies point backward.",
+    "answer": "Turn dependencies into a safe bottom-up order, using routes with moves of 1 or 3. Before computing i, every valid predecessor cell is complete; after computing it, the prefix through i is correct."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-tabulation.svg",
+    "alt": "Moves 1 or 3; null means not evaluated yet. Rows [\"ways\"], columns [\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\"], values [[1,1,1,2,3,4,6]]. ways[6] = ways[5] + ways[3] = 4 + 2 = 6. No recursion is needed because all dependencies point backward.",
+    "caption": "ways[6] = ways[5] + ways[3] = 4 + 2 = 6. No recursion is needed because all dependencies point backward."
+  }
+}

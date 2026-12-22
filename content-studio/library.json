@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "orchestrator": "knowledge-course-authoring",
+  "reviewer": "micro-content-review",
+  "generators": [
+    {
+      "skill": "micro-question-explainer",
+      "format": "Question \u2192 explanation \u2192 answer"
+    },
+    {
+      "skill": "micro-worked-example",
+      "format": "Worked example"
+    },
+    {
+      "skill": "micro-visual-concept",
+      "format": "Concept + image or diagram"
+    },
+    {
+      "skill": "micro-comparison",
+      "format": "Comparison slides"
+    },
+    {
+      "skill": "micro-interactive-story",
+      "format": "Directed interactive story"
+    },
+    {
+      "skill": "micro-challenge",
+      "format": "Games, quizzes and puzzles"
+    }
+  ],
+  "preparation": ["micro-content-design"]
+}

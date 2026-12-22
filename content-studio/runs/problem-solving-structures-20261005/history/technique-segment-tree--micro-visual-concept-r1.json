@@ -1,0 +1,22 @@
+{
+  "id": "technique-segment-tree--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "cmu-range-queries"
+  ],
+  "objective": "State what every internal node summarizes and rebuild its ancestors after either an increase or a decrease.",
+  "status": "draft",
+  "content": {
+    "title": "Segment trees: what if a range needs a minimum?",
+    "question": "Segment trees: what if a range needs a minimum?",
+    "explanation": "A four-leaf illustration of the same rule: each parent stores its interval's minimum. The worked five-value case adds padding to eight leaves; the meaning of every parent remains the same. Store each interval's minimum above the minima of its two halves. min(min(A),min(B)) equals the minimum of their union; regrouping is safe because min is associative. A point assignment changes only its leaf and ancestors. A query combines a small disjoint cover of the requested interval, so it needs no inverse. For example, [1,9,4] and [1,9,7] both have prefix minima 1 through position 0 and through position 2, yet their minima on [1,3) differ: 4 versus 7. Those identical prefix summaries have discarded the information a subtraction trick would need.",
+    "answer": "Combine disjoint interval minima, repair one root path after an assignment, and distinguish associative aggregation from prefix subtraction. Every internal node is the minimum of its two children over a fixed interval. Query accumulator best summarizes already-selected disjoint blocks; the moving bounds enclose exactly the unselected part. Positive infinity is the identity for min, including padded leaves and an empty query."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/technique-segment-tree.svg",
+    "alt": "A smaller four-value range-minimum tree for [8,3,6,2]. Leaves are index 0 value 8, index 1 value 3, index 2 value 6, index 3 value 2. The left parent covers [0,2) with minimum 3, the right parent covers [2,4) with minimum 2, and the root covers [0,4) with minimum 2.",
+    "caption": "A four-leaf illustration of the same rule: each parent stores its interval's minimum. The worked five-value case adds padding to eight leaves; the meaning of every parent remains the same."
+  }
+}

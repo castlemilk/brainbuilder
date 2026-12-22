@@ -1,0 +1,29 @@
+{
+  "id": "dp-grid--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Define a two-dimensional count state.",
+  "status": "draft",
+  "content": {
+    "title": "A blocked destination",
+    "question": "A blocked cell has 3 routes to its above neighbor and 2 to its left neighbor. What value is stored at the blocked cell?",
+    "explanation": "Routes may not enter blocked cells. The state counts routes ending at the current cell.",
+    "answer": "All proposed incoming routes would enter a forbidden cell. Store zero; its neighbors keep their own valid counts."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "A blocked cell has 3 routes to its above neighbor and 2 to its left neighbor. What value is stored at the blocked cell?",
+      "options": [
+        "0, because no legal route may end there.",
+        "5, because above and left always add.",
+        "1, because every cell has one empty route."
+      ],
+      "answer": 0,
+      "explanation": "Store zero; its neighbors keep their own valid counts."
+    }
+  ]
+}

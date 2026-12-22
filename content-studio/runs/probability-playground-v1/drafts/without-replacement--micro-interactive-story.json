@@ -1,0 +1,68 @@
+{
+  "id": "without-replacement--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-replacement", "openstax-equally-likely", "authoring-checks"],
+  "objective": "Update the next-draw probability when a known counter is removed without replacement.",
+  "content": {
+    "title": "The counter left the bag",
+    "question": "B1 is known blue and stays out. Which probability describes the next draw?",
+    "explanation": "The scene makes the state transition visible. Removing B1 changes the numerator because B1 was favourable and changes the denominator because one counter left. The learner must update both counts before taking the ratio.",
+    "answer": "Two blue counters remain among five total, so P(blue next)=2/5. Without replacement, use the remaining sample space rather than the original 3/6."
+  },
+  "story": {
+    "version": 1,
+    "id": "without-replacement-state-story",
+    "revision": 1,
+    "title": "Recount after removal",
+    "entry": "remove-known",
+    "scenes": [
+      {
+        "id": "remove-known",
+        "kind": "explain",
+        "title": "One known counter leaves",
+        "durationMs": 6000,
+        "beats": [
+          {"atMs": 0, "caption": "The starting bag has B1, B2, B3, R1, R2 and Y1: 3 blue among 6.", "visual": {"kind": "statement", "items": ["blue: 3", "non-blue: 3", "total: 6"], "emphasis": 0}},
+          {"atMs": 2000, "caption": "B1 is drawn and set aside. It is known blue, and the rule says it will not return.", "visual": {"kind": "steps", "items": ["draw B1", "B1 is blue", "do not replace B1"], "emphasis": 2}},
+          {"atMs": 4000, "caption": "The next draw is uniform over the five counters still inside. Count their blue members.", "visual": {"kind": "statement", "items": ["B2", "B3", "R1, R2, Y1", "five remain"], "emphasis": 3}}
+        ],
+        "next": "choose-updated"
+      },
+      {
+        "id": "choose-updated",
+        "kind": "checkpoint",
+        "title": "Choose the updated ratio",
+        "prompt": "Which ratio uses the remaining blue counters over the remaining total?",
+        "options": [
+          {"id": "two-over-five", "label": "2/5: B2 and B3 among five counters", "feedback": "Correct. Removing B1 leaves two blue counters and five counters in the sample space.", "correct": true, "next": "finish-update"},
+          {"id": "three-over-five", "label": "3/5: keep the old blue count", "feedback": "The denominator changed, but B1 was blue and left too. Recount the favourable counters as well.", "correct": false, "next": "repair-update"},
+          {"id": "two-over-six", "label": "2/6: update blue but keep the old total", "feedback": "A removed counter is no longer a possible next outcome, so the total must fall from six to five.", "correct": false, "next": "repair-update"}
+        ]
+      },
+      {
+        "id": "repair-update",
+        "kind": "explain",
+        "title": "Update numerator and denominator",
+        "durationMs": 4000,
+        "beats": [
+          {"atMs": 0, "caption": "B1 was one favourable outcome, so blue falls from 3 to 2.", "visual": {"kind": "statement", "items": ["original blue: 3", "removed: B1", "remaining blue: 2"], "emphasis": 2}},
+          {"atMs": 2000, "caption": "One counter left the bag, so total falls from 6 to 5. Combine the updated counts as 2/5.", "visual": {"kind": "steps", "items": ["remaining blue: 2", "remaining total: 5", "P(blue)=2/5"], "emphasis": 2}}
+        ],
+        "next": "finish-update"
+      },
+      {
+        "id": "finish-update",
+        "kind": "explain",
+        "title": "The next probability",
+        "durationMs": 4000,
+        "beats": [
+          {"atMs": 0, "caption": "The remaining bag is B2, B3, R1, R2 and Y1: two favourable counters among five.", "visual": {"kind": "statement", "items": ["B2", "B3", "R1, R2, Y1", "2 blue / 5 total"], "emphasis": 3}},
+          {"atMs": 2000, "caption": "Therefore P(blue next)=2/5=0.4. A known removal changes the next-draw sample space.", "visual": {"kind": "steps", "items": ["2/5", "= 0.4", "= 40%"], "emphasis": 1}}
+        ],
+        "next": null
+      }
+    ]
+  }
+}

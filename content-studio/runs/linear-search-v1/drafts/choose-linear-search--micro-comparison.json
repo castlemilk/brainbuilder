@@ -1,0 +1,36 @@
+{
+  "id": "choose-linear-search--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["linear-definition", "linear-loop", "binary-contract"],
+  "objective": "Choose a direct scan for an unsorted array without preprocessing, trace its first-match result, and explain its comparison cost.",
+  "content": {
+    "title": "Scan or halve? Check the input first",
+    "question": "For one lookup of 6 in the unsorted array [9, 3, 6, 1], with no sorting or index-building first, should you scan in order or halve the search range?",
+    "explanation": "Compare the methods on the same task. Input requirement: linear search accepts the existing unsorted array; binary search requires a sorted array. Next action: linear search tests each value in order until the first match; binary search compares a midpoint and uses ordering to discard an impossible half. Comparison cost: linear search can inspect n values in the worst case; binary search needs O(log n) comparisons once its sorted-input requirement is satisfied. That comparison count does not include any work needed to prepare the input. In this scenario, scanning 9, then 3, then 6 returns zero-based index 2 after three comparisons. Halving this unsorted array would lack the ordering evidence that makes binary search safe.",
+    "answer": "Choose a direct linear scan for this unsorted array with no preprocessing: it returns index 2 after three comparisons. The trade-off is O(n) comparisons in the worst case, with O(1) extra space. If the array is already sorted, binary search's O(log n) comparison strategy becomes available; repeated lookups may instead justify preprocessing. This is a choice under stated conditions, not a claim that linear search is always fastest."
+  },
+  "slides": [
+    {
+      "title": "1. Compare the input requirement",
+      "body": "Task: find 6 in [9, 3, 6, 1] once, without sorting or building an index. Linear search can use the array as it is. Binary search needs sorted input before its elimination rule is valid. The input condition comes before the speed comparison."
+    },
+    {
+      "title": "2. Compare the next action",
+      "body": "Linear search: compare the next value with the target, then advance after a mismatch. Binary search: compare the midpoint and discard the half that sorted order proves cannot contain the target. Both make comparisons, but only the second relies on ordering evidence."
+    },
+    {
+      "title": "3. Compare costs under valid conditions",
+      "body": "Linear search: up to n comparisons in the worst case; the first element matching gives O(1) best-case work. Binary search: O(log n) comparisons on sorted input. These are search comparison costs, not a total that includes sorting or building an index."
+    },
+    {
+      "title": "4. Apply the distinction to this array",
+      "body": "Scan 9: no match. Scan 3: no match. Scan 6: found at zero-based index 2 after three comparisons. Return immediately; do not inspect 1. Binary search cannot justify discarding half of this unsorted array from a midpoint comparison."
+    },
+    {
+      "title": "5. State the conditional choice",
+      "body": "For this one-off unsorted lookup without preprocessing, use a direct scan and accept its possible O(n) search cost. Already sorted input permits binary search's O(log n) comparisons. Repeated lookups may justify preprocessing. Choose from the input and workload, rather than declaring one method universally fastest."
+    }
+  ]
+}

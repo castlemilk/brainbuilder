@@ -1,0 +1,35 @@
+{
+  "id": "return-a-childs-cue--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "harvard-serve-return",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Choose a responsive next turn that follows a young child's cue and leaves room for their response or a break.",
+  "content": {
+    "title": "Follow the bus, then let the moment end",
+    "question": "In this fictional exchange, how does Jo follow Mina’s interest and then respect her signal to finish?",
+    "explanation": "Mina and Jo are looking out of a window. Mina points at a passing bus and makes a sound. Later in this specified case, Mina turns away and signals that she wants to finish. These are invented setup facts, not age expectations or predicted effects of Jo’s response. Follow how Jo uses each cue to decide her next turn.",
+    "steps": [
+      {
+        "title": "Notice the shared focus",
+        "body": "Mina points at the bus and makes a sound. Jo looks at what Mina is indicating. The cue is about the bus, so Jo has a concrete interest to join."
+      },
+      {
+        "title": "Return that interest",
+        "body": "Jo says, “A bus!” Her words acknowledge Mina’s focus. She does not ask Mina to earn the next turn by saying the word correctly."
+      },
+      {
+        "title": "Leave room",
+        "body": "Jo pauses instead of filling the space with more questions. A look, movement or sound could be Mina’s contribution; this example does not require one or set a waiting interval."
+      },
+      {
+        "title": "Use the new cue",
+        "body": "In this fictional case, Mina turns away and signals she wants to finish. Jo lets the exchange end. Ending is a responsive choice when the cue has changed."
+      }
+    ],
+    "answer": "Jo joined Mina’s interest, acknowledged it and left room for another turn. When Mina signalled she wanted to finish, Jo let the exchange end. The transferable idea is to respond to the cue that is present, including a cue for a break, rather than complete a fixed script."
+  }
+}

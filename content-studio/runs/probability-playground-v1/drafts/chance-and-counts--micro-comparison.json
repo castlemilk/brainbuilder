@@ -1,0 +1,28 @@
+{
+  "id": "chance-and-counts--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": ["openstax-equally-likely", "authoring-checks"],
+  "objective": "Calculate a probability from favourable and total equally likely outcomes in a simple bag model.",
+  "content": {
+    "title": "Which bag makes blue more likely?",
+    "question": "Both bags are well mixed. Bag A has 3 blue of 6 counters; Bag B has 4 blue of 10. Which gives the larger blue probability?",
+    "explanation": "Compare the same event—drawing blue—using the same rule in each bag. Bag A has favourable/total = 3/6 = 1/2 = 0.50. Bag B has 4/10 = 2/5 = 0.40. The raw favourable count alone cannot decide: Bag B has more blue counters, but it also has more non-blue counters. A probability compares the favourable count with its own total.",
+    "answer": "Bag A is more likely to produce blue: 3/6=0.50 versus Bag B's 4/10=0.40. Choose the bag with the larger favourable-to-total ratio; a larger blue count by itself is not enough."
+  },
+  "slides": [
+    {
+      "title": "Hold the question steady",
+      "body": "The shared event is 'draw blue' from a uniformly mixed bag. For each bag, count blue counters and all counters, then compare the two ratios."
+    },
+    {
+      "title": "Bag A",
+      "body": "Three blue counters among six total gives P(blue)=3/6=1/2=0.50. Half of the equally likely counters are favourable."
+    },
+    {
+      "title": "Bag B and the decision",
+      "body": "Four blue among ten gives P(blue)=4/10=2/5=0.40. Bag A wins for this question because 0.50 is larger than 0.40; compare ratios, not favourable counts alone."
+    }
+  ]
+}

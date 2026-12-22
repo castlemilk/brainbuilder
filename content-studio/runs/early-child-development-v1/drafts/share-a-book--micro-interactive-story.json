@@ -1,0 +1,163 @@
+{
+  "id": "share-a-book--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "rcn-shared-reading",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Turn a shared-book moment into a two-way exchange by following the child's interest and responding without requiring a correct spoken answer.",
+  "content": {
+    "title": "The train, then the closed book",
+    "question": "How could you follow a child’s interest when sharing a picture book—and respond when that interest ends?",
+    "explanation": "A child’s point or sound can start a shared-book exchange. A relevant adult comment adds words to that focus and leaves room for another turn. Later, a clear signal to finish changes what a responsive turn looks like. Follow these two moments without making a correct word or the final page a condition for stopping.",
+    "answer": "Respond to the picture the child chose, leave room for any kind of contribution, and respect a clear end cue. A shared story does not require a correct word or a completed book."
+  },
+  "story": {
+    "version": 1,
+    "id": "share-a-book-train-story",
+    "revision": 2,
+    "title": "The train, then the closed book",
+    "entry": "train-picture",
+    "scenes": [
+      {
+        "id": "train-picture",
+        "kind": "explain",
+        "title": "A picture has caught their eye",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Fictional setup: your child points at a train in the picture book and makes a sound. You have not reached the end of the page.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "Child’s focus: the train",
+                "Child’s contribution: a point and a sound"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "offer-a-turn"
+      },
+      {
+        "id": "offer-a-turn",
+        "kind": "checkpoint",
+        "title": "Choose your next turn",
+        "prompt": "Which response follows this child’s contribution without requiring a correct word?",
+        "options": [
+          {
+            "id": "name-and-pause",
+            "label": "“A train!” Then leave room for their turn.",
+            "feedback": "This responds to the chosen picture and leaves room for a look, movement, sound or words. The child does not have to repeat “train.”",
+            "correct": true,
+            "next": "new-cue"
+          },
+          {
+            "id": "require-train",
+            "label": "“Say train first; then we can turn the page.”",
+            "feedback": "That makes a correct spoken word the condition for continuing. You can add the word yourself and welcome the contribution the child is already making.",
+            "correct": false,
+            "next": "a-turn-is-more-than-a-word"
+          },
+          {
+            "id": "finish-the-text",
+            "label": "Keep reading the printed sentences before responding.",
+            "feedback": "Finishing the printed text is not required here. You can pause at the train and respond to the child’s interest.",
+            "correct": false,
+            "next": "a-turn-is-more-than-a-word"
+          }
+        ]
+      },
+      {
+        "id": "a-turn-is-more-than-a-word",
+        "kind": "explain",
+        "title": "A point is already a contribution",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "A shared book can include pictures, comments and gestures. Try a short comment on the train, then leave room; this is an invitation, not a spoken-word test.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "Same picture",
+                "A relevant adult response",
+                "Room for the child"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "new-cue"
+      },
+      {
+        "id": "new-cue",
+        "kind": "explain",
+        "title": "A new cue changes the moment",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Later, the child closes the book and says, “All done.” The cue has changed.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "The book is closed",
+                "The child says “All done”"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": "respond-to-ending"
+      },
+      {
+        "id": "respond-to-ending",
+        "kind": "checkpoint",
+        "title": "Let the story finish",
+        "prompt": "What response fits the cue now?",
+        "options": [
+          {
+            "id": "accept-ending",
+            "label": "“All done.” Put the book aside.",
+            "feedback": "Acknowledge the clear end cue. It is fine not to finish the book; a story, song or another book can be offered another time.",
+            "correct": true,
+            "next": "resolution"
+          },
+          {
+            "id": "require-last-page",
+            "label": "“We need to read the last page before we stop.”",
+            "feedback": "The book does not need to be completed. Requiring the last page overlooks the child’s clear signal to finish.",
+            "correct": false,
+            "next": "resolution"
+          }
+        ]
+      },
+      {
+        "id": "resolution",
+        "kind": "explain",
+        "title": "Keep the exchange responsive",
+        "durationMs": 1000,
+        "beats": [
+          {
+            "atMs": 0,
+            "caption": "Respond to the picture the child chose, leave room for any kind of contribution, and respect a clear end cue. A shared story does not require a correct word or a completed book.",
+            "visual": {
+              "kind": "statement",
+              "items": [
+                "Follow the interest",
+                "Leave room",
+                "Respect the ending"
+              ],
+              "emphasis": 0
+            }
+          }
+        ],
+        "next": null
+      }
+    ]
+  }
+}

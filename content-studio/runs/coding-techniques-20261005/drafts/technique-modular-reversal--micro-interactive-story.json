@@ -1,0 +1,11 @@
+{
+  "id": "technique-modular-reversal--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog"
+  ],
+  "objective": "Normalize a rotation count before moving values.",
+  "status": "skipped",
+  "reason": "The learner can step through why do three reversals rotate a sequence? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}

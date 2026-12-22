@@ -1,0 +1,22 @@
+{
+  "id": "dp-memoization--micro-visual-concept",
+  "skill": "micro-visual-concept",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-foundations"
+  ],
+  "objective": "Distinguish a missing result from a zero result.",
+  "status": "draft",
+  "content": {
+    "title": "How do you reuse an answer safely?",
+    "question": "How do you reuse an answer safely?",
+    "explanation": "memo[k] stores F(k) after it has been fully solved. An absent key means not solved yet, while zero is a legitimate saved value. The first request for k performs its work; later requests perform a lookup. For target 7 there are six nonbase keys, 2 through 7. Each is computed once, although it may be requested several times. F(7) reads saved F(6) = 8 and F(5) = 5 and saves 13. All keys 0 through 7 are now complete.",
+    "answer": "Cache completed results by the full state key, including valid zero answers. Every key present in memo maps to the correct completed Fibonacci value; every absent key remains unsolved."
+  },
+  "media": {
+    "status": "ready",
+    "path": "media/dp-memoization.svg",
+    "alt": "Completed memo entries after returning subcalls for target 7. Rows [\"memo\"], columns [\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"], values [[0,1,1,2,3,5,8,13]]. F(7) reads saved F(6) = 8 and F(5) = 5 and saves 13. All keys 0 through 7 are now complete.",
+    "caption": "F(7) reads saved F(6) = 8 and F(5) = 5 and saves 13. All keys 0 through 7 are now complete."
+  }
+}

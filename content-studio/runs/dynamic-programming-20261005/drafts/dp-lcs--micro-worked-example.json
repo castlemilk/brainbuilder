@@ -1,0 +1,34 @@
+{
+  "id": "dp-lcs--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-prefixes"
+  ],
+  "objective": "Distinguish subsequence from contiguous substring.",
+  "status": "draft",
+  "content": {
+    "title": "How do two prefixes share a subsequence?",
+    "question": "What does commonLength return for the constructed teaching input, and why?",
+    "explanation": "Input: [\"CAB\",\"ACB\"]. length[i][j] is the longest common subsequence length of a[0:i] and b[0:j]. These are prefix lengths, not character positions. If a[i-1] equals b[j-1], length[i][j] = 1 + length[i-1][j-1]. Otherwise take max(length[i-1][j], length[i][j-1]). length[0][j] = length[i][0] = 0: an empty string shares no characters with another string.",
+    "steps": [
+      {
+        "title": "Name both empty prefixes",
+        "body": "Row 0 and column 0 are zero. The answer for one empty prefix is a length, not the count of ways to choose an empty subsequence."
+      },
+      {
+        "title": "Match or skip in the first row",
+        "body": "For prefix C versus AC, the final C matches: 1 + length[0][1] = 1. Against ACB, skip B and keep that length."
+      },
+      {
+        "title": "Keep order through a mismatch",
+        "body": "CA versus AC has mismatching final letters A and C. Above and left both give 1, so length[2][2] = 1; matching both out of order is forbidden."
+      },
+      {
+        "title": "Extend the smaller paired prefixes",
+        "body": "CAB and ACB end in B. The diagonal smaller-prefix value is 1, so the final length is 2. Both AB and CB are valid common subsequences."
+      }
+    ],
+    "answer": "Verified result: 2. Every completed cell is the optimal length for its labelled pair of prefixes, independent of which matching subsequence achieves it."
+  }
+}

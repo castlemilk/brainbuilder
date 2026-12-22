@@ -1,0 +1,15 @@
+{
+  "positive": "Locked overhead camera. A clean dark navy desk with three unlabelled cream index cards and small brass tokens. One token slides to connect two cards, then pauses. Restrained educational motion graphics, clear shapes, warm soft lighting, no camera shake, no lettering. Leave the upper third empty for precise titles composited later.",
+  "negative": "words, letters, numbers, code, subtitles, watermark, logo, clutter, blur, flicker, warped objects, camera movement",
+  "seed": 31057,
+  "width": 512,
+  "height": 288,
+  "frames": 49,
+  "fps": 24,
+  "steps": 20,
+  "cfg": 5,
+  "output_prefix": "brainbuilder/intro",
+  "model": "wan2.2_ti2v_5B_fp16.safetensors",
+  "vae": "wan2.2_vae.safetensors",
+  "text_encoder": "umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+}

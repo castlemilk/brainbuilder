@@ -1,0 +1,12 @@
+{
+  "id": "technique-lower-bound--micro-comparison",
+  "skill": "micro-comparison",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-basics"
+  ],
+  "objective": "Maintain a lower-bound invariant over [lo,hi).",
+  "status": "skipped",
+  "reason": "The objective applies how do you find the first match, including duplicates? to a concrete state transition. Its costs and alternatives are addressed beside the worked pattern (Returning at first midpoint equality does not find the first duplicate.); a separate comparison entry would repeat that explanation without another decision to resolve."
+}

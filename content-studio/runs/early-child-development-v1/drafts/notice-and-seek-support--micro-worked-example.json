@@ -1,0 +1,32 @@
+{
+  "id": "notice-and-seek-support--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 2,
+  "status": "draft",
+  "sourceIds": [
+    "cdc-monitoring-screening",
+    "cdc-milestone-limits",
+    "rcn-development-domains"
+  ],
+  "objective": "Distinguish everyday developmental observations from formal screening and choose a timely professional conversation when concerned or when a child loses a skill.",
+  "content": {
+    "title": "Turn a concern into a conversation",
+    "question": "In this fictional case, what can Jo say when their child has stopped using a familiar skill and they do not know why?",
+    "explanation": "Fictional setup: Jo notices that their child no longer uses a familiar waving gesture they previously used. Jo is worried and has no completed checklist. We will work through a message Jo could use to start a professional conversation. The example does not identify a condition, set an age expectation or prescribe a clinical process.",
+    "steps": [
+      {
+        "title": "Name the observation",
+        "body": "Jo can describe the change: “My child used to wave goodbye and has stopped.” This reports something Jo noticed. It does not explain the cause or establish a diagnosis."
+      },
+      {
+        "title": "Choose what the concern calls for",
+        "body": "A lost skill is a reason to speak with a GP or child-health professional. Jo can make contact now; collecting further notes or finishing a checklist is not a condition for doing so."
+      },
+      {
+        "title": "Make a concrete request",
+        "body": "Jo could say: “I am concerned about this change. Can we discuss it and whether screening is needed?” Formal screening uses research-based tools with trained professionals to consider whether further evaluation is needed."
+      }
+    ],
+    "answer": "Jo can contact a GP or child-health professional and say, “My child used to wave goodbye and has stopped. I am concerned. Can we discuss this and whether screening is needed?” The observation supports a conversation; it is not a diagnosis. Jo does not need to gather more observations first."
+  }
+}

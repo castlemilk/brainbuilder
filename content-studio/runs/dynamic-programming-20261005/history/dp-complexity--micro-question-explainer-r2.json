@@ -1,0 +1,16 @@
+{
+  "id": "dp-complexity--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 2,
+  "sourceIds": [
+    "mit-dp-costs"
+  ],
+  "objective": "Derive work from state count and candidates per state.",
+  "status": "draft",
+  "content": {
+    "title": "Why is O(nW) not always polynomial in input length?",
+    "question": "Why does a numeric capacity create more DP states than its encoded bit length suggests?",
+    "explanation": "O(nW) is polynomial in the numeric value W, but binary representation uses only about log₂(W) bits for that number. A capacity can therefore make the table huge while adding few input characters. Compression reduces memory to O(W), but does not remove the W factor from time. State: The teaching function computes the ordinary once-only at-most knapsack table and also returns [optimalValue, allocatedCells, nonbaseCellsEvaluated]. Recurrence: For n items and capacity W, the table has (n+1)(W+1) cells and evaluates n(W+1) nonbase cells. Each cell tries at most skip and take. Base: The no-items row is initialized to zero, and every other table cell is allocated before evaluation. Counters record cells, not exact CPU instructions. Order: Allocate the table, then process item rows in order. Increment the transition-cell counter once for every nonbase capacity cell.",
+    "answer": "Count states and transition work, then distinguish numeric capacity from its encoded bit length. After i item rows, evaluated = i(W+1) and the first i rows have correct optimal values; allocated remains (n+1)(W+1)."
+  }
+}

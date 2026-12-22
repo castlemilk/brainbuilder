@@ -1,0 +1,31 @@
+{
+  "id": "monotonic-stack--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "objective": "Select which unresolved indices a new arrival settles and preserve equal-valued or already-resolved cases correctly.",
+  "sourceIds": [
+    "princeton-basics",
+    "public-catalog"
+  ],
+  "status": "draft",
+  "content": {
+    "title": "Answer the newest eligible note",
+    "question": "Processed temperatures are [73,71]; the unresolved stack is [day 0, day 1], bottom to top. Day 2 arrives with 72. Select ALL earlier days that this arrival settles for the strictly-warmer question.",
+    "explanation": "Before processing day 2: stack bottom day 0 (73), top day 1 (71). This is an original constructed teaching case.",
+    "steps": [
+      {
+        "title": "Read the exact board",
+        "body": "Day 0 · 73: Unresolved · bottom; Day 1 · 71: Unresolved · top; Day 2 · 72: Arriving now"
+      },
+      {
+        "title": "Apply the rule",
+        "body": "72 is greater than the top 71, but not greater than the older 73. The arriving day cannot already have a future warmer answer."
+      },
+      {
+        "title": "Check the result",
+        "body": "Pop day 1 because 72>71 and record distance 1. Stop at day 0 because 72≤73, then push day 2. The new unresolved stack is [0,2], representing temperatures [73,72]."
+      }
+    ],
+    "answer": "Day 1 · 71. Pop day 1 because 72>71 and record distance 1. Stop at day 0 because 72≤73, then push day 2. The new unresolved stack is [0,2], representing temperatures [73,72]."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "technique-heap-top-k--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-pq"
+  ],
+  "objective": "Implement sift-up and sift-down on an array-based binary heap.",
+  "status": "draft",
+  "content": {
+    "title": "Why should the largest-k heap expose its smallest member?",
+    "question": "What does heapRank return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [[5,1,8,8,3,10],3]. In a zero-based array heap, parent(i)=floor((i-1)/2), left(i)=2i+1, and right(i)=2i+2. Every parent is no greater than its children, which makes the root the minimum; the rest of the array is not globally sorted. Push into a vacant leaf and exchange upward while the parent rule fails. Once the heap contains k values, discard incoming values at or below the root; a larger incoming value replaces the root, then exchanges downward with the smaller child until order is restored. After each processed prefix the retained multiset consists of its k largest occurrences, or all occurrences if fewer than k. Consequently the heap minimum is the kth largest after all inputs. The exercise guarantees 1≤k≤n. Heap length never exceeds k and every parent is at most its children. After a prefix, it retains the largest min(k,prefix length) occurrences; duplicates occupy separate heap slots.",
+    "answer": "Result: 8. Heap length never exceeds k and every parent is at most its children. After a prefix, it retains the largest min(k,prefix length) occurrences; duplicates occupy separate heap slots.",
+    "steps": [
+      {
+        "title": "Fill the first k slots",
+        "body": "Teaching example: values=[5,1,8,8,3,10],k=3. Push 5, then 1 (sift above 5), then 8. Heap array is [1,5,8]; its minimum boundary is 1."
+      },
+      {
+        "title": "Admit a larger duplicate",
+        "body": "The next 8 is larger than root 1. Replace the root and sift down using the smaller child 5, producing [5,8,8]. Both occurrences of 8 count toward the top three."
+      },
+      {
+        "title": "Discard a weaker candidate",
+        "body": "The next value 3≤root 5, so it cannot improve the top-three multiset. Leave [5,8,8] unchanged."
+      },
+      {
+        "title": "Read the weakest retained member",
+        "body": "Replace 5 with 10 and sift down to get [8,10,8]. The retained multiset is {8,8,10}; root 8 is the third largest. Full descending ranks [10,8,8,5,3,1] confirm the result."
+      }
+    ]
+  }
+}

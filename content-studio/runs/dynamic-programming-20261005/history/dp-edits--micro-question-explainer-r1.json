@@ -1,0 +1,16 @@
+{
+  "id": "dp-edits--micro-question-explainer",
+  "skill": "micro-question-explainer",
+  "revision": 1,
+  "sourceIds": [
+    "mit-dp-prefixes"
+  ],
+  "objective": "Interpret all three edit dependencies.",
+  "status": "draft",
+  "content": {
+    "title": "Which final edit explains the cheapest transformation?",
+    "question": "Which final edit explains the cheapest transformation?",
+    "explanation": "The three candidates enumerate the possible final paid operation. Deletion consumes a source character, insertion consumes a target character, and replacement consumes both. Keeping the cheapest candidate gives an optimal transformation; a matching character needs no paid edit. State: cost[i][j] is the minimum unit-cost edits to transform source[0:i] into target[0:j]. Insert, delete, and replace each cost 1; matching costs 0. Recurrence: If final characters match, use cost[i-1][j-1]. Otherwise use 1 + min(cost[i-1][j] for delete, cost[i][j-1] for insert, cost[i-1][j-1] for replace). Base: cost[i][0] = i deletions; cost[0][j] = j insertions. cost[0][0] = 0. Order: Fill increasing source-prefix rows and target-prefix columns. Every chosen predecessor is above, left, or diagonal.",
+    "answer": "Minimize unit-cost insertions, deletions, and replacements over paired prefixes. Every completed cost cell is the cheapest transformation for its exact pair of labelled prefixes."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "created": "2026-11-12",
+  "id": "course-structures-v1",
+  "role": "decorative course-path illustration; not a teaching diagram",
+  "generationMode": "built-in image_gen",
+  "promptFile": "assets/learning-art/source/course-structures-v1.json",
+  "files": [
+    {
+      "path": "assets/learning-art/source/course-structures-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "alpha": true,
+      "bytes": 1439733,
+      "sha256": "845a7981c1a1a6498d6254b673be75ed5a8e44b1e3db72aee6d6c65f8d0ef679",
+      "export": "Original generation with exact prompt embedded"
+    },
+    {
+      "path": "apps/mobile/assets/learning-art/course-structures-v1.png",
+      "width": 960,
+      "height": 640,
+      "alpha": true,
+      "bytes": 381919,
+      "sha256": "d9d2233f13fe527654c251f94e570f5c44eca7b3d2e5e20a34cf47318d14a930",
+      "parent": "assets/learning-art/source/course-structures-v1.png",
+      "export": "Proportional maximum-edge 960px PNG; alpha retained; exact prompt embedded"
+    },
+    {
+      "path": "apps/web/public/images/art/course-structures-v1.png",
+      "width": 960,
+      "height": 640,
+      "alpha": true,
+      "bytes": 381919,
+      "sha256": "d9d2233f13fe527654c251f94e570f5c44eca7b3d2e5e20a34cf47318d14a930",
+      "parent": "assets/learning-art/source/course-structures-v1.png",
+      "export": "Proportional maximum-edge 960px PNG; alpha retained; exact prompt embedded"
+    }
+  ]
+}

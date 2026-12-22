@@ -1,0 +1,60 @@
+{
+  "id": "share-a-book--micro-challenge",
+  "skill": "micro-challenge",
+  "revision": 1,
+  "status": "draft",
+  "sourceIds": [
+    "rcn-shared-reading",
+    "harvard-responsive-turns"
+  ],
+  "objective": "Turn a shared-book moment into a two-way exchange by following the child's interest and responding without requiring a correct spoken answer.",
+  "content": {
+    "title": "Keep the next turn open",
+    "question": "In these fictional book-sharing moments, which adult choices follow the child’s contribution without requiring a spoken answer?",
+    "explanation": "A point, a connection to a familiar experience and a clear end cue call for different responses. Follow what the child contributes, offer a relevant turn and leave room. You can share a picture without requiring its spoken name, and end a book without reaching its last page. Use these ideas in the situations below.",
+    "answer": "Follow the child’s chosen focus, add a relevant comment and leave space for their turn. Accept a clear signal to finish. The shared moment can include looks, gestures, sounds and words without requiring a correct spoken answer."
+  },
+  "games": [
+    {
+      "kind": "choice",
+      "prompt": "Fictional scene: a child taps a moon picture, looks at you and says nothing. Which response follows that contribution without requiring a word?",
+      "options": [
+        "“Tell me moon before we go on.”",
+        "“A moon in the sky.” Then leave room for their turn.",
+        "Read the rest of the page before acknowledging the tap."
+      ],
+      "answer": 1,
+      "explanation": "Commenting on the moon follows the child’s focus without setting a spoken-answer condition. Requiring “moon” turns the exchange into a test; finishing the printed text first makes the page order more important than this cue. A look, gesture or sound can be a turn."
+    },
+    {
+      "kind": "match",
+      "prompt": "Match each fictional cue to the adult response that addresses its specific content. These are examples, not scripts every child must follow.",
+      "pairs": [
+        {
+          "term": "The child points to a pictured apple.",
+          "meaning": "Notice the apple and add a short comment about it."
+        },
+        {
+          "term": "The child says the pictured bus is like Grandma’s bus.",
+          "meaning": "Acknowledge that familiar connection and leave room to add more."
+        },
+        {
+          "term": "The child closes the book and says “All done.”",
+          "meaning": "Acknowledge the ending and put the book aside."
+        }
+      ],
+      "explanation": "Each response follows a different contribution: a pictured object, a connection the child made, or a clear end cue. No correct word or finished book is required. Other responsive wording can also fit these moments."
+    },
+    {
+      "kind": "order",
+      "prompt": "Rebuild this fictional exchange as narrated: the child points to a duck; the adult says “A duck in the water”; the child says “Quack”; the adult replies “Quack!” Order the stated events, not a rule for all reading.",
+      "items": [
+        "The child points to the duck.",
+        "The adult says, “A duck in the water.”",
+        "The child says, “Quack.”",
+        "The adult replies, “Quack!”"
+      ],
+      "explanation": "The order follows the supplied episode: point → adult comment → child sound → adult reply. The adult’s reply follows the child’s sound. This illustrates turns going both ways; it does not require another child to speak or reproduce this sequence."
+    }
+  ]
+}

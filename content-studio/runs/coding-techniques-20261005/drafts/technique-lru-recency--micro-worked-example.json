@@ -1,0 +1,37 @@
+{
+  "id": "technique-lru-recency--micro-worked-example",
+  "skill": "micro-worked-example",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-hash",
+    "princeton-basics",
+    "ecma-map"
+  ],
+  "objective": "Separate lookup order from recency order.",
+  "status": "draft",
+  "content": {
+    "title": "How do you find a key quickly and move it to most recent?",
+    "question": "What does recentCache return for the constructed worked input, and why?",
+    "explanation": "Constructed input: [2,[[\"put\",4,40],[\"put\",7,70],[\"get\",4],[\"put\",9,90],[\"get\",7],[\"get\",4]]]. A hash table locates a node by key; a doubly linked list locates its previous and next neighbors, allowing removal without scanning. Sentinel head and tail nodes simplify boundary updates. Insert immediately after head as most recent; tail.prev is least recent. A hit detaches and reinserts the same node, while a miss changes no recency. The public JavaScript reference uses Map insertion order with delete+set as a concise shortcut. ECMAScript promises average sublinear Map access, not a universal O(1) bound; expected O(1) uses the conventional hash-table model. The explicit list below makes the recency operations themselves O(1). Every resident key maps to exactly one linked node; the list and hash table contain the same residents. From head to tail, nodes are ordered most recently touched to least recently touched.",
+    "answer": "Result: [null,null,40,null,-1,40]. Every resident key maps to exactly one linked node; the list and hash table contain the same residents. From head to tail, nodes are ordered most recently touched to least recently touched.",
+    "steps": [
+      {
+        "title": "Fill a teaching cache",
+        "body": "Capacity 2: put key 4=40, then key 7=70. Recency order is [7,4]. Each put returns null; the list stores nodes while the table finds them by key."
+      },
+      {
+        "title": "Refresh a successful read",
+        "body": "get(4) returns 40. Detach 4 from its old neighbors and place it after head, giving [4,7]. A queue that ignored this read would keep the wrong eviction candidate."
+      },
+      {
+        "title": "Evict the true least recent",
+        "body": "put(9,90) gives [9,4,7], exceeding capacity. Remove tail.prev, key 7, from both structures. get(7) then misses with -1; get(4) returns 40 and refreshes its position."
+      },
+      {
+        "title": "Resolve special cases",
+        "body": "The checked outputs are [null,null,40,null,-1,40]. Updating an existing key refreshes the same resident rather than increasing size. At capacity 0, every inserted node is immediately evicted, and all reads miss."
+      }
+    ]
+  }
+}

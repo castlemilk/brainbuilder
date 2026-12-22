@@ -1,0 +1,392 @@
+1
+00:00:00,000 --> 00:00:05,780
+Imagine scanning 8, 3, 5, 3 while looking for a total of 6. The answer uses
+
+2
+00:00:05,780 --> 00:00:06,840
+the two 3's.
+
+3
+00:00:07,040 --> 00:00:11,460
+But why should the algorithm choose these positions? And how do we avoid checking
+
+4
+00:00:11,460 --> 00:00:11,800
+every
+
+5
+00:00:11,800 --> 00:00:16,160
+combination? We will build the exact twoSum function from the public exercise.
+
+6
+00:00:16,640 --> 00:00:20,720
+It accepts an integer array and an integer target. Return two different indices.
+
+7
+00:00:21,160 --> 00:00:25,520
+With the smaller index first, the chosen pair must have the smallest ending index,
+
+8
+00:00:25,520 --> 00:00:27,500
+Then the smallest starting index.
+
+9
+00:00:27,920 --> 00:00:30,460
+If no pair exists, return an empty array.
+
+10
+00:00:30,800 --> 00:00:34,460
+These ordering rules are part of correctness, not optional presentation.
+
+11
+00:00:34,920 --> 00:00:38,920
+A simple solution considers each ending position in increasing order and scans
+
+12
+00:00:38,920 --> 00:00:40,860
+earlier positions from left to right.
+
+13
+00:00:41,020 --> 00:00:42,700
+That would respect both tie rules.
+
+14
+00:00:43,000 --> 00:00:46,080
+But it repeatedly asks whether a needed value appeared earlier.
+
+15
+00:00:46,320 --> 00:00:49,300
+On a long input, the number of pairs grows quadratically.
+
+16
+00:00:49,660 --> 00:00:51,900
+Instead, ask one focused question.
+
+17
+00:00:51,900 --> 00:00:54,920
+What value would complete the target at the current position?
+
+18
+00:00:55,260 --> 00:00:57,360
+Subtract the current value from the target.
+
+19
+00:00:57,640 --> 00:01:00,260
+A map can tell us whether that complement has appeared.
+
+20
+00:01:00,580 --> 00:01:04,080
+We exchange extra memory for an expected constant time lookup,
+
+21
+00:01:04,380 --> 00:01:06,400
+so we can make one pass through the array.
+
+22
+00:01:06,740 --> 00:01:09,080
+Here is the invariant that makes the map useful.
+
+23
+00:01:09,420 --> 00:01:14,420
+Just before processing position j, scene contains only values strictly to its left,
+
+24
+00:01:14,700 --> 00:01:17,720
+and each stored value points to its earliest index.
+
+25
+00:01:18,100 --> 00:01:20,960
+The empty map satisfies this before the first iteration.
+
+26
+00:01:21,900 --> 00:01:26,140
+computes the complement and checks the existing map. If there is a match, both
+
+27
+00:01:26,140 --> 00:01:26,900
+positions are
+
+28
+00:01:26,900 --> 00:01:31,340
+different automatically. Because J moves from left to right, the first match has the
+
+29
+00:01:31,340 --> 00:01:31,720
+smallest
+
+30
+00:01:31,720 --> 00:01:36,260
+possible ending index. Because we keep the first occurrence of each value, its
+
+31
+00:01:36,260 --> 00:01:36,640
+starting
+
+32
+00:01:36,640 --> 00:01:41,900
+index is the smallest possible one too. Let's trace the supplied example exactly. At
+
+33
+00:01:41,900 --> 00:01:42,620
+index 0,
+
+34
+00:01:42,900 --> 00:01:47,940
+the value is 8 and its complement is negative 2. The map is empty, so we record 8
+
+35
+00:01:47,940 --> 00:01:48,860
+at index 0.
+
+36
+00:01:48,860 --> 00:01:52,300
+At index 1, the value is 3 and the complement is 3.
+
+37
+00:01:52,500 --> 00:01:53,980
+We have not seen a 3 yet.
+
+38
+00:01:54,420 --> 00:01:55,980
+So we record it at index 1.
+
+39
+00:01:56,200 --> 00:01:59,440
+At index 2, the value is 5 and the complement is 1.
+
+40
+00:01:59,680 --> 00:02:00,860
+There is no 1 in the map.
+
+41
+00:02:01,140 --> 00:02:03,020
+So we record 5 at index 2.
+
+42
+00:02:03,260 --> 00:02:06,260
+No earlier ending position could produce the required sum.
+
+43
+00:02:06,580 --> 00:02:08,860
+At index 3, the value is 3 again.
+
+44
+00:02:09,180 --> 00:02:10,580
+So the complement is 3.
+
+45
+00:02:10,800 --> 00:02:13,460
+The map already associates 3 with index 1.
+
+46
+00:02:13,740 --> 00:02:15,420
+Return 1, 3 immediately.
+
+47
+00:02:15,420 --> 00:02:19,500
+The two values sum to 6, and the indices are in increasing order.
+
+48
+00:02:19,920 --> 00:02:21,260
+Notice what we did not do.
+
+49
+00:02:21,520 --> 00:02:26,460
+Overwrite the earlier 3, sort the input, or keep searching for a later pair.
+
+50
+00:02:26,700 --> 00:02:29,580
+Overwriting would risk losing the smallest starting index.
+
+51
+00:02:29,900 --> 00:02:32,840
+Sorting would change the positions we are required to return.
+
+52
+00:02:33,160 --> 00:02:36,960
+Continuing after this match would work against the smallest ending index rule.
+
+53
+00:02:37,220 --> 00:02:39,100
+The second public example is 2.
+
+54
+00:02:39,380 --> 00:02:40,500
+2 with target 4.
+
+55
+00:02:40,700 --> 00:02:43,500
+At index 0, the map does not contain 2.
+
+56
+00:02:43,500 --> 00:02:45,260
+So we record it and continue.
+
+57
+00:02:45,660 --> 00:02:50,280
+At index 1, lookup finds the 2 at index 0, giving 0, 1.
+
+58
+00:02:50,580 --> 00:02:54,580
+If we insert it before checking, a lone 2 could incorrectly match itself.
+
+59
+00:02:54,880 --> 00:02:56,860
+The conditional insertion also matters.
+
+60
+00:02:57,340 --> 00:03:00,920
+Scene has prevents later duplicates from replacing the original index.
+
+61
+00:03:01,360 --> 00:03:05,860
+Finally, if the loop finishes without a match, the empty array is the contract's no
+
+62
+00:03:05,860 --> 00:03:06,740
+solution result.
+
+63
+00:03:07,040 --> 00:03:10,600
+An empty input and a single element input naturally take that path.
+
+64
+00:03:10,600 --> 00:03:15,280
+In the supplied Python version, a dictionary replaces the JavaScript map.
+
+65
+00:03:15,480 --> 00:03:17,960
+Enumerate supplies both the index and the value.
+
+66
+00:03:18,300 --> 00:03:21,920
+Membership testing checks the complement before storing the current value,
+
+67
+00:03:22,140 --> 00:03:25,500
+and the second membership test preserves the earliest occurrence.
+
+68
+00:03:25,900 --> 00:03:28,640
+The return is still a list of indices or an empty list.
+
+69
+00:03:28,940 --> 00:03:31,420
+The syntax changes, but the proof does not.
+
+70
+00:03:31,740 --> 00:03:35,400
+The dictionary contains exactly the earliest positions to the left.
+
+71
+00:03:35,960 --> 00:03:37,820
+Negative integers need no special branch.
+
+72
+00:03:37,820 --> 00:03:42,460
+Since subtraction and dictionary keys already support them under the stated integer
+
+73
+00:03:42,460 --> 00:03:43,180
+constraints,
+
+74
+00:03:43,660 --> 00:03:48,280
+when implementing this exercise, run the two public examples and compare the exact
+
+75
+00:03:48,280 --> 00:03:49,220
+returned indices,
+
+76
+00:03:49,640 --> 00:03:51,780
+not just whether their values add up.
+
+77
+00:03:51,980 --> 00:03:55,200
+The expected results are 1, 3 and 0, 1.
+
+78
+00:03:55,700 --> 00:04:01,020
+Also reason about empty input, 1 element, missing complements, duplicates, negative
+
+79
+00:04:01,020 --> 00:04:03,020
+values, and competing pairs.
+
+80
+00:04:03,360 --> 00:04:04,980
+Those are contract considerations.
+
+81
+00:04:04,980 --> 00:04:08,080
+This narration is not reporting a test execution.
+
+82
+00:04:08,440 --> 00:04:12,800
+In the practice editor, use run for visible examples and submit for the full grading
+
+83
+00:04:12,800 --> 00:04:13,240
+suite.
+
+84
+00:04:13,540 --> 00:04:17,640
+Only the actual runner response can establish that your current code passed those
+
+85
+00:04:17,640 --> 00:04:18,060
+checks.
+
+86
+00:04:18,420 --> 00:04:23,320
+For n values, the reference performs at most n iterations and uses expected constant
+
+87
+00:04:23,320 --> 00:04:23,980
+time map operations.
+
+88
+00:04:24,960 --> 00:04:29,320
+Its expected runtime is linear, and its extra space is linear in the number of
+
+89
+00:04:29,320 --> 00:04:30,600
+distinct values visited.
+
+90
+00:04:30,600 --> 00:04:32,540
+It leaves the input order intact.
+
+91
+00:04:32,900 --> 00:04:37,240
+The key idea is to make past information directly searchable without losing the tie
+
+92
+00:04:37,240 --> 00:04:37,600
+rules.
+
+93
+00:04:38,120 --> 00:04:42,380
+Before you move on, pause and explain why replacing the first stored index with a
+
+94
+00:04:42,380 --> 00:04:44,620
+later duplicate could change the answer.
+
+95
+00:04:44,940 --> 00:04:46,600
+Then try the exercise yourself.
+
+96
+00:04:47,000 --> 00:04:47,920
+Compute a complement.
+
+97
+00:04:48,300 --> 00:04:49,460
+Check before inserting.
+
+98
+00:04:49,800 --> 00:04:53,340
+Preserve the earliest index and return on the first match.
+

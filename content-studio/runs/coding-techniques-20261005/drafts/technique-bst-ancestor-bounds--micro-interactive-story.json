@@ -1,0 +1,12 @@
+{
+  "id": "technique-bst-ancestor-bounds--micro-interactive-story",
+  "skill": "micro-interactive-story",
+  "revision": 1,
+  "sourceIds": [
+    "public-catalog",
+    "princeton-bst"
+  ],
+  "objective": "Propagate allowed value intervals down both children.",
+  "status": "skipped",
+  "reason": "The learner can step through why can a child pass its parent’s test but fail the bst? and make a fresh application decision in the existing lesson. Additional story branches would repeat the same deterministic transition and remediation, rather than teach a distinct consequence."
+}
