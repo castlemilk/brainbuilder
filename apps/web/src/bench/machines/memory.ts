@@ -75,7 +75,7 @@ export const nextPlease: BuildMachine<rules.QueueState> = (t, stage) => {
   for (let i = 0; i < 5; i++) t.mesh(t.slab(0.56, 0.2, 1, 0.08), i % 2 ? t.paints.white : t.paints.go, shop, [-1.12 + i * 0.56, 2.62, 0.85], [0.35, 0, 0]);
   t.mesh(t.slab(2.7, 0.24, 1.1, 0.1), t.paints.flow, shop, [0, 1.05, 0.75]);
   for (const x of [-0.6, 0, 0.6]) t.ball("flow", 0.24, shop, [x, 1.36, 0.75]).scale.set(0.3, 0.18, 0.2);
-  t.mesh(t.slab(8.6, 0.16, 1.6, 0.07), t.paints.white, a.piece([0, -0.5, 0]), [-1.9, 0.08, 1.3]);
+  t.mesh(t.slab(7.4, 0.16, 1.6, 0.07), t.paints.white, a.piece([0, -0.5, 0]), [-1.2, 0.08, 1.3]);
   const names = ["Ana", "Bo", "Cy", "Di", "Ed", "Flo", "Gus", "Hal", "Ivy", "Jo"];
   const paints: Paint[] = ["go", "flow", "field", "white", "ink"];
   const people = names.map((name, i) => {
@@ -91,7 +91,7 @@ export const nextPlease: BuildMachine<rules.QueueState> = (t, stage) => {
   // A minute board on the shop.
   const clock = t.print("", 0.32, shop, [0, 1.78, 0.62], "white");
   const line = (place: number) => new Vector3(2.35 - place * 0.92, 0.16, 1.3);
-  const served = (order: number) => new Vector3(3.2 + (order % 5) * 0.78 - 1.2, 0, 3.1 + Math.floor(order / 5) * 0.95);
+  const served = (order: number) => new Vector3(4.3 - order * 0.98, 0, 3.7);
   const waits = names.map((_, i) => t.print("", 0.24, people[i].node, [0, 0.44, 0.4], paints[i % 5] === "white" || paints[i % 5] === "flow" ? "ink" : "white"));
   const start = (state: rules.QueueState) => people.forEach(({ node, pass }, i) => {
     node.visible = i < 5;
@@ -100,7 +100,7 @@ export const nextPlease: BuildMachine<rules.QueueState> = (t, stage) => {
     t.reprint(waits[i], "");
   });
   return {
-    group: a.group, middle: 1.9, size: 6.4, ratio: 1.85, yaw: 0.08, pitch: 0.3, open: a.open,
+    group: a.group, middle: 1.5, size: 6.4, ratio: 1.8, yaw: 0, pitch: 0.34, open: a.open,
     async show(after, before) {
       if (!before || !after.ran) {
         start(after);
@@ -123,7 +123,7 @@ export const nextPlease: BuildMachine<rules.QueueState> = (t, stage) => {
         waiting = waiting.filter((one) => one !== person);
         if (next < names.length) {
           people[next].node.visible = true;
-          people[next].node.position.set(-7, 0.16, 1.3);
+          people[next].node.position.set(-5.6, 0.16, 1.3);
           if (after.passes) waiting = [next, ...waiting];
           else waiting = [...waiting, next];
           next += 1;
@@ -192,7 +192,7 @@ export const drawerFinder: BuildMachine<rules.DrawerState> = (t, stage) => {
   const drawersOut = (state: rules.DrawerState) => rules.drawerContents(state).map((words) => outOf(words.length ? 1 : 0));
   const act = (state: rules.DrawerState) => { for (const [word, node] of Object.entries(fruit)) tappable(node, state.stored.includes(word) ? { type: "find", word } : { type: "store", word }); };
   return {
-    group: a.group, middle: 2.4, size: 6.2, ratio: 1.45, yaw: 0.18, pitch: 0.3, open: a.open,
+    group: a.group, middle: 2.3, centre: -0.7, size: 6.2, ratio: 1.5, yaw: 0.18, pitch: 0.3, open: a.open,
     async show(after, before) {
       act(after);
       if (!before || before.drawers !== after.drawers) {

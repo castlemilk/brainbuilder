@@ -63,11 +63,11 @@ export const define = <S, A>(machine: Machine<S, A>): AnyMachine => machine;
 export const always = (index: number) => () => index;
 export const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-/** The order to show answers in. Numbers go up; anything else is mixed, the same way each time for the same seed. */
+/** The order to show answers in. Numbers go up, with anything else after them; plain words are mixed, the same way each time for the same seed. */
 export function optionOrder(options: readonly string[], seed: string): number[] {
   const numbers = options.map((option) => Number.parseFloat(option.replace(/,/g, "")));
   const order = options.map((_, i) => i);
-  if (numbers.every(Number.isFinite)) return order.sort((a, b) => numbers[a] - numbers[b]);
+  if (numbers.filter(Number.isFinite).length > options.length / 2) return order.sort((a, b) => (Number.isFinite(numbers[a]) ? numbers[a] : Infinity) - (Number.isFinite(numbers[b]) ? numbers[b] : Infinity) || a - b);
   let hash = [...seed].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) >>> 0, 7);
   for (let i = order.length - 1; i > 0; i--) {
     hash = (hash * 1103515245 + 12345) >>> 0;

@@ -109,7 +109,7 @@ export const twentyQuestions: BuildMachine<rules.TreeState> = (t, stage) => {
     body.position.y = 0.3;
     body.rotation.y = -0.35;
     lift.add(body);
-    t.print(one.name, 0.22, node, [0, 0.12, 1.13]);
+    t.print(one.name, 0.25, node, [0, 0.05, 1.22]).rotation.x = -0.9;
     return { name: one.name, lift, pad, body };
   });
   const height = (state: rules.TreeState, name: string) => (state.left.includes(name) ? 0.05 : -0.28);
@@ -153,8 +153,11 @@ export const wayHome: BuildMachine<rules.NetworkState> = (t, stage) => {
     const node = a.piece([0, 0.9, 0], [spot.x, spot.y, spot.z]);
     const pad = t.mesh(t.rod(0.86, 0.16, 0.8), t.paints.white, node, [0, 0.08, 0]);
     tappable(node, { type: "go", to: i });
-    const label = t.print(rules.places[i], 0.27, node, [0, 0.36, 1.05]);
-    label.rotation.x = -0.5;
+    // Roads run in front of the far places, so their names stand on top.
+    if (spot.z < -1) {
+      t.mesh(t.slab(1.65, 0.46, 0.1, 0.14), t.paints.white, node, [0, 1.55, -0.1]);
+      t.print(rules.places[i], 0.25, node, [0, 1.55, -0.02]);
+    } else t.print(rules.places[i], 0.27, node, [0, 0.08, 1.2]).rotation.x = -1.1;
     building(t, i, node);
     return { node, pad };
   });

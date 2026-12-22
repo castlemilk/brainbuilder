@@ -43,7 +43,7 @@ export const pegBoard = define<BoardState, BoardAction>({
     const ways = pegWays(state.columns, state.rows);
     if (boardFull(state)) return `${ways[ways.length - 1]} ways to the far corner, and you never had to list them.`;
     const left = ways[state.filled - 1], up = ways[state.filled - state.columns];
-    if (state.wrong !== null) return `Not ${state.wrong}. You can only arrive from the left (${left} ways) or from above (${up} ways).`;
+    if (state.wrong !== null) return `Not ${state.wrong}. You can only arrive from the left (${count(left, "way")}) or from above (${count(up, "way")}).`;
     return state.filled === state.columns + 1 ? "There’s only one way along the top and one way down the side, so those pegs are done." : `The next peg has ${left} on its left and ${up} above it.`;
   },
   beats: [

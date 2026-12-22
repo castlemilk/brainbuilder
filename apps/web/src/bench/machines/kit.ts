@@ -6,6 +6,8 @@ import type { Toolbox } from "../materials";
 export type MachineView<S = unknown> = {
   readonly group: Group;
   readonly middle: number;
+  /** How far right of the middle the camera should aim. */
+  readonly centre?: number;
   /** Height of the space it needs, and how wide that space is compared with its height. */
   readonly size: number;
   readonly ratio: number;

@@ -274,12 +274,12 @@ class Belt {
   static readonly z = 2.75;
   constructor(private readonly t: Toolbox, private readonly stage: Stage) {
     const z = Belt.z;
-    t.mesh(t.slab(12.6, 0.36, 1.25, 0.17), t.paints.casing, this.group, [-0.6, 0.62, z]);
-    t.mesh(new BoxGeometry(12.2, 0.06, 1), t.paints.ink, this.group, [-0.6, 0.82, z]);
-    for (const x of [-5.7, -2, 1.7, 4.6]) t.mesh(t.rod(0.22, 0.5, 0.16), t.paints.go, this.group, [x, 0.25, z]);
-    this.ribs = Array.from({ length: 20 }, () => t.mesh(new BoxGeometry(0.05, 0.02, 0.96), t.paints.field, this.group, [0, 0.858, z]));
-    this.crate(6.6, "flow", "Keep");
-    this.crate(8.6, "white", "Out");
+    t.mesh(t.slab(9.8, 0.36, 1.25, 0.17), t.paints.casing, this.group, [-0.7, 0.62, z]);
+    t.mesh(new BoxGeometry(9.4, 0.06, 1), t.paints.ink, this.group, [-0.7, 0.82, z]);
+    for (const x of [-4.9, -1.9, 1.7, 3.5]) t.mesh(t.rod(0.22, 0.5, 0.16), t.paints.go, this.group, [x, 0.25, z]);
+    this.ribs = Array.from({ length: 15 }, () => t.mesh(new BoxGeometry(0.05, 0.02, 0.96), t.paints.field, this.group, [0, 0.858, z]));
+    this.crate(5.25, "flow", "Keep");
+    this.crate(7.15, "white", "Out");
     const gate = new Group();
     t.mesh(new TorusGeometry(0.85, 0.09, 14, 40, Math.PI), t.paints.go, gate, [0, 0.85, 0]);
     for (const side of [-1, 1]) t.mesh(t.rod(0.11, 0.8, 0.09), t.paints.go, gate, [side * 0.85, 0.45, 0]);
@@ -301,7 +301,7 @@ class Belt {
   }
   tick(seconds: number) {
     this.travelled += this.speed * seconds;
-    this.ribs.forEach((rib, i) => (rib.position.x = -6.6 + ((((i * 0.62 + this.travelled) % 12.4) + 12.4) % 12.4)));
+    this.ribs.forEach((rib, i) => (rib.position.x = -5.35 + ((((i * 0.62 + this.travelled) % 9.3) + 9.3) % 9.3)));
   }
   sweep() {
     for (const peach of this.peaches.splice(0)) peach.removeFromParent();
@@ -309,17 +309,17 @@ class Belt {
   }
   async bring(peach: Peach, fast: boolean) {
     const mesh = peachMesh(this.t, peach);
-    mesh.position.set(-6.4, 1.37, Belt.z);
+    mesh.position.set(-5.1, 1.37, Belt.z);
     this.group.add(mesh);
     this.peaches.push(mesh);
     this.speed = fast ? 9 : 4.2;
-    await this.stage.tween(fast ? 0.28 : 1.1, (k) => { mesh.position.x = lerp(-6.4, 0, k); mesh.rotation.z = -k * 6.28; }, easeInOut);
+    await this.stage.tween(fast ? 0.28 : 1.1, (k) => { mesh.position.x = lerp(-5.1, 0, k); mesh.rotation.z = -k * 6.28; }, easeInOut);
     this.speed = 0;
     return mesh;
   }
   private spot(kept: boolean): Triple {
     const n = kept ? this.inside.kept++ : this.inside.out++;
-    return [(kept ? 6.6 : 8.6) + ((n % 3) - 1) * 0.42, 0.45 + Math.floor(n / 6) * 0.4, Belt.z - 0.1 + ((Math.floor(n / 3) % 2) - 0.3) * 0.5];
+    return [(kept ? 5.25 : 7.15) + ((n % 3) - 1) * 0.42, 0.45 + Math.floor(n / 6) * 0.4, Belt.z - 0.1 + ((Math.floor(n / 3) % 2) - 0.3) * 0.5];
   }
   /** Straight into the crate, with no travelling. */
   put(peach: Peach, kept: boolean) {
@@ -332,9 +332,9 @@ class Belt {
   async take(mesh: Group, kept: boolean, fast: boolean) {
     const [x, y, z] = this.spot(kept);
     this.speed = fast ? 9 : 4.2;
-    await this.stage.tween(fast ? 0.2 : 0.7, (k) => { mesh.position.x = lerp(0, 5.4, k); mesh.rotation.z = -k * 6; }, linear);
+    await this.stage.tween(fast ? 0.2 : 0.7, (k) => { mesh.position.x = lerp(0, 3.9, k); mesh.rotation.z = -k * 6; }, linear);
     this.speed = 0;
-    const flight = this.stage.tween(fast ? 0.24 : 0.5, (k) => { mesh.position.set(lerp(5.4, x, k), lerp(1.37, y, k) + Math.sin(k * Math.PI) * 1.1, lerp(Belt.z, z, k)); mesh.scale.setScalar(lerp(1, 0.74, k)); }, linear);
+    const flight = this.stage.tween(fast ? 0.24 : 0.5, (k) => { mesh.position.set(lerp(3.9, x, k), lerp(1.37, y, k) + Math.sin(k * Math.PI) * 1.1, lerp(Belt.z, z, k)); mesh.scale.setScalar(lerp(1, 0.74, k)); }, linear);
     if (!fast) await flight;
   }
 }
@@ -365,7 +365,7 @@ export const peachSorter: BuildMachine<rules.SorterState> = (t, stage) => {
   stage.update = (seconds) => { scale.tick(seconds); belt.tick(seconds); };
   const run = runner(belt, [scale], stage);
   return {
-    group, middle: 3.5, size: 8.2, ratio: 1.42, yaw: -0.12, pitch: 0.16,
+    group, middle: 3.5, centre: 1.45, size: 8.2, ratio: 1.8, yaw: -0.12, pitch: 0.16,
     open: (amount) => { scale.open(amount); belt.group.visible = amount < 0.05; },
     async show(after, before) {
       if (!before) {
@@ -394,7 +394,7 @@ export const selfTuner: BuildMachine<rules.TunerState> = (t, stage) => {
   stage.update = (seconds) => { scale.tick(seconds); belt.tick(seconds); };
   const run = runner(belt, [scale], stage);
   return {
-    group, middle: 3.5, size: 8.2, ratio: 1.42, yaw: 0.12, pitch: 0.16,
+    group, middle: 3.5, centre: 1.45, size: 8.2, ratio: 1.8, yaw: 0.12, pitch: 0.16,
     open: (amount) => { scale.open(amount); belt.group.visible = amount < 0.05; },
     async show(after, before) {
       if (!before) { scale.jump(after); belt.sweep(); return; }
@@ -475,7 +475,7 @@ export const twoHeads: BuildMachine<rules.HeadsState> = (t, stage) => {
   const reset = () => { on = false; for (const ball of waiting) ball.visible = false; };
   const secondSetting = (state: rules.HeadsState): Setting => ({ red: 0, soft: -1, blocks: -state.limit });
   return {
-    group, middle: 3.7, size: 8.8, ratio: 1.5, yaw: 0, pitch: 0.12,
+    group, middle: 3.8, centre: 1.4, size: 8.8, ratio: 1.68, yaw: 0, pitch: 0.12,
     open: (amount) => { if (rule !== "off") { first.open(amount * 0.45); second.open(amount * 0.45); } else first.open(amount); belt.group.visible = amount < 0.05; },
     async show(after, before) {
       rule = after.join;

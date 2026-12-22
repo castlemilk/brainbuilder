@@ -12,10 +12,11 @@ type Machine = { stage: Stage; tools: Toolbox; make: (id: PartId) => Part };
 
 export function useReducedMotion() {
   const query = "(prefers-reduced-motion: reduce)";
-  const read = () => window.matchMedia(query).matches || document.documentElement.dataset.bbReducedMotion === "true";
+  const read = () => !!window.matchMedia?.(query).matches || document.documentElement.dataset.bbReducedMotion === "true";
   const [reduced, setReduced] = useState(read);
   useEffect(() => {
-    const media = window.matchMedia(query);
+    const media = window.matchMedia?.(query);
+    if (!media) return;
     const update = () => setReduced(read());
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);

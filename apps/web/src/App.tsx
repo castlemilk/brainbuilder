@@ -33,7 +33,10 @@ import { StateNotice } from "./states/ScreenState";
 import { useAppNavigation } from "./lib/useAppNavigation";
 import { MissingPage, RouteContent } from "./components/RouteContent";
 import { AppShell, type ApiState } from "./components/AppShell";
-import { HomePage } from "./today/HomePage";
+import { BenchPage } from "./workshop/BenchPage";
+import { ExplorePage } from "./workshop/ExplorePage";
+import { RetunePage, ShelfMachinePage, ShelfPage } from "./workshop/ShelfPages";
+import { BuildPage } from "./workshop/BuildPage";
 import { CoursePage, CourseLessonPage } from "./paths/CoursePages";
 import { BrowsePage } from "./components/BrowsePage";
 import { TopicPage } from "./components/TopicPage";
@@ -241,7 +244,12 @@ function AppContent() {
       );
     }
     if (route.name === "not-found") return <MissingPage kind="page" onNavigate={navigate} />;
-    return <HomePage live={apiState === "synced"} home={home} course={course} session={session} onNavigate={navigate} />;
+    if (route.name === "explore") return <ExplorePage onNavigate={navigate} />;
+    if (route.name === "shelf") {
+      if (!route.machineId) return <ShelfPage onNavigate={navigate} />;
+      return route.retune ? <RetunePage key={route.machineId} machineId={route.machineId} onNavigate={navigate} /> : <ShelfMachinePage machineId={route.machineId} onNavigate={navigate} />;
+    }
+    return <BenchPage session={session} onNavigate={navigate} />;
   }
 
   if (route.name === "scrolling") {
@@ -251,6 +259,9 @@ function AppContent() {
       </Suspense>
     );
   }
+
+  // A machine takes the whole screen, so there's nothing beside it but the way out.
+  if (route.name === "build") return <BuildPage machineId={route.machineId} onNavigate={navigate} />;
 
   return (
     <AppShell route={route} onNavigate={navigate} apiState={apiState}>

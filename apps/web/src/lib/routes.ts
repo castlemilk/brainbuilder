@@ -10,6 +10,9 @@ import { isLessonMode } from "./lesson-modes";
 export type AppRoute =
   | { name: "practice"; problemId?: string }
   | { name: "home" }
+  | { name: "build"; machineId: string }
+  | { name: "shelf"; machineId?: string; retune: boolean }
+  | { name: "explore" }
   | { name: "not-found" }
   | { name: "signin" }
   | { name: "profile" }
@@ -42,6 +45,12 @@ export function readRoute(): AppRoute {
   const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
   const params = new URLSearchParams(window.location.search);
 
+  if (pathname === "/explore") return { name: "explore" };
+  if (/^\/build\/[^/]+$/.test(pathname)) return { name: "build", machineId: decodeSegment(pathname.slice("/build/".length)) };
+  if (/^\/shelf(\/[^/]+(\/retune)?)?$/.test(pathname)) {
+    const [, , machineId, retune] = pathname.split("/");
+    return { name: "shelf", machineId: machineId && decodeSegment(machineId), retune: !!retune };
+  }
   if (pathname === "/practice" || pathname.startsWith("/practice/"))
     return {
       name: "practice",

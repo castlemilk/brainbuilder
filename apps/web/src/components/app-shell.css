@@ -47,11 +47,10 @@
 }
 .app-tabs {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  align-items: stretch;
-  border-top: 1px solid var(--bb-line);
-  padding: 6px max(4px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom))
-    max(4px, env(safe-area-inset-left));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  border-top: 2px solid var(--bb-line);
+  padding: 8px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   background: var(--bb-surface);
   z-index: 5;
 }
@@ -59,21 +58,18 @@
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 5px;
-  min-height: 54px;
+  gap: 3px;
+  min-height: 56px;
   min-width: 0;
-  padding: 5px 0;
-  font-size: clamp(11px, 3.1vw, 14px);
-  font-weight: 600;
-  line-height: 1.25;
+  font: 700 15px/1.25 var(--bb-font-body);
   border-radius: var(--bb-radius-control);
   color: var(--bb-muted);
 }
-.app-tabs button[aria-current="page"],
-.app-sidebar a[aria-current="page"] {
-  background: var(--bb-selection);
-  color: var(--bb-action);
-  font-weight: 600;
+.app-tabs button[aria-current="page"] {
+  background: var(--bb-bench-flow);
+  color: var(--bb-bench-on-flow);
+  box-shadow: 0 3px 0 var(--bb-bench-flow-edge);
+  translate: 0 -2px;
 }
 .app-shell .app-tabs button:focus-visible {
   outline-offset: -3px;
@@ -103,7 +99,7 @@
   .app-shell {
     --page-gutter: clamp(24px, 3.1vw, 48px);
     --top-space: clamp(24px, 2.3vw, 36px);
-    grid-template-columns: 216px minmax(0, 1fr);
+    grid-template-columns: 220px minmax(0, 1fr);
     grid-template-rows: auto;
     gap: var(--page-gutter);
     padding: var(--top-space) var(--page-gutter);
@@ -126,30 +122,23 @@
     top: var(--top-space);
     display: flex;
     flex-direction: column;
-    padding: 0 16px 0 0;
-    border-inline-end: 1px solid var(--bb-line);
     height: calc(100dvh - var(--top-space) * 2);
     overflow-y: auto;
-    gap: 26px;
+    gap: 30px;
+    padding: 4px 8px 8px 4px;
   }
-  .app-sidebar nav,
-  .app-shortcuts {
+  .app-sidebar nav {
     display: grid;
-    gap: 4px;
-  }
-  .app-shortcuts {
-    margin-top: auto;
-    padding-top: 14px;
-    border-top: 1px solid var(--bb-line);
+    gap: 8px;
   }
   .app-sidebar a {
-    min-height: var(--bb-control-min-height);
+    min-height: 52px;
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 12px;
-    font: 500 16px/1.4 var(--bb-font-body);
-    color: var(--bb-muted);
+    gap: 13px;
+    padding: 10px 16px;
+    font: 700 17px/1.4 var(--bb-font-body);
+    color: var(--bb-ink);
     border-radius: var(--bb-radius-control);
     overflow-wrap: anywhere;
   }
@@ -157,16 +146,40 @@
     flex-shrink: 0;
   }
   .app-sidebar .app-brand {
-    color: var(--bb-ink);
-    font-size: 24px;
+    padding: 0;
+    min-height: 44px;
+  }
+  .app-sidebar nav > div > a[data-within] {
+    background: var(--bb-bench-flow);
+    color: var(--bb-bench-on-flow);
+    box-shadow: 0 4px 0 var(--bb-bench-flow-edge);
+  }
+  .app-sidebar .app-places {
+    display: grid;
+    margin: 12px 0 0 27px;
+    border-inline-start: 2px solid var(--bb-line);
+    padding-inline-start: 8px;
+  }
+  .app-sidebar .app-places a {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--bb-muted);
+  }
+  .app-sidebar .app-places a[aria-current="page"],
+  .app-sidebar .app-settings[aria-current="page"] {
+    color: var(--bb-action);
+    background: var(--bb-selection);
     font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 1;
   }
-  .app-shortcuts a {
-    font-size: 15px;
+  .app-sidebar .app-settings {
+    margin-top: auto;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--bb-muted);
   }
-  .app-sidebar a:not([aria-current]):hover {
+  .app-sidebar a:not(.app-brand, [data-within], [aria-current]):hover {
     background: var(--bb-surface);
     color: var(--bb-ink);
   }

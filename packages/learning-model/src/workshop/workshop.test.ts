@@ -63,6 +63,7 @@ describe("the line of machines", () => {
   });
   it("shows number answers in order and mixes the rest the same way each time", () => {
     expect(optionOrder(["20", "1,000", "7"], "x")).toEqual([2, 0, 1]);
+    expect(optionOrder(["9 minutes", "No way", "7 minutes"], "x")).toEqual([2, 0, 1]);
     expect(optionOrder(["a", "b", "c"], "x")).toEqual(optionOrder(["a", "b", "c"], "x"));
     const first = machines.flatMap((one) => one.retune.map((question) => optionOrder(question.options, question.ask)[0]));
     expect(new Set(first).size).toBeGreaterThan(1);

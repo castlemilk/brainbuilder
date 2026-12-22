@@ -34,19 +34,23 @@ describe("Brainbuilder web app", () => {
     expect(screen.getByRole("heading", {name:"Inbox"})).toBeInTheDocument();
   });
 
-  it("leads with one session and keeps the course and practice routes available", () => {
+  it("leads with the next machine and keeps the courses and practice one step away in Explore", async () => {
+    const user = userEvent.setup();
     render(<App />);
-    expect(screen.getByRole("heading", { name: "Cut the search in half", level: 1 })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Start this session" })).toHaveAttribute("href", "/learn?lesson=binary-search-window&start=1");
-    expect(screen.getByRole("link", { name: "Open Algorithms & Data Structures course" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Open Coding practice" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open the first box" })).toHaveAttribute("href", "/build/peach-sorter");
+    expect(screen.getByRole("link", { name: /^Cut the search in half/ })).toHaveAttribute("href", "/learn?lesson=binary-search-window&start=1");
+    await user.click(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Explore" }));
+    expect(window.location.pathname).toBe("/explore");
+    const main = within(screen.getByRole("main"));
+    expect(main.getByRole("link", { name: /^Algorithms & Data Structures/ })).toHaveAttribute("href", "/courses/algorithms-data-structures");
+    expect(main.getByRole("link", { name: /^Coding practice/ })).toHaveAttribute("href", "/practice");
     expect(screen.queryByText(/diamond league/i)).not.toBeInTheDocument();
   });
 
   it("starts the featured session in its actual lesson", async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole("link", { name: "Start this session" }));
+    await user.click(screen.getByRole("link", { name: /^Cut the search in half/ }));
     expect(screen.getByRole("heading", { name: "Cut the search in half" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /try it in a game/i })).toBeInTheDocument();
   });
@@ -94,6 +98,7 @@ describe("Brainbuilder web app", () => {
     const user = userEvent.setup();
     render(<App />);
 
+    await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^explore$/i }));
     await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^for you$/i }));
     await user.click(screen.getByRole("link", { name: /full course library/i }));
     expect(window.location.pathname).toBe("/browse");
@@ -132,6 +137,7 @@ describe("Brainbuilder web app", () => {
     const user = userEvent.setup();
     render(<App />);
 
+    await user.click(screen.getByRole("link", { name: /^explore$/i }));
     await user.click(screen.getByRole("link", { name: /^learn$/i }));
     await user.click(screen.getByRole("link", { name: /^learning feed$/i }));
     expect(window.location.pathname).toBe("/feed");
@@ -193,6 +199,7 @@ describe("Brainbuilder web app", () => {
     const user = userEvent.setup();
     render(<App />);
 
+    await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^explore$/i }));
     await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^for you$/i }));
     await user.click(screen.getByRole("link", { name: /full course library/i }));
     await user.click(screen.getByRole("link", { name: /open algorithms & data structures course/i }));
@@ -374,8 +381,7 @@ describe("Brainbuilder web app", () => {
     render(<App />);
 
     expect(screen.getByText(/syncing live learning data/i)).toBeInTheDocument();
-    expect(await screen.findByText(/welcome back, taylor/i)).toBeInTheDocument();
-    expect(screen.getByText("Synced to API")).toBeInTheDocument();
+    expect(await screen.findByText("Synced to API")).toBeInTheDocument();
   });
 
   it("filters learning surfaces through search and lets learners toggle topics", async () => {
@@ -675,12 +681,12 @@ describe("Brainbuilder web app", () => {
     render(<App />);
     expect(await screen.findByRole("heading", { level: 1, name: "Dynamic programming" })).toBeInTheDocument();
     expect(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Learn" })).toHaveAttribute("aria-current", "page");
-    expect(within(screen.getByRole("navigation", { name: "Mobile main" })).getByRole("button", { name: "Learn tab" })).toHaveAttribute("aria-current", "page");
+    expect(within(screen.getByRole("navigation", { name: "Mobile main" })).getByRole("button", { name: "Explore tab" })).toHaveAttribute("aria-current", "page");
     const first = courseware.dynamicProgrammingLessons[0]!;
     await user.click(screen.getByRole("link", { name: `Start: ${first.title}` }));
     expect(window.location.pathname).toBe(`/courses/dynamic-programming/lessons/${first.id}`);
     expect(await screen.findByRole("heading", { level: 1, name: first.title })).toBeInTheDocument();
-    expect(within(screen.getByRole("navigation", { name: "Mobile main" })).getByRole("button", { name: "Learn tab" })).toHaveAttribute("aria-current", "page");
+    expect(within(screen.getByRole("navigation", { name: "Mobile main" })).getByRole("button", { name: "Explore tab" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("region", { name: "Incremental DP challenges" })).toBeInTheDocument();
     expect(JSON.parse(localStorage.getItem("brainbuilder.course-enrollments") ?? "{}")).toEqual({});
   });

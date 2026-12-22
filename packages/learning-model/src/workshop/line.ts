@@ -7,7 +7,7 @@ import type { AnyMachine, MachineId } from "./types";
 export type Chapter = { id: string; title: string; story: string; finished: string; machines: readonly MachineId[] };
 /** The line, in the order it builds a mind. Each chapter ends with something the apprentice couldn't do before. */
 export const chapters: readonly Chapter[] = [
-  { id: "choosing", title: "Choosing", story: "There’s an empty head on the bench. It can’t tell a ripe peach from a cricket ball. Start there.", finished: "It can weigh things up, learn from a mistake and follow a rule.", machines: ["peach-sorter", "self-tuner", "only-if", "enough"] },
+  { id: "choosing", title: "Choosing", story: "It can’t tell a ripe peach from a cricket ball. Start there.", finished: "It can weigh things up, learn from a mistake and follow a rule.", machines: ["peach-sorter", "self-tuner", "only-if", "enough"] },
   { id: "remembering", title: "Remembering", story: "It makes good choices and forgets them straight away. Give it somewhere to keep things.", finished: "It can go back a step, wait its turn and put its hand on anything it’s stored.", machines: ["undo-tube", "next-please", "drawer-finder"] },
   { id: "finding", title: "Finding", story: "It remembers plenty. Now it needs to get to the right thing without looking at everything.", finished: "It can halve a problem, ask a useful question and find the quickest way.", machines: ["half-and-half", "twenty-questions", "way-home"] },
   { id: "thinking", title: "Thinking ahead", story: "Everything works on its own. Join it up and see what it can do.", finished: "It plans, it thinks in steps, and you know what’s behind every bit of it.", machines: ["peg-board", "two-heads"] },
