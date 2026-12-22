@@ -1,3 +1,4 @@
+export * from "./workshop";
 export * from "./browse";
 export * from "./preferences";
 export * from "./storyboard";
