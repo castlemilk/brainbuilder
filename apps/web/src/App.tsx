@@ -38,6 +38,8 @@ import { ExplorePage } from "./workshop/ExplorePage";
 import { RetunePage, ShelfMachinePage, ShelfPage } from "./workshop/ShelfPages";
 import { BuildPage } from "./workshop/BuildPage";
 import { CoursePage, CourseLessonPage } from "./paths/CoursePages";
+import { kitCourse } from "@brainbuilder/courseware/kit";
+import { KitCoursePage, KitLessonPage } from "./courses/KitCoursePages";
 import { BrowsePage } from "./components/BrowsePage";
 import { TopicPage } from "./components/TopicPage";
 import { FeedPage } from "./components/FeedPage";
@@ -189,21 +191,9 @@ function AppContent() {
     if (route.name === "course") {
       if (route.courseId === "dynamic-programming")
         return <DynamicProgrammingCourse lessonId={route.lessonId} onNavigate={navigate} />;
+      const kit = kitCourse(route.courseId);
+      if (kit) return <KitCoursePage key={kit.id} course={kit} onNavigate={navigate} />;
       if (route.courseId !== course.id) return <MissingPage kind="course" onNavigate={navigate} />;
-      if (route.lessonId) {
-        return (
-          <CourseLessonPage
-            course={course}
-            lessonId={route.lessonId}
-            enrollment={enrollment}
-            results={courseResults}
-            onNavigate={navigate}
-            onEnroll={enrollCourse}
-            onCompleteLesson={completeCourseLesson}
-            onAnswer={answerCourseCheck}
-          />
-        );
-      }
       return <CoursePage course={course} enrollment={enrollment} onNavigate={navigate} onEnroll={enrollCourse} />;
     }
     if (route.name === "feed") {
@@ -262,6 +252,22 @@ function AppContent() {
 
   // A machine takes the whole screen, so there's nothing beside it but the way out.
   if (route.name === "build") return <BuildPage machineId={route.machineId} onNavigate={navigate} />;
+
+  if (route.name === "course" && route.lessonId && kitCourse(route.courseId)) return <KitLessonPage courseId={route.courseId} lessonId={route.lessonId} onNavigate={navigate} />;
+  if (route.name === "course" && route.lessonId && route.courseId === course.id)
+    return (
+      <CourseLessonPage
+        course={course}
+        lessonId={route.lessonId}
+        enrollment={enrollment}
+        results={courseResults}
+        notice={progressNotice || courseNotice}
+        onNavigate={navigate}
+        onEnroll={enrollCourse}
+        onCompleteLesson={completeCourseLesson}
+        onAnswer={answerCourseCheck}
+      />
+    );
 
   return (
     <AppShell route={route} onNavigate={navigate} apiState={apiState}>

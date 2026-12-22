@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { buildAlgorithmsDataStructuresCourse, createCourseEnrollment } from "@brainbuilder/courseware";
 import { expect, it, vi } from "vitest";
 import { CoursePage, CourseLessonPage } from "./CoursePages";
+import { openAll } from "../design/course/openAll.testing";
 import { courseLessons, type CourseEnrollment } from "./enrollment";
 
 const course = buildAlgorithmsDataStructuresCourse();
@@ -31,36 +32,25 @@ it("opens the next unit and keeps each lesson available once in the outline", as
   expect(first.closest("details")!.querySelector("a")).toHaveTextContent("Complete");
 });
 
-it("keeps the model visible, the lesson guide optional and progress distinct from position", async () => {
+it("opens a section at a time, keeps the lesson before it a press away and explains its words", async () => {
   const user = userEvent.setup();
   const lesson = lessons.find((item) => item.prerequisites?.length)!;
   const enrollment: CourseEnrollment = { ...createCourseEnrollment(course), status: "active", completedLessons: { [lesson.id]: true } };
-  const { container } = render(
-    <CourseLessonPage
-      {...shared}
-      lessonId={lesson.id}
-      enrollment={enrollment}
-      results={{}}
-      onAnswer={vi.fn()}
-      onCompleteLesson={vi.fn()}
-    />,
-  );
-  expect(screen.getByRole("progressbar", { name: "Course position" })).toHaveAttribute(
-    "value",
-    String(lessons.indexOf(lesson) + 1),
-  );
-  expect(screen.getByRole("heading", { name: "Lesson complete" })).toBeVisible();
+  const { container } = render(<CourseLessonPage {...shared} lessonId={lesson.id} enrollment={enrollment} results={{}} onAnswer={vi.fn()} onCompleteLesson={vi.fn()} />);
+  expect(screen.getByRole("heading", { level: 1, name: lesson.title })).toBeVisible();
+  expect(within(screen.getByRole("navigation", { name: "Before this lesson" })).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(lesson.prerequisites!.map((id) => `/courses/${course.id}/lessons/${id}`));
+  expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(1);
+  await user.click(screen.getByRole("button", { name: "Keep going" }));
+  expect(container.querySelector("[data-section='1'] h2")).toHaveFocus();
+  openAll();
+  expect(screen.getByRole("heading", { name: "Lesson done" })).toBeVisible();
   expect(container.querySelector("[data-animated-stage], [data-animated-diagram]")).toBeVisible();
-  expect(screen.queryByText(/pass (each|every)/i)).toBeNull();
-  expect(container.querySelectorAll('a[href*="/lessons/"]')).toHaveLength(1 + lesson.prerequisites!.length);
-  const guide = screen.getByText("Lesson guide").closest("details")!;
-  expect(guide).not.toHaveAttribute("open");
-  await user.click(screen.getByText("Lesson guide"));
-  expect(guide).toHaveAttribute("open");
-  expect(guide.querySelector("a")).toHaveAttribute(
-    "href",
-    `/courses/${course.id}/lessons/${lesson.prerequisites![0]}`,
-  );
+  const word = container.querySelector<HTMLElement>(".ck-term")!;
+  expect(word, "older lessons get word cards too").not.toBeNull();
+  await user.click(word);
+  expect(screen.getByRole("tooltip")).toBeVisible();
+  await user.keyboard("{Escape}");
+  expect(screen.queryByRole("tooltip")).toBeNull();
 });
 
 it("returns to unfinished lessons after the last lesson, then offers completion", () => {
@@ -75,12 +65,13 @@ it("returns to unfinished lessons after the last lesson, then offers completion"
   const { rerender } = render(
     <CourseLessonPage {...props} enrollment={{ ...createCourseEnrollment(course), status: "active", completedLessons: { [last.id]: true } }} />,
   );
-  expect(screen.getByRole("link", { name: "Next lesson" })).toHaveAttribute(
+  openAll();
+  expect(screen.getByRole("link", { name: /^Next: / })).toHaveAttribute(
     "href",
     `/courses/${course.id}/lessons/${lessons[0].id}`,
   );
   const completedLessons = Object.fromEntries(lessons.map((lesson) => [lesson.id, true] as const));
   rerender(<CourseLessonPage {...props} enrollment={{ ...createCourseEnrollment(course), status: "complete", completedLessons }} />);
-  expect(screen.queryByRole("link", { name: "Next lesson" })).toBeNull();
-  expect(screen.getByRole("link", { name: "View completion" })).toHaveAttribute("href", "/progress");
+  expect(screen.queryByRole("link", { name: /^Next: / })).toBeNull();
+  expect(screen.getByRole("link", { name: "See your progress" })).toHaveAttribute("href", "/progress");
 });

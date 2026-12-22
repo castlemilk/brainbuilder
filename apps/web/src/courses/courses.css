@@ -1,0 +1,81 @@
+.ck-course { display: grid; gap: 52px; padding-block-end: 48px; font: 400 18px/1.6 var(--bb-font-body); }
+.ck-course :where(h1, h2, p, ul, ol) { margin: 0; padding: 0; }
+.ck-course :where(ul, ol) { list-style: none; }
+.ck-course :is(h1, h2) { font-family: var(--bb-font-display); font-weight: 700; letter-spacing: -0.035em; word-spacing: 0.12em; text-wrap: balance; }
+.ck-course h2 { font-size: var(--bb-type-heading-size); line-height: 1.3; }
+.ck-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 16px 32px; padding: 40px 32px 40px 44px; border-radius: var(--bb-radius-machine); background: var(--bb-bench-field); color: var(--bb-bench-on-field); }
+.ck-hero > div { display: grid; justify-items: start; }
+.ck-hero h1 { font-size: clamp(30px, 4.2vw, 50px); line-height: 1.06; }
+.ck-hero p { margin: 16px 0 26px; max-width: 36ch; font-size: 19px; line-height: 1.5; text-wrap: pretty; }
+.ck-hero .ck-hero-next { margin: 12px 0 0; font-size: 16px; }
+.ck-hero .ck-picture { justify-self: center; width: min(100%, 380px); }
+.ck-hero :focus-visible { outline-color: var(--bb-bench-flow); }
+.ck-opening { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px 56px; }
+.ck-opening > p { font-size: 20px; line-height: 1.55; text-wrap: pretty; }
+.ck-opening ul { display: grid; gap: 11px; margin-top: 14px; }
+.ck-opening li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; line-height: 1.45; }
+.ck-opening li svg { margin-top: 3px; color: var(--bb-action); }
+.ck-map ol { margin-top: 18px; }
+.ck-map li { position: relative; }
+.ck-map li::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 16px; background: var(--bb-surface); box-shadow: inset 0 0 0 2px var(--bb-line); }
+.ck-map li:first-child::before { border-radius: 9px 9px 0 0; }
+.ck-map li:last-child::before { border-radius: 0 0 9px 9px; }
+.ck-map li[data-state="done"]::before { background: var(--bb-bench-flow); box-shadow: none; }
+.ck-map li::after { content: ""; position: absolute; left: 1px; top: 50%; width: 26px; height: 26px; border-radius: 50%; background: var(--bb-canvas); box-shadow: inset 0 0 0 3px var(--bb-boundary); translate: 0 -50%; }
+.ck-map li[data-state="done"]::after { background: #fff; box-shadow: inset -3px -4px 0 rgb(16 21 56 / 0.18), 0 0 0 3px var(--bb-bench-flow-edge); }
+.ck-map li[data-next]::after { background: var(--bb-bench-go); box-shadow: inset -3px -4px 0 rgb(0 0 0 / 0.16); }
+.ck-map a { display: grid; grid-template-columns: 124px minmax(0, 1fr); align-items: center; gap: 26px; margin-left: 40px; padding: 14px 20px; border-radius: 26px; color: var(--bb-ink); text-decoration: none; }
+.ck-map a:hover { background: var(--bb-selection); }
+.ck-map li[data-next] a { background: var(--bb-surface); box-shadow: 0 var(--bb-depth-key) 0 var(--bb-casing-edge); }
+.ck-map a > span { display: grid; gap: 2px; }
+.ck-map strong { font: 700 20px/1.35 var(--bb-font-body); }
+.ck-map a > span > span { line-height: 1.45; text-wrap: pretty; }
+.ck-map small { color: var(--bb-muted); font-size: 16px; }
+.ck-fold { border-top: 2px solid var(--bb-line); }
+.ck-fold + .ck-fold { margin-top: -52px; border-bottom: 2px solid var(--bb-line); }
+.ck-fold summary { display: flex; align-items: center; min-height: 64px; font-weight: 700; cursor: pointer; }
+.ck-fold summary::before { content: ""; width: 9px; height: 9px; margin: 0 16px 0 4px; border: solid currentColor; border-width: 0 3px 3px 0; rotate: -45deg; transition: rotate var(--bb-motion-fast); }
+.ck-fold[open] summary::before { rotate: 45deg; }
+.ck-fold > :last-child { padding-bottom: 20px; }
+.ck-fold .ck-words { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); column-gap: 48px; }
+.ck-sources { display: grid; gap: 16px; }
+.ck-sources li { display: grid; }
+.ck-sources a { color: var(--bb-action); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ck-sources span { color: var(--bb-muted); font-size: 16px; }
+.ck-finish { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px 40px; padding: 36px 40px; border-radius: var(--bb-radius-machine); background: var(--bb-bench-field); color: #fff; }
+.ck-finish h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.15; }
+.ck-finish h2:focus { outline: none; }
+.ck-finish ul { display: grid; gap: 12px; margin: 18px 0; }
+.ck-finish li { padding: 14px 20px; border-radius: 18px; background: #fff; color: #101538; font-weight: 600; box-shadow: 0 5px 0 #B9C3F5; }
+.ck-finish .bb-button--quiet { color: #fff; }
+.ck-finish :focus-visible { outline-color: var(--bb-bench-flow); }
+@media (max-width: 699.98px) {
+  .ck-course { gap: 40px; font-size: 17px; }
+  .ck-hero { grid-template-columns: minmax(0, 1fr); padding: 22px 24px 28px; border-radius: 26px; }
+  .ck-hero .ck-picture { order: -1; width: min(64%, 230px); }
+  .ck-hero .bb-button { width: 100%; }
+  .ck-map a { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; margin-left: 34px; padding: 14px 12px; }
+  .ck-fold + .ck-fold { margin-top: -40px; }
+  .ck-finish { grid-template-columns: minmax(0, 1fr); padding: 24px; border-radius: 26px; }
+  .ck-finish .ck-picture { width: 130px; }
+  .ck-finish .ck-keys .bb-button--primary { width: 100%; }
+}
+
+/* Interactive pieces from before the kit, at home inside it. */
+.ck-host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; min-width: 0; max-width: none; }
+.ck-host:empty { display: none; }
+.ck-stackup { display: grid; gap: 28px; }
+.ck-host.course-lesson-view article[id]:not(.course-material) { padding: clamp(20px, 3vw, 32px); border: 0; border-radius: 28px; box-shadow: 0 var(--bb-depth-casing) 0 var(--bb-casing-edge); }
+.ck-host.course-lesson-view article[id] > div:first-child { flex-wrap: wrap; }
+.ck-host.course-lesson-view :is(.lesson-visual, .animated-lesson-diagram, .animated-stage-visual) { border: 0; border-radius: 20px; background: var(--bb-selection); }
+.ck-host.course-lesson-view article h2 { font: 700 21px/1.32 var(--bb-font-display); letter-spacing: -0.03em; word-spacing: 0.1em; }
+.ck-host.course-lesson-view .text-sm { font-size: 16px; line-height: 1.5; }
+.ck-host.course-lesson-view .text-xs { font-size: 15px; line-height: 1.45; text-transform: none; font-weight: 500; }
+.ck-host.course-lesson-view article [aria-live="polite"][class*="rounded-2xl"] { border-color: transparent; background: var(--bb-warning-surface); color: var(--bb-ink); }
+.ck-host.course-lesson-view > section { border: 0; padding: 0; }
+.ck-before { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; max-width: 980px; margin: 22px auto 0; padding-inline: 6px; }
+.ck-before a { display: inline-flex; align-items: center; min-height: 48px; color: var(--bb-action); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ck-list h3 { font: 700 21px/1.32 var(--bb-font-display); letter-spacing: -0.03em; word-spacing: 0.1em; margin-bottom: 8px; }
+.ck-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding-block: 10px; border-top: 2px solid var(--bb-line); color: var(--bb-ink); font-weight: 700; text-decoration: none; }
+.ck-list a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ck-list small { display: block; font-weight: 400; font-size: 16px; color: var(--bb-muted); }

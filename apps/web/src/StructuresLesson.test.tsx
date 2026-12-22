@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import * as courseware from "@brainbuilder/courseware";
 import type { DiagramBlock, QuizBlock } from "@brainbuilder/courseware";
 import App from "./App";
+import { openAll } from "./design/course/openAll.testing";
 
 function testCourse() {
   const course = structuredClone(courseware.buildAlgorithmsDataStructuresCourse());
@@ -38,6 +39,7 @@ describe("Portable structure lessons on web", () => {
     const diagram = lesson.blocks.find((block): block is DiagramBlock => block.kind === "diagram")!;
     window.history.pushState({}, "", `/courses/${course.id}/lessons/${lesson.id}`);
     render(<App />);
+    openAll();
     const image = screen.getByRole("img", { name: String(diagram.data.alt) });
     expect(image.querySelectorAll("rect")).toHaveLength((diagram.data.nodes as unknown[]).length);
     expect(image.querySelectorAll("line[marker-end]")).toHaveLength((diagram.data.edges as unknown[]).length);
@@ -45,7 +47,7 @@ describe("Portable structure lessons on web", () => {
     expect(screen.getByText(String(diagram.data.alt))).toBeInTheDocument();
     const checks = lesson.blocks.filter((block): block is QuizBlock => block.kind === "quiz");
     expect(checks).toHaveLength(3);
-    for (const check of checks) expect(screen.getByRole("heading", { name: check.question })).toBeInTheDocument();
+    for (const check of checks) expect(screen.getByRole("group", { name: check.question })).toBeInTheDocument();
   });
 
   it("renders directed arrows, a readable caption and the complete text equivalent", () => {
@@ -53,6 +55,7 @@ describe("Portable structure lessons on web", () => {
     vi.spyOn(courseware, "buildAlgorithmsDataStructuresCourse").mockReturnValue(course);
     window.history.pushState({}, "", `/courses/${course.id}/lessons/${lesson.id}`);
     render(<App />);
+    openAll();
     const image = screen.getByRole("img", { name: String(diagram.data.alt) });
     expect(image.getAttribute("viewBox")).toBe("0 0 600 340");
     expect(image.querySelectorAll("line[marker-end]")).toHaveLength(2);
@@ -71,21 +74,17 @@ describe("Portable structure lessons on web", () => {
     vi.spyOn(courseware, "buildAlgorithmsDataStructuresCourse").mockReturnValue(course);
     window.history.pushState({}, "", `/courses/${course.id}/lessons/${lesson.id}`);
     render(<App />);
-    await user.click(screen.getByRole("button", { name: /enroll in course/i }));
-    await user.click(screen.getByRole("radio", { name: "Case 1: use a queue" }));
-    await user.click(within(screen.getByRole("radio", { name: "Case 1: use a queue" }).closest("article")!).getByRole("button", { name:"Check answer" }));
-    await user.click(screen.getByRole("radio", { name: "Case 2: use a stack" }));
-    await user.click(within(screen.getByRole("radio", { name: "Case 2: use a stack" }).closest("article")!).getByRole("button", { name:"Check answer" }));
-    expect(screen.getByText("Case 2: revisit the queue; a stack follows one branch.")).toBeInTheDocument();
-    await user.click(screen.getByRole("radio", { name: "Case 3: use a queue" }));
-    await user.click(within(screen.getByRole("radio", { name: "Case 3: use a queue" }).closest("article")!).getByRole("button", { name:"Check answer" }));
-    expect(screen.getByRole("button", { name: "Complete lesson" })).toBeDisabled();
-    expect(screen.queryByText("Lesson complete")).toBeNull();
-    await user.click(screen.getByRole("radio", { name: "Case 2: use a queue" }));
-    await user.click(within(screen.getByRole("radio", { name: "Case 2: use a queue" }).closest("article")!).getByRole("button", { name:"Check answer" }));
-    expect(screen.getByRole("button", { name: "Complete lesson" })).toBeEnabled();
-    await user.click(screen.getByRole("button", { name: "Complete lesson" }));
-    expect(screen.getByText("Lesson complete")).toBeInTheDocument();
+    openAll();
+    await user.click(screen.getByRole("button", { name: "Case 1: use a queue" }));
+    await user.click(screen.getByRole("button", { name: "Case 2: use a stack" }));
+    expect(screen.getByText(/Case 2: revisit the queue; a stack follows one branch\./)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Case 3: use a queue" }));
+    expect(screen.getByRole("button", { name: "Mark it done" })).toBeDisabled();
+    expect(screen.queryByRole("heading", { name: "Lesson done" })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Case 2: use a queue" }));
+    expect(screen.getByRole("button", { name: "Mark it done" })).toBeEnabled();
+    await user.click(screen.getByRole("button", { name: "Mark it done" }));
+    expect(screen.getByRole("heading", { name: "Lesson done" })).toBeInTheDocument();
     const enrollment = JSON.parse(localStorage.getItem("brainbuilder.course-enrollments")!)[course.id];
     expect(Object.keys(enrollment.completedLessons)).toEqual([lesson.id]);
     expect(localStorage.getItem("brainbuilder.coding.progress.v1")).toBeNull();

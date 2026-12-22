@@ -1,0 +1,12 @@
+import { findingThingsFast } from "./courses/finding-things-fast";
+import { whereTheRainGoes } from "./courses/where-the-rain-goes";
+import type { KitCourse } from "./types";
+export * from "./types";
+export * from "./words";
+export * from "./progress";
+export * from "./figures";
+export * from "./check";
+export { algorithmWords } from "./courses/algorithm-words";
+export { findingThingsFast, whereTheRainGoes };
+export const kitCourses: readonly KitCourse[] = [findingThingsFast, whereTheRainGoes];
+export const kitCourse = (id: string) => kitCourses.find((course) => course.id === id);

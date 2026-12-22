@@ -10,7 +10,7 @@
     --line: from var(--bb-line) l c h;
   }
 }
-.studio-shell .course-lesson-view {
+.course-lesson-view {
   --lesson-teal: var(--bb-action);
   --lesson-ember: color-mix(in srgb, oklch(var(--ember)) 72%, var(--bb-ink));
   --lesson-violet: color-mix(in srgb, oklch(var(--violet)) 60%, var(--bb-ink));
@@ -120,6 +120,6 @@
   .course-lesson-view .lesson-studio:has(> .lesson-example) { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
 }
 @media (max-width: 767px) {
-  .studio-shell .course-lesson-view { gap: var(--bb-space-lg); }
+  .course-lesson-view { gap: var(--bb-space-lg); }
   .course-lesson-view .lesson-action-strip > div > div, .course-lesson-view .lesson-action-strip :is(a, button) { width: 100%; justify-content: center; }
 }

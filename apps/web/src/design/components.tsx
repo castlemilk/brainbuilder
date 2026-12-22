@@ -1,5 +1,5 @@
 import { followLink } from "../lib/navigation";
-import { useRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { useRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode, type Ref } from "react";
 import type { ActionVariant, Choice } from "@brainbuilder/design-system";
 export { TextField } from "./TextField";
 export { SearchField } from "./SearchField";
@@ -7,7 +7,7 @@ export { TaskCheck, HintDisclosure } from "./elements";
 export { AnswerGroup, LessonPosition } from "./reference-components";
 
 /** Gamma Button, adapted to Brainbuilder tokens and a stable label while busy. */
-export function Button({ variant = "primary", loading = false, children, disabled, className = "", type = "button", ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ActionVariant; loading?: boolean }) {
+export function Button({ variant = "primary", loading = false, children, disabled, className = "", type = "button", ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ActionVariant; loading?: boolean; ref?: Ref<HTMLButtonElement> }) {
   return <button {...props} type={type} className={`bb-button bb-button--${variant} ${className}`} disabled={disabled || loading} aria-busy={loading || undefined}>
     {loading && <span className="bb-spinner" aria-hidden="true" />}{children}
   </button>;
