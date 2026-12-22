@@ -61,5 +61,5 @@
   .tray-over li img { width: 60px; height: 60px; }
   .tray-over li a { grid-column: 2; min-height: 44px; }
 }
-@keyframes tray-in { from { translate: 34px 0; opacity: 0; } }
+@keyframes tray-in { from { translate: 0 22px; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tray-card { animation: none; } .tray-strip, .tray-taste button { transition: none; } }

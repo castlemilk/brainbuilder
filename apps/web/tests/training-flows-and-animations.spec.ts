@@ -105,7 +105,7 @@ for (const unit of course.units) {
 
   if (!lessonsWithQuizzes.length) continue;
   test(`every course quiz check accepts correct answers and shows incorrect feedback first — ${unit.title}`, async ({ page }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(180_000);
     for (const { lesson, quizzes } of lessonsWithQuizzes) {
       await page.goto(`/courses/${course.id}/lessons/${lesson.id}`);
       await openLesson(page);

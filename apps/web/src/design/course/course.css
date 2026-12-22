@@ -2,7 +2,8 @@
 
 /* ---------- words with cards ---------- */
 .ck-tip { position: relative; display: inline; }
-.ck-term {  margin: 0; padding: 0 1px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; font-weight: 600; text-align: inherit; text-decoration: underline; text-decoration-style: solid; text-decoration-thickness: 3px; text-decoration-color: var(--bb-bench-flow); text-underline-offset: 4px; text-decoration-skip-ink: none; cursor: help; transition: background-color var(--bb-motion-fast); }
+/* The word takes up its own space in the line. The padding only makes it easier to hit with a thumb. */
+.ck-term { margin: 0 -5px; padding: 12px 6px; border: 0; border-radius: 4px; background: none; background-clip: content-box !important; color: inherit; font: inherit; font-weight: 600; text-align: inherit; text-decoration: underline; text-decoration-style: solid; text-decoration-thickness: 3px; text-decoration-color: var(--bb-bench-flow); text-underline-offset: 4px; text-decoration-skip-ink: none; cursor: help; transition: background-color var(--bb-motion-fast); }
 .ck-term:is(:hover, [aria-expanded="true"]) { background: var(--bb-bench-flow); color: var(--bb-bench-on-flow); }
 .ck-card { position: fixed; z-index: 60; left: var(--left); top: var(--top); display: grid; gap: 4px; width: max-content; max-width: min(330px, calc(100vw - 24px)); padding: 16px 18px 17px; border-radius: 18px; background: var(--bb-bench-ink); color: #fff; box-shadow: 0 5px 0 #03061C; font: 400 16px/1.5 var(--bb-font-body); letter-spacing: 0; word-spacing: 0; text-align: start; text-wrap: pretty; cursor: default; animation: ck-card 160ms var(--bb-motion-ease); }
 .ck-card::after { content: ""; position: absolute; left: clamp(16px, var(--notch), calc(100% - 16px)); top: -6px; width: 14px; height: 14px; border-radius: 3px; background: inherit; translate: -50% 0; rotate: 45deg; }
@@ -22,7 +23,7 @@
 .ck-steady h4, .ck-compare h4, .ck-slider output, .ck-bars dd b, .ck-big, .ck-machine strong, .ck-table thead th, .ck-drawer h2, .ck-card > strong { word-spacing: 0.22em; }
 
 /* ---------- lesson page ---------- */
-.ck-lesson { min-height: 100dvh; padding: 0 max(18px, env(safe-area-inset-right)) 120px max(18px, env(safe-area-inset-left)); background: var(--bb-canvas); color: var(--bb-ink); font: 400 18px/1.62 var(--bb-font-body); }
+.ck-lesson { overflow-wrap: anywhere; min-height: 100dvh; padding: 0 max(18px, env(safe-area-inset-right)) 120px max(18px, env(safe-area-inset-left)); background: var(--bb-canvas); color: var(--bb-ink); font: 400 18px/1.62 var(--bb-font-body); }
 .ck-lesson:focus { outline: none; }
 .ck-lesson :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; }
 .ck-lesson :where(ul, ol) { list-style: none; }
@@ -38,7 +39,7 @@
 .ck-title p { margin-top: 14px; max-width: 34ch; font-size: 19px; line-height: 1.5; }
 .ck-title .ck-picture { width: clamp(150px, 22vw, 250px); }
 .ck-picture { display: block; max-width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
-.ck-section { display: grid; gap: 34px; max-width: 980px; margin: 64px auto 0; scroll-margin-top: 92px; }
+.ck-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; max-width: 980px; margin: 64px auto 0; scroll-margin-top: 92px; }
 .ck-section > h2 { width: 100%; max-width: 680px; margin-inline: auto; margin-bottom: -14px; font-size: clamp(23px, 2.7vw, 31px); line-height: 1.22; }
 .ck-section > h2:focus { outline: none; }
 .ck-section > :is(.ck-say, .ck-depth, .ck-task, .ck-worked, .ck-explain, .ck-trap, .ck-aside, .ck-machine, .ck-read) { width: 100%; max-width: 680px; margin-inline: auto; }

@@ -24,10 +24,11 @@ export function Tip({ children, title, text, more, className = "", style, label,
     const put = () => {
       const at = trigger.current?.getClientRects()[0] ?? trigger.current?.getBoundingClientRect(), size = card.current?.getBoundingClientRect();
       if (!at || !size) return;
+      const gap = inline ? 2 : 12;
       const above = at.bottom + size.height + 22 > window.innerHeight && at.top > size.height + 22;
       const middle = at.left + at.width / 2;
       const left = Math.max(12, Math.min(window.innerWidth - size.width - 12, middle - size.width / 2));
-      setPlace({ left, top: above ? at.top - size.height - 12 : at.bottom + 12, above, notch: middle - left });
+      setPlace({ left, top: above ? at.top - size.height - gap : at.bottom + gap, above, notch: middle - left });
     };
     put();
     const away = (event: Event) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
@@ -37,7 +38,7 @@ export function Tip({ children, title, text, more, className = "", style, label,
     document.addEventListener("pointerdown", away);
     document.addEventListener("keydown", key, true);
     return () => { window.removeEventListener("scroll", put, { capture: true }); window.removeEventListener("resize", put); document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", key, true); };
-  }, [shown]);
+  }, [shown, inline]);
 
   const toggle = () => { clearTimeout(timer.current); setOpen((now) => (now === "held" ? false : "held")); };
   const handle = {

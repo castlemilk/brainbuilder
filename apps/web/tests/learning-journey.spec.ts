@@ -149,7 +149,7 @@ test("learner can navigate the SPA, drill into topics, study, and practice", asy
   await expect(page).toHaveURL(/\/play\?lab=bubble-sort-lab$/);
   await page.getByRole("button", { name: "Select bar 1" }).click();
   await page.getByRole("button", { name: "Select bar 2" }).click();
-  await expect(page.getByText("swaps: 1")).toBeVisible();
+  await expect(page.getByText(/^Swapped bar 1 and bar 2/)).toBeVisible();
 
   const hasHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   expect(hasHorizontalOverflow).toBe(false);

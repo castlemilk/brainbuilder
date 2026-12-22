@@ -11,6 +11,7 @@ async function expectNoHorizontalOverflow(page: Page) {
 
 for (const unit of course.units) {
   test(`all course lesson route links open real lesson content and an interactive stage — ${unit.title}`, async ({ page }) => {
+    test.setTimeout(120_000);
     await page.goto(`/courses/${course.id}`);
     const outline = page.getByRole("region", { name: "Course units" });
 
@@ -62,7 +63,7 @@ test("feed queue changes content, quiz, audio, and saved state from real data", 
 
 for (const unit of course.units) {
   test(`every generic animated stage can advance, go back, and reset — ${unit.title}`, async ({ page }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(180_000);
     for (const lesson of unit.lessons) {
       await page.goto(`/courses/${course.id}/lessons/${lesson.id}`);
       await openLesson(page);

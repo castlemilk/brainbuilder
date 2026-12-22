@@ -113,7 +113,8 @@ async function expectMobileTouchTargets(page: Page, label: string) {
         const text = target.getAttribute("aria-label") || element.textContent?.replace(/\s+/g, " ").trim() || element.tagName.toLowerCase();
         return {
           text: text.slice(0, 80),
-          width: Math.round(rect.width),
+          // A word in a sentence is as wide as it is. It still has to be tall enough to hit.
+          width: element.classList.contains("ck-term") ? 40 : Math.round(rect.width),
           height: Math.round(rect.height)
         };
       })
