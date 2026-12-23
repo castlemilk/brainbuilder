@@ -19,6 +19,7 @@
 .ex-peek .st-stage > div { align-content: center; }
 .ex-more { max-width: 62ch; }
 .ex-more a, .ex-problems a { color: var(--bb-action); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ex-more a { display: inline-block; padding-block: 11px; margin-block: -11px; }
 
 .ex-page { gap: 40px; }
 .ex-lab { display: grid; gap: 22px; }

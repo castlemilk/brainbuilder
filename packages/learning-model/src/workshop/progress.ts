@@ -6,6 +6,8 @@ export const casingNames = ["chalk", "butter", "mint", "sky", "rose", "night"] a
 export type CasingName = (typeof casingNames)[number];
 export type MachineRecord = {
   startedAt: number;
+  /** When a new beat was last reached. Older saves only have the start. */
+  at?: number;
   /** Furthest beat reached, so a lesson picks up where it stopped. */
   beat: number;
   builtAt?: number;
@@ -30,7 +32,7 @@ export function workshopIsReadable(value: unknown): value is Workshop {
   const v = value as Workshop;
   return v.version === 1 && typeof v.mind === "string" && !!v.machines && typeof v.machines === "object" && !Array.isArray(v.machines)
     && Object.values(v.machines).every((one) => !!one && time(one.startedAt) && Number.isInteger(one.beat) && one.beat >= 0 && casingNames.includes(one.casing) && time(one.retunes)
-      && optionalTime(one.builtAt) && optionalTime(one.tunedAt) && optionalTime(one.dueAt) && optionalTime(one.intervalDays) && (one.name === undefined || typeof one.name === "string"));
+      && optionalTime(one.at) && optionalTime(one.builtAt) && optionalTime(one.tunedAt) && optionalTime(one.dueAt) && optionalTime(one.intervalDays) && (one.name === undefined || typeof one.name === "string"));
 }
 export const readWorkshop = (value: unknown): Workshop => (workshopIsReadable(value) ? value : emptyWorkshop());
 
@@ -45,7 +47,7 @@ const startingCasing = (id: MachineId): CasingName => casingNames[machines.findI
 export function reachBeat(workshop: Workshop, id: MachineId, beat: number, now = Date.now()): Workshop {
   const old = workshop.machines[id];
   const furthest = Math.min(Math.max(old?.beat ?? 0, beat), machine(id)!.beats.length);
-  return old && old.beat === furthest ? workshop : change(workshop, id, { startedAt: now, casing: startingCasing(id), retunes: 0, ...old, beat: furthest });
+  return old && old.beat === furthest ? workshop : change(workshop, id, { startedAt: now, casing: startingCasing(id), retunes: 0, ...old, at: now, beat: furthest });
 }
 export function finishMachine(workshop: Workshop, id: MachineId, choices: { name?: string; casing?: CasingName }, now = Date.now()): Workshop {
   const at = reachBeat(workshop, id, machine(id)!.beats.length, now).machines[id]!;

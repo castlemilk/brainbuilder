@@ -59,11 +59,11 @@ export function ShelfTile({ part, title, state, casing = "chalk", note, href, on
 }
 
 /** The one thing to do next. There is only ever one of these on a screen. */
-export function BenchCard({ part, title, children, action, steps, current }: { part: PartId; title: string; children: ReactNode; action: { label: string; href?: string; onAction?: () => void; onNavigate?: (href: string) => void }; steps?: number; current?: number }) {
+export function BenchCard({ part, picture, title, children, action, steps, current }: { part?: PartId; /** In place of a part, for a course. */ picture?: ReactNode; title: string; children: ReactNode; action: { label: string; href?: string; onAction?: () => void; onNavigate?: (href: string) => void }; steps?: number; current?: number }) {
   return <section className="bb-bench-card">
     <div className="bb-bench-words"><h2>{title}</h2><p>{children}</p>{steps !== undefined && current !== undefined && <StepTube steps={steps} current={current} />}
       {action.href ? <ActionLink href={action.href} onNavigate={action.onNavigate} onClick={action.onAction}>{action.label}</ActionLink> : <Button onClick={action.onAction}>{action.label}</Button>}</div>
-    <PartImage part={part} size={360} />
+    {part ? <PartImage part={part} size={360} /> : picture}
   </section>;
 }
 

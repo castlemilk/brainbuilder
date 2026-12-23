@@ -9,7 +9,10 @@ import {
   validActivityDate,
   type ActivityLocation,
 } from "@brainbuilder/learning-model";
+import { dayOf } from "@brainbuilder/learning-model";
 import { useLearningStore } from "../adaptive/store";
+import { useHistory } from "../records/history";
+import { DoneList } from "../records/HistoryViews";
 import { Button, ChoiceGroup } from "../design/components";
 import {
   RecordAction,
@@ -165,11 +168,13 @@ function MonthCalendar({ calendar, location, onNavigate }: Props & { calendar: C
 export function ActivityPage({ location, onNavigate }: Props) {
   const { state, unavailable } = useLearningStore();
   const now = useRecordTime();
+  const { done } = useHistory(now);
   const [shown, setShown] = useState(20);
   const calendar = activityCalendar(state, location.month, now);
   const context = { view: location.view, month: calendar.month, scope: location.scope };
   const date = location.date;
   const day = date && validActivityDate(date) && date <= calendar.today ? practiceDay(state, date) : undefined;
+  const finished = done.filter((one) => one.at && dayOf(one.at) === date);
   const history = location.scope === "month" ? calendar.monthHistory : calendar.history;
   const visible = history.slice(0, shown);
   useEffect(() => setShown(20), [calendar.month, location.scope]);
@@ -214,7 +219,8 @@ export function ActivityPage({ location, onNavigate }: Props) {
           <>
             <h2>{day.practiced ? `${day.countLabel} recorded` : "No practice recorded"}</h2>
             {!day.exact && <p>{copy.legacy}</p>}
-            <RecordAction label="Choose an idea" href="/learn" onNavigate={onNavigate} />
+            {finished.length > 0 && <section className="bb-section"><h2>Finished that day</h2><DoneList items={finished} onNavigate={onNavigate} /></section>}
+            <RecordAction label="See your progress" href="/progress" onNavigate={onNavigate} />
             <RecordLink className="bb-text-action" href="/goals" onNavigate={onNavigate}>
               View daily goals
               <ArrowRight size={18} aria-hidden="true" />
@@ -282,7 +288,7 @@ export function ActivityPage({ location, onNavigate }: Props) {
               description={
                 location.scope === "month"
                   ? "Choose another month or practice today."
-                  : "Finish an idea’s checks and choose your confidence to add a learning day."
+                  : "Finish anything, or go back over it, and the day goes on here."
               }
               action={{ label: "Choose an idea", href: "/learn", onAction: () => onNavigate("/learn") }}
             />
@@ -291,8 +297,7 @@ export function ActivityPage({ location, onNavigate }: Props) {
       )}
       {!unavailable.progress && (!date || day) && (
         <RecordDetails label="How activity is recorded">
-          <p>{copy.criteria}</p>
-          {day && <p>{copy.detail}</p>}
+          <p>Finishing something counts, and so does going back over it. Scrolling For you doesn’t.</p>
           <p>{copy.retention}</p>
         </RecordDetails>
       )}

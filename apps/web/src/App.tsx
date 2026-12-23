@@ -1,6 +1,5 @@
 import { ReviewQueuePage } from "./reviews/ReviewQueuePage";
 import { StudyPlansPage } from "./plans/StudyPlansPage";
-import { InsightsPage } from "./insights/InsightsPage";
 import { ActivityPage } from "./activity/ActivityPage";
 import { DailyGoalsPage } from "./goals/DailyGoalsPage";
 import { AchievementsPage } from "./achievements/AchievementsPage";
@@ -19,6 +18,7 @@ import { PreferencesProvider } from "./settings/Preferences";
 import { ProfilePage } from "./profile/ProfilePage";
 import { loadWebProfile, saveWebProfile } from "./profile/storage";
 import { LearningRecords } from "./records/LearningRecords";
+import { ProgressPage } from "./records/ProgressPage";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { followVisits, startVisit } from "./feed/visit";
 import { buildAlgorithmsDataStructuresCourse, getCourseProgressNotice } from "@brainbuilder/courseware";
@@ -26,7 +26,6 @@ import { fetchLearningHome } from "./lib/api";
 import { AdaptiveLearning } from "./adaptive/AdaptiveLearning";
 import { DiscoveryFeed } from "./discovery/DiscoveryFeed";
 import { useLearningTools } from "./adaptive/webmcp";
-import { courseLessons } from "./paths/enrollment";
 import type { CustomLearningDraft } from "./lib/custom-learning";
 import { useBiteProgress } from "./lib/useBiteProgress";
 import { useCustomPaths } from "./lib/useCustomPaths";
@@ -220,28 +219,13 @@ function AppContent() {
     }
     if (route.name === "reviews") return <ReviewQueuePage location={route.location} onNavigate={navigate} />;
     if (route.name === "plans") return <StudyPlansPage location={route.location} onNavigate={navigate} />;
-    if (route.name === "insights") return <InsightsPage location={route.location} onNavigate={navigate} />;
     if (route.name === "activity") return <ActivityPage location={route.location} onNavigate={navigate} />;
     if (route.name === "goals") return <DailyGoalsPage view={route.view} onNavigate={navigate} />;
     if (route.name === "achievements")
       return <AchievementsPage milestoneId={route.milestoneId} filter={route.filter} onNavigate={navigate} />;
     if (route.name === "library" || route.name === "progress") {
-      const lessons = courseLessons(course);
-      const summary = {
-        title: course.title,
-        total: lessons.length,
-        completed: lessons.filter((lesson) => enrollment?.completedLessons[lesson.id]).length,
-        href: `/courses/${course.id}`,
-      };
-      return (
-        <LearningRecords
-          view={route.name === "library" ? "saved" : "progress"}
-          paths={home.paths.filter((path) => path.id.startsWith("custom-"))}
-          feed={route.name === "library" ? home.feed : undefined}
-          course={summary}
-          onNavigate={navigate}
-        />
-      );
+      const paths = home.paths.filter((path) => path.id.startsWith("custom-"));
+      return route.name === "library" ? <LearningRecords paths={paths} feed={home.feed} onNavigate={navigate} /> : <ProgressPage paths={paths} onNavigate={navigate} />;
     }
     if (route.name === "not-found") return <MissingPage kind="page" onNavigate={navigate} />;
     if (route.name === "algorithms") return route.id ? <ExplorerPage id={route.id} beside={route.beside} act={route.act} onNavigate={navigate} /> : <AlgorithmsPage onNavigate={navigate} />;

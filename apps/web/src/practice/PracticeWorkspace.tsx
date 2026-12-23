@@ -9,6 +9,7 @@ import { FullCheck } from "./FullCheck";
 import { AnswerTab, HintsTab, LearnTab, TaskTab } from "./ProblemTabs";
 import { initialLibrary, ProblemLibrary } from "./ProblemLibrary";
 import { VideoWalkthrough } from "./VideoWalkthrough";
+import { countToday } from "../workshop/store";
 import { readPracticeProgress, savePracticeProgress, type PracticeProgress } from "./storage";
 import "./practice.css";
 
@@ -24,7 +25,7 @@ export function PracticeWorkspace({ problemId, onNavigate }: { problemId?: strin
   const problem = problemId ? findCodingProblem(problemId) : undefined;
   if (problemId && !problem) return <section className="practice-empty"><h1>That problem isn’t here</h1><p>It might have moved. All the others are in the list.</p><button className="practice-secondary" onClick={() => onNavigate("/practice")}>See all the problems</button></section>;
   if (problem) return <Problem key={problem.id} problem={problem} onNavigate={onNavigate} bookmarked={progress.bookmarks.includes(problem.id)} onBookmark={() => bookmark(problem.id)} solved={Boolean(progress.solved[problem.id])}
-    onSolved={() => update((current) => ({ ...current, lastProblemId: problem.id, solved: { ...current.solved, [problem.id]: new Date().toISOString() } }))} />;
+    onSolved={() => { if (!progress.solved[problem.id]) countToday(); update((current) => ({ ...current, lastProblemId: problem.id, solved: { ...current.solved, [problem.id]: current.solved[problem.id] ?? new Date().toISOString() } })); }} />;
   return <ProblemLibrary courseId={course.id} progress={progress} state={library} onChange={setLibrary} onNavigate={onNavigate} onBookmark={bookmark} />;
 }
 

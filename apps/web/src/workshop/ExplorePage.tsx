@@ -37,7 +37,7 @@ export function ExplorePage({ onNavigate }: { onNavigate: Navigate }) {
     ] },
   ];
   const yours: Place[] = [
-    { to: "/progress", title: "Progress", icon: Chart, detail: "What you’ve practised and when" },
+    { to: "/progress", title: "Progress", icon: Chart, detail: "What you’ve finished, and what’s waiting" },
     { to: "/library", title: "Saved", icon: Bookmark, detail: "Things you kept for later" },
     { to: "/reviews", title: "Reviews", icon: RotateCcw, detail: "Ideas that are ready to come back" },
     { to: "/study-plans", title: "Study plan", icon: ListChecks, detail: "What to do next, and why" },

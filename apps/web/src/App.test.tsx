@@ -164,7 +164,7 @@ describe("Brainbuilder web app", () => {
 
     await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^progress$/i }));
     expect(window.location.pathname).toBe("/progress");
-    expect(screen.getByRole("heading", { name: "No practice yet" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Nothing finished yet" })).toBeInTheDocument();
   });
 
   it("opens an explorable world from Play and returns to the arcade", async () => {
@@ -493,8 +493,8 @@ describe("Brainbuilder web app", () => {
     await user.click(screen.getByRole("link", { name: /^back to algorithms/i }));
     await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^progress$/i }));
 
-    expect(screen.getByText(/0 of 92 lessons complete/)).toBeInTheDocument();
-    expect(screen.getByText("No practice yet")).toBeInTheDocument();
+    expect(screen.getByText(/0 of 92 lessons done/)).toBeInTheDocument();
+    expect(screen.getByText("Nothing finished yet, but you’re on your way.")).toBeInTheDocument();
     expect(screen.queryByText("1,264")).not.toBeInTheDocument();
   });
 
@@ -511,7 +511,7 @@ describe("Brainbuilder web app", () => {
     await user.click(screen.getByRole("button", { name: /remove cut the search in half from saved/i }));
     expect(screen.getByText("Nothing saved yet.")).toBeInTheDocument();
     await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^progress$/i }));
-    expect(screen.getByText("No practice yet")).toBeInTheDocument();
+    expect(screen.getByText("Nothing finished yet")).toBeInTheDocument();
   });
 
   it("loads bite-specific feed quizzes and advances through the bite queue", async () => {
@@ -615,8 +615,8 @@ describe("Brainbuilder web app", () => {
     await user.click(screen.getByRole("link", { name: "Back to the course" }));
 
     await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^progress$/i }));
-    expect(screen.getByText(/algorithms & data structures/i)).toBeInTheDocument();
-    expect(screen.getByText(/1 of \d+ lessons complete/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Carry on with Algorithms & Data Structures" })).toBeInTheDocument();
+    expect(screen.getByText(/1 of 92 lessons done/)).toBeInTheDocument();
   });
 
   it("records only the completed capstone and keeps the remaining course lessons open", async () => {
@@ -635,7 +635,7 @@ describe("Brainbuilder web app", () => {
     expect(screen.queryByText(/whole course/i)).toBeNull();
     await user.click(screen.getByRole("link", { name: "Back to the course" }));
     await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^progress$/i }));
-    expect(screen.getByText(/1 of \d+ lessons complete/i)).toBeInTheDocument();
+    expect(screen.getByText(/1 of 92 lessons done/)).toBeInTheDocument();
     expect(screen.queryByText(/certificate ready/i)).toBeNull();
     const enrollment = JSON.parse(localStorage.getItem("brainbuilder.course-enrollments")!)["algorithms-data-structures"];
     expect(Object.keys(enrollment.completedLessons)).toEqual(["capstone-arcade"]);

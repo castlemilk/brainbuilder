@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button, ChoiceGroup } from "../design/components";
 import {
   IdeaLink,
@@ -21,6 +22,8 @@ import {
   type ReviewQueueLocation,
 } from "@brainbuilder/learning-model";
 import { useLearningStore } from "../adaptive/store";
+import { useHistory } from "../records/history";
+import { GoOver } from "../records/HistoryViews";
 import { ScreenState } from "../states/ScreenState";
 import "./reviews.css";
 
@@ -33,6 +36,8 @@ export function ReviewQueuePage({
 }) {
   const { state, lessons, unavailable } = useLearningStore();
   const now = useRecordTime();
+  const over = useHistory(now).due, waiting = over.keeps.length + over.machines.length > 0;
+  const [asked] = useState(waiting);
   const snapshot = reviewQueue(state, lessons, location, now),
     detail = snapshot.detail,
     filter = location.filter ?? "due",
@@ -155,6 +160,7 @@ export function ReviewQueuePage({
         )
       ) : (
         <>
+          {(asked || waiting) && <section className="hi-reviews" aria-labelledby="lessons-over"><h2 id="lessons-over">From your lessons and machines</h2><GoOver due={over} onNavigate={onNavigate} /></section>}
           {(snapshot.hasPractice || emptySubject) && (
             <div className="record-filters">
               <ChoiceGroup
@@ -216,7 +222,7 @@ export function ReviewQueuePage({
                 </Button>
               )}
             </>
-          ) : (
+          ) : (asked || waiting) && !snapshot.hasPractice ? null : (
             <ScreenState
               kind="empty"
               title={
@@ -230,7 +236,7 @@ export function ReviewQueuePage({
               }
               description={
                 !snapshot.hasPractice
-                  ? "Complete an idea’s checks and rate your confidence to schedule a review."
+                  ? "Finish something, and a day or so later it comes back here as one quick question."
                   : emptySubject
                     ? "Choose another subject to see reviews."
                     : filter === "due"

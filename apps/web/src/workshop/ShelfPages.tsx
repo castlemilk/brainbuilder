@@ -9,6 +9,8 @@ import { ActionLink, Button, TextField } from "../design/components";
 import { Apprentice } from "../design/workshop/Apprentice";
 import { CasingPicker, Lamp, PartBox, ShelfTile, StepTube } from "../design/workshop/Machines";
 import type { Navigate } from "../lib/navigation";
+import { useHistory } from "../records/history";
+import { KeepsakeTile } from "../records/HistoryViews";
 import { useRecordTime } from "../records/RecordPage";
 import { MachineStage } from "./MachineStage";
 import { Ask, Controls, Readouts } from "./Panel";
@@ -23,12 +25,13 @@ const away = (days: number) => (days <= 1 ? "tomorrow" : `in ${days} days`);
 export function ShelfPage({ onNavigate }: { onNavigate: Navigate }) {
   const workshop = useWorkshop();
   const now = useRecordTime();
-  const plan = benchPlan(workshop, now);
+  const plan = benchPlan(workshop, now), { keepsakes } = useHistory(now);
   return <div className="bb-shelf-page">
     <header className="bb-bench-head"><h1>Your shelf</h1></header>
-    {plan.built.length === 0 ? <div className="bb-shelf-empty"><Apprentice mood="resting" size={150} decorative /><div><h2>Nothing on it yet</h2><p>Every machine you finish goes here, in the colour you pick. You can run it, open it up and give it a name.</p><ActionLink href={`/build/${plan.next!.id}`} onNavigate={onNavigate}>{plan.resuming ? "Carry on building" : "Build the first one"}</ActionLink></div></div>
+    {keepsakes.length > 0 && <section aria-labelledby="courses-heading"><h2 id="courses-heading">Courses and chapters</h2><ul className="bb-shelf bb-shelf-keepsakes">{keepsakes.map((one) => <li key={one.id}><KeepsakeTile item={one} now={now} onNavigate={onNavigate} /></li>)}</ul></section>}
+    {plan.built.length === 0 ? <div className="bb-shelf-empty"><Apprentice mood="resting" size={150} decorative /><div><h2>{keepsakes.length ? "No machines yet" : "Nothing on it yet"}</h2><p>Every machine you finish goes here, in the colour you pick. You can run it, open it up and give it a name.{!keepsakes.length && " Finished courses get a place too."}</p><ActionLink href={`/build/${plan.next!.id}`} onNavigate={onNavigate}>{plan.resuming ? "Carry on building" : "Build the first one"}</ActionLink></div></div>
       : <>{plan.drifting.length > 0 && <section className="bb-bench-minute" aria-labelledby="drift-heading"><h2 id="drift-heading">{plan.drifting.length === 1 ? "One machine’s drifting" : `${plan.drifting.length} machines are drifting`}</h2><div>{plan.drifting.map((one) => <PartBox key={one.id} part={one.part} title={`Retune ${machineName(workshop, one.id)}`} minutes={1} href={`/shelf/${one.id}/retune`} onNavigate={onNavigate} />)}</div></section>}
-        <ul className="bb-shelf">{machines.map((one) => { const state = machineState(workshop, one.id, now); const built = state === "running" || state === "drifting"; return <li key={one.id}><ShelfTile part={one.part} title={built ? machineName(workshop, one.id) : one.title} state={state} casing={workshop.machines[one.id]?.casing} note={built ? one.known : undefined} href={built ? `/shelf/${one.id}` : `/build/${one.id}`} onNavigate={onNavigate} /></li>; })}</ul></>}
+        <section aria-label="Machines">{keepsakes.length > 0 && <h2>Machines</h2>}<ul className="bb-shelf">{machines.map((one) => { const state = machineState(workshop, one.id, now); const built = state === "running" || state === "drifting"; return <li key={one.id}><ShelfTile part={one.part} title={built ? machineName(workshop, one.id) : one.title} state={state} casing={workshop.machines[one.id]?.casing} note={built ? one.known : undefined} href={built ? `/shelf/${one.id}` : `/build/${one.id}`} onNavigate={onNavigate} /></li>; })}</ul></section></>}
   </div>;
 }
 

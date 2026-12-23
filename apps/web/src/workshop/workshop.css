@@ -84,7 +84,7 @@
 .bb-keep .bb-field { width: 100%; }
 
 /* ---------- bench ---------- */
-.bb-bench, .bb-shelf-page, .bb-owned, .bb-explore { display: grid; gap: 44px; padding-block-end: 40px; font-size: var(--bb-type-body-size); line-height: 1.55; }
+.bb-bench, .bb-shelf-page, .bb-owned, .bb-explore { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; padding-block-end: 40px; font-size: var(--bb-type-body-size); line-height: 1.55; }
 :is(.bb-bench, .bb-shelf-page, .bb-owned, .bb-explore, .bb-retune) :is(h1, h2, h3):not(.bb-bench-card *, .bb-levels *) { margin: 0; font-family: var(--bb-font-display); font-weight: 700; letter-spacing: -0.035em; word-spacing: 0.12em; text-wrap: balance; }
 :is(.bb-bench, .bb-shelf-page, .bb-owned, .bb-explore) h2:not(.bb-bench-card *, .bb-levels *) { font-size: var(--bb-type-heading-size); line-height: 1.3; }
 .bb-bench-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-block-end: -16px; }
@@ -92,7 +92,7 @@
 .bb-bench-head:has(nav) { flex-wrap: nowrap; align-items: start; }
 .bb-bench-head nav { display: flex; gap: 8px; }
 .bb-bench-head nav a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: var(--bb-surface); color: var(--bb-ink); box-shadow: 0 4px 0 var(--bb-casing-edge); }
-.bb-bench-main { display: grid; gap: 24px; }
+.bb-bench-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .bb-mind { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; }
 .bb-mind p { margin: 6px 0 0; text-wrap: pretty; }
 .bb-mind form { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-top: 14px; }

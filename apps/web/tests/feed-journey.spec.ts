@@ -46,8 +46,7 @@ test("feed training flow retains earned XP separately from recorded practice", a
   await navigateTo(page, "Progress");
   await expect(page).toHaveURL("/progress");
   await expect(page.getByRole("heading", { name: "Progress", level: 1 })).toBeVisible();
-  await expect(page.getByText("No practice yet")).toBeVisible();
-  await expect(page.getByText(/0 of \d+ lessons complete/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nothing finished yet" })).toBeVisible();
   await expectNoHorizontalOverflow(page);
   // Progress is inside Explore, so it's two steps back.
   await page.goBack();

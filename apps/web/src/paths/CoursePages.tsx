@@ -9,7 +9,7 @@ import { changeCourses, useCourses } from "../courses/store";
 import "../courses/courses.css";
 import { IntuitionLesson } from "../intuition/IntuitionWorkshop";
 import { machine as findMachine } from "@brainbuilder/learning-model";
-import { getWorkshop } from "../workshop/store";
+import { countToday, getWorkshop } from "../workshop/store";
 import { problemsForLesson } from "./problems";
 import { CodeListing } from "./CodeListing";
 import { LessonDoors } from "./LessonDoors";
@@ -122,6 +122,7 @@ export function CourseLessonPage({
     if (!enrollment) onEnroll(course.id);
     onCompleteLesson(course.id, lessonId);
     changeCourses((all) => finishLesson(all, key));
+    countToday();
   }
 
   // The same end for every lesson: the check that counts, then somewhere to use it.

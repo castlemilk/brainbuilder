@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { openLesson } from "./navigation";
+import { expectNoHorizontalOverflow } from "./quality";
 
 test("a word opens its card by pointer and keyboard, and the card stays on the screen", async ({ page }) => {
   await page.goto("/courses/finding-things-fast/lessons/look-at-everything");
@@ -34,6 +35,27 @@ test("a lesson plays to its end, keeps your place and brings an idea back the ne
   });
   await page.goto("/");
   await expect(page.getByRole("region", { name: "Still got it?" })).toContainText("From “Put it in order”");
+});
+
+test("what you finish shows up everywhere, and a half-read lesson is waiting on the bench", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/courses/where-the-rain-goes/lessons/follow-the-rain");
+  await page.locator(".ck-on button").click();
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Where the rain goes", level: 2 })).toBeVisible();
+  await expectNoHorizontalOverflow(page, "after finishing");
+  await page.getByRole("link", { name: "Carry on", exact: true }).click();
+  await expect(page).toHaveURL(/follow-the-rain$/);
+  await openLesson(page);
+  await page.goto("/courses/where-the-rain-goes/lessons/when-the-ground-says-no");
+  await openLesson(page);
+  await page.goto("/shelf");
+  await expect(page.getByRole("link", { name: /^Where the rain goes.*Course, finished/ })).toBeVisible();
+  await expectNoHorizontalOverflow(page, "after finishing");
+  await page.goto("/progress");
+  await expect(page.getByText("You’ve finished 2 lessons.")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Finished" }).getByRole("link")).toHaveCount(2);
+  await expectNoHorizontalOverflow(page, "after finishing");
 });
 
 test("For you is one idea to a screen, and a wheel, the arrow keys and the buttons all move it", async ({ page }) => {
