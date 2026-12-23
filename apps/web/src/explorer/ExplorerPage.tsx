@@ -3,7 +3,7 @@ import type { Language } from "@brainbuilder/courseware/runner";
 import { explainer as findExplainer, type Figure } from "@brainbuilder/courseware/kit";
 import { findCodingProblem } from "@brainbuilder/learning-model";
 import { ArrowLeft, Beside, BookOpen, Code2, Dice, MonitorPlay, X } from "../design/icons/glyphs";
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { MissingPage } from "../components/RouteContent";
 import { RouteLink } from "../components/RouteLink";
 import { ActionLink, Button } from "../design/components";
@@ -35,24 +35,29 @@ function Explorer({ entry, other, wanted, onNavigate }: { entry: Entry; other?: 
   const [values, setValues] = useState<Values>(job.presets[0].values), [language, setLanguage] = useCodeLanguage(), [explaining, setExplaining] = useState<Entry>(), [watching, setWatching] = useState(false);
   const given = useMemo(() => tidyAll(fields, values), [fields, values]);
   const one = useMemo(() => show(act, language, given), [act, language, given]), two = useMemo(() => (otherAct ? show(otherAct, language, given) : undefined), [otherAct, language, given]);
-  const player = usePlayer(Math.max(one.beats.length, two?.beats.length ?? 0), one === undefined ? 0 : given);
+  const steps = usePlayer(Math.max(one.beats.length, two?.beats.length ?? 0), one === undefined ? 0 : given);
   const go = (to: { id?: string; beside?: string; act?: string }) => { const next = { id: entry.id, beside: other?.id, act: act.id, ...to }, query = new URLSearchParams({ ...(next.beside && { beside: next.beside }), ...(next.act && next.act !== entry.acts[0].id && { do: next.act }) }).toString(); onNavigate(`/algorithms/${next.id}${query ? `?${query}` : ""}`); };
   const explainer = findExplainer(explaining?.lesson);
   const video = other ? undefined : videoForProblems(entry.problems);
+  const lab = useRef<HTMLElement>(null);
+  const bringUp = () => lab.current?.scrollIntoView?.({ block: "start", behavior: matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ? "auto" : "smooth" });
+  // On a phone the keys stay at the bottom, so starting it makes sure every drawing is above them.
+  const reveal = () => { const stages = lab.current?.querySelectorAll(".st-stage"), keys = lab.current?.querySelector(".st-bar"); if (!stages?.length || !keys || getComputedStyle(keys).position !== "sticky") return; if (stages[stages.length - 1].getBoundingClientRect().bottom > keys.getBoundingClientRect().top + 8 || stages[0].getBoundingClientRect().top < 0) bringUp(); };
+  const player = { ...steps, toggle: () => { if (!steps.playing) reveal(); steps.toggle(); } };
+  const inputs = <Inputs key={fields.map((field) => field.id + (field.kind === "numbers" && field.sorted ? "s" : "")).join()} fields={fields} values={given} presets={job.presets.map((preset) => ({ title: preset.title, values: preset.values }))}
+    onChange={(next) => { setValues(next); if ((lab.current?.getBoundingClientRect().top ?? 0) < -40) bringUp(); }} />;
   const swaps = job.entries.filter((one) => one.id !== entry.id && one.id !== other?.id);
   return <div className="ck-course ex-page" onKeyDown={stepKeys(player)}>
     <header className="ex-top"><RouteLink className="ex-back" to="/algorithms" onNavigate={onNavigate}><ArrowLeft size={18} aria-hidden="true" />All the jobs</RouteLink>
       <h1>{!other && <TopicIcon id={entry.id} size={72} />}{other ? job.title : entry.title}</h1><p><Rich>{other ? job.ask : entry.idea}</Rich></p></header>
-    <section className="ex-lab" data-two={other ? true : undefined} aria-label="Watch it work">
-      <Inputs key={fields.map((field) => field.id + (field.kind === "numbers" && field.sorted ? "s" : "")).join()} fields={fields} values={given} onChange={setValues} presets={job.presets.map((preset) => ({ title: preset.title, values: preset.values }))}>
-        {entry.acts.length > 1 && <fieldset className="ck-switch"><legend className="sr-only">What to do</legend>{entry.acts.map((one) => <label key={one.id}><input type="radio" name="act" checked={one.id === act.id} onChange={() => go({ act: one.id })} /><span>{one.title}</span></label>)}</fieldset>}
-      </Inputs>
+    <section className="ex-lab" ref={lab} data-two={other ? true : undefined} aria-label="Watch it work">
+      {entry.acts.length > 1 && <fieldset className="ck-switch"><legend className="sr-only">What to do</legend>{entry.acts.map((one) => <label key={one.id}><input type="radio" name="act" checked={one.id === act.id} onChange={() => go({ act: one.id })} /><span>{one.title}</span></label>)}</fieldset>}
       {two && otherAct && other
         ? <div className="ex-both">{([[entry, one, act], [other, two, otherAct]] as const).map(([which, ran], i) => <Runner key={which.id} entry={which} show={ran} at={player.at} onExplain={() => setExplaining(which)}>
             <select className="ex-pick" aria-label={i ? "The second way" : "The first way"} value={which.id} onChange={(event) => go(i ? { beside: event.target.value } : { id: event.target.value })}>{[which, ...swaps].map((one) => <option key={one.id} value={one.id}>{one.title}</option>)}</select>
           </Runner>)}</div>
-        : <div className="ex-one"><div className="ex-side"><Runner entry={entry} show={one} at={player.at} /><PlayerBar player={player} /></div><CodeSide show={one} act={act} at={player.at} language={language} onLanguage={setLanguage} /></div>}
-      {two && <PlayerBar player={player} />}
+        : <div className="ex-one"><div className="ex-side"><Runner entry={entry} show={one} at={player.at} /><PlayerBar player={player} />{inputs}</div><CodeSide show={one} act={act} at={player.at} language={language} onLanguage={setLanguage} /></div>}
+      {two && <><PlayerBar player={player} />{inputs}</>}
       {other ? <div className="ex-doors"><Button variant="secondary" onClick={() => go({ beside: undefined })}><X size={20} aria-hidden="true" />Just one</Button></div>
         : <div className="ex-presets ex-against" role="group" aria-label="Run another beside it"><strong><Beside size={20} />Run it beside</strong>{swaps.map((one) => <button key={one.id} type="button" onClick={() => go({ beside: one.id })}><TopicIcon id={one.id} size={32} />{one.title}</button>)}</div>}
     </section>
@@ -89,14 +94,13 @@ function CodeSide({ show: ran, at, language, onLanguage }: { show: Show; act: Ac
 }
 
 /** What goes in. Anything typed is tidied up when you leave the box, and never on the way. */
-function Inputs({ fields, values, onChange, presets, children }: { fields: readonly Field[]; values: Values; onChange: (values: Values) => void; presets: readonly { title: string; values: Values }[]; children?: React.ReactNode }) {
+function Inputs({ fields, values, onChange, presets }: { fields: readonly Field[]; values: Values; onChange: (values: Values) => void; presets: readonly { title: string; values: Values }[] }) {
   const name = useId(), [typing, setTyping] = useState<Record<string, string>>({});
   const text = (field: Field) => typing[field.id] ?? (field.kind === "numbers" ? (values[field.id] as readonly number[]).join(", ") : String(values[field.id]));
   const settle = (field: Field) => { const typed = typing[field.id]; if (typed === undefined) return; const list = numbersIn(typed), next = field.kind === "numbers" ? (list.length >= (field.least ?? 0) ? list : values[field.id]) : typed.trim() ? typed : values[field.id]; onChange({ ...values, [field.id]: next }); setTyping({}); };
   const same = (preset: Values) => JSON.stringify(tidyAll(fields, preset)) === JSON.stringify(values);
   const sorted = fields.find((field) => field.kind === "numbers" && field.sorted);
-  return <div className="ex-inputs">
-    {children}
+  return <div className="ex-inputs"><h2>Try it on something else</h2>
     <div className="ex-presets" role="group" aria-label="Things to try">{presets.map((preset) => <button key={preset.title} type="button" aria-pressed={same(preset.values)} onClick={() => { setTyping({}); onChange(preset.values); }}>{preset.title}</button>)}
       <button type="button" onClick={() => { setTyping({}); onChange(Object.fromEntries(fields.map((field) => [field.id, surprise(field)]))); }}><Dice size={20} />Surprise me</button></div>
     <div className="ex-fields">{fields.map((field) => field.kind === "number"

@@ -119,3 +119,19 @@ test("a short lesson runs to its end, says when it's back, and comes back as one
   await expect(page.getByRole("button", { name: /See the whole lesson/ })).toBeVisible();
   await expect(page.locator(".ck-section")).toHaveCount(1);
 });
+
+test("the explorer keeps its drawings above the keys while they run", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const path of ["/algorithms/binary-search", "/algorithms/merge", "/algorithms/linear-search?beside=binary-search", "/algorithms/array?beside=linked-list"]) {
+    await page.goto(path);
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    const drawings = page.locator(".ex-lab .st-stage"), hidden = () => drawings.evaluateAll((all) => {
+      const keys = document.querySelector(".st-bar")!, floor = getComputedStyle(keys).position === "sticky" ? keys.getBoundingClientRect().top : innerHeight;
+      return all.filter((one) => { const box = one.getBoundingClientRect(); return Math.min(box.bottom, floor) - Math.max(box.top, 0) < box.height * 0.7; }).length;
+    });
+    await expect.poll(hidden, path).toBe(0);
+    await expectNoHorizontalOverflow(page, path);
+  }
+  await page.getByRole("button", { name: "Surprise me" }).click();
+  await expect(page.locator(".ex-lab .st-stage").first()).toBeInViewport();
+});

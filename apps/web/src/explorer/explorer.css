@@ -39,7 +39,7 @@
 .ex-one { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 24px; align-items: start; }
 .ex-side { display: grid; gap: 22px; min-width: 0; }
 .ex-both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
-.ex-run { display: grid; min-width: 0; }
+.ex-run { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .ex-run > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .ex-pick { flex: 1; min-width: 0; min-height: 48px; padding: 0 40px 0 16px; border: 0; border-radius: 16px; background: var(--bb-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23233' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center; appearance: none; color: var(--bb-ink); box-shadow: inset 0 0 0 2px var(--bb-boundary); font: 700 18px/1.2 var(--bb-font-body); text-overflow: ellipsis; cursor: pointer; }
 .ex-said { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 20px; align-items: start; width: calc(100% - 40px); margin-inline: auto; padding: 20px 24px; border-radius: 0 0 26px 26px; background: var(--bb-surface); box-shadow: 0 var(--bb-depth-casing) 0 var(--bb-casing-edge); }
@@ -72,10 +72,23 @@
 @media (max-width: 859.98px) { .ex-job { grid-template-columns: minmax(0, 1fr); padding: 14px 14px 24px; border-radius: 30px; } .ex-job > div:last-child { padding-inline: 10px; } .ex-both { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 699.98px) {
   .ex-said { order: -1; width: calc(100% - 24px); padding: 15px 18px; border-radius: 22px 22px 0 0; box-shadow: none; }
-  .ex-one .ex-said { grid-template-columns: minmax(0, 1fr) auto; }
-  .ex-said p { min-height: 4.5em; font-size: 17px; }
-  .ex-run > header { order: -2; }
+  .ex-said.ex-said { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .ex-said p { min-height: 3em; font-size: 17px; }
+  .ex-run > header { order: -2; margin-bottom: 8px; }
+  /* Two at once: the counts are what you're comparing, so the words are left to a screen reader. */
+  .ex-both { gap: 12px; } .ex-both .ex-run { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; } .ex-both .st-stage { grid-column: 1 / -1; padding: 16px; min-height: calc(var(--kept, 0px) + 32px); zoom: 0.8; }
+  .ex-both .ex-run > header { margin: 0; } .ex-both .ex-run > header .bb-button { display: none; } .ex-both .ex-pick { min-height: 44px; padding-inline: 12px 32px; background-position: right 10px center; font-size: 16px; }
+  .ex-both .ex-said { width: auto; margin: 0; padding: 0; background: none; } .ex-both .ex-said p { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); } .ex-both .ex-work { gap: 10px; } .ex-both .ex-over { position: absolute; clip-path: inset(50%); }
+  .ex-page .st-bar { bottom: -24px; }
+  /* The drawing comes first here, and everything that changes it sits underneath. */
+  .ex-page { gap: 20px; } .ex-page > section { margin-top: 20px; } .ex-page > .ex-lab { margin-top: 0; }
+  .ex-top h1 { display: flex; align-items: center; gap: 10px; font-size: 25px; } .ex-top h1 .bb-topic-icon, .ex-top h1 svg:first-child { width: 44px; height: 44px; } .ex-top p { margin-top: 6px; font-size: 17px; line-height: 1.42; } .ex-back { margin-bottom: 0; }
+  .ex-lab { gap: 14px; } .ex-lab > .ck-switch label span { white-space: nowrap; padding-inline: 12px; font-size: 16px; } .ex-side { gap: 14px; }
   .ex-work { justify-content: start; } .ex-work div { display: flex; align-items: baseline; gap: 7px; } .ex-work dd { min-width: 0; }
   .ex-facts dl > div { grid-template-columns: minmax(0, 1fr); }
   .ex-doors .bb-button { width: 100%; }
 }
+.ex-lab { scroll-margin-top: 12px; }
+.ex-lab > .ck-switch { justify-self: start; margin: 0; }
+.ex-inputs h2 { font-size: 21px; }
+.ex-one .ex-inputs { margin-top: 8px; }
