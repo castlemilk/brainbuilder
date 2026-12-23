@@ -12,7 +12,7 @@ it("opens a real ordered plan from Progress and starts exactly the previewed ide
   expect(items).toHaveLength(4); const title = items[0].textContent!;
   expect(localStorage.getItem(adaptiveStorageKey)).toBeNull();
   await user.click(screen.getByRole("link", { name: "Start this plan" }));
-  expect(screen.getByText("Idea 1 of 4")).toBeInTheDocument(); expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
+  expect(screen.getByText("3 more after this")).toBeInTheDocument(); expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
 });
 it("retains subject/budget/expanded list through explanation and chooses an explicit first idea", async () => {
   const user = userEvent.setup(); window.history.replaceState({}, "", "/recommendations?minutes=10"); render(<App />);
@@ -32,7 +32,7 @@ it("explains real due records, filters subjects and opens a single practice", as
   await user.click(screen.getByRole("link", { name: `Why this idea: ${lesson.title}` }));
   expect(screen.getByText("The saved review date has arrived.")).toBeInTheDocument(); expect(screen.getByText("1 practice recorded")).toBeInTheDocument();
   expect(localStorage.getItem(adaptiveStorageKey)).toBe(before);
-  await user.click(screen.getByRole("link", { name: "Practice this idea" })); expect(screen.getByText("Idea 1 of 1")).toBeInTheDocument();
+  await user.click(screen.getByRole("link", { name: "Practice this idea" })); expect(screen.getByText("Still got it?")).toBeInTheDocument(); expect(screen.queryByText(/more after this/)).toBeNull();
 });
 it("preserves unreadable data and recovers missing subjects and ideas", async () => {
   localStorage.setItem(adaptiveStorageKey, "broken"); window.history.replaceState({}, "", "/study-plans"); const app = render(<App />);

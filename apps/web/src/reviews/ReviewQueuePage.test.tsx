@@ -13,7 +13,7 @@ it("opens from Progress and keeps spacing guidance useful without review records
 it("hands off the exact earliest-due batch and returns without recording a preview", async () => {
   localStorage.setItem(adaptiveStorageKey, JSON.stringify(fixture())); const before = localStorage.getItem(adaptiveStorageKey); window.history.replaceState({}, "", "/reviews"); const user = userEvent.setup(); render(<App />);
   await user.click(screen.getByRole("button", { name: "Up to 4" })); const preview = within(screen.getByRole("list", { name: "Next review session" })).getAllByRole("listitem"); expect(preview).toHaveLength(4); expect(preview[0]).toHaveTextContent(microLessons[0].title);
-  await user.click(screen.getByRole("link", { name: "Start 4 reviews" })); expect(screen.getByText("Idea 1 of 4")).toBeInTheDocument(); expect(screen.getByRole("heading", { name: microLessons[0].title })).toBeInTheDocument(); expect(screen.getByRole("button", { name: "Back to review queue" })).toBeInTheDocument(); expect(localStorage.getItem(adaptiveStorageKey)).toBe(before);
+  await user.click(screen.getByRole("link", { name: "Start 4 reviews" })); expect(screen.getByText("3 more after this")).toBeInTheDocument(); expect(screen.getByRole("heading", { name: microLessons[0].title })).toBeInTheDocument(); expect(screen.getByRole("link", { name: /^Back to review queue/ })).toBeInTheDocument(); expect(localStorage.getItem(adaptiveStorageKey)).toBe(before);
 });
 it("retains expanded queue, timing, subject and size through detail/spacing/back", async () => {
   localStorage.setItem(adaptiveStorageKey, JSON.stringify(fixture())); window.history.replaceState({}, "", "/reviews?size=4"); const user = userEvent.setup(); render(<App />);

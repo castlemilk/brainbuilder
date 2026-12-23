@@ -10,6 +10,7 @@ export * from "./check";
 export * from "./hooks";
 export { algorithmWords } from "./courses/algorithm-words";
 export * from "./algorithms";
+export * from "./short";
 export { findingThingsFast, whereTheRainGoes };
 export const kitCourses: readonly KitCourse[] = [findingThingsFast, whereTheRainGoes];
 /** Everything made from the kit, the rebuilt algorithms lessons included. For anything that works on lessons rather than on whole courses. */

@@ -67,12 +67,11 @@ test("learner builds a custom book path and completes its generated lesson, quiz
   await expectNoHorizontalOverflow(page);
 });
 
-test("a filtered search survives a guarded lesson exit and a reload", async ({ page }) => {
+test("a filtered search survives leaving a lesson and a reload", async ({ page }) => {
   const search = "/browse?q=Cut+the+search&kind=lesson";
   await page.goto(search);
   await page.getByRole("link", { name: "Open Cut the search in half" }).click();
-  await page.getByRole("button", { name: "Back to browse" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Leave session" }).click();
+  await page.getByRole("link", { name: "Back to browse. Your place is kept." }).click();
   await expect(page).toHaveURL(search);
   await page.reload();
   await expect(page.getByRole("searchbox", { name: "Search all learning" })).toHaveValue("Cut the search");

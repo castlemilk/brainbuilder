@@ -1,0 +1,15 @@
+.sl-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 980px; margin: 14px auto 0; }
+.bb-tool-key { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--bb-surface); color: var(--bb-ink); font: 600 15px/1.2 var(--bb-font-body); cursor: pointer; }
+.bb-tool-key:hover, .bb-tool-key[aria-pressed="true"] { color: var(--bb-action); }
+.sl-tools [role="status"] { font-size: 15px; }
+.sl-feel { margin: 20px 0 0; padding: 0; border: 0; min-width: 0; }
+.sl-feel legend { padding: 0; font: 600 18px/1.3 var(--bb-font-body); }
+.sl-feel > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.sl-feel button { display: grid; gap: 4px; align-content: start; min-height: 76px; padding: 14px 16px; border: 2px solid var(--bb-line); border-radius: 18px; background: var(--bb-surface); color: var(--bb-ink); text-align: left; font: 500 15px/1.35 var(--bb-font-body); cursor: pointer; }
+.sl-feel button:hover { border-color: var(--bb-action); }
+.sl-feel strong { font-size: 18px; }
+.sl-done p { font-size: 18px; }
+@media (max-width: 620px) { .sl-feel > div { grid-template-columns: minmax(0, 1fr); } .sl-feel button { min-height: 60px; } .sl-tools { padding-inline: 16px; } }
+.ck-finish .ck-fold { margin-top: 22px; border-top-color: rgb(255 255 255 / 0.3); }
+.ck-finish .ck-fold summary { min-height: 52px; }
+.ck-finish .ck-sources :is(a, span) { color: inherit; }

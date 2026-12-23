@@ -11,6 +11,7 @@ export type Words = string;
 export const pictureIds = [
   "card-drawer", "coat-rail", "sorted-cards", "first-broken", "markers", "rain-cloud", "hillside", "street", "pebble-tank", "tray",
   "apprentice-reading", "apprentice-asleep", "apprentice-looking",
+  "plates", "cold-glass", "food-chain", "station", "old-letter", "ball-game", "bus-window", "cat-book", "blue-cushion", "fallen-tower", "notes-and-phone", "counter-bag", "three-blues", "sweet-jar", "ten-beads",
 ] as const;
 export type PictureId = (typeof pictureIds)[number];
 
@@ -20,7 +21,7 @@ export type Term = { id: string; word: string; means: Words; more?: Words; also?
 /* ---------- Figures: one drawing, several states ---------- */
 export type Mark = "plain" | "now" | "keep" | "gone" | "good" | "bad";
 /** Give a cell an id and it keeps being the same thing from step to step, so a swap is seen as a swap. */
-export type Cell = { text: string; mark?: Mark; under?: string; id?: string };
+export type Cell = { text: string; mark?: Mark; under?: string; id?: string; /** A coloured counter over the word, for counting things out of a bag. */ dot?: "blue" | "red" | "yellow" | "white" };
 export type Pointer = { at: number; label: string };
 /** A frame drawn round a stretch of cells, both ends included. */
 export type Span = { from: number; to: number; label?: string };
@@ -113,6 +114,8 @@ export type KitLesson = {
   /** The check that counts towards finishing, for lessons that had one before they were rebuilt. */
   final?: readonly { ask: Words; choices: readonly Choice[] }[];
 };
+/** A lesson with no course round it. It opens on the picture and a question, and it's over in about two minutes. */
+export type ShortLesson = KitLesson & { picture: PictureId; subject: string; sources?: readonly KitSource[] };
 export type KitSource = { title: string; by: string; url: string; for: string };
 export type KitCourse = {
   id: string; version: number; title: string; subject: string; picture: PictureId;

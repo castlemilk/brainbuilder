@@ -34,6 +34,7 @@ import {
 } from "@brainbuilder/learning-model";
 import { getSavedLessons, setSavedLessons, getProgress, useLearningStore } from "./store";
 import { LearningNotice, sessionDurations } from "./LearningPrimitives";
+import { shortSessionPath } from "./short-session";
 import "./adaptive.css";
 import "./lesson.css";
 
@@ -208,6 +209,8 @@ export function AdaptiveLearning({ onNavigate, navigation }: { onNavigate: Navig
 
   function start(selection: MicroLesson | MicroLesson[]) {
     const single = Array.isArray(selection) ? undefined : selection;
+    const path = shortSessionPath(single ? [single] : (selection as MicroLesson[]));
+    if (path) return onNavigate(path);
     setMissingSession(false);
     setQueue(Array.isArray(selection) ? selection : [selection]);
     setIndex(0);

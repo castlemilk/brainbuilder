@@ -1,7 +1,8 @@
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it, vi } from "vitest";
-import { microLessons, savedLearningKey } from "@brainbuilder/learning-model";
+import { savedLearningKey } from "@brainbuilder/learning-model";
+import { builtInLessons } from "../adaptive/store";
 import { ActivityPage } from "../activity/ActivityPage";
 import { LearningRecords } from "./LearningRecords";
 import { StudyPlansPage } from "../plans/StudyPlansPage";
@@ -10,7 +11,7 @@ beforeEach(() => localStorage.clear());
 
 it("keeps focus in Saved after a removal and on the empty-state action after the last one", async () => {
   const user = userEvent.setup();
-  const [first, second] = microLessons;
+  const [first, second] = builtInLessons;
   localStorage.setItem(savedLearningKey, JSON.stringify([first.id, second.id]));
   render(<LearningRecords onNavigate={vi.fn()} />);
   await user.click(screen.getByRole("button", { name: `Remove ${first.title} from Saved` }));

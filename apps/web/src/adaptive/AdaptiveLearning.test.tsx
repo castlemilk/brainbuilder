@@ -7,7 +7,7 @@ import {
   MaterialStudio,
   MicroGamePlayer,
 } from "./AdaptiveLearning";
-import { getCustomLessons } from "./store";
+import { builtInLessons, getCustomLessons } from "./store";
 import { learningTools } from "./webmcp";
 import App from "../App";
 beforeEach(() => {
@@ -189,11 +189,11 @@ describe("learning workspace resilience", () => {
   it("explains missing lessons instead of opening an unrelated practice session", async () => {
     const user = userEvent.setup();
     window.history.replaceState({}, "", "/learn?lesson=gone&start=1");
-    render(<AdaptiveLearning onNavigate={vi.fn()} />);
+    render(<App />);
     expect(screen.getByRole("alert")).toHaveTextContent(/unavailable on this device/i);
     await user.click(screen.getByRole("button", { name: "Begin session" }));
     expect(screen.queryByRole("alert")).toBeNull();
-    expect(screen.getByRole("button", { name: /try it in a game/i })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(microLessons[0].title);
     expect(window.location.search).not.toContain("gone");
   });
   it("preserves the shell history entry on duration changes and ignores start=0", async () => {
@@ -321,19 +321,19 @@ describe("Learn planner", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     const state = recordMicroLesson(emptyAdaptiveState(), "water-cycle", 0, "again");
     localStorage.setItem(adaptiveStorageKey, JSON.stringify(state));
-    render(<AdaptiveLearning onNavigate={vi.fn()} />);
+    render(<App />);
     expect(screen.getByText(microLessons[0].title)).toBeVisible();
     vi.setSystemTime(state.concepts["water-cycle"].dueAt);
     fireEvent.click(screen.getByRole("button", { name: "Begin session" }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(microLessons[0].title);
-    expect(screen.getByText("Idea 1 of 2")).toBeVisible();
+    expect(screen.getByText("1 more after this")).toBeVisible();
   });
 
   it("refreshes a newly due review when the learner returns and keeps the session fixed", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     const state = recordMicroLesson(emptyAdaptiveState(), "water-cycle", 0, "again");
     localStorage.setItem(adaptiveStorageKey, JSON.stringify(state));
-    render(<AdaptiveLearning onNavigate={vi.fn()} />);
+    render(<App />);
     expect(screen.queryByText("Review ready")).toBeNull();
     vi.setSystemTime(state.concepts["water-cycle"].dueAt);
     fireEvent(window, new Event("focus"));
@@ -349,18 +349,18 @@ describe("Learn planner", () => {
     const state = recordMicroLesson(first, "binary-search-window", 1, "confident", Date.now() - 40 * day);
     localStorage.setItem(adaptiveStorageKey, JSON.stringify(state));
     window.history.replaceState({}, "", "/learn?minutes=2");
-    const view = render(<AdaptiveLearning onNavigate={vi.fn()} />);
+    const view = render(<App />);
     expect(screen.getByText("Follow a drop of water")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Begin session" }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Follow a drop of water");
     view.unmount();
-    render(<AdaptiveLearning onNavigate={vi.fn()} />);
+    render(<App />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Follow a drop of water");
   });
 
   it("adjusts the planned ideas, preserves explicit lesson links and skips duplicate history entries", async () => {
     const user = userEvent.setup();
-    const { unmount } = render(<AdaptiveLearning onNavigate={() => {}} />);
+    const { unmount } = render(<App />);
     expect(screen.getByRole("heading", { name: "Next steps" })).not.toHaveFocus();
     expect(screen.getByRole("heading", { name: "Your next 2 ideas" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: "2 min" }));
@@ -369,23 +369,23 @@ describe("Learn planner", () => {
     const push = vi.spyOn(window.history, "pushState");
     await user.click(screen.getByRole("tab", { name: "Session" }));
     expect(push).not.toHaveBeenCalled();
-    const single = microLessons[1];
+    const single = builtInLessons[1];
     expect(screen.getByText(single.title)).not.toBeVisible();
     await user.click(screen.getByText("More ideas"));
     expect(screen.getByText(single.title)).toBeVisible();
     await user.click(screen.getByText(single.title));
     expect(new URLSearchParams(window.location.search).get("lesson")).toBe(single.id);
     unmount();
-    render(<AdaptiveLearning onNavigate={() => {}} />);
-    expect(screen.getByRole("heading", { name: single.title })).toHaveFocus();
-    expect(screen.getByText("Idea 1 of 1")).toBeVisible();
+    render(<App />);
+    expect(screen.getByRole("heading", { name: single.title, level: 1 })).toBeVisible();
+    expect(screen.queryByText(/more after this/)).toBeNull();
   });
 
   it("reopens the same single game from its URL after a refresh", async () => {
     const user = userEvent.setup();
     const { unmount } = render(<AdaptiveLearning onNavigate={() => {}} />);
     await user.click(screen.getByRole("tab", { name: "Concept games" }));
-    const lesson = microLessons[1];
+    const lesson = builtInLessons[1];
     const gameList = screen.getByText(lesson.title).closest("details")!;
     expect(gameList).not.toHaveAttribute("open");
     await user.click(screen.getByText(lesson.title));

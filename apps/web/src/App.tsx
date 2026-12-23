@@ -26,6 +26,8 @@ import { fetchLearningHome } from "./lib/api";
 import { AdaptiveLearning } from "./adaptive/AdaptiveLearning";
 import { DiscoveryFeed } from "./discovery/DiscoveryFeed";
 import { useLearningTools } from "./adaptive/webmcp";
+import { ShortLessonPage } from "./adaptive/ShortLessonPage";
+import { shortQueue } from "./adaptive/short-session";
 import type { CustomLearningDraft } from "./lib/custom-learning";
 import { useBiteProgress } from "./lib/useBiteProgress";
 import { useCustomPaths } from "./lib/useCustomPaths";
@@ -236,6 +238,10 @@ function AppContent() {
     }
     return <BenchPage session={session} onNavigate={navigate} />;
   }
+
+  // A short lesson is a lesson like any other, so it gets the whole page.
+  const short = route.name === "learn" && shortQueue(window.location.search);
+  if (short) return <ShortLessonPage key={window.location.search} queue={short} onNavigate={navigate} />;
 
   if (route.name === "scrolling") {
     return (

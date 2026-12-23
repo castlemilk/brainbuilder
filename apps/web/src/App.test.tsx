@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildAlgorithmsDataStructuresCourse } from "@brainbuilder/courseware";
 import * as courseware from "@brainbuilder/courseware";
-import { buildLearningHome } from "@brainbuilder/learning-model";
+import { buildLearningHome, materialStorageKey, microLessons } from "@brainbuilder/learning-model";
 import App from "./App";
 import { openAll } from "./design/course/openAll.testing";
 
@@ -62,13 +62,14 @@ describe("Brainbuilder web app", () => {
     window.history.replaceState({}, "", "/browse?q=Cut+the+search+in+half");
     render(<App />);
     await user.click(screen.getByRole("link", { name: "Open Cut the search in half" }));
-    expect(screen.getByRole("heading", { name: "Cut the search in half" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /try it in a game/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Cut the search in half", level: 1 })).toBeInTheDocument();
+    expect(screen.getByText(/I’m thinking of a number from 1 to 100/)).toBeInTheDocument();
   });
 
-  it("returns from a feed lesson through the existing unfinished-session guard", async () => {
+  it("asks before leaving an imported lesson part way, and goes back to For you", async () => {
     const user = userEvent.setup();
-    window.history.replaceState({}, "", "/learn?lesson=binary-search-window&start=1&from=feed");
+    localStorage.setItem(materialStorageKey, JSON.stringify([{ ...microLessons[0], id: "my-search" }]));
+    window.history.replaceState({}, "", "/learn?lesson=my-search&start=1&from=feed");
     render(<App />);
     await user.click(screen.getByRole("button", { name: "Back to For you" }));
     const dialog = document.querySelector("dialog")!;
@@ -97,8 +98,7 @@ describe("Brainbuilder web app", () => {
     const origin = "/feed?view=discover&subject=Science";
     window.history.replaceState({}, "", `/learn?lesson=binary-search-window&start=1&from=feed&returnTo=${encodeURIComponent(origin)}`);
     render(<App />);
-    await user.click(screen.getByRole("button", { name: "Back to feed" }));
-    await user.click(within(document.querySelector("dialog")!).getByRole("button", { name: "Leave session", hidden: true }));
+    await user.click(screen.getByRole("link", { name: /^Back to feed/ }));
     expect(window.location.pathname + window.location.search).toBe(origin);
     expect(screen.getByRole("combobox")).toHaveValue("Science");
     expect(screen.getByRole("heading", { name: "Explore" })).toBeInTheDocument();
@@ -134,8 +134,7 @@ describe("Brainbuilder web app", () => {
     await user.type(screen.getByRole("searchbox", { name: "Search all learning" }), "Cut the search in half");
     await user.click(screen.getByRole("button", { name: "Lessons" }));
     await user.click(screen.getByRole("link", { name: "Open Cut the search in half" }));
-    await user.click(screen.getByRole("button", { name: "Back to browse" }));
-    await user.click(within(screen.getByRole("dialog", { hidden: true })).getByText("Leave session", { exact: true }));
+    await user.click(screen.getByRole("link", { name: /^Back to browse/ }));
     expect(screen.getByRole("searchbox")).toHaveValue("Cut the search in half");
     expect(screen.getByRole("button", { name: "Lessons" })).toHaveAttribute("aria-pressed", "true");
     await user.click(screen.getByRole("button", { name: "Clear filters" }));
@@ -503,9 +502,9 @@ describe("Brainbuilder web app", () => {
     window.history.pushState({}, "", "/learn?lesson=binary-search-window&start=1");
     render(<App />);
     await user.click(screen.getByRole("button", { name: "Save for later" }));
-    expect(screen.getByRole("button", { name: "Remove from Saved" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Saved" })).toHaveAttribute("aria-pressed", "true");
+    await user.click(screen.getByRole("link", { name: /^Back to short lessons/ }));
     await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^saved$/i }));
-    await user.click(within(document.querySelector("dialog")!).getByRole("button", { name: "Leave session", hidden: true }));
     expect(screen.getByText("1 saved idea")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /cut the search in half.*open session/i })).toHaveAttribute("href", "/learn?lesson=binary-search-window&start=1");
     await user.click(screen.getByRole("button", { name: /remove cut the search in half from saved/i }));

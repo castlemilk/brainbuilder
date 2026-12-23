@@ -97,3 +97,25 @@ test("a lesson offers its game at the end, and one without says nothing about it
   await openLesson(page);
   await expect(page.locator(".topic-game")).toHaveCount(0);
 });
+
+test("a short lesson runs to its end, says when it's back, and comes back as one question", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/learn?lesson=probability-without-replacement&start=1");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Take one out, count again");
+  await expectNoHorizontalOverflow(page, "a short lesson");
+  await page.getByRole("button", { name: "2 in 5" }).click();
+  const on = page.getByRole("button", { name: /^(Keep going|Finish the lesson)/ });
+  await on.click(); await on.click();
+  await page.reload();
+  await page.getByRole("button", { name: "1 in 3" }).click();
+  await on.click();
+  await page.getByRole("button", { name: /^Got it/ }).click();
+  await expect(page.getByText(/It’ll come back tomorrow/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Next: Ten goes, four blues" })).toBeFocused();
+  await expectNoHorizontalOverflow(page, "a short lesson");
+  // The same browser, two days later.
+  await page.clock.install({ time: Date.now() + 2 * 86_400_000 });
+  await page.goto("/learn?lesson=probability-without-replacement&start=1");
+  await expect(page.getByRole("button", { name: /See the whole lesson/ })).toBeVisible();
+  await expect(page.locator(".ck-section")).toHaveCount(1);
+});
