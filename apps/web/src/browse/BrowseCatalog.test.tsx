@@ -73,7 +73,7 @@ it("moves from a search directly to the first result and keeps the input availab
   await user.type(search, "tree{Enter}");
   expect(screen.getAllByRole("link")[0]).toHaveFocus();
   await user.clear(search);
-  await user.type(search, "no-matching-results{Enter}");
+  await user.type(search, "volcanoes{Enter}");
   expect(search).toHaveFocus();
   expect(screen.getByText("No results found")).toBeVisible();
 });
@@ -86,4 +86,29 @@ it("can dismiss the subjects panel without moving from its trigger", async () =>
   await user.keyboard("{Escape}");
   expect(trigger).toHaveAttribute("aria-expanded", "false");
   expect(trigger).toHaveFocus();
+});
+
+it("puts up with a slip, says what it read, and says when it's only close", async () => {
+  const user = userEvent.setup();
+  render(<Catalog />);
+  const search = screen.getByRole("searchbox");
+  await user.type(search, "binary serach");
+  expect(screen.getByRole("status")).toHaveTextContent("for “binary search”");
+  expect(screen.getAllByRole("link")[0]).toHaveTextContent("Cut the search in half");
+  await user.clear(search);
+  await user.type(search, "bubble volcanoes");
+  expect(screen.getByText("Nothing here has all of that. These come closest.")).toBeVisible();
+  await user.clear(search);
+  await user.type(search, "python");
+  expect(screen.getAllByRole("link")[0]).toHaveTextContent("Coding practice");
+});
+it("finds things to do as well as things to read", async () => {
+  const user = userEvent.setup();
+  render(<Catalog />);
+  await user.type(screen.getByRole("searchbox"), "coat 104");
+  expect(screen.getByRole("link", { name: "Open Find coat 104" })).toHaveAttribute("href", "/play?game=coats");
+  await user.clear(screen.getByRole("searchbox"));
+  await user.type(screen.getByRole("searchbox"), "bubble sort");
+  const found = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+  expect(found).toEqual(expect.arrayContaining(["/algorithms/bubble-sort", "/play?lab=bubble-sort-lab"]));
 });

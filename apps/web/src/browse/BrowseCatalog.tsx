@@ -1,7 +1,8 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, ChevronDown, ChevronRight, FlaskConical, GraduationCap, Route } from "../design/icons/glyphs";
 import { plainDPLessons } from "@brainbuilder/courseware";
-import { kitCourses } from "@brainbuilder/courseware/kit";
+import { jobs } from "@brainbuilder/courseware/explorer";
+import { kitCourses, plain } from "@brainbuilder/courseware/kit";
 import {
   buildBrowseCatalog,
   browseActionLabel,
@@ -10,12 +11,15 @@ import {
   emptyBrowseState,
   learnerObjectives,
   screenStates,
-  searchBrowseCatalog,
+  codingProblems,
+  findInBrowse,
+  topicGames,
   type BrowseState,
   type BrowseCourse,
   type BrowseItem,
   type LearningHome,
   type LearnerProfile,
+  type MicroLesson,
 } from "@brainbuilder/learning-model";
 import { useLearningStore } from "../adaptive/store";
 import { Button, ChoiceGroup, SearchField } from "../design/components";
@@ -29,6 +33,14 @@ const kitItems: BrowseItem[] = kitCourses.flatMap((course) => [
   { id: course.id, title: course.title, summary: course.promise, subject: course.subject, kind: "course" as const, keywords: course.terms.map((term) => term.word).join(" "), path: `/courses/${course.id}` },
   ...course.lessons.map((lesson) => ({ id: `${course.id}/${lesson.id}`, courseId: course.id, title: lesson.title, summary: lesson.promise, subject: course.subject, kind: "lesson" as const, keywords: course.title, path: `/courses/${course.id}/lessons/${lesson.id}` })),
 ]);
+/** Things to do rather than read: watch an algorithm, solve a problem, play a game. */
+const doing: BrowseItem[] = [
+  ...jobs.flatMap((job) => job.entries.map((entry) => ({ id: `explorer/${entry.id}`, title: entry.title, summary: plain(entry.idea), subject: "Algorithms", kind: "lab" as const, label: "Watch it work", keywords: `${job.title} ${entry.id.replace(/-/g, " ")} explorer visual`, path: `/algorithms/${entry.id}` }))),
+  ...codingProblems.map((problem) => ({ id: `problem/${problem.id}`, title: problem.title, summary: problem.summary, subject: "Algorithms", kind: "lab" as const, label: "Coding problem", keywords: `${problem.category} ${problem.difficulty} ${problem.id.replace(/-/g, " ")} code`, path: `/practice/${problem.id}` })),
+  ...topicGames.map((game) => ({ id: `game/${game.id}`, title: game.title, summary: game.play, subject: game.subject, kind: "lab" as const, label: "Game", keywords: "game play", path: game.href })),
+];
+/** Everything there is to find, whole courses first. */
+export const allItems = (home: LearningHome, course: BrowseCourse, lessons: MicroLesson[]) => [...kitItems.filter((item) => item.kind === "course"), ...buildBrowseCatalog(home, course, lessons, plainDPLessons), ...kitItems.filter((item) => item.kind === "lesson"), ...doing];
 const resultIcons = { course: GraduationCap, path: Route, lesson: BookOpen, lab: FlaskConical };
 const pageSize = emptyBrowseState().limit;
 
@@ -115,7 +127,7 @@ function BrowseResult({
         <div>
           <h3>{item.title}</h3>
           <small>
-            {browseKindLabel(item.kind)} · {item.kind === "path" ? item.summary : item.subject}
+            {item.label ?? browseKindLabel(item.kind)} · {item.kind === "path" ? item.summary : item.subject}
           </small>
         </div>
         <ChevronRight size={20} aria-hidden="true" />
@@ -134,7 +146,7 @@ export function BrowseCatalog({
 }: BrowseProps) {
   const { lessons, storageNotice } = useLearningStore();
   const items = useMemo(
-    () => [...kitItems.filter((item) => item.kind === "course"), ...buildBrowseCatalog(home, course, lessons, plainDPLessons), ...kitItems.filter((item) => item.kind === "lesson")],
+    () => allItems(home, course, lessons),
     [home, course, lessons],
   );
   const subjects = useMemo(() => [...new Set(items.map((item) => item.subject))].sort(), [items]);
@@ -144,7 +156,7 @@ export function BrowseCatalog({
       requested.subject && !subjects.includes(requested.subject) ? { ...requested, subject: "" } : requested,
     [requested, subjects],
   );
-  const results = useMemo(() => searchBrowseCatalog(items, state), [items, state]);
+  const { items: results, read, near } = useMemo(() => findInBrowse(items, state), [items, state]);
   const input = useRef<HTMLInputElement>(null);
   const resultsList = useRef<HTMLUListElement>(null);
   const nextResult = useRef<number | null>(null);
@@ -220,8 +232,9 @@ export function BrowseCatalog({
           <div role="status">
             <h2 id="browse-results-heading">
               {results.length} {results.length === 1 ? "result" : "results"}
-              {state.query.trim() && ` for “${state.query.trim()}”`}
+              {state.query.trim() && ` for “${read ?? state.query.trim()}”`}
             </h2>
+            {near && <p>Nothing here has all of that. These come closest.</p>}
           </div>
           {active && (
             <Button variant="quiet" onClick={reset}>
