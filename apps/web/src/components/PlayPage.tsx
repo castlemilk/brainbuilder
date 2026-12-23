@@ -3,7 +3,7 @@ import { explorationWorlds, type LearningHome, type Playground } from "@brainbui
 import { ExplorationWorld } from "../worlds";
 import { useState, type ComponentType } from "react";
 import { type Navigate } from "../lib/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "../design/icons/glyphs";
 import { RouteLink } from "./RouteLink";
 
 type LabProps = { playground: Playground };

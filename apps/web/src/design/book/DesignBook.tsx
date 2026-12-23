@@ -9,8 +9,8 @@ import { BenchCard, CasingPicker, Dial, Lamp, PartBox, PartImage, ShelfTile, Ste
 import { Chapter, chapters, slug } from "./Chapter";
 import { Arriving, Courses, Diagrams } from "./CourseChapters";
 import { ForYou } from "./FeedChapter";
+import { Icons } from "./IconChapter";
 import "./book.css";
-
 
 /** The design system, shown with the components the product uses. Example data only; nothing here is saved. */
 export function DesignBook() {
@@ -31,6 +31,7 @@ export function DesignBook() {
       <Colour />
       <Type />
       <Controls theme={theme} setTheme={setTheme} />
+      <Icons />
       <Machines casing={casing} setCasing={setCasing} />
       <Lessons />
       <Courses />

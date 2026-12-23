@@ -1,6 +1,6 @@
 import { entriesFor } from "@brainbuilder/courseware/explorer";
 import { explainer } from "@brainbuilder/courseware/kit";
-import { BookOpen, Code2, MonitorPlay, Telescope } from "lucide-react";
+import { BookOpen, Code2, MonitorPlay, Telescope } from "../design/icons/glyphs";
 import { useState } from "react";
 import { RouteLink } from "../components/RouteLink";
 import { VideoWalkthrough } from "../practice/VideoWalkthrough";

@@ -16,7 +16,7 @@ import {
   X,
   Volume2,
   Pause,
-} from "lucide-react";
+} from "../design/icons/glyphs";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   reviewSessionReturn,

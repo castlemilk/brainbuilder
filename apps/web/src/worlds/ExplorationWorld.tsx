@@ -21,7 +21,7 @@ import {
   type WorldId,
   type WorldState,
 } from "@brainbuilder/learning-model";
-import { ArrowLeft, ArrowRight, ChevronDown, Minus, Plus, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, Minus, Plus, Volume2, VolumeX } from "../design/icons/glyphs";
 import { LearningArtwork } from "../components/LearningArtwork";
 import { WorldAudio, type WorldSoundEvent } from "./world-audio";
 import "./worlds.css";

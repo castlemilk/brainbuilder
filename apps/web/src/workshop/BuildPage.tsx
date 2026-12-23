@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X, Hammer } from "../design/icons/glyphs";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { chapterOf, finishMachine, machine as findMachine, machineName, nameMind, reachBeat, type AnyMachine, type CasingName } from "@brainbuilder/learning-model";
 import { ActionLink, Button, TextField } from "../design/components";
@@ -118,7 +118,7 @@ function Lesson({ machine, onNavigate }: { machine: AnyMachine; onNavigate: Navi
           {!busy && beat.kind === "play" && !solved && !hint && <Button variant="quiet" onClick={() => setHint(true)}>Give me a hint</Button>}
         </div>
         {showRead && <Readouts readouts={machine.read(settled)} />}
-        {at > 0 && !busy && <button type="button" className="bb-lesson-back" onClick={() => go(at - 1)}><ArrowLeft size={18} aria-hidden="true" />Back a step</button>}
+        {at > 0 && !busy && <button type="button" className="bb-lesson-back" onClick={() => go(at - 1)}><ArrowLeft size={18} aria-hidden="true" /><ArrowLeft size={20} />Back a step</button>}
       </>}
     </div>
   </main>;
@@ -149,7 +149,7 @@ function Keep({ machine, again, onBack, onNavigate, heading }: { machine: AnyMac
     <Apprentice mood="pleased" size={150} casing={foundation.casing[casing]} decorative />
     <h1 ref={heading} tabIndex={-1}>{chapterDone ? `${chapter.title}: finished` : machine.ability}</h1>
     <p className="bb-lesson-text">{chapterDone ? chapter.finished : `${machineName(workshop, machine.id)} is on your shelf. It’ll drift a little in a couple of days, and a quick retune fixes that.`}</p>
-    <div className="bb-lesson-keys"><ActionLink href="/" onNavigate={onNavigate}>Back to the bench</ActionLink><ActionLink variant="quiet" href={`/shelf/${machine.id}`} onNavigate={onNavigate}>See it on the shelf</ActionLink></div>
+    <div className="bb-lesson-keys"><ActionLink href="/" onNavigate={onNavigate}><Hammer size={20} />Back to the bench</ActionLink><ActionLink variant="quiet" href={`/shelf/${machine.id}`} onNavigate={onNavigate}>See it on the shelf</ActionLink></div>
   </div>;
   return <div className="bb-keep">
     <h1 ref={heading} tabIndex={-1}>It works, and it’s yours</h1>
@@ -157,6 +157,6 @@ function Keep({ machine, again, onBack, onNavigate, heading }: { machine: AnyMac
     <CasingPicker value={casing} onChange={setCasing} />
     <TextField label="Name for this machine" value={name} onChange={(event) => setName(event.target.value)} placeholder={machine.title} maxLength={24} description={`People outside call it: ${machine.known.toLowerCase()}`} />
     {!workshop.mind && <TextField label="Name for your apprentice" value={mind} onChange={(event) => setMind(event.target.value)} placeholder="Pip" maxLength={16} />}
-    <div className="bb-lesson-keys"><Button onClick={keep}>{again ? "Save it" : "Put it on the shelf"}</Button><Button variant="quiet" onClick={onBack}>Back a step</Button></div>
+    <div className="bb-lesson-keys"><Button onClick={keep}>{again ? "Save it" : "Put it on the shelf"}</Button><Button variant="quiet" onClick={onBack}><ArrowLeft size={20} />Back a step</Button></div>
   </div>;
 }

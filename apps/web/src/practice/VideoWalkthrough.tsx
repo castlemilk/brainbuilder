@@ -1,4 +1,4 @@
-import { Captions, Volume2 } from "lucide-react";
+import { Captions, Volume2 } from "../design/icons/glyphs";
 import { useEffect, useRef, useState } from "react";
 import "../stepper/stepper.css";
 import { formatVideoTimestamp, type CodingSolutionVideo } from "@brainbuilder/learning-model";

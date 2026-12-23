@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { X } from "../design/icons/glyphs";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Button } from "../design/components";
 import "./stepper.css";

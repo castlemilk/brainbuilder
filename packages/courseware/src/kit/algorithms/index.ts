@@ -51,5 +51,5 @@ const terms = algorithmWords.map((term) => ({ ...term, lesson: inOrder.find((les
 export const algorithmsKit: KitCourse = {
   id: algorithmsId, version: 1, title: "Algorithms and data structures", subject: "Software engineering", picture: "card-drawer" satisfies PictureId,
   promise: "Pick the right way to store something, find it and put it in order.", opening: "",
-  can: ["Say how much more work twice as much stuff will be, before you write anything", "Pick between rows, chains, drawers, piles, trees and networks for a real job", "Run searching, sorting and route-finding by hand, and say why each step is safe", "Spot when grabbing the best now works, and when you have to try things or write answers down", "Write it, in JavaScript or Python, and catch the usual slips"], terms, lessons: algorithmLessons, sources: [],
+  can: ["Say how much more work twice as much stuff will be, before you write anything", "Pick between rows, chains, drawers, piles, trees and networks for a real job", "Run searching, sorting and route-finding by hand, and say why each step is safe", "Spot when grabbing the best now works, and when you have to try things or write answers down", "Write it, in the language you like, and catch the usual slips"], terms, lessons: algorithmLessons, sources: [],
 };

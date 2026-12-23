@@ -2,7 +2,7 @@ import { parse } from "acorn";
 import { bring, Fn, give, kinds, Recorder, spellJs, Stop, written as spelled, type Call, type RunOptions, type Trace, type Trouble } from "./record";
 import { cuts, Round } from "./typed/go";
 import { Misspelt, pointed, type Ty } from "./typed/reader";
-import { copy, Keyed, link, linked, lists, pair, shapes, sortOf, Spot, type Kit } from "./typed/shelf";
+import { copy, Keyed, link, linked, lists, shapes, sortOf, Spot, type Kit } from "./typed/shelf";
 import type { Tongue } from "./typed/tongue";
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- a syntax tree is as loose as the language it came from */

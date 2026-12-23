@@ -123,10 +123,29 @@ describe("practice workflow", () => {
   it("keeps a draft for each language", () => {
     render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
     write("function answer() { return 1; }");
+    fireEvent.click(screen.getByRole("button", { name: "Language: JavaScript" }));
     fireEvent.click(screen.getByRole("radio", { name: "Python" }));
     expect(editor()).toHaveValue("def twoSum(values, target):\n    # Hand the answer back with return.\n    pass");
     fireEvent.click(screen.getByRole("radio", { name: "JavaScript" }));
     expect(editor()).toHaveValue("function answer() { return 1; }");
+  });
+  it("says plainly when the full check can't take a language, and still runs its examples", async () => {
+    localStorage.setItem("brainbuilder.code-language", "java");
+    render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
+    expect((editor() as HTMLTextAreaElement).value).toContain("int[] twoSum(");
+    expect(screen.queryByRole("button", { name: "Check it" })).toBeNull();
+    expect(screen.getByText(/Java can’t be marked as solved yet/)).toBeVisible();
+    expect(screen.getByRole("button", { name: "Run it" })).toBeEnabled();
+  });
+  it("sends TypeScript to the full check with its types rubbed out", async () => {
+    localStorage.setItem("brainbuilder.code-language", "typescript");
+    const sent = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true, json: async () => accepted } as Response);
+    render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
+    write("function twoSum(values: number[], target: number): number[] { return [target]; }");
+    fireEvent.click(screen.getByRole("button", { name: "Check it" }));
+    await waitFor(() => expect(sent).toHaveBeenCalled());
+    const body = JSON.parse(String((sent.mock.calls.at(-1)![1] as RequestInit).body));
+    expect(body.language).toBe("javascript"); expect(body.code).not.toContain("number"); expect(body.code).toMatch(/function twoSum\(values\s*,\s*target/);
   });
   it("treats a draft that's only the old starting code as nothing written", () => {
     localStorage.setItem(`brainbuilder.coding.draft.v1.${problem.id}.javascript`, problem.starterCode.javascript);

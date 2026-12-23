@@ -11,7 +11,7 @@ import {
   SubjectSelector,
   useRecordTime,
 } from "../records/RecordPage";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "../design/icons/glyphs";
 import {
   reflectionChoices,
   reviewQueue,

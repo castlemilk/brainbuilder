@@ -1,5 +1,5 @@
 import { plain, type Cell, type Count, type Figure, type Mark, type RowFrame } from "@brainbuilder/courseware/kit";
-import { Check, X } from "lucide-react";
+import { Check, X } from "../icons/glyphs";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CoursePicture } from "./Picture";
 import { Rich } from "./Rich";
@@ -72,7 +72,7 @@ function CellRow({ row, label, tall, room, many }: { row: RowFrame; label: strin
       {slots.map(({ id, slot, at }) => { const cell = cells[at];
         return <li key={id} data-mark={cell.mark ?? "plain"} style={moves ? { translate: `calc((100% + var(--gap)) * ${at - slot}) 0`, ...height(cell.text) } : height(cell.text)}>
           {under && <small>{cell.under}</small>}
-          <span className="ck-cell" data-empty={!cell.text || undefined}><b>{cell.text}</b>{cell.mark === "good" && <Check size={13} strokeWidth={4} aria-hidden="true" />}{cell.mark === "bad" && <X size={13} strokeWidth={4} aria-hidden="true" />}</span>
+          <span className="ck-cell" data-empty={!cell.text || undefined}><b>{cell.text}</b>{cell.mark === "good" && <Check size={16} strokeWidth={4} aria-hidden="true" />}{cell.mark === "bad" && <X size={16} strokeWidth={4} aria-hidden="true" />}</span>
           {!moves && mark(cell) && <span className="sr-only">{mark(cell)}</span>}
         </li>; })}
     </ol>

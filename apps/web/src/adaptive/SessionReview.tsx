@@ -9,7 +9,7 @@ import {
   type Confidence,
 } from "@brainbuilder/learning-model";
 import type { RefObject } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "../design/icons/glyphs";
 import { LearningArtwork } from "../components/LearningArtwork";
 import { TopicGame } from "../games/TopicGame";
 import type { Navigate } from "../lib/navigation";

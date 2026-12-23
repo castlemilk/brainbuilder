@@ -1,9 +1,10 @@
 import { entries, jobs, show, tidyAll, type Job } from "@brainbuilder/courseware/explorer";
 import { algorithmChapters, chapterOf } from "@brainbuilder/courseware/kit";
-import { ArrowRight } from "lucide-react";
+import { Beside } from "../design/icons/glyphs";
 import { useMemo } from "react";
 import { RouteLink } from "../components/RouteLink";
 import { ActionLink } from "../design/components";
+import { TopicIcon } from "../design/icons";
 import { Rich } from "../design/course";
 import type { Navigate } from "../lib/navigation";
 import { Stage } from "../stepper/Stage";
@@ -24,8 +25,8 @@ export function AlgorithmsPage({ onNavigate }: { onNavigate: Navigate }) {
       return <section key={job.id} className="ex-job" aria-labelledby={`job-${job.id}`}>
         <Peek job={job} />
         <div><h2 id={`job-${job.id}`}>{job.title}</h2><p><Rich flat>{job.ask}</Rich></p>
-          <ul>{job.entries.map((entry) => <li key={entry.id}><RouteLink to={`/algorithms/${entry.id}`} onNavigate={onNavigate}><strong>{entry.title}</strong><span><Rich flat>{entry.idea}</Rich></span></RouteLink></li>)}</ul>
-          <ActionLink variant="secondary" href={`/algorithms/${one.id}?beside=${two.id}`} onNavigate={onNavigate}>Run two side by side<ArrowRight size={20} aria-hidden="true" /></ActionLink>
+          <ul>{job.entries.map((entry) => <li key={entry.id}><RouteLink to={`/algorithms/${entry.id}`} onNavigate={onNavigate}><TopicIcon id={entry.id} /><strong>{entry.title}</strong><span><Rich flat>{entry.idea}</Rich></span></RouteLink></li>)}</ul>
+          <ActionLink variant="secondary" href={`/algorithms/${one.id}?beside=${two.id}`} onNavigate={onNavigate}><Beside size={20} />Run two side by side</ActionLink>
         </div>
       </section>; })}
     <p className="ex-more">{entries.length} so far, from rows, chains, drawers, searching and sorting. Trees, networks and the rest join as their chapters are ready. Every one has a <RouteLink to={`/courses/algorithms-data-structures`} onNavigate={onNavigate}>lesson in the course</RouteLink>.</p>

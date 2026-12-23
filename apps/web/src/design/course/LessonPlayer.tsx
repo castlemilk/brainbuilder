@@ -1,5 +1,5 @@
 import type { Term } from "@brainbuilder/courseware/kit";
-import { ArrowRight, BookA, X } from "lucide-react";
+import { ArrowRight, BookA, X } from "../icons/glyphs";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { followLink, type Navigate } from "../../lib/navigation";
 import { Button } from "../components";

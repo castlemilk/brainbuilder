@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { Bell } from "lucide-react";
+import { Bell } from "../design/icons/glyphs";
 import {
   nextReminder, reminderDate, reminderDays, reminderDelivery, screenStates,
   validReminderSchedule, type ReminderSchedule,

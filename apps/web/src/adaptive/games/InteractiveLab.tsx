@@ -1,5 +1,5 @@
 import { lazy, Suspense, useReducer, useRef } from "react";
-import { ArrowRight, Lightbulb, RotateCcw } from "lucide-react";
+import { ArrowRight, Lightbulb, RotateCcw } from "../../design/icons/glyphs";
 import {
   actOnLab,
   createLab,

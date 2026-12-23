@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Activity, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Bookmark, BookOpen, Check, CheckCircle2, ChevronRight, Circle, Info, Pause, Play, RotateCcw, X, AlertCircle } from "lucide-react";
+import { Activity, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Bookmark, BookOpen, Check, CheckCircle2, ChevronRight, Circle, Info, Pause, Play, RotateCcw, X, AlertCircle, Compass, Route } from "../design/icons/glyphs";
 import { BrandLockup } from "../design/workshop/Brand";
 import { ALL_CARDS, DISCOVER_CARDS, PATH_CARDS, QUESTIONS, type LearningCard, type QuestionId } from "./content";
 import { createInitialState, loadCheckpoint, replaceCheckpoint as replaceStoredCheckpoint, saveCheckpoint, summarize, transition, type Attempt, type PracticeState, type ScrollAction, type ScrollState } from "./model";
@@ -39,7 +39,7 @@ function useReducedMotion() {
 function ArrayStrip({ values, middle, low = 0, high = values.length - 1, found = false }: { values: readonly number[]; middle?: number; low?: number; high?: number; found?: boolean }) {
   return <ol className="sl-array" aria-label="Values in order">
     {values.map((value, index) => <li key={`${index}-${value}`} className={["sl-value", index < low || index > high ? "is-discarded" : "", middle === index ? "is-middle" : "", middle === index && found ? "is-found" : ""].join(" ")} aria-label={`${value}${middle === index ? found ? ", found" : ", current comparison" : ""}${index < low || index > high ? ", ruled out" : ""}`}>
-      <span>{value}</span>{middle === index && found && <Check aria-hidden="true" size={13} />}
+      <span>{value}</span>{middle === index && found && <Check aria-hidden="true" size={16} />}
     </li>)}
   </ol>;
 }
@@ -291,7 +291,7 @@ export default function ScrollingLearningPage({ onExit, onOpenCourse }: Scrollin
     <a className="sl-skip-link" href="#sl-active-card">Skip to the learning card</a>
     <header className="sl-header">
       <div className="sl-brand"><button type="button" className="sl-icon-button sl-back" aria-label="Save and leave" onClick={() => requestLeave(onExit)}><ArrowLeft size={20} aria-hidden="true" /></button><BrandLockup height={30} /></div>
-      <div className="sl-tabs" role="tablist" aria-label="Learning view"><button type="button" role="tab" aria-selected={state.view === "discover"} aria-controls="sl-active-card" onClick={() => switchView("discover")}>Discover</button><button type="button" role="tab" aria-selected={state.view === "path"} aria-controls="sl-active-card" onClick={() => switchView("path")}>My path</button></div>
+      <div className="sl-tabs" role="tablist" aria-label="Learning view"><button type="button" role="tab" aria-selected={state.view === "discover"} aria-controls="sl-active-card" onClick={() => switchView("discover")}><Compass size={18} />Discover</button><button type="button" role="tab" aria-selected={state.view === "path"} aria-controls="sl-active-card" onClick={() => switchView("path")}><Route size={18} />My path</button></div>
       <div className="sl-header-actions"><button type="button" className="sl-icon-button" aria-label="Saved ideas" onClick={() => setPanel("saved")}><Bookmark size={20} aria-hidden="true" /><span className="sl-desktop-label">Saved</span>{state.savedIds.length > 0 && <span className="sl-count">{state.savedIds.length}</span>}</button><button type="button" className="sl-icon-button" aria-label="Activity" onClick={() => setPanel("activity")}><Activity size={20} aria-hidden="true" /><span className="sl-desktop-label">Activity</span></button></div>
     </header>
 

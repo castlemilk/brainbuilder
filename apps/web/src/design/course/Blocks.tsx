@@ -1,6 +1,6 @@
 import { pieces, startOf, type Block, type Choice, type Knobs } from "@brainbuilder/courseware/kit";
 import { optionOrder } from "@brainbuilder/learning-model";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, X } from "../icons/glyphs";
 import { useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Button } from "../components";
 import { PartImage, StepTube } from "../workshop/Machines";

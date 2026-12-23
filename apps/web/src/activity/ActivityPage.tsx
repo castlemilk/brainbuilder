@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Circle } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Circle } from "../design/icons/glyphs";
 import {
   activityCalendar,
   activityCopy as copy,
@@ -119,7 +119,7 @@ function MonthCalendar({ calendar, location, onNavigate }: Props & { calendar: C
             {value.practiced ? (
               <CheckCircle2 size={16} aria-hidden="true" />
             ) : (
-              <Circle size={12} aria-hidden="true" />
+              <Circle size={16} aria-hidden="true" />
             )}
           </>
         )}

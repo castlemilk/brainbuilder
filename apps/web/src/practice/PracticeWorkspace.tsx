@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Bookmark, Check } from "lucide-react";
+import { Bookmark, BookOpen, Check, Key, Lightbulb, MonitorPlay, Task } from "../design/icons/glyphs";
 import { codingVideoForProblem, findCodingProblem, type CodingProblem } from "@brainbuilder/learning-model";
 import { buildAlgorithmsDataStructuresCourse } from "@brainbuilder/courseware";
 import type { Navigate } from "../lib/navigation";
@@ -32,14 +32,14 @@ function Problem({ problem, onNavigate, bookmarked, onBookmark, solved, onSolved
   const [work] = useState(() => problemWork(problem)), [hints, setHints] = useState(0), [shown, setShown] = useState(false);
   return <Workbench work={work} back={{ href: "/practice", label: "Back to all the problems" }} onNavigate={onNavigate}
     note={<p>{problem.category}, {problem.difficulty.toLowerCase()}{solved && <span className="practice-completed"> <Check size={16} strokeWidth={3} aria-hidden="true" /> Solved</span>}</p>}
-    actions={<button className="ck-top-key" type="button" onClick={onBookmark} aria-label={`${bookmarked ? "Unsave" : "Save"} exercise`} aria-pressed={bookmarked}><Bookmark size={20} fill={bookmarked ? "currentColor" : "none"} aria-hidden="true" /></button>}
+    actions={<button className="ck-top-key" type="button" onClick={onBookmark} aria-label={`${bookmarked ? "Unsave" : "Save"} exercise`} aria-pressed={bookmarked}><Bookmark size={22} fill={bookmarked ? "var(--bb-bench-flow)" : "none"} aria-hidden="true" /></button>}
     check={({ language, code }) => <FullCheck problem={problem} language={language} code={code} onSolved={onSolved} onNavigate={onNavigate} />}
-    tabs={({ language }) => { const video = codingVideoForProblem(problem.id, language) ?? codingVideoForProblem(problem.id);
+    tabs={({ language }) => { const video = codingVideoForProblem(problem.id, language === "python" ? "python" : "javascript") ?? codingVideoForProblem(problem.id);
       return [
-        { id: "task", label: "Task", content: <TaskTab problem={problem} /> },
-        { id: "learn", label: "Learn", content: <LearnTab problem={problem} onNavigate={onNavigate} /> },
-        { id: "hints", label: "Hints", content: <HintsTab problem={problem} shown={hints} onMore={() => setHints((count) => count + 1)} /> },
-        ...(video ? [{ id: "watch", label: "Watch", content: <VideoWalkthrough key={video.src} video={video} playbackKey={`${problem.id}:${language}`} /> }] : []),
-        { id: "answer", label: "Answer", content: <AnswerTab problem={problem} language={language} shown={shown} onShow={() => setShown(true)} /> },
+        { id: "task", label: "Task", icon: Task, content: <TaskTab problem={problem} /> },
+        { id: "learn", label: "Learn", icon: BookOpen, content: <LearnTab problem={problem} onNavigate={onNavigate} /> },
+        { id: "hints", label: "Hints", icon: Lightbulb, content: <HintsTab problem={problem} shown={hints} onMore={() => setHints((count) => count + 1)} /> },
+        ...(video ? [{ id: "watch", label: "Watch", icon: MonitorPlay, content: <VideoWalkthrough key={video.src} video={video} playbackKey={`${problem.id}:${language}`} /> }] : []),
+        { id: "answer", label: "Answer", icon: Key, content: <AnswerTab problem={problem} language={language} shown={shown} onShow={() => setShown(true)} /> },
       ]; }} />;
 }

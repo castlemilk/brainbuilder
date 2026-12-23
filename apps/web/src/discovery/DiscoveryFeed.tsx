@@ -8,7 +8,7 @@ import {
   ChevronRight,
   Layers,
   X,
-} from "lucide-react";
+} from "../design/icons/glyphs";
 import { kitCourses } from "@brainbuilder/courseware/kit";
 import { CoursePicture } from "../design/course";
 import { buildAlgorithmsDataStructuresCourse, type Course } from "@brainbuilder/courseware";

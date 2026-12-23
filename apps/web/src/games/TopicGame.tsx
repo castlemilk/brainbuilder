@@ -1,6 +1,6 @@
 import { gamesFor, type GameTopic } from "@brainbuilder/learning-model";
 import { gameArt } from "./art";
-import { Play } from "lucide-react";
+import { Play } from "../design/icons/glyphs";
 import { ActionLink } from "../design/components";
 import type { Navigate } from "../lib/navigation";
 import "../feed/feed.css";

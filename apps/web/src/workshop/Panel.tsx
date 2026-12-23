@@ -1,4 +1,4 @@
-import { Check, X } from "lucide-react";
+import { Check, X } from "../design/icons/glyphs";
 import { optionOrder, type Control, type Question, type Readout } from "@brainbuilder/learning-model";
 import { Button } from "../design/components";
 import { Dial } from "../design/workshop/Machines";

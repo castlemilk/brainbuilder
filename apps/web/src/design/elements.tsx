@@ -1,7 +1,7 @@
 // Gamma Task check adapted for study choices. Provenance: docs/design-system/gamma-task-check.json.
 import { useId, useState, type InputHTMLAttributes } from "react";
 import { nextHintIds, type HintItem } from "@brainbuilder/design-system";
-import { Check, ChevronRight } from "lucide-react";
+import { Check, ChevronRight } from "./icons/glyphs";
 
 export type TaskCheckProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,

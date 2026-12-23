@@ -1,7 +1,7 @@
 import { ActionLink, Button } from "../design/components";
 import { CourseCheck } from "../design/CourseCheck";
 import { codingProblemForLab, codingProblems } from "@brainbuilder/learning-model";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "../design/icons/glyphs";
 import { useState } from "react";
 import { type CourseBlock, type CourseCheckResult } from "@brainbuilder/courseware";
 import { AnimatedLearningStage, CodeTraceStage, ProjectStage } from "./LearningStages";
@@ -121,7 +121,7 @@ function CodingLabView({
         </div>
       )}
       <p className="mt-3 text-sm leading-7 text-muted">
-        Open the coding workspace to write your solution in JavaScript or Python, explore worked explanations,
+        Open the coding workspace to write your solution in any of six languages, explore worked explanations,
         and run the tests.
       </p>
       <ActionLink href={problem ? `/practice/${problem.id}` : "/practice"} className="mt-4">

@@ -107,7 +107,7 @@ const entries: readonly Entry[] = [
             out.append(right[j]) #= right
             j += 1
     return out + left[i:] + right[j:] #= done` },
-      notes: { start: "Sort these {len(row)}.", halves: "Both halves are in order now. Join them.", left: "{left[i]} is next, from the left.", right: "{right[j]} is next, from the right.", done: "One side’s empty, so the rest just follows. This part’s in order." } }] },
+      notes: { start: "{len(row)} to sort here.", halves: "Both halves are in order now. Join them.", left: "{left[i]} is next, from the left.", right: "{right[j]} is next, from the right.", done: "One side’s empty, so the rest just follows. This part’s in order." } }] },
   { id: "quick-sort", kind: "way", title: "Quick sort", idea: "Pick one. Smaller ones go before it, bigger ones after. Then do the same to each side.", reach: "You want it quick most of the time and have no room to spare.", time: "O(n log n), usually", means: "Usually quick. A bad pick every time makes it as slow as bubble sort.", room: "Nearly nothing", lesson: "quick-sort", problems: ["quick-sort"],
     acts: [{ id: "sort", title: "Sort", fields: [row], tall: "row", call: { javascript: "sort", python: "sort" }, mark: (name, at, vars) => (name !== "row" || num(vars.low) === undefined ? undefined : at < num(vars.low)! || at > num(vars.high)! ? "gone" : at === num(vars.high) ? "bad" : at < (num(vars.edge) ?? 0) ? "keep" : undefined),
       code: { javascript: `function sort(row) {

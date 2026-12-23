@@ -1,6 +1,6 @@
 import { ActionLink, AnswerGroup, Button, LessonPosition } from "../design/components";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight } from "../design/icons/glyphs";
 import {
   advanceDPChallenge,
   dpWorkshopComplete,

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, CheckCircle2, Circle } from "lucide-react";
+import { ArrowRight, CheckCircle2, Circle } from "../design/icons/glyphs";
 import { Button } from "../design/components";
 import {
   RecordAction,

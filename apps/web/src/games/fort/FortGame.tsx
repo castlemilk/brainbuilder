@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState, 
 import {
   ArrowLeft, ArrowRight, ArrowUp, Castle, CircleHelp, Map as MapIcon, Sun, Sunset, Video, Crosshair, FastForward, Heart, Lightbulb,
   Minus, Pause, Play, Plus, RotateCcw, RotateCw, ShieldCheck, SkipForward, Volume2, VolumeX, X, Zap,
-} from "lucide-react";
+} from "../../design/icons/glyphs";
 import {
   advanceBattle, commandBattle, createBattle, fortFactors, fortPoint, fortPrice,
   fortUpgrade, refund, spellTicks, type Battle, type FortCommand,

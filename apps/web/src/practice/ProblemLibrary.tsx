@@ -1,11 +1,10 @@
 import { useLayoutEffect, useRef } from "react";
-import { ArrowRight, Bookmark, Check, Search } from "lucide-react";
+import { ArrowRight, Bookmark, Check, Code2, FlaskConical, GraduationCap, Search, Telescope } from "../design/icons/glyphs";
 import { algorithmChapters } from "@brainbuilder/courseware/kit";
 import { codingProblems, codingVideoForProblem } from "@brainbuilder/learning-model";
-import type { PartId } from "@brainbuilder/design-system";
 import { RouteLink } from "../components/RouteLink";
 import { ActionLink, Button } from "../design/components";
-import { PartImage } from "../design/workshop/Machines";
+import { TopicIcon } from "../design/icons";
 import { problemsForChapter } from "../paths/problems";
 import type { PracticeProgress } from "./storage";
 import "../design/course/course.css";
@@ -56,20 +55,20 @@ export function ProblemLibrary({ courseId, progress, state, onChange, onNavigate
     <div className="cm-chapters">
       {shown.map((chapter) => { const ready = chapter.problems.filter((problem) => solved(problem.id)).length;
         return <details key={`${chapter.id}${narrowed}`} className="cm-chapter" open={narrowed || chapter.problems.some((problem) => problem.id === next?.id)}>
-          <summary><PartImage part={chapter.part as PartId} size={104} /><span className="cm-words"><strong>{chapter.title}</strong><span>{chapter.promise}</span></span>
+          <summary><TopicIcon id={chapter.id} size={84} /><span className="cm-words"><strong>{chapter.title}</strong><span>{chapter.promise}</span></span>
             <span className="cm-count"><span className="cm-marbles" aria-hidden="true">{chapter.problems.map((problem) => <i key={problem.id} data-done={solved(problem.id) || undefined} data-next={problem.id === next?.id || undefined} />)}</span><small>{ready ? `${ready} of ${chapter.problems.length} solved` : `${chapter.problems.length} ${chapter.problems.length === 1 ? "problem" : "problems"}`}</small></span></summary>
           <ol>{chapter.found.map((problem) => { const saved = progress.bookmarks.includes(problem.id);
             return <li key={problem.id} className="practice-row" data-done={solved(problem.id) || undefined} data-next={problem.id === next?.id || undefined}>
               <RouteLink to={`/practice/${problem.id}`} onNavigate={onNavigate}><i aria-hidden="true">{solved(problem.id) && <Check size={16} strokeWidth={4} />}</i><span><strong>{problem.title}</strong><small>{solved(problem.id) ? "Solved" : problem.difficulty}{codingVideoForProblem(problem.id) && ". Has a video"}</small></span></RouteLink>
-              <button type="button" className="practice-save" aria-label={`${saved ? "Unsave" : "Save"} ${problem.title}`} aria-pressed={saved} onClick={() => onBookmark(problem.id)}><Bookmark size={20} fill={saved ? "currentColor" : "none"} aria-hidden="true" /></button>
+              <button type="button" className="practice-save" aria-label={`${saved ? "Unsave" : "Save"} ${problem.title}`} aria-pressed={saved} onClick={() => onBookmark(problem.id)}><Bookmark size={22} fill={saved ? "var(--bb-bench-flow)" : "none"} aria-hidden="true" /></button>
             </li>; })}</ol>
         </details>; })}
     </div>
     <section className="cm-more" aria-labelledby="practice-more"><h2 id="practice-more">Not ready to write one yet?</h2>
-      <RouteLink to="/algorithms" onNavigate={onNavigate}><strong>Algorithm explorer</strong><span>Watch one work on your own numbers first.</span></RouteLink>
-      <RouteLink to="/workspace" onNavigate={onNavigate}><strong>An empty workspace</strong><span>Write anything you like. Nothing’s marked.</span></RouteLink>
-      <RouteLink to={`/courses/${courseId}`} onNavigate={onNavigate}><strong>The course</strong><span>Learn the ideas one at a time.</span></RouteLink>
-      <RouteLink to="/courses/dynamic-programming" onNavigate={onNavigate}><strong>Dynamic programming workshops</strong><span>A course of its own, for the hardest ones here.</span></RouteLink>
+      <RouteLink to="/algorithms" onNavigate={onNavigate}><Telescope size={26} /><strong>Algorithm explorer</strong><span>Watch one work on your own numbers first.</span></RouteLink>
+      <RouteLink to="/workspace" onNavigate={onNavigate}><Code2 size={26} /><strong>An empty workspace</strong><span>Write anything you like. Nothing’s marked.</span></RouteLink>
+      <RouteLink to={`/courses/${courseId}`} onNavigate={onNavigate}><GraduationCap size={26} /><strong>The course</strong><span>Learn the ideas one at a time.</span></RouteLink>
+      <RouteLink to="/courses/dynamic-programming" onNavigate={onNavigate}><FlaskConical size={26} /><strong>Dynamic programming workshops</strong><span>A course of its own, for the hardest ones here.</span></RouteLink>
     </section>
   </section>;
 }

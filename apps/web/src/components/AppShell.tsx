@@ -1,4 +1,4 @@
-import { Boxes, GalleryVertical, Hammer, Settings, Telescope } from "lucide-react";
+import { BookOpen, Bookmark, Boxes, Chart, Code2, Compass, GalleryVertical, Gamepad2, Hammer, Settings, Telescope, Route } from "../design/icons/glyphs";
 import type { ReactNode } from "react";
 import type { Navigate } from "../lib/navigation";
 import type { AppRoute } from "../lib/routes";
@@ -14,13 +14,13 @@ const destinations = [
 ] as const;
 /** What's inside Explore. Shown beside the page once you're in there. */
 const places = [
-  { id: "learn", label: "Learn", path: "/learn" },
-  { id: "algorithms", label: "Algorithm explorer", path: "/algorithms" },
-  { id: "practice", label: "Practice", path: "/practice" },
-  { id: "play", label: "Play", path: "/play" },
-  { id: "browse", label: "Browse all courses", path: "/browse" },
-  { id: "library", label: "Saved", path: "/library" },
-  { id: "progress", label: "Progress", path: "/progress" },
+  { id: "learn", label: "Learn", path: "/learn", icon: BookOpen },
+  { id: "algorithms", label: "Algorithm explorer", path: "/algorithms", icon: Route },
+  { id: "practice", label: "Practice", path: "/practice", icon: Code2 },
+  { id: "play", label: "Play", path: "/play", icon: Gamepad2 },
+  { id: "browse", label: "Browse all courses", path: "/browse", icon: Compass },
+  { id: "library", label: "Saved", path: "/library", icon: Bookmark },
+  { id: "progress", label: "Progress", path: "/progress", icon: Chart },
 ] as const;
 
 function section(route: AppRoute) {
@@ -106,6 +106,7 @@ export function AppShell({ route, onNavigate, apiState, children }: Props) {
                 <div className="app-places">
                   {places.map((one) => (
                     <RouteLink key={one.id} to={one.path} onNavigate={onNavigate} aria-current={place === one.id ? "page" : undefined}>
+                      <one.icon size={19} />
                       {one.label}
                     </RouteLink>
                   ))}

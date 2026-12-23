@@ -1,13 +1,15 @@
+import { Key } from "../design/icons/glyphs";
 import { dpLearningPathForProblem, getProblemTechniqueIds, getTechniqueLesson, techniqueLearningPlan } from "@brainbuilder/courseware";
 import { entriesForProblem } from "@brainbuilder/courseware/explorer";
 import { algorithmLesson, algorithmsKit, explainer } from "@brainbuilder/courseware/kit";
-import type { CodingLanguage, CodingProblem } from "@brainbuilder/learning-model";
+import type { Language } from "@brainbuilder/courseware/runner";
+import type { CodingProblem } from "@brainbuilder/learning-model";
 import { Fragment } from "react";
 import { RouteLink } from "../components/RouteLink";
 import { Button } from "../design/components";
 import { BlockView, CourseProvider, FigureView, Rich, termMap } from "../design/course";
 import type { Navigate } from "../lib/navigation";
-import { shownValue } from "../workbench/work";
+import { answerFor, shownValue } from "../workbench/work";
 
 const words = termMap(algorithmsKit.terms), lessonAt = (id: string) => `/courses/algorithms-data-structures/lessons/${id}`;
 export function TaskTab({ problem }: { problem: CodingProblem }) {
@@ -34,9 +36,12 @@ export function HintsTab({ problem, shown, onMore }: { problem: CodingProblem; s
     <ol className="wb-steps">{problem.hints.slice(0, shown).map((hint) => <li key={hint}>{hint}</li>)}</ol>
     <Button variant="secondary" disabled={shown >= problem.hints.length} onClick={onMore}>{shown >= problem.hints.length ? "That’s all of them" : shown ? "Another hint" : "Give me a hint"}</Button></>;
 }
-export function AnswerTab({ problem, language, shown, onShow }: { problem: CodingProblem; language: CodingLanguage; shown: boolean; onShow: () => void }) {
-  if (!shown) return <><p>Looking doesn’t count as solving it, and it doesn’t count against you.</p><Button variant="secondary" onClick={onShow}>Show me the answer</Button></>;
-  return <><FigureView figure={{ kind: "code", label: "The answer", language, code: problem.solutions[language].replace(/^ {4,8}(?=\S| )/gm, (space) => space.slice(4)), frames: [{ lines: [] }] }} />
+/** What this page doesn’t need, and a real compiler does. */
+const leftOut: Partial<Record<Language, string>> = { java: "To run it anywhere else, put import java.util.*; at the top.", cpp: "To run it anywhere else, put the #include lines and using namespace std; at the top.", go: "To run it anywhere else, put the package and import lines at the top." };
+export function AnswerTab({ problem, language, shown, onShow }: { problem: CodingProblem; language: Language; shown: boolean; onShow: () => void }) {
+  if (!shown) return <><p>Looking doesn’t count as solving it, and it doesn’t count against you.</p><Button variant="secondary" onClick={onShow}><Key size={20} />Show me the answer</Button></>;
+  return <><FigureView figure={{ kind: "code", label: "The answer", language, code: answerFor(problem, language).answer, frames: [{ lines: [] }] }} />
+    {leftOut[language] && <p className="wb-small">{leftOut[language]}</p>}
     <h2>Why it works</h2><p>{problem.explanation}</p><ol className="wb-steps">{problem.walkthrough.map((step) => <li key={step}>{step}</li>)}</ol>
     <dl className="wb-example"><span><strong>Time</strong> {problem.complexity.time}</span><span><strong>Room</strong> {problem.complexity.space}</span></dl></>;
 }

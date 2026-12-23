@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "../design/icons/glyphs";
 import {
   emptyFeedProfile,
   feedProfileKey,

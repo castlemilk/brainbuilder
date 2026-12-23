@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bell, CircleHelp, Compass, Orbit, UserRound } from "lucide-react";
+import { Bell, CircleHelp, Compass, Orbit, UserRound } from "../design/icons/glyphs";
 import { motionOptions } from "@brainbuilder/learning-model";
 import { PageHeader } from "../design/components";
 import { StateNotice } from "../states/ScreenState";

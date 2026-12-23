@@ -1,5 +1,5 @@
 import { gameById, type GameTopic } from "@brainbuilder/learning-model";
-import { ArrowRight, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowRight, Volume2, VolumeX, X } from "../../design/icons/glyphs";
 import { useEffect, useState, type ReactNode } from "react";
 import { RouteLink } from "../../components/RouteLink";
 import type { Navigate } from "../../lib/navigation";

@@ -2,11 +2,13 @@ import { algorithmChapters, algorithmLesson, algorithmsId, algorithmsKit, type C
 import { findLesson, type Course, type CourseEnrollment } from "@brainbuilder/courseware";
 import { codingProblems, gamesFor } from "@brainbuilder/learning-model";
 import type { PartId } from "@brainbuilder/design-system";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "../design/icons/glyphs";
 import { useEffect } from "react";
 import { RouteLink } from "../components/RouteLink";
 import { ActionLink } from "../design/components";
 import { CoursePicture } from "../design/course";
+import { Code2, FlaskConical, Telescope } from "../design/icons/glyphs";
+import { TopicIcon, topicIds, type TopicId } from "../design/icons";
 import { PartImage } from "../design/workshop/Machines";
 import type { Navigate } from "../lib/navigation";
 import { problemsForChapter } from "./problems";
@@ -33,7 +35,7 @@ export function CoursePage({ course, enrollment, onNavigate }: { course: Course;
     <section className="cm-chapters" aria-labelledby="cm-chapters"><h2 id="cm-chapters">The way through</h2>
       {chapters.map((chapter) => { const ready = chapter.lessons.filter(done).length, problems = problemsForChapter(chapter), here = !!next && chapter.lessons.includes(next.id);
         return <details key={chapter.id} id={`chapter-${chapter.id}`} className="cm-chapter" open={here} data-state={ready === chapter.lessons.length ? "done" : here ? "here" : undefined}>
-          <summary><PartImage part={chapter.part as PartId} size={104} /><span className="cm-words"><strong>{chapter.title}</strong><span>{chapter.promise}</span></span>
+          <summary>{topicIds.includes(chapter.id as TopicId) ? <TopicIcon id={chapter.id} size={84} /> : <PartImage part={chapter.part as PartId} size={104} />}<span className="cm-words"><strong>{chapter.title}</strong><span>{chapter.promise}</span></span>
             <span className="cm-count"><span className="cm-marbles" aria-hidden="true">{chapter.lessons.map((id) => <i key={id} data-done={done(id) || undefined} data-next={id === next?.id || undefined} />)}</span><small>{ready ? `${ready} of ${chapter.lessons.length} done` : count(chapter.lessons.length, "lesson")}</small></span></summary>
           <ol>{chapter.lessons.map((id) => { const lesson = findLesson(course, id); if (!lesson) return null; const kit = algorithmLesson(id);
             return <li key={id} data-done={done(id) || undefined} data-next={id === next?.id || undefined}><RouteLink to={to(id)} onNavigate={onNavigate} aria-current={id === next?.id ? "step" : undefined}><i aria-hidden="true">{done(id) && <Check size={16} strokeWidth={4} />}</i><span><strong>{kit?.title ?? lesson.title}</strong><span>{kit ? `${kit.promise[0].toUpperCase()}${kit.promise.slice(1)}.` : lesson.summary}</span><small>{done(id) ? "Done" : `${kit?.minutes ?? lesson.estimatedMinutes} minutes`}{gamesFor(`lesson:${id}`).length > 0 && ". Has a game"}</small></span></RouteLink></li>; })}</ol>
@@ -42,8 +44,8 @@ export function CoursePage({ course, enrollment, onNavigate }: { course: Course;
     </section>
     <details className="ck-fold cm-can"><summary>What you’ll be able to do</summary><ul>{(course.id === algorithmsId ? algorithmsKit.can : course.outcomes).map((outcome) => <li key={outcome}>{outcome}</li>)}</ul></details>
     {course.id === algorithmsId && <section className="cm-more" aria-labelledby="cm-more"><h2 id="cm-more">Go further</h2>
-      <RouteLink to="/algorithms" onNavigate={onNavigate}><strong>Algorithm explorer</strong><span>Put your own numbers in, and run two ways side by side.</span></RouteLink>
-      <RouteLink to="/practice" onNavigate={onNavigate}><strong>Problems to solve</strong><span>{codingProblems.length} to write in JavaScript or Python, and the drawing moves with your code.</span></RouteLink>
-      <RouteLink to="/courses/dynamic-programming" onNavigate={onNavigate}><strong>Dynamic programming workshops</strong><span>A course of its own, for when “never work it out twice” clicks.</span></RouteLink></section>}
+      <RouteLink to="/algorithms" onNavigate={onNavigate}><Telescope size={26} /><strong>Algorithm explorer</strong><span>Put your own numbers in, and run two ways side by side.</span></RouteLink>
+      <RouteLink to="/practice" onNavigate={onNavigate}><Code2 size={26} /><strong>Problems to solve</strong><span>{codingProblems.length} to write in any of six languages, and the drawing moves with your code.</span></RouteLink>
+      <RouteLink to="/courses/dynamic-programming" onNavigate={onNavigate}><FlaskConical size={26} /><strong>Dynamic programming workshops</strong><span>A course of its own, for when “never work it out twice” clicks.</span></RouteLink></section>}
   </div>;
 }

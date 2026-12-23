@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight } from "../design/icons/glyphs";
 import { gameArt } from "../games/art";
 import { isBenchGame } from "../games/bench/ids";
 import { useRef } from "react";
@@ -69,7 +69,7 @@ export function PlayHub({ onNavigate, unavailableWorld }: { onNavigate: Navigate
           <PlayOption
             label="Open coding practice"
             title="Coding practice"
-            detail={`${codingProblems.length} exercises in JavaScript and Python`}
+            detail={`${codingProblems.length} exercises, in six languages`}
             art="play-workbench"
             to="/practice"
             onNavigate={onNavigate}

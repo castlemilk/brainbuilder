@@ -1,5 +1,5 @@
 import { machine as findMachine, type MachineId } from "@brainbuilder/learning-model";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw } from "../design/icons/glyphs";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useReducedMotion } from "../bench/PartBench";
 import { Button } from "../design/components";

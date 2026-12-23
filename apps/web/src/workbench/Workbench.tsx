@@ -1,7 +1,8 @@
 import type { Language } from "@brainbuilder/courseware/runner";
-import { Check, Play, RotateCcw, X } from "lucide-react";
+import { BookOpen, Check, Code2, Eye, Pencil, Play, RotateCcw, X, type Glyph } from "../design/icons/glyphs";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Button } from "../design/components";
+import { LanguagePicker } from "../design/icons";
 import { Rich } from "../design/course";
 import { followLink, type Navigate } from "../lib/navigation";
 import { CodeEditor } from "../practice/CodeEditor";
@@ -14,9 +15,9 @@ import { useRuns, type Verdict } from "./useRuns";
 import { namesIn, readValue, shownValue, type Example, type Work } from "./work";
 import "./workbench.css";
 
-export type SideTab = { id: string; label: string; content: ReactNode };
+export type SideTab = { id: string; label: string; icon: Glyph; content: ReactNode };
 export type Bench = { language: Language; code: string; verdicts: readonly Verdict[] };
-const panes = [{ id: "side", label: "Read" }, { id: "code", label: "Code" }, { id: "show", label: "Watch it run" }] as const;
+const panes = [{ id: "side", label: "Read", icon: BookOpen }, { id: "code", label: "Code", icon: Code2 }, { id: "show", label: "Watch it run", icon: Eye }] as const;
 
 /**
  * Write on one side, watch it on the other. The drawing is made from what the code really did, so it's as right or as
@@ -43,9 +44,9 @@ export function Workbench({ work, back, note, actions, tabs, check, onLanguage, 
     <header className="wb-top bb-on-surface">
       <a href={back.href} className="ck-top-key" aria-label={back.label} onClick={(event) => followLink(event, onNavigate)}><X size={24} aria-hidden="true" /></a>
       <div className="wb-name"><h1>{work.title}</h1>{note}</div>
-      <div className="wb-tools">{actions}<fieldset className="st-speed"><legend className="sr-only">Code language</legend>{(["javascript", "python"] as const).map((one) => <label key={one}><input type="radio" name="wb-language" checked={language === one} onChange={() => pick(one)} /><span>{one === "javascript" ? "JavaScript" : "Python"}</span></label>)}</fieldset></div>
+      <div className="wb-tools">{actions}<LanguagePicker language={language} onPick={pick} /></div>
     </header>
-    <div className="wb-panes" role="group" aria-label="Show">{panes.map((one) => <button key={one.id} type="button" aria-pressed={pane === one.id} onClick={() => setPane(one.id)}>{one.label}</button>)}</div>
+    <div className="wb-panes" role="group" aria-label="Show">{panes.map((one) => <button key={one.id} type="button" aria-pressed={pane === one.id} onClick={() => setPane(one.id)}><one.icon size={20} />{one.label}</button>)}</div>
     <div className="wb-grid">
       <section className="wb-side bb-on-surface" aria-label="Read">
         <Tabs tabs={sides} at={sides.indexOf(side)} onPick={setTab} />
@@ -54,12 +55,12 @@ export function Workbench({ work, back, note, actions, tabs, check, onLanguage, 
       <section className="wb-code" aria-label="Code">
         <CodeEditor key={language} language={language} value={code} label={`Code editor for ${work.title}`} onChange={change} onRun={go} line={old || waiting ? undefined : step?.line} bad={trouble && !quiet && !waiting ? trouble.line : undefined} onLine={jump}
           tools={clearing ? <span className="wb-clear"><span>Put back the code it came with?</span><button type="button" onClick={() => { change(work.start[language]); setClearing(false); }}>Yes, reset</button><button type="button" onClick={() => setClearing(false)}>Keep mine</button></span> : <button type="button" onClick={() => setClearing(true)}><RotateCcw size={15} aria-hidden="true" /> Reset</button>} />
-        <div className="wb-do"><Button onClick={go}><Play size={20} fill="currentColor" aria-hidden="true" />Run it</Button>{check?.(bench)}<p role="status">{saved ? "Kept on this device" : "This browser isn’t letting us keep it, so take a copy"}</p></div>
+        <div className="wb-do"><Button onClick={go}><Play size={20} aria-hidden="true" />Run it</Button>{check?.(bench)}<p role="status">{saved ? "Kept on this device" : "This browser isn’t letting us keep it, so take a copy"}</p></div>
         {trouble && !waiting && <p className="wb-trouble" role={quiet ? undefined : "alert"} data-quiet={quiet || undefined}>{quiet ? "Not finished yet. The drawing will catch up when it can run." : <>{trouble.line && <strong>Line {trouble.line}.</strong>} <Rich>{trouble.says}</Rich></>}</p>}
       </section>
       <section className="wb-show" aria-label="Watch it run">
         <div className="wb-cases" role="group" aria-label="What to run it on">{verdicts.map((one) => <button key={one.example.id} type="button" aria-pressed={one.example === watching} data-right={one.right} onClick={() => setPicked(one.example.id)}>{one.right !== undefined && (one.right ? <Check size={17} strokeWidth={3.5} aria-label="Right:" /> : <X size={17} strokeWidth={3.5} aria-label="Not yet:" />)}{one.example.label}</button>)}
-          {!own && <button type="button" onClick={() => { setOwn({ id: "own", label: "Your own", args: watching.args }); setPicked("own"); }}>Try your own</button>}</div>
+          {!own && <button type="button" onClick={() => { setOwn({ id: "own", label: "Your own", args: watching.args }); setPicked("own"); }}><Pencil size={18} />Try your own</button>}</div>
         {watching === own ? <Own key={work.id} names={names} example={own} onChange={(args) => setOwn({ ...own, args })} /> : <p className="wb-given">{names.map((name, i) => <span key={name}><strong>{name}</strong> <code>{shownValue(watching.args[i])}</code></span>)}</p>}
         <div className="wb-drawn" data-old={old || waiting || undefined}>
           <Stage picture={picture} run={drawn}><p className="wb-empty">{trouble ? "Nothing ran, so there’s nothing to draw yet." : "Nothing here to draw."}</p></Stage>
@@ -82,7 +83,7 @@ function Answer({ verdict: { example, right, result, trouble } }: { verdict: Ver
 }
 function Tabs({ tabs, at, onPick }: { tabs: readonly SideTab[]; at: number; onPick: (tab: number) => void }) {
   const keys = useRef<(HTMLButtonElement | null)[]>([]);
-  return <div className="wb-tabs" role="tablist" aria-label="Read">{tabs.map((tab, i) => <button key={tab.id} ref={(node) => { keys.current[i] = node; }} id={`wb-tab-${tab.id}`} type="button" role="tab" aria-selected={i === at} aria-controls="wb-read" tabIndex={i === at ? 0 : -1} onClick={() => onPick(i)} onKeyDown={(event) => { const to = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key]; if (to === undefined) return; event.preventDefault(); event.stopPropagation(); onPick(to); keys.current[to]?.focus(); }}>{tab.label}</button>)}</div>;
+  return <div className="wb-tabs" role="tablist" aria-label="Read">{tabs.map((tab, i) => <button key={tab.id} ref={(node) => { keys.current[i] = node; }} id={`wb-tab-${tab.id}`} type="button" role="tab" aria-selected={i === at} aria-controls="wb-read" tabIndex={i === at ? 0 : -1} onClick={() => onPick(i)} onKeyDown={(event) => { const to = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key]; if (to === undefined) return; event.preventDefault(); event.stopPropagation(); onPick(to); keys.current[to]?.focus(); }}><tab.icon size={20} />{tab.label}</button>)}</div>;
 }
 /** Your own numbers. What can't be read stays as you typed it, and says so. */
 function Own({ names, example, onChange }: { names: readonly string[]; example: Example; onChange: (args: readonly unknown[]) => void }) {

@@ -1,5 +1,5 @@
 import { algorithmsKit, type Explainer } from "@brainbuilder/courseware/kit";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "../design/icons/glyphs";
 import type { ReactNode } from "react";
 import { ActionLink } from "../design/components";
 import { BlockView, CourseProvider, Rich, termMap } from "../design/course";

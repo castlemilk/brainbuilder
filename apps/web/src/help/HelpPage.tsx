@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { LifeBuoy } from "lucide-react";
+import { LifeBuoy, Copy, ExternalLink, Eye } from "../design/icons/glyphs";
 import {
   emptySupportDraft, helpArticles, helpCategories, screenStates, searchHelp,
   supportContactNote, supportDraftError, supportEmail, supportEmailUrl,
@@ -66,7 +66,7 @@ export function HelpPage({ page, onNavigate }: { page: string; onNavigate: Navig
           ))}
           <div className="account-actions">
             <ActionLink href={article.action.webPath} onNavigate={onNavigate}>{article.action.label}</ActionLink>
-            <ActionLink variant="quiet" href="/help/support" onNavigate={onNavigate}>Prepare a support report</ActionLink>
+            <ActionLink variant="quiet" href="/help/support" onNavigate={onNavigate}><LifeBuoy size={20} />Prepare a support report</ActionLink>
           </div>
         </article>
       ) : <>
@@ -130,8 +130,8 @@ function SupportForm({ draft, onChange, review, onReview }: {
           <textarea ref={report} readOnly value={text} rows={12} />
         </label>
         <div className="account-actions">
-          <ActionLink href={supportEmailUrl(text)}>Email report</ActionLink>
-          <Button variant="quiet" onClick={copyReport} loading={copy === "copying"}>Copy report</Button>
+          <ActionLink href={supportEmailUrl(text)}><ExternalLink size={20} />Email report</ActionLink>
+          <Button variant="quiet" onClick={copyReport} loading={copy === "copying"}><Copy size={20} />Copy report</Button>
           <Button variant="quiet" onClick={() => onReview(false)}>Edit report</Button>
           <Button variant="quiet" onClick={() => { onChange(emptySupportDraft()); onReview(false); }}>Clear report</Button>
         </div>
@@ -164,7 +164,7 @@ function SupportForm({ draft, onChange, review, onReview }: {
           <textarea value={draft.expected} maxLength={1000} rows={4}
             onChange={e => onChange({ ...draft, expected: e.target.value })} />
         </label>
-        <div className="account-actions"><Button type="submit">Review report</Button></div>
+        <div className="account-actions"><Button type="submit"><Eye size={20} />Review report</Button></div>
       </form>
     )}
     <footer className="help-notes">

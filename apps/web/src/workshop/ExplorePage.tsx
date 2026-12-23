@@ -2,7 +2,7 @@ import { codingProblems, explorationWorlds, microLessons, topicGames } from "@br
 import { buildAlgorithmsDataStructuresCourse } from "@brainbuilder/courseware";
 import { courseStanding, kitCourses, type PictureId } from "@brainbuilder/courseware/kit";
 import type { PartId } from "@brainbuilder/design-system";
-import { ArrowRight } from "lucide-react";
+import { type Glyph, ArrowRight, Bookmark, Chart, ListChecks, RotateCcw, Search, Trophy } from "../design/icons/glyphs";
 import { useMemo } from "react";
 import { RouteLink } from "../components/RouteLink";
 import { useCourses } from "../courses/store";
@@ -13,7 +13,7 @@ import type { Navigate } from "../lib/navigation";
 import { courseLessons } from "../paths/enrollment";
 import "./workshop.css";
 
-type Place = { to: string; title: string; detail: string; part?: PartId; picture?: PictureId };
+type Place = { to: string; title: string; detail: string; icon?: Glyph; part?: PartId; picture?: PictureId };
 /** Everything that isn't on the line, in one place, by what you'd do there. */
 export function ExplorePage({ onNavigate }: { onNavigate: Navigate }) {
   const course = useMemo(() => buildAlgorithmsDataStructuresCourse(), []);
@@ -29,6 +29,7 @@ export function ExplorePage({ onNavigate }: { onNavigate: Navigate }) {
     { title: "Go deep", places: [
       { to: `/courses/${course.id}`, title: course.title, detail: `${courseLessons(course).length} lessons, from first loops to hard graphs.`, part: "tree" },
       { to: "/courses/dynamic-programming", title: "Dynamic programming", detail: "The peg board, taken all the way.", part: "table" },
+      { to: "/algorithms", title: "Algorithm explorer", detail: "Watch different ways of doing a job, step by step or side by side.", part: "scale" },
       { to: "/practice", title: "Coding practice", detail: `${codingProblems.length} problems you solve in the browser, with tests.`, part: "drawers" },
     ] },
     { title: "If you feel like playing", places: [
@@ -36,15 +37,15 @@ export function ExplorePage({ onNavigate }: { onNavigate: Navigate }) {
     ] },
   ];
   const yours: Place[] = [
-    { to: "/progress", title: "Progress", detail: "What you’ve practised and when" },
-    { to: "/library", title: "Saved", detail: "Things you kept for later" },
-    { to: "/reviews", title: "Reviews", detail: "Ideas that are ready to come back" },
-    { to: "/study-plans", title: "Study plan", detail: "What to do next, and why" },
-    { to: "/achievements", title: "Milestones", detail: "How far you’ve come" },
+    { to: "/progress", title: "Progress", icon: Chart, detail: "What you’ve practised and when" },
+    { to: "/library", title: "Saved", icon: Bookmark, detail: "Things you kept for later" },
+    { to: "/reviews", title: "Reviews", icon: RotateCcw, detail: "Ideas that are ready to come back" },
+    { to: "/study-plans", title: "Study plan", icon: ListChecks, detail: "What to do next, and why" },
+    { to: "/achievements", title: "Milestones", icon: Trophy, detail: "How far you’ve come" },
   ];
   return <div className="bb-explore">
-    <header className="bb-bench-head"><h1>Explore</h1><ActionLink variant="secondary" href="/browse" onNavigate={onNavigate}>Search everything</ActionLink></header>
+    <header className="bb-bench-head"><h1>Explore</h1><ActionLink variant="secondary" href="/browse" onNavigate={onNavigate}><Search size={20} />Search everything</ActionLink></header>
     {groups.map((group) => <section key={group.title}><h2>{group.title}</h2><ul>{group.places.map((place) => <li key={place.to}><RouteLink to={place.to} onNavigate={onNavigate}>{place.picture ? <CoursePicture picture={place.picture} size={128} /> : <PartImage part={place.part!} size={128} />}<span><strong>{place.title}</strong><small>{place.detail}</small></span></RouteLink></li>)}</ul></section>)}
-    <section><h2>Yours</h2><ul className="bb-explore-yours">{yours.map((place) => <li key={place.to}><RouteLink to={place.to} onNavigate={onNavigate}><span><strong>{place.title}</strong><small>{place.detail}</small></span><ArrowRight size={18} aria-hidden="true" /></RouteLink></li>)}</ul></section>
+    <section><h2>Yours</h2><ul className="bb-explore-yours">{yours.map((place) => <li key={place.to}><RouteLink to={place.to} onNavigate={onNavigate}>{place.icon && <place.icon size={26} />}<span><strong>{place.title}</strong><small>{place.detail}</small></span><ArrowRight size={18} aria-hidden="true" /></RouteLink></li>)}</ul></section>
   </div>;
 }

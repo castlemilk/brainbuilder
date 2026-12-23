@@ -1,12 +1,11 @@
 import { codingProblems } from "@brainbuilder/learning-model";
-import { beforeAll, describe, expect, it } from "vitest";
-import { answersIn, type Answer, type TypedLanguage } from "../../answers";
+import { describe, expect, it } from "vitest";
+import { answersIn, type TypedLanguage } from "../../answers";
 import { drawer, run, same } from "../index";
 
 const names = Object.fromEntries(codingProblems.map((problem) => [problem.id, problem.functionName]));
 describe.each(["typescript", "java", "cpp", "go"] as const)("worked answers in %s", (language) => {
-  let book: Record<string, Answer>;
-  beforeAll(async () => { book = await answersIn(language, names); });
+  const book = answersIn(language, names);
   it.each(codingProblems.map((problem) => [problem.id, problem] as const))("gets every example of %s right", (id, problem) => {
     for (const test of problem.tests) {
       const trace = run(language, book[id].answer, { name: problem.functionName, args: test.args });

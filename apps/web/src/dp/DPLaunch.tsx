@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "../design/icons/glyphs";
 import { ActionLink } from "../design/components";
 import "./launch.css";
 

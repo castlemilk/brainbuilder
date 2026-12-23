@@ -1,6 +1,6 @@
 import type { FeedProfile } from "@brainbuilder/learning-model";
 import { gameArt } from "../games/art";
-import { ArrowRight, Check, Ellipsis, Heart, Pause, Play, RotateCcw } from "lucide-react";
+import { ArrowRight, Check, Ellipsis, Heart, Pause, Play, RotateCcw } from "../design/icons/glyphs";
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useReducedMotion } from "../bench/PartBench";
 import { RouteLink } from "../components/RouteLink";

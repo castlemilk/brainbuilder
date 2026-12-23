@@ -39,7 +39,7 @@ describe("the algorithm explorer", () => {
   it("shows the code in either language with the same line lit", () => {
     render(<ExplorerPage id="binary-search" onNavigate={vi.fn()} />);
     next(1);
-    fireEvent.click(screen.getByRole("radio", { name: "Python" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Language:/ })); fireEvent.click(screen.getByRole("radio", { name: "Python" }));
     const code = screen.getByLabelText("The code");
     expect(code).toHaveTextContent("def find(numbers, wanted):");
     expect(code.querySelector("[data-lit]")).toHaveTextContent("if numbers[mid] == wanted:");

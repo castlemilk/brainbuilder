@@ -1,6 +1,6 @@
 import { bitePath, biteSummary } from "../lib/topic-resources";
 import type { LearningHome, LearningMode, QuizResult } from "@brainbuilder/learning-model";
-import { ArrowLeft, ArrowRight, Bookmark, Check, Heart } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, Check, Heart } from "../design/icons/glyphs";
 import { customPathForBite, moduleBiteId } from "../lib/custom-learning";
 import { LessonPlayer } from "../adaptive/LessonPlayer";
 import { useLearningStore } from "../adaptive/store";

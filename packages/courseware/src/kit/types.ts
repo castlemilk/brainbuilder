@@ -1,3 +1,4 @@
+import type { Language } from "../runner";
 /**
  * The course kit. A course is data: pictures are drawn from states, and every number on the page comes from the
  * same place the explanation does. Web and native draw it, neither of them decides anything.
@@ -58,7 +59,7 @@ export type Figure =
   /** Amounts, longest at the full width. */
   | { kind: "bars"; label: string; max?: number; frames: readonly { bars: readonly Bar[] }[] }
   /** Code with the lines being talked about lit. */
-  | { kind: "code"; label: string; language: "javascript" | "python"; code: string; frames: readonly { lines: readonly number[] }[] }
+  | { kind: "code"; label: string; language: Language; code: string; frames: readonly { lines: readonly number[] }[] }
   | { kind: "timeline"; label: string; events: readonly { when: string; title: string; body: Words }[]; frames: readonly { at: number }[] }
   | { kind: "table"; label: string; head: readonly string[]; rows: readonly (readonly Words[])[]; frames: readonly { row?: number }[] }
   /** Two drawings that move together, such as code and the list it's working on. */

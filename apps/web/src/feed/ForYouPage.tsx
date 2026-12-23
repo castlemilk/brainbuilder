@@ -1,5 +1,5 @@
 import type { Course } from "@brainbuilder/courseware";
-import { ArrowDown, ArrowUp, ChevronUp, SlidersHorizontal } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronUp, SlidersHorizontal } from "../design/icons/glyphs";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ActionLink } from "../design/components";
 import type { useFeedProfile } from "../discovery/ForYouPreferences";

@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from "../design/icons/glyphs";
 import { useId, type CSSProperties, type KeyboardEvent } from "react";
 import { Button } from "../design/components";
 import { speeds, type Player } from "./usePlayer";

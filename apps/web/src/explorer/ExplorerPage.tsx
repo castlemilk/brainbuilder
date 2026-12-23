@@ -2,11 +2,12 @@ import { entry as findEntry, fieldsFor, growth, jobOf, numbersIn, show, tidyAll,
 import type { Language } from "@brainbuilder/courseware/runner";
 import { explainer as findExplainer, type Figure } from "@brainbuilder/courseware/kit";
 import { findCodingProblem } from "@brainbuilder/learning-model";
-import { ArrowLeft, BookOpen, Code2, MonitorPlay, X } from "lucide-react";
+import { ArrowLeft, Beside, BookOpen, Code2, Dice, MonitorPlay, X } from "../design/icons/glyphs";
 import { useId, useMemo, useState } from "react";
 import { MissingPage } from "../components/RouteContent";
 import { RouteLink } from "../components/RouteLink";
 import { ActionLink, Button } from "../design/components";
+import { LanguagePicker, TopicIcon } from "../design/icons";
 import { FigureView, Rich, Slider } from "../design/course";
 import type { Navigate } from "../lib/navigation";
 import { VideoWalkthrough } from "../practice/VideoWalkthrough";
@@ -41,7 +42,7 @@ function Explorer({ entry, other, wanted, onNavigate }: { entry: Entry; other?: 
   const swaps = job.entries.filter((one) => one.id !== entry.id && one.id !== other?.id);
   return <div className="ck-course ex-page" onKeyDown={stepKeys(player)}>
     <header className="ex-top"><RouteLink className="ex-back" to="/algorithms" onNavigate={onNavigate}><ArrowLeft size={18} aria-hidden="true" />All the jobs</RouteLink>
-      <h1>{other ? job.title : entry.title}</h1><p><Rich>{other ? job.ask : entry.idea}</Rich></p></header>
+      <h1>{!other && <TopicIcon id={entry.id} size={72} />}{other ? job.title : entry.title}</h1><p><Rich>{other ? job.ask : entry.idea}</Rich></p></header>
     <section className="ex-lab" data-two={other ? true : undefined} aria-label="Watch it work">
       <Inputs key={fields.map((field) => field.id + (field.kind === "numbers" && field.sorted ? "s" : "")).join()} fields={fields} values={given} onChange={setValues} presets={job.presets.map((preset) => ({ title: preset.title, values: preset.values }))}>
         {entry.acts.length > 1 && <fieldset className="ck-switch"><legend className="sr-only">What to do</legend>{entry.acts.map((one) => <label key={one.id}><input type="radio" name="act" checked={one.id === act.id} onChange={() => go({ act: one.id })} /><span>{one.title}</span></label>)}</fieldset>}
@@ -53,10 +54,10 @@ function Explorer({ entry, other, wanted, onNavigate }: { entry: Entry; other?: 
         : <div className="ex-one"><div className="ex-side"><Runner entry={entry} show={one} at={player.at} /><PlayerBar player={player} /></div><CodeSide show={one} act={act} at={player.at} language={language} onLanguage={setLanguage} /></div>}
       {two && <PlayerBar player={player} />}
       {other ? <div className="ex-doors"><Button variant="secondary" onClick={() => go({ beside: undefined })}><X size={20} aria-hidden="true" />Just one</Button></div>
-        : <div className="ex-presets ex-against" role="group" aria-label="Run another beside it"><strong>Run it beside</strong>{swaps.map((one) => <button key={one.id} type="button" onClick={() => go({ beside: one.id })}>{one.title}</button>)}</div>}
+        : <div className="ex-presets ex-against" role="group" aria-label="Run another beside it"><strong><Beside size={20} />Run it beside</strong>{swaps.map((one) => <button key={one.id} type="button" onClick={() => go({ beside: one.id })}><TopicIcon id={one.id} size={32} />{one.title}</button>)}</div>}
     </section>
     <Growth job={job.id} entries={other ? [entry, other] : [entry, ...job.entries.filter((one) => one.id !== entry.id)]} act={act.id} main={entry.id} />
-    <section className="ex-facts" aria-label="Good to know">{(other ? [entry, other] : [entry]).map((one) => <article key={one.id}>{other && <h2>{one.title}</h2>}
+    <section className="ex-facts" aria-label="Good to know">{(other ? [entry, other] : [entry]).map((one) => <article key={one.id}>{other && <h2><TopicIcon id={one.id} size={44} />{one.title}</h2>}
       <dl><div><dt>Reach for it when</dt><dd><Rich>{one.reach}</Rich></dd></div><div><dt>How long it takes</dt><dd><strong>{one.time}</strong> <Rich>{one.means}</Rich></dd></div><div><dt>Room it needs</dt><dd>{one.room}.</dd></div></dl>
       <div className="ex-doors">{findExplainer(one.lesson) && <Button onClick={() => setExplaining(one)}><BookOpen size={20} aria-hidden="true" />Explain it</Button>}<ActionLink variant="secondary" href={`/workspace?from=${one.id}${act.id !== one.acts[0].id ? `&do=${act.id}` : ""}`} onNavigate={onNavigate}><Code2 size={20} aria-hidden="true" />Change the code</ActionLink>{video && <Button variant="secondary" onClick={() => setWatching(true)}><MonitorPlay size={20} aria-hidden="true" />Watch the film</Button>}</div>
       {one.problems && <p className="ex-problems"><strong>Problems that use it</strong>{one.problems.map((id) => { const problem = findCodingProblem(id); return problem && <RouteLink key={id} to={`/practice/${id}`} onNavigate={onNavigate}>{problem.title}</RouteLink>; })}</p>}
@@ -71,7 +72,7 @@ function Runner({ entry, show: ran, at, onExplain, children }: { entry: Entry; s
   const now = Math.min(at, ran.beats.length - 1), beat = ran.beats[now], over = now === ran.beats.length - 1;
   const picture = useMemo(() => ran.picture(now), [ran, now]);
   return <article className="ex-run" aria-label={entry.title}>
-    {children && <header>{children}{onExplain && <Button variant="quiet" onClick={onExplain}>Explain it</Button>}</header>}
+    {children && <header><TopicIcon id={entry.id} size={44} />{children}{onExplain && <Button variant="quiet" onClick={onExplain}><BookOpen size={20} />Explain it</Button>}</header>}
     <Stage picture={picture} run={ran} />
     <div className="ex-said"><p aria-live="polite" key={now}><Rich>{beat?.says ?? "There’s nothing to do."}</Rich></p>
       <dl className="ex-work"><div><dt>{beat?.looks === 1 ? "look" : "looks"}</dt><dd>{beat?.looks ?? 0}</dd></div><div><dt>{beat?.moves === 1 ? "move" : "moves"}</dt><dd>{beat?.moves ?? 0}</dd></div>{children && over && <div className="ex-over"><dt className="sr-only">State</dt><dd>Finished</dd></div>}</dl></div>
@@ -81,7 +82,7 @@ function Runner({ entry, show: ran, at, onExplain, children }: { entry: Entry; s
 function CodeSide({ show: ran, at, language, onLanguage }: { show: Show; act: Act; at: number; language: Language; onLanguage: (language: Language) => void }) {
   const beat = ran.beats[Math.min(at, ran.beats.length - 1)];
   const figure = useMemo<Figure>(() => ({ kind: "code", label: "The code", language, code: ran.code, frames: ran.beats.length ? ran.beats.map((one) => ({ lines: [one.line] })) : [{ lines: [] }] }), [ran, language]);
-  return <div className="ex-code"><fieldset className="ck-switch"><legend className="sr-only">Language</legend>{(["javascript", "python"] as const).map((one) => <label key={one}><input type="radio" name="language" checked={language === one} onChange={() => onLanguage(one)} /><span>{one === "javascript" ? "JavaScript" : "Python"}</span></label>)}</fieldset>
+  return <div className="ex-code"><LanguagePicker language={language} onPick={onLanguage} start />
     <FigureView figure={figure} frame={beat ? Math.min(at, ran.beats.length - 1) : 0} />
     {beat && beat.calls.length > 1 && <p className="ex-calls"><strong>Inside</strong>{beat.calls.map((call, i) => <code key={i}>{call}</code>)}</p>}
   </div>;
@@ -97,7 +98,7 @@ function Inputs({ fields, values, onChange, presets, children }: { fields: reado
   return <div className="ex-inputs">
     {children}
     <div className="ex-presets" role="group" aria-label="Things to try">{presets.map((preset) => <button key={preset.title} type="button" aria-pressed={same(preset.values)} onClick={() => { setTyping({}); onChange(preset.values); }}>{preset.title}</button>)}
-      <button type="button" onClick={() => { setTyping({}); onChange(Object.fromEntries(fields.map((field) => [field.id, surprise(field)]))); }}>Surprise me</button></div>
+      <button type="button" onClick={() => { setTyping({}); onChange(Object.fromEntries(fields.map((field) => [field.id, surprise(field)]))); }}><Dice size={20} />Surprise me</button></div>
     <div className="ex-fields">{fields.map((field) => field.kind === "number"
       ? <Slider key={field.id} label={field.label} value={values[field.id] as number} min={field.min} max={field.max} step={1} tone="flow" onChange={(value) => onChange({ ...values, [field.id]: value })} />
       : <div key={field.id} className="ex-field"><label htmlFor={`${name}-${field.id}`}>{field.label}</label><input id={`${name}-${field.id}`} value={text(field)} inputMode="text" autoComplete="off" spellCheck={false} onChange={(event) => setTyping({ [field.id]: event.target.value })} onBlur={() => settle(field)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); settle(field); } }} /></div>)}</div>

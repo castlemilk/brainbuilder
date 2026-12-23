@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, ChevronDown, Gamepad2, Lightbulb, Link2 } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, Gamepad2, Lightbulb, Link2, Clock3, Layers } from "../design/icons/glyphs";
 import {
   gameLabel,
   labDetails,
@@ -17,9 +17,9 @@ import { DurationPicker, SubjectPicker } from "./LearningPrimitives";
 import type { ReactNode, RefObject } from "react";
 
 export const workspaceTabs = [
-  { id: "learn", label: "Session", title: "Next steps" },
-  { id: "games", label: "Concept games", title: "Concept games" },
-  { id: "material", label: "My material", title: "My material" },
+  { id: "learn", label: "Session", icon: Clock3, title: "Next steps" },
+  { id: "games", label: "Concept games", icon: Gamepad2, title: "Concept games" },
+  { id: "material", label: "My material", icon: Layers, title: "My material" },
 ] as const;
 
 type Tab = (typeof workspaceTabs)[number]["id"];
@@ -65,6 +65,7 @@ function WorkspaceTabs({ view, onView }: Pick<Props, "view" | "onView">) {
           }}
           onClick={() => onView(tab.id)}
         >
+          <tab.icon size={20} />
           {tab.label}
         </button>
       ))}

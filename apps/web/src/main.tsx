@@ -5,6 +5,7 @@ import { PreferencesProvider } from "./settings/Preferences";
 import "./index.css";
 import "./design/system.css";
 import "./design/keys.css";
+import "./design/icons/icons.css";
 
 const DesignSystem = lazy(() => import("./design/DesignSystem").then((m) => ({ default: m.DesignSystem })));
 const path = window.location.pathname.replace(/\/$/, "");

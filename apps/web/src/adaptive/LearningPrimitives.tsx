@@ -1,4 +1,4 @@
-import { Check, Info, TriangleAlert } from "lucide-react";
+import { Check, Info, TriangleAlert } from "../design/icons/glyphs";
 import { useEffect, type TextareaHTMLAttributes, type ReactNode, type RefObject } from "react";
 import type { MicroLesson, PlanMinutes } from "@brainbuilder/learning-model";
 

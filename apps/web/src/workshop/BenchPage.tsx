@@ -1,7 +1,7 @@
 import { benchPlan, chapters, dayOf, machine as findMachine, machineName, machines, machineState, nameMind, type LearnerProfile, type MachineId, type Workshop } from "@brainbuilder/learning-model";
 import { hooks, keepAnswered } from "@brainbuilder/courseware/kit";
 import { foundation } from "@brainbuilder/design-system";
-import { Settings, UserRound } from "lucide-react";
+import { Settings, UserRound, Hammer } from "../design/icons/glyphs";
 import { useState, type ReactNode } from "react";
 import { loadValue, saveValue, useLearningStore } from "../adaptive/store";
 import { RouteLink } from "../components/RouteLink";
@@ -68,7 +68,7 @@ function FirstVisit({ notice, you, onNavigate }: { notice: ReactNode; you: React
       <Apprentice size={260} mood="resting" decorative />
       <div><h1>There’s an empty head on the bench</h1>
         <p>You’re going to build its mind, one small machine at a time. The first one learns to pick a ripe peach.</p>
-        <ActionLink href={`/build/${first.id}`} onNavigate={onNavigate}>Build the first machine</ActionLink>
+        <ActionLink href={`/build/${first.id}`} onNavigate={onNavigate}><Hammer size={20} />Build the first machine</ActionLink>
         <small>About six minutes. Nothing to sign up for.</small></div>
     </section>
     <section className="bb-taste" aria-labelledby="taste-heading">

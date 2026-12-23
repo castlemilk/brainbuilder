@@ -1,13 +1,15 @@
-import { codingProblems, runCodingProblem, type CodingLanguage, type CodingProblem, type CodingRunResult } from "@brainbuilder/learning-model";
-import { ArrowRight, Check, X } from "lucide-react";
+import { plainFrom, type Language } from "@brainbuilder/courseware/runner";
+import { codingProblems, runCodingProblem, type CodingProblem, type CodingRunResult } from "@brainbuilder/learning-model";
+import { ArrowRight, Check, X } from "../design/icons/glyphs";
 import { useEffect, useRef, useState } from "react";
 import { ActionLink, Button } from "../design/components";
+import { checkedOnServer, languageNames } from "../design/icons";
 import type { Navigate } from "../lib/navigation";
 import { isSuccessfulSubmission } from "./storage";
 
 const away = "The full check runs on our server, and this page can’t reach it. Your code’s kept, and the examples still run here.";
 /** The check that counts. It has cases nobody's shown, so it's marked on the server and nowhere else. */
-export function FullCheck({ problem, language, code, onSolved, onNavigate }: { problem: CodingProblem; language: CodingLanguage; code: string; onSolved: () => void; onNavigate: Navigate }) {
+export function FullCheck({ problem, language, code, onSolved, onNavigate }: { problem: CodingProblem; language: Language; code: string; onSolved: () => void; onNavigate: Navigate }) {
   const [state, setState] = useState<{ code: string; running?: true; result?: CodingRunResult; error?: string }>(), request = useRef<AbortController | null>(null), latest = useRef({ code, language });
   latest.current = { code, language };
   useEffect(() => () => request.current?.abort(), []);
@@ -15,11 +17,14 @@ export function FullCheck({ problem, language, code, onSolved, onNavigate }: { p
   useEffect(() => { request.current?.abort("changed"); request.current = null; setState(undefined); }, [code, language]);
   async function check() {
     if (request.current) return;
+    if (!checkedOnServer(language)) return;
+    // The server knows JavaScript and Python. TypeScript is JavaScript once the types are rubbed out.
+    let plain = code; if (language === "typescript") try { plain = plainFrom(code); } catch (problem) { setState({ code, error: (problem as Error).message }); return; }
     const controller = new AbortController(), sent = { code, language }, timer = setTimeout(() => controller.abort("timeout"), 65_000);
     request.current = controller; setState({ code, running: true });
     const stale = () => latest.current.code !== sent.code || latest.current.language !== sent.language;
     try {
-      const result = await runCodingProblem(import.meta.env.VITE_API_URL, { problemId: problem.id, language, code, mode: "submit" }, { signal: controller.signal });
+      const result = await runCodingProblem(import.meta.env.VITE_API_URL, { problemId: problem.id, language: language === "python" ? "python" : "javascript", code: plain, mode: "submit" }, { signal: controller.signal });
       if (stale() || controller.signal.aborted) return;
       setState({ code, result });
       if (isSuccessfulSubmission("submit", result) && result.total === problem.testCount) onSolved();
@@ -30,6 +35,7 @@ export function FullCheck({ problem, language, code, onSolved, onNavigate }: { p
   }
   const { running, result, error } = state ?? {}, won = result && isSuccessfulSubmission("submit", result) && result.total === problem.testCount, next = codingProblems[codingProblems.findIndex((one) => one.id === problem.id) + 1];
   const missed = result?.results.find((one) => !one.passed);
+  if (!checkedOnServer(language)) return <p className="wb-small wb-nocheck">The full check only takes JavaScript, TypeScript and Python so far, so {languageNames[language]} can’t be marked as solved yet. Every example still runs here.</p>;
   return <>
     {running ? <Button variant="secondary" onClick={() => request.current?.abort("stopped")}><X size={19} aria-hidden="true" />Stop checking</Button> : <Button variant="secondary" onClick={() => { void check(); }}><Check size={20} aria-hidden="true" />Check it</Button>}
     {(running || error || result) && <div className="practice-verdict" data-won={won || undefined} aria-live="polite">

@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "../design/icons/glyphs";
 import { Fragment, useState } from "react";
 import { useLearningStore } from "../adaptive/store";
 import { RouteLink } from "../components/RouteLink";

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TopicGame } from "../games/TopicGame";
-import { ArrowRight, RotateCcw } from "lucide-react";
+import { ArrowRight, RotateCcw } from "../design/icons/glyphs";
 import { benchPlan, chapterOf, codingProblems, deeper, dressMachine, machine as findMachine, machineName, machines, machineState, retuneMachine, type AnyMachine } from "@brainbuilder/learning-model";
 import { buildAlgorithmsDataStructuresCourse, findLesson } from "@brainbuilder/courseware";
 import { RouteLink } from "../components/RouteLink";

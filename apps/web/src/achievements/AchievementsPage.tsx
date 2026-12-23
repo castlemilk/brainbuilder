@@ -1,6 +1,6 @@
 import { ActionLink, ChoiceGroup } from "../design/components";
 import { RecordLink, RecordPage, RecordDetails, RecordUnavailable } from "../records/RecordPage";
-import { ArrowRight, CheckCircle2, Circle } from "lucide-react";
+import { ArrowRight, CheckCircle2, Circle } from "../design/icons/glyphs";
 import {
   achievementCopy,
   achievementFilters,

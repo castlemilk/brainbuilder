@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { BookOpen, ChevronDown, ChevronRight, FlaskConical, GraduationCap, Route } from "lucide-react";
+import { BookOpen, ChevronDown, ChevronRight, FlaskConical, GraduationCap, Route } from "../design/icons/glyphs";
 import { dynamicProgrammingLessons } from "@brainbuilder/courseware";
 import { kitCourses } from "@brainbuilder/courseware/kit";
 import {

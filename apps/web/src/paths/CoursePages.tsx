@@ -14,7 +14,7 @@ import { problemsForLesson } from "./problems";
 import { CodeListing } from "./CodeListing";
 import { LessonDoors } from "./LessonDoors";
 import { lessonsInOrder } from "./CourseMap";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ArrowLeft, Chart, Check } from "../design/icons/glyphs";
 import {
   findLesson,
   getLessonLearningGuide,
@@ -180,10 +180,10 @@ export function CourseLessonPage({
           <ul>{kit ? kit.keeps.map((keep) => <li key={keep.id}><Rich>{keep.idea}</Rich></li>) : selectedLesson.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>
           <p>{lessonComplete ? `${lessons.length - remaining.length} of ${lessons.length} lessons done.` : hasPassedCheck ? kit ? "It’ll come back as a quick question in a day or two, so you don’t have to write it down." : "It’ll go on your course map." : "Answer the check above, then it’s done. You can leave it and move on too."}</p>
           <div className="ck-keys">
-            {!lessonComplete && <Button onClick={finish} disabled={!hasPassedCheck}>Mark it done</Button>}
+            {!lessonComplete && <Button onClick={finish} disabled={!hasPassedCheck}><Check size={20} />Mark it done</Button>}
             {lessonComplete && !courseComplete && nextLesson && <ActionLink href={`${place}/lessons/${nextLesson.id}`} onNavigate={onNavigate}>Next: {algorithmLesson(nextLesson.id)?.title ?? nextLesson.title}</ActionLink>}
-            {courseComplete && <ActionLink href="/progress" onNavigate={onNavigate}>See your progress</ActionLink>}
-            {!courseComplete && <ActionLink variant="quiet" href={place} onNavigate={onNavigate}>Back to the course</ActionLink>}
+            {courseComplete && <ActionLink href="/progress" onNavigate={onNavigate}><Chart size={20} />See your progress</ActionLink>}
+            {!courseComplete && <ActionLink variant="quiet" href={place} onNavigate={onNavigate}><ArrowLeft size={20} />Back to the course</ActionLink>}
           </div></div></div><TopicGame topic={`lesson:${selectedLesson.id}`} onNavigate={onNavigate} /></>}
       />
     </CourseProvider>

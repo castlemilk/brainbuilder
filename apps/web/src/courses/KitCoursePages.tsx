@@ -1,6 +1,6 @@
 import { termsIn, wordsIn, answer, courseStanding, finishLesson, kitCourse, lessonKey, meetWord, openSection, sayBack, type KitCourse, type KitLesson } from "@brainbuilder/courseware/kit";
 import { gamesFor, machine as findMachine } from "@brainbuilder/learning-model";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "../design/icons/glyphs";
 import { useEffect, useMemo, useState } from "react";
 import { MissingPage } from "../components/RouteContent";
 import { RouteLink } from "../components/RouteLink";

@@ -10,7 +10,7 @@ import {
   Plus,
   Target,
   Trophy,
-} from "lucide-react";
+} from "../design/icons/glyphs";
 import { learningRecord, microLessons, screenStates, type LearningHome } from "@brainbuilder/learning-model";
 import { getSavedLessons, setSavedLessons, useLearningStore } from "../adaptive/store";
 import { ScreenState, StateNotice } from "../states/ScreenState";

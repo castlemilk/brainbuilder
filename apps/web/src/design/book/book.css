@@ -200,3 +200,14 @@
   .bk-arrivals, .bk-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) { .bk-arrivals, .bk-rules { grid-template-columns: minmax(0, 1fr); } .bk-game .topic-game { grid-template-columns: 104px minmax(0, 1fr); } .bk-game .topic-game img { width: 104px; } .bk-arrivals { grid-template-columns: minmax(0, 1fr); } .bk-anatomy-top { padding: 24px; } }
+
+/* ---------- Icons ---------- */
+.bk .bb-icon { --icon-lamp: var(--bb-bench-flow); }
+.bk-glyph-how { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: center; } .bk-glyph-how > div { display: flex; gap: 22px; padding: 38px 40px; border-radius: 34px; background: var(--bb-surface); color: var(--bb-ink); }
+.bk-glyph-how ul, .bk-glyphs ul, .bk-topics, .bk-marks { margin: 0; padding: 0; list-style: none; } .bk-glyph-how ul { display: grid; gap: 16px; } .bk-glyph-how p { margin-top: 2px; }
+.bk-glyphs { margin-top: 34px; } .bk-glyphs ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 4px 12px; margin-top: 10px; } .bk-glyphs li { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 16px; }
+.bk-glyph-keys { display: flex; flex-wrap: wrap; gap: 14px; }
+.bk-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 24px 16px; margin-top: 24px !important; } .bk-topics li { display: grid; gap: 9px; align-content: start; font-size: 16px; line-height: 1.3; }
+.bk-marks { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 26px 28px; margin: 24px 0 !important; } .bk-marks li { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; align-content: start; } .bk-marks i { grid-row: span 2; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 22px; background: #fff; } .bk-marks strong { align-self: end; font-size: 19px; } .bk-marks p { font-size: 16px; line-height: 1.45; }
+.bk-pick { min-height: 330px; } .bk-pick .lang-pick { display: inline-block; }
+@media (max-width: 760px) { .bk-glyph-how { grid-template-columns: minmax(0, 1fr); } .bk-glyph-how > div { justify-content: center; gap: 14px; padding: 26px; } }
