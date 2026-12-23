@@ -5,7 +5,7 @@ const paths = [
   "/learn",
   "/learn?lesson=binary-search-window&start=1",
   "/feed",
-  "/feed?view=more",
+  "/feed?view=discover",
   "/feed?bite=trees-bite",
   "/browse",
   "/topics/data-structures",
@@ -125,8 +125,8 @@ test("a long path name and its selected module reflow on narrow screens", async 
   await expect(page.getByText(/Lesson 3 of 4/)).toBeVisible();
 });
 
-test("the longer For you stream only changes ideas when the learner asks", async ({ page }) => {
-  await page.goto("/feed?view=more");
+test("the Explore stream only changes ideas when the learner asks", async ({ page }) => {
+  await page.goto("/feed?view=discover");
   const reader = page.getByRole("region", { name: "Learning discovery stream" });
   const article = reader.getByRole("article");
   const title = article.getByRole("heading", { level: 2 });

@@ -40,10 +40,18 @@ Meaning never rests on colour alone. Marks change shape, get a tick or a cross, 
 
 ## Adding it to the app
 
-Add the course to `kitCourses` in `kit/index.ts`. It then shows up in Explore, Courses, search, today's five and the reminders. Add a hook in `hooks.ts` if the course has a surprising question that stands on its own.
+Add the course to `kitCourses` in `kit/index.ts`. It then shows up in Explore, Courses, search, For you and the reminders. Add a hook in `hooks.ts` if the course has a surprising question that stands on its own.
 
 `npm test --workspace @brainbuilder/courseware` checks every course for missing words, questions without a right answer, unused terms, diagrams with too few frames and sections with nothing to do.
 
 ## Older lessons
 
 The 92 algorithm lessons keep their content and use the same lesson page, word cards and questions. They can move to the kit one at a time.
+
+## Pieces that stand on their own
+
+A piece of a lesson can also be a screen in For you. Give it `feed: {}`, or `feed: { title, lead }` when the lesson's own title or the section before it is needed to make sense of it. Walkthroughs, figures, models, traps and depth switches can do this. It works when the piece says one thing, needs nothing from the paragraph above it and fits a phone screen, so leave it off tables and side-by-side comparisons. Terms and hooks go in by themselves.
+
+## A game, if there's a good one
+
+Most lessons have no game, and nothing in a lesson asks for one or shows a gap without one. When a game teaches the same idea, add the lesson's topic to it in `packages/learning-model/src/games.ts` (`kit:course/lesson`, `lesson:id`, `short:id` or `machine:id`). The offer then appears at the end of the lesson and now and then in For you.

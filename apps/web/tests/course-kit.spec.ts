@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openLesson } from "./navigation";
 
 test("a word opens its card by pointer and keyboard, and the card stays on the screen", async ({ page }) => {
   await page.goto("/courses/finding-things-fast/lessons/look-at-everything");
@@ -35,12 +36,42 @@ test("a lesson plays to its end, keeps your place and brings an idea back the ne
   await expect(page.getByRole("region", { name: "Still got it?" })).toContainText("From “Put it in order”");
 });
 
-test("today's five starts with something to play and finishes", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("link", { name: "Build the first machine" })).toBeVisible();
+test("For you is one idea to a screen, and a wheel, the arrow keys and the buttons all move it", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/feed");
-  for (let card = 0; card < 5; card += 1) await page.getByRole("button", { name: "Skip this one" }).click();
-  await expect(page.getByRole("heading", { name: "Nothing took your fancy" })).toBeFocused();
-  await page.getByRole("button", { name: "Fill it again" }).click();
-  await expect(page.getByRole("region", { name: "Today’s five" }).getByRole("heading", { level: 2 })).toBeVisible();
+  const now = page.locator(".clip[data-now]"), at = () => now.evaluate((clip) => [...clip.parentElement!.children].indexOf(clip)), lined = () => now.evaluate((clip) => Math.round(clip.parentElement!.scrollTop - (clip as HTMLElement).offsetTop));
+  await expect(now).toBeVisible();
+  await page.keyboard.press("ArrowDown");
+  await expect.poll(at).toBe(1);
+  await expect.poll(lined).toBe(0);
+  await page.mouse.move(700, 400);
+  await page.mouse.wheel(0, 120);
+  await expect.poll(at).toBe(2);
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect.poll(at).toBe(3);
+  await page.keyboard.press("PageUp");
+  await expect.poll(at).toBe(2);
+  await expect.poll(lined).toBe(0);
+  // Only the one showing can be reached.
+  await expect(page.locator(".clip:not([inert])")).toHaveCount(1);
+});
+
+test("For you keeps your place while you read the lesson, and a game leads back to where you found it", async ({ page }) => {
+  await page.goto("/feed");
+  const now = page.locator(".clip[data-now]");
+  while (!(await now.getAttribute("data-kind"))?.startsWith("game")) await page.keyboard.press("PageDown");
+  const title = await now.getByRole("heading", { level: 2 }).innerText();
+  await now.getByRole("link", { name: `Play ${title}` }).click();
+  await expect(page).toHaveURL(/\/play\?game=/);
+  await page.goBack();
+  await expect(now.getByRole("heading", { level: 2 })).toHaveText(title);
+});
+
+test("a lesson offers its game at the end, and one without says nothing about it", async ({ page }) => {
+  await page.goto("/courses/finding-things-fast/lessons/put-it-in-order");
+  await openLesson(page);
+  await expect(page.getByRole("link", { name: "Play Find coat 104" })).toBeVisible();
+  await page.goto("/courses/finding-things-fast/lessons/look-at-everything");
+  await openLesson(page);
+  await expect(page.locator(".topic-game")).toHaveCount(0);
 });

@@ -24,3 +24,6 @@ export function visitKind(visits: Visits | undefined, begun: boolean): Visit {
   return before.toDateString() === now.toDateString() ? "today" : "back";
 }
 export const daysAway = (visits: Visits | undefined) => Math.round((visits?.away ?? 0) / day);
+
+/** The day by somebody's own clock. */
+export const dayOf = (now: number) => { const date = new Date(now); return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`; };

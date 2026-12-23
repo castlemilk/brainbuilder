@@ -25,7 +25,7 @@ export const whereTheRainGoes: KitCourse = {
       sections: [
         { id: "lands", title: "It lands. Then what?", blocks: [
           { kind: "say", text: ["A shower passes over a hill and the sun comes out. An hour later the grass is nearly dry. All that water went somewhere."] },
-          { kind: "walk", id: "slice", title: "A slice through the hill", figure: { kind: "picture", label: "A hill cut open, with a tree on top and layers underneath", picture: "hillside", spots: [
+          { kind: "walk", id: "slice", feed: { title: "Where one shower of rain ends up", lead: "Cut a hill open and follow the drops." }, title: "A slice through the hill", figure: { kind: "picture", label: "A hill cut open, with a tree on top and layers underneath", picture: "hillside", spots: [
             { id: "leaves", x: 50, y: 17, label: "Leaves", body: "Some rain never reaches the ground. It sits on the leaves and dries off." },
             { id: "grass", x: 74, y: 40, label: "Surface", body: "Rain that can’t get in runs downhill. That’s [[runoff]]." },
             { id: "soil", x: 30, y: 58, label: "Soil", body: "Water sinks into the gaps between crumbs of soil. That’s [[infiltration]]." },
@@ -45,7 +45,7 @@ export const whereTheRainGoes: KitCourse = {
           ] },
         ] },
         { id: "round", title: "Round it goes", blocks: [
-          { kind: "walk", id: "cycle", title: "One drop, all the way round", figure: { kind: "flow", label: "The water cycle", nodes: [
+          { kind: "walk", id: "cycle", feed: {}, title: "One drop, all the way round", figure: { kind: "flow", label: "The water cycle", nodes: [
             { id: "cloud", label: "Cloud", x: 28, y: 14, picture: "rain-cloud" }, { id: "hill", label: "Hillside", x: 14, y: 58, picture: "hillside" }, { id: "under", label: "Groundwater", x: 44, y: 86, picture: "pebble-tank" }, { id: "river", label: "River and sea", x: 80, y: 66 }, { id: "air", label: "Back in the air", x: 76, y: 20 },
           ], links: [{ from: "cloud", to: "hill", label: "falls" }, { from: "hill", to: "river", label: "in hours" }, { from: "hill", to: "under", label: "soaks" }, { from: "under", to: "river", label: "in days, or years" }, { from: "river", to: "air", label: "dries up" }, { from: "air", to: "cloud", label: "cools" }], frames: [{ lit: ["cloud", "hill"] }, { lit: ["hill", "river"] }, { lit: ["hill", "under", "river"] }, { lit: ["river", "air"] }, { lit: ["air", "cloud"] }] }, steps: [
             { title: "Down", text: "Rain lands on the hill. From here there are two ways to the river." },
@@ -61,8 +61,8 @@ export const whereTheRainGoes: KitCourse = {
           ] },
         ] },
         { id: "underground", title: "What’s down there", blocks: [
-          { kind: "trap", think: "Groundwater is a lake under the ground.", really: "It’s more like a jar of pebbles with water poured in.", why: "The ground is solid grains with gaps between them. The water sits in the gaps. You could stand on it, and you usually are." },
-          { kind: "figure", id: "jar", figure: { kind: "picture", label: "A clear tank of pebbles, half full of water", picture: "pebble-tank", spots: [
+          { kind: "trap", think: "Groundwater is a lake under the ground.", feed: {}, really: "It’s more like a jar of pebbles with water poured in.", why: "The ground is solid grains with gaps between them. The water sits in the gaps. You could stand on it, and you usually are." },
+          { kind: "figure", id: "jar", feed: { title: "The ground, as a jar of pebbles" }, figure: { kind: "picture", label: "A clear tank of pebbles, half full of water", picture: "pebble-tank", spots: [
             { id: "dry", x: 50, y: 24, label: "Damp", body: "Up here the gaps hold mostly air. Water passes through on its way down." },
             { id: "line", x: 26, y: 50, label: "The line", body: "Below here every gap is full. This level is the water table. It rises in wet seasons and drops in dry ones." },
             { id: "full", x: 62, y: 74, label: "Full", body: "This is groundwater. A well is a hole that goes below the line." },
@@ -81,18 +81,18 @@ export const whereTheRainGoes: KitCourse = {
         { id: "guess", title: "A field first", blocks: [
           { kind: "say", text: ["Before we pave anything, get a feel for what a natural hillside does. Think of 100 buckets of rain falling on it over a year or so."] },
           { kind: "guess", id: "natural", ask: "On natural ground, how many of the 100 buckets run straight off the top?", min: 0, max: 100, step: 5, start: 50, unit: "buckets", answer: 10, near: 5, why: "About 10. Around half soaks in, and most of the rest goes back to the air." },
-          { kind: "figure", id: "share", figure: { kind: "bars", label: "Where 100 buckets go on natural ground", max: 100, frames: [{ bars: [{ label: "Soaks in", value: 50, shown: "about 50", mark: "good" }, { label: "Back to the air", value: 40, shown: "about 40" }, { label: "Runs off", value: 10, shown: "about 10", mark: "bad" }] }] }, caption: "Typical figures from the US Environmental Protection Agency. Any one hill will differ. “Back to the air” is what’s left over." },
+          { kind: "figure", id: "share", feed: { title: "A hundred buckets land on a hill" }, figure: { kind: "bars", label: "Where 100 buckets go on natural ground", max: 100, frames: [{ bars: [{ label: "Soaks in", value: 50, shown: "about 50", mark: "good" }, { label: "Back to the air", value: 40, shown: "about 40" }, { label: "Runs off", value: 10, shown: "about 10", mark: "bad" }] }] }, caption: "Typical figures from the US Environmental Protection Agency. Any one hill will differ. “Back to the air” is what’s left over." },
         ] },
         { id: "pave", title: "Now pave it", blocks: [
           { kind: "figure", id: "versus", caption: "Same rain, different ground.", figure: { kind: "compare", label: "A hillside next to a street", sides: [
             { title: "Hillside", picture: "hillside", points: ["Gaps in the soil let water in", "Grass and roots slow it down", "Reaches the river over days", "The river rises a little, for a while"] },
             { title: "Street", picture: "street", points: ["[[impervious|Hard ground]] lets almost nothing in", "Gutters and pipes speed it up", "Reaches the river in minutes", "The river jumps, then drops"] },
           ], frames: [{ points: 4 }] } },
-          { kind: "trap", think: "Drains stop floods.", really: "They move the flood downstream, faster.", why: "A drain clears your street by getting the water to the river sooner. If every street does that at once, it all arrives together." },
+          { kind: "trap", think: "Drains stop floods.", feed: {}, really: "They move the flood downstream, faster.", why: "A drain clears your street by getting the water to the river sooner. If every street does that at once, it all arrives together." },
         ] },
         { id: "storm", title: "Make a storm", blocks: [
           { kind: "say", text: ["Here’s an hour of steady rain. Change the ground and watch the river. What matters is how high the [[peak-flow|peak]] is, and how soon it comes."] },
-          { kind: "model", id: "storm", title: "One hour of rain", text: "A simple model, made to show which way things push. It isn’t a forecast.", knobs: [
+          { kind: "model", id: "storm", feed: { title: "Make your own storm" }, title: "One hour of rain", text: "A simple model, made to show which way things push. It isn’t a forecast.", knobs: [
             { id: "hard", label: "Hard ground", min: 0, max: 95, step: 5, start: 60, show: (v) => `${v}%` }, { id: "rain", label: "Rain", min: 5, max: 40, step: 5, start: 25, show: (v) => `${v} mm an hour` }, { id: "wet", label: "Soil already wet", min: 0, max: 100, step: 10, start: 20, show: (v) => `${v}%` } ],
             figure: ({ hard, rain, wet }) => ({ kind: "chart", label: "How hard the river runs after the rain starts", x: { label: "Minutes", max: 240 }, y: { label: "Flow", max: 40 }, lines: [{ id: "field", label: "A field in the same storm", points: river({ hard: 5, rain, wet }) }, { id: "yours", label: "Your ground", points: river({ hard, rain, wet }) }], frames: [{ show: ["field", "yours"], at: storm({ hard, rain, wet }).peakAt }] }),
             says: (knobs) => { const s = storm(knobs as { hard: number; rain: number; wet: number }); return `${Math.round(s.ranOff * 100)}% of the rain runs off. The river peaks at ${s.peak.toFixed(1)}, ${s.peakAt} minutes in.`; },

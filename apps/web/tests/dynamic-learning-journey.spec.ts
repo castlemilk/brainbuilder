@@ -42,8 +42,8 @@ test("learner builds a custom book path and completes its generated lesson, quiz
   await expect(page.getByRole("progressbar", { name: "Path progress" })).toHaveJSProperty("value", 0.25);
   await expect(page.getByRole("button", { name: "Key ideas module" })).toHaveAttribute("aria-pressed", "true");
 
-  await navigateTo(page, "For you");
-  await page.getByRole("link", { name: "Full course library" }).click();
+  await navigateTo(page, "Explore");
+  await page.getByRole("main").getByRole("link", { name: /^Every course/ }).click();
   await expect(page).toHaveURL(/\/browse$/);
   await page.getByRole("searchbox", { name: "Search all learning" }).fill("Atomic Habits");
   await page.getByRole("link", { name: "Open Atomic Habits", exact: true }).click();

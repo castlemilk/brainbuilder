@@ -2,13 +2,12 @@ import { expect, type Locator, type Page } from "@playwright/test";
 
 const insideExplore: Record<string, RegExp> = {
   Learn: /^Short lessons/,
-  "For you": /^Today’s five/,
   Play: /^Games and worlds/,
   Saved: /^Saved/,
   Progress: /^Progress/,
 };
 
-/** Follow the navigation actually visible at the current viewport: Bench, Shelf and Explore, then the places inside Explore. */
+/** Follow the navigation actually visible at the current viewport: Bench, For you, Shelf and Explore, then the places inside Explore. */
 export async function navigateTo(page: Page, label: string) {
   const place = insideExplore[label];
   const first = place ? "Explore" : label;

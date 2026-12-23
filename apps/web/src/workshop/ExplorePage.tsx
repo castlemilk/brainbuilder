@@ -1,4 +1,4 @@
-import { codingProblems, explorationWorlds, microLessons, quickGames } from "@brainbuilder/learning-model";
+import { codingProblems, explorationWorlds, microLessons, topicGames } from "@brainbuilder/learning-model";
 import { buildAlgorithmsDataStructuresCourse } from "@brainbuilder/courseware";
 import { courseStanding, kitCourses, type PictureId } from "@brainbuilder/courseware/kit";
 import type { PartId } from "@brainbuilder/design-system";
@@ -20,19 +20,19 @@ export function ExplorePage({ onNavigate }: { onNavigate: Navigate }) {
   const progress = useCourses();
   const groups: { title: string; places: Place[] }[] = [
     { title: "A few minutes", places: [
-      { to: "/feed", title: "Today’s five", detail: "Five small things to play, picked for you, and then you’re done.", part: "queue" },
+      { to: "/feed", title: "For you", detail: "Short things to read, watch and work out, picked for you.", part: "queue" },
       { to: "/learn", title: "Short lessons", detail: `${microLessons.length} ideas in science, history, design and software. Two minutes each.`, part: "dial" },
       { to: "/learn/scroll", title: "Scrolling lessons", detail: "Read down the page and the picture keeps up.", part: "loop" },
     ] },
-    { title: "Courses", places: kitCourses.map((one) => { const { done, started, finished } = courseStanding(progress, one), minutes = one.lessons.reduce((sum, lesson) => sum + lesson.minutes, 0);
-      return { to: `/courses/${one.id}`, title: one.title, detail: finished ? "Finished. Go back whenever you like." : started ? `${done} of ${one.lessons.length} lessons done` : `${one.lessons.length} lessons, about ${minutes} minutes. ${one.promise}`, picture: one.picture }; }) },
+    { title: "Courses", places: [...kitCourses.map((one) => { const { done, started, finished } = courseStanding(progress, one), minutes = one.lessons.reduce((sum, lesson) => sum + lesson.minutes, 0);
+      return { to: `/courses/${one.id}`, title: one.title, detail: finished ? "Finished. Go back whenever you like." : started ? `${done} of ${one.lessons.length} lessons done` : `${one.lessons.length} lessons, about ${minutes} minutes. ${one.promise}`, picture: one.picture }; }), { to: "/browse", title: "Every course", detail: "Search the lot, or pick a subject and look around.", part: "drawers" as const }] },
     { title: "Go deep", places: [
       { to: `/courses/${course.id}`, title: course.title, detail: `${courseLessons(course).length} lessons, from first loops to hard graphs.`, part: "tree" },
       { to: "/courses/dynamic-programming", title: "Dynamic programming", detail: "The peg board, taken all the way.", part: "table" },
       { to: "/practice", title: "Coding practice", detail: `${codingProblems.length} problems you solve in the browser, with tests.`, part: "drawers" },
     ] },
-    { title: "Just play", places: [
-      { to: "/play", title: "Games and worlds", detail: `${quickGames.length} quick games, ${explorationWorlds.length} worlds to wander round, and labs to poke at.`, part: "network" },
+    { title: "If you feel like playing", places: [
+      { to: "/play", title: "Games and worlds", detail: `${topicGames.length} short games, ${explorationWorlds.length} worlds to wander round, and labs to poke at.`, part: "network" },
     ] },
   ];
   const yours: Place[] = [

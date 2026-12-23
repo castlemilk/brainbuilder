@@ -51,7 +51,9 @@ export type CompareSide = { title: string; picture?: PictureId; points: readonly
 export type Choice = { text: Words; right?: true; why: Words };
 export type Knob = { id: string; label: string; min: number; max: number; step: number; start: number; show?: (value: number) => string };
 export type Knobs = Record<string, number>;
-export type Block =
+/** Marks a piece that makes sense without the lesson around it. It turns up in For you, as well as where it belongs. */
+export type OnItsOwn = { feed?: { /** When the piece's own title needs the lesson. */ title?: string; /** What to know before you look. */ lead?: Words } };
+export type Block = OnItsOwn & (
   | { kind: "say"; text: readonly Words[] }
   /** The explainer. One drawing, one thing said about it at a time. Step n uses frame n. */
   | { kind: "walk"; id: string; title: string; figure: Figure; steps: readonly { title?: string; text: Words }[] }
@@ -72,7 +74,8 @@ export type Block =
   | { kind: "aside"; tone: "why" | "wild" | "story"; title: string; text: Words; picture?: PictureId }
   | { kind: "machine"; machine: string; text: Words }
   /** Say it back. Kept with the lesson, never marked. */
-  | { kind: "explain"; id: string; ask: Words; ours: Words };
+  | { kind: "explain"; id: string; ask: Words; ours: Words }
+);
 export type WorkedStep = { say: Words; yours?: { ask: Words; choices: readonly Choice[] } };
 export type BlockKind = Block["kind"];
 

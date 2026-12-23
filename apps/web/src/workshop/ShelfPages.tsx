@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { TopicGame } from "../games/TopicGame";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { benchPlan, chapterOf, codingProblems, deeper, dressMachine, machine as findMachine, machineName, machines, machineState, retuneMachine, type AnyMachine } from "@brainbuilder/learning-model";
 import { buildAlgorithmsDataStructuresCourse, findLesson } from "@brainbuilder/courseware";
@@ -69,6 +70,7 @@ function OnShelf({ machine, onNavigate }: { machine: AnyMachine; onNavigate: Nav
           : <><p className="bb-lesson-says" role="status">{busy ? "Running…" : machine.say(settled)}</p><Controls controls={machine.controls(settled)} disabled={busy} onAct={(action) => step(action)} onAdjust={(action) => step(action, true)} /><Readouts readouts={machine.read(settled)} /></>}
       </div>
     </div>
+    <TopicGame topic={`machine:${machine.id}`} onNavigate={onNavigate} />
     <div className="bb-owned-facts">
       <section><h2>{state === "drifting" ? "It’s drifting" : "In tune"}</h2><p>{state === "drifting" ? "Three quick questions put it right, and it’ll hold for longer next time." : `Holding well. It’ll want a retune ${away(due)}.`}</p><ActionLink variant={state === "drifting" ? "primary" : "secondary"} href={`/shelf/${machine.id}/retune`} onNavigate={onNavigate}>Retune it</ActionLink></section>
       <section><h2>Make it yours</h2><CasingPicker value={record.casing} onChange={(casing) => changeWorkshop((one) => dressMachine(one, machine.id, { casing }))} /><TextField label="Name" value={name} maxLength={24} placeholder={machine.title} onChange={(event) => { setName(event.target.value); changeWorkshop((one) => dressMachine(one, machine.id, { name: event.target.value })); }} /></section>

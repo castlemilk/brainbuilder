@@ -1,11 +1,12 @@
 import { termsIn, wordsIn, answer, courseStanding, finishLesson, kitCourse, lessonKey, meetWord, openSection, sayBack, type KitCourse, type KitLesson } from "@brainbuilder/courseware/kit";
-import { machine as findMachine } from "@brainbuilder/learning-model";
+import { gamesFor, machine as findMachine } from "@brainbuilder/learning-model";
 import { ArrowRight, Check } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { MissingPage } from "../components/RouteContent";
 import { RouteLink } from "../components/RouteLink";
 import { ActionLink } from "../design/components";
 import { Blocks, CoursePicture, CourseProvider, LessonPlayer, Rich, termMap, WordList } from "../design/course";
+import { TopicGame } from "../games/TopicGame";
 import type { Navigate } from "../lib/navigation";
 import { countToday, getWorkshop } from "../workshop/store";
 import { changeCourses, useCourses } from "./store";
@@ -34,7 +35,7 @@ export function KitCoursePage({ course, onNavigate }: { course: KitCourse; onNav
     <section className="ck-opening"><p><Rich>{course.opening}</Rich></p><div><h2>By the end you can</h2><ul>{course.can.map((can) => <li key={can}><Check size={20} strokeWidth={3} aria-hidden="true" />{can}</li>)}</ul></div></section>
     <section className="ck-map" aria-labelledby="ck-map"><h2 id="ck-map">The way there</h2>
       <ol>{course.lessons.map((lesson, i) => <li key={lesson.id} data-state={standing.states[i]} data-next={lesson === standing.next || undefined}><RouteLink to={to(lesson)} onNavigate={onNavigate} aria-current={lesson === standing.next ? "step" : undefined}>
-        {lesson.picture && <CoursePicture picture={lesson.picture} size={130} />}<span><strong>{lesson.title}</strong><span>{lesson.promise[0].toUpperCase() + lesson.promise.slice(1)}.</span><small>{stateWords[standing.states[i]] || minutes(lesson.minutes)}</small></span></RouteLink></li>)}</ol></section>
+        {lesson.picture && <CoursePicture picture={lesson.picture} size={130} />}<span><strong>{lesson.title}</strong><span>{lesson.promise[0].toUpperCase() + lesson.promise.slice(1)}.</span><small>{stateWords[standing.states[i]] || minutes(lesson.minutes)}{gamesFor(`kit:${course.id}/${lesson.id}`).length > 0 && ". Has a game"}</small></span></RouteLink></li>)}</ol></section>
     <details className="ck-fold"><summary>Words in this course{met.size > 0 && ` (you’ve met ${met.size} of ${course.terms.length})`}</summary><WordList terms={course.terms} met={met} /></details>
     <details className="ck-fold"><summary>Where it comes from</summary><ul className="ck-sources">{course.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a><span>{source.by}. {source.for}.</span></li>)}</ul></details>
   </div></CourseProvider>;
@@ -69,7 +70,7 @@ function Lesson({ course, lesson, onNavigate }: { course: KitCourse; lesson: Kit
   return <CourseProvider value={surroundings}><LessonPlayer title={lesson.title} promise={`By the end you can ${lesson.promise}.`} picture={lesson.picture && <CoursePicture picture={lesson.picture} size={260} eager />}
     back={{ href: `/courses/${course.id}`, label: `Back to ${course.title}. Your place is kept.` }} notice={firstEver && <p className="ck-first">Underlined words open a small card. Try <Rich>{`[[${firstTerm(lesson)}|${surroundings.terms.get(firstTerm(lesson))?.word}]]`}</Rich>.</p>} opened={record?.doneAt ? 0 : (record?.section ?? 0)} onOpen={open} terms={course.terms} met={met} onNavigate={onNavigate}
     sections={lesson.sections.map((section) => ({ id: section.id, title: section.title, content: <Blocks blocks={section.blocks} /> }))}
-    ending={<div className="ck-finish"><CoursePicture picture="apprentice-reading" size={230} /><div><h2 tabIndex={-1}>{lesson.keeps.length === 1 ? "One thing to keep" : `${["", "", "Two", "Three", "Four"][lesson.keeps.length]} things to keep`}</h2>
+    ending={<><div className="ck-finish"><CoursePicture picture="apprentice-reading" size={230} /><div><h2 tabIndex={-1}>{lesson.keeps.length === 1 ? "One thing to keep" : `${["", "", "Two", "Three", "Four"][lesson.keeps.length]} things to keep`}</h2>
       <ul>{lesson.keeps.map((keep) => <li key={keep.id}><Rich>{keep.idea}</Rich></li>)}</ul><p>{lesson.keeps.length === 1 ? "It’ll" : "They’ll"} turn up again in a day or two as a quick question, so you don’t have to write anything down.</p>
-      <div className="ck-keys">{next ? <ActionLink href={`/courses/${course.id}/lessons/${next.id}`} onNavigate={onNavigate}>Next: {next.title}<ArrowRight size={20} aria-hidden="true" /></ActionLink> : <ActionLink href={`/courses/${course.id}`} onNavigate={onNavigate}>That’s the whole course</ActionLink>}<ActionLink variant="quiet" href="/" onNavigate={onNavigate}>Stop here for today</ActionLink></div></div></div>} /></CourseProvider>;
+      <div className="ck-keys">{next ? <ActionLink href={`/courses/${course.id}/lessons/${next.id}`} onNavigate={onNavigate}>Next: {next.title}<ArrowRight size={20} aria-hidden="true" /></ActionLink> : <ActionLink href={`/courses/${course.id}`} onNavigate={onNavigate}>That’s the whole course</ActionLink>}<ActionLink variant="quiet" href="/" onNavigate={onNavigate}>Stop here for today</ActionLink></div></div></div><TopicGame topic={`kit:${course.id}/${lesson.id}`} onNavigate={onNavigate} /></>} /></CourseProvider>;
 }

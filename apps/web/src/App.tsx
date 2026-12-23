@@ -19,7 +19,7 @@ import { ProfilePage } from "./profile/ProfilePage";
 import { loadWebProfile, saveWebProfile } from "./profile/storage";
 import { LearningRecords } from "./records/LearningRecords";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
-import { followVisits, startVisit } from "./tray/visit";
+import { followVisits, startVisit } from "./feed/visit";
 import { buildAlgorithmsDataStructuresCourse, getCourseProgressNotice } from "@brainbuilder/courseware";
 import { fetchLearningHome } from "./lib/api";
 import { AdaptiveLearning } from "./adaptive/AdaptiveLearning";
@@ -41,6 +41,7 @@ import { BuildPage } from "./workshop/BuildPage";
 import { CoursePage, CourseLessonPage } from "./paths/CoursePages";
 import { kitCourse } from "@brainbuilder/courseware/kit";
 import { KitCoursePage, KitLessonPage } from "./courses/KitCoursePages";
+import { isBenchGame } from "./games/bench/ids";
 import { BrowsePage } from "./components/BrowsePage";
 import { TopicPage } from "./components/TopicPage";
 import { FeedPage } from "./components/FeedPage";
@@ -48,6 +49,7 @@ import { PlayPage } from "./components/PlayPage";
 
 const ScrollingLearningPage = lazy(() => import("./scroll-learning/ScrollingLearningPage"));
 const QuickGame = lazy(() => import("./games/QuickGame"));
+const BenchGame = lazy(() => import("./games/bench/BenchGame"));
 const PracticeWorkspace = lazy(() =>
   import("./practice/PracticeWorkspace").then((module) => ({ default: module.PracticeWorkspace })),
 );
@@ -257,6 +259,7 @@ function AppContent() {
   // A machine takes the whole screen, so there's nothing beside it but the way out.
   if (route.name === "build") return <BuildPage machineId={route.machineId} onNavigate={navigate} />;
 
+  if (route.name === "play" && isBenchGame(route.gameId)) return <Suspense fallback={<main id="main-content" className="bench-game" />}><BenchGame key={route.gameId} id={route.gameId!} onNavigate={navigate} /></Suspense>;
   if (route.name === "course" && route.lessonId && kitCourse(route.courseId)) return <KitLessonPage courseId={route.courseId} lessonId={route.lessonId} onNavigate={navigate} />;
   if (route.name === "course" && route.lessonId && route.courseId === course.id)
     return (

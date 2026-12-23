@@ -13,9 +13,9 @@ import { BenchCard, Lamp, PartBox, PartImage } from "../design/workshop/Machines
 import type { Navigate } from "../lib/navigation";
 import { useRecordTime } from "../records/RecordPage";
 import { StateNotice } from "../states/ScreenState";
-import { warmUp } from "../tray/sources";
-import { TrayStrip } from "../tray/TrayStrip";
-import { useVisit } from "../tray/visit";
+import { warmUp } from "../feed/sources";
+import { FeedStrip } from "../feed/FeedStrip";
+import { useVisit } from "../feed/visit";
 import { changeWorkshop, countToday, useWorkshop } from "./store";
 import "./workshop.css";
 
@@ -47,7 +47,7 @@ export function BenchPage({ session, onNavigate }: { session: LearnerProfile | n
         : <BenchCard part="gears" title="The line’s finished" action={{ label: "Run your machines", href: "/shelf", onNavigate }}>Twelve machines, all built by you. Keep them in tune, or take one further in the courses.</BenchCard>}
       <Mind workshop={workshop} abilities={plan.abilities} />
     </div>
-    <TrayStrip onNavigate={onNavigate} />
+    <FeedStrip onNavigate={onNavigate} />
     {drifting.length > 0 && <section className="bb-bench-minute" aria-labelledby="minute-heading">
       <h2 id="minute-heading">Something’s drifting</h2>
       <div>{drifting.map((one) => <PartBox key={one.id} part={one.part} title={`Retune ${machineName(workshop, one.id)}`} minutes={1} href={`/shelf/${one.id}/retune`} onNavigate={onNavigate} />)}</div>

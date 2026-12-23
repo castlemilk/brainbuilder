@@ -1,4 +1,4 @@
-import { blockGuide, exampleBlock, exampleFigure, figureGuide, hooks, kitCourses, pictureIds, type BlockKind, type Figure, type KitCourse } from "@brainbuilder/courseware/kit";
+import { blockGuide, exampleBlock, exampleFigure, figureGuide, kitCourses, pictureIds, type BlockKind, type Figure, type KitCourse } from "@brainbuilder/courseware/kit";
 import { learningArtworkKeys } from "@brainbuilder/learning-model";
 import { useState, type ReactNode } from "react";
 import { LearningArtwork } from "../../components/LearningArtwork";
@@ -53,17 +53,12 @@ export function Diagrams() {
 
 const arrivals = [
   { who: "Somebody new", picture: "apprentice-asleep", see: "An empty head, one machine to build, and one small thing to guess at.", why: "There’s no form. What you like is worked out from what you play." },
-  { who: "Later that day", picture: "apprentice-looking", see: "The machine you’re on, today’s five, and the line.", why: "The next step’s always the biggest thing on the screen." },
+  { who: "Later that day", picture: "apprentice-looking", see: "The machine you’re on, a peek at For you, and the line.", why: "The next step’s always the biggest thing on the screen." },
   { who: "The next day", picture: "tray", see: "One question from last time, then carry on where you stopped.", why: "A day later is when remembering does most good. “Not now” is right there." },
   { who: "After two weeks or more", picture: "apprentice-reading", see: "“Nothing’s been lost.” One easy question, and one machine to retune.", why: "The rest can wait, and it says so. No streak to have lost, and no pile to work through." },
 ] as const;
-const reasons = [["Something new", "“Something from science”"], ["Something you’d like", "“You liked the look of history”"], ["Something to keep", "“From ‘Put it in order’, to see if it stuck”"], ["Something that’s slipped", "“This one’s drifted a little”"], ["Something half done", "“You’re part way through this”"]] as const;
 export function Arriving() {
-  const course = byId("where-the-rain-goes"), hook = hooks.find((one) => one.id === "natural-runoff")!;
   return <Chapter title="Arriving" intro="The bench meets you where you are. It never counts the days you missed.">
     <ol className="bk-arrivals">{arrivals.map((one) => <li key={one.who}><CoursePicture picture={one.picture} size={150} /><h3>{one.who}</h3><p>{one.see}</p><p>{one.why}</p></li>)}</ol>
-    <h3 className="bk-sub">Today’s five</h3>
-    <div className="bk-five"><div><p>Five small things a day, each about a minute, and then it’s finished. Every card says why it’s there.</p><dl>{reasons.map(([kind, says]) => <div key={kind}><dt>{kind}</dt><dd>{says}</dd></div>)}</dl><p>One in five comes from outside what you’ve picked. Skipping costs nothing.</p></div>
-      <div className="ck-lesson bk-shown"><CourseProvider value={{ terms: termMap(course.terms) }}><BlockView block={hook.block} /></CourseProvider></div></div>
   </Chapter>;
 }

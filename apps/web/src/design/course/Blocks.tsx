@@ -11,7 +11,7 @@ import { CoursePicture } from "./Picture";
 import { Rich } from "./Rich";
 
 type Of<K extends Block["kind"]> = Extract<Block, { kind: K }>;
-const words = (text: string) => pieces(text).map((piece) => piece.text).join("");
+export const words = (text: string) => pieces(text).map((piece) => piece.text).join("");
 
 /** Every lesson is made of these and nothing else, so a new course needs writing rather than designing. */
 export function BlockView({ block }: { block: Block }) {

@@ -1,4 +1,4 @@
-import { Boxes, Hammer, Settings, Telescope } from "lucide-react";
+import { Boxes, GalleryVertical, Hammer, Settings, Telescope } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Navigate } from "../lib/navigation";
 import type { AppRoute } from "../lib/routes";
@@ -8,13 +8,13 @@ import "./app-shell.css";
 
 const destinations = [
   { id: "bench", label: "Bench", path: "/", icon: Hammer },
+  { id: "feed", label: "For you", path: "/feed", icon: GalleryVertical },
   { id: "shelf", label: "Shelf", path: "/shelf", icon: Boxes },
   { id: "explore", label: "Explore", path: "/explore", icon: Telescope },
 ] as const;
 /** What's inside Explore. Shown beside the page once you're in there. */
 const places = [
   { id: "learn", label: "Learn", path: "/learn" },
-  { id: "feed", label: "For you", path: "/feed" },
   { id: "practice", label: "Practice", path: "/practice" },
   { id: "play", label: "Play", path: "/play" },
   { id: "browse", label: "Browse all courses", path: "/browse" },
@@ -29,6 +29,8 @@ function section(route: AppRoute) {
     case "shelf":
     case "build":
       return "shelf";
+    case "feed":
+      return route.biteId ? "explore" : "feed";
     case "settings":
     case "signin":
     case "profile":
@@ -49,7 +51,7 @@ function placeIn(route: AppRoute) {
     case "course":
       return "learn";
     case "feed":
-      return route.biteId ? "learn" : "feed";
+      return "learn";
     case "topic":
       return "browse";
     default:

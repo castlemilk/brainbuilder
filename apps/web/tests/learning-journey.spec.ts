@@ -2,8 +2,8 @@ import { expect, test, type Page } from "@playwright/test";
 import { navigateTo, openLesson, pick } from "./navigation";
 
 async function openCatalog(page: Page) {
-  await navigateTo(page, "For you");
-  await page.getByRole("link", { name: "Full course library" }).click();
+  await navigateTo(page, "Explore");
+  await page.getByRole("main").getByRole("link", { name: /^Every course/ }).click();
   await expect(page).toHaveURL(/\/browse$/);
   await expect(page.getByRole("heading", { name: "Browse", exact: true })).toBeVisible();
 }

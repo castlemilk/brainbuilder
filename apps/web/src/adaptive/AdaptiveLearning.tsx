@@ -376,6 +376,7 @@ export function AdaptiveLearning({ onNavigate, navigation }: { onNavigate: Navig
         </>
       ) : finished ? (
         <SessionCompletion
+          onNavigate={onNavigate}
           results={done}
           saved={saved}
           headingRef={heading}

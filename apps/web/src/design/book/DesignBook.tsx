@@ -6,8 +6,9 @@ import { AnswerGroup, Button, ChoiceGroup, HintDisclosure, SearchField, TaskChec
 import { Apprentice, type Mood } from "../workshop/Apprentice";
 import { BrandLockup, BrandMark, MarkLoader } from "../workshop/Brand";
 import { BenchCard, CasingPicker, Dial, Lamp, PartBox, PartImage, ShelfTile, StepTube } from "../workshop/Machines";
-import { Chapter, chapters } from "./Chapter";
+import { Chapter, chapters, slug } from "./Chapter";
 import { Arriving, Courses, Diagrams } from "./CourseChapters";
+import { ForYou } from "./FeedChapter";
 import "./book.css";
 
 
@@ -19,7 +20,7 @@ export function DesignBook() {
   return <div className="bb-system bk" data-bb-theme={theme === "system" ? undefined : theme}>
     <header className="bk-hero">
       <PartBench part={part} casing={casing} insets={(width, height) => (width > 900 ? { left: width * 0.36, right: 24, top: 70, bottom: 150 } : { top: 150, bottom: Math.min(330, height * 0.44) })}>
-        <div className="bk-top"><BrandLockup ink="reversed" height={34} /><nav aria-label="Chapters">{chapters.map((chapter) => <a key={chapter} href={`#${chapter.toLowerCase()}`}>{chapter}</a>)}</nav></div>
+        <div className="bk-top"><BrandLockup ink="reversed" height={34} /><nav aria-label="Chapters">{chapters.map((chapter) => <a key={chapter} href={`#${slug(chapter)}`}>{chapter}</a>)}</nav></div>
         <h1>Everything is built from twelve parts</h1>
         <div className="bk-rail" role="group" aria-label="Pick a part">{partIds.map((id) => <button key={id} type="button" aria-pressed={part === id} aria-label={parts[id].name} title={parts[id].name} onClick={() => setPart(id)}><PartImage part={id} size={72} /></button>)}</div>
       </PartBench>
@@ -35,6 +36,7 @@ export function DesignBook() {
       <Courses />
       <Diagrams />
       <Arriving />
+      <ForYou />
       <Motion />
       <Workmate casing={casing} />
       <Screens casing={casing} />

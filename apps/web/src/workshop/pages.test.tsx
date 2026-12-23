@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { adaptiveStorageKey, deeper, emptyWorkshop, finishMachine, machines, codingProblems, recordMicroLesson, emptyAdaptiveState, trayKey, workshopStorageKey, type MachineId, type Workshop } from "@brainbuilder/learning-model";
+import { deeper, emptyWorkshop, finishMachine, machines, codingProblems, postsKey, workshopStorageKey, type MachineId, type Workshop } from "@brainbuilder/learning-model";
 import { buildAlgorithmsDataStructuresCourse, findLesson } from "@brainbuilder/courseware";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
@@ -35,12 +35,12 @@ describe("the bench", () => {
     await user.click(screen.getByRole("link", { name: /Retune Teach it to choose/ }));
     expect(window.location.pathname).toBe("/shelf/peach-sorter/retune");
   });
-  it("puts a short lesson that's due on the tray", () => {
-    localStorage.setItem(adaptiveStorageKey, JSON.stringify(recordMicroLesson(emptyAdaptiveState(), "binary-search-window", 1, "okay", Date.now() - 9 * day)));
-    const view = open("/");
-    expect(screen.getByRole("link", { name: /Today’s five/ })).toHaveAttribute("href", "/feed");
-    view.unmount();
-    expect(JSON.parse(localStorage.getItem(trayKey)!).cards).toContainEqual({ id: "due:binary-search-window", why: "From “Cut the search in half”, to see if it stuck" });
+  it("shows a little of what's next in For you, without counting it as seen", () => {
+    open("/", build(["peach-sorter"]));
+    const strip = screen.getByRole("link", { name: /^For you ./ });
+    expect(strip).toHaveAttribute("href", "/feed");
+    expect(strip.querySelectorAll("span > span")).toHaveLength(3);
+    expect(localStorage.getItem(postsKey)).toBeNull();
   });
   it("keeps saved work it can't read, and says so", () => {
     open("/", { version: 9, machines: "from the future" });

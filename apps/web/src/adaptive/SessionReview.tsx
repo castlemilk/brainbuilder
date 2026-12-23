@@ -1,5 +1,6 @@
 import {
   reflectionChoices,
+  gamesFor,
   sessionReviewCopy,
   completionDescription,
   sessionResultLabel,
@@ -10,6 +11,8 @@ import {
 import type { RefObject } from "react";
 import { ArrowRight } from "lucide-react";
 import { LearningArtwork } from "../components/LearningArtwork";
+import { TopicGame } from "../games/TopicGame";
+import type { Navigate } from "../lib/navigation";
 import { StateNotice } from "../states/ScreenState";
 import "./session-review.css";
 
@@ -48,12 +51,15 @@ export function SessionCompletion({
   saved,
   headingRef,
   onNext,
+  onNavigate,
 }: {
   results: SessionResult[];
   saved: boolean;
   headingRef: RefObject<HTMLHeadingElement | null>;
   onNext: () => void;
+  onNavigate: Navigate;
 }) {
+  const played = results.find((result) => gamesFor(`short:${result.lessonId}`).length > 0);
   return (
     <section className="session-completion">
       <LearningArtwork art="growing-understanding" variant="empty" priority />
@@ -81,6 +87,7 @@ export function SessionCompletion({
           Progress is available for this visit. This browser could not save the change.
         </StateNotice>
       )}
+      {played && <TopicGame topic={`short:${played.lessonId}`} onNavigate={onNavigate} />}
       <button className="micro-button primary" onClick={onNext}>
         See my next steps <ArrowRight size={18} aria-hidden="true" />
       </button>

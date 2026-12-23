@@ -185,18 +185,18 @@
 .bk-terms ul { display: grid; gap: 10px; margin: 0; padding-inline-start: 1.2em; font-size: 17px; }
 .bk-toys { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 24px 14px; margin-top: 28px; justify-items: center; align-items: center; }
 .bk-toys img { width: min(112px, 100%); height: auto; aspect-ratio: 1; object-fit: contain; }
+.bk-feed { position: relative; justify-self: center; width: min(100%, 390px); height: 700px; border-radius: 44px; overflow: hidden; background: var(--bb-bench-field); box-shadow: 0 0 0 10px #101538, 0 var(--bb-depth-casing) 0 10px #05081f; font-family: var(--bb-font-body); }
+.bk-feed[data-size="computer"] { width: 100%; height: 600px; border-radius: 36px; box-shadow: none; }
+.bk-screen { min-height: 740px; }
+.bk-rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px; margin: 0; padding: 0; list-style: none; } .bk-rules strong { font-size: 19px; } .bk-rules p { margin-top: 6px; }
+.bk-game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px 48px; align-items: center; } .bk-game .topic-game { grid-template-columns: 130px minmax(0, 1fr) auto; gap: 12px 18px; } .bk-game .topic-game img { width: 130px; }
 .bk-arrivals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px; margin: 0; padding: 0; list-style: none; }
 .bk-arrivals img { width: 132px; height: 132px; object-fit: contain; }
 .bk-arrivals h3 { margin: 12px 0 8px; font-size: 19px; }
 .bk-arrivals p + p { margin-top: 10px; color: var(--bb-muted); }
-.bk-five { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px 48px; align-items: start; }
-.bk-five > div:first-child { display: grid; gap: 20px; }
-.bk-five dl { display: grid; margin: 0; }
-.bk-five dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 4px 16px; padding-block: 11px; border-bottom: 2px solid var(--bb-line); }
-.bk-five dt { font-weight: 700; } .bk-five dd { margin: 0; }
 @media (max-width: 900px) {
-  .bk-anatomy, .bk-piece, .bk-terms, .bk-five { grid-template-columns: minmax(0, 1fr); }
+  .bk-anatomy, .bk-piece, .bk-terms, .bk-game { grid-template-columns: minmax(0, 1fr); }
   .bk-piece-words { position: static; }
-  .bk-arrivals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bk-arrivals, .bk-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 520px) { .bk-arrivals { grid-template-columns: minmax(0, 1fr); } .bk-anatomy-top { padding: 24px; } }
+@media (max-width: 520px) { .bk-arrivals, .bk-rules { grid-template-columns: minmax(0, 1fr); } .bk-game .topic-game { grid-template-columns: 104px minmax(0, 1fr); } .bk-game .topic-game img { width: 104px; } .bk-arrivals { grid-template-columns: minmax(0, 1fr); } .bk-anatomy-top { padding: 24px; } }

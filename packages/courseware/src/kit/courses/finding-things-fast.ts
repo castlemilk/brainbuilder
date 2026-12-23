@@ -100,7 +100,7 @@ export const findingThingsFast: KitCourse = {
           { kind: "guess", id: "coats", ask: "If your luck is as bad as it gets, how many coats do they pick up before they’re holding yours?", min: 1, max: 300, step: 1, start: 90, unit: "coats", answer: 300, near: 12, why: "Yours could be the very last one. Without a ticket or any order, no coat tells you anything about the next." },
         ] },
         { id: "one-at-a-time", title: "One at a time", blocks: [
-          { kind: "walk", id: "scan", title: "Looking for ticket 4", figure: { kind: "cells", label: "Five numbered tickets, checked from the left", frames: scan }, steps: [
+          { kind: "walk", id: "scan", feed: { title: "Five coats, no order", lead: "Your ticket says 4. The coats are hung any old how." }, title: "Looking for ticket 4", figure: { kind: "cells", label: "Five numbered tickets, checked from the left", frames: scan }, steps: [
             { title: "Five tickets, no order", text: "You want ticket 4. All you can do is start somewhere, so start at the left." },
             { title: "Not this one", text: "7 isn’t 4. That’s one look, and it only rules out one ticket." },
             { title: "Not this one either", text: "2 isn’t 4. Notice what you *didn’t* learn: 4 could still be anywhere to the right.".replace(/\*/g, "**") },
@@ -111,11 +111,11 @@ export const findingThingsFast: KitCourse = {
         ] },
         { id: "luck", title: "Good luck, bad luck", blocks: [
           { kind: "say", text: ["Sometimes yours is the first coat. Sometimes it’s the last. So there are three honest answers to “how long will it take?”, and people mostly plan around the [[worst-case|worst case]].", "Programmers call the number of things [[input-size|n]]. Slide it and watch all three answers move."] },
-          { kind: "model", id: "sizes", title: "How long is the rail?", text: "Change the number of coats.", knobs: [{ id: "n", label: "Coats", min: 10, max: 1000, step: 10, start: 300 }],
+          { kind: "model", id: "sizes", feed: { title: "How bad can the queue get?", lead: "Coats hang in no order, so you check them one at a time." }, title: "How long is the rail?", text: "Change the number of coats.", knobs: [{ id: "n", label: "Coats", min: 10, max: 1000, step: 10, start: 300 }],
             figure: ({ n: coats }) => ({ kind: "bars", label: `Looks needed for ${coats} coats`, max: 1000, frames: [{ bars: [{ label: "Best luck", value: 1, mark: "good" }, { label: "Typical", value: (coats + 1) / 2, shown: `about ${n(Math.round((coats + 1) / 2))}` }, { label: "Worst luck", value: coats, mark: "bad" }] }] }),
             says: ({ n: coats }) => `With ${n(coats)} coats you’ll look at about ${n(Math.round((coats + 1) / 2))} on a typical night, and ${n(coats)} on the worst one.`,
             goal: { text: "Make the worst night exactly twice as bad as it was with 300 coats.", met: ({ n: coats }) => coats === 600, done: "Twice the coats, twice the work. That straight-line link is what makes this way slow on big lists." } },
-          { kind: "depth", id: "doubling", question: "Why does twice the list mean twice the work?", levels: [
+          { kind: "depth", id: "doubling", feed: {}, question: "Why does twice the list mean twice the work?", levels: [
             "Because each look only rules out one coat. Twice as many coats need twice as many looks.",
             "Say each look takes one second. 300 coats is five minutes at worst, and 600 is ten. The time follows the length in a straight line, so the [[average-case|average case]] doubles too.",
             "The average number of looks is (n + 1) ÷ 2 when the thing is there and every place is equally likely. Double n and that very nearly doubles. Programmers write O(n), which is short for “grows in step with n”, and leave off the ÷ 2 because it doesn’t change the shape.",
@@ -132,7 +132,7 @@ export const findingThingsFast: KitCourse = {
           ] },
         ] },
         { id: "fair", title: "Is it a bad way to search?", blocks: [
-          { kind: "trap", think: "Looking one at a time is what beginners do.", really: "It’s often the right answer.", why: "For a short list, or a list you’ll only search once, it’s hard to beat. There’s nothing to set up and nothing to get wrong." },
+          { kind: "trap", think: "Looking one at a time is what beginners do.", feed: {}, really: "It’s often the right answer.", why: "For a short list, or a list you’ll only search once, it’s hard to beat. There’s nothing to set up and nothing to get wrong." },
           { kind: "check", id: "missing", ask: "You search 80 unsorted names for one that isn’t there. How many do you look at?", choices: [
             { text: "About 40", why: "That’s the typical number when the name **is** there. When it isn’t, you can’t stop early." },
             { text: "All 80", right: true, why: "You can only be sure it’s missing once you’ve seen every name." },
@@ -153,7 +153,7 @@ export const findingThingsFast: KitCourse = {
           { kind: "guess", id: "looks", ask: "How many tickets do you have to read, even with the worst luck?", min: 1, max: 200, step: 1, start: 100, unit: "looks", answer: mostLooks(1_000_000), near: 4, why: "Twenty. Each look throws away half of what’s left, and a million only halves about twenty times before there’s one coat." },
         ] },
         { id: "middle", title: "Start in the middle", blocks: [
-          { kind: "walk", id: "halving", title: "Looking for ticket 38", figure: { kind: "cells", label: "Fifteen tickets in order", frames: halvingFrames(rail, 38) }, steps: [
+          { kind: "walk", id: "halving", feed: { title: "Fifteen coats, four looks", lead: "Now they hang in ticket order, and yours is 38." }, title: "Looking for ticket 38", figure: { kind: "cells", label: "Fifteen tickets in order", frames: halvingFrames(rail, 38) }, steps: [
             { title: "Fifteen tickets, in order", text: "They’re [[sorted]], smallest on the left. Don’t start at the end. Where would one look teach you the most?" },
             { title: "Read the middle one", text: "It says 23. Yours is 38, which is bigger, so it can’t be here or anywhere to the left. **Eight tickets gone in one look.**" },
             { title: "Middle of what’s left", text: "35. Still too small. Four more gone." },
@@ -168,18 +168,18 @@ export const findingThingsFast: KitCourse = {
         ] },
         { id: "shape", title: "Why it’s so quick", blocks: [
           { kind: "figure", id: "growth", figure: growth(64), caption: "At 64 coats, one at a time can take 64 looks. Halving takes 7. The gap keeps widening." },
-          { kind: "model", id: "doubling", title: "Double the rail", text: "Each notch doubles the number of coats.", knobs: [{ id: "k", label: "Doublings", min: 3, max: 30, step: 1, start: 6, show: (k) => n(2 ** k) }],
+          { kind: "model", id: "doubling", feed: { title: "Why a million isn’t scary", lead: "The coats are in order, so every look rules out half." }, title: "Double the rail", text: "Each notch doubles the number of coats.", knobs: [{ id: "k", label: "Doublings", min: 3, max: 30, step: 1, start: 6, show: (k) => n(2 ** k) }],
             figure: ({ k }) => ({ kind: "bars", label: `Looks needed for ${n(2 ** k)} coats`, max: 31, frames: [{ bars: [{ label: "One at a time", value: Math.min(31, 2 ** k), shown: n(2 ** k), mark: "bad" }, { label: "Halving", value: mostLooks(2 ** k), mark: "good" }] }] }),
             says: ({ k }) => `${n(2 ** k)} coats: one at a time could take ${n(2 ** k)} looks. Halving never needs more than ${mostLooks(2 ** k)}.`,
             goal: { text: "Get past a billion coats.", met: ({ k }) => k >= 30, done: "Over a billion coats and 31 looks. Doubling the rail only ever costs one more." } },
-          { kind: "depth", id: "log", question: "Where does twenty come from?", levels: [
+          { kind: "depth", id: "log", feed: { title: "How twenty looks can search a million" }, question: "Where does twenty come from?", levels: [
             "Halve a million over and over. After twenty goes, there’s less than one coat left.",
             "1,000,000, then 500,000, then 250,000… Twenty halvings gets you under 1. Counting halvings has a name: it’s the [[logarithm]].",
             "The most looks for n things is ⌊log₂ n⌋ + 1. For a million, log₂ is about 19.9, so that’s 19 + 1 = 20. Programmers write O(log n): add one look, and you can handle twice as much.",
           ] },
         ] },
         { id: "order", title: "It only works in order", blocks: [
-          { kind: "trap", think: "Halving works on any list, it’s just faster.", really: "It only works when the list is in order.", why: "Reading 23 told you about the coats on its left **because** they were in order. Shuffle the rail and the middle coat tells you about itself and nothing else." },
+          { kind: "trap", think: "Halving works on any list, it’s just faster.", feed: {}, really: "It only works when the list is in order.", why: "Reading 23 told you about the coats on its left **because** they were in order. Shuffle the rail and the middle coat tells you about itself and nothing else." },
           { kind: "check", id: "shuffled", ask: "Your list isn’t sorted. You read the middle one and it’s too small. What can you throw away?", choices: [
             { text: "Everything to its left", why: "Something bigger could easily be hiding on the left. Nothing put it anywhere in particular." },
             { text: "Only the one you read", right: true, why: "Without order, a look only tells you about the thing you looked at." },
@@ -246,7 +246,7 @@ export const findingThingsFast: KitCourse = {
             figure: ({ m }) => { const sum = (m * 1e6 - 1) * 2; return { kind: "bars", label: "The biggest sum against the biggest number that fits", max: 4_000_000_000, frames: [{ bars: [{ label: "lo + hi", value: sum, shown: `${n(Math.round(sum / 1e6))} million`, mark: sum > limit ? "bad" : "good" }, { label: "Largest int", value: limit, shown: "2,147 million" }] }] }; },
             says: ({ m }) => ((m * 1e6 - 1) * 2 > limit ? "Too big. It wraps round to a negative number, and the search looks at a place that doesn’t exist." : "It fits, so the search works. Every test you’d think to run would pass."),
             goal: { text: "Find the length where it breaks.", met: ({ m }) => (m * 1e6 - 1) * 2 > limit, done: "A little over a billion items. `lo + (hi - lo) / 2` gives the same middle and never leaves the box, so that’s what our code does. JavaScript’s own numbers have more room, but the habit is worth keeping." } },
-          { kind: "trap", think: "It passed all my tests, so it’s right.", really: "Tests show it works where you looked.", why: "That bug sat in Java’s library for about nine years. The promise is what covers the lists you didn’t try." },
+          { kind: "trap", think: "It passed all my tests, so it’s right.", feed: { lead: "A search that shipped with Java added two numbers and overflowed, once lists got long enough." }, really: "Tests show it works where you looked.", why: "That bug sat in Java’s library for about nine years. The promise is what covers the lists you didn’t try." },
           { kind: "explain", id: "say", ask: "What’s the promise, and why does it mean the search can’t miss?", ours: "If it’s in the list, it’s between lo and hi. Every step only throws away places it can’t be, so that stays true. When nothing’s left between them, it wasn’t there." },
         ] },
       ],
@@ -263,7 +263,7 @@ export const findingThingsFast: KitCourse = {
           { kind: "aside", tone: "wild", title: "This one has a name", text: "Git, the tool most programmers keep their code in, does it for you. The command is `git bisect`." },
         ] },
         { id: "flip", title: "Look for the flip", blocks: [
-          { kind: "walk", id: "bisect", title: "Ten versions, first broken one", figure: { kind: "cells", label: "Ten versions of an app in order", frames: huntFrames }, steps: [
+          { kind: "walk", id: "bisect", feed: { title: "Which version broke it?", lead: "Something broke along the way, and every version since has had the bug." }, title: "Ten versions, first broken one", figure: { kind: "cells", label: "Ten versions of an app in order", frames: huntFrames }, steps: [
             { title: "What we know", text: "Version 10 is broken. The first broken one is somewhere from 1 to 10." },
             { title: "Test version 5", text: "It works, so 1 to 5 are all fine. The break came later." },
             { title: "Test version 8", text: "Broken. But don’t stop! 8 might be the first, or the break might have come sooner. **Keep 8 and look left.**" },
@@ -336,7 +336,7 @@ export const findingThingsFast: KitCourse = {
         ] },
         { id: "crowded", title: "When drawers get crowded", blocks: [
           { kind: "say", text: ["Collisions cost a little, and they cost more as the drawers fill. How full they are is called the [[load]]."] },
-          { kind: "model", id: "load", title: "People and drawers", text: "Assume the hash spreads people evenly.", knobs: [{ id: "people", label: "People", min: 20, max: 400, step: 20, start: 200 }, { id: "drawers", label: "Drawers", min: 10, max: 200, step: 10, start: 20 }],
+          { kind: "model", id: "load", feed: { title: "How many cards in a drawer?", lead: "A recipe turns each name into a drawer number. More drawers, fewer names in each." }, title: "People and drawers", text: "Assume the hash spreads people evenly.", knobs: [{ id: "people", label: "People", min: 20, max: 400, step: 20, start: 200 }, { id: "drawers", label: "Drawers", min: 10, max: 200, step: 10, start: 20 }],
             figure: ({ people, drawers }) => ({ kind: "bars", label: "Cards you check to find somebody", max: 21, frames: [{ bars: [{ label: "Typical search", value: 1 + (people - 1) / (2 * drawers), shown: n(1 + (people - 1) / (2 * drawers)), mark: 1 + (people - 1) / (2 * drawers) <= 2 ? "good" : "bad" }, { label: "The goal", value: 2, shown: "2" }] }] }),
             says: ({ people, drawers }) => `About ${n(people / drawers)} people to a drawer, so you check about ${n(1 + (people - 1) / (2 * drawers))} cards to find one.`,
             goal: { text: "Keep all 200 people, and get it to 2 cards or fewer.", met: ({ people, drawers }) => people === 200 && 1 + (people - 1) / (2 * drawers) <= 2, done: "100 drawers does it. This is what a real table does for you: when it gets crowded it adds drawers and moves everyone across." } },
@@ -347,7 +347,7 @@ export const findingThingsFast: KitCourse = {
           ] },
         ] },
         { id: "catch", title: "What it can’t do", blocks: [
-          { kind: "trap", think: "Hash tables are the fastest, so always use one.", really: "They’re the fastest at one question: “where’s this exact thing?”", why: "Drawers are in no useful order. Ask for everyone from A to C, or for whoever comes next after Di, and you’d have to open every drawer." },
+          { kind: "trap", think: "Hash tables are the fastest, so always use one.", feed: { lead: "A hash table is a row of drawers, with a rule for which drawer each thing goes in." }, really: "They’re the fastest at one question: “where’s this exact thing?”", why: "Drawers are in no useful order. Ask for everyone from A to C, or for whoever comes next after Di, and you’d have to open every drawer." },
           { kind: "figure", id: "versus", caption: "Neither one wins. They answer different questions.", figure: { kind: "compare", label: "A hash table next to a sorted list", sides: [
             { title: "Hash table", picture: "card-drawer", points: ["Finds an exact match in a look or two", "Can’t tell you what’s nearby", "Takes extra room, to keep drawers from crowding", "New things go in quickly"] },
             { title: "Sorted list", picture: "coat-rail", points: ["Finds an exact match in about log₂ n looks", "Finds the next one, the first one, or a range", "Takes no extra room", "New things have to be squeezed into place"] },

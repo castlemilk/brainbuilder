@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { TopicGame } from "../games/TopicGame";
 import { algorithmWords, lessonKey, linkTerms, meetWord, openSection, sayBack } from "@brainbuilder/courseware/kit";
 import type { PartId } from "@brainbuilder/design-system";
 import { ActionLink, Button } from "../design/components";
@@ -311,7 +312,7 @@ export function CourseLessonPage({
         onOpen={(section) => changeCourses((all) => openSection(all, key, section))}
         notice={<>{notice && <StateNotice error>{notice}</StateNotice>}{prerequisiteLessons.length > 0 && <nav className="ck-before" aria-label="Before this lesson"><span>It helps to know</span>{prerequisiteLessons.map((one) => <RouteLink key={one.id} to={`${place}/lessons/${one.id}`} onNavigate={onNavigate}>{one.title}</RouteLink>)}</nav>}</>}
         sections={sections}
-        ending={<div className="ck-finish"><CoursePicture picture="apprentice-reading" size={230} /><div>
+        ending={<><div className="ck-finish"><CoursePicture picture="apprentice-reading" size={230} /><div>
           <h2 tabIndex={-1}>{courseComplete ? "That’s the whole course" : lessonComplete ? "Lesson done" : hasPassedCheck ? "Ready to call it done?" : "One thing left"}</h2>
           <ul>{selectedLesson.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>
           <p>{lessonComplete ? `${lessons.length - remaining.length} of ${lessons.length} lessons done.` : hasPassedCheck ? "It’ll go on your course map." : "Answer the check above, then it’s done. You can leave it and move on too."}</p>
@@ -320,7 +321,7 @@ export function CourseLessonPage({
             {lessonComplete && !courseComplete && nextLesson && <ActionLink href={`${place}/lessons/${nextLesson.id}`} onNavigate={onNavigate}>Next: {nextLesson.title}</ActionLink>}
             {courseComplete && <ActionLink href="/progress" onNavigate={onNavigate}>See your progress</ActionLink>}
             {!courseComplete && <ActionLink variant="quiet" href={place} onNavigate={onNavigate}>Back to the course</ActionLink>}
-          </div></div></div>}
+          </div></div></div><TopicGame topic={`lesson:${selectedLesson.id}`} onNavigate={onNavigate} /></>}
       />
     </CourseProvider>
   );

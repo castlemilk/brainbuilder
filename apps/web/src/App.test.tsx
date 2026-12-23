@@ -72,14 +72,13 @@ describe("Brainbuilder web app", () => {
 
   it("returns to For you from Explore through the main navigation and restores Explore on Back", async () => {
     const user = userEvent.setup();
-    window.history.replaceState({}, "", "/feed");
+    window.history.replaceState({}, "", "/feed?view=discover");
     render(<App />);
-    await user.click(screen.getByRole("button", { name: "Explore" }));
     await user.selectOptions(screen.getByRole("combobox"), "Science");
     await user.click(screen.getByRole("link", { name: "For you" }));
     expect(window.location.search).toBe("");
     expect(screen.queryByRole("combobox")).toBeNull();
-    expect(screen.getByRole("button", { name: "Your interests" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "What you’re into" })).toBeVisible();
     window.history.back();
     expect(await screen.findByRole("combobox")).toHaveValue("Science");
   });
@@ -101,8 +100,7 @@ describe("Brainbuilder web app", () => {
     render(<App />);
 
     await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^explore$/i }));
-    await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^for you$/i }));
-    await user.click(screen.getByRole("link", { name: /full course library/i }));
+    await user.click(screen.getByRole("link", { name: /^every course/i }));
     expect(window.location.pathname).toBe("/browse");
     expect(screen.getByRole("heading", { name: /^browse$/i })).toBeInTheDocument();
 
@@ -146,7 +144,8 @@ describe("Brainbuilder web app", () => {
     expect(screen.getByRole("heading", { name: /^for you$/i })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /^browse$/i })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("link", { name: /^play$/i }));
+    await user.click(screen.getByRole("link", { name: /^explore$/i }));
+    await user.click(screen.getByRole("link", { name: /^games and worlds/i }));
     expect(window.location.pathname).toBe("/play");
     expect(screen.getByRole("heading", { name: /practice labs/i })).toBeInTheDocument();
 
@@ -202,8 +201,7 @@ describe("Brainbuilder web app", () => {
     render(<App />);
 
     await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^explore$/i }));
-    await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^for you$/i }));
-    await user.click(screen.getByRole("link", { name: /full course library/i }));
+    await user.click(screen.getByRole("link", { name: /^every course/i }));
     await user.click(screen.getByRole("link", { name: /open algorithms & data structures course/i }));
 
     expect(window.location.pathname).toBe("/courses/algorithms-data-structures");
@@ -446,8 +444,8 @@ describe("Brainbuilder web app", () => {
     await user.click(screen.getByRole("button", { name: /teach it back with one example/i }));
     expect(await screen.findByText(/nice.*8 xp/i)).toBeInTheDocument();
 
-    await user.click(screen.getByRole("link", { name: /^for you$/i }));
-    await user.click(screen.getByRole("link", { name: /full course library/i }));
+    await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^explore$/i }));
+    await user.click(screen.getByRole("link", { name: /^every course/i }));
     await user.click(screen.getByRole("link", { name: /open atomic habits/i }));
     await user.click(screen.getByRole("link", { name: /practice build atomic habits recall loop/i }));
     expect(window.location.pathname).toBe("/play");
