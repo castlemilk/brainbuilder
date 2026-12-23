@@ -1,7 +1,7 @@
 export const screenStates = {
   savedEmpty: { title: "Nothing saved yet.", description: "Save an idea during a session and find it here." },
   progressEmpty: { title: "Your first session starts the story.", description: "Finish a session to see your practice and review dates here." },
-  browseEmpty: { title: "No results found", description: "Try a different search or clear your filters to see all learning." },
+  browseEmpty: { title: "No results found", description: "There’s nothing on that yet. Try another word, or look through what’s here." },
   helpEmpty: { title: "No articles found", description: "Try a different search or show all help." },
   recordsLoading: { title: "Loading your learning…", description: "Reading saved ideas and practice records from this device." },
   remindersLoading: { title: "Loading reminders…", description: "Reading your schedule and inbox from this device." },

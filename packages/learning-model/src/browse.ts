@@ -1,11 +1,12 @@
 import type { LearningHome } from "./index";
 import type { MicroLesson } from "./adaptive";
+import { findInCatalog, type Found } from "./search";
 export type BrowseKind = "all" | "course" | "path" | "lesson" | "lab";
 export type BrowseState = { query: string; kind: BrowseKind; subject: string; limit: number };
 export const emptyBrowseState = (): BrowseState => ({ query: "", kind: "all", subject: "", limit: 12 });
 export const browseKinds = [{ id: "all", label: "All" }, { id: "course", label: "Courses" }, { id: "path", label: "Paths" }, { id: "lesson", label: "Lessons" }, { id: "lab", label: "Labs" }] as const;
 export type BrowseCourse = { id: string; title: string; subtitle: string; units?: { title: string; lessons: { id: string; title: string; summary: string }[] }[] };
-export type BrowseItem = { courseId?: string; id: string; kind: Exclude<BrowseKind, "all">; title: string; summary: string; subject: string; keywords: string; path: string };
+export type BrowseItem = { courseId?: string; /** What to call it, when its kind isn't enough. */ label?: string; id: string; kind: Exclude<BrowseKind, "all">; title: string; summary: string; subject: string; keywords: string; path: string };
 export const browsePathSummary = (path: LearningHome["paths"][number]) => `${path.modules.length} ${path.modules.length === 1 ? "module" : "modules"} to explore`;
 export const browseKindLabel = (kind: BrowseItem["kind"]) => ({ course: "Course", path: "Guided path", lesson: "Lesson", lab: "Lab" })[kind];
 export const browseActionLabel = (item: BrowseItem) => item.id === "dynamic-programming" ? "Open Dynamic programming course" : item.id === "coding-practice" ? "Open coding practice" : `Open ${item.title}${item.kind === "course" ? " course" : ""}`;
@@ -21,8 +22,7 @@ export function buildBrowseCatalog(home: LearningHome, course: BrowseCourse, les
     ...home.playgrounds.map(lab => ({ id: lab.id, kind: "lab" as const, title: lab.title, summary: lab.description, subject: lab.concept === "trees" ? "Data Structures" : ["sorting", "dynamic programming", "greedy algorithms", "union-find", "topological sort"].includes(lab.concept) || lab.concept.includes("algorithm") ? "Algorithms" : lab.concept, keywords: `${lab.concept} ${lab.interaction}`, path: `/play?lab=${encodeURIComponent(lab.id)}` })),
   ];
 }
-const normalize = (value: string) => value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-export function searchBrowseCatalog(items: BrowseItem[], state: BrowseState) {
-  const words = normalize(state.query).split(/\s+/).filter(Boolean);
-  return items.filter(item => (state.kind === "all" || item.kind === state.kind) && (!state.subject || item.subject === state.subject) && words.every(word => normalize(`${item.title} ${item.summary} ${item.subject} ${item.keywords}`).includes(word)));
+export function findInBrowse(items: readonly BrowseItem[], state: BrowseState): Found<BrowseItem> {
+  return findInCatalog(items.filter((item) => (state.kind === "all" || item.kind === state.kind) && (!state.subject || item.subject === state.subject)), state.query);
 }
+export const searchBrowseCatalog = (items: readonly BrowseItem[], state: BrowseState) => findInBrowse(items, state).items;

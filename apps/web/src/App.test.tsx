@@ -113,8 +113,8 @@ describe("Brainbuilder web app", () => {
     expect(window.location.pathname).toBe("/browse");
     expect(screen.getByRole("heading", { name: /^browse$/i })).toBeInTheDocument();
 
-    await user.type(screen.getByRole("searchbox", { name: /search all learning/i }), "tree");
-    expect(screen.getByRole("status")).toHaveTextContent(/results for “tree”/i);
+    await user.type(screen.getByRole("searchbox", { name: /search all learning/i }), "data structures");
+    expect(screen.getByRole("status")).toHaveTextContent(/results for “data structures”/i);
 
     await user.click(screen.getByRole("link", { name: /open data structures/i }));
     expect(window.location.pathname).toBe("/topics/data-structures");
@@ -407,9 +407,9 @@ describe("Brainbuilder web app", () => {
     window.history.pushState({}, "", "/browse");
     render(<App />);
 
-    await user.type(screen.getByRole("searchbox", { name: /search all learning/i }), "tree");
+    await user.type(screen.getByRole("searchbox", { name: /search all learning/i }), "data structures");
 
-    expect(screen.getByRole("status")).toHaveTextContent(/results for “tree”/i);
+    expect(screen.getByRole("status")).toHaveTextContent(/results for “data structures”/i);
     expect(screen.getByRole("link", { name: /open data structures/i })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /open algorithms 101/i })).not.toBeInTheDocument();
 
