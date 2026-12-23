@@ -16,7 +16,7 @@ const shared = "break case const continue default else for if return switch true
   go: `${shared} any bool byte chan defer error fallthrough float64 func go import int interface iota make map nil package range rune select string struct type var`,
 };
 const reader = (language: Language): StreamParser<{ note: boolean; from: number; open: number }> => { const known = new Set(words[language]!.split(" ")); return {
-  name: language, startState: () => ({ note: false, from: 0, open: 0 }), languageData: { commentTokens: { line: "//", block: { open: "/*", close: "*/" } }, closeBrackets: { brackets: ["(", "[", "{", "'", '"'] } },
+  name: language, startState: () => ({ note: false, from: 0, open: 0 }), languageData: { indentOnInput: /^\s*[})\]]$/, commentTokens: { line: "//", block: { open: "/*", close: "*/" } }, closeBrackets: { brackets: ["(", "[", "{", "'", '"'] } },
   token(stream, state) {
     if (stream.sol()) { state.from = stream.indentation(); state.open = 0; }
     if (state.note) { if (stream.skipTo("*/")) { stream.match("*/"); state.note = false; } else stream.skipToEnd(); return "comment"; }
