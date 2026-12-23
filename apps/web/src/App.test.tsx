@@ -428,19 +428,17 @@ describe("Brainbuilder web app", () => {
     expect(screen.getByRole("link", { name: "Open Algorithms & Data Structures course" })).toBeInTheDocument();
   });
 
-  it("builds a custom book path with a lesson, quiz, and tactile lab", async () => {
+  it("still opens a path made before the maker went, and says what it is", async () => {
     const user = userEvent.setup();
-    window.history.pushState({}, "", "/browse");
+    localStorage.setItem("brainbuilder.custom-paths.v1", JSON.stringify([{ id: "custom-atomic-habits", title: "Atomic Habits", kind: "book", mode: "visual", completed: [] }]));
+    window.history.pushState({}, "", "/browse?q=Atomic");
     render(<App />);
-
-    await user.click(screen.getByText("Build a custom path", { exact: true }));
-    await user.type(screen.getByRole("textbox", { name: /custom learning goal/i }), "Atomic Habits");
-    await user.click(screen.getByRole("button", { name: /book/i }));
-    await user.click(screen.getByRole("button", { name: /build custom path/i }));
+    expect(screen.queryByText(/build a custom path/i)).toBeNull();
+    await user.click(screen.getByRole("link", { name: "Open Atomic Habits" }));
 
     expect(window.location.pathname).toBe("/topics/custom-atomic-habits");
     expect(screen.getByRole("heading", { level: 1, name: /^atomic habits$/i })).toBeInTheDocument();
-    expect(screen.getByText(/custom book path/i)).toBeInTheDocument();
+    expect(screen.getByText(/They don’t teach the subject/)).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "Path progress" })).toHaveAttribute("value", "0");
     expect(screen.getByRole("button", { name: /practice loop module/i })).toBeInTheDocument();
 

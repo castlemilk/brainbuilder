@@ -20,23 +20,6 @@ export function moduleBiteId(pathId: string, moduleId?: string) {
   return !moduleId || moduleId === pathId + "-foundations" ? pathId + "-bite" : moduleId + "-bite";
 }
 
-export function createPathRecord(draft: CustomLearningDraft, existing: CustomPathRecord[]): CustomPathRecord {
-  const title = draft.title.trim();
-  const previous = existing.find(
-    (item) => item.kind === draft.kind && item.title.toLowerCase() === title.toLowerCase(),
-  );
-  if (previous) return { ...previous, mode: draft.mode };
-  const base = "custom-" + (slugify(title) || "learning");
-  // A title may itself end with a module key. Never let its first bite
-  // shadow a second path's follow-up exercise.
-  const reserved = modules.some((key) => base.endsWith("-" + key));
-  let id = base;
-  for (let suffix = 2; (reserved && id === base) || existing.some((item) => item.id === id); suffix++) {
-    id = base + "-" + suffix;
-  }
-  return { ...draft, title, id, completed: [] };
-}
-
 type Exercise = {
   module: string;
   heading: string;

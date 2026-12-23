@@ -3,12 +3,11 @@ import { act, render, renderHook, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, it, vi } from "vitest";
 import App from "../App";
-import { createPathRecord, withCustomPaths } from "./custom-learning";
+import { withCustomPaths, type CustomPathRecord } from "./custom-learning";
 import { customPathsKey, useCustomPaths } from "./useCustomPaths";
 
 const base = buildLearningHome("alex");
-const draft = { title: "Folding paper", kind: "skill", mode: "text" } as const;
-const path = createPathRecord(draft, []);
+const path: CustomPathRecord = { id: "custom-folding-paper", title: "Folding paper", kind: "skill", mode: "text", completed: [] };
 afterEach(() => {
   vi.restoreAllMocks();
   localStorage.clear();
@@ -16,13 +15,12 @@ afterEach(() => {
 });
 
 it("keeps existing paths and bookmark IDs distinct when titles have identical URL slugs", () => {
-  const second = createPathRecord({ ...draft, title: "Folding+paper" }, [path]);
-  const third = createPathRecord({ ...draft, title: "Folding paper key ideas" }, [path, second]);
+  const second = { ...path, id: "custom-folding-paper-2", title: "Folding+paper" };
+  const third = { ...path, id: "custom-folding-paper-key-ideas-2", title: "Folding paper key ideas" };
   const home = withCustomPaths(base, [path, second, third]);
   for (const list of [home.paths, home.feed, home.playgrounds, home.quizzes]) {
     expect(new Set(list.map((item) => item.id)).size).toBe(list.length);
   }
-  expect(createPathRecord({ ...draft, mode: "audio" }, [path, second]).id).toBe(path.id);
 });
 
 it("derives progress from correct answers, resumes on refresh and retains saved custom lessons", async () => {
@@ -59,10 +57,8 @@ it("derives progress from correct answers, resumes on refresh and retains saved 
 });
 
 it("finishes all four distinct steps without losing progress during catalogue refresh", () => {
+  localStorage.setItem(customPathsKey, JSON.stringify([path]));
   const view = renderHook(({ home }) => useCustomPaths(home), { initialProps: { home: base } });
-  act(() => {
-    view.result.current.create(draft);
-  });
   const lessons = view.result.current.home.feed.filter((item) => item.id.startsWith(path.id));
   expect(lessons).toHaveLength(4);
   expect(new Set(lessons.map((item) => item.prompt)).size).toBe(4);
@@ -76,32 +72,23 @@ it("finishes all four distinct steps without losing progress during catalogue re
   }
   view.rerender({ home: buildLearningHome("fresh") });
   expect(view.result.current.home.paths[0].progress).toBe(1);
-  act(() => {
-    view.result.current.create({ ...draft, mode: "audio" });
-  });
-  expect(view.result.current.home.paths[0].progress).toBe(1);
   expect(view.result.current.home.paths).toHaveLength(base.paths.length + 1);
 });
 
 it.each(["{", "{}", '[{"id":"broken"}]'])("leaves unrecognised data intact (%s)", (raw) => {
   localStorage.setItem(customPathsKey, raw);
   const { result } = renderHook(() => useCustomPaths(base));
-  act(() => {
-    result.current.create(draft);
-  });
   expect(result.current.notice).toMatch(/preserved/);
-  expect(result.current.home.paths[0].id).toBe(path.id);
+  expect(result.current.home.paths).toHaveLength(base.paths.length);
   expect(localStorage.getItem(customPathsKey)).toBe(raw);
 });
 
 it("keeps all in-memory changes when the browser refuses a write", () => {
+  localStorage.setItem(customPathsKey, JSON.stringify([path]));
   vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
     throw new Error("Full");
   });
   const { result } = renderHook(() => useCustomPaths(base));
-  act(() => {
-    result.current.create(draft);
-  });
   act(() => {
     result.current.complete(path.id + "-bite");
   });

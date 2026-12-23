@@ -2,9 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { LearningHome } from "@brainbuilder/learning-model";
 import { isLessonMode } from "./lesson-modes";
 import {
-  createPathRecord,
   customPathForBite,
-  type CustomLearningDraft,
   type CustomPathRecord,
   withCustomPaths,
 } from "./custom-learning";
@@ -49,7 +47,7 @@ function readPaths(): Snapshot {
   }
 }
 
-/** Store the learner’s explicit path choices and completed IDs. All exercises are derived locally. */
+/** Paths people made before the maker was taken out. They still open and keep their place. */
 export function useCustomPaths(catalogue: LearningHome) {
   const [snapshot, setSnapshot] = useState(readPaths);
   const latest = useRef(snapshot);
@@ -82,14 +80,6 @@ export function useCustomPaths(catalogue: LearningHome) {
     return paths;
   }
 
-  function create(draft: CustomLearningDraft) {
-    const [path] = update((paths) => {
-      const record = createPathRecord(draft, paths);
-      return [record, ...paths.filter((item) => item.id !== record.id)];
-    });
-    return path.id;
-  }
-
   function complete(biteId: string) {
     const path = customPathForBite(home, biteId);
     if (!path) return false;
@@ -104,5 +94,5 @@ export function useCustomPaths(catalogue: LearningHome) {
     return first;
   }
 
-  return { home, create, complete, notice: snapshot.notice };
+  return { home, complete, notice: snapshot.notice };
 }

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, ChevronDown, ChevronRight, FlaskConical, GraduationCap, Route } from "../design/icons/glyphs";
 import { plainDPLessons } from "@brainbuilder/courseware";
 import { kitCourses } from "@brainbuilder/courseware/kit";
@@ -39,7 +39,6 @@ type BrowseProps = {
   state: BrowseState;
   onChange: (state: BrowseState) => void;
   onNavigate: (path: string) => void;
-  children: ReactNode;
 };
 
 function SubjectFilter({
@@ -132,7 +131,6 @@ export function BrowseCatalog({
   state: requested,
   onChange,
   onNavigate,
-  children,
 }: BrowseProps) {
   const { lessons, storageNotice } = useLearningStore();
   const items = useMemo(
@@ -194,12 +192,6 @@ export function BrowseCatalog({
         />
         <div className="browse-tools">
           <SubjectFilter subjects={subjects} value={state.subject} onChange={(subject) => change({ subject })} />
-          <details className="browse-builder">
-            <summary>
-              Build a custom path <ChevronDown size={18} aria-hidden="true" />
-            </summary>
-            {children}
-          </details>
           {profile && goals?.length ? (
             <details className="browse-goals">
               <summary>

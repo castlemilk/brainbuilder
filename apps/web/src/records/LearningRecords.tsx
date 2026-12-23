@@ -20,7 +20,7 @@ const sessionPath = (id: string) => `/learn?lesson=${encodeURIComponent(id)}&sta
 export function CustomPaths({ paths = [], onNavigate }: Pick<Props, "paths" | "onNavigate">) {
   return (
     <section className="records-paths" aria-labelledby="records-paths-heading">
-      <h2 id="records-paths-heading">Custom paths</h2>
+      <h2 id="records-paths-heading">Paths you made</h2>
       <ul className="records-list">
         {paths.map(({ id, title, modules }) => {
           const completed = modules.filter((item) => item.status === "complete").length;

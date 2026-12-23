@@ -8,16 +8,11 @@ async function expectNoHorizontalOverflow(page: Page) {
   expect(hasHorizontalOverflow).toBe(false);
 }
 
-test("learner builds a custom book path and completes its generated lesson, quiz, lab, and library loop", async ({
+test("a path made before the maker went still opens and finishes its lesson, quiz, lab and library loop", async ({
   page,
 }) => {
-  await page.goto("/browse");
-  await page.getByText("Build a custom path", { exact: true }).click();
-
-  await page.getByRole("textbox", { name: /custom learning goal/i }).fill("Atomic Habits");
-  await page.getByRole("button", { name: /^book$/i }).click();
-  await page.getByRole("button", { name: /build custom path/i }).click();
-
+  await page.addInitScript((paths) => { if (!localStorage.getItem("brainbuilder.custom-paths.v1")) localStorage.setItem("brainbuilder.custom-paths.v1", paths); }, JSON.stringify([{ id: "custom-atomic-habits", title: "Atomic Habits", kind: "book", mode: "visual", completed: [] }]));
+  await page.goto("/topics/custom-atomic-habits");
   await expect(page).toHaveURL(/\/topics\/custom-atomic-habits$/);
   await expect(page.getByRole("heading", { level: 1, name: /^atomic habits$/i })).toBeVisible();
   await expect(page.getByText(/custom book path/i)).toBeVisible();

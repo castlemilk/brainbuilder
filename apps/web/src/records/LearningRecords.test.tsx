@@ -66,7 +66,7 @@ describe("custom paths in learning records", () => {
       const user = userEvent.setup();
       const navigate = vi.fn();
       render(<Page paths={paths} onNavigate={navigate} />);
-      expect(screen.getByRole("heading", { name: "Custom paths" })).toBeVisible();
+      expect(screen.getByRole("heading", { name: "Paths you made" })).toBeVisible();
       expect(screen.queryByText(/nothing saved yet/i)).toBeNull();
       const resume = screen.getByRole("link", { name: /Light.*1 of 4 modules complete.*Key ideas/ });
       expect(resume).toHaveAttribute("href", "/topics/custom-light");
@@ -94,7 +94,7 @@ describe("custom paths in learning records", () => {
   it("keeps paths available alongside a saved data error", () => {
     localStorage.setItem(savedLearningKey, "broken");
     render(<LearningRecords paths={paths} onNavigate={vi.fn()} />);
-    expect(screen.getByRole("heading", { name: "Custom paths" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Paths you made" })).toBeVisible();
     expect(screen.getByRole("heading", { name: "Learning unavailable" })).toBeVisible();
     expect(localStorage.getItem(savedLearningKey)).toBe("broken");
   });

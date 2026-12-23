@@ -1,7 +1,7 @@
 import { buildAlgorithmsDataStructuresCourse } from "@brainbuilder/courseware";
 import { buildLearningHome } from "@brainbuilder/learning-model";
 import { expect, it } from "vitest";
-import { createPathRecord, withCustomPaths } from "./custom-learning";
+import { withCustomPaths, type CustomPathRecord } from "./custom-learning";
 import { readRoute } from "./routes";
 import { bitePath, topicResources } from "./topic-resources";
 
@@ -26,7 +26,7 @@ it("links every topic module to its own lesson, independent of titles or catalog
 });
 
 it("retains a custom learning mode without redirecting unrelated modules to the custom lesson", () => {
-  const draft = createPathRecord({ kind: "topic", mode: "audio", title: "Sound" }, []);
+  const draft: CustomPathRecord = { id: "custom-sound", kind: "topic", mode: "audio", title: "Sound", completed: [] };
   const next = withCustomPaths(home, [draft]);
   const custom = topicResources(next, course, draft.id);
   expect(custom.preferredMode).toBe("audio");
