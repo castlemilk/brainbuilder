@@ -27,12 +27,12 @@ function readState(topic: IntuitionTopic): IntuitionState {
 }
 
 /** Optional practice has its own evidence. Course checkpoints and coding results stay separate. */
-export function IntuitionLesson({ lessonId }: { lessonId: string }) {
+export function IntuitionLesson({ lessonId, brief }: { lessonId: string; /** The lesson has explained it already, so only the boards are left. */ brief?: boolean }) {
   const topic = intuitionForLesson(lessonId);
-  return topic ? <IntuitionWorkshop key={`${topic.id}:${topic.revision}`} topic={topic} /> : null;
+  return topic ? <IntuitionWorkshop key={`${topic.id}:${topic.revision}`} topic={topic} brief={brief} /> : null;
 }
 
-export function IntuitionWorkshop({ topic }: { topic: IntuitionTopic }) {
+export function IntuitionWorkshop({ topic, brief }: { topic: IntuitionTopic; brief?: boolean }) {
   const [state, setState] = useState(() => readState(topic));
   const [expanded, setExpanded] = useState(false);
   const [storageAvailable, setStorageAvailable] = useState(true);
@@ -66,7 +66,7 @@ export function IntuitionWorkshop({ topic }: { topic: IntuitionTopic }) {
 
   return (
     <section className="intuition-workshop" aria-label={`${topic.title} intuition`}>
-      <header>
+      {brief ? <header><h2>Three boards to solve</h2><p>{topic.objective}</p></header> : <><header>
         <p className="intuition-eyebrow">An everyday explanation · Optional practice</p>
         <h2>Build the intuition: {topic.title}</h2>
       </header>
@@ -78,7 +78,7 @@ export function IntuitionWorkshop({ topic }: { topic: IntuitionTopic }) {
         <p className="intuition-limit">
           <strong>Where the analogy stops:</strong> {topic.analogyLimit}
         </p>
-      </div>
+      </div></>}
       <div className="intuition-play">
         <div className="intuition-progress">
           <Button
@@ -86,7 +86,7 @@ export function IntuitionWorkshop({ topic }: { topic: IntuitionTopic }) {
             aria-controls={expanded ? gameId : undefined}
             onClick={() => setExpanded((previous) => !previous)}
           >
-            {expanded ? "Close the game" : "Play the intuition game"}
+            {expanded ? "Close the game" : brief ? "Open the boards" : "Play the intuition game"}
           </Button>
           <p>
             {summary.completed} of {summary.total} boards passed
@@ -94,7 +94,7 @@ export function IntuitionWorkshop({ topic }: { topic: IntuitionTopic }) {
         </div>
         {expanded && (
           <div id={gameId}>
-            <p className="intuition-prompt">{topic.objective}</p>
+            {!brief && <p className="intuition-prompt">{topic.objective}</p>}
             <div className="intuition-rounds" role="group" aria-label="Intuition game rounds">
               {topic.puzzles.map((puzzle, index) => {
                 const unlocked = topic.puzzles.slice(0, index).every((_, previous) => state.solved[previous]);

@@ -14,12 +14,16 @@ export const blockGuide: Record<BlockKind, Guide> = {
   sort: { name: "Sort into bins", use: "Practise telling two or three kinds apart.", care: "One thing at a time, and it says why after each." },
   model: { name: "Try it", use: "Let people change something and see what it does.", care: "Two dials at most, and a goal, so there’s a reason to touch them." },
   worked: { name: "Worked example", use: "Do one together, handing over the last steps.", care: "Start with yours, end with theirs." },
+  drive: { name: "Your move", use: "Let people run it, one decision at a time.", care: "Every turn is a real choice the method makes. Four to eight turns, then stop." },
   aside: { name: "Aside", use: "A story, or somewhere this turns up in the world.", care: "One in a lesson. If it’s needed to follow the rest, it isn’t an aside." },
   machine: { name: "Machine link", use: "Point at the machine that does this job.", care: "Only when the machine shows the same idea." },
   explain: { name: "Say it back", use: "Let people put it in their own words.", care: "Never marked. Ours is there to compare with." },
 };
 export const figureGuide: Record<Figure["kind"], Guide> = {
   cells: { name: "Row", use: "Things in a line, with some ruled out or pointed at.", care: "Marks are shapes as well as colours." },
+  rows: { name: "Stacked rows", use: "A list going in, something kept on the side, and what comes out.", care: "Three rows at most, each with a name." },
+  grid: { name: "Grid", use: "A map, a board, or a table filled in square by square.", care: "Eight across on a phone. Light the squares an answer came from." },
+  net: { name: "Things and links", use: "Chains, trees and networks that change as you go.", care: "Nine things at most. Let them move rather than redraw." },
   bars: { name: "Bars", use: "Compare a few amounts.", care: "Longest first, unless the order means something." },
   chart: { name: "Chart", use: "How one thing changes as another grows.", care: "Name the lines on the lines. No legend." },
   flow: { name: "Flow", use: "Where things go, or what causes what.", care: "Seven places at most." },

@@ -1,6 +1,6 @@
-import { plain, type Figure, type Mark } from "@brainbuilder/courseware/kit";
+import { plain, type Cell, type Count, type Figure, type Mark, type RowFrame } from "@brainbuilder/courseware/kit";
 import { Check, X } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CoursePicture } from "./Picture";
 import { Rich } from "./Rich";
 import { Tip } from "./Tip";
@@ -32,6 +32,9 @@ export function FigureView({ figure, frame = 0, bare = false }: { figure: Figure
 function draw(figure: Figure, frame: number): ReactNode {
   switch (figure.kind) {
     case "cells": return <Cells figure={figure} frame={frame} />;
+    case "rows": return <Rows figure={figure} frame={frame} />;
+    case "grid": return <Grid figure={figure} frame={frame} />;
+    case "net": return <Net figure={figure} frame={frame} />;
     case "chart": return <Chart figure={figure} frame={frame} />;
     case "flow": return <Flow figure={figure} frame={frame} />;
     case "picture": return <Spots figure={figure} frame={frame} />;
@@ -44,22 +47,85 @@ function draw(figure: Figure, frame: number): ReactNode {
   }
 }
 
+const Counter = ({ count }: { count?: Count }) => count ? <p className="ck-count"><strong key={String(count.value)}>{count.value}</strong> {count.label}</p> : null;
+
+/** Where everything is, in slots. Cells with ids keep their place on the page and slide to their new slot. */
+function useSlots(cells: readonly Cell[]) {
+  const slots = useRef<string[]>([]);
+  const ids = cells.map((cell, i) => cell.id ?? `#${i}`);
+  // Somebody new takes the slot of somebody who's gone, so everybody else still slides.
+  if (slots.current.length !== ids.length) slots.current = ids;
+  else { const fresh = ids.filter((id) => !slots.current.includes(id)); if (fresh.length) slots.current = slots.current.map((id) => (ids.includes(id) ? id : fresh.shift()!)); }
+  return slots.current.map((id, slot) => ({ id, slot, at: ids.indexOf(id) }));
+}
+const across = (at: number, cells: number) => `calc((100% + var(--gap)) * ${at / cells})`;
+function CellRow({ row, label, tall, room, many }: { row: RowFrame; label: string; tall?: number; /** Space under the row for this many pointers, one on another. */ room: number; many: boolean }) {
+  const { cells, pointers = [], span } = row;
+  const slots = useSlots(cells), moves = cells.some((cell) => cell.id !== undefined), under = cells.some((cell) => cell.under !== undefined);
+  const stacked = pointers.map((one, i) => pointers.slice(0, i).filter((other) => other.at === one.at).length);
+  const height = (text: string) => tall ? { "--tall": Math.max(0, Number(text)) / tall } as CSSProperties : undefined;
+  const mark = (cell: Cell) => cell.mark && said[cell.mark] ? `, ${said[cell.mark]}` : "";
+  return <div className="ck-row" data-many={many || undefined} data-tall={tall ? true : undefined} data-under={under || undefined} style={{ "--cells": cells.length, "--room": room } as CSSProperties}>
+    {span && <i className="ck-span" aria-hidden="true" style={{ left: across(span.from, cells.length), width: `calc((100% + var(--gap)) * ${(span.to - span.from + 1) / cells.length} - var(--gap))` }}>{span.label && <b>{span.label}</b>}</i>}
+    {moves && <p className="sr-only">{label}: {cells.map((cell) => cell.text + mark(cell)).join("; ")}</p>}
+    <ol className="ck-cells" aria-label={moves ? undefined : label} aria-hidden={moves || undefined}>
+      {slots.map(({ id, slot, at }) => { const cell = cells[at];
+        return <li key={id} data-mark={cell.mark ?? "plain"} style={moves ? { translate: `calc((100% + var(--gap)) * ${at - slot}) 0`, ...height(cell.text) } : height(cell.text)}>
+          {under && <small>{cell.under}</small>}
+          <span className="ck-cell" data-empty={!cell.text || undefined}><b>{cell.text}</b>{cell.mark === "good" && <Check size={13} strokeWidth={4} aria-hidden="true" />}{cell.mark === "bad" && <X size={13} strokeWidth={4} aria-hidden="true" />}</span>
+          {!moves && mark(cell) && <span className="sr-only">{mark(cell)}</span>}
+        </li>; })}
+    </ol>
+    {room > 0 && <div className="ck-pointers" style={{ "--room": room } as CSSProperties}>{pointers.map((one, i) => <i key={one.label} data-off={one.at < 0 || one.at >= cells.length || undefined} style={{ left: `calc((100% + var(--gap)) * ${(one.at + 0.5) / cells.length} - var(--gap) / 2)`, "--stack": stacked[i] } as CSSProperties}>{one.label}<span className="sr-only"> is at {cells[one.at] ? cells[one.at].under ?? cells[one.at].text : "neither end"}. </span></i>)}</div>}
+  </div>;
+}
+const roomFor = (rows: readonly RowFrame[]) => Math.max(0, ...rows.map(({ pointers = [] }) => Math.max(0, ...pointers.map((one) => pointers.filter((other) => other.at === one.at).length))));
+
 function Cells({ figure, frame }: Kind<"cells">) {
   const now = figure.frames[frame];
-  const pointers = figure.frames.some((one) => one.pointers), under = figure.frames.some((one) => one.cells.some((cell) => cell.under !== undefined));
-  return <>
-    {now.count && <p className="ck-count"><strong key={String(now.count.value)}>{now.count.value}</strong> {now.count.label}</p>}
-    <ol className="ck-cells" aria-label={figure.label} data-many={now.cells.length > 10 || undefined} style={{ "--cells": now.cells.length } as CSSProperties}>
-      {now.cells.map((cell, i) => {
-        const labels = now.pointers?.filter((one) => one.at === i).map((one) => one.label) ?? [];
-        return <li key={i} data-mark={cell.mark ?? "plain"}>
-          {under && <small>{cell.under}</small>}
-          <span className="ck-cell"><b>{cell.text}</b>{cell.mark === "good" && <Check size={13} strokeWidth={4} aria-hidden="true" />}{cell.mark === "bad" && <X size={13} strokeWidth={4} aria-hidden="true" />}</span>
-          {cell.mark && said[cell.mark] && <span className="sr-only">, {said[cell.mark]}</span>}
-          {pointers && <span className="ck-pointers">{labels.map((label) => <i key={label}>{label}</i>)}</span>}
-        </li>;
-      })}
-    </ol>
+  const tall = figure.tall ? Math.max(1, ...figure.frames.flatMap((one) => one.cells.map((cell) => Number(cell.text) || 0))) : undefined;
+  return <><Counter count={now.count} /><CellRow row={now} label={figure.label} tall={tall} room={roomFor(figure.frames)} many={now.cells.length > 10} /></>;
+}
+
+function Rows({ figure, frame }: Kind<"rows">) {
+  const now = figure.frames[frame];
+  const widest = Math.max(...figure.frames.flatMap((one) => one.rows.map((row) => row.cells.length)));
+  return <><Counter count={now.count} /><div className="ck-rows" style={{ "--widest": widest } as CSSProperties}>{now.rows.map((row, i) => <section key={row.name}><h4>{row.name}</h4><CellRow row={row} label={row.name} room={roomFor(figure.frames.flatMap((one) => one.rows[i] ?? []))} many={widest > 8} /></section>)}</div></>;
+}
+
+function Grid({ figure, frame }: Kind<"grid">) {
+  const now = figure.frames[frame], named = now.rows.some((row) => row.name !== undefined);
+  const wide = now.rows[0].cells.length;
+  return <><Counter count={now.count} /><table className="ck-grid" data-wide={wide > 8 || undefined} aria-label={figure.label} style={{ "--cells": wide + (named ? 1 : 0) } as CSSProperties}>
+    {now.head && <thead><tr>{named && <td />}{now.head.map((head, i) => <th key={i} scope="col">{head}</th>)}</tr></thead>}
+    <tbody>{now.rows.map((row, i) => <tr key={i}>{named && <th scope="row">{row.name}</th>}{row.cells.map((cell, j) => <td key={j} data-mark={cell.mark ?? "plain"} data-empty={!cell.text || undefined}><b key={cell.text}>{cell.text}</b>{cell.mark && said[cell.mark] && <span className="sr-only">, {said[cell.mark]}</span>}</td>)}</tr>)}</tbody>
+  </table></>;
+}
+
+/** Nodes keep their id, so a tree that turns or a chain that's relinked moves instead of being redrawn. */
+function Net({ figure, frame }: Kind<"net">) {
+  const [ref, [width, height]] = useSize([640, 320]);
+  const now = figure.frames[frame];
+  const node = Object.fromEntries(now.nodes.map((one) => [one.id, one]));
+  const order = useMemo(() => [...new Set(figure.frames.flatMap((one) => one.nodes.map((node) => node.id)))], [figure]);
+  const kept = figure.frames.some((one) => one.kept), text = (id: string) => node[id].text;
+  return <><Counter count={now.count} />
+    <p className="sr-only">{figure.label}: {now.nodes.map((one) => `${one.text}${one.note ? ` (${one.note})` : ""}${one.mark && said[one.mark] ? `, ${said[one.mark]}` : ""}`).join("; ")}. {now.links.length > 0 && `Links: ${now.links.map((link) => `${text(link.from)} to ${text(link.to)}${link.label ? `, ${link.label}` : ""}`).join("; ")}.`} {now.pointers?.map((one) => `${one.label} is at ${text(one.at)}.`).join(" ")}</p>
+    <div className="ck-net" ref={ref} aria-hidden="true" data-many={now.nodes.length > 9 || undefined} style={{ "--tall": figure.tall ?? 0.5 } as CSSProperties}>
+      <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height}>{now.links.map((link) => {
+        const from = node[link.from], to = node[link.to];
+        const ax = (from.x / 100) * width, ay = (from.y / 100) * height, bx = (to.x / 100) * width, by = (to.y / 100) * height;
+        const long = Math.hypot(bx - ax, by - ay) || 1, bend = (link.bend ?? 0) * long;
+        const cx = (ax + bx) / 2 - ((by - ay) / long) * bend, cy = (ay + by) / 2 + ((bx - ax) / long) * bend;
+        // The arrow sits where the line leaves the gap between the two, so it never hides under a node.
+        const t = figure.arrows ? 0.62 : 0.5, at = (a: number, c: number, b: number) => (1 - t) ** 2 * a + 2 * (1 - t) * t * c + t * t * b, slope = (a: number, c: number, b: number) => (1 - t) * (c - a) + t * (b - c);
+        return <g key={`${link.from}>${link.to}`} data-mark={link.mark ?? "plain"}><path style={{ d: `path("M${ax} ${ay}Q${cx} ${cy} ${bx} ${by}")` } as CSSProperties} d={`M${ax} ${ay}Q${cx} ${cy} ${bx} ${by}`} />{figure.arrows && <path className="ck-arrow" d="M-6 -7L5 0L-6 7" transform={`translate(${at(ax, cx, bx)} ${at(ay, cy, by)}) rotate(${(Math.atan2(slope(ay, cy, by), slope(ax, cx, bx)) * 180) / Math.PI})`} />}</g>;
+      })}</svg>
+      {now.links.map((link) => link.label && <span key={`${link.from}>${link.to}`} className="ck-net-cost" data-mark={link.mark ?? "plain"} style={{ left: `${(node[link.from].x + node[link.to].x) / 2}%`, top: `${(node[link.from].y + node[link.to].y) / 2}%` }}>{link.label}</span>)}
+      {order.filter((id) => node[id]).map((id) => { const one = node[id], labels = now.pointers?.filter((pointer) => pointer.at === id) ?? [];
+        return <span key={id} className="ck-net-node" data-mark={one.mark ?? "plain"} data-long={one.text.length > 3 || undefined} style={{ left: `${one.x}%`, top: `${one.y}%` }}><b>{one.text}</b>{one.note !== undefined && <small key={one.note}>{one.note}</small>}{labels.length > 0 && <span className="ck-net-tags" data-edge={one.x < 16 ? "start" : one.x > 84 ? "end" : undefined}>{labels.map((label) => <i key={label.label}>{label.label}</i>)}</span>}</span>; })}
+    </div>
+    {kept && <dl className="ck-kept">{now.kept?.map((one) => <div key={one.label}><dt>{one.label}</dt><dd>{one.items.length ? one.items.map((item, i) => <b key={`${item}${i}`}>{item}</b>) : <span>empty</span>}</dd></div>)}</dl>}
   </>;
 }
 

@@ -1,4 +1,4 @@
-import { blockGuide, exampleBlock, exampleFigure, figureGuide, kitCourses, pictureIds, type BlockKind, type Figure, type KitCourse } from "@brainbuilder/courseware/kit";
+import { blockGuide, exampleBlock, exampleFigure, figureGuide, pictureIds, taughtCourses, type BlockKind, type Figure, type KitCourse } from "@brainbuilder/courseware/kit";
 import { learningArtworkKeys } from "@brainbuilder/learning-model";
 import { useState, type ReactNode } from "react";
 import { LearningArtwork } from "../../components/LearningArtwork";
@@ -7,14 +7,14 @@ import { Blocks, BlockView, CoursePicture, CourseProvider, Rich, termMap } from 
 import { StepTube } from "../workshop/Machines";
 import { Chapter } from "./Chapter";
 
-const byId = (id: string) => kitCourses.find((course) => course.id === id)!;
+const byId = (id: string) => taughtCourses.find((course) => course.id === id)!;
 const machine = (id: string) => ({ title: { "half-and-half": "Half and half", "big-cabinet": "The big cabinet" }[id] ?? "Half and half", part: "columns" as const, built: true });
 
 /** A piece, a course to show it with, and the piece itself, working. */
 function Picker<K extends string>({ label, guides, example }: { label: string; guides: Record<K, { name: string; use: string; care: string }>; example: (course: KitCourse, kind: K) => ReactNode }) {
   const kinds = Object.keys(guides) as K[];
-  const [kind, setKind] = useState<K>(kinds[1]), [wanted, setCourse] = useState(kitCourses[0].id);
-  const having = kitCourses.filter((one) => example(one, kind)), course = having.find((one) => one.id === wanted) ?? having[0], guide = guides[kind];
+  const [kind, setKind] = useState<K>(kinds[1]), [wanted, setCourse] = useState(taughtCourses[0].id);
+  const having = taughtCourses.filter((one) => example(one, kind)), course = having.find((one) => one.id === wanted) ?? having[0], guide = guides[kind];
   return <div className="bk-picker">
     <div className="bk-pieces" role="group" aria-label={label}>{kinds.map((one) => <button key={one} type="button" aria-pressed={kind === one} onClick={() => setKind(one)}>{guides[one].name}</button>)}</div>
     <div className="bk-piece">

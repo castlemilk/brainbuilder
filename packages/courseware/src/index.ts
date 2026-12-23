@@ -1,3 +1,4 @@
+import { algorithmLesson } from "./kit/algorithms";
 import { sortingLessons } from "./content/sorting";
 import { searchingLessons } from "./content/searching";
 import { treesLessons } from "./content/trees";
@@ -1182,7 +1183,12 @@ function conceptLesson(id: string, title: string, summary: string, correctOption
   ]);
 }
 
+/** Rebuilt lessons are known by their new names everywhere: in search, in the feed and on the phone. */
 export function buildAlgorithmsDataStructuresCourse(): Course {
+  const course = originalAlgorithmsCourse();
+  return { ...course, units: course.units.map((unit) => ({ ...unit, lessons: unit.lessons.map((lesson) => { const kit = algorithmLesson(lesson.id); return kit ? { ...lesson, title: kit.title, summary: `${kit.promise[0].toUpperCase()}${kit.promise.slice(1)}.`, estimatedMinutes: kit.minutes } : lesson; }) })) };
+}
+function originalAlgorithmsCourse(): Course {
   return {
     id: "algorithms-data-structures",
     version: "2",

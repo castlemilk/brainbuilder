@@ -1,4 +1,4 @@
-import type { Block, Choice, Figure, KitCourse, Words } from "./types";
+import type { Block, Choice, Figure, KitCourse, RowFrame, Words } from "./types";
 import { termsIn } from "./words";
 
 const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
@@ -32,14 +32,15 @@ function ownWords(block: Block): Words[] {
     case "sort": return [block.ask, ...block.items.map((item) => item.why)];
     case "model": return [block.text, ...(block.goal ? [block.goal.text, block.goal.done] : [])];
     case "worked": return [block.problem, ...block.steps.flatMap((step) => [step.say, ...(step.yours ? [step.yours.ask, ...choices(step.yours.choices)] : [])])];
+    case "drive": return [block.text, block.done, ...block.turns.flatMap((turn) => [turn.ask, ...choices(turn.choices)])];
     case "aside": return [block.text];
     case "machine": return [block.text];
     case "explain": return [block.ask, block.ours];
   }
 }
-export const figureIn = (block: Block): Figure | undefined => (block.kind === "walk" || block.kind === "figure" ? block.figure : block.kind === "model" ? block.figure(startOf(block)) : undefined);
+export const figureIn = (block: Block): Figure | undefined => (block.kind === "walk" || block.kind === "figure" || block.kind === "drive" ? block.figure : block.kind === "model" ? block.figure(startOf(block)) : undefined);
 /** Blocks where the reader commits to something. */
-export const asks = (block: Block) => ["check", "guess", "order", "sort", "worked"].includes(block.kind);
+export const asks = (block: Block) => ["check", "guess", "order", "sort", "worked", "drive"].includes(block.kind);
 
 function figureFaults(figure: Figure, where: string): string[] {
   const faults: string[] = [];
@@ -53,6 +54,22 @@ function figureFaults(figure: Figure, where: string): string[] {
   if (figure.kind === "picture") for (const frame of figure.frames) for (const spot of frame.spots) if (!figure.spots.some((one) => one.id === spot)) faults.push(`${where}: no spot ${spot}`);
   if (figure.kind === "chart") for (const frame of figure.frames) for (const line of frame.show) if (!figure.lines.some((one) => one.id === line)) faults.push(`${where}: no line ${line}`);
   if (figure.kind === "code") { const lines = figure.code.split("\n").length; for (const frame of figure.frames) for (const line of frame.lines) if (line < 1 || line > lines) faults.push(`${where}: no line ${line}`); }
+  const row = ({ cells, pointers = [], span }: RowFrame, step: number) => {
+    for (const one of pointers) if (one.at < -1 || one.at > cells.length) faults.push(`${where}: step ${step + 1} points at ${one.at}, off the row`);
+    if (span && (span.from < 0 || span.to >= cells.length || span.to < span.from)) faults.push(`${where}: step ${step + 1} frames ${span.from} to ${span.to}, off the row`);
+    const ids = cells.flatMap((cell) => cell.id ?? []);
+    if (new Set(ids).size !== ids.length) faults.push(`${where}: step ${step + 1} uses a cell twice`);
+  };
+  if (figure.kind === "cells") figure.frames.forEach(row);
+  if (figure.kind === "rows") figure.frames.forEach((frame, step) => frame.rows.forEach((one) => row(one, step)));
+  if (figure.kind === "grid") figure.frames.forEach((frame, step) => { const width = frame.head?.length ?? frame.rows[0].cells.length; if (frame.rows.some((one) => one.cells.length !== width)) faults.push(`${where}: step ${step + 1} has uneven rows`); });
+  if (figure.kind === "net") figure.frames.forEach((frame, step) => {
+    const ids = new Set(frame.nodes.map((node) => node.id));
+    if (ids.size !== frame.nodes.length) faults.push(`${where}: step ${step + 1} uses a node twice`);
+    for (const link of frame.links) if (!ids.has(link.from) || !ids.has(link.to)) faults.push(`${where}: step ${step + 1} links ${link.from} to ${link.to}, which isn't there`);
+    for (const one of frame.pointers ?? []) if (!ids.has(one.at)) faults.push(`${where}: step ${step + 1} points at ${one.at}, which isn't there`);
+    for (const node of frame.nodes) if (node.x < 0 || node.x > 100 || node.y < 0 || node.y > 100) faults.push(`${where}: step ${step + 1} puts ${node.id} off the drawing`);
+  });
   if (figure.kind === "pair") for (const one of figure.figures) { if (one.frames.length !== figure.frames.length) faults.push(`${where}: the two drawings are out of step`); faults.push(...figureFaults(one, where)); }
   return faults;
 }
@@ -77,6 +94,7 @@ export function courseFaults(course: KitCourse): string[] {
       const figure = figureIn(block);
       if (figure) faults.push(...figureFaults(figure, where));
       if (block.kind === "walk" && block.steps.length !== block.figure.frames.length) faults.push(`${where}: ${block.steps.length} steps and ${block.figure.frames.length} drawings`);
+      if (block.kind === "drive") { if (block.figure.frames.length !== block.turns.length + 1) faults.push(`${where}: ${block.turns.length} turns need ${block.turns.length + 1} drawings, and there are ${block.figure.frames.length}`); for (const turn of block.turns) faults.push(...choiceFaults(turn.choices, where)); }
       if (block.kind === "check") faults.push(...choiceFaults(block.choices, where));
       if (block.kind === "worked") { for (const step of block.steps) if (step.yours) faults.push(...choiceFaults(step.yours.choices, where)); if (!block.steps.some((step) => step.yours)) faults.push(`${where}: nothing is left for the reader`); }
       if (block.kind === "guess" && (block.answer < block.min || block.answer > block.max || block.start === block.answer)) faults.push(`${where}: the slider can't reach the answer, or starts on it`);
@@ -84,6 +102,7 @@ export function courseFaults(course: KitCourse): string[] {
       if (block.kind === "model" && block.goal?.met(startOf(block))) faults.push(`${where}: the goal is already met`);
     }
     lesson.keeps.forEach((keep) => { faults.push(...choiceFaults(keep.choices, `${lesson.id}/${keep.id}`)); [keep.idea, keep.ask, ...keep.choices.flatMap((choice) => [choice.text, choice.why])].forEach((words) => mark(words, keep.id)); });
+    lesson.final?.forEach((final) => { faults.push(...choiceFaults(final.choices, `${lesson.id}/final`)); [final.ask, ...final.choices.flatMap((choice) => [choice.text, choice.why])].forEach((words) => mark(words, `${lesson.id}/final`)); });
     if (!lesson.keeps.length) faults.push(`${lesson.id}: nothing to keep`);
   }
   for (const term of terms) if (!met.has(term)) faults.push(`${term} is never used`);

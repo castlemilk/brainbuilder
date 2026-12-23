@@ -1,21 +1,25 @@
 import { useMemo } from "react";
 import { TopicGame } from "../games/TopicGame";
-import { algorithmWords, lessonKey, linkTerms, meetWord, openSection, sayBack } from "@brainbuilder/courseware/kit";
+import { algorithmLesson, algorithmsId, algorithmWords, answer, finishLesson, lessonKey, linkTerms, meetWord, openSection, sayBack, termsIn, wordsIn } from "@brainbuilder/courseware/kit";
 import type { PartId } from "@brainbuilder/design-system";
 import { ActionLink, Button } from "../design/components";
-import { BlockView, Choices, CoursePicture, CourseProvider, LessonPlayer, termMap, type PlayerSection } from "../design/course";
+import { Blocks, BlockView, Choices, CoursePicture, CourseProvider, LessonPlayer, Rich, termMap, type PlayerSection } from "../design/course";
 import { PartImage } from "../design/workshop/Machines";
 import { changeCourses, useCourses } from "../courses/store";
 import "../courses/courses.css";
 import { IntuitionLesson } from "../intuition/IntuitionWorkshop";
-import { codingProblems } from "@brainbuilder/learning-model";
-import { ArrowRight, Check, ChevronDown, ChevronRight } from "lucide-react";
+import { machine as findMachine } from "@brainbuilder/learning-model";
+import { getWorkshop } from "../workshop/store";
+import { problemsForLesson } from "./problems";
+import { CodeListing } from "./CodeListing";
+import { lessonsInOrder } from "./CourseMap";
+import { ChevronRight } from "lucide-react";
 import {
   findLesson,
+  intuitionForLesson,
   getLessonLearningGuide,
   getTechniqueLesson,
-  intuitionTopics,
-  techniqueProblemIds,
+  type CodeTraceBlock,
   type Course,
   type CourseCheckResult,
   type AudioBlock,
@@ -27,177 +31,13 @@ import {
 import { StateNotice } from "../states/ScreenState";
 import { RouteLink } from "../components/RouteLink";
 import { type Navigate } from "../lib/navigation";
-import { type CourseEnrollment, courseLessons } from "./enrollment";
+import { type CourseEnrollment } from "./enrollment";
 import { CourseBlockView } from "./CourseBlocks";
 import "./paths.css";
 import "./lesson-interiors.css";
 import "./course-adoption.css";
 
-export function CoursePage({
-  course,
-  enrollment,
-  onNavigate,
-  onEnroll,
-}: {
-  course: Course;
-  enrollment: CourseEnrollment | undefined;
-  onNavigate: Navigate;
-  onEnroll: (courseId: string) => void;
-}) {
-  const lessons = courseLessons(course);
-  const completedCount = lessons.filter((item) => enrollment?.completedLessons[item.id]).length;
-  const firstOpenLesson = lessons.find((item) => !enrollment?.completedLessons[item.id]);
-  const current = firstOpenLesson ?? lessons[0];
-
-  return (
-    <section className="course-view">
-      <header className="course-hero">
-        <div className="course-hero-copy">
-          <h1>{course.title}</h1>
-          <div className="course-meta">
-            <span>{course.units.length} units</span>
-            <span>{lessons.length} micro lessons</span>
-          </div>
-        </div>
-        <img
-          src="/design-assets/reference-v1/connected-study.png"
-          width="1774"
-          height="887"
-          alt=""
-          className="course-hero-art"
-        />
-        <div className="course-state" aria-live="polite">
-          <div>
-            {enrollment && (
-              <p>
-                {firstOpenLesson ? "Enrolled" : "Course complete"} ·{" "}
-                <span>
-                  {completedCount}/{lessons.length} lessons complete
-                </span>
-              </p>
-            )}
-            {firstOpenLesson && (
-              <>
-                <strong>{firstOpenLesson.title}</strong>
-                <p>About {firstOpenLesson.estimatedMinutes} min</p>
-              </>
-            )}
-          </div>
-          {!enrollment ? (
-            <Button onClick={() => onEnroll(course.id)}>
-              Enroll in course <ArrowRight size={18} aria-hidden="true" />
-            </Button>
-          ) : firstOpenLesson ? (
-            <ActionLink href={`/courses/${course.id}/lessons/${firstOpenLesson.id}`} onNavigate={onNavigate}>
-              {completedCount ? "Continue learning" : "Start first lesson"}
-              <ArrowRight size={18} aria-hidden="true" />
-            </ActionLink>
-          ) : (
-            <ActionLink href="/progress" onNavigate={onNavigate}>
-              View completion <ArrowRight size={18} aria-hidden="true" />
-            </ActionLink>
-          )}
-        </div>
-      </header>
-      <div className="course-layout">
-        <section className="course-outline" aria-label="Course units">
-          <header>
-            <h2>Course outline</h2>
-            <a className="course-skip" href="#course-resources">
-              Resources
-            </a>
-          </header>
-          {course.units.map((unit, unitIndex) => (
-            <details
-              key={unit.id}
-              id={`course-unit-${unit.id}`}
-              className="course-unit"
-              open={unit.lessons.includes(current)}
-            >
-              <summary>
-                <span className="course-unit-index" aria-hidden="true">
-                  {unitIndex + 1}
-                </span>
-                <span>{unit.title}</span>
-                <small>
-                  {unit.lessons.length} {unit.lessons.length === 1 ? "lesson" : "lessons"}
-                </small>
-                <ChevronDown size={18} aria-hidden="true" />
-              </summary>
-              <p>{unit.summary}</p>
-              <div className="course-lessons">
-                {unit.lessons.map((lessonItem, lessonIndex) => {
-                  const done = Boolean(enrollment?.completedLessons[lessonItem.id]);
-                  return (
-                    <RouteLink
-                      key={lessonItem.id}
-                      to={`/courses/${course.id}/lessons/${lessonItem.id}`}
-                      onNavigate={onNavigate}
-                      className="course-lesson-link"
-                      data-complete={done}
-                      aria-current={lessonItem.id === firstOpenLesson?.id ? "step" : undefined}
-                    >
-                      <span className="course-lesson-status">
-                        {done ? <Check size={14} aria-hidden="true" /> : lessonIndex + 1}
-                      </span>
-                      <span className="course-lesson-copy">
-                        <strong>{lessonItem.title}</strong>
-                        <small>
-                          {lessonItem.estimatedMinutes} min
-                          {done ? " · Complete" : lessonItem === firstOpenLesson ? " · Next lesson" : ""}
-                        </small>
-                      </span>
-                      <ChevronRight size={17} aria-hidden="true" />
-                    </RouteLink>
-                  );
-                })}
-              </div>
-            </details>
-          ))}
-        </section>
-        <aside className="course-support" id="course-resources" tabIndex={-1}>
-          <h2>Resources</h2>
-          <details>
-            <summary>
-              What you’ll learn <ChevronDown size={18} aria-hidden="true" />
-            </summary>
-            <ul>
-              {course.outcomes.map((outcome) => (
-                <li key={outcome}>{outcome}</li>
-              ))}
-            </ul>
-          </details>
-          {course.id === "algorithms-data-structures" && (
-            <details>
-              <summary>
-                Decision games <ChevronDown size={18} aria-hidden="true" />
-              </summary>
-              <div className="course-extra-links">
-                {intuitionTopics.map((topic) => (
-                  <RouteLink
-                    key={topic.id}
-                    to={`/courses/${course.id}/lessons/${topic.lessonIds[0]}`}
-                    onNavigate={onNavigate}
-                  >
-                    {topic.title} <ChevronRight size={16} aria-hidden="true" />
-                  </RouteLink>
-                ))}
-              </div>
-            </details>
-          )}
-          <div className="course-extra-links">
-            <RouteLink to="/practice" onNavigate={onNavigate}>
-              Coding practice <ArrowRight size={18} aria-hidden="true" />
-            </RouteLink>
-            <RouteLink to="/courses/dynamic-programming" onNavigate={onNavigate}>
-              Dynamic programming <ArrowRight size={18} aria-hidden="true" />
-            </RouteLink>
-          </div>
-        </aside>
-      </div>
-    </section>
-  );
-}
+export { CoursePage } from "./CourseMap";
 
 export function CourseLessonPage({
   course,
@@ -221,12 +61,17 @@ export function CourseLessonPage({
   onAnswer: (quizId: string, optionId: string) => void;
 }) {
   const selectedLesson = findLesson(course, lessonId);
-  const lessons = courseLessons(course);
+  const lessons = lessonsInOrder(course), kit = course.id === algorithmsId ? algorithmLesson(lessonId) : undefined;
   const courses = useCourses();
-  const key = lessonKey(course.id, lessonId), record = courses.lessons[key], said = record?.said;
-  const onSay = (block: string, text: string) => { changeCourses((all) => sayBack(all, key, block, text)); };
+  const key = lessonKey(course.id, lessonId), record = courses.lessons[key];
   const met = new Set(courses.words.flatMap((word) => (word.startsWith(`${course.id}/`) ? [word.slice(course.id.length + 1)] : [])));
-  const surroundings = useMemo(() => ({ terms: termMap(algorithmWords), onNavigate, onMeet: (term: string) => { changeCourses((all) => meetWord(all, course.id, term)); } }), [course.id, onNavigate]);
+  const surroundings = useMemo(() => ({
+    terms: termMap(algorithmWords), first: record?.first, said: record?.said, onNavigate,
+    onMeet: (term: string) => { changeCourses((all) => meetWord(all, course.id, term)); },
+    onAnswer: (block: string, right: boolean) => { changeCourses((all) => answer(all, key, block, right)); },
+    onSay: (block: string, text: string) => { changeCourses((all) => sayBack(all, key, block, text)); },
+    machine: (id: string) => { const one = findMachine(id); return one && { title: one.title, part: one.part, built: !!getWorkshop().machines[one.id]?.builtAt }; },
+  }), [course.id, key, record, onNavigate]);
 
   if (!selectedLesson) {
     return (
@@ -248,11 +93,11 @@ export function CourseLessonPage({
   const hasPassedCheck = quizBlocks.every((block) => results[block.id]?.correct);
   const lessonComplete = Boolean(enrollment?.completedLessons[selectedLesson.id]);
   const courseComplete = remaining.length === 0;
-  const relatedProblemIds = new Set(techniqueProblemIds(selectedLesson.id));
-  const relatedProblems = codingProblems.filter((problem) => relatedProblemIds.has(problem.id));
+  const relatedProblems = problemsForLesson(selectedLesson.id);
   const prerequisiteLessons = (selectedLesson.prerequisites ?? []).flatMap((id) => {
     const prerequisite = findLesson(course, id);
-    return prerequisite ? [prerequisite] : [];
+    // Only what's already been taught. Sending somebody ahead to get ready isn't much help.
+    return prerequisite && lessons.indexOf(prerequisite) < lessonIndex ? [prerequisite] : [];
   });
   const techniqueLesson = getTechniqueLesson(selectedLesson.id);
   const guide = techniqueLesson ? undefined : getLessonLearningGuide(selectedLesson);
@@ -262,6 +107,8 @@ export function CourseLessonPage({
   const readings = blocks.filter((block): block is TextBlock => block.kind === "text");
   const labs = blocks.filter((block) => block !== primaryBlock && (block.kind === "lab" || block.kind === "project"));
   const scripts = blocks.filter((block): block is AudioBlock => block.kind === "audio");
+  // A rebuilt lesson already moves, so the old stage maps stay behind. Anything you write or build comes along.
+  const kept = kit ? labs.filter((block) => block.kind === "project" || (block.kind === "lab" && block.renderer.component === "coding-lab")) : labs;
   const further = blocks.filter((block) => block !== primaryBlock && block.kind !== "audio" && !readings.includes(block as TextBlock) && !quizBlocks.includes(block as QuizBlock) && !labs.includes(block));
   const seen = new Set<string>();
   const words = (text: string) => linkTerms(text, algorithmWords, seen);
@@ -274,10 +121,26 @@ export function CourseLessonPage({
   function finish() {
     if (!enrollment) onEnroll(course.id);
     onCompleteLesson(course.id, lessonId);
+    changeCourses((all) => finishLesson(all, key));
   }
 
+  // The same end for every lesson: the check that counts, then somewhere to use it.
+  const checking: PlayerSection[] = quizBlocks.length ? [{ id: "check", title: "Check yourself", content: <div className="ck-read ck-stackup">{quizBlocks.map((quiz, i) => { const final = kit?.final?.[i]; return <section key={quiz.id} id={quiz.id} className="ck-task">{final ? <Choices ask={final.ask} choices={final.choices} solved={results[quiz.id]?.correct} onTry={(pick) => onAnswer(quiz.id, final.choices[pick].right ? quiz.correctOptionId : quiz.options.find((option) => option.id !== quiz.correctOptionId)!.id)} /> : <Choices ask={quiz.question} solved={results[quiz.id]?.correct} choices={quiz.options.map((option) => (option.id === quiz.correctOptionId ? { text: option.label, right: true, why: quiz.feedback } : { text: option.label, why: quiz.optionFeedback?.[option.id] ?? quiz.incorrectFeedback }))} onTry={(pick) => onAnswer(quiz.id, quiz.options[pick].id)} />}</section>; })}</div> }] : [];
+  const using = <>
+    {kept.length > 0 && <div className="ck-host course-lesson-view">{kept.map(show)}</div>}
+    {kit && <div className="ck-host course-lesson-view"><IntuitionLesson lessonId={selectedLesson.id} brief /></div>}
+    {relatedProblems.length > 0 && <section className="ck-read ck-list" aria-label="Practice these techniques"><h3>Problems that use it</h3><ul>{relatedProblems.map((problem) => <li key={problem.id}><RouteLink to={`/practice/${problem.id}`} onNavigate={onNavigate}><span>{problem.title}<small>{problem.category}, {problem.difficulty.toLowerCase()}</small></span><ChevronRight size={20} aria-hidden="true" /></RouteLink></li>)}</ul></section>}
+    {!!selectedLesson.sources?.length && <details key={lessonId} className="ck-fold ck-read"><summary>Lesson sources</summary><ul className="ck-sources">{selectedLesson.sources.map((source) => <li key={source.id}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a><span>{source.section}. {source.scope}</span></li>)}</ul></details>}
+  </>;
+  const programs = blocks.filter((block): block is CodeTraceBlock => block.kind === "code-trace");
+  const rebuilt: PlayerSection[] = kit ? [
+    ...kit.sections.map((section) => ({ id: section.id, title: section.title, content: <Blocks blocks={section.blocks} /> })),
+    ...(programs.length ? [{ id: "program", title: "All of it, in code", content: <CodeListing blocks={programs} /> }] : []),
+    ...checking,
+    ...(kept.length || relatedProblems.length || intuitionForLesson(selectedLesson.id) ? [{ id: "yours", title: "Use it", content: using }] : []),
+  ] : [];
   const reading = readings.map((block, i) => ({ id: block.id, title: i === 0 ? "The idea" : block.title, content: <><BlockView block={{ kind: "say", text: block.body.map(words) }} />{i === 0 && guide && <><BlockView block={{ kind: "say", text: [words(guide.mentalModel)] }} /><BlockView block={{ kind: "aside", tone: "why", title: "Why it works", text: words(guide.why) }} /></>}</> }));
-  const sections: PlayerSection[] = [
+  const sections: PlayerSection[] = kit ? rebuilt : [
     ...(reading.length ? reading : guide ? [{ id: "idea", title: "The idea", content: <><BlockView block={{ kind: "say", text: [words(selectedLesson.summary), words(guide.mentalModel)] }} /><BlockView block={{ kind: "aside", tone: "why", title: "Why it works", text: words(guide.why) }} /></> }] : []),
     ...(primaryBlock ? [{ id: "see", title: "See it move", content: <div className="ck-host course-lesson-view">{show(primaryBlock)}</div> }] : []),
     ...(guide || further.length || scripts.length ? [{ id: "through", title: "Go through it", content: <>
@@ -286,39 +149,38 @@ export function CourseLessonPage({
       {further.length > 0 && <div className="ck-host course-lesson-view">{further.map(show)}</div>}
       {guide && <BlockView block={{ kind: "aside", tone: "wild", title: "Easy to get wrong", text: words(guide.commonTrap) }} />}
       <div className="ck-host course-lesson-view"><IntuitionLesson lessonId={selectedLesson.id} /></div></> }] : []),
-    ...(quizBlocks.length ? [{ id: "check", title: "Check yourself", content: <div className="ck-read ck-stackup">{quizBlocks.map((quiz) => <section key={quiz.id} id={quiz.id} className="ck-task"><Choices ask={quiz.question} solved={results[quiz.id]?.correct} choices={quiz.options.map((option) => (option.id === quiz.correctOptionId ? { text: option.label, right: true, why: quiz.feedback } : { text: option.label, why: quiz.optionFeedback?.[option.id] ?? quiz.incorrectFeedback }))} onTry={(i) => onAnswer(quiz.id, quiz.options[i].id)} /></section>)}</div> }] : []),
+    ...checking,
     { id: "yours", title: "Make it yours", content: <>
-      {guide && <CourseProvider value={{ terms: termMap(algorithmWords), said, onSay }}><BlockView block={{ kind: "explain", id: "say", ask: guide.explainBack, ours: words(guide.mentalModel) }} /></CourseProvider>}
-      {labs.length > 0 && <div className="ck-host course-lesson-view">{labs.map(show)}</div>}
+      {guide && <BlockView block={{ kind: "explain", id: "say", ask: guide.explainBack, ours: words(guide.mentalModel) }} />}
       {guide && <BlockView block={{ kind: "aside", tone: "why", title: "Try this next", text: words(guide.practicePrompt) }} />}
-      {relatedProblems.length > 0 && <section className="ck-read ck-list" aria-label="Practice these techniques"><h3>Problems that use it</h3><ul>{relatedProblems.map((problem) => <li key={problem.id}><RouteLink to={`/practice/${problem.id}`} onNavigate={onNavigate}><span>{problem.title}<small>{problem.category}, {problem.difficulty.toLowerCase()}</small></span><ChevronRight size={20} aria-hidden="true" /></RouteLink></li>)}</ul></section>}
-      {!!selectedLesson.sources?.length && <details key={lessonId} className="ck-fold ck-read"><summary>Lesson sources</summary><ul className="ck-sources">{selectedLesson.sources.map((source) => <li key={source.id}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a><span>{source.section}. {source.scope}</span></li>)}</ul></details>}
+      {using}
     </> },
   ];
+  const used = new Set(kit?.sections.flatMap((section) => section.blocks.flatMap((block) => wordsIn(block).flatMap(termsIn))));
   const place = `/courses/${course.id}`;
 
   return (
     <CourseProvider value={surroundings}>
       <LessonPlayer
         key={lessonId}
-        title={selectedLesson.title}
-        promise={selectedLesson.summary}
+        title={kit?.title ?? selectedLesson.title}
+        promise={kit ? `By the end you can ${kit.promise}.` : selectedLesson.summary}
         picture={<PartImage part={partForLesson(selectedLesson)} size={250} />}
         back={{ href: place, label: `Back to ${course.title}. Your place is kept.` }}
-        terms={algorithmWords.filter((term) => seen.has(term.id) || met.has(term.id))}
+        terms={algorithmWords.filter((term) => seen.has(term.id) || used.has(term.id) || met.has(term.id))}
         met={met}
         onNavigate={onNavigate}
         opened={lessonComplete ? 0 : (record?.section ?? 0)}
         onOpen={(section) => changeCourses((all) => openSection(all, key, section))}
-        notice={<>{notice && <StateNotice error>{notice}</StateNotice>}{prerequisiteLessons.length > 0 && <nav className="ck-before" aria-label="Before this lesson"><span>It helps to know</span>{prerequisiteLessons.map((one) => <RouteLink key={one.id} to={`${place}/lessons/${one.id}`} onNavigate={onNavigate}>{one.title}</RouteLink>)}</nav>}</>}
+        notice={<>{notice && <StateNotice error>{notice}</StateNotice>}{prerequisiteLessons.length > 0 && <nav className="ck-before" aria-label="Before this lesson"><span>It helps to know</span>{prerequisiteLessons.map((one) => <RouteLink key={one.id} to={`${place}/lessons/${one.id}`} onNavigate={onNavigate}>{algorithmLesson(one.id)?.title ?? one.title}</RouteLink>)}</nav>}</>}
         sections={sections}
         ending={<><div className="ck-finish"><CoursePicture picture="apprentice-reading" size={230} /><div>
           <h2 tabIndex={-1}>{courseComplete ? "That’s the whole course" : lessonComplete ? "Lesson done" : hasPassedCheck ? "Ready to call it done?" : "One thing left"}</h2>
-          <ul>{selectedLesson.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>
-          <p>{lessonComplete ? `${lessons.length - remaining.length} of ${lessons.length} lessons done.` : hasPassedCheck ? "It’ll go on your course map." : "Answer the check above, then it’s done. You can leave it and move on too."}</p>
+          <ul>{kit ? kit.keeps.map((keep) => <li key={keep.id}><Rich>{keep.idea}</Rich></li>) : selectedLesson.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>
+          <p>{lessonComplete ? `${lessons.length - remaining.length} of ${lessons.length} lessons done.` : hasPassedCheck ? kit ? "It’ll come back as a quick question in a day or two, so you don’t have to write it down." : "It’ll go on your course map." : "Answer the check above, then it’s done. You can leave it and move on too."}</p>
           <div className="ck-keys">
             {!lessonComplete && <Button onClick={finish} disabled={!hasPassedCheck}>Mark it done</Button>}
-            {lessonComplete && !courseComplete && nextLesson && <ActionLink href={`${place}/lessons/${nextLesson.id}`} onNavigate={onNavigate}>Next: {nextLesson.title}</ActionLink>}
+            {lessonComplete && !courseComplete && nextLesson && <ActionLink href={`${place}/lessons/${nextLesson.id}`} onNavigate={onNavigate}>Next: {algorithmLesson(nextLesson.id)?.title ?? nextLesson.title}</ActionLink>}
             {courseComplete && <ActionLink href="/progress" onNavigate={onNavigate}>See your progress</ActionLink>}
             {!courseComplete && <ActionLink variant="quiet" href={place} onNavigate={onNavigate}>Back to the course</ActionLink>}
           </div></div></div><TopicGame topic={`lesson:${selectedLesson.id}`} onNavigate={onNavigate} /></>}

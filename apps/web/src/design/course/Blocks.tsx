@@ -27,6 +27,7 @@ export function BlockView({ block }: { block: Block }) {
     case "sort": return <Sort block={block} />;
     case "model": return <Model block={block} />;
     case "worked": return <Worked block={block} />;
+    case "drive": return <Drive block={block} />;
     case "aside": return <aside className="ck-aside" data-tone={block.tone}>{block.picture && <CoursePicture picture={block.picture} size={120} />}<div><h3>{block.title}</h3><p><Rich>{block.text}</Rich></p></div></aside>;
     case "machine": return <MachineLink block={block} />;
     case "explain": return <Explain block={block} />;
@@ -171,6 +172,30 @@ export function Worked({ block }: { block: Of<"worked"> }) {
   return <section className="ck-worked"><h3>{block.title}</h3><p className="ck-worked-problem"><Rich>{block.problem}</Rich></p>
     <ol>{block.steps.slice(0, at + 1).map((one, i) => <li key={i} data-yours={one.yours ? true : undefined}><p><Rich>{one.say}</Rich></p>{one.yours && <Choices ask={one.yours.ask} choices={one.yours.choices} onFirst={(right) => { first.current.push(right); if (first.current.length === asked) onAnswer?.(block.id, first.current.every(Boolean)); }} onRight={() => setSolved((all) => [...all, i])} />}</li>)}</ol>
     {at < block.steps.length - 1 && open && <div className="ck-keys"><Button onClick={() => setAt(at + 1)}>{block.steps[at + 1].yours ? "Your turn" : "Next step"}<ArrowRight size={20} aria-hidden="true" /></Button></div>}
+  </section>;
+}
+
+/** The method waits for you. A right move moves the drawing, and a wrong one says what it would break. */
+export function Drive({ block }: { block: Of<"drive"> }) {
+  const { onAnswer } = useCourse();
+  const [at, setAt] = useState(0), [tried, setTried] = useState<number[]>([]), [slips, setSlips] = useState(0);
+  const panel = useRef<HTMLDivElement>(null), over = at === block.turns.length, turn = block.turns[at];
+  const wrong = tried.at(-1), made = at > 0 ? block.turns[at - 1].choices.find((choice) => choice.right) : undefined;
+  function move(i: number) {
+    if (!turn.choices[i].right) { setTried([...tried, i]); setSlips(slips + 1); return; }
+    if (at === block.turns.length - 1) onAnswer?.(block.id, slips === 0);
+    setTried([]); setAt(at + 1);
+    requestAnimationFrame(() => panel.current?.querySelector<HTMLElement>("button:not(:disabled)")?.focus({ preventScroll: true }));
+  }
+  return <section className="ck-walk ck-drive" aria-label={block.title}>
+    <FigureView figure={block.figure} frame={at} />
+    <div className="ck-walk-words bb-on-surface" ref={panel}>
+      <div className="ck-walk-head"><h3>{block.title}</h3><StepTube steps={block.turns.length + 1} current={at} /></div>
+      <div className="ck-drive-said" role="status">{wrong !== undefined ? <p key={`${at}w${tried.length}`} data-mark="wrong"><X size={20} strokeWidth={3} aria-hidden="true" /><span><strong>Not that one.</strong> <Rich>{turn.choices[wrong].why}</Rich></span></p>
+        : made ? <p key={at} data-mark="right"><Check size={20} strokeWidth={3} aria-hidden="true" /><span><Rich>{made.why}</Rich></span></p> : <p><span><Rich>{block.text}</Rich></span></p>}</div>
+      {over ? <><p className="ck-drive-done"><Rich>{block.done}</Rich></p><div className="ck-keys"><Button variant="secondary" onClick={() => { setAt(0); setSlips(0); setTried([]); }}>Run it again</Button></div></>
+        : <fieldset className="ck-moves"><legend><Rich>{turn.ask}</Rich></legend><div>{turn.choices.map((choice, i) => <button key={i} type="button" disabled={tried.includes(i)} data-mark={tried.includes(i) ? "wrong" : undefined} onClick={() => move(i)}><Rich flat>{choice.text}</Rich></button>)}</div></fieldset>}
+    </div>
   </section>;
 }
 

@@ -200,7 +200,7 @@ function AppContent() {
       const kit = kitCourse(route.courseId);
       if (kit) return <KitCoursePage key={kit.id} course={kit} onNavigate={navigate} />;
       if (route.courseId !== course.id) return <MissingPage kind="course" onNavigate={navigate} />;
-      return <CoursePage course={course} enrollment={enrollment} onNavigate={navigate} onEnroll={enrollCourse} />;
+      return <CoursePage course={course} enrollment={enrollment} onNavigate={navigate} />;
     }
     if (route.name === "feed") {
       if (!route.biteId) return <DiscoveryFeed course={course} onNavigate={navigate} />;

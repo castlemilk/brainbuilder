@@ -18,8 +18,20 @@ export type Term = { id: string; word: string; means: Words; more?: Words; also?
 
 /* ---------- Figures: one drawing, several states ---------- */
 export type Mark = "plain" | "now" | "keep" | "gone" | "good" | "bad";
-export type Cell = { text: string; mark?: Mark; under?: string };
-export type CellsFrame = { cells: readonly Cell[]; pointers?: readonly { at: number; label: string }[]; count?: { label: string; value: number | string } };
+/** Give a cell an id and it keeps being the same thing from step to step, so a swap is seen as a swap. */
+export type Cell = { text: string; mark?: Mark; under?: string; id?: string };
+export type Pointer = { at: number; label: string };
+/** A frame drawn round a stretch of cells, both ends included. */
+export type Span = { from: number; to: number; label?: string };
+export type Count = { label: string; value: number | string };
+export type RowFrame = { cells: readonly Cell[]; pointers?: readonly Pointer[]; span?: Span };
+export type CellsFrame = RowFrame & { count?: Count };
+export type RowsFrame = { rows: readonly (RowFrame & { name: string })[]; count?: Count };
+export type GridFrame = { head?: readonly string[]; rows: readonly { name?: string; cells: readonly Cell[] }[]; count?: Count };
+/** `x` and `y` are percentages. A node keeps its id, so moving one is seen. */
+export type NetNode = { id: string; text: string; x: number; y: number; mark?: Mark; note?: string };
+export type NetLink = { from: string; to: string; mark?: Mark; label?: string; /** Curves away from the straight line, for links that go back. */ bend?: number };
+export type NetFrame = { nodes: readonly NetNode[]; links: readonly NetLink[]; pointers?: readonly { at: string; label: string }[]; count?: Count; /** Things kept on the side, such as a queue or the answer so far. */ kept?: readonly { label: string; items: readonly string[] }[] };
 export type Line = { id: string; label: string; points: readonly (readonly [number, number])[] };
 export type ChartFrame = { show: readonly string[]; at?: number };
 export type FlowNode = { id: string; label: string; detail?: string; x: number; y: number; picture?: PictureId };
@@ -28,7 +40,13 @@ export type Spot = { id: string; x: number; y: number; label: string; body: Word
 export type Bar = { label: string; value: number; shown?: string; mark?: "plain" | "now" | "good" | "bad" };
 export type Figure =
   /** A row of things in order: lists, lines, timelines of steps. */
-  | { kind: "cells"; label: string; frames: readonly CellsFrame[] }
+  | { kind: "cells"; label: string; /** Draw each number as tall as it's worth. */ tall?: boolean; frames: readonly CellsFrame[] }
+  /** Several rows together: what goes in, what's kept on the side, and what comes out. */
+  | { kind: "rows"; label: string; frames: readonly RowsFrame[] }
+  /** Small squares in rows and columns: a map, a board, or answers filled in one by one. */
+  | { kind: "grid"; label: string; frames: readonly GridFrame[] }
+  /** Things and the links between them: chains, trees and networks. */
+  | { kind: "net"; label: string; arrows?: boolean; /** Height for its width. 0.5 unless it needs more. */ tall?: number; frames: readonly NetFrame[] }
   /** Lines on axes. `at` puts a marker on the lines and reads them out. */
   | { kind: "chart"; label: string; x: { label: string; max: number }; y: { label: string; max: number }; lines: readonly Line[]; frames: readonly ChartFrame[] }
   /** Places and the ways between them: cycles, chains of cause, decisions. */
@@ -71,6 +89,8 @@ export type Block = OnItsOwn & (
   | { kind: "model"; id: string; title: string; text: Words; knobs: readonly Knob[]; figure: (knobs: Knobs) => Figure; says: (knobs: Knobs) => string; goal?: { text: Words; met: (knobs: Knobs) => boolean; done: Words } }
   /** An example worked through with you. The later steps are yours. */
   | { kind: "worked"; id: string; title: string; problem: Words; steps: readonly WorkedStep[] }
+  /** You run it. The drawing waits for your move and changes when it's right, so frame n waits for turn n. */
+  | { kind: "drive"; id: string; title: string; text: Words; figure: Figure; turns: readonly { ask: Words; choices: readonly Choice[] }[]; done: Words }
   | { kind: "aside"; tone: "why" | "wild" | "story"; title: string; text: Words; picture?: PictureId }
   | { kind: "machine"; machine: string; text: Words }
   /** Say it back. Kept with the lesson, never marked. */
@@ -89,6 +109,8 @@ export type KitLesson = {
   minutes: number; picture?: PictureId;
   sections: readonly Section[];
   keeps: readonly Keep[];
+  /** The check that counts towards finishing, for lessons that had one before they were rebuilt. */
+  final?: readonly { ask: Words; choices: readonly Choice[] }[];
 };
 export type KitSource = { title: string; by: string; url: string; for: string };
 export type KitCourse = {

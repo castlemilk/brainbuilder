@@ -1,3 +1,4 @@
+import { readEnrollment } from "../paths/enrollment";
 import { buildAlgorithmsDataStructuresCourse, type Course } from "@brainbuilder/courseware";
 import { keepAnswered } from "@brainbuilder/courseware/kit";
 import { dayOf, isLearning, nextPosts, postsAreReadable, postsKey, readPosts, seePost, type FeedOptions, type MicroLesson, type Placed, type PostMemory } from "@brainbuilder/learning-model";
@@ -26,7 +27,7 @@ const step = 6;
 
 function start(profile: Parameters<typeof tastesFrom>[0], lessons: readonly MicroLesson[], course?: Course): Feed {
   course ??= longCourse ??= buildAlgorithmsDataStructuresCourse();
-  const sources = postSources({ workshop: getWorkshop(), courses: getCourses(), progress: getProgress(), lessons, course });
+  const sources = postSources({ workshop: getWorkshop(), courses: getCourses(), progress: getProgress(), lessons, course, enrollment: course && readEnrollment(course).enrollment });
   const options = { tastes: tastesFrom(profile), memory: getPosts(), visit: getVisit(), seed: dayOf(Date.now()) };
   return { id: ++made, posts: new Map(sources.map((post) => [post.id, post])), given: nextPosts(sources, [], step, options), options, at: 0, reached: 0, over: false };
 }

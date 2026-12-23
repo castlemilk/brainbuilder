@@ -1,3 +1,4 @@
+import { algorithmOrder, algorithmsKit } from "@brainbuilder/courseware/kit";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -207,14 +208,13 @@ describe("Brainbuilder web app", () => {
     expect(window.location.pathname).toBe("/courses/algorithms-data-structures");
     expect(screen.getByRole("heading", { level: 1, name: /algorithms & data structures/i })).toBeInTheDocument();
     const coverage = courseware.computeCourseCoverage(buildAlgorithmsDataStructuresCourse());
-    expect(screen.getByText(`${coverage.unitCount} units`)).toBeInTheDocument();
-    expect(screen.getByText(`${coverage.lessonCount} micro lessons`)).toBeInTheDocument();
-    await user.click(screen.getByText("What you’ll learn"));
-    for (const outcome of buildAlgorithmsDataStructuresCourse().outcomes) {
+    expect(screen.getByText(new RegExp(`${coverage.lessonCount} short lessons`))).toBeInTheDocument();
+    await user.click(screen.getByText("What you’ll be able to do"));
+    for (const outcome of algorithmsKit.can) {
       expect(screen.getByText(outcome)).toBeInTheDocument();
     }
 
-    await user.click(screen.getByText("Sorting, Searching & Selection"));
+    await user.click(screen.getByText("Searching"));
     await user.click(screen.getByRole("link", { name: /binary search invariants/i }));
     expect(window.location.pathname).toBe("/courses/algorithms-data-structures/lessons/binary-search-invariants");
     expect(screen.getByRole("heading", { level: 1, name: /binary search invariants/i })).toBeInTheDocument();
@@ -242,7 +242,7 @@ describe("Brainbuilder web app", () => {
     expect(screen.getByText(/inorder preserved/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole("link", { name: /^back to algorithms/i }));
-    await user.click(screen.getByText("Dynamic Programming & Greedy Strategy"));
+    await user.click(screen.getByText("Never work it out twice"));
     await user.click(screen.getByRole("link", { name: /dp grid fill/i }));
     openAll();
     expect(screen.getByRole("img", { name: /dp grid fill/i })).toBeInTheDocument();
@@ -250,7 +250,7 @@ describe("Brainbuilder web app", () => {
     expect(screen.getByText(/dependencies satisfied/i)).toBeInTheDocument();
   });
 
-  it("renders an animated teaching stage for every algorithms lesson", () => {
+  it("has something that moves in every algorithms lesson", () => {
     const course = buildAlgorithmsDataStructuresCourse();
     const lessons = course.units.flatMap((unit) => unit.lessons);
 
@@ -259,8 +259,8 @@ describe("Brainbuilder web app", () => {
       const view = render(<App />);
       openAll();
 
-      const stage = document.querySelector("[data-animated-stage], [data-animated-diagram]");
-      expect(stage, `${lesson.id} should expose a stateful animated learning stage`).not.toBeNull();
+      const stage = document.querySelector(".ck-walk, .ck-model, [data-animated-stage], [data-animated-diagram]");
+      expect(stage, `${lesson.id} should have something that moves`).not.toBeNull();
 
       view.unmount();
     }
@@ -301,11 +301,11 @@ describe("Brainbuilder web app", () => {
   });
 
   it("deduplicates shared controls inside generic animated stages", () => {
-    window.history.pushState({}, "", "/courses/algorithms-data-structures/lessons/linked-list-pointers");
+    window.history.pushState({}, "", "/courses/algorithms-data-structures/lessons/bfs-dfs-frontiers");
     render(<App />);
     openAll();
 
-    const labStage = document.querySelector("[data-animated-stage='linked-list-lab']");
+    const labStage = document.querySelector("[data-animated-stage='frontier-lab']");
     expect(labStage).not.toBeNull();
     const article = labStage?.closest("article");
     expect(article).not.toBeNull();
@@ -593,9 +593,7 @@ describe("Brainbuilder web app", () => {
     window.history.pushState({}, "", "/courses/algorithms-data-structures");
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: /enroll in course/i }));
-    expect(screen.getByText(/enrolled/i)).toBeInTheDocument();
-    await user.click(screen.getByRole("link", { name: /start first lesson/i }));
+    await user.click(screen.getByRole("link", { name: /start the first lesson/i }));
 
     expect(window.location.pathname).toBe("/courses/algorithms-data-structures/lessons/big-o-as-shape");
     openAll();
@@ -616,8 +614,7 @@ describe("Brainbuilder web app", () => {
     window.history.pushState({}, "", "/courses/algorithms-data-structures");
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: /enroll in course/i }));
-    await user.click(screen.getByText("Capstone Interview Arcade"));
+    await user.click(screen.getByText("Putting it together"));
     await user.click(screen.getByRole("link", { name: /capstone arcade/i }));
 
     expect(screen.getByRole("heading", { level: 1, name: /capstone arcade/i })).toBeInTheDocument();
@@ -679,9 +676,9 @@ describe("Brainbuilder web app", () => {
     localStorage.setItem("brainbuilder.course-enrollments", JSON.stringify({ [course.id]: { status: "active", completedLessons: Object.fromEntries(oldLessons.map(lesson => [lesson.id, true])) } }));
     window.history.pushState({}, "", `/courses/${course.id}`);
     render(<App />);
-    expect(screen.queryByText(/^course complete$/i)).toBeNull();
-    expect(screen.getByRole("link", { name: /continue learning/i })).toHaveAttribute("href", `/courses/${course.id}/lessons/${courseware.techniqueLessons[0]!.id}`);
-    expect(screen.getByText(`${oldLessons.length}/${course.units.flatMap(unit => unit.lessons).length} lessons complete`)).toBeInTheDocument();
+    expect(screen.queryByText(/all done/i)).toBeNull();
+    expect(screen.getByRole("link", { name: /carry on/i })).toHaveAttribute("href", `/courses/${course.id}/lessons/${algorithmOrder.find((id) => courseware.getTechniqueLesson(id))}`);
+    expect(screen.getByText(new RegExp(`${oldLessons.length} of ${algorithmOrder.length} done`))).toBeInTheDocument();
   });
 
   it("routes the dedicated DP course and individual workshops before the algorithms course", async () => {
