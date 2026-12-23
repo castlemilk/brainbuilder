@@ -11,6 +11,7 @@ const paths = [
   "/topics/data-structures",
   "/courses/algorithms-data-structures",
   "/courses/finding-things-fast",
+  "/courses/inside-the-earth",
   "/courses/dynamic-programming",
   "/play",
   "/play?lab=dijkstra-frontier-lab",

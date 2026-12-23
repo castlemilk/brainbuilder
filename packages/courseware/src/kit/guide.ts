@@ -32,6 +32,9 @@ export const figureGuide: Record<Figure["kind"], Guide> = {
   code: { name: "Code", use: "The lines being talked about.", care: "Fifteen lines at most, with the current ones lit." },
   timeline: { name: "Timeline", use: "When things happened.", care: "Gaps in time are said out loud." },
   table: { name: "Table", use: "Several things against the same few questions.", care: "Three columns, or it won’t fit a phone." },
+  earth: { name: "3D Earth", use: "Anything about where something is on the Earth, or inside it.", care: "It turns with a drag. Say what to look for, and keep the crust’s true thickness in the caption." },
+  waves: { name: "Waves through the Earth", use: "How we know what’s down there.", care: "The paths are worked out from real speeds. Show the quiet patch before you explain it." },
+  ground: { name: "Moving ground", use: "What happens where two plates meet, or over a hot spot.", care: "One scene, moved along step by step. The scale isn’t real, so say so." },
   pair: { name: "Pair", use: "Two drawings that move together, like code and its list.", care: "Both have to change on the same step." },
 };
 const blocksOf = (course: KitCourse) => course.lessons.flatMap((lesson) => lesson.sections.flatMap((section) => section.blocks));

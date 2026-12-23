@@ -36,6 +36,8 @@ Write to one person. Short sentences, everyday words, and the name for a thing a
 
 Give a diagram one frame for each step, and nothing in the page has to know how it moves. When a number can be worked out, work it out: `halvingFrames`, `scanFrames` and `storm` run the thing they explain, so the drawing and the words can't disagree. When a number comes from somewhere, name the source in the course's `sources`.
 
+Three drawings are about the Earth. `earth` is a 3D globe that turns, opens up, takes a probe down and shows where plates meet; where there's no WebGL, a flat slice stands in. `waves` traces an earthquake's waves through the real speeds at each depth (`kit/earth.ts`), so the quiet ring falls where it really does. `ground` is a slice of ground that moves along by step. The land and the plate edges are in `kit/atlas.ts`.
+
 Meaning never rests on colour alone. Marks change shape, get a tick or a cross, or are said in words for screen readers.
 
 ## Adding it to the app

@@ -7,9 +7,9 @@ const find = <K extends Block["kind"]>(kind: K, id: string) => blocks.find((bloc
 describe("the courses", () => {
   it.each(kitCourses.map((course) => [course.id, course] as const))("%s has nothing that would confuse a reader", (_, course) => expect(courseFaults(course)).toEqual([]));
   it("uses every kind of block somewhere, so the pattern course shows them all", () => {
-    expect([...new Set(blocks.map((block) => block.kind))].sort()).toEqual(["aside", "check", "depth", "explain", "figure", "guess", "machine", "model", "order", "say", "sort", "trap", "walk", "worked"]);
+    expect([...new Set(blocks.map((block) => block.kind))].sort()).toEqual(["aside", "check", "depth", "drive", "explain", "figure", "guess", "machine", "model", "order", "say", "sort", "trap", "walk", "worked"]);
     const drawn = new Set(blocks.flatMap((block) => { const figure = figureIn(block); return figure ? [figure.kind, ...(figure.kind === "pair" ? figure.figures.map((one) => one.kind) : [])] : []; }));
-    expect([...drawn].sort()).toEqual(["bars", "cells", "chart", "code", "compare", "flow", "pair", "picture", "table", "timeline"]);
+    expect([...drawn].sort()).toEqual(["bars", "cells", "chart", "code", "compare", "earth", "flow", "ground", "pair", "picture", "table", "timeline", "waves"]);
   });
   it("asks something in every section but the first look at a topic", () => {
     for (const course of kitCourses) for (const lesson of course.lessons) expect(lesson.sections.filter((section) => section.blocks.some((block) => asks(block) || block.kind === "model")).length, lesson.id).toBeGreaterThanOrEqual(3);
