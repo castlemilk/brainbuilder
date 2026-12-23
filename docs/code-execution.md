@@ -1,4 +1,4 @@
-Brainbuilder coding exercises share a JavaScript/Python editor contract across web and mobile. The server owns grading: callers send only a problem ID, language, source and run mode. Public samples and private tests come from the canonical curriculum catalog. The public API image contains no grading catalog. Trusted tests are supplied through an API-only read-only Kubernetes Secret; reference solutions are stripped from that Secret and never returned by this API.
+Brainbuilder coding exercises share one contract across web and mobile. The server owns grading: callers send only a problem ID, language, source and run mode. Public samples and private tests come from the canonical curriculum catalog. The public API image contains no grading catalog. Trusted tests are supplied through an API-only read-only Kubernetes Secret; reference solutions are stripped from that Secret and never returned by this API.
 
 Run locally from the repository root:
 
@@ -18,7 +18,26 @@ POST /api/code/run
 
 `sample` runs visible tests; `submit` runs all trusted tests. Responses include overall status, counts, ordered case results, visible stdout and elapsed milliseconds. Private cases reveal only ID, generic label, pass/fail and a generic error when necessary. Public and private cases execute in **different disposable containers/jobs**, so public output cannot reveal private inputs by inspecting the container's environment or filesystem. Expected answers never enter a worker.
 
-The API accepts at most 32 KiB of code and 40 KiB of JSON, allows two submissions at a time and 30 runs per remote IP per minute, and caps each request at 35 seconds. The rate limiter intentionally ignores untrusted forwarded headers. The provided deployment uses one API replica; use a shared queue/rate store before increasing replicas. Each worker has a 22 second batch budget, a 3 second case timeout, bounded output, a 32 task watchdog, process/CPU/file-descriptor/file-size limits and fresh child processes per case. Workers run as dedicated UID 61187 with a read-only root filesystem, dropped capabilities, no privilege escalation, no service token, limited scratch storage, 192 MiB memory and half a CPU. Local Docker also restricts PIDs to 32.
+The API accepts at most 32 KiB of code and 40 KiB of JSON, allows two submissions at a time and 30 runs per remote IP per minute, and caps each request at 35 seconds, or 55 for the three languages that are compiled. The rate limiter intentionally ignores untrusted forwarded headers. The provided deployment uses one API replica; use a shared queue/rate store before increasing replicas. Each worker has a 22 second batch budget, a 3 second case timeout, bounded output, a 32 task watchdog, process/CPU/file-descriptor/file-size limits and fresh child processes per case. Workers run as dedicated UID 61187 with a read-only root filesystem, dropped capabilities, no privilege escalation, no service token, limited scratch storage, 192 MiB memory and half a CPU. Local Docker also restricts PIDs to 32.
+
+## Java, C++ and Go
+
+These are compiled once in each container, then run as a fresh process per case like the other two. Compiling gets 12 seconds and may write files up to 12 MiB. It shares the 22 second batch budget, and nothing else changes: the same memory, process, network and filesystem limits hold. `/tmp` still can't run anything, so C++ and Go programs are handed over as sealed in-memory files.
+
+`backend/runner/languages` holds what never changes between runs: a caller for each language that turns the arguments into its own types and the answer back into JSON. The image compiles it once with `prepare.sh`, using the same compilers the answers will meet. Learners write only the function (Java's sits in `class Solution`). Common Java and C++ libraries are there without asking. Go's imports are filled in, and only the packages listed in `prepare.sh` can be used.
+
+When code doesn't compile, every result fails, the compiler's first complaint comes back as the response's `error`, and the private container isn't started.
+
+Check the callers, the messages and the limits without Docker, on Linux as root:
+
+```sh
+sh backend/runner/languages/prepare.sh backend/runner/languages /tmp/kit
+python3 backend/runner/check_languages.py /tmp/kit
+```
+
+Every worked answer has passed that way inside 192 MiB, half a CPU and 32 processes. The image itself hasn't been built or released with these languages yet, so run `verify.py` against it first.
+
+## In production
 
 Production runs short-lived Kubernetes Jobs in `brainbuilder-execution`, with deadline 30 seconds, no retries and automatic expiry. Request cancellation deletes the Job; Job deadlines and TTL cleanup still apply if the API exits. Quotas bound namespace capacity. Restricted Pod Security admission and the dedicated namespace's one deny-all NetworkPolicy protect jobs. A second NetworkPolicy makes runner readiness fail because policies are additive. Verify Calico/network enforcement with a live job before exposing the endpoint; a policy object alone does not prove enforcement.
 
@@ -33,7 +52,7 @@ cd backend && go test ./... && go vet ./... && go build ./...
 helm lint deploy/chart
 ```
 
-Publish the three locally built images to public GHCR packages and verify anonymous pull access. Use immutable registry digests. The API image contains only the compiled Go binary; the worker image contains only the I/O adapter and public Node/Python dependencies; the web image contains the production static bundle and nginx configuration. No credentials belong in images or rendered bundles.
+Publish the three locally built images to public GHCR packages and verify anonymous pull access. Use immutable registry digests. The API image contains only the compiled Go binary; the worker image contains only the I/O adapter, the language callers and public compilers and runtimes; the web image contains the production static bundle and nginx configuration. No credentials belong in images or rendered bundles.
 
 Prepare a reviewable Paprika deployment without changing the cluster:
 
@@ -50,4 +69,4 @@ After delivery, wait for both deployments, inspect Paprika's Application and Rel
 
 For shared Mac cache errors, run the affected Go command with a private `GOCACHE=$(mktemp -d)` and delete only that directory afterwards. Never clean the shared Go build cache.
 
-Release `20261005-a2` is published publicly and deployed through Paprika. The Application is Healthy and Release is Complete; all real HTTPS grading/isolation checks passed and execution Jobs were cleaned up. Exact digests and evidence are recorded in `deploy/image-review.json`.
+Release `20261005-a2`, which takes JavaScript and Python only, is published publicly and deployed through Paprika. The Application is Healthy and Release is Complete; all real HTTPS grading/isolation checks passed and execution Jobs were cleaned up. Exact digests and evidence are recorded in `deploy/image-review.json`.

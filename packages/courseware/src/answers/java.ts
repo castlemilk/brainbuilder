@@ -62,9 +62,9 @@ public int maximumSubarray(int[] values) {
 }
 
 # products-without-self
-public int[] productsWithoutSelf(int[] values) {
-  int[] out = new int[values.length];
-  int before = 1, after = 1;
+public long[] productsWithoutSelf(int[] values) {
+  long[] out = new long[values.length];
+  long before = 1, after = 1;
   for (int i = 0; i < values.length; i++) {
     out[i] = before;
     before *= values[i];
@@ -713,9 +713,9 @@ public int editDistance(String a, String b) {
 }
 
 # obstacle-paths
-public int obstaclePaths(int[][] grid) {
+public long obstaclePaths(int[][] grid) {
   if (grid.length == 0 || grid[0].length == 0) return 0;
-  int[] ways = new int[grid[0].length];
+  long[] ways = new long[grid[0].length];
   ways[0] = 1;
   for (int[] row : grid) {
     for (int col = 0; col < row.length; col++) {
@@ -864,20 +864,20 @@ public List<Integer> leastRecentCache(int capacity, List<Op> operations) {
 # mutable-range-sums
 +Op
 
-private void add(int[] tree, int index, int change) {
+private void add(long[] tree, int index, int change) {
   for (int i = index + 1; i < tree.length; i += i & -i) tree[i] += change;
 }
 
-private int before(int[] tree, int end) {
-  int total = 0;
+private long before(long[] tree, int end) {
+  long total = 0;
   for (int i = end; i > 0; i -= i & -i) total += tree[i];
   return total;
 }
 
-public List<Integer> mutableRangeSums(int[] values, List<Op> operations) {
-  int[] tree = new int[values.length + 1];
+public List<Long> mutableRangeSums(int[] values, List<Op> operations) {
+  long[] tree = new long[values.length + 1];
   for (int i = 0; i < values.length; i++) add(tree, i, values[i]);
-  List<Integer> out = new ArrayList<>();
+  List<Long> out = new ArrayList<>();
   for (Op op : operations) {
     int a = op.values()[0], b = op.values()[1];
     if (op.name().equals("set")) {

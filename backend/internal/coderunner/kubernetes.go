@@ -173,7 +173,7 @@ func (k *KubernetesExecutor) Execute(ctx context.Context, input Input) ([]Output
 	}
 }
 func (k *KubernetesExecutor) Health(ctx context.Context) Health {
-	h := Health{Backend: "kubernetes", Isolation: "hardened containers; shared node kernel", Languages: []string{"javascript", "python"}}
+	h := Health{Backend: "kubernetes", Isolation: "hardened containers; shared node kernel", Languages: Languages}
 	if k.RuntimeClass != "" {
 		h.Isolation = k.RuntimeClass
 		if _, err := k.request(ctx, "GET", "/apis/node.k8s.io/v1/runtimeclasses/"+k.RuntimeClass, nil); err != nil {

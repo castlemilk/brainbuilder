@@ -134,8 +134,17 @@ describe("practice workflow", () => {
     render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
     expect((editor() as HTMLTextAreaElement).value).toContain("int[] twoSum(");
     expect(screen.queryByRole("button", { name: "Check it" })).toBeNull();
-    expect(screen.getByText(/Java can’t be marked as solved yet/)).toBeVisible();
+    expect(screen.getByText(/full check doesn’t take Java at the moment/)).toBeVisible();
     expect(screen.getByRole("button", { name: "Run it" })).toBeEnabled();
+  });
+  it("offers the full check in Java once the server says it can, and shows what the compiler said", async () => {
+    localStorage.setItem("brainbuilder.code-language", "java");
+    const refusal = "Solution.java:3: error: cannot find symbol", results = accepted.results.map((one) => ({ ...one, passed: false }));
+    const sent = vi.spyOn(globalThis, "fetch").mockImplementation(async (address) => ({ ok: true, json: async () => String(address).endsWith("/health") ? { ready: true, languages: ["javascript", "python", "java", "cpp", "go"] } : { ...accepted, status: "error", passed: 0, results, error: refusal } }) as Response);
+    render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Check it" }));
+    expect(await screen.findByText(refusal)).toBeVisible();
+    expect(JSON.parse(String((sent.mock.calls.at(-1)![1] as RequestInit).body)).language).toBe("java");
   });
   it("sends TypeScript to the full check with its types rubbed out", async () => {
     localStorage.setItem("brainbuilder.code-language", "typescript");

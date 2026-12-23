@@ -41,10 +41,10 @@ Every problem and every algorithm in the explorer can be written in JavaScript, 
 | --- | --- | --- |
 | JavaScript, Python | Yes | Yes |
 | TypeScript | Yes, with its types rubbed out | Yes, sent as JavaScript with its types rubbed out |
-| Java, C++, Go | Yes | Not yet. The page says so, and shows no button |
+| Java, C++, Go | Yes | Yes, once the server has been released with them. The page asks `GET /api/code/health` which languages the server takes, and until it lists these three it says so and shows no button |
 
 The page runs all six with its own interpreters (`packages/courseware/src/runner`). There's no compiler, so types aren't checked, and only the parts of each language that these problems need are there. Anything else gets a plain message that names it.
 
-To mark Java, C++ and Go as solved, the server's runner needs a JDK, `g++` and Go in its image, a harness for each in `backend/runner/worker.py`, their names in `backend/internal/coderunner/service.go` and the API's language list, and longer time limits, because all three compile first.
+On the server they're compiled and run for real. `docs/code-execution.md` says how, and how to check them.
 
 The worked answers for the four newer languages are in `packages/courseware/src/answers`, and the explorer's code is in `packages/courseware/src/explorer/code`. `node --experimental-strip-types --no-warnings scripts/check-answers.mjs` in `packages/courseware` compiles every one with the real tools and runs it against every example. Run it after changing any of them. It needs `javac`, `g++`, `go` and `tsc`.

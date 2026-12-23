@@ -2,6 +2,8 @@ import { plainProblems } from "./coding-plain";
 import catalog from "./coding-public-catalog.json";
 
 export type CodingLanguage = "javascript" | "python";
+/** Everything the server's checker can be built to run. Ask `checkedLanguages` which of them a server has today. */
+export type CheckedLanguage = CodingLanguage | "java" | "cpp" | "go";
 export type CodingDifficulty = "Easy" | "Medium" | "Hard";
 
 export interface CodingProblem {
@@ -31,7 +33,7 @@ export interface CodingProblem {
 
 export interface CodingRunRequest {
   problemId: string;
-  language: CodingLanguage;
+  language: CheckedLanguage;
   code: string;
   mode: "sample" | "submit";
 }

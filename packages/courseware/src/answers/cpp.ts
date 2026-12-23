@@ -54,9 +54,10 @@ int maximumSubarray(const vector<int>& values) {
 }
 
 # products-without-self
-vector<int> productsWithoutSelf(const vector<int>& values) {
-  int n = values.size(), before = 1, after = 1;
-  vector<int> out(n);
+vector<long long> productsWithoutSelf(const vector<int>& values) {
+  int n = values.size();
+  long long before = 1, after = 1;
+  vector<long long> out(n);
   for (int i = 0; i < n; i++) {
     out[i] = before;
     before *= values[i];
@@ -719,9 +720,9 @@ int editDistance(const string& a, const string& b) {
 }
 
 # obstacle-paths
-int obstaclePaths(const vector<vector<int>>& grid) {
+long long obstaclePaths(const vector<vector<int>>& grid) {
   if (grid.empty() || grid[0].empty()) return 0;
-  vector<int> ways(grid[0].size(), 0);
+  vector<long long> ways(grid[0].size(), 0);
   ways[0] = 1;
   for (const auto& row : grid) {
     for (int col = 0; col < row.size(); col++) {
@@ -876,20 +877,20 @@ vector<optional<int>> leastRecentCache(int capacity, const vector<Op>& operation
 # mutable-range-sums
 +Op
 
-void add(vector<int>& tree, int index, int change) {
+void add(vector<long long>& tree, int index, int change) {
   for (int i = index + 1; i < tree.size(); i += i & -i) tree[i] += change;
 }
 
-int before(const vector<int>& tree, int end) {
-  int total = 0;
+long long before(const vector<long long>& tree, int end) {
+  long long total = 0;
   for (int i = end; i > 0; i -= i & -i) total += tree[i];
   return total;
 }
 
-vector<optional<int>> mutableRangeSums(vector<int> values, const vector<Op>& operations) {
-  vector<int> tree(values.size() + 1, 0);
+vector<optional<long long>> mutableRangeSums(vector<int> values, const vector<Op>& operations) {
+  vector<long long> tree(values.size() + 1, 0);
   for (int i = 0; i < values.size(); i++) add(tree, i, values[i]);
-  vector<optional<int>> out;
+  vector<optional<long long>> out;
   for (const Op& op : operations) {
     int a = op.values[0], b = op.values[1];
     if (op.name == "set") {
