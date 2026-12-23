@@ -1,0 +1,22 @@
+.bb-mark { display: block; flex-shrink: 0; max-width: 100%; }
+.bb-mark-loader { display: inline-grid; justify-items: center; gap: 12px; font: 700 var(--bb-type-caption-size)/1.4 var(--bb-font-body); }
+.bb-mark-loader svg { overflow: visible; }
+.bb-mark-loader .bb-mark-peg { animation: bb-mark-peg 1.8s var(--bb-motion-snap) infinite; transform-origin: 21px 92px; }
+.bb-mark-loader .bb-mark-ring { animation: bb-mark-ring 1.8s var(--bb-motion-snap) infinite; }
+.bb-mark-loader .bb-mark-ball { animation: bb-mark-ball 1.8s var(--bb-motion-fall) infinite; }
+@keyframes bb-mark-peg { 0% { transform: scaleY(0.2); } 18%, 92% { transform: none; } 100% { transform: scaleY(0.2); } }
+@keyframes bb-mark-ring { 0%, 14% { transform: translateX(34px); opacity: 0; } 34%, 90% { transform: none; opacity: 1; } 100% { transform: translateX(34px); opacity: 0; } }
+@keyframes bb-mark-ball { 0%, 34% { transform: translateY(-76px); opacity: 0; } 38% { opacity: 1; } 54% { transform: none; } 60% { transform: translateY(-7px); } 66%, 90% { transform: none; opacity: 1; } 100% { transform: translateY(-20px); opacity: 0; } }
+
+.bb-apprentice { display: block; max-width: 100%; height: auto; overflow: visible; }
+.bb-apprentice-eye { transition: transform var(--bb-motion-settle) var(--bb-motion-ease); }
+.bb-apprentice-lid { transition: transform var(--bb-motion-fast) var(--bb-motion-ease); }
+.bb-apprentice-blink { animation: bb-blink 5.2s linear infinite; transform-origin: 100px 118px; }
+@keyframes bb-blink { 0%, 95.5%, 100% { transform: none; } 97.5% { transform: scaleY(0.08); } }
+.bb-apprentice[data-mood="pleased"] .bb-apprentice-marbles { animation: bb-shake 0.5s var(--bb-motion-snap); }
+@keyframes bb-shake { 0%, 100% { transform: none; } 30% { transform: translateY(-9px) rotate(-3deg); } 65% { transform: translateY(-4px) rotate(2deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-mark-loader *, .bb-apprentice * { animation: none !important; transition: none !important; }
+}
+[data-bb-reduced-motion="true"] :is(.bb-mark-loader, .bb-apprentice) * { animation: none !important; transition: none !important; }

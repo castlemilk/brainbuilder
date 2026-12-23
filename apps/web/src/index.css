@@ -1,5 +1,5 @@
-@font-face { font-family: "Fraunces"; src: url("/fonts/Fraunces-Variable.ttf") format("truetype"); font-style: normal; font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Outfit"; src: url("/fonts/Outfit-Variable.ttf") format("truetype"); font-style: normal; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Unbounded"; src: url("./design/fonts/Unbounded-Variable.woff2") format("woff2"); font-style: normal; font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Onest"; src: url("./design/fonts/Onest-Variable.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
 
 
 @tailwind base;
@@ -79,7 +79,7 @@ body {
   min-height: 100dvh;
   color: var(--bb-ink);
   background: var(--bb-canvas);
-  font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--bb-font-body);
   font-kerning: normal;
 }
 

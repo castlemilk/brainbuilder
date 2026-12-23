@@ -5,8 +5,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Outfit", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["Fraunces", "Outfit", "serif"]
+        sans: ["Onest", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["Unbounded", "Onest", "serif"]
       },
       colors: {
         paper: "oklch(var(--paper) / <alpha-value>)",

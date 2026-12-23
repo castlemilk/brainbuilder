@@ -12,15 +12,16 @@
 .bb-term dt { font-weight:600; }.bb-term dd { margin:8px 0 0;color:var(--bb-muted); }
 .bb-question-reference { display:grid;gap:24px;margin-bottom:24px; }
 .bb-answer-group { border:0;padding:0;margin:0;min-width:0; }
-.bb-answer-group legend { padding:0;font:600 var(--bb-type-heading-size)/1.35 var(--bb-font-display); }
+.bb-answer-group legend { padding:0;margin-bottom:18px;font:var(--bb-type-heading-weight) var(--bb-type-heading-size)/1.32 var(--bb-font-display);letter-spacing:-.03em;word-spacing:.12em; }
 .bb-answer-group>p { margin-block:12px 24px;max-width:65ch; }
 .bb-answer-group>div { display:grid;gap:12px; }
-.bb-answer-option { display:flex;align-items:flex-start;gap:16px;padding:16px;min-height:52px;border:1px solid var(--bb-boundary);border-radius:12px;cursor:pointer;background:var(--bb-surface); }
-.bb-answer-option input { width:24px;height:24px;flex-shrink:0;margin:2px 0 0;accent-color:var(--bb-action); }
+.bb-answer-option { display:flex;align-items:flex-start;gap:16px;padding:16px;min-height:52px;border:var(--bb-control-border-width) solid var(--bb-boundary);border-radius:var(--bb-radius-control);cursor:pointer;background:var(--bb-surface); }
+.bb-answer-option input { width:24px;height:24px;flex-shrink:0;margin:2px 0 0;accent-color:var(--bb-bench-ink); }
 .bb-answer-option>span { display:grid;gap:6px;min-width:0; }.bb-answer-option strong { font-weight:600; }.bb-answer-option>span>span { color:var(--bb-muted);font-size:var(--bb-type-caption-size); }
-.bb-answer-option[data-selected=true] { background:var(--bb-selection);border-color:var(--bb-action); }
+.bb-answer-option[data-selected=true] { background:var(--bb-bench-flow);color:var(--bb-bench-on-flow);border-color:var(--bb-bench-ink); }
 .bb-answer-option:has(input:focus-visible) { outline:3px solid var(--bb-action);outline-offset:4px; }
 .bb-answer-option input:focus-visible { outline:none; }
+.bb-answer-option[data-selected=true]>span>span { color:inherit; }
 .bb-answer-option[data-disabled=true] { cursor:default; }
 .bb-answer-option[data-disabled=true]:not([data-selected=true]) { opacity:.65; }
 .bb-reference-actions { display:flex;flex-wrap:wrap;gap:12px; }

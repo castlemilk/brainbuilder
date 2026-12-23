@@ -252,7 +252,7 @@ function addLabelTexture(
   context.roundRect(8, 8, canvas.width - 16, canvas.height - 16, 24);
   context.fill();
   context.fillStyle = textColor;
-  context.font = `700 ${text.length > 14 ? 28 : text.length > 9 ? 38 : 64}px Outfit, Arial, sans-serif`;
+  context.font = `700 ${text.length > 14 ? 28 : text.length > 9 ? 38 : 64}px Onest, Arial, sans-serif`;
   context.textAlign = "center";
   context.textBaseline = "middle";
   context.fillText(text.slice(0, 24), 128, 65);
