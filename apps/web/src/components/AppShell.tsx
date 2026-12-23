@@ -1,4 +1,4 @@
-import { BookOpen, Bookmark, Boxes, Chart, Code2, Compass, GalleryVertical, Gamepad2, Hammer, Settings, Telescope, Route } from "../design/icons/glyphs";
+import { BookOpen, Bookmark, Boxes, Chart, Code2, GalleryVertical, Gamepad2, Hammer, Settings, Telescope, Route } from "../design/icons/glyphs";
 import type { ReactNode } from "react";
 import type { Navigate } from "../lib/navigation";
 import type { AppRoute } from "../lib/routes";
@@ -14,11 +14,10 @@ const destinations = [
 ] as const;
 /** What's inside Explore. Shown beside the page once you're in there. */
 const places = [
-  { id: "learn", label: "Learn", path: "/learn", icon: BookOpen },
+  { id: "learn", label: "Short lessons", path: "/learn", icon: BookOpen },
   { id: "algorithms", label: "Algorithm explorer", path: "/algorithms", icon: Route },
-  { id: "practice", label: "Practice", path: "/practice", icon: Code2 },
-  { id: "play", label: "Play", path: "/play", icon: Gamepad2 },
-  { id: "browse", label: "Browse all courses", path: "/browse", icon: Compass },
+  { id: "practice", label: "Coding practice", path: "/practice", icon: Code2 },
+  { id: "play", label: "Games", path: "/play", icon: Gamepad2 },
   { id: "library", label: "Saved", path: "/library", icon: Bookmark },
   { id: "progress", label: "Progress", path: "/progress", icon: Chart },
 ] as const;
@@ -49,11 +48,9 @@ function placeIn(route: AppRoute) {
     case "achievements":
       return "progress";
     case "course":
-      return "learn";
-    case "feed":
-      return "learn";
     case "topic":
-      return "browse";
+    case "feed":
+      return "explore";
     case "workspace":
       return "practice";
     default:

@@ -14,7 +14,7 @@ async function openGame(game: QuickGameId) {
   const user = userEvent.setup();
   render(<App />);
   await act(() => vi.dynamicImportSettled());
-  const back = await screen.findByRole("link", { name: "Back to Play" });
+  const back = await screen.findByRole("link", { name: "Back to Games" });
   expect(back).toHaveAttribute("href", "/play");
   async function play(...moves: (string | RegExp)[]) {
     for (const name of moves) await user.click(screen.getByRole("button", { name }));

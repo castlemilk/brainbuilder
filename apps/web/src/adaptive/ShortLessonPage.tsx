@@ -32,7 +32,7 @@ export const readAloud = (lesson: ShortLesson) => [lesson.title, ...lesson.secti
 const returnTo = (search: string): { href: string; label: string } => {
   const review = reviewSessionReturn(search), feed = feedLessonReturn(search);
   if (review) return { href: review, label: "Back to review queue" };
-  if (new URLSearchParams(search).get("from") === "browse") return { href: browseLessonReturn(search), label: "Back to browse" };
+  if (new URLSearchParams(search).get("from") === "browse") return { href: browseLessonReturn(search), label: "Back to Explore" };
   return feed ? { href: feed, label: feed === "/feed" ? "Back to For you" : "Back to feed" } : { href: "/learn", label: "Back to short lessons" };
 };
 

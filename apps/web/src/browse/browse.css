@@ -186,3 +186,6 @@
     display: none;
   }
 }
+.browse-subjects { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.browse-subjects button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--bb-surface); color: var(--bb-ink); box-shadow: inset 0 0 0 2px var(--bb-boundary); font: 600 16px/1.2 var(--bb-font-body); cursor: pointer; }
+.browse-subjects button:hover { background: var(--bb-selection); }

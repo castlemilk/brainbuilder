@@ -35,7 +35,7 @@ it("lets players build, upgrade and sell towers on the tactical map without WebG
   expect(button("Build tower 5 at site 2")).toBeVisible();
   play("Tower 2, level 1, site 1", /^Sell/);
   expect(button("Start wave")).toBeDisabled();
-  play("Back to Play");
+  play("Back to Games");
   expect(onBack).toHaveBeenCalledOnce();
 });
 

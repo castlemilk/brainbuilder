@@ -20,6 +20,7 @@ it("knows everyday words for things", () => {
 });
 it("puts up with slips, and says what it read", () => {
   expect(find("binary serach")).toMatchObject({ read: "binary search", near: false }); expect(first("binary serach")).toBe("binary-search-code");
+  expect(findInCatalog([...items, one("question", "Whether to ask", "", "", "whether")], "wether").read).toBe("weather");
   expect(first("bubbel sort")).toBe("bubble-sort"); expect(find("bubble sort").read).toBeUndefined();
 });
 it("ignores the words around the question", () => {

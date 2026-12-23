@@ -46,7 +46,7 @@ const recovery = {
   game: {
     title: "Game unavailable",
     description: "Choose another game from Play.",
-    label: "Back to Play",
+    label: "Back to Games",
     href: "/play",
   },
 };

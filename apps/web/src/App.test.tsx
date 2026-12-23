@@ -80,44 +80,46 @@ describe("Brainbuilder web app", () => {
     expect(localStorage.getItem("brainbuilder.adaptive.v1")).toBeNull();
   });
 
-  it("returns to For you from Explore through the main navigation and restores Explore on Back", async () => {
+  it("opens the feed's old tabs in Explore, keeping the subject, and Back brings it back", async () => {
     const user = userEvent.setup();
-    window.history.replaceState({}, "", "/feed?view=discover");
+    window.history.replaceState({}, "", "/feed?view=discover&subject=Science");
     render(<App />);
-    await user.selectOptions(screen.getByRole("combobox"), "Science");
+    expect(screen.getByRole("heading", { level: 1, name: "Explore" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Subjects: Science" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Open Follow a drop of water" })).toBeVisible();
     await user.click(screen.getByRole("link", { name: "For you" }));
     expect(window.location.search).toBe("");
-    expect(screen.queryByRole("combobox")).toBeNull();
     expect(screen.getByRole("button", { name: "What you’re into" })).toBeVisible();
     window.history.back();
-    expect(await screen.findByRole("combobox")).toHaveValue("Science");
+    expect(await screen.findByRole("button", { name: "Subjects: Science" })).toBeVisible();
   });
-
-  it("restores the Explore subject filter when leaving a feed lesson", async () => {
-    const user = userEvent.setup();
-    const origin = "/feed?view=discover&subject=Science";
-    window.history.replaceState({}, "", `/learn?lesson=binary-search-window&start=1&from=feed&returnTo=${encodeURIComponent(origin)}`);
+  it("opens the old list of concept games in Games", () => {
+    window.history.replaceState({}, "", "/learn?view=games");
     render(<App />);
-    await user.click(screen.getByRole("link", { name: /^Back to feed/ }));
-    expect(window.location.pathname + window.location.search).toBe(origin);
-    expect(screen.getByRole("combobox")).toHaveValue("Science");
-    expect(screen.getByRole("heading", { name: "Explore" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Games" })).toBeVisible();
   });
 
-  it("navigates as a SPA into browse search and topic drilldown pages", async () => {
+  it("opens Explore on its shelves, and turns into results as soon as you type", async () => {
     const user = userEvent.setup();
     render(<App />);
 
     await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^explore$/i }));
-    await user.click(screen.getByRole("link", { name: /^every course/i }));
+    expect(screen.getByRole("heading", { level: 2, name: "Courses" })).toBeInTheDocument();
+    await user.type(screen.getByRole("searchbox", { name: /search all learning/i }), "tree");
+    expect(window.location.pathname + window.location.search).toBe("/explore?q=tree");
+    expect(screen.getByRole("status")).toHaveTextContent(/results for “tree”/i);
+    expect(screen.queryByRole("heading", { level: 2, name: "Courses" })).toBeNull();
+    await user.clear(screen.getByRole("searchbox"));
+    expect(screen.getByRole("heading", { level: 2, name: "Courses" })).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "See everything" }));
     expect(window.location.pathname).toBe("/browse");
-    expect(screen.getByRole("heading", { name: /^browse$/i })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { level: 2, name: "Courses" })).toBeNull();
+  });
 
-    await user.type(screen.getByRole("searchbox", { name: /search all learning/i }), "data structures");
-    expect(screen.getByRole("status")).toHaveTextContent(/results for “data structures”/i);
-
-    await user.click(screen.getByRole("link", { name: /open data structures/i }));
-    expect(window.location.pathname).toBe("/topics/data-structures");
+  it("still opens a topic page from an old link", async () => {
+    const user = userEvent.setup();
+    window.history.replaceState({}, "", "/topics/data-structures");
+    render(<App />);
     expect(screen.getByRole("heading", { level: 1, name: /^data structures$/i })).toBeInTheDocument();
 
     expect(screen.queryByRole("progressbar", { name: "Path progress" })).toBeNull();
@@ -134,7 +136,7 @@ describe("Brainbuilder web app", () => {
     await user.type(screen.getByRole("searchbox", { name: "Search all learning" }), "Cut the search in half");
     await user.click(screen.getByRole("button", { name: "Lessons" }));
     await user.click(screen.getByRole("link", { name: "Open Cut the search in half" }));
-    await user.click(screen.getByRole("link", { name: /^Back to browse/ }));
+    await user.click(screen.getByRole("link", { name: /^Back to Explore/ }));
     expect(screen.getByRole("searchbox")).toHaveValue("Cut the search in half");
     expect(screen.getByRole("button", { name: "Lessons" })).toHaveAttribute("aria-pressed", "true");
     await user.click(screen.getByRole("button", { name: "Clear filters" }));
@@ -146,14 +148,15 @@ describe("Brainbuilder web app", () => {
     render(<App />);
 
     await user.click(screen.getByRole("link", { name: /^explore$/i }));
-    await user.click(screen.getByRole("link", { name: /^learn$/i }));
-    await user.click(screen.getByRole("link", { name: /^learning feed$/i }));
+    await user.click(screen.getByRole("link", { name: "Short lessons" }));
+    expect(screen.getByRole("heading", { level: 1, name: "Short lessons" })).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "For you" }));
     expect(window.location.pathname).toBe("/feed");
     expect(screen.getByRole("heading", { name: /^for you$/i })).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: /^browse$/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Explore" })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("link", { name: /^explore$/i }));
-    await user.click(screen.getByRole("link", { name: /^games and worlds/i }));
+    await user.click(screen.getByRole("link", { name: "Games" }));
     expect(window.location.pathname).toBe("/play");
     expect(screen.getByRole("heading", { name: /practice labs/i })).toBeInTheDocument();
 
@@ -200,7 +203,7 @@ describe("Brainbuilder web app", () => {
     render(<App />);
     expect(screen.getByRole("heading", { level: 1, name: "Practice labs" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Explore A watershed in motion" })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Back to Play" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Back to Games" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Trace tree height" })).toBeInTheDocument();
   });
 
@@ -209,8 +212,7 @@ describe("Brainbuilder web app", () => {
     render(<App />);
 
     await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^explore$/i }));
-    await user.click(screen.getByRole("link", { name: /^every course/i }));
-    await user.click(screen.getByRole("link", { name: /open algorithms & data structures course/i }));
+    await user.click(screen.getByRole("link", { name: /^algorithms & data structures/i }));
 
     expect(window.location.pathname).toBe("/courses/algorithms-data-structures");
     expect(screen.getByRole("heading", { level: 1, name: /algorithms & data structures/i })).toBeInTheDocument();
@@ -410,18 +412,18 @@ describe("Brainbuilder web app", () => {
     await user.type(screen.getByRole("searchbox", { name: /search all learning/i }), "data structures");
 
     expect(screen.getByRole("status")).toHaveTextContent(/results for “data structures”/i);
-    expect(screen.getByRole("link", { name: /open data structures/i })).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /open algorithms 101/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /open algorithms & data structures course/i })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /open follow a drop of water/i })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Subjects: All" }));
-    await user.click(screen.getByRole("radio", { name: "Data Structures" }));
-    expect(screen.getByRole("button", { name: "Subjects: Data Structures" })).toHaveAttribute("aria-expanded", "false");
+    await user.click(screen.getByRole("radio", { name: "History" }));
+    expect(screen.getByRole("button", { name: "Subjects: History" })).toHaveAttribute("aria-expanded", "false");
   });
 
   it("combines subject and type filters and provides an empty-state reset", async () => {
     const user = userEvent.setup(); window.history.pushState({}, "", "/browse"); render(<App />);
     await user.click(screen.getByRole("button", { name: "Subjects: All" }));
-    await user.click(screen.getByRole("radio", { name: "Data Structures" }));
+    await user.click(screen.getByRole("radio", { name: "History" }));
     await user.click(screen.getByRole("button", { name: "Courses" }));
     expect(screen.getByText("No results found")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Show all learning" }));
@@ -452,7 +454,7 @@ describe("Brainbuilder web app", () => {
     expect(await screen.findByText(/nice.*8 xp/i)).toBeInTheDocument();
 
     await user.click(within(screen.getByRole("navigation", { name: /^main$/i })).getByRole("link", { name: /^explore$/i }));
-    await user.click(screen.getByRole("link", { name: /^every course/i }));
+    await user.type(screen.getByRole("searchbox"), "atomic");
     await user.click(screen.getByRole("link", { name: /open atomic habits/i }));
     await user.click(screen.getByRole("link", { name: /practice build atomic habits recall loop/i }));
     expect(window.location.pathname).toBe("/play");
@@ -694,7 +696,7 @@ describe("Brainbuilder web app", () => {
     window.history.pushState({}, "", "/courses/dynamic-programming");
     render(<App />);
     expect(await screen.findByRole("heading", { level: 1, name: "Dynamic programming" })).toBeInTheDocument();
-    expect(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Learn" })).toHaveAttribute("aria-current", "page");
+    expect(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Explore" })).toHaveAttribute("data-within", "true");
     expect(within(screen.getByRole("navigation", { name: "Mobile main" })).getByRole("button", { name: "Explore tab" })).toHaveAttribute("aria-current", "page");
     const first = courseware.plainDPLessons[0]!;
     await user.click(screen.getByRole("link", { name: `Start: ${first.title}` }));

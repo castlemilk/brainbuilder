@@ -1,31 +1,19 @@
-import { ArrowRight, BookOpen, ChevronDown, Gamepad2, Lightbulb, Link2, Clock3, Layers } from "../design/icons/glyphs";
-import {
-  gameLabel,
-  labDetails,
-  labForLesson,
-  studyPlan,
-  reviewStatus,
-  type PlanMinutes,
-  type AdaptiveState,
-  type MicroLesson,
-} from "@brainbuilder/learning-model";
-import { useRecordTime } from "../records/RecordPage";
-import { RouteLink } from "../components/RouteLink";
-import type { Navigate } from "../lib/navigation";
-import { LearningArtwork } from "../components/LearningArtwork";
-import { DurationPicker, SubjectPicker } from "./LearningPrimitives";
+import { shortLesson, shortLessons } from "@brainbuilder/courseware/kit";
+import { reviewStatus, studyPlan, type AdaptiveState, type MicroLesson, type PlanMinutes } from "@brainbuilder/learning-model";
 import type { ReactNode, RefObject } from "react";
+import { RouteLink } from "../components/RouteLink";
+import { ActionLink, Button } from "../design/components";
+import { CoursePicture } from "../design/course";
+import { ArrowLeft, ArrowRight, Check, Layers } from "../design/icons/glyphs";
+import type { Navigate } from "../lib/navigation";
+import { useRecordTime } from "../records/RecordPage";
+import { DurationPicker, SubjectPicker } from "./LearningPrimitives";
+import "./short-lesson.css";
 
-export const workspaceTabs = [
-  { id: "learn", label: "Session", icon: Clock3, title: "Next steps" },
-  { id: "games", label: "Concept games", icon: Gamepad2, title: "Concept games" },
-  { id: "material", label: "My material", icon: Layers, title: "My material" },
-] as const;
-
+export const workspaceTabs = [{ id: "learn", title: "Short lessons" }, { id: "material", title: "Bring your own" }] as const;
 type Tab = (typeof workspaceTabs)[number]["id"];
 type Props = {
   view: Tab;
-  onView: (view: Tab) => void;
   onNavigate: Navigate;
   heading: RefObject<HTMLHeadingElement | null>;
   state: AdaptiveState;
@@ -38,165 +26,26 @@ type Props = {
   children: ReactNode;
 };
 
-function WorkspaceTabs({ view, onView }: Pick<Props, "view" | "onView">) {
-  return (
-    <div className="micro-tabs" role="tablist" aria-label="Learning workspace">
-      {workspaceTabs.map((tab, index) => (
-        <button
-          key={tab.id}
-          role="tab"
-          id={`tab-${tab.id}`}
-          aria-selected={view === tab.id}
-          aria-controls="micro-panel"
-          tabIndex={view === tab.id ? 0 : -1}
-          onKeyDown={(event) => {
-            const count = workspaceTabs.length;
-            const destinations: Record<string, number> = {
-              ArrowRight: (index + 1) % count,
-              ArrowLeft: (index + count - 1) % count,
-              Home: 0,
-              End: count - 1,
-            };
-            const target = workspaceTabs[destinations[event.key]];
-            if (!target) return;
-            event.preventDefault();
-            onView(target.id);
-            document.getElementById(`tab-${target.id}`)?.focus();
-          }}
-          onClick={() => onView(tab.id)}
-        >
-          <tab.icon size={20} />
-          {tab.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function SessionPlanner({
-  lessons,
-  subject,
-  state,
-  minutes,
-  onSubject,
-  onMinutes,
-  onStart,
-}: Pick<Props, "lessons" | "subject" | "state" | "minutes" | "onSubject" | "onMinutes" | "onStart">) {
-  const now = useRecordTime();
-  const { recommendations, queue } = studyPlan(state, lessons, { view: "plan", subject, minutes }, now);
-  const planned = queue.length;
-  function idea({ lesson }: (typeof recommendations)[number], index: number) {
-    const progress = state.concepts[lesson.id];
-    return (
-      <button key={lesson.id} className="micro-lesson-row" onClick={() => onStart(lesson)}>
-        {index < planned && <span className="micro-ordinal">{index + 1}.</span>}
-        <span className="micro-lesson-copy">
-          <strong>{lesson.title}</strong>
-          {subject === "All subjects" && <small>{lesson.subject}</small>}
-          {progress && <small>{reviewStatus(progress, now)}</small>}
-        </span>
-        <ArrowRight size={19} aria-hidden="true" />
-      </button>
-    );
-  }
-  return (
-    <div className="micro-planner">
-      <section className="micro-plan" aria-label="Plan a session">
-        <LearningArtwork art="discovery-atlas" priority />
-        <SubjectPicker value={subject} lessons={lessons} onChange={onSubject} />
-        <div className="micro-duration-field">
-          <span>Session length</span>
-          <DurationPicker value={minutes} onChange={onMinutes} />
-        </div>
-        <button
-          disabled={!planned}
-          className="micro-button primary"
-          onClick={() => onStart(queue.map(({ lesson }) => lesson))}
-        >
-          Begin session <ArrowRight size={18} aria-hidden="true" />
-        </button>
-      </section>
-      <section className="micro-lesson-list" aria-labelledby="micro-plan-count">
-        <h2 id="micro-plan-count" aria-live="polite">
-          {planned === 1 ? "Your next idea" : `Your next ${planned} ideas`}
-        </h2>
-        {queue.map(idea)}
-        {recommendations.length > planned && (
-          <details className="micro-more-ideas">
-            <summary>
-              More ideas <ChevronDown size={18} aria-hidden="true" />
-            </summary>
-            {recommendations.slice(planned).map((item, i) => idea(item, i + planned))}
-          </details>
-        )}
-      </section>
-    </div>
-  );
-}
-
-function ConceptGames({
-  lessons,
-  subject,
-  state,
-  onSubject,
-  onStart,
-}: Pick<Props, "lessons" | "subject" | "state" | "onSubject" | "onStart">) {
-  return (
-    <div className="micro-game-catalog">
-      <SubjectPicker value={subject} lessons={lessons} onChange={onSubject} />
-      {studyPlan(state, lessons, { view: "plan", subject }).recommendations.map(({ lesson }) => (
-        <details key={lesson.id}>
-          <summary>
-            <span className="micro-lesson-copy">
-              <strong>{lesson.title}</strong>
-              {subject === "All subjects" && <small>{lesson.subject}</small>}
-            </span>
-            <ChevronDown size={19} aria-hidden="true" />
-          </summary>
-          <p className="micro-description">{lesson.takeaway}</p>
-          {lesson.games.map((game) => {
-            const lab = labForLesson(lesson.id, game.kind);
-            const Icon = game.kind === "match" ? Link2 : game.kind === "choice" ? Lightbulb : Gamepad2;
-            return (
-              <button
-                className="micro-game-entry"
-                key={game.kind}
-                onClick={() => onStart({ ...lesson, games: [game] })}
-              >
-                <Icon size={18} aria-hidden="true" />
-                {lab ? labDetails[lab].title : gameLabel(game)}
-                <ArrowRight size={16} aria-hidden="true" />
-              </button>
-            );
-          })}
-        </details>
-      ))}
-    </div>
-  );
-}
-
-export function LearnWorkspace(props: Props) {
-  const { heading, view, onNavigate, onView, children } = props;
-  return (
-    <>
-      <header className="micro-workspace-heading">
-        <h1 className="micro-title" tabIndex={-1} ref={heading}>
-          {workspaceTabs.find((tab) => tab.id === view)?.title}
-        </h1>
-        <RouteLink className="micro-button quiet" to="/feed" onNavigate={onNavigate}>
-          <BookOpen size={18} aria-hidden="true" /> Learning feed <ArrowRight size={16} aria-hidden="true" />
-        </RouteLink>
-      </header>
-      <WorkspaceTabs view={view} onView={onView} />
-      <div id="micro-panel" role="tabpanel" aria-labelledby={`tab-${view}`}>
-        {view === "material" ? (
-          children
-        ) : view === "learn" ? (
-          <SessionPlanner {...props} />
-        ) : (
-          <ConceptGames {...props} />
-        )}
-      </div>
-    </>
-  );
+/** Every two-minute lesson, by subject, and a way to do a few in a row. */
+export function LearnWorkspace({ view, heading, onNavigate, state, lessons, subject, minutes, onSubject, onMinutes, onStart, children }: Props) {
+  const now = useRecordTime(), queue = studyPlan(state, lessons, { view: "plan", subject, minutes }, now).queue, some = queue.length;
+  if (view === "material") return <div className="sl-all">
+    <header><RouteLink className="sl-back" to="/learn" onNavigate={onNavigate}><ArrowLeft size={18} aria-hidden="true" />Short lessons</RouteLink><h1 className="sr-only" tabIndex={-1} ref={heading}>Bring your own</h1></header>
+    {children}
+  </div>;
+  const groups = [...new Set(shortLessons.map((lesson) => lesson.subject))], own = lessons.filter((lesson) => !shortLesson(lesson.id));
+  const standing = (id: string) => { const record = state.concepts[id]; return record && <span className="sl-standing"><Check size={16} aria-hidden="true" />{reviewStatus(record, now)}</span>; };
+  return <div className="sl-all">
+    <header><h1 tabIndex={-1} ref={heading}>Short lessons</h1><p>Two minutes each. Start with whichever one you’d stop to look at.</p></header>
+    <section className="sl-row" aria-labelledby="sl-row-title"><h2 id="sl-row-title">Do a few in a row</h2>
+      <SubjectPicker value={subject} lessons={lessons} onChange={onSubject} /><DurationPicker value={minutes} onChange={onMinutes} />
+      <Button disabled={!some} onClick={() => onStart(queue.map(({ lesson }) => lesson))}>{some === 1 ? "Start the one that’s next" : `Start ${some}`}<ArrowRight size={20} aria-hidden="true" /></Button>
+      <p aria-live="polite">{queue.map(({ lesson }) => lesson.title).slice(0, 3).join(", then ")}{some > 3 && `, and ${some - 3} more`}</p></section>
+    {groups.map((group) => <section key={group}><h2>{group}</h2><ul className="sl-shelf">{shortLessons.filter((lesson) => lesson.subject === group).map((lesson) => <li key={lesson.id}>
+      <RouteLink to={`/learn?lesson=${lesson.id}&start=1`} onNavigate={onNavigate}><CoursePicture picture={lesson.picture} size={128} /><span><strong>{lesson.title}</strong><small>You’ll be able to {lesson.promise}.</small>{standing(lesson.id)}</span></RouteLink></li>)}</ul></section>)}
+    <section><h2>Your own</h2>
+      {own.length > 0 && <ul className="sl-own">{own.map((lesson) => <li key={lesson.id}><button type="button" onClick={() => onStart(lesson)}><span><strong>{lesson.title}</strong><small>{lesson.subject}</small>{standing(lesson.id)}</span><ArrowRight size={19} aria-hidden="true" /></button></li>)}</ul>}
+      <p>Paste in lessons somebody has written for you, or that you’ve made with an assistant.</p>
+      <ActionLink variant="secondary" href="/learn?view=material" onNavigate={onNavigate}><Layers size={20} aria-hidden="true" />Bring your own lessons</ActionLink></section>
+  </div>;
 }

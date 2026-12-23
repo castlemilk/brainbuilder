@@ -14,7 +14,7 @@ export default function QuickGame({ game, onNavigate }: { game: QuickGameId; onN
   const Board = boards[game];
   return <section className="quick-session">
     <ActionLink href="/play" onNavigate={onNavigate} variant="quiet">
-      <ArrowLeft size={18} aria-hidden="true" />Back to Play
+      <ArrowLeft size={18} aria-hidden="true" />Back to Games
     </ActionLink>
     <Board />
   </section>;

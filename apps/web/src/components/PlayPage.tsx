@@ -49,7 +49,7 @@ export function PlayPage({ home, labId, worldId, onNavigate }: { home: LearningH
         <PlayHub onNavigate={onNavigate} unavailableWorld={unavailableWorld} />
       ) : (
         <RouteLink className="practice-back" to="/play" onNavigate={onNavigate}>
-          <ArrowLeft size={18} aria-hidden="true" />Back to Play
+          <ArrowLeft size={18} aria-hidden="true" />Back to Games
         </RouteLink>
       )}
       <LabPicker labs={labs} selectedId={playground?.id} onNavigate={onNavigate} pageHeading={!showHub} />

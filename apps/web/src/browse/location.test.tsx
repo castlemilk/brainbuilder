@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, expect, it, vi } from "vitest";
 import { buildLearningHome, emptyBrowseState } from "@brainbuilder/learning-model";
 import { buildAlgorithmsDataStructuresCourse } from "@brainbuilder/courseware";
-import { BrowsePage } from "../components/BrowsePage";
+import { ExplorePage as BrowsePage } from "../workshop/ExplorePage";
 import { browseLessonPath, browseLessonReturn, readBrowseState } from "./location";
 
 const props = {

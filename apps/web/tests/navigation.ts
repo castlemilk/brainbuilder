@@ -3,7 +3,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 
 const insideExplore: Record<string, RegExp> = {
   Learn: /^Short lessons/,
-  Play: /^Games and worlds/,
+  Play: /^Games/,
   Saved: /^Saved/,
   Progress: /^Progress/,
 };

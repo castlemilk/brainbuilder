@@ -34,6 +34,9 @@ const everyday: Record<string, string> = {
 };
 
 const filler = new Set("a an and are about as at be by can computer computers do does for from get how i im in is it its learn learning lesson lessons me my of on or teach the this to understand want what whats when why with work works working you your course courses".split(" "));
+const asked = new Set(Object.values(everyday).flatMap((words) => words.split(" ")));
+/** Words that join a sentence up. Nobody's looking for these. */
+const joining = new Set("after again before both each every first into just last like more most much never once only other same than that then there these they through until where whether which while whose without would".split(" "));
 const small = (text: string) => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, "");
 const split = (text: string) => small(text).split(/[^a-z0-9+#]+/).filter(Boolean);
 /** Near enough for matching: sorts, sorting and sorted all come down to sort. */
@@ -78,11 +81,13 @@ export function findInCatalog<Item extends Findable>(items: readonly Item[], que
   const typed = split(query), useful = typed.filter((word) => !filler.has(word)), words = useful.length ? useful : typed;
   if (!words.length) return { items: [...items], near: false };
   const fields = items.map(read), vocabulary = [...new Set(fields.flatMap((all) => all.flatMap((field) => field.tokens)))];
+  // A slip only ever becomes a word somebody might look for, never one that just happens to be in a sentence.
+  const known = [...new Set(fields.flatMap((all) => all.flatMap((field) => (field.weight > 2 ? field.tokens : []))))].filter((token) => token.length > 3 && !filler.has(token) && !joining.has(token));
   const meant = words.map((word) => {
     if (vocabulary.some((token) => fit(word, token))) return word;
     const most = word.length < 4 ? 0 : word.length < 8 ? 1 : 2;
-    const close = vocabulary.filter((token) => token.length > 3).map((token) => ({ token, away: slips(word, token, most) })).filter((one) => one.away <= most);
-    close.sort((a, b) => a.away - b.away || Number(b.token[0] === word[0]) - Number(a.token[0] === word[0]));
+    const close = known.map((token) => ({ token, away: slips(word, token, most) })).filter((one) => one.away <= most);
+    close.sort((a, b) => a.away - b.away || Number(b.token[0] === word[0]) - Number(a.token[0] === word[0]) || Number(asked.has(b.token)) - Number(asked.has(a.token)));
     return close[0]?.token ?? word;
   });
   const phrase = meant.join(" "), scored = items.map((item, i) => {

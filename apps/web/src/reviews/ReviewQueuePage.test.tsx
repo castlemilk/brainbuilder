@@ -8,7 +8,7 @@ function fixture() { let state = emptyAdaptiveState(); for (let i = 0; i < 7; i+
 it("opens from Progress and keeps spacing guidance useful without review records", async () => {
   const user = userEvent.setup(); render(<App />); await user.click(screen.getByRole("link", { name: "Review queue" })); expect(screen.getByRole("heading", { name: "No reviews to show yet" })).toBeInTheDocument();
   await user.click(screen.getByRole("link", { name: "How spacing works" })); expect(screen.getByRole("heading", { name: "Choose the next gap" })).toBeInTheDocument(); expect(screen.getByText("Still fuzzy")).toBeInTheDocument(); expect(localStorage.getItem(adaptiveStorageKey)).toBeNull();
-  await user.click(screen.getByRole("link", { name: "Open review queue" })); await user.click(screen.getByRole("link", { name: "Choose an idea" })); expect(screen.getByRole("heading", { name: "Next steps" })).toBeInTheDocument();
+  await user.click(screen.getByRole("link", { name: "Open review queue" })); await user.click(screen.getByRole("link", { name: "Choose an idea" })); expect(screen.getByRole("heading", { name: "Short lessons" })).toBeInTheDocument();
 });
 it("hands off the exact earliest-due batch and returns without recording a preview", async () => {
   localStorage.setItem(adaptiveStorageKey, JSON.stringify(fixture())); const before = localStorage.getItem(adaptiveStorageKey); window.history.replaceState({}, "", "/reviews"); const user = userEvent.setup(); render(<App />);

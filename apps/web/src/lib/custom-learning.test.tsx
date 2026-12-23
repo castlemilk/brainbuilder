@@ -98,7 +98,7 @@ it("keeps all in-memory changes when the browser refuses a write", () => {
 
 it.each([
   ["/courses/missing", "Course unavailable", "Browse courses", "/browse"],
-  ["/play?game=missing", "Game unavailable", "Back to Play", "/play"],
+  ["/play?game=missing", "Game unavailable", "Back to Games", "/play"],
   ["/courses/algorithms-data-structures/wrong-route", "Page not found", "Go home", "/"],
   ["/missing-view", "Page not found", "Go home", "/"],
 ])("recovers from %s without showing an unrelated view", async (url, title, action, destination) => {

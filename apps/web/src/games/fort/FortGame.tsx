@@ -253,7 +253,7 @@ export function FortGame({ onBack, reduced }: { onBack: () => void; reduced: boo
     </div>
     <header className="ff-top">
       <div className="ff-identity">
-        <button className="ff-icon" aria-label="Back to Play" onClick={onBack}><ArrowLeft /></button>
+        <button className="ff-icon" aria-label="Back to Games" onClick={onBack}><ArrowLeft /></button>
         <div><h1>Factor fort</h1><div className="ff-stats">
           <span aria-label={s.lives + " lives"}><Heart size={19} fill="#ff6958" />{s.lives}</span>
           <span aria-label={s.gold + " gold"}><Coin />{s.gold}</span>
@@ -365,7 +365,7 @@ export function FortGame({ onBack, reduced }: { onBack: () => void; reduced: boo
         <strong>{s.cleared} stopped · {s.lives} lives left{s.phase === "clear" && " · +30 gold"}</strong>
         <div>
           {s.custom ? <button onClick={() => setPicker(true)}>Edit wave</button> :
-            s.phase === "lost" ? <button onClick={onBack}>Back to Play</button> :
+            s.phase === "lost" ? <button onClick={onBack}>Back to Games</button> :
             <button onClick={() => send({type:"retry"})}>Retry wave</button>}
           <button className="ff-go" onClick={() => {
             setTrail(false);

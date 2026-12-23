@@ -4,9 +4,9 @@ import { finishLesson, navigateTo, openLesson } from "./navigation";
 
 async function openCatalog(page: Page) {
   await navigateTo(page, "Explore");
-  await page.getByRole("main").getByRole("link", { name: /^Every course/ }).click();
+  await page.getByRole("link", { name: "See everything", exact: true }).click();
   await expect(page).toHaveURL(/\/browse$/);
-  await expect(page.getByRole("heading", { name: "Browse", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Explore", exact: true })).toBeVisible();
 }
 
 test("learner can navigate the SPA, drill into topics, study, and practice", async ({ page }, testInfo) => {
@@ -59,11 +59,11 @@ test("learner can navigate the SPA, drill into topics, study, and practice", asy
 
   await openCatalog(page);
   await page.getByRole("searchbox", { name: /search all learning/i }).fill("tree");
-  await expect(page.getByRole("status")).toHaveText(/^[1-9]\d* results for “tree”$/i);
-  await expect(page.getByRole("link", { name: /open algorithms 101/i })).toHaveCount(0);
+  await expect(page.getByRole("status").first()).toHaveText(/^[1-9]\d* results for “tree”$/i);
+  await expect(page.getByRole("link", { name: "Open Follow a drop of water" })).toHaveCount(0);
 
-  await page.getByRole("link", { name: /open data structures/i }).click();
-  await expect(page).toHaveURL(/\/topics\/data-structures$/);
+  // Topic pages have gone from the lists, but old links to them still work.
+  await page.goto("/topics/data-structures");
   await expect(page.getByRole("heading", { level: 1, name: /^data structures$/i })).toBeVisible();
 
   await page.getByRole("button", { name: /trees module/i }).click();
@@ -101,7 +101,8 @@ test("learner can navigate the SPA, drill into topics, study, and practice", asy
   await expect(page.getByText(/nice.*10 xp/i)).toBeVisible();
 
   await navigateTo(page, "Learn");
-  await page.getByRole("link", { name: "Learning feed", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Short lessons", exact: true })).toBeVisible();
+  await navigateTo(page, "For you");
   await expect(page).toHaveURL(/\/feed$/);
   await expect(page.getByRole("heading", { name: "For you", exact: true })).toBeVisible();
 

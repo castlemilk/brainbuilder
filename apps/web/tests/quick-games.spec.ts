@@ -33,8 +33,8 @@ test("Factor Fort keeps a built tower and accessible game controls on rotation",
   await page.setViewportSize({ width: 568, height: 320 });
   await expect(tower).toBeInViewport();
   await expect(button("Resume")).toBeInViewport({ ratio: 1 });
-  await expect(button("Back to Play")).toBeInViewport({ ratio: 1 });
-  await button("Back to Play").click();
+  await expect(button("Back to Games")).toBeInViewport({ ratio: 1 });
+  await button("Back to Games").click();
   await expect(page).toHaveURL("/play");
 });
 

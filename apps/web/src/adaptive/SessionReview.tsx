@@ -89,7 +89,7 @@ export function SessionCompletion({
       )}
       {played && <TopicGame topic={`short:${played.lessonId}`} onNavigate={onNavigate} />}
       <button className="micro-button primary" onClick={onNext}>
-        See my next steps <ArrowRight size={18} aria-hidden="true" />
+        More short lessons <ArrowRight size={18} aria-hidden="true" />
       </button>
     </section>
   );

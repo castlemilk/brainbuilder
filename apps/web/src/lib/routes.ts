@@ -12,7 +12,6 @@ export type AppRoute =
   | { name: "home" }
   | { name: "build"; machineId: string }
   | { name: "shelf"; machineId?: string; retune: boolean }
-  | { name: "explore" }
   | { name: "algorithms"; id?: string; beside?: string; act?: string }
   | { name: "workspace"; from?: string; act?: string }
   | { name: "not-found" }
@@ -21,7 +20,7 @@ export type AppRoute =
   | { name: "settings"; preferencesPage: boolean; notificationsPage?: "inbox" | "reminders"; helpPage?: string }
   | { name: "scrolling" }
   | { name: "learn" }
-  | { name: "browse" }
+  | { name: "explore" }
   | { name: "topic"; topicId: string }
   | { name: "course"; courseId: string; lessonId?: string }
   | { name: "feed"; biteId?: string; mode?: LearningMode }
@@ -46,7 +45,8 @@ export function readRoute(): AppRoute {
   const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
   const params = new URLSearchParams(window.location.search);
 
-  if (pathname === "/explore") return { name: "explore" };
+  // One page for looking around: /explore opens on the shelves, /browse on the whole list.
+  if (pathname === "/explore" || pathname === "/browse") return { name: "explore" };
   if (/^\/algorithms(\/[^/]+)?$/.test(pathname)) {
     const id = pathname.split("/")[2];
     return { name: "algorithms", id: id && decodeSegment(id), beside: params.get("beside") ?? undefined, act: params.get("do") ?? undefined };
@@ -93,7 +93,7 @@ export function readRoute(): AppRoute {
       filter: achievementFilters.find((f) => f.id === params.get("filter"))?.id ?? "all",
     };
   if (pathname === "/learn/scroll") return { name: "scrolling" };
-  if (pathname === "/learn") return { name: "learn" };
+  if (pathname === "/learn") return params.get("view") === "games" && params.get("start") !== "1" ? { name: "play" } : { name: "learn" };
   if (pathname === "/help" || pathname.startsWith("/help/"))
     return {
       name: "settings",
@@ -112,9 +112,6 @@ export function readRoute(): AppRoute {
   if (pathname === "/signin") {
     return { name: "signin" };
   }
-  if (pathname === "/browse") {
-    return { name: "browse" };
-  }
   if (pathname.startsWith("/topics/")) {
     return { name: "topic", topicId: decodeSegment(pathname.slice("/topics/".length)) };
   }
@@ -129,6 +126,8 @@ export function readRoute(): AppRoute {
       lessonId: parts[4] ? decodeSegment(parts[4]) : undefined,
     };
   }
+  // The old tabs on the feed. Looking around by subject happens in Explore now.
+  if (pathname === "/feed" && !params.has("bite") && (params.has("view") || params.has("course"))) return { name: "explore" };
   if (pathname === "/feed") {
     const mode = params.get("mode");
     return {

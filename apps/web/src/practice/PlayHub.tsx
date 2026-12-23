@@ -2,7 +2,7 @@ import { ArrowRight, ChevronDown, ChevronRight } from "../design/icons/glyphs";
 import { gameArt } from "../games/art";
 import { isBenchGame } from "../games/bench/ids";
 import { useRef } from "react";
-import { codingProblems, explorationWorlds, quickGames, topicGames, type LearningHome } from "@brainbuilder/learning-model";
+import { explorationWorlds, quickGames, topicGames, type LearningHome } from "@brainbuilder/learning-model";
 import { ActionLink } from "../design/components";
 import type { Navigate } from "../lib/navigation";
 import { PlayOption } from "./PlayOption";
@@ -12,7 +12,7 @@ export function PlayHub({ onNavigate, unavailableWorld }: { onNavigate: Navigate
   return (
     <>
       <header className="play-intro">
-        <h1>Play</h1>
+        <h1>Games</h1>
       </header>
       {unavailableWorld && <p role="status">That world isn’t available yet. Choose a world below to explore.</p>}
       <section className="quick-games" aria-labelledby="short-title">
@@ -63,25 +63,6 @@ export function PlayHub({ onNavigate, unavailableWorld }: { onNavigate: Navigate
               onNavigate={onNavigate}
             />
           ))}
-        </section>
-        <section aria-labelledby="play-skills-title">
-          <h2 id="play-skills-title">Build a skill</h2>
-          <PlayOption
-            label="Open coding practice"
-            title="Coding practice"
-            detail={`${codingProblems.length} exercises, in six languages`}
-            art="play-workbench"
-            to="/practice"
-            onNavigate={onNavigate}
-          />
-          <PlayOption
-            label="Explore concept games"
-            title="Concept games"
-            detail="Predict, match and sort"
-            art="chance-table"
-            to="/learn?view=games"
-            onNavigate={onNavigate}
-          />
         </section>
       </div>
     </>
