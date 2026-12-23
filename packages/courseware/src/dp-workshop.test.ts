@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
-import { dynamicProgrammingLessons, dynamicProgrammingSources, dynamicProgrammingStages, dpLearningPathForProblem } from "./dynamic-programming";
+import { dynamicProgrammingLessons, plainDPLessons, plainWorkshops, dynamicProgrammingSources, dynamicProgrammingStages, dpLearningPathForProblem } from "./dynamic-programming";
 import { advanceDPChallenge, createDPWorkshop, dpWorkshopComplete, dpWorkshopSummary, restoreDPWorkshop, revealDPSolution, selectDPChallenge, submitDPChallenge, useDPHint } from "./dp-workshop";
 import type { DPBoard, DPChallenge } from "./dp-types";
 
@@ -125,5 +125,26 @@ describe("DP curriculum and progressive workshop rules", () => {
       const next = submitDPChallenge(lesson, state, Object.fromEntries(challenge.fields.map(field => [field.id, value])));
       expect(next.evidence[challenge.id]).toMatchObject({ attempts: 0, passed: false, firstAttemptCorrect: null });
     }
+  });
+});
+
+describe("the workshops in everyday words", () => {
+  it.each(dynamicProgrammingLessons)("keeps the reviewed answers and scoring: $id", (reviewed) => {
+    const plain = plainDPLessons.find((lesson) => lesson.id === reviewed.id)!, words = plainWorkshops[reviewed.id];
+    expect(words.steps).toHaveLength(reviewed.trace.length);
+    expect([words.box, words.start, words.fill, words.order, words.why].every(Boolean)).toBe(true);
+    expect(plain.trace.map((step) => step.board.cells)).toEqual(reviewed.trace.map((step) => step.board.cells));
+    let state = createDPWorkshop(plain);
+    plain.challenges.forEach((challenge, i) => {
+      const original = reviewed.challenges[i];
+      expect(challenge.id).toBe(original.id);
+      const said = [challenge.title, challenge.prompt, challenge.successFeedback, ...challenge.context, ...challenge.hints, ...challenge.solution, ...(challenge.kind === "choice" ? challenge.options.flatMap((option) => [option.label, option.feedback]) : [challenge.incorrectFeedback, ...challenge.fields.map((field) => field.label)])];
+      expect(said.filter((text) => !text?.trim())).toEqual([]);
+      expect(challenge.hints).toHaveLength(original.hints.length);
+      const answer = original.kind === "choice" ? { choice: original.correctOptionId } : Object.fromEntries(original.fields.map((field) => [field.id, String(field.expected)]));
+      state = submitDPChallenge(plain, state, answer);
+      expect(state.evidence[challenge.id]).toMatchObject({ passed: true, firstAttemptCorrect: true });
+      if (i < plain.challenges.length - 1) state = advanceDPChallenge(plain, state);
+    });
   });
 });

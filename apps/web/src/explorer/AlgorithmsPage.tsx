@@ -29,7 +29,7 @@ export function AlgorithmsPage({ onNavigate }: { onNavigate: Navigate }) {
           <ActionLink variant="secondary" href={`/algorithms/${one.id}?beside=${two.id}`} onNavigate={onNavigate}><Beside size={20} />Run two side by side</ActionLink>
         </div>
       </section>; })}
-    <p className="ex-more">{entries.length} so far, from rows, chains, drawers, searching and sorting. Trees, networks and the rest join as their chapters are ready. Every one has a <RouteLink to={`/courses/algorithms-data-structures`} onNavigate={onNavigate}>lesson in the course</RouteLink>.</p>
+    <p className="ex-more">{entries.length} to run, from rows, chains, drawers, searching and sorting. The rest of the course has its own moving drawings, inside each lesson. Every one here has a <RouteLink to={`/courses/algorithms-data-structures`} onNavigate={onNavigate}>lesson in the course</RouteLink>.</p>
   </div>;
 }
 export const chapterTitle = (lesson: string | undefined) => (lesson ? chapterOf(lesson)?.title : undefined);

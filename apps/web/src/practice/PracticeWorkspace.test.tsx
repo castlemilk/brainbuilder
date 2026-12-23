@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { codingProblems, type CodingRunResult } from "@brainbuilder/learning-model";
-import { dpLearningPathForProblem, techniqueLearningPlan } from "@brainbuilder/courseware";
+import { dpLearningPathForProblem, plainDPLessons, techniqueLearningPlan } from "@brainbuilder/courseware";
 import { PracticeWorkspace } from "./PracticeWorkspace";
 vi.mock("./CodeEditor", () => ({ CodeEditor: ({ value, label, onChange, readOnly, tools }: { value: string; label: string; onChange: (value: string) => void; readOnly?: boolean; tools?: React.ReactNode }) => <>{tools}<textarea aria-label={label} value={value} readOnly={readOnly} onChange={(event) => onChange(event.target.value)} /></> }));
 const problem = codingProblems[0];
@@ -19,8 +19,8 @@ describe("practice workflow", () => {
     const dpProblem = codingProblems.find((item) => item.id === "zero-one-knapsack")!;
     render(<PracticeWorkspace problemId={dpProblem.id} onNavigate={navigate} />);
     fireEvent.click(screen.getByRole("tab", { name: "Learn" }));
-    const workshop = dpLearningPathForProblem(dpProblem.id).at(-1)!;
-    fireEvent.click(within(screen.getByRole("region", { name: "Dynamic programming learning sequence" })).getByRole("link", { name: new RegExp(workshop.title) }));
+    const last = dpLearningPathForProblem(dpProblem.id).at(-1)!, workshop = plainDPLessons.find((lesson) => lesson.id === last.id)!;
+    fireEvent.click(within(screen.getByRole("region", { name: "Dynamic programming learning sequence" })).getByRole("link", { name: (name) => name.includes(workshop.title) }));
     expect(navigate).toHaveBeenCalledWith(`/courses/dynamic-programming/lessons/${workshop.id}`);
     const plan = techniqueLearningPlan(dpProblem.id), lessons = within(screen.getByRole("region", { name: "Lessons" })).getAllByRole("link");
     expect(lessons.map((link) => link.getAttribute("href"))).toEqual(plan.map((lesson) => `/courses/algorithms-data-structures/lessons/${lesson.id}`));

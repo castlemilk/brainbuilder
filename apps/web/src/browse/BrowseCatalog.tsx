@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BookOpen, ChevronDown, ChevronRight, FlaskConical, GraduationCap, Route } from "../design/icons/glyphs";
-import { dynamicProgrammingLessons } from "@brainbuilder/courseware";
+import { plainDPLessons } from "@brainbuilder/courseware";
 import { kitCourses } from "@brainbuilder/courseware/kit";
 import {
   buildBrowseCatalog,
@@ -136,7 +136,7 @@ export function BrowseCatalog({
 }: BrowseProps) {
   const { lessons, storageNotice } = useLearningStore();
   const items = useMemo(
-    () => [...kitItems.filter((item) => item.kind === "course"), ...buildBrowseCatalog(home, course, lessons, dynamicProgrammingLessons), ...kitItems.filter((item) => item.kind === "lesson")],
+    () => [...kitItems.filter((item) => item.kind === "course"), ...buildBrowseCatalog(home, course, lessons, plainDPLessons), ...kitItems.filter((item) => item.kind === "lesson")],
     [home, course, lessons],
   );
   const subjects = useMemo(() => [...new Set(items.map((item) => item.subject))].sort(), [items]);

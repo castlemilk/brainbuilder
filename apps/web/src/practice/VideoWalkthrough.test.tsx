@@ -26,14 +26,14 @@ describe("solution video", () => {
     expect(player).toHaveAttribute("controls"); expect(player).not.toHaveAttribute("autoplay"); expect(player).toHaveAttribute("preload", "metadata");
     expect(player.querySelector("track")).toHaveAttribute("src", video.captions);
     expect(player.querySelector("track")).toHaveAttribute("kind", "captions");
-    expect(screen.getByRole("link", { name: "Download solution notes" })).toHaveAttribute("href", video.transcript);
+    expect(screen.getByRole("link", { name: "Download the notes" })).toHaveAttribute("href", video.transcript);
     const chapter = screen.getByRole("button", { name: "Jump to Trace the complement map, 1:00" });
     chapter.focus(); await user.keyboard("{Enter}");
     expect(player.currentTime).toBe(60); expect(player).toHaveFocus(); expect(chapter).toHaveAttribute("aria-current", "true");
-    fireEvent.click(screen.getByText("Read narration script"));
+    fireEvent.click(screen.getByText("Read the script"));
     expect(screen.getByText("Look up a complement before adding the current number.")).toBeVisible();
-    expect(screen.queryByText("Read audio transcript")).toBeNull();
-    expect(screen.queryByRole("link", { name: "Download audio transcript" })).toBeNull();
+    expect(screen.queryByText("Read what’s said")).toBeNull();
+    expect(screen.queryByRole("link", { name: "Download it" })).toBeNull();
   });
 
   it("separates recognized audio from the script and seeks an audio segment by keyboard", async () => {
@@ -46,23 +46,23 @@ describe("solution video", () => {
     expect(tracks[0]).toHaveAttribute("src", video.captions);
     expect(tracks[1]).toHaveAttribute("src", videoWithAudio.audioTranscript!.captions);
     expect(tracks[1]).toHaveAttribute("label", "English (speech recognition)");
-    fireEvent.click(screen.getByText("Read audio transcript"));
-    expect(screen.getByText(/Automatic recognition can contain errors/)).toBeVisible();
+    fireEvent.click(screen.getByText("Read what’s said"));
+    expect(screen.getByText(/may have some words wrong/)).toBeVisible();
     expect(screen.getByText("Return the indexes of distinct elements.")).toBeVisible();
-    expect(screen.getByRole("link", { name: "Download audio transcript" })).toHaveAttribute("href", videoWithAudio.audioTranscript!.src);
-    expect(screen.getByRole("link", { name: "Download SRT captions" })).toHaveAttribute("href", videoWithAudio.audioTranscript!.srt);
+    expect(screen.getByRole("link", { name: "Download it" })).toHaveAttribute("href", videoWithAudio.audioTranscript!.src);
+    expect(screen.getByRole("link", { name: "Download the captions" })).toHaveAttribute("href", videoWithAudio.audioTranscript!.srt);
     const timestamp = screen.getByRole("button", { name: "Jump to audio at 1:00" });
     timestamp.focus(); await user.keyboard("{Enter}");
     expect(player.currentTime).toBe(60); expect(player).toHaveFocus(); expect(timestamp).toHaveAttribute("aria-current", "true");
     expect(fetch).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByText("Read narration script"));
+    fireEvent.click(screen.getByText("Read the script"));
     expect(screen.getByText("Return the indices of distinct elements.")).toBeVisible();
   });
 
   it("resets the player error, time, and transcript disclosures for a different video", () => {
     const app = render(<VideoWalkthrough video={videoWithAudio} />);
-    fireEvent.click(screen.getByText("Read audio transcript"));
-    fireEvent.click(screen.getByText("Read narration script"));
+    fireEvent.click(screen.getByText("Read what’s said"));
+    fireEvent.click(screen.getByText("Read the script"));
     fireEvent.click(screen.getByRole("button", { name: "Jump to audio at 1:00" }));
     const oldPlayer = screen.getByLabelText(video.title);
     fireEvent.error(oldPlayer);
@@ -71,16 +71,16 @@ describe("solution video", () => {
     expect(screen.queryByRole("alert")).toBeNull();
     expect(screen.getByLabelText(nextVideo.title)).not.toBe(oldPlayer);
     expect(screen.getByRole("button", { name: "Jump to Understand the contract, 0:00" })).toHaveAttribute("aria-current", "true");
-    expect(screen.getByText("Read audio transcript").closest("details")).not.toHaveAttribute("open");
-    expect(screen.getByText("Read narration script").closest("details")).not.toHaveAttribute("open");
+    expect(screen.getByText("Read what’s said").closest("details")).not.toHaveAttribute("open");
+    expect(screen.getByText("Read the script").closest("details")).not.toHaveAttribute("open");
   });
 
   it("omits download links and the recognized caption track when those assets are absent", () => {
     render(<VideoWalkthrough video={{ ...videoWithAudio, audioTranscript: { ...videoWithAudio.audioTranscript!, src: "", srt: "", captions: "" } }} />);
-    fireEvent.click(screen.getByText("Read audio transcript"));
+    fireEvent.click(screen.getByText("Read what’s said"));
     expect(screen.getByText("Return the indexes of distinct elements.")).toBeVisible();
-    expect(screen.queryByRole("link", { name: "Download audio transcript" })).toBeNull();
-    expect(screen.queryByRole("link", { name: "Download SRT captions" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Download it" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Download the captions" })).toBeNull();
     expect(screen.getByLabelText(video.title).querySelectorAll("track")).toHaveLength(1);
   });
 
@@ -104,8 +104,8 @@ describe("solution video", () => {
     const load = vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
     render(<VideoWalkthrough video={video} />);
     fireEvent.error(screen.getByLabelText(video.title));
-    expect(screen.getByRole("alert")).toHaveTextContent("The video could not load");
-    fireEvent.click(screen.getByRole("button", { name: "Retry video" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("The film didn’t load");
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(load).toHaveBeenCalledOnce(); expect(screen.queryByRole("alert")).toBeNull();
   });
 

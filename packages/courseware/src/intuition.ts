@@ -1,7 +1,9 @@
-import { intuitionTopics } from "./intuition-content";
+import { intuitionTopics as reviewed } from "./intuition-content";
+import { plainIntuition } from "./intuition-plain";
 import type { IntuitionAction, IntuitionPuzzle, IntuitionState, IntuitionTopic } from "./intuition-types";
 
-export { intuitionTopics };
+/** The reviewed boards, in everyday words. */
+export const intuitionTopics = reviewed.map(plainIntuition);
 export { intuitionSources } from "./intuition-sources";
 export type { IntuitionAction, IntuitionPuzzle, IntuitionState, IntuitionTopic } from "./intuition-types";
 

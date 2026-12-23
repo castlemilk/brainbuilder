@@ -36,7 +36,7 @@ export function ProblemLibrary({ courseId, progress, state, onChange, onNavigate
   const shown = chapters.map((chapter) => ({ ...chapter, found: chapter.problems.filter((problem) =>
     (difficulty === "Any" || problem.difficulty === difficulty) &&
     (status === "All" || (status === "Solved" ? solved(problem.id) : status === "Saved" ? progress.bookmarks.includes(problem.id) : !solved(problem.id))) &&
-    `${problem.title} ${problem.category} ${problem.summary} ${chapter.title}`.toLowerCase().includes(term)) })).filter((chapter) => chapter.found.length > 0);
+    `${problem.title} ${problem.ask} ${problem.category} ${problem.summary} ${chapter.title}`.toLowerCase().includes(term)) })).filter((chapter) => chapter.found.length > 0);
   const next = chapters.flatMap((chapter) => chapter.problems).find((problem) => !solved(problem.id));
   const done = codingProblems.filter((problem) => solved(problem.id)).length, found = shown.reduce((all, chapter) => all + chapter.found.length, 0);
   useLayoutEffect(() => { document.title = "Problems to solve — Brainbuilder"; }, []);
@@ -59,7 +59,7 @@ export function ProblemLibrary({ courseId, progress, state, onChange, onNavigate
             <span className="cm-count"><span className="cm-marbles" aria-hidden="true">{chapter.problems.map((problem) => <i key={problem.id} data-done={solved(problem.id) || undefined} data-next={problem.id === next?.id || undefined} />)}</span><small>{ready ? `${ready} of ${chapter.problems.length} solved` : `${chapter.problems.length} ${chapter.problems.length === 1 ? "problem" : "problems"}`}</small></span></summary>
           <ol>{chapter.found.map((problem) => { const saved = progress.bookmarks.includes(problem.id);
             return <li key={problem.id} className="practice-row" data-done={solved(problem.id) || undefined} data-next={problem.id === next?.id || undefined}>
-              <RouteLink to={`/practice/${problem.id}`} onNavigate={onNavigate}><i aria-hidden="true">{solved(problem.id) && <Check size={16} strokeWidth={4} />}</i><span><strong>{problem.title}</strong><small>{solved(problem.id) ? "Solved" : problem.difficulty}{codingVideoForProblem(problem.id) && ". Has a video"}</small></span></RouteLink>
+              <RouteLink to={`/practice/${problem.id}`} onNavigate={onNavigate}><i aria-hidden="true">{solved(problem.id) && <Check size={16} strokeWidth={4} />}</i><span><strong>{problem.title}</strong><span>{problem.ask}</span><small>{solved(problem.id) ? "Solved" : problem.difficulty}{codingVideoForProblem(problem.id) && ". Has a video"}</small></span></RouteLink>
               <button type="button" className="practice-save" aria-label={`${saved ? "Unsave" : "Save"} ${problem.title}`} aria-pressed={saved} onClick={() => onBookmark(problem.id)}><Bookmark size={22} fill={saved ? "var(--bb-bench-flow)" : "none"} aria-hidden="true" /></button>
             </li>; })}</ol>
         </details>; })}

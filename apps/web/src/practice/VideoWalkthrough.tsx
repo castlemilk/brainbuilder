@@ -56,26 +56,25 @@ export function VideoWalkthrough({ video, active = true, playbackKey }: { video:
     <h3>{video.title}</h3>
     <div className="practice-video-top"><p className="practice-video-meta">{formatVideoTimestamp(video.durationSeconds)}, in {video.language === "python" ? "Python" : "JavaScript"}. It shows the whole answer.</p>
       <fieldset className="st-speed"><legend className="sr-only">Watch it with</legend>{([["narrated", "Narrated", Volume2], ["captions", "Captions only", Captions]] as const).map(([id, label, Icon]) => <label key={id}><input type="radio" name={`sound-${video.problemId}`} checked={sound === id} onChange={() => choose(id)} /><span><Icon size={18} aria-hidden="true" />{label}</span></label>)}</fieldset></div>
-    <video key={src} ref={player} className="practice-video-player" aria-label={video.title} controls playsInline preload="metadata" poster={video.poster} tabIndex={0}
+    <video key={src} ref={player} className="practice-video-player" aria-label={video.title} controls playsInline preload="metadata" poster={video.cover ?? video.poster} tabIndex={0}
       onTimeUpdate={event => setTime(event.currentTarget.currentTime)} onError={() => setFailed(true)} onPlay={() => { if (!active) player.current?.pause(); }}>
       <source src={src} type="video/mp4" />
       <track kind="captions" src={video.captions} srcLang="en" label="English (narration script)" />
       {audioTranscript?.captions && <track kind="captions" src={audioTranscript.captions} srcLang={audioTranscript.language || "en"} label="English (speech recognition)" />}
-      Your browser cannot play this video. Use the video link or read the transcript below.
+      This browser can’t play the film. Open it on its own, or read what it says below.
     </video>
-    {failed && <p className="practice-error" role="alert">The video could not load. Check your connection, or read what it says below. <button className="practice-secondary" onClick={() => { setFailed(false); player.current?.load(); }}>Retry video</button></p>}
-    <p className="practice-video-links"><a href={video.src}>Open video</a><a href={video.transcript} download>Download solution notes</a></p>
+    {failed && <p className="practice-error" role="alert">The film didn’t load. Check your connection, or read what it says below. <button className="practice-secondary" onClick={() => { setFailed(false); player.current?.load(); }}>Try again</button></p>}
+    <p className="practice-video-links"><a href={video.src}>Open it on its own</a><a href={video.transcript} download>Download the notes</a></p>
     <h4>Jump to a part</h4>
     <ol className="practice-video-chapters">{video.chapters.map(chapter => <li key={chapter.id}><button type="button" onClick={() => seek(chapter.startSeconds)} aria-current={time >= chapter.startSeconds && time < chapter.endSeconds ? "true" : undefined} aria-label={`Jump to ${chapter.title}, ${formatVideoTimestamp(chapter.startSeconds)}`}><span>{formatVideoTimestamp(chapter.startSeconds)}</span>{chapter.title}</button></li>)}</ol>
-    {audioTranscript && <details key={`audio-${video.src}`} className="practice-video-transcript practice-audio-transcript"><summary>Read audio transcript</summary>
-      <h4>Audio transcript</h4>
-      <p>Recognized from the video’s audio.{!audioTranscript.reviewed && " Automatic recognition can contain errors, especially code names."}</p>
-      <p className="practice-video-links">{audioTranscript.src && <a href={audioTranscript.src} download>Download audio transcript</a>}{audioTranscript.srt && <a href={audioTranscript.srt} download>Download SRT captions</a>}</p>
+    {audioTranscript && <details key={`audio-${video.src}`} className="practice-video-transcript practice-audio-transcript"><summary>Read what’s said</summary>
+      <p>A computer wrote this down from the sound.{!audioTranscript.reviewed && " It may have some words wrong, names in the code most of all."}</p>
+      <p className="practice-video-links">{audioTranscript.src && <a href={audioTranscript.src} download>Download it</a>}{audioTranscript.srt && <a href={audioTranscript.srt} download>Download the captions</a>}</p>
       <ol className="practice-audio-segments">{audioTranscript.segments.map(segment => <li key={segment.id}>
         <button type="button" onClick={() => seek(segment.startSeconds)} aria-current={time >= segment.startSeconds && time < segment.endSeconds ? "true" : undefined} aria-label={`Jump to audio at ${formatVideoTimestamp(segment.startSeconds)}`}><span>{formatVideoTimestamp(segment.startSeconds)}</span></button>
         <p>{segment.text}</p>
       </li>)}</ol>
     </details>}
-    <details key={`script-${video.src}`} className="practice-video-transcript"><summary>Read narration script</summary>{video.chapters.map(chapter => <div key={chapter.id}><h4>{formatVideoTimestamp(chapter.startSeconds)} · {chapter.title}</h4><p>{chapter.narration}</p></div>)}</details>
+    <details key={`script-${video.src}`} className="practice-video-transcript"><summary>Read the script</summary>{video.chapters.map(chapter => <div key={chapter.id}><h4>{formatVideoTimestamp(chapter.startSeconds)} · {chapter.title}</h4><p>{chapter.narration}</p></div>)}</details>
   </section>;
 }

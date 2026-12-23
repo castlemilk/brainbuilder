@@ -1,5 +1,5 @@
 import { Key } from "../design/icons/glyphs";
-import { dpLearningPathForProblem, getProblemTechniqueIds, getTechniqueLesson, techniqueLearningPlan } from "@brainbuilder/courseware";
+import { dpLearningPathForProblem, plainDPLessons, getProblemTechniqueIds, getTechniqueLesson, techniqueLearningPlan } from "@brainbuilder/courseware";
 import { entriesForProblem } from "@brainbuilder/courseware/explorer";
 import { algorithmLesson, algorithmsKit, explainer } from "@brainbuilder/courseware/kit";
 import type { Language } from "@brainbuilder/courseware/runner";
@@ -13,13 +13,14 @@ import { answerFor, shownValue } from "../workbench/work";
 
 const words = termMap(algorithmsKit.terms), lessonAt = (id: string) => `/courses/algorithms-data-structures/lessons/${id}`;
 export function TaskTab({ problem }: { problem: CodingProblem }) {
-  return <><p>{problem.prompt}</p>
+  return <><p>{problem.ask}</p>
     {problem.examples.map((example, i) => <div key={i} className="wb-example"><span><strong>In</strong> <code>{example.input.map(shownValue).join(" and ")}</code></span><span><strong>Out</strong> <code>{shownValue(example.output)}</code></span><p>{example.explanation}</p></div>)}
+    <h3>Exactly what to return</h3><p>{problem.prompt}</p>
     <h3>The limits</h3><ul className="wb-list">{problem.constraints.map((one) => <li key={one}>{one}</li>)}</ul>
     <p>Keep the name <code>{problem.functionName}</code>, and hand the answer back with <code>return</code>.</p></>;
 }
 export function LearnTab({ problem, onNavigate }: { problem: CodingProblem; onNavigate: Navigate }) {
-  const techniques = getProblemTechniqueIds(problem.id), plan = techniqueLearningPlan(problem.id), workshops = dpLearningPathForProblem(problem.id), entries = entriesForProblem(problem.id);
+  const techniques = getProblemTechniqueIds(problem.id), plan = techniqueLearningPlan(problem.id), workshops = dpLearningPathForProblem(problem.id).map(({ id }) => plainDPLessons.find((one) => one.id === id)!), entries = entriesForProblem(problem.id);
   return <CourseProvider value={{ terms: words, onNavigate }}>
     {techniques.map((id) => { const short = explainer(id), technique = getTechniqueLesson(id); return <Fragment key={id}>
       <h2>{short?.title ?? technique?.title}</h2>

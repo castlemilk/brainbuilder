@@ -200,7 +200,7 @@ function AppContent() {
     }
     if (route.name === "course") {
       if (route.courseId === "dynamic-programming")
-        return <DynamicProgrammingCourse lessonId={route.lessonId} onNavigate={navigate} />;
+        return <DynamicProgrammingCourse onNavigate={navigate} />;
       const kit = kitCourse(route.courseId);
       if (kit) return <KitCoursePage key={kit.id} course={kit} onNavigate={navigate} />;
       if (route.courseId !== course.id) return <MissingPage kind="course" onNavigate={navigate} />;
@@ -272,6 +272,7 @@ function AppContent() {
       </Suspense>
     );
   if (route.name === "play" && isBenchGame(route.gameId)) return <Suspense fallback={<main id="main-content" className="bench-game" />}><BenchGame key={route.gameId} id={route.gameId!} onNavigate={navigate} /></Suspense>;
+  if (route.name === "course" && route.lessonId && route.courseId === "dynamic-programming") return <Suspense fallback={<main id="main-content" className="ck-lesson" />}><DynamicProgrammingCourse lessonId={route.lessonId} onNavigate={navigate} /></Suspense>;
   if (route.name === "course" && route.lessonId && kitCourse(route.courseId)) return <KitLessonPage courseId={route.courseId} lessonId={route.lessonId} onNavigate={navigate} />;
   if (route.name === "course" && route.lessonId && route.courseId === course.id)
     return (

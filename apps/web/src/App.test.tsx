@@ -235,21 +235,24 @@ describe("Brainbuilder web app", () => {
     expect(screen.getByText(/You only ever throw away places it can’t be/)).toBeInTheDocument();
   });
 
-  it("renders advanced interactive course blocks for three-dimensional and grid practice", async () => {
+  it("renders the three-dimensional practice block", async () => {
     const user = userEvent.setup();
     openOlder("tree-rotations");
     render(<App />);
 
-    expect(screen.getByRole("heading", { level: 1, name: /tree rotations/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /nothing’s lost/i })).toBeInTheDocument();
     openAll();
     expect(screen.getByRole("img", { name: /three tree rotation scene/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /rotate left/i }));
     expect(screen.getByText(/inorder preserved/i)).toBeInTheDocument();
 
-    await user.click(screen.getByRole("link", { name: /^back to algorithms/i }));
-    await user.click(screen.getByText("Never work it out twice"));
-    await user.click(screen.getByRole("link", { name: /dp grid fill/i }));
+  });
+
+  it("renders the grid practice block", async () => {
+    const user = userEvent.setup();
+    openOlder("dp-table-fill");
+    render(<App />);
     openAll();
     expect(screen.getByRole("img", { name: /dp grid fill/i })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /fill next cell/i }));
@@ -622,9 +625,9 @@ describe("Brainbuilder web app", () => {
     render(<App />);
 
     await user.click(screen.getByText("Putting it together"));
-    await user.click(screen.getByRole("link", { name: /capstone arcade/i }));
+    await user.click(screen.getByRole("link", { name: /three to finish on/i }));
 
-    expect(screen.getByRole("heading", { level: 1, name: /capstone arcade/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /three to finish on/i })).toBeInTheDocument();
     openAll();
     await user.click(screen.getByRole("button", { name: "Mark it done" }));
 
@@ -696,12 +699,13 @@ describe("Brainbuilder web app", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Dynamic programming" })).toBeInTheDocument();
     expect(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Learn" })).toHaveAttribute("aria-current", "page");
     expect(within(screen.getByRole("navigation", { name: "Mobile main" })).getByRole("button", { name: "Explore tab" })).toHaveAttribute("aria-current", "page");
-    const first = courseware.dynamicProgrammingLessons[0]!;
+    const first = courseware.plainDPLessons[0]!;
     await user.click(screen.getByRole("link", { name: `Start: ${first.title}` }));
     expect(window.location.pathname).toBe(`/courses/dynamic-programming/lessons/${first.id}`);
     expect(await screen.findByRole("heading", { level: 1, name: first.title })).toBeInTheDocument();
-    expect(within(screen.getByRole("navigation", { name: "Mobile main" })).getByRole("button", { name: "Explore tab" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("region", { name: "Incremental DP challenges" })).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Main" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Back to dynamic programming" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Your turn" })).toBeInTheDocument();
     expect(JSON.parse(localStorage.getItem("brainbuilder.course-enrollments") ?? "{}")).toEqual({});
   });
 

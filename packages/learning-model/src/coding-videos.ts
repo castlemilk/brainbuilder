@@ -1,3 +1,4 @@
+import { plainProblems } from "./coding-plain";
 import catalog from "./coding-video-catalog.json";
 import type { CodingLanguage } from "./coding";
 
@@ -38,6 +39,8 @@ export type CodingSolutionVideo = {
   src: string;
   watchUrl?: string;
   poster: string;
+  /** A picture for the player before it starts, in the app's own style. */
+  cover?: string;
   captions: string;
   transcript: string;
   durationSeconds: number;
@@ -51,7 +54,7 @@ export type CodingSolutionVideo = {
 };
 
 /** Only rendered, published videos belong in this generated catalog. */
-export const codingSolutionVideos: CodingSolutionVideo[] = (catalog.videos as CodingSolutionVideo[]).map((video) => ({ captionsInPicture: true, ...video }));
+export const codingSolutionVideos: CodingSolutionVideo[] = (catalog.videos as CodingSolutionVideo[]).map((video) => ({ captionsInPicture: true, ...video, title: plainProblems[video.problemId]?.title ?? video.title, cover: `/images/film-covers/${video.problemId}.webp` }));
 
 export function codingVideoForProblem(problemId: string, language?: CodingLanguage): CodingSolutionVideo | undefined {
   return codingSolutionVideos.find(video => video.problemId === problemId && (!language || video.language === language));

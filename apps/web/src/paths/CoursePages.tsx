@@ -129,7 +129,7 @@ export function CourseLessonPage({
   const using = <>
     {kit && <LessonDoors lesson={selectedLesson.id} onNavigate={onNavigate} />}
     {kept.length > 0 && <div className="ck-host course-lesson-view">{kept.map(show)}</div>}
-    {kit && <div className="ck-host course-lesson-view"><IntuitionLesson lessonId={selectedLesson.id} brief /></div>}
+    {kit && <IntuitionLesson lessonId={selectedLesson.id} />}
     {relatedProblems.length > 0 && <section className="ck-read ck-list" aria-label="Practice these techniques"><h3>Problems that use it</h3><ul>{relatedProblems.map((problem) => <li key={problem.id}><RouteLink to={`/practice/${problem.id}`} onNavigate={onNavigate}><span>{problem.title}<small>{problem.category}, {problem.difficulty.toLowerCase()}</small></span><ChevronRight size={20} aria-hidden="true" /></RouteLink></li>)}</ul></section>}
     {!!selectedLesson.sources?.length && <details key={lessonId} className="ck-fold ck-read"><summary>Lesson sources</summary><ul className="ck-sources">{selectedLesson.sources.map((source) => <li key={source.id}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a><span>{source.section}. {source.scope}</span></li>)}</ul></details>}
   </>;
@@ -149,7 +149,7 @@ export function CourseLessonPage({
       {scripts.map((block) => <BlockView key={block.id} block={{ kind: "say", text: [words(block.script)] }} />)}
       {further.length > 0 && <div className="ck-host course-lesson-view">{further.map(show)}</div>}
       {guide && <BlockView block={{ kind: "aside", tone: "wild", title: "Easy to get wrong", text: words(guide.commonTrap) }} />}
-      <div className="ck-host course-lesson-view"><IntuitionLesson lessonId={selectedLesson.id} /></div></> }] : []),
+      <IntuitionLesson lessonId={selectedLesson.id} /></> }] : []),
     ...checking,
     { id: "yours", title: "Make it yours", content: <>
       {guide && <BlockView block={{ kind: "explain", id: "say", ask: guide.explainBack, ours: words(guide.mentalModel) }} />}
