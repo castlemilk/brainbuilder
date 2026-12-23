@@ -135,8 +135,8 @@
       "eli5": "Imagine rooms joined by doors. One explorer follows a corridor as far as possible, then walks back to try the next door: DFS. Another sends a ripple through every room one door away, then every room two doors away: BFS. The ripple finds a route with the fewest doors because it finishes the closer layer first.",
       "bridge": "Rooms are vertices and doors are edges. BFS removes the oldest pending vertex from a queue and marks new vertices when adding them. DFS keeps a stack of unfinished visits; a frame remembers which neighbor to try next. Both remember visited vertices so a cycle cannot send them around forever.",
       "analogyLimit": "Fewest doors means fewest edges, not cheapest travel when doors have different costs. DFS's first route depends on neighbor order and need not be shortest. The boards use directed arrows; a door can only be followed in its shown direction.",
-      "objective": "Use the frontier rule to predict the next visit and distinguish a depth-first branch from a breadth-first distance layer.",
-      "takeaway": "A queue preserves distance layers; a stack preserves unfinished branches. Pick the frontier for the question you need to answer.",
+      "objective": "Say who’s next, and tell going deep from going wide.",
+      "takeaway": "A queue goes out in rings. A pile goes down one way as far as it can. Pick whichever answers your question.",
       "sourceIds": [
         "princeton-graph",
         "princeton-bfs-paths",
@@ -145,39 +145,39 @@
       "puzzles": [
         {
           "id": "bfs-oldest-room",
-          "title": "Let the oldest waiting room go first",
+          "title": "Who’s been waiting longest?",
           "level": "guided",
-          "prompt": "BFS already expanded S, then A. Its pending queue is [B, C, D], oldest on the left. A has just added D behind the rooms already waiting. Select the ONE room expanded next.",
-          "hint": "Treat the queue like a checkout line. A new arrival joins the back; it does not jump ahead of B.",
-          "success": "B was waiting first. Its turn comes before the newly discovered D.",
-          "misconception": "D is a tempting next step down A's branch, but BFS appends it at the back. S and A were already expanded; C is still behind B in the queue.",
+          "prompt": "You’re going wide. S and A are done, and the queue is B, C, D. D only just joined. Who’s next?",
+          "hint": "It’s like a queue in a shop. The newest one stands at the back.",
+          "success": "B was there first.",
+          "misconception": "D is next door to A, but it joined last. S and A are done, and C is behind B.",
           "board": {
-            "caption": "Directed graph. Expanded: S, A. Pending from oldest to newest: B, C, D.",
+            "caption": "Queue, front first: B, C, D",
             "tiles": [
               {
                 "id": "s",
                 "label": "S",
-                "detail": "Already expanded"
+                "detail": "Done"
               },
               {
                 "id": "a",
                 "label": "A",
-                "detail": "Already expanded"
+                "detail": "Done"
               },
               {
                 "id": "b",
                 "label": "B",
-                "detail": "First in queue"
+                "detail": "Front of the queue"
               },
               {
                 "id": "c",
                 "label": "C",
-                "detail": "Second in queue"
+                "detail": "Second"
               },
               {
                 "id": "d",
                 "label": "D",
-                "detail": "Third in queue"
+                "detail": "Third"
               }
             ],
             "edges": [
@@ -203,43 +203,43 @@
           "answer": [
             "b"
           ],
-          "explanation": "Expanding S queued A, B, C. Expanding A removed A and appended D, leaving B, C, D. Removing the front gives B. DFS could continue toward D, but that is a different frontier rule."
+          "explanation": "S put A, B and C in the queue. A left, and put D on the back. So the front is B. Going deep would have taken D, but that’s the other way of doing it."
         },
         {
           "id": "dfs-follow-branch",
-          "title": "Keep exploring the current branch",
+          "title": "Keep going down",
           "level": "apply",
-          "prompt": "Use frame-based DFS, trying each vertex's neighbors in the shown order. S's neighbors are [A, B]; A's are [C, D]. S and A have been entered. No other room is visited. Select the ONE room entered next.",
-          "hint": "S pauses its neighbor scan while A explores. Read A's first unvisited neighbor before returning to S.",
-          "success": "C extends the unfinished A branch. B waits in S's paused frame.",
-          "misconception": "B would finish S's immediate neighbors as BFS does. DFS is currently inside A. D comes after C in A's stated neighbor order, and already visited S or A is not entered again.",
+          "prompt": "You’re going deep, and you’re in A. From A you can go to C or D, in that order. B is still waiting back at S. Where next?",
+          "hint": "S is on hold until A has nothing left.",
+          "success": "C, because you’re not done with A yet.",
+          "misconception": "B is what you’d do if you were going wide. D comes after C, and you’ve been to S and A.",
           "board": {
-            "caption": "Directed edges. DFS frames from bottom to top: S, A. Neighbor order: S→[A,B], A→[C,D].",
+            "caption": "S leads to A, then B. A leads to C, then D.",
             "tiles": [
               {
                 "id": "s",
                 "label": "S",
-                "detail": "Paused frame; B still untried"
+                "detail": "On hold. B still to try"
               },
               {
                 "id": "a",
                 "label": "A",
-                "detail": "Active frame; C, then D"
+                "detail": "You’re here"
               },
               {
                 "id": "b",
                 "label": "B",
-                "detail": "Unvisited"
+                "detail": "Not been there"
               },
               {
                 "id": "c",
                 "label": "C",
-                "detail": "Unvisited"
+                "detail": "Not been there"
               },
               {
                 "id": "d",
                 "label": "D",
-                "detail": "Unvisited"
+                "detail": "Not been there"
               }
             ],
             "edges": [
@@ -265,18 +265,18 @@
           "answer": [
             "c"
           ],
-          "explanation": "DFS's active A frame tries C before D. Enter C and finish its reachable unvisited branch before resuming A, then eventually S. Remembering the next-neighbor position is what lets a frame reproduce this recursive order."
+          "explanation": "A tries C before D. Finish everything below C, come back to A, then D. Only when A’s done does S get to try B."
         },
         {
           "id": "bfs-distance-layer",
-          "title": "Find the whole two-door ripple",
+          "title": "Two doors away",
           "level": "transfer",
-          "prompt": "Start BFS at S. Select ALL rooms whose shortest route from S uses exactly TWO directed edges. A later route must not replace an earlier, shorter discovery.",
-          "hint": "Layer 0 is S. Layer 1 is every outgoing neighbor of S. Expand that whole layer, adding only rooms not already discovered.",
-          "success": "C, D and E form distance layer 2; the back edge to S creates no new discovery.",
-          "misconception": "Count the shortest route, not one possible longer walk. A and B are one edge away, S is zero edges away, and C, D, E are all reached from layer 1. The cycle E→S does not create another layer for S.",
+          "prompt": "Starting at S, which rooms are exactly two doors away, going the shortest way?",
+          "hint": "First find everything one door away. Then go one door on from each of those.",
+          "success": "C, D and E. The door from E back to S finds nothing new.",
+          "misconception": "Count the shortest way, not any way. A and B are one door away, and S is none.",
           "board": {
-            "caption": "Every arrow counts as one edge. S→A,B; A→C; B→D,E; C→E; E→S.",
+            "caption": "S to A and B. A to C. B to D and E. C to E. E back to S.",
             "tiles": [
               {
                 "id": "s",
@@ -340,7 +340,7 @@
             "d",
             "e"
           ],
-          "explanation": "Distances are S=0, A=B=1, C=D=E=2. E is already discovered via S→B→E before the longer S→A→C→E could change its parent. Marking at enqueue prevents that duplicate discovery and the cycle back to S."
+          "explanation": "One door gets you to A and B. A leads to C, and B leads to D and E. C leads to E as well, but that’s longer, and you’ve found E already."
         }
       ],
       "paths": [
@@ -358,8 +358,8 @@
       "eli5": "Imagine a branching bookshelf: smaller labels go left and larger labels go right. If every new book lands at the end of one long branch, finding a book takes too many steps. A red link is like a clip joining two neighboring labels into one shelf unit. Turning a small branch and splitting an overfull unit keeps the whole shelf from becoming a tall chain.",
       "bridge": "This game uses the left-leaning red-black insertion variant. A red incoming link joins two keys in a conceptual 2–3-tree node. Left rotations repair a right red link, right rotations repair two consecutive left reds, and a color flip splits a node with two red children. Rotations preserve sorted inorder order; completed insertions have equal black height, no consecutive reds and a black root.",
       "analogyLimit": "Colors encode structural rules, not decoration or key priority. These boards are temporary insertion states; a repair can be followed by another repair. General red-black variants need not lean left, and deletion requires additional rules. Unshown children are black null links.",
-      "objective": "Locate the node where each left-leaning insertion repair applies and explain how the repair preserves search-tree order.",
-      "takeaway": "Repair a local shape without changing the sorted keys, then finish the color checks before calling the whole insertion balanced.",
+      "objective": "Find where to fix the tree, and see that the order never changes.",
+      "takeaway": "Each fix moves a few links and leaves the order alone. Check the colours before you say you’re done.",
       "sourceIds": [
         "princeton-balanced",
         "princeton-red-black-code"
@@ -367,24 +367,24 @@
       "puzzles": [
         {
           "id": "llrb-left-pivot",
-          "title": "Turn a right-leaning clip to the left",
+          "title": "Leaning the wrong way",
           "level": "guided",
-          "prompt": "Insertion has produced 8 black with a right child 12 red and no left child. The next repair is a LEFT rotation. Select the ONE node at which to perform that rotation.",
-          "hint": "Rotate at the parent of the right red child. The child is promoted, while the old parent moves below it.",
-          "success": "Rotate at 8: 12 becomes the local root and 8 becomes its left red child.",
-          "misconception": "Rotating at the leaf 12 cannot promote its right child because it has none. The repair acts at 8, the node whose right link is red; simply painting 12 black would unbalance black height.",
+          "prompt": "8 is black, and it has a red child, 12, on its right. Red links have to lean left. Where do you turn it?",
+          "hint": "Turn at the parent. The child comes up, and the parent goes down to its left.",
+          "success": "At 8. Now 12 is on top, with 8 in red on its left.",
+          "misconception": "12 has nothing below it to lift. And painting it black would make one side longer than the other.",
           "board": {
-            "caption": "Temporary subtree: 8 black →right 12 red. All omitted children are black null links.",
+            "caption": "8 is black, with 12, red, on its right",
             "tiles": [
               {
                 "id": "n8",
-                "label": "8 black",
-                "detail": "Local root"
+                "label": "8, black",
+                "detail": "On top"
               },
               {
                 "id": "n12",
-                "label": "12 red",
-                "detail": "Right child of 8"
+                "label": "12, red",
+                "detail": "On its right"
               }
             ],
             "edges": [
@@ -399,33 +399,33 @@
           "answer": [
             "n8"
           ],
-          "explanation": "Promote 12, let 12 inherit 8's black incoming color, and make lowered 8 red. The finished local order is still 8,12; the red link now leans left. Null children keep the same black-height contribution."
+          "explanation": "12 comes up and takes 8’s black. 8 goes down to the left and turns red. Read across and it’s still 8, 12."
         },
         {
           "id": "llrb-right-pivot",
-          "title": "Break two consecutive red clips",
+          "title": "Two reds in a row",
           "level": "apply",
-          "prompt": "Insertion has produced 30 black →left 20 red →left 10 red. The next repair is a RIGHT rotation. Select the ONE node at which it applies.",
-          "hint": "Find the grandparent of the two consecutive left red links. Promote its left child.",
-          "success": "Rotate at 30. The local root becomes 20 black with children 10 red and 30 red.",
-          "misconception": "Rotating only at 20 acts too low and leaves the grandparent's two-red chain unrepaired. 10 is a leaf. Rotate at 30 to move the middle key above both extremes; the following color split is still required.",
+          "prompt": "30 is black. Its left child 20 is red, and so is 20’s left child 10. Two reds in a row isn’t allowed. Where do you turn it?",
+          "hint": "Go to the top of the three, and lift its left child.",
+          "success": "At 30. Now 20 is on top, with 10 and 30 below.",
+          "misconception": "Turning at 20 is too low, and the two reds are still in a row. 10 has nothing below it.",
           "board": {
-            "caption": "Temporary insertion chain. 30 is black; 20 and 10 have red incoming links.",
+            "caption": "30 black, then 20 red, then 10 red, all down the left",
             "tiles": [
               {
                 "id": "n30",
-                "label": "30 black",
-                "detail": "Local root"
+                "label": "30, black",
+                "detail": "On top"
               },
               {
                 "id": "n20",
-                "label": "20 red",
-                "detail": "Left child of 30"
+                "label": "20, red",
+                "detail": "On 30’s left"
               },
               {
                 "id": "n10",
-                "label": "10 red",
-                "detail": "Left child of 20"
+                "label": "10, red",
+                "detail": "On 20’s left"
               }
             ],
             "edges": [
@@ -445,38 +445,38 @@
           "answer": [
             "n30"
           ],
-          "explanation": "Promoting 20 gives inorder 10,20,30 unchanged, with 20 black and two red children. Flip those three colors, then blacken the public root when insertion finishes: the complete three-key tree is 20 black with 10 and 30 black."
+          "explanation": "20 comes up between them, black, with two red children. Then flip all three colours, and make the very top black. Read across and it’s still 10, 20, 30."
         },
         {
           "id": "llrb-split-unit",
-          "title": "Split the overfull unit inside a larger tree",
+          "title": "Two red children",
           "level": "transfer",
-          "prompt": "Insert 30 into the shown tree. On the recursive return, both children of node 20 are now red. Select the ONE node whose color AND both children's colors must be flipped next.",
-          "hint": "Inspect each node's immediate children, not every red node anywhere below it. A color split is centered on a parent with two red children.",
-          "success": "Flip at 20: it becomes red, and 10 and 30 become black. The larger tree is valid after this return.",
-          "misconception": "40's immediate children are black before this split, so flipping there targets the wrong level. Flipping only a red leaf is not the three-node repair. Center the split on 20 with its two red children 10 and 30.",
+          "prompt": "You’ve added 30. Now one of these has two red children, and has to swap colours with them. Which one?",
+          "hint": "Look at each one’s own two children, not everything below it.",
+          "success": "20 turns red, and 10 and 30 turn black.",
+          "misconception": "40’s children are both black. And changing just one of the red ones isn’t enough.",
           "board": {
-            "caption": "Temporary tree after adding 30: 40 black; left 20 black with 10 red and 30 red; right 60 black. Omitted children are black null links.",
+            "caption": "40 on top. 20 on its left, with 10 and 30, both red. 60 on its right.",
             "tiles": [
               {
                 "id": "n40",
-                "label": "40 black"
+                "label": "40, black"
               },
               {
                 "id": "n20",
-                "label": "20 black"
+                "label": "20, black"
               },
               {
                 "id": "n60",
-                "label": "60 black"
+                "label": "60, black"
               },
               {
                 "id": "n10",
-                "label": "10 red"
+                "label": "10, red"
               },
               {
                 "id": "n30",
-                "label": "30 red"
+                "label": "30, red"
               }
             ],
             "edges": [
@@ -506,7 +506,7 @@
           "answer": [
             "n20"
           ],
-          "explanation": "The flip makes 20 red and both children black. 40 remains black with left 20 red and right 60 black. Every root-to-null path has three black entries when counting the root and terminal null, and there are no right red links or consecutive reds."
+          "explanation": "After the flip, 40 is black, 20 is red and 10, 30 and 60 are black. Every way down passes the same number of blacks, and no two reds are in a row."
         }
       ],
       "paths": [
@@ -527,8 +527,8 @@
       "eli5": "Your backpack has a weight limit. Each useful item has a weight and a value, and you own just one of each. The fanciest single item may lose to two smaller items together. Keep a little notebook: for each number of items considered and each weight limit, what is the best value so far? Then compare leaving the next item out with taking it once.",
       "bridge": "In 0/1 knapsack, dp[i][c] is the best value using the first i items with total weight at most c. The take branch adds the item's value to a state from the previous item row at c−weight. A one-row version runs capacities downward so that it cannot take the current item again through an already updated entry.",
       "analogyLimit": "These are indivisible items with integer weights, one copy each, and value is a made-up score. Spare capacity is allowed. Splitting an item, unlimited copies or counting exact-weight packs changes the problem and the recurrence.",
-      "objective": "Choose an optimal legal pack and identify the previous-item states that keep an item from being reused.",
-      "takeaway": "Compare take and skip for the same capacity. Save earlier answers, and preserve the one-copy rule when reusing a table.",
+      "objective": "Pack the best bag, and see what stops a thing going in twice.",
+      "takeaway": "Compare taking it with leaving it, for the same size of bag. Always look at answers from before this thing came along.",
       "sourceIds": [
         "mit-algorithms",
         "mit-knapsack"
@@ -536,31 +536,31 @@
       "puzzles": [
         {
           "id": "knapsack-small-pack",
-          "title": "Two small items can beat one big item",
+          "title": "Two small beat one big",
           "level": "guided",
-          "prompt": "Capacity is 5 weight units, and there is ONE of each item. Select the pack with the highest total value without exceeding 5. You may leave capacity unused.",
-          "hint": "Compare the blanket alone with art supplies plus water. Add weights first, then values.",
-          "success": "Art supplies and water weigh 5 and give value 7, the unique best legal pack.",
-          "misconception": "A legal pack must weigh at most 5, not simply contain the highest-value item. Blanket plus either other item is too heavy. Blanket alone gives 5, while art supplies plus water gives 7.",
+          "prompt": "The bag holds 5, and there’s one of each. Pack the most value. It needn’t be full.",
+          "hint": "Weigh them first. Then see which is worth most.",
+          "success": "Art things and water: they weigh 5 and are worth 7.",
+          "misconception": "The blanket’s worth most by itself, but only 5. With anything else it’s too heavy.",
           "board": {
-            "caption": "One copy of each. Capacity 5. The score below adds value, not weight.",
+            "caption": "The bag holds 5",
             "tiles": [
               {
                 "id": "art",
-                "label": "Art supplies",
-                "detail": "Weight 2 · value 3",
+                "label": "Art things",
+                "detail": "Weighs 2, worth 3",
                 "amount": 3
               },
               {
                 "id": "water",
                 "label": "Water",
-                "detail": "Weight 3 · value 4",
+                "detail": "Weighs 3, worth 4",
                 "amount": 4
               },
               {
                 "id": "blanket",
                 "label": "Blanket",
-                "detail": "Weight 4 · value 5",
+                "detail": "Weighs 4, worth 5",
                 "amount": 5
               }
             ]
@@ -571,38 +571,38 @@
             "water"
           ],
           "metrics": {
-            "label": "Selected value",
+            "label": "Worth so far",
             "target": 7
           },
-          "explanation": "Legal nonempty packs are art=3, water=4, blanket=5 and art+water=7. Their weights are 2,3,4 and 5. The remaining pairs and the triple exceed capacity. Choosing the largest single value misses the better pair."
+          "explanation": "Alone, they’re worth 3, 4 and 5. Art things and water fit together, and make 7. Every other pair is too heavy."
         },
         {
           "id": "knapsack-spare-space",
-          "title": "The best pack can leave space",
+          "title": "Leave some room",
           "level": "apply",
-          "prompt": "Capacity is 6. You own one compass, coat and tent. Select the unique highest-value legal pack. A greedy rule that picks the best value per weight first is not guaranteed to win.",
-          "hint": "After taking the compass, compare adding the coat with adding the tent. An unused unit of capacity is fine.",
-          "success": "Compass plus tent weighs 5 and gives value 12. Leaving one unit unused beats the tempting coat combination.",
-          "misconception": "Coat plus tent weighs 7 and does not fit. Compass plus coat gives only 10, despite those items having the two best value/weight ratios. Full capacity is not required; compare legal total values.",
+          "prompt": "The bag holds 6. Pack the most value. Mind out: taking the best bargains first won’t get you there.",
+          "hint": "Take the compass. Then try the coat, and then the tent instead.",
+          "success": "Compass and tent: they weigh 5 and are worth 12. There’s a bit of room left, and that’s fine.",
+          "misconception": "Coat and tent weigh 7, which is too much. Compass and coat fit, but they’re worth only 10.",
           "board": {
-            "caption": "Capacity 6; each item can be used once. Scores are original teaching values.",
+            "caption": "The bag holds 6. One of each.",
             "tiles": [
               {
                 "id": "compass",
                 "label": "Compass",
-                "detail": "Weight 1 · value 3",
+                "detail": "Weighs 1, worth 3",
                 "amount": 3
               },
               {
                 "id": "coat",
                 "label": "Coat",
-                "detail": "Weight 3 · value 7",
+                "detail": "Weighs 3, worth 7",
                 "amount": 7
               },
               {
                 "id": "tent",
                 "label": "Tent",
-                "detail": "Weight 4 · value 9",
+                "detail": "Weighs 4, worth 9",
                 "amount": 9
               }
             ]
@@ -613,41 +613,41 @@
             "tent"
           ],
           "metrics": {
-            "label": "Selected value",
+            "label": "Worth so far",
             "target": 12
           },
-          "explanation": "Legal values are 3,7,9,10 for compass+coat, and 12 for compass+tent. Coat+tent and all three are too heavy. Ratios 3,7/3,9/4 lead a ratio-first rule to compass+coat=10; the optimal legal pack is compass+tent=12."
+          "explanation": "For their weight, the compass and the coat are the best bargains, and together they’re worth 10. The tent’s a slightly worse bargain, but with the compass it makes 12."
         },
         {
           "id": "knapsack-old-row",
-          "title": "Read the old row to use the item once",
+          "title": "Read the old ones",
           "level": "transfer",
-          "prompt": "There were no earlier items, so the previous row is all zero. The current item has weight 2 and value 5. To calculate current-row dp[4], select the TWO previous-row cells used for skip and take. Do not read a current-row cell.",
-          "hint": "Skip reads the old answer at capacity 4. Take reads the old answer at remaining capacity 4−2, then adds 5.",
-          "success": "Previous dp[4] and previous dp[2] are the two dependencies. The result is 5, not 10.",
-          "misconception": "Current dp[2]=5 already includes this item. Reading it for another take would invent a second copy. Previous dp[0] is a valid cell but is not the remaining capacity for an item of weight 2 in capacity 4.",
+          "prompt": "This is the first thing you’ve looked at. It weighs 2 and is worth 5. For a bag of 4, which two boxes do you need: one for leaving it, and one for taking it?",
+          "hint": "Leaving it: the old box for 4. Taking it: the old box for whatever space is left.",
+          "success": "The old 4 and the old 2. So it’s 5, not 10.",
+          "misconception": "The new box for 2 has this thing in already, so you’d pack it twice. And once it’s in, 2 is left, not 0.",
           "board": {
-            "caption": "Previous item row: every capacity is 0. Current dp[2] would be 5 after taking the item once.",
+            "caption": "The boxes from before are all 0. The new box for 2 already has this thing in it.",
             "tiles": [
               {
                 "id": "old4",
-                "label": "Previous dp[4] = 0",
-                "detail": "Earlier items only"
+                "label": "Old box for 4",
+                "detail": "Holds 0"
               },
               {
                 "id": "old2",
-                "label": "Previous dp[2] = 0",
-                "detail": "Earlier items only"
+                "label": "Old box for 2",
+                "detail": "Holds 0"
               },
               {
                 "id": "old0",
-                "label": "Previous dp[0] = 0",
-                "detail": "Earlier items only"
+                "label": "Old box for 0",
+                "detail": "Holds 0"
               },
               {
                 "id": "new2",
-                "label": "Current dp[2] = 5",
-                "detail": "Includes the current item"
+                "label": "New box for 2",
+                "detail": "Holds 5"
               }
             ]
           },
@@ -656,7 +656,7 @@
             "old4",
             "old2"
           ],
-          "explanation": "dp[current][4]=max(dp[previous][4], dp[previous][2]+5)=max(0,5)=5. Using current dp[2]+5 would give 10 by taking one physical item twice. Descending capacities preserve the previous-row meaning in a one-row implementation."
+          "explanation": "Leave it and you have 0. Take it and you have 5, plus the old box for 2, which is 0. So 5. Read the new box and you’d get 10, from one thing."
         }
       ],
       "paths": [
@@ -676,47 +676,47 @@
       "eli5": "Imagine a little tournament. Each parent must have a score no bigger than its children, so the smallest score wins the top spot. When a new smaller score arrives at the bottom, it challenges its parent and climbs. You can see the next winner quickly without sorting every player into a single line.",
       "bridge": "A min-heap is a complete binary tree stored in an array. Parent values are at most their children's values; sibling order is unrestricted. Sift-up compares a new item with its parent. To keep the largest k values, use a min-heap of k winners: its smallest winner is the admission boundary.",
       "analogyLimit": "The heap is partially ordered, not a sorted array or a binary search tree. The left child need not be smaller than the right. A top-k heap's root is the smallest of the retained winners, not the smallest value in the entire stream.",
-      "objective": "Find the min-heap root, choose the next local sift-up comparison and evict the correct boundary when maintaining the largest k values.",
-      "takeaway": "A heap makes one extreme easy to access. Keeping the largest k means protecting the winners with a minimum boundary at the root.",
+      "objective": "Find who’s on top, who swaps next, and who has to go.",
+      "takeaway": "The one you want next is always on top. To keep the best few, put the weakest of them on top, so it’s easy to throw out.",
       "sourceIds": [
         "princeton-pq"
       ],
       "puzzles": [
         {
           "id": "heap-next-winner",
-          "title": "Take the tournament's next winner",
+          "title": "Who’s on top?",
           "level": "guided",
-          "prompt": "This is a valid min-heap. Select the ONE entry removed by extract-min. Read the parent/child relationships rather than expecting every array position to be sorted.",
-          "hint": "Every parent is at most its children. Following that rule up any branch leads to the minimum at the root.",
-          "success": "The root value 2 is the next minimum.",
-          "misconception": "A leaf can be large or small relative to a different branch, but it cannot beat its ancestors in a valid min-heap. Extract-min removes the root 2; it does not remove the last array entry 7.",
+          "prompt": "In this heap, everything is no bigger than what’s below it. Take out the smallest. Which one is it?",
+          "hint": "Go up from anywhere and the numbers only get smaller.",
+          "success": "The 2, right at the top.",
+          "misconception": "Something further down can’t beat what’s above it. And you don’t take out the last one, though it’ll move up to fill the gap.",
           "board": {
-            "caption": "Min-heap array [2,5,4,9,7]. Labels show zero-based positions.",
+            "caption": "2, 5, 4, 9, 7, from the top down",
             "tiles": [
               {
                 "id": "p0",
                 "label": "2",
-                "detail": "Position 0 · root"
+                "detail": "On top"
               },
               {
                 "id": "p1",
                 "label": "5",
-                "detail": "Position 1"
+                "detail": "Place 1"
               },
               {
                 "id": "p2",
                 "label": "4",
-                "detail": "Position 2"
+                "detail": "Place 2"
               },
               {
                 "id": "p3",
                 "label": "9",
-                "detail": "Position 3"
+                "detail": "Place 3"
               },
               {
                 "id": "p4",
                 "label": "7",
-                "detail": "Position 4"
+                "detail": "Place 4"
               }
             ],
             "edges": [
@@ -746,48 +746,48 @@
           "answer": [
             "p0"
           ],
-          "explanation": "The root is 2. Values 5 and 4 are siblings and are allowed to appear in that order: no rule sorts siblings. After removing 2, an implementation moves the last value to the root and sifts down to restore parent/child order."
+          "explanation": "The top’s the smallest, so take it. 5 is before 4, and that’s allowed, since a heap doesn’t put side-by-side ones in order. Then the last one moves to the top and sinks to its place."
         },
         {
           "id": "heap-swim-parent",
-          "title": "Climb one parent at a time",
+          "title": "Up one step at a time",
           "level": "apply",
-          "prompt": "Append value 1 to the min-heap, producing temporary array [2,5,4,9,7,1]. Select the ONE entry that must swap with the new 1 in the NEXT sift-up step.",
-          "hint": "The new item's position is 5. Its parent position is floor((5−1)/2)=2. Compare with that parent before considering the root.",
-          "success": "Swap with value 4 at position 2. Then the new 1 can continue toward the root.",
-          "misconception": "Sift-up follows the new item's ancestor path, not a scan of smaller values or an immediate jump to the root. Position 2 is its parent; 5,9,7 are on other branches, and 1 cannot swap with itself.",
+          "prompt": "You’ve put a 1 on the end. It’s too small to be down there. Which does it swap with first?",
+          "hint": "It’s at place 5. Take 1 off and halve it, and its parent’s at place 2.",
+          "success": "The 4, at place 2. Then it looks up again.",
+          "misconception": "It can only swap with the one right above it. It doesn’t jump to the top, and the others are on different branches.",
           "board": {
-            "caption": "Temporary insertion array [2,5,4,9,7,1]. Only the new item's ancestor path can need a sift-up repair.",
+            "caption": "2, 5, 4, 9, 7, and the new 1 at place 5",
             "tiles": [
               {
                 "id": "p0",
                 "label": "2",
-                "detail": "Position 0 · root"
+                "detail": "On top"
               },
               {
                 "id": "p1",
                 "label": "5",
-                "detail": "Position 1"
+                "detail": "Place 1"
               },
               {
                 "id": "p2",
                 "label": "4",
-                "detail": "Position 2"
+                "detail": "Place 2"
               },
               {
                 "id": "p3",
                 "label": "9",
-                "detail": "Position 3"
+                "detail": "Place 3"
               },
               {
                 "id": "p4",
                 "label": "7",
-                "detail": "Position 4"
+                "detail": "Place 4"
               },
               {
                 "id": "p5",
                 "label": "1",
-                "detail": "Position 5 · new item"
+                "detail": "Just added"
               }
             ],
             "edges": [
@@ -817,38 +817,38 @@
           "answer": [
             "p2"
           ],
-          "explanation": "First exchange 1 and 4, producing [2,5,1,9,7,4]. Then compare 1 with its new parent 2 and exchange again: [1,5,2,9,7,4]. The local rule restores the heap without sorting unrelated siblings."
+          "explanation": "Swap with the 4 and then with the 2, and it’s at the top: 1, 5, 2, 9, 7, 4. Nothing else had to move."
         },
         {
           "id": "heap-top-k-boundary",
-          "title": "Keep three winners, evict the weakest winner",
+          "title": "Keep the best three",
           "level": "transfer",
-          "prompt": "A min-heap holds the three largest values seen so far: [6,10,8]. New value 9 arrives. To keep exactly the largest THREE values, select the ONE old resident to evict.",
-          "hint": "A newcomer must beat the smallest retained winner. That smallest winner is the min-heap root.",
-          "success": "Evict 6, retaining 8,9,10. The new third-largest boundary is 8.",
-          "misconception": "Evicting 10 or 8 throws away a stronger retained winner while leaving 6. Rejecting the new 9 would also lose a stronger candidate. A largest-k heap deliberately exposes its smallest resident as the boundary.",
+          "prompt": "You’re keeping the best three so far: 6, 10 and 8. A 9 comes along. Which of them goes?",
+          "hint": "The new one has to beat the weakest you’ve kept, and that’s on top.",
+          "success": "The 6. Now you have 8, 9 and 10.",
+          "misconception": "10 and 8 are both better than 6. And 9 beats 6, so it gets in.",
           "board": {
-            "caption": "Old winners: root 6 with children 10 and 8. Incoming 9 is not an old resident.",
+            "caption": "6 on top, with 10 and 8 below",
             "tiles": [
               {
                 "id": "six",
                 "label": "6",
-                "detail": "Old root"
+                "detail": "On top"
               },
               {
                 "id": "ten",
                 "label": "10",
-                "detail": "Old child"
+                "detail": "Below"
               },
               {
                 "id": "eight",
                 "label": "8",
-                "detail": "Old child"
+                "detail": "Below"
               },
               {
                 "id": "nine",
                 "label": "9",
-                "detail": "Incoming value"
+                "detail": "Just arrived"
               }
             ],
             "edges": [
@@ -866,7 +866,7 @@
           "answer": [
             "six"
           ],
-          "explanation": "9 exceeds boundary 6, so replace 6 and repair the heap. One valid resulting heap is [8,10,9]. Its root 8 is the third-largest value; it is not the stream's overall minimum. Peek at the boundary after deciding which k values belong."
+          "explanation": "9 is more than 6, so it takes its place, and the heap tidies itself. Now 8 is on top, and that’s the one to beat."
         }
       ],
       "paths": [
@@ -884,27 +884,27 @@
       "eli5": "Picture signposts for letters. Words beginning with the same letters share the start of their path: car and cat both walk through c, then a, before choosing r or t. A little finish flag says that a whole word ends here. A path can exist without a finish flag, and a finished word can still have a longer word growing beyond it.",
       "bridge": "Trie edges store characters; a node represents the prefix read so far. Following a prefix once reaches the subtree containing its completions. Terminal flags distinguish full words from mere prefixes. Adding a word can reuse existing character nodes and only add a terminal flag.",
       "analogyLimit": "The boards label nodes with whole prefixes for readability, but each shown edge contributes just one character. A terminal flag does not prevent children. This game does not impose suggestion ranking or a result limit; those need an additional policy.",
-      "objective": "Locate a prefix node, select terminal words in its subtree and distinguish creating a path from marking a word ending.",
-      "takeaway": "Shared paths save repeated prefix work. A terminal flag answers whether a complete word exists at that point.",
+      "objective": "Walk to a prefix, find the words below it, and add a word that’s already spelled.",
+      "takeaway": "Words share the letters they start with. A flag says where a whole word ends.",
       "sourceIds": [
         "princeton-trie"
       ],
       "puzzles": [
         {
           "id": "trie-prefix-stop",
-          "title": "Stop after reading the requested prefix",
+          "title": "Stop at “ca”",
           "level": "guided",
-          "prompt": "The trie stores car, cat and dog. Follow the prefix 'ca' from the root. Select the ONE node where the prefix walk stops, before collecting any completions.",
-          "hint": "Read c, then a. Stop there even though ca is not itself one of the stored words.",
-          "success": "The ca node is the shared starting point for car and cat.",
-          "misconception": "car and cat are complete words below the requested prefix, not the stop point for reading ca. c stops one character early, and the dog branch does not match c at all.",
+          "prompt": "The tree holds car, cat and dog. Somebody types “ca”. Where do you stop, before you start suggesting?",
+          "hint": "Read c, then a, and stay there.",
+          "success": "At ca. Both car and cat hang below it.",
+          "misconception": "car and cat are further down than you’ve been told to go. c is one letter short, and d is another branch.",
           "board": {
-            "caption": "A star means a complete stored word. Each edge reads the labeled character.",
+            "caption": "A star means a whole word ends there",
             "tiles": [
               {
                 "id": "root",
-                "label": "Root",
-                "detail": "Empty prefix"
+                "label": "The top",
+                "detail": "No letters yet"
               },
               {
                 "id": "c",
@@ -917,12 +917,12 @@
               {
                 "id": "car",
                 "label": "car ★",
-                "detail": "Terminal"
+                "detail": "A whole word"
               },
               {
                 "id": "cat",
                 "label": "cat ★",
-                "detail": "Terminal"
+                "detail": "A whole word"
               },
               {
                 "id": "d",
@@ -935,7 +935,7 @@
               {
                 "id": "dog",
                 "label": "dog ★",
-                "detail": "Terminal"
+                "detail": "A whole word"
               }
             ],
             "edges": [
@@ -980,22 +980,22 @@
           "answer": [
             "ca"
           ],
-          "explanation": "Reading c→a reaches ca, a nonterminal prefix node. Its subtree contains terminals car and cat. Requiring a terminal flag before accepting the prefix would incorrectly reject a perfectly valid prefix search."
+          "explanation": "Two letters, two steps. ca isn’t a word, and it doesn’t have to be. Everything below it starts with ca."
         },
         {
           "id": "trie-prefix-terminals",
-          "title": "A shorter word can be a completion too",
+          "title": "Short words count too",
           "level": "apply",
-          "prompt": "The trie stores an, ant, ante and bat. Select ALL terminal nodes that complete prefix 'an', including a stored word that equals the prefix itself.",
-          "hint": "Begin at an. Include its own finish flag and every finish flag below it; ignore the separate b branch.",
-          "success": "an, ant and ante all match. Being a full word does not stop an from having children.",
-          "misconception": "A prefix match may equal the whole stored word, so an must be included. Internal a is not terminal, and bat lies outside the an subtree. Include ant and ante as well as an.",
+          "prompt": "The tree holds an, ant, ante and bat. Somebody types “an”. Which words do you suggest?",
+          "hint": "Go to an. Look for a star there, and at everything below.",
+          "success": "an, ant and ante. an counts, even with more words below it.",
+          "misconception": "an is a word in its own right, so don’t miss it. a isn’t a word, and bat’s on another branch.",
           "board": {
-            "caption": "Stored words have a star. an and ant are terminal nodes with children.",
+            "caption": "A star means a whole word ends there",
             "tiles": [
               {
                 "id": "root",
-                "label": "Root"
+                "label": "The top"
               },
               {
                 "id": "a",
@@ -1004,17 +1004,17 @@
               {
                 "id": "an",
                 "label": "an ★",
-                "detail": "Terminal"
+                "detail": "A whole word"
               },
               {
                 "id": "ant",
                 "label": "ant ★",
-                "detail": "Terminal"
+                "detail": "A whole word"
               },
               {
                 "id": "ante",
                 "label": "ante ★",
-                "detail": "Terminal"
+                "detail": "A whole word"
               },
               {
                 "id": "b",
@@ -1027,7 +1027,7 @@
               {
                 "id": "bat",
                 "label": "bat ★",
-                "detail": "Terminal"
+                "detail": "A whole word"
               }
             ],
             "edges": [
@@ -1074,22 +1074,22 @@
             "ant",
             "ante"
           ],
-          "explanation": "The prefix node an is itself terminal, so an is a result. Continue through child t to terminal ant, then child e to terminal ante. The root, a, b and ba are not complete words here; terminal bat does not start with an."
+          "explanation": "Start at an, which has a star. Go down to ant, then ante, which do too."
         },
         {
           "id": "trie-add-finish-flag",
-          "title": "Add a word without adding letter nodes",
+          "title": "The letters are there already",
           "level": "transfer",
-          "prompt": "The existing trie stores apple and apt. Insert the new word 'app'. Every needed letter edge already exists. Select the ONE existing node that must gain a terminal flag.",
-          "hint": "Read exactly a, p, p. The end of apple is farther along the same branch, but it does not already mark the shorter word app.",
-          "success": "Mark app terminal. apple and apt keep their existing terminal flags and paths.",
-          "misconception": "A path through app already exists, but its presence alone does not make app a complete word. Marking ap would add the wrong shorter word, while apple is already terminal and ends two letters later.",
+          "prompt": "The tree holds apple and apt. You’re adding “app”, and all its letters are there. Which one needs a star?",
+          "hint": "Read a, p, p, and look where you are.",
+          "success": "app. No new letters, just a star.",
+          "misconception": "ap would be a different word. apple has its star already, and it’s two letters further on.",
           "board": {
-            "caption": "Before insertion: only apple and apt are terminal. The app node already exists as a prefix of apple.",
+            "caption": "Only apple and apt have a star so far",
             "tiles": [
               {
                 "id": "root",
-                "label": "Root"
+                "label": "The top"
               },
               {
                 "id": "a",
@@ -1102,7 +1102,7 @@
               {
                 "id": "app",
                 "label": "app",
-                "detail": "No terminal flag yet"
+                "detail": "No star yet"
               },
               {
                 "id": "appl",
@@ -1111,12 +1111,12 @@
               {
                 "id": "apple",
                 "label": "apple ★",
-                "detail": "Terminal"
+                "detail": "A whole word"
               },
               {
                 "id": "apt",
                 "label": "apt ★",
-                "detail": "Terminal"
+                "detail": "A whole word"
               }
             ],
             "edges": [
@@ -1156,7 +1156,7 @@
           "answer": [
             "app"
           ],
-          "explanation": "Reuse the root→a→ap→app path and set app's terminal flag. No new character node is needed. There are now three complete stored words, app, apple and apt, with the longer apple branch unchanged."
+          "explanation": "Walk to app and mark it. Now there are three words, and nothing had to be built."
         }
       ],
       "paths": [
@@ -1173,37 +1173,37 @@
       "eli5": "Towns connected by roads belong to the same club. Each club chooses a representative name. When a new road joins different clubs, merge them; when it joins two towns already in one club, the club count stays the same. Representative pointers are a fast address book for club membership, not a drawing of the roads.",
       "bridge": "find follows parent pointers to a representative root. union joins distinct roots, commonly attaching a smaller tree under a larger one. Path compression shortens future root searches. Equal roots mean an added undirected edge connects vertices that already have a path; it creates no new component merge.",
       "analogyLimit": "A representative pointer need not be an original road, and this structure does not reconstruct a route. These rules concern adding undirected edges; removing roads or detecting arbitrary directed cycles needs other algorithms. The compression board explicitly uses path halving, matching the linked lesson.",
-      "objective": "Distinguish a merge from a redundant edge and trace one path-halving shortcut without confusing parent pointers with roads.",
-      "takeaway": "Equal roots mean the same component. Merge only different roots; shorten the membership forest without inventing a road.",
+      "objective": "See when a road joins two groups, when it doesn’t, and how the way to the top gets shorter.",
+      "takeaway": "Same leader, same group. Join only different ones. Short cuts to the leader aren’t roads.",
       "sourceIds": [
         "princeton-union-find"
       ],
       "puzzles": [
         {
           "id": "union-join-clubs",
-          "title": "Merge only the two clubs the road joins",
+          "title": "One road, two groups",
           "level": "guided",
-          "prompt": "Current components are {A,B}, {C}, {D,E}. New undirected road B↔C arrives. Select the TWO existing components that merge.",
-          "hint": "Find the component containing each endpoint. The D,E club has no endpoint on the new road.",
-          "success": "{A,B} joins {C}, producing {A,B,C}. Component count drops from three to two.",
-          "misconception": "The endpoints B and C belong to different components, so both of those components participate. {D,E} is unrelated; selecting only one component cannot describe the merge.",
+          "prompt": "There are three groups. A road opens between B and C. Which groups become one?",
+          "hint": "Which group is each end of the road in?",
+          "success": "A and B’s group joins C. That leaves two groups.",
+          "misconception": "Both ends count, so it’s two groups. D and E have nothing to do with it.",
           "board": {
-            "caption": "Before the new road: three disjoint components. B↔C is the only new edge.",
+            "caption": "A with B, C alone, D with E",
             "tiles": [
               {
                 "id": "ab",
-                "label": "{A, B}",
-                "detail": "Root A · size 2"
+                "label": "A and B",
+                "detail": "Leader: A"
               },
               {
                 "id": "c",
-                "label": "{C}",
-                "detail": "Root C · size 1"
+                "label": "C",
+                "detail": "Leader: C"
               },
               {
                 "id": "de",
-                "label": "{D, E}",
-                "detail": "Root D · size 2"
+                "label": "D and E",
+                "detail": "Leader: D"
               }
             ],
             "edges": [
@@ -1219,33 +1219,30 @@
             "ab",
             "c"
           ],
-          "explanation": "find(B)=A and find(C)=C differ. A size-based union can point C's root to A, giving one component {A,B,C} while {D,E} remains separate. Exactly one successful merge decreases the count by one."
+          "explanation": "B’s leader is A, and C’s leader is C. They’re different, so join them. One join, one group fewer."
         },
         {
           "id": "union-redundant-road",
-          "title": "Spot the road that makes no new club",
+          "title": "The road that changes nothing",
           "level": "apply",
-          "prompt": "Current components are {A,B,C,D}, {E,F}, {G}. Each tile is a possible single new undirected road. Select the ONE road whose endpoints already share a component, so the component count would stay three.",
-          "hint": "Compare component membership of the two endpoints, even if no direct road between them has been drawn.",
-          "success": "A↔C is redundant for connectivity. They already belong to one component.",
-          "misconception": "A↔E joins the first two components, and B↔G joins the first and third, so either would reduce the count. A↔C stays inside one existing component; an indirect path is enough for equal roots.",
+          "prompt": "Only one of these roads would leave you with three groups still. Which one?",
+          "hint": "Look for a road with both ends in the same group.",
+          "success": "A to C. They can already reach each other.",
+          "misconception": "A to E joins two groups, and so does B to G. Either way there’d be two left.",
           "board": {
-            "caption": "Component membership: {A,B,C,D}, {E,F}, {G}. These are alternative new roads, not roads processed together.",
+            "caption": "A, B, C and D together. E with F. G alone.",
             "tiles": [
               {
                 "id": "ac",
-                "label": "A ↔ C",
-                "detail": "A in {A,B,C,D}; C in {A,B,C,D}"
+                "label": "A to C"
               },
               {
                 "id": "ae",
-                "label": "A ↔ E",
-                "detail": "A in {A,B,C,D}; E in {E,F}"
+                "label": "A to E"
               },
               {
                 "id": "bg",
-                "label": "B ↔ G",
-                "detail": "B in {A,B,C,D}; G alone"
+                "label": "B to G"
               }
             ]
           },
@@ -1253,38 +1250,38 @@
           "answer": [
             "ac"
           ],
-          "explanation": "The endpoints A and C have the same representative root. Adding their edge closes an undirected cycle within that component and performs no union. The count remains 3; the other proposed edges each merge two distinct roots."
+          "explanation": "A and C have the same leader, so there’s nothing to join. All that road does is make a loop."
         },
         {
           "id": "union-path-halving",
-          "title": "Take a parent shortcut, not a new road",
+          "title": "Skip one",
           "level": "transfer",
-          "prompt": "The displayed arrows are INTERNAL parent pointers, not roads. Start find(A) on A→B→C→D, where D points to itself. Path halving first sets parent[A] = parent[parent[A]]. Select the ONE node that becomes A's parent after this first step.",
-          "hint": "A's parent is B. B's parent is C. This step skips one parent; it does not jump straight to the final root D.",
-          "success": "A's new parent is C. The membership root is still D.",
-          "misconception": "D is the final representative but not the result of this first halving assignment. B is the old parent. A→C is an internal shortcut and need not correspond to any original road.",
+          "prompt": "A answers to B, B to C, and C to D. While you’re finding A’s leader, you make a short cut: A now answers to whoever B answers to. Who’s that?",
+          "hint": "It skips one person. It doesn’t go straight to the top.",
+          "success": "C. The leader’s still D.",
+          "misconception": "B is who A answered to before. D is the leader, but this short cut only skips one.",
           "board": {
-            "caption": "Prepared parent forest: parent[A]=B, parent[B]=C, parent[C]=D, parent[D]=D. This board isolates one path-halving step, independent of union balancing.",
+            "caption": "A to B to C to D. D is the leader.",
             "tiles": [
               {
                 "id": "a",
                 "label": "A",
-                "detail": "Parent B"
+                "detail": "Answers to B"
               },
               {
                 "id": "b",
                 "label": "B",
-                "detail": "Parent C"
+                "detail": "Answers to C"
               },
               {
                 "id": "c",
                 "label": "C",
-                "detail": "Parent D"
+                "detail": "Answers to D"
               },
               {
                 "id": "d",
                 "label": "D",
-                "detail": "Root · parent D"
+                "detail": "The leader"
               }
             ],
             "edges": [
@@ -1309,7 +1306,7 @@
           "answer": [
             "c"
           ],
-          "explanation": "parent[parent[A]]=parent[B]=C, so assign A→C and continue from C. C already points to D, so its halving assignment leaves that parent unchanged. find still returns D. The shortcut preserves component membership without describing a traversable graph route."
+          "explanation": "B answers to C, so now A does too. Then carry on from C and find D. It isn’t a road, only a quicker way to the top."
         }
       ],
       "paths": [
@@ -1326,50 +1323,57 @@
       "eli5": "Imagine a row of numbered boxes. A big label summarizes the whole row, smaller labels summarize halves, and tiny labels summarize single boxes. To answer a question about part of the row, pick labels that cover exactly that part without overlap. If one box changes, repair the labels on its path back to the whole-row label.",
       "bridge": "A segment-tree node stores an aggregate for one interval. A range query combines fully contained, disjoint node intervals; a point assignment recomputes the changed leaf and its ancestors. These boards store minima and use half-open intervals [left,right), so the right endpoint is excluded.",
       "analogyLimit": "This game uses minimum, whose summaries combine with min; adding those labels would answer the wrong question. You cannot subtract two prefix minima to recover an arbitrary range minimum. The boards cover point assignments, not lazy updates of entire ranges.",
-      "objective": "Select a minimal disjoint cover of a range and identify exactly which stored intervals a point assignment must recompute.",
-      "takeaway": "Use whole summaries only when their intervals fit inside the query. Update the leaf-to-root path, even when some summary values end up unchanged.",
+      "objective": "Answer about a stretch with as few boxes as you can, and mend the right ones when a number changes.",
+      "takeaway": "Use a big box when all of it fits. After a change, mend every box that holds that number, right to the top.",
       "sourceIds": [
         "cmu-range-queries"
       ],
       "puzzles": [
         {
           "id": "segment-exact-cover",
-          "title": "Cover the middle without borrowing neighbors",
+          "title": "Just the middle two",
           "level": "guided",
-          "prompt": "Values are [8,3,6,2]. Query minimum on [1,3): indices 1 and 2 only. Select the FEWEST available disjoint node intervals that cover this range exactly. No selected interval may include an outside index.",
-          "hint": "Both length-two halves include an unwanted neighbor. The two middle leaves are the exact cover.",
-          "success": "[1,2) and [2,3) cover exactly the middle two indices. Their combined minimum is 3.",
-          "misconception": "[0,2), [2,4) and [0,4) include indices outside the query. Combining an ancestor with its descendant also overlaps. Use the two contained leaves, and remember index 3 is excluded.",
+          "prompt": "What’s the smallest of the middle two numbers? Pick as few boxes as you can that cover those two and nothing else.",
+          "hint": "Both of the boxes of two take in a neighbour you don’t want.",
+          "success": "Two small boxes, one for each. The smallest is 3.",
+          "misconception": "The bigger boxes include numbers you weren’t asked about. And don’t use a box along with one inside it.",
           "board": {
-            "caption": "Each label shows its half-open interval and stored minimum. Values by index: 0→8, 1→3, 2→6, 3→2.",
+            "caption": "The numbers are 8, 3, 6, 2, at places 0 to 3",
             "tiles": [
               {
                 "id": "r04",
-                "label": "[0,4) · min 2"
+                "label": "Places 0 to 3",
+                "detail": "Smallest is 2"
               },
               {
                 "id": "r02",
-                "label": "[0,2) · min 3"
+                "label": "Places 0 to 1",
+                "detail": "Smallest is 3"
               },
               {
                 "id": "r24",
-                "label": "[2,4) · min 2"
+                "label": "Places 2 to 3",
+                "detail": "Smallest is 2"
               },
               {
                 "id": "r01",
-                "label": "[0,1) · min 8"
+                "label": "Place 0",
+                "detail": "Smallest is 8"
               },
               {
                 "id": "r12",
-                "label": "[1,2) · min 3"
+                "label": "Place 1",
+                "detail": "Smallest is 3"
               },
               {
                 "id": "r23",
-                "label": "[2,3) · min 6"
+                "label": "Place 2",
+                "detail": "Smallest is 6"
               },
               {
                 "id": "r34",
-                "label": "[3,4) · min 2"
+                "label": "Place 3",
+                "detail": "Smallest is 2"
               }
             ],
             "edges": [
@@ -1404,66 +1408,78 @@
             "r12",
             "r23"
           ],
-          "explanation": "The exact disjoint cover is [1,2) plus [2,3). Read minima 3 and 6 and combine them as min(3,6)=3. The overall minimum 2 belongs to excluded index 3, so the whole-row summary is not an answer to this query."
+          "explanation": "Places 1 and 2 hold 3 and 6, so the smallest is 3. The 2 is smaller, but it’s at place 3, and nobody asked."
         },
         {
           "id": "segment-larger-cover",
-          "title": "Use large labels where they fit",
+          "title": "Big boxes where they fit",
           "level": "apply",
-          "prompt": "Values are [7,2,9,4,6,3,8,5]. Query [2,7). Select the FEWEST available disjoint node intervals that cover it exactly. Use a larger contained block instead of its individual leaves when possible.",
-          "hint": "Split the requested five indices into the pair 2–3, the pair 4–5, and the single index 6.",
-          "success": "[2,4), [4,6) and [6,7) are the unique three-block minimum cover. The range minimum is 3.",
-          "misconception": "[0,4), [4,8), [6,8) or the root includes an outside index. Leaves can cover the range but use more blocks than necessary. Selecting a block alongside its descendants double-covers positions.",
+          "prompt": "What’s the smallest number from place 2 to place 6? Use as few boxes as you can, and nothing outside.",
+          "hint": "Think of it as 2 and 3, then 4 and 5, then 6.",
+          "success": "Three boxes. The smallest is 3.",
+          "misconception": "The boxes of four take in numbers you don’t want. Single ones would work, but there’d be more of them. And don’t cover a place twice.",
           "board": {
-            "caption": "Half-open intervals. Leaves 0 and 1 are omitted because they are outside the query; all other shown blocks are selectable.",
+            "caption": "The numbers are 7, 2, 9, 4, 6, 3, 8, 5, at places 0 to 7",
             "tiles": [
               {
                 "id": "r08",
-                "label": "[0,8) · min 2"
+                "label": "Places 0 to 7",
+                "detail": "Smallest is 2"
               },
               {
                 "id": "r04",
-                "label": "[0,4) · min 2"
+                "label": "Places 0 to 3",
+                "detail": "Smallest is 2"
               },
               {
                 "id": "r48",
-                "label": "[4,8) · min 3"
+                "label": "Places 4 to 7",
+                "detail": "Smallest is 3"
               },
               {
                 "id": "r24",
-                "label": "[2,4) · min 4"
+                "label": "Places 2 to 3",
+                "detail": "Smallest is 4"
               },
               {
                 "id": "r46",
-                "label": "[4,6) · min 3"
+                "label": "Places 4 to 5",
+                "detail": "Smallest is 3"
               },
               {
                 "id": "r68",
-                "label": "[6,8) · min 5"
+                "label": "Places 6 to 7",
+                "detail": "Smallest is 5"
               },
               {
                 "id": "r23",
-                "label": "[2,3) · min 9"
+                "label": "Place 2",
+                "detail": "Smallest is 9"
               },
               {
                 "id": "r34",
-                "label": "[3,4) · min 4"
+                "label": "Place 3",
+                "detail": "Smallest is 4"
               },
               {
                 "id": "r45",
-                "label": "[4,5) · min 6"
+                "label": "Place 4",
+                "detail": "Smallest is 6"
               },
               {
                 "id": "r56",
-                "label": "[5,6) · min 3"
+                "label": "Place 5",
+                "detail": "Smallest is 3"
               },
               {
                 "id": "r67",
-                "label": "[6,7) · min 8"
+                "label": "Place 6",
+                "detail": "Smallest is 8"
               },
               {
                 "id": "r78",
-                "label": "[7,8) · min 5"
+                "label": "Place 7",
+                "detail": "Smallest is 5"
               }
             ],
             "edges": [
@@ -1519,46 +1535,53 @@
             "r46",
             "r67"
           ],
-          "explanation": "The selected intervals partition indices 2,3,4,5,6 without overlap. Their minima are 4,3,8, so min(4,3,8)=3. No available length-four block fits; the last index 6 needs its own leaf because [6,8) would include excluded index 7."
+          "explanation": "The boxes say 4, 3 and 8, so the smallest is 3. Place 6 needs a box of its own, because its pair takes in place 7."
         },
         {
           "id": "segment-update-ancestors",
-          "title": "Repair the changed box's whole label path",
+          "title": "Mend the way up",
           "level": "transfer",
-          "prompt": "Start with [8,3,6,2], then assign index 1 the value 10. Select ALL stored nodes whose intervals contain index 1 and must be recomputed, INCLUDING the changed leaf. Include a node even if its minimum will end up unchanged.",
-          "hint": "Begin at [1,2), then follow its parents [0,2) and [0,4). The other half does not contain index 1.",
-          "success": "Recompute [1,2), [0,2) and [0,4). The root stays 2 after checking its newly repaired child.",
-          "misconception": "Changing a leaf affects every containing ancestor, not its unrelated siblings. The root must be recomputed even though index 3 still keeps its minimum at 2. The sibling leaf [0,1) and right half do not contain index 1.",
+          "prompt": "Place 1 changes from 3 to 10. Which boxes need working out again? Count the changed one, and any that might come out the same.",
+          "hint": "Start at place 1 and go up. Leave the other half alone.",
+          "success": "The small one, the pair and the top. The top still says 2, but you had to check.",
+          "misconception": "Only boxes with place 1 in them. The one next door hasn’t changed, and nor has the right half.",
           "board": {
-            "caption": "Old stored minima before assignment: values [8,3,6,2]. The update is index 1: 3→10.",
+            "caption": "The numbers were 8, 3, 6, 2",
             "tiles": [
               {
                 "id": "r04",
-                "label": "[0,4) · old min 2"
+                "label": "Places 0 to 3",
+                "detail": "Smallest is 2"
               },
               {
                 "id": "r02",
-                "label": "[0,2) · old min 3"
+                "label": "Places 0 to 1",
+                "detail": "Smallest is 3"
               },
               {
                 "id": "r24",
-                "label": "[2,4) · old min 2"
+                "label": "Places 2 to 3",
+                "detail": "Smallest is 2"
               },
               {
                 "id": "r01",
-                "label": "[0,1) · old min 8"
+                "label": "Place 0",
+                "detail": "Smallest is 8"
               },
               {
                 "id": "r12",
-                "label": "[1,2) · old min 3"
+                "label": "Place 1",
+                "detail": "Smallest is 3"
               },
               {
                 "id": "r23",
-                "label": "[2,3) · old min 6"
+                "label": "Place 2",
+                "detail": "Smallest is 6"
               },
               {
                 "id": "r34",
-                "label": "[3,4) · old min 2"
+                "label": "Place 3",
+                "detail": "Smallest is 2"
               }
             ],
             "edges": [
@@ -1594,7 +1617,7 @@
             "r02",
             "r04"
           ],
-          "explanation": "The leaf becomes 10; its parent becomes min(8,10)=8; the root becomes min(8,2)=2. The right subtree and sibling leaf remain valid. Replacing every ancestor with 10 would discard siblings; leaving the old parent minimum 3 would retain a value that no longer exists."
+          "explanation": "Place 1 is 10. Its pair is the smaller of 8 and 10, so 8. The top is the smaller of 8 and 2, so 2."
         }
       ],
       "paths": [
@@ -1611,69 +1634,69 @@
       "eli5": "Imagine numbered receipts and a few pre-added bundles. Some bundles hold one receipt, some two, some four. To total the first six receipts, take the bundle ending at six, then the earlier bundle it leaves behind. To change one receipt, adjust every stored bundle that includes it instead of rebuilding every total.",
       "bridge": "Internal positions start at 1. Entry tree[i] stores the lowbit(i) positions ending at i, where lowbit(i)=i&−i. A prefix query subtracts lowbit to visit disjoint blocks; an update adds lowbit to visit containing blocks. Assignment adds the change new−old, not the entire new value.",
       "analogyLimit": "Stored bundles overlap globally, so adding arbitrary entries can double-count receipts. Only the specified query path produces the required disjoint prefix. These sum boards use subtraction for ranges; the same trick does not recover arbitrary minima from prefix minima.",
-      "objective": "Follow prefix-query blocks and point-update blocks in one-based indexing, using an assignment delta correctly.",
-      "takeaway": "Queries move left by subtracting a block length; updates move toward larger containing blocks by adding it. A set operation adds only the difference.",
+      "objective": "Follow the hops for adding up, and the hops for a change.",
+      "takeaway": "To add up, hop left. To change, hop right. When you set a number, pass on only the difference.",
       "sourceIds": [
         "fenwick-original"
       ],
       "puzzles": [
         {
           "id": "fenwick-prefix-six",
-          "title": "Total six receipts with two bundles",
+          "title": "Add up the first six",
           "level": "guided",
-          "prompt": "One-based receipt values are [3,1,4,2,5,6,7,8]. For prefix(6), start at i=6 and repeatedly set i=i−lowbit(i) until 0. Select ALL entries read by that path.",
-          "hint": "lowbit(6)=2, so read tree[6] and jump to 4. lowbit(4)=4, so read tree[4] and then stop at 0.",
-          "success": "Read tree[6] and tree[4]. Their disjoint bundles total 21.",
-          "misconception": "tree[6] covers only positions 5–6, not the first six. Adding tree[5] would overlap it; tree[8] includes unwanted positions 7–8. Follow 6→4→0, reading no entry at 0.",
+          "prompt": "Start at box 6 and hop left until you reach 0. Each hop is as long as the block you’ve just read. Which boxes do you read?",
+          "hint": "Box 6 holds two, so hop to 4. Box 4 holds four, so hop to 0.",
+          "success": "Boxes 6 and 4: 11 and 10 make 21.",
+          "misconception": "Box 6 covers only two of them. Box 5 would count one twice, and box 8 has two you don’t want.",
           "board": {
-            "caption": "Internal positions are one-based. Entry labels show inclusive bundle endpoints, not half-open intervals.",
+            "caption": "Receipts 3, 1, 4, 2, 5, 6, 7, 8, counted from 1",
             "tiles": [
               {
                 "id": "t1",
-                "label": "tree[1]",
-                "detail": "Positions 1–1 · sum 3",
+                "label": "Box 1",
+                "detail": "Receipt 1: 3",
                 "amount": 3
               },
               {
                 "id": "t2",
-                "label": "tree[2]",
-                "detail": "Positions 1–2 · sum 4",
+                "label": "Box 2",
+                "detail": "Receipts 1 to 2: 4",
                 "amount": 4
               },
               {
                 "id": "t3",
-                "label": "tree[3]",
-                "detail": "Positions 3–3 · sum 4",
+                "label": "Box 3",
+                "detail": "Receipt 3: 4",
                 "amount": 4
               },
               {
                 "id": "t4",
-                "label": "tree[4]",
-                "detail": "Positions 1–4 · sum 10",
+                "label": "Box 4",
+                "detail": "Receipts 1 to 4: 10",
                 "amount": 10
               },
               {
                 "id": "t5",
-                "label": "tree[5]",
-                "detail": "Positions 5–5 · sum 5",
+                "label": "Box 5",
+                "detail": "Receipt 5: 5",
                 "amount": 5
               },
               {
                 "id": "t6",
-                "label": "tree[6]",
-                "detail": "Positions 5–6 · sum 11",
+                "label": "Box 6",
+                "detail": "Receipts 5 to 6: 11",
                 "amount": 11
               },
               {
                 "id": "t7",
-                "label": "tree[7]",
-                "detail": "Positions 7–7 · sum 7",
+                "label": "Box 7",
+                "detail": "Receipt 7: 7",
                 "amount": 7
               },
               {
                 "id": "t8",
-                "label": "tree[8]",
-                "detail": "Positions 1–8 · sum 36",
+                "label": "Box 8",
+                "detail": "Receipts 1 to 8: 36",
                 "amount": 36
               }
             ]
@@ -1684,68 +1707,68 @@
             "t4"
           ],
           "metrics": {
-            "label": "Selected bundle sum",
+            "label": "Total so far",
             "target": 21
           },
-          "explanation": "tree[6]=5+6=11 covers positions 5–6. tree[4]=3+1+4+2=10 covers positions 1–4. The query jumps clear one set bit at a time: binary 110→100→0. Sum 11+10=21 matches the first six receipts."
+          "explanation": "Box 6 has receipts 5 and 6, which make 11. Box 4 has receipts 1 to 4, which make 10. No gaps and no overlaps."
         },
         {
           "id": "fenwick-prefix-seven",
-          "title": "Add one more receipt without overlap",
+          "title": "And now seven",
           "level": "apply",
-          "prompt": "Use the same one-based values [3,1,4,2,5,6,7,8]. Select ALL entries visited by prefix(7), following i=i−lowbit(i). Do not select arbitrary bundles with the same total.",
-          "hint": "7 has lowbit 1. After reading its one-receipt bundle, jump to 6 and continue the earlier prefix path.",
-          "success": "The path reads tree[7], tree[6], tree[4], giving 28.",
-          "misconception": "A prefix walk is uniquely determined: 7→6→4→0. tree[8] includes position 8, and extra entries such as tree[5] overlap bundles already read. Numerical coincidence is not a valid query path.",
+          "prompt": "Same receipts. Start at box 7 and hop left until you reach 0. Which boxes do you read?",
+          "hint": "Box 7 holds just one, so hop to 6. You know the way from there.",
+          "success": "Boxes 7, 6 and 4: they make 28.",
+          "misconception": "The hops are fixed: 7, then 6, then 4. Box 8 has one too many, and box 5 is inside box 6.",
           "board": {
-            "caption": "Entry endpoints are inclusive and one-based. Prefix(7) includes positions 1 through 7.",
+            "caption": "Receipts 3, 1, 4, 2, 5, 6, 7, 8, counted from 1",
             "tiles": [
               {
                 "id": "t1",
-                "label": "tree[1]",
-                "detail": "Positions 1–1 · sum 3",
+                "label": "Box 1",
+                "detail": "Receipt 1: 3",
                 "amount": 3
               },
               {
                 "id": "t2",
-                "label": "tree[2]",
-                "detail": "Positions 1–2 · sum 4",
+                "label": "Box 2",
+                "detail": "Receipts 1 to 2: 4",
                 "amount": 4
               },
               {
                 "id": "t3",
-                "label": "tree[3]",
-                "detail": "Positions 3–3 · sum 4",
+                "label": "Box 3",
+                "detail": "Receipt 3: 4",
                 "amount": 4
               },
               {
                 "id": "t4",
-                "label": "tree[4]",
-                "detail": "Positions 1–4 · sum 10",
+                "label": "Box 4",
+                "detail": "Receipts 1 to 4: 10",
                 "amount": 10
               },
               {
                 "id": "t5",
-                "label": "tree[5]",
-                "detail": "Positions 5–5 · sum 5",
+                "label": "Box 5",
+                "detail": "Receipt 5: 5",
                 "amount": 5
               },
               {
                 "id": "t6",
-                "label": "tree[6]",
-                "detail": "Positions 5–6 · sum 11",
+                "label": "Box 6",
+                "detail": "Receipts 5 to 6: 11",
                 "amount": 11
               },
               {
                 "id": "t7",
-                "label": "tree[7]",
-                "detail": "Positions 7–7 · sum 7",
+                "label": "Box 7",
+                "detail": "Receipt 7: 7",
                 "amount": 7
               },
               {
                 "id": "t8",
-                "label": "tree[8]",
-                "detail": "Positions 1–8 · sum 36",
+                "label": "Box 8",
+                "detail": "Receipts 1 to 8: 36",
                 "amount": 36
               }
             ]
@@ -1757,61 +1780,61 @@
             "t4"
           ],
           "metrics": {
-            "label": "Selected bundle sum",
+            "label": "Total so far",
             "target": 28
           },
-          "explanation": "Read 7's one-position block, then 6's positions 5–6, then 4's positions 1–4. They partition the desired prefix, so 7+11+10=28. A stored block's endpoint is not its sum and is not always its length."
+          "explanation": "Box 7 has receipt 7. Box 6 has 5 and 6. Box 4 has 1 to 4. That’s 7, 11 and 10, which make 28."
         },
         {
           "id": "fenwick-set-delta",
-          "title": "Update every bundle containing the changed receipt",
+          "title": "One receipt changes",
           "level": "transfer",
-          "prompt": "Start again with [3,1,4,2,5,6,7,8]. Assign ONE-BASED position 3 from 4 to 9, so the delta is +5. Select ALL tree entries visited by the update path i=i+lowbit(i), stopping beyond 8.",
-          "hint": "Start at 3. Add lowbit(3)=1 to reach 4, then add lowbit(4)=4 to reach 8.",
-          "success": "Update tree[3], tree[4] and tree[8], adding 5 to each.",
-          "misconception": "The query path moves left; an update moves to larger containing bundles. tree[2] does not contain position 3, and tree[6] covers only positions 5–6. Add delta 5, not new value 9, or the old 4 gets counted again.",
+          "prompt": "Receipt 3 goes from 4 to 9, which is 5 more. Start at box 3 and hop right. Which boxes need 5 added?",
+          "hint": "From 3 hop 1 to get to 4. From 4 hop 4 to get to 8.",
+          "success": "Boxes 3, 4 and 8, with 5 added to each.",
+          "misconception": "Box 2 stops before receipt 3, and box 6 starts after it. And add 5, not 9, or you’ll count the old 4 as well.",
           "board": {
-            "caption": "Old entries before assignment. New receipt values will be [3,1,9,2,5,6,7,8].",
+            "caption": "The boxes as they were before the change",
             "tiles": [
               {
                 "id": "t1",
-                "label": "tree[1]",
-                "detail": "Positions 1–1 · old sum 3"
+                "label": "Box 1",
+                "detail": "Receipt 1: 3"
               },
               {
                 "id": "t2",
-                "label": "tree[2]",
-                "detail": "Positions 1–2 · old sum 4"
+                "label": "Box 2",
+                "detail": "Receipts 1 to 2: 4"
               },
               {
                 "id": "t3",
-                "label": "tree[3]",
-                "detail": "Positions 3–3 · old sum 4"
+                "label": "Box 3",
+                "detail": "Receipt 3: 4"
               },
               {
                 "id": "t4",
-                "label": "tree[4]",
-                "detail": "Positions 1–4 · old sum 10"
+                "label": "Box 4",
+                "detail": "Receipts 1 to 4: 10"
               },
               {
                 "id": "t5",
-                "label": "tree[5]",
-                "detail": "Positions 5–5 · old sum 5"
+                "label": "Box 5",
+                "detail": "Receipt 5: 5"
               },
               {
                 "id": "t6",
-                "label": "tree[6]",
-                "detail": "Positions 5–6 · old sum 11"
+                "label": "Box 6",
+                "detail": "Receipts 5 to 6: 11"
               },
               {
                 "id": "t7",
-                "label": "tree[7]",
-                "detail": "Positions 7–7 · old sum 7"
+                "label": "Box 7",
+                "detail": "Receipt 7: 7"
               },
               {
                 "id": "t8",
-                "label": "tree[8]",
-                "detail": "Positions 1–8 · old sum 36"
+                "label": "Box 8",
+                "detail": "Receipts 1 to 8: 36"
               }
             ]
           },
@@ -1821,7 +1844,7 @@
             "t4",
             "t8"
           ],
-          "explanation": "The update path is 3→4→8→16, then stop because n=8. The changed entries become tree[3]=9, tree[4]=15 and tree[8]=41. All other stored intervals exclude position 3, so their sums remain valid."
+          "explanation": "Box 3 goes from 4 to 9, box 4 from 10 to 15, and box 8 from 36 to 41. The rest don’t have receipt 3 in them."
         }
       ],
       "paths": [
@@ -1838,8 +1861,8 @@
       "eli5": "Each day leaves a note asking, 'When will a warmer day arrive?' Put unresolved notes on a stack, newest on top. A new temperature can answer the top note, then the next, until it meets a note it cannot answer. Cooler or equal days add another waiting note; they do not count as warmer.",
       "bridge": "Store indices, not just temperatures, so answers can be index distances. Unresolved temperatures are nonincreasing from bottom to top. Pop while the new temperature is strictly greater than the top; this arrival is the first warmer day for each popped index. Every index is pushed once and popped at most once.",
       "analogyLimit": "This stack is not a queue of every past day. Resolved notes leave permanently. Equal temperatures stay unresolved for a strictly-warmer question. One arrival can pop many notes even though the whole scan has linear total stack work.",
-      "objective": "Select which unresolved indices a new arrival settles and preserve equal-valued or already-resolved cases correctly.",
-      "takeaway": "A new value settles only the eligible top suffix. Keep positions to measure distances, and match strictness to the question.",
+      "objective": "See who’s been waiting for today, and who goes on waiting.",
+      "takeaway": "Today answers only the ones it beats, from the top down. Keep which day it was, so you can say how long.",
       "sourceIds": [
         "princeton-basics",
         "public-catalog"
@@ -1847,29 +1870,29 @@
       "puzzles": [
         {
           "id": "stack-one-warmer",
-          "title": "Answer the newest eligible note",
+          "title": "Who’s been waiting for 72?",
           "level": "guided",
-          "prompt": "Processed temperatures are [73,71]; the unresolved stack is [day 0, day 1], bottom to top. Day 2 arrives with 72. Select ALL earlier days that this arrival settles for the strictly-warmer question.",
-          "hint": "72 is greater than the top 71, but not greater than the older 73. The arriving day cannot already have a future warmer answer.",
-          "success": "Only day 1 is settled, with a wait of 2−1=1 day.",
-          "misconception": "72 warms day 1's 71 but not day 0's 73. The new day 2 becomes unresolved after the pops; it is not an earlier note to settle.",
+          "prompt": "Day 0 was 73 and day 1 was 71, and both are still waiting for a warmer day. Today’s 72. Who stops waiting?",
+          "hint": "72 beats 71. Does it beat 73?",
+          "success": "Day 1, and it waited one day.",
+          "misconception": "72 isn’t warmer than day 0’s 73. And today can’t have waited yet.",
           "board": {
-            "caption": "Before processing day 2: stack bottom day 0 (73), top day 1 (71).",
+            "caption": "Waiting: day 0 (73) at the bottom, day 1 (71) on top",
             "tiles": [
               {
                 "id": "d0",
-                "label": "Day 0 · 73",
-                "detail": "Unresolved · bottom"
+                "label": "Day 0: 73",
+                "detail": "Waiting"
               },
               {
                 "id": "d1",
-                "label": "Day 1 · 71",
-                "detail": "Unresolved · top"
+                "label": "Day 1: 71",
+                "detail": "Waiting, on top"
               },
               {
                 "id": "d2",
-                "label": "Day 2 · 72",
-                "detail": "Arriving now"
+                "label": "Day 2: 72",
+                "detail": "Today"
               }
             ],
             "edges": [
@@ -1884,41 +1907,41 @@
           "answer": [
             "d1"
           ],
-          "explanation": "Pop day 1 because 72>71 and record distance 1. Stop at day 0 because 72≤73, then push day 2. The new unresolved stack is [0,2], representing temperatures [73,72]."
+          "explanation": "Take day 1 off, since 72 beats 71. Stop at day 0. Then today goes on the pile to wait."
         },
         {
           "id": "stack-pop-many",
-          "title": "One arrival can answer several notes",
+          "title": "One day answers three",
           "level": "apply",
-          "prompt": "The unresolved stack is days [0,1,2,3] with temperatures [80,75,75,70], bottom to top. Day 4 arrives with 76. Select ALL earlier days that are popped and settled by this arrival.",
-          "hint": "Compare 76 with the top 70, then with each exposed 75. Stop when the newly exposed top is 80.",
-          "success": "Days 1,2,3 are settled. Day 0 stays unresolved because 76 is not warmer than 80.",
-          "misconception": "A single arrival can pop more than the current top. Both separate 75-valued days get an answer, but with different distances. Do not pop day 0's 80 or treat the arriving day 4 as an earlier unresolved day.",
+          "prompt": "Four days are waiting: 80, 75, 75 and 70, with 70 on top. Today’s 76. Which of them stop waiting?",
+          "hint": "Compare with the top one, then the next, and stop when today doesn’t win.",
+          "success": "Days 1, 2 and 3. Day 0 wants warmer than 80.",
+          "misconception": "It isn’t only the top one. Both of the 75s get an answer too. The 80 doesn’t.",
           "board": {
-            "caption": "Unresolved stack order is day 0→1→2→3 from bottom to top. Day 4 has not yet been pushed.",
+            "caption": "From the bottom: day 0, day 1, day 2, day 3",
             "tiles": [
               {
                 "id": "d0",
-                "label": "Day 0 · 80",
-                "detail": "Bottom"
+                "label": "Day 0: 80",
+                "detail": "At the bottom"
               },
               {
                 "id": "d1",
-                "label": "Day 1 · 75"
+                "label": "Day 1: 75"
               },
               {
                 "id": "d2",
-                "label": "Day 2 · 75"
+                "label": "Day 2: 75"
               },
               {
                 "id": "d3",
-                "label": "Day 3 · 70",
-                "detail": "Top"
+                "label": "Day 3: 70",
+                "detail": "On top"
               },
               {
                 "id": "d4",
-                "label": "Day 4 · 76",
-                "detail": "Arriving now"
+                "label": "Day 4: 76",
+                "detail": "Today"
               }
             ],
             "edges": [
@@ -1942,43 +1965,43 @@
             "d2",
             "d3"
           ],
-          "explanation": "Pop in stack order 3,2,1 and write distances 1,2,3 respectively. 76 cannot settle day 0's 80. Push day 4, leaving [0,4]. Storing indices keeps the two equal temperatures distinct and computes their different waiting times."
+          "explanation": "Take off day 3, then 2, then 1. They waited 1, 2 and 3 days. Then today joins day 0 on the pile. Two days can both be 75, which is why you keep the day and not only the number."
         },
         {
           "id": "stack-equal-and-resolved",
-          "title": "Do not revive old notes or settle equal temperatures",
+          "title": "The same isn’t warmer",
           "level": "transfer",
-          "prompt": "Processed temperatures are [77,74,74,76]. Days 1 and 2 were already settled by day 3, so the current stack is [0,3]. Day 4 arrives with 76. Select ALL indices that will be in the unresolved stack AFTER processing day 4.",
-          "hint": "Equality is not warmer: day 3 stays. Already settled days 1 and 2 do not come back. Push the arriving day 4.",
-          "success": "The unresolved stack becomes [0,3,4], with temperatures [77,76,76].",
-          "misconception": "Day 4's 76 cannot settle the equal 76 at day 3 or the greater 77 at day 0. Days 1 and 2 already have first-warmer answers and are not put back. The arriving day 4 must join the unresolved stack.",
+          "prompt": "Days 0 and 3 are waiting, at 77 and 76. Today’s 76 as well. Who’s on the pile when today’s done?",
+          "hint": "76 doesn’t beat 76. And whoever has an answer doesn’t come back.",
+          "success": "Days 0, 3 and 4.",
+          "misconception": "Today beats nobody, so nobody leaves. Days 1 and 2 had their answers already. And today has to wait as well.",
           "board": {
-            "caption": "Current stack: [0,3]. Day 4 is arriving; days 1 and 2 are historical entries already resolved.",
+            "caption": "Days 1 and 2 got their answer on day 3",
             "tiles": [
               {
                 "id": "d0",
-                "label": "Day 0 · 77",
-                "detail": "Unresolved · bottom"
+                "label": "Day 0: 77",
+                "detail": "Waiting"
               },
               {
                 "id": "d1",
-                "label": "Day 1 · 74",
-                "detail": "Already settled at day 3"
+                "label": "Day 1: 74",
+                "detail": "Has its answer"
               },
               {
                 "id": "d2",
-                "label": "Day 2 · 74",
-                "detail": "Already settled at day 3"
+                "label": "Day 2: 74",
+                "detail": "Has its answer"
               },
               {
                 "id": "d3",
-                "label": "Day 3 · 76",
-                "detail": "Unresolved · top"
+                "label": "Day 3: 76",
+                "detail": "Waiting, on top"
               },
               {
                 "id": "d4",
-                "label": "Day 4 · 76",
-                "detail": "Arriving now"
+                "label": "Day 4: 76",
+                "detail": "Today"
               }
             ],
             "edges": [
@@ -1995,7 +2018,7 @@
             "d3",
             "d4"
           ],
-          "explanation": "The pop condition 76>76 is false, so no existing stack entry is removed. Push 4 onto [0,3], giving [0,3,4]. The resulting nonincreasing temperatures permit equality; using ≥ would falsely call an equal day warmer."
+          "explanation": "76 isn’t warmer than 76, so day 3 stays, and so does day 0. Then today goes on top: 77, 76, 76."
         }
       ],
       "paths": [
@@ -2012,8 +2035,8 @@
       "eli5": "Your desk holds only a few books. Each time you successfully use a book, move it to the front. If you bring in another book when the desk is full, put away the one you have ignored longest at the back. A failed search for a book that is not on the desk does not move the books already there.",
       "bridge": "A key lookup finds a resident entry; a recency list orders residents from most recently touched to least recently touched. A successful get or a put moves that entry to the front. A miss changes no recency. Inserting a new key beyond capacity evicts the tail; updating an existing key does not add another resident.",
       "analogyLimit": "Recent use is a policy, not proof that a book will be needed next. This is LRU, not insertion-order FIFO or least-frequently-used caching. The policy needs both a lookup structure and a recency structure; this board game traces policy rather than measuring lookup performance.",
-      "objective": "Track successful reads, misses and overwrites to identify the true least-recent resident and final cache membership.",
-      "takeaway": "Refresh on a hit or write, preserve order on a miss, and evict the least-recent resident only when a new key exceeds capacity.",
+      "objective": "Keep track of who was used last, and who has to go.",
+      "takeaway": "Reading or writing brings a thing to the front. A miss moves nothing. The one at the back goes, and only when there’s no room.",
       "sourceIds": [
         "public-catalog",
         "mit-lru",
@@ -2024,29 +2047,28 @@
       "puzzles": [
         {
           "id": "lru-read-refresh",
-          "title": "A read changes who gets put away",
+          "title": "Reading counts",
           "level": "guided",
-          "prompt": "Capacity is 2. Initial recency is [C,A], most recent first. get(A) succeeds; then put(B) inserts a new key. Select the ONE key evicted.",
-          "hint": "After the successful read, A goes to the front. C is now the least-recent resident when B arrives.",
-          "success": "Evict C. A's successful read refreshed it before B arrived.",
-          "misconception": "Evicting A ignores its successful read and acts like FIFO. B is the new most-recent key. LRU must update order to [A,C] before inserting B.",
+          "prompt": "The shelf holds 2. C was used last, then A. You read A. Then B arrives. Who goes?",
+          "hint": "Reading A brings it to the front. Who’s at the back now?",
+          "success": "C. Reading A saved it.",
+          "misconception": "A would go if reading didn’t count. B has only just come.",
           "board": {
-            "caption": "Initial resident order: most recent C → least recent A. Operations: get(A) hit, put(B) new.",
+            "caption": "Most recent first: C, A",
             "tiles": [
               {
                 "id": "c",
-                "label": "C",
-                "detail": "Initially most recent"
+                "label": "C"
               },
               {
                 "id": "a",
                 "label": "A",
-                "detail": "Initially least recent; read succeeds"
+                "detail": "You read it"
               },
               {
                 "id": "b",
                 "label": "B",
-                "detail": "New key arriving"
+                "detail": "Just arriving"
               }
             ]
           },
@@ -2054,43 +2076,41 @@
           "answer": [
             "c"
           ],
-          "explanation": "get(A) turns [C,A] into [A,C]. Insert B at the front: [B,A,C]. Capacity 2 removes tail C, leaving [B,A]. Recent successful use, not original insertion order, decides eviction."
+          "explanation": "Read A and the order’s A, C. Put B in front: B, A, C. There’s room for 2, so C goes."
         },
         {
           "id": "lru-ignore-miss",
-          "title": "A miss leaves the current books alone",
+          "title": "Asking for what isn’t there",
           "level": "apply",
-          "prompt": "Capacity is 3. Initial recency is [D,B,A], most recent first. Run get(Z) miss, get(A) hit, then put(E) new. Select the ONE key evicted.",
-          "hint": "Z is absent, so its miss changes nothing. Then move A to the front and inspect the tail before E arrives.",
-          "success": "Evict B. The miss changes no residents, and the hit makes A recent.",
-          "misconception": "Z never became a resident and cannot be evicted. A's hit moves it ahead of D and B; D is still more recent than B. E is the newly inserted front entry, so B is the true tail.",
+          "prompt": "The shelf holds 3: D, B, A, with D the most recent. You ask for Z, which isn’t there. You read A. Then E arrives. Who goes?",
+          "hint": "Asking for Z changes nothing. Now bring A to the front.",
+          "success": "B.",
+          "misconception": "Z was never there. A just got read, D was used after B, and E is new.",
           "board": {
-            "caption": "Initial order [D,B,A]. Process operations in order: get(Z) miss → get(A) hit → put(E) new.",
+            "caption": "Most recent first: D, B, A",
             "tiles": [
               {
                 "id": "d",
-                "label": "D",
-                "detail": "Initial first resident"
+                "label": "D"
               },
               {
                 "id": "b",
-                "label": "B",
-                "detail": "Initial second resident"
+                "label": "B"
               },
               {
                 "id": "a",
                 "label": "A",
-                "detail": "Initial third resident"
+                "detail": "You read it"
               },
               {
                 "id": "z",
                 "label": "Z",
-                "detail": "Absent; get misses"
+                "detail": "Not there"
               },
               {
                 "id": "e",
                 "label": "E",
-                "detail": "New insertion"
+                "detail": "Just arriving"
               }
             ]
           },
@@ -2098,38 +2118,37 @@
           "answer": [
             "b"
           ],
-          "explanation": "The miss preserves [D,B,A]. Reading A gives [A,D,B]. Inserting E gives [E,A,D,B], then removing B gives [E,A,D]. A miss neither fills a cache slot nor refreshes a different key."
+          "explanation": "After Z, still D, B, A. Read A: A, D, B. E arrives: E, A, D, B. B’s at the back, so it goes."
         },
         {
           "id": "lru-overwrite-membership",
-          "title": "Overwrite once, then keep the true residents",
+          "title": "Writing over one",
           "level": "transfer",
-          "prompt": "Capacity is 3 and initial recency is [C,B,A]. Run put(B,newValue) to overwrite B, then get(A) hit, then put(D) new. Select ALL keys resident at the end. Updating B does not create a second B.",
-          "hint": "The overwrite changes order to [B,C,A] but keeps size 3. The hit then gives [A,B,C]. Only insertion of D needs one eviction.",
-          "success": "A, B and D remain. C is the least-recent resident when D arrives.",
-          "misconception": "An overwrite refreshes B without adding a fourth resident. A's hit refreshes it afterward. C falls to the tail and is evicted on D's insertion; neither A nor B should disappear.",
+          "prompt": "The shelf holds 3: C, B, A. You write a new value for B. You read A. Then D arrives. Who’s on the shelf at the end?",
+          "hint": "Writing over B doesn’t make a second one. Only D needs room.",
+          "success": "A, B and D.",
+          "misconception": "Writing over B brings it to the front, and reading A does the same. That leaves C at the back.",
           "board": {
-            "caption": "Initial residents [C,B,A], most recent first. Operations: overwrite B → read A successfully → insert D.",
+            "caption": "Most recent first: C, B, A",
             "tiles": [
               {
                 "id": "c",
-                "label": "C",
-                "detail": "Initial resident"
+                "label": "C"
               },
               {
                 "id": "b",
                 "label": "B",
-                "detail": "Initial resident; overwritten"
+                "detail": "You write over it"
               },
               {
                 "id": "a",
                 "label": "A",
-                "detail": "Initial resident; read succeeds"
+                "detail": "You read it"
               },
               {
                 "id": "d",
                 "label": "D",
-                "detail": "New key"
+                "detail": "Just arriving"
               }
             ]
           },
@@ -2139,7 +2158,7 @@
             "b",
             "d"
           ],
-          "explanation": "Recency evolves [C,B,A]→[B,C,A]→[A,B,C]→[D,A,B,C]. Only the last step exceeds capacity. Evict C and finish with order [D,A,B], one node per resident key and B's updated value."
+          "explanation": "Write B: B, C, A. Read A: A, B, C. D arrives: D, A, B, C. C goes."
         }
       ],
       "paths": [
