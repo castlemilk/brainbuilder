@@ -11,7 +11,7 @@ it("distinguishes guided answers and waits for persistence before reporting its 
 /* The frames are held back by hand, so a slow computer can't let one through before the session closes. */
 it("drops the scroll it had planned when the session closes",async()=>{
   const waiting=new Map<number,FrameRequestCallback>();let number=0;
-  const ask=jest.spyOn(global,"requestAnimationFrame").mockImplementation(callback=>{waiting.set(++number,callback);return number;}),drop=jest.spyOn(global,"cancelAnimationFrame").mockImplementation(frame=>{waiting.delete(frame);});
+  const ask=jest.spyOn(global,"requestAnimationFrame").mockImplementation(callback=>{waiting.set(++number,callback);return number;}),drop=jest.spyOn(global,"cancelAnimationFrame").mockImplementation(frame=>{if(frame!=null)waiting.delete(frame);});
   const onTop=jest.fn(),letGo=()=>{const ready=[...waiting.values()];waiting.clear();ready.forEach(callback=>callback(0));};
   try{
     const app=await render(<NativeMicroLearning initialLessonId={lesson.id} onTop={onTop}/>);await waitFor(()=>expect(app.getByLabelText("Try it in a game")).toBeTruthy());
