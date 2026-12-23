@@ -84,11 +84,12 @@ function listedChain(values: readonly Value[], next: readonly Value[], pointers:
 /** Reads the code for `list[i]`, so `i` can be drawn as a finger under `list`. The second set is for `board[row][column]`. */
 export function placesIn(code: string): ReadonlyMap<string, { row: ReadonlySet<string>; column: ReadonlySet<string> }> {
   const found = new Map<string, { row: Set<string>; column: Set<string> }>();
-  const add = (list: string, inside: string, side: "row" | "column") => { const one = found.get(list) ?? { row: new Set(), column: new Set() }; found.set(list, one); for (const [name] of inside.replace(/["'`][^"'`]*["'`]/g, "").replace(/[\w.]+\s*[([][^\])]*[\])]/g, "").matchAll(/[A-Za-z_]\w*/g)) if (!["and", "or", "not", "len", "length", "Math", "floor"].includes(name)) { one[side].add(name); return; } };
+  const add = (list: string, inside: string, side: "row" | "column") => { const one = found.get(list) ?? { row: new Set(), column: new Set() }; found.set(list, one); for (const [name] of inside.replace(/["'`][^"'`]*["'`]/g, "").replace(/[\w.]+\s*[([][^\])]*[\])]/g, "").matchAll(/[A-Za-z_]\w*/g)) if (!["and", "or", "not", "len", "length", "size", "count", "int", "Math", "floor"].includes(name)) { one[side].add(name); return; } };
   const bare = code.replace(/(\/\/|#).*$/gm, "");
   for (const [, list, first, second] of bare.matchAll(/([A-Za-z_][\w.]*)\[([^[\]]+)\](?:\[([^[\]]+)\])?/g)) { if (first.includes(":")) continue; add(list, first, "row"); if (second) add(list, second, "column"); }
-  for (const [, list, inside] of bare.matchAll(/([A-Za-z_]\w*)\.(?:charAt|charCodeAt|at)\(([^()]+)\)/g)) add(list, inside, "row");
+  for (const [, list, inside] of bare.matchAll(/([A-Za-z_]\w*)\.(?:charAt|charCodeAt|at|get)\(([^()]+)\)/g)) add(list, inside, "row");
   for (const [, i, list] of bare.matchAll(/for\s+(\w+)\s*,.*?\bin\s+enumerate\((\w+)/g)) add(list, i, "row");
+  for (const [, i, list] of bare.matchAll(/for\s+(\w+)(?:\s*,\s*\w+)?\s*:=\s*range\s+(\w+)/g)) add(list, i, "row");
   for (const [, i, list] of bare.matchAll(/\[\s*(\w+)\s*,[^\]]*\]\s+of\s+(\w+)\.entries\(\)/g)) add(list, i, "row");
   return found;
 }
@@ -147,7 +148,7 @@ function picture(trace: Trace, at: number, places: ReturnType<typeof placesIn>, 
     }
     const thing = heap.get(value.ref);
     if (!thing) continue;
-    if (thing.kind === "object" && !thing.name && thing.fields.some(([one]) => one === "next") && thing.fields.some(([one]) => one === "values")) { const part = (one: string) => { const inner = thing.fields.find(([key]) => key === one)?.[1], list = isRef(inner as Value) ? heap.get((inner as { ref: number }).ref) : undefined; return list?.kind === "list" ? list.items : []; }; if (!paired) { const head = thing.fields.find(([one]) => one === "head")?.[1]; pieces.push({ name, figure: listedChain(part("values"), part("next"), typeof head === "number" ? [{ label: "head", at: head }] : [], step, []) }); } continue; }
+    if (thing.kind === "object" && (!thing.name || thing.name === "Links") && thing.fields.some(([one]) => one === "next") && thing.fields.some(([one]) => one === "values")) { const part = (one: string) => { const inner = thing.fields.find(([key]) => key === one)?.[1], list = isRef(inner as Value) ? heap.get((inner as { ref: number }).ref) : undefined; return list?.kind === "list" ? list.items : []; }; if (!paired) { const head = thing.fields.find(([one]) => one === "head")?.[1]; pieces.push({ name, figure: listedChain(part("values"), part("next"), [...(typeof head === "number" ? [{ label: "head", at: head }] : []), ...pointers(`${name}.next`, part("next").length)], step, step.changed.filter((one) => { const inner = thing.fields.find(([key]) => key === "next")?.[1]; return isRef(inner as Value) && one.ref === (inner as { ref: number }).ref; })) }); } continue; }
     if (isNode(thing)) { nodes.push([name, value]); continue; }
     if (paired && (thing === heap.get(chainValues.ref) || thing === heap.get(chainNext.ref))) continue;
     if (thing.kind === "object") { queue.push(...thing.fields.map(([field, inner]) => [`${name}.${field}`, inner] as const).filter(([field]) => field.split(".").length < 4)); continue; }

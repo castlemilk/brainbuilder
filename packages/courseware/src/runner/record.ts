@@ -38,6 +38,10 @@ export class Stop extends Error {
   constructor(readonly trouble: Trouble) { super(trouble.says); }
 }
 const biggest = 40;
+/** What sort of list something is, when it isn't a plain one: a stack, a heap, text being built up, or something that might not be there. */
+export const sorts = new WeakMap<object, { sort: string; order?: (a: unknown, b: unknown) => number }>();
+/** What somebody would say a value is: what's in it if it might not be there, and the text so far if it's being built up. */
+const seenAs = (value: unknown): unknown => { const sort = typeof value === "object" && value !== null ? sorts.get(value)?.sort : undefined; return sort === "optional" ? ((value as unknown[]).length ? (value as unknown[])[0] : null) : value; };
 /** Something a program made with a class of its own, or a plain `{}`. */
 export const kinds = new WeakMap<object, string>();
 export class Fn {
@@ -80,7 +84,8 @@ export class Recorder {
   /** Its insides changed in a way nobody counts. */
   touch(object: object) { this.things.delete(object); }
 
-  value(value: unknown): Value {
+  value(given: unknown): Value {
+    const value = seenAs(given);
     if (value === null || value === undefined || typeof value === "string" || typeof value === "number" || typeof value === "boolean") return value;
     if (typeof value === "bigint") return `${value}`;
     if (typeof value === "object" && !(value instanceof Fn) && !(value instanceof RegExp)) return { ref: this.id(value) };
@@ -100,7 +105,7 @@ export class Recorder {
   }
   private heap(roots: readonly unknown[]) {
     const heap = new Map<number, Thing>(), waiting: object[] = [];
-    const add = (value: unknown) => { if (typeof value === "object" && value !== null && !(value instanceof Fn) && !(value instanceof RegExp) && !heap.has(this.id(value)) && heap.size < 400) { heap.set(this.id(value), this.thing(value)); waiting.push(value); } };
+    const add = (given: unknown) => { const value = seenAs(given); if (typeof value === "object" && value !== null && !(value instanceof Fn) && !(value instanceof RegExp) && !heap.has(this.id(value)) && heap.size < 400) { heap.set(this.id(value), this.thing(value)); waiting.push(value); } };
     roots.forEach(add);
     while (waiting.length) {
       const object = waiting.shift()!;
@@ -129,7 +134,8 @@ export class Recorder {
 export type Spelling = { yes: string; no: string; nothing: string; missing: string };
 export const spellJs: Spelling = { yes: "true", no: "false", nothing: "null", missing: "undefined" };
 export const spellPython: Spelling = { yes: "True", no: "False", nothing: "None", missing: "None" };
-export function written(value: unknown, spell: Spelling = spellJs, room = 8, deep = 0): string {
+export function written(given: unknown, spell: Spelling = spellJs, room = 8, deep = 0): string {
+  const value = typeof given === "object" && given !== null && sorts.get(given)?.sort === "builder" ? (given as unknown[]).join("") : seenAs(given);
   if (value === true) return spell.yes;
   if (value === false) return spell.no;
   if (value === null) return spell.nothing;

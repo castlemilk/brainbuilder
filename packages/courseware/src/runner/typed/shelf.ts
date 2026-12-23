@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- these hold whatever somebody's program puts in them */
-import { bring, Fn, kinds, type Recorder } from "../record";
+import { bring, Fn, kinds, sorts, type Recorder } from "../record";
 import { compare, pointed } from "./reader";
 
 /** What the parts of a language get to use: counting looks and moves, and calling somebody's function. */
@@ -37,8 +37,7 @@ export class Unique extends Set<any> {
   [Symbol.iterator](): any { return this.values(); }
 }
 
-/** What sort of list something is, when it isn't a plain one. */
-export const sorts = new WeakMap<object, { sort: string; order?: Order }>();
+export { sorts };
 export const sortOf = (list: unknown) => (typeof list === "object" && list !== null ? sorts.get(list)?.sort : undefined);
 export const asSort = <T extends object>(list: T, sort: string, order?: Order): T => { sorts.set(list, { sort, ...(order && { order }) }); return list; };
 export const pair = (...parts: unknown[]) => { kinds.set(parts, "tuple"); return parts; };

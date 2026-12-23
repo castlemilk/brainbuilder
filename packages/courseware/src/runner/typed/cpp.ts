@@ -247,7 +247,7 @@ export class CppReader extends Reader {
     if (this.is("?")) { this.take(); const consequent = this.expression(); this.need(":"); const alternate = this.expression(); return this.make("ConditionalExpression", left, { test: this.truth(left), consequent, alternate, ty: alternate.ty?.n === "float" || consequent.ty === undefined ? alternate.ty : consequent.ty }); }
     if (this.now.t === "sign" && /^([-+*/%&|^]|<<|>>)?=$/.test(this.now.v)) {
       const sign = this.take().v, right = sign === "=" ? this.handed(left.ty, this.given(left.ty)) : this.expression();
-      if (left.type === "MemberExpression" && left.computed && left.object.ty?.n === "text") { const { object, property } = left; return this.make("AssignmentExpression", left, { operator: "=", ty: char, shown: left, left: object, right: this.native(right, [object, property, right], words, ([text, at, one], kit) => { kit.within(text, at); return setIn(text, at, fit(char, sign === "=" ? one : one) as string); }) }); }
+      if (left.type === "MemberExpression" && left.computed && left.object.ty?.n === "text") { const { object, property } = left; return this.make("AssignmentExpression", left, { operator: "=", ty: char, shown: left, left: object, right: this.native(right, [object, property, right], words, ([text, at, one], kit) => { lists(kit).within(text, at); return setIn(text, at, fit(char, sign === "=" ? one : one) as string); }) }); }
       return this.assign(left, sign, right);
     }
     return left;

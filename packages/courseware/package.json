@@ -18,6 +18,10 @@
       "types": "./src/runner/index.ts",
       "import": "./src/runner/index.ts"
     },
+    "./answers": {
+      "types": "./src/answers/index.ts",
+      "import": "./src/answers/index.ts"
+    },
     "./explorer": {
       "types": "./src/explorer/index.ts",
       "import": "./src/explorer/index.ts"
