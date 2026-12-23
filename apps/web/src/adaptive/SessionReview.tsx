@@ -84,7 +84,7 @@ export function SessionCompletion({
         </p>
       ) : (
         <StateNotice error>
-          Progress is available for this visit. This browser could not save the change.
+          Progress is available for this visit. This device could not save the change.
         </StateNotice>
       )}
       {played && <TopicGame topic={`short:${played.lessonId}`} onNavigate={onNavigate} />}

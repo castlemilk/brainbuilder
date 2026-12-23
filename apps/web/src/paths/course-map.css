@@ -37,7 +37,7 @@
 @media (max-width: 699.98px) {
   .cm-chapter { border-radius: 26px; }
   .cm-chapter summary { grid-template-columns: 68px minmax(0, 1fr); gap: 4px 14px; padding: 16px 18px 16px 12px; }
-  .cm-chapter .bb-part-image { width: 66px; height: 66px; }
+  .cm-chapter summary > :is(svg, img), .cm-chapter .bb-part-image { width: 66px; height: 66px; }
   .cm-words strong { font-size: 20px; }
   .cm-count { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   .cm-marbles { justify-content: flex-start; padding: 5px 7px; max-width: none; }

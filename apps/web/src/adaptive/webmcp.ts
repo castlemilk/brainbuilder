@@ -1,3 +1,4 @@
+import { place } from "../lib/place";
 import { useEffect } from "react";
 import { parseLearningMaterial, studyPlan } from "@brainbuilder/learning-model";
 import { getLessons, getProgress } from "./store";
@@ -20,7 +21,7 @@ export function learningTools(): SiteTool[] {
           lessons,
           progress: state,
           recommended: queue.map(({ lesson, reason }) => ({ id: lesson.id, reason })),
-          location: window.location.pathname,
+          location: place.path,
           scope: "Progress on this device only",
         };
       }
@@ -33,7 +34,7 @@ export function learningTools(): SiteTool[] {
         if (!input || typeof input !== "object" || Array.isArray(input) || Object.keys(input).some(k => k !== "materialJson") || typeof (input as { materialJson?: unknown }).materialJson !== "string") throw new Error("Provide materialJson as a string.");
         const material = parseLearningMaterial((input as { materialJson: string }).materialJson);
         sessionStorage.setItem(draftKey, JSON.stringify({ lessons: material }));
-        window.history.pushState({}, "", "/learn?view=material");
+        place.push("/learn?view=material");
         window.dispatchEvent(new PopStateEvent("popstate"));
         window.dispatchEvent(new Event("brainbuilder:material-staged"));
         await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));

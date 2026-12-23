@@ -1,3 +1,4 @@
+import { place } from "../lib/place";
 import { answer, finishLesson, lessonKey, openSection, pieces, sayBack, shortCourse, shortLesson, shortLessons, type Block, type ShortLesson } from "@brainbuilder/courseware/kit";
 import { labForLesson, recordMicroLesson, reviewSessionReturn, type Confidence } from "@brainbuilder/learning-model";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -38,7 +39,7 @@ const returnTo = (search: string): { href: string; label: string } => {
 
 /** Two minutes on one idea: a picture and a question, how it works, one thing to try, one thing to keep. */
 export function ShortLessonPage({ queue, onNavigate }: { queue: readonly string[]; onNavigate: Navigate }) {
-  const [lesson] = useState(() => shortLesson(queue[0])!), [search] = useState(() => window.location.search);
+  const [lesson] = useState(() => shortLesson(queue[0])!), [search] = useState(() => place.search);
   const { savedLessonIds, save } = useLearningStore(), courses = useCourses();
   const key = lessonKey(shortCourse.id, lesson.id), record = courses.lessons[key];
   // Coming back to go over it is one question, with the lesson there for whoever wants it.
@@ -65,7 +66,7 @@ export function ShortLessonPage({ queue, onNavigate }: { queue: readonly string[
   }
   function bookmark() {
     const ids = getSavedLessons(), removing = ids.includes(lesson.id);
-    setSaveNote(setSavedLessons(removing ? ids.filter((id) => id !== lesson.id) : [...ids, lesson.id]) ? (removing ? "Removed from Saved." : "In Saved.") : "Kept for this visit. This browser couldn’t save it.");
+    setSaveNote(setSavedLessons(removing ? ids.filter((id) => id !== lesson.id) : [...ids, lesson.id]) ? (removing ? "Removed from Saved." : "In Saved.") : "Kept for this visit. This device couldn’t save it.");
   }
   const near = shortLessons.filter((one) => one.subject === lesson.subject), after = near[near.indexOf(lesson) + 1] ?? shortLessons.find((one) => one.id !== lesson.id && !getProgress().concepts[one.id]);
   const nextTitle = rest.length ? (shortLesson(rest[0])?.title ?? getCustomLessons().find((one) => one.id === rest[0])?.title) : after?.title;
@@ -87,7 +88,7 @@ export function ShortLessonPage({ queue, onNavigate }: { queue: readonly string[
       <h2 tabIndex={-1}>One thing to keep</h2><ul><li><Rich>{keep.idea}</Rich></li></ul>
       {done ? <div className="sl-done" role="status"><p>{done.slipped ? `Done. A few of those took more than one try, so it’ll come back ${backOn(done.dueAt)} as one quick question.` : `Done. It’ll come back ${backOn(done.dueAt)} as one quick question.`}</p></div>
         : <fieldset className="sl-feel"><legend>Have you got it?</legend><div>{feelings.map((one) => <button key={one.id} type="button" onClick={() => finish(one.id)}><strong>{one.title}</strong><span>{one.detail}</span></button>)}</div></fieldset>}
-      {done && !done.saved && <StateNotice error>This browser couldn’t save that. It’ll last for this visit.</StateNotice>}
+      {done && !done.saved && <StateNotice error>This device couldn’t save that. It’ll last for this visit.</StateNotice>}
       {done && <DoneKeys next={next && nextTitle ? { href: next, title: nextTitle } : undefined} back={back} lab={!!labForLesson(lesson.id, "choice")} id={lesson.id} onNavigate={onNavigate} />}
       {!!lesson.sources?.length && <details className="ck-fold"><summary>Where this comes from</summary><ul className="ck-sources">{lesson.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a><span>{source.by}. {source.for}.</span></li>)}</ul></details>}
     </div></div><TopicGame topic={`short:${lesson.id}`} onNavigate={onNavigate} /></>} /></CourseProvider>;

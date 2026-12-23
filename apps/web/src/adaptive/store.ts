@@ -12,7 +12,7 @@ import {
   type MicroLesson,
 } from "@brainbuilder/learning-model";
 import { shortLesson } from "@brainbuilder/courseware/kit";
-/** The two-minute lessons as this app teaches them. The phone app still reads the older wording. */
+/** The two-minute lessons as this app teaches them, over the older wording they started from. */
 export const builtInLessons: MicroLesson[] = microLessons.map((lesson) => { const now = shortLesson(lesson.id); return now ? { ...lesson, title: now.title, idea: now.keeps[0].idea, takeaway: now.keeps[0].idea } : lesson; });
 export const learningChanged = "brainbuilder:learning-changed";
 const memory = new Map<string, unknown>();

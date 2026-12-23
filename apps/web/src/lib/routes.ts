@@ -1,3 +1,4 @@
+import { place } from "./place";
 import {
   readReviewQueueLocation,
   readStudyPlanLocation,
@@ -42,8 +43,8 @@ function decodeSegment(value: string) {
 }
 
 export function readRoute(): AppRoute {
-  const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
-  const params = new URLSearchParams(window.location.search);
+  const pathname = place.path.replace(/\/+$/, "") || "/";
+  const params = new URLSearchParams(place.search);
 
   // One page for looking around: /explore opens on the shelves, /browse on the whole list.
   if (pathname === "/explore" || pathname === "/browse") return { name: "explore" };
@@ -65,9 +66,9 @@ export function readRoute(): AppRoute {
         : undefined,
     };
   if (pathname === "/reviews" || pathname === "/reviews/spacing" || pathname.startsWith("/reviews/idea/"))
-    return { name: "reviews", location: readReviewQueueLocation(pathname, window.location.search) };
+    return { name: "reviews", location: readReviewQueueLocation(pathname, place.search) };
   if (pathname === "/study-plans" || pathname === "/recommendations" || pathname.startsWith("/recommendations/"))
-    return { name: "plans", location: readStudyPlanLocation(pathname, window.location.search) };
+    return { name: "plans", location: readStudyPlanLocation(pathname, place.search) };
   // Insights is part of Progress now. Old links still land somewhere useful.
   if (pathname === "/insights" || pathname.startsWith("/insights/")) return { name: "progress" };
   if (pathname === "/activity" || pathname === "/activity/history" || pathname.startsWith("/activity/day/"))

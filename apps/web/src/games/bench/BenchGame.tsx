@@ -1,3 +1,4 @@
+import { place } from "../../lib/place";
 import { gameById, type GameTopic } from "@brainbuilder/learning-model";
 import { ArrowRight, Volume2, VolumeX, X } from "../../design/icons/glyphs";
 import { useEffect, useState, type ReactNode } from "react";
@@ -24,7 +25,7 @@ function lessonFor(topic: GameTopic) {
 export default function BenchGame({ id, onNavigate }: { id: BenchGameId; onNavigate: Navigate }) {
   const game = gameById(id)!, [sound, turnSound] = useState(soundOn);
   useEffect(() => { document.title = `${game.title} — Brainbuilder`; }, [game]);
-  const onLeave = () => { if (history.state && history.length > 1) history.back(); else onNavigate("/play"); };
+  const onLeave = () => { if (place.state && place.canGoBack) place.back(); else onNavigate("/play"); };
   useEffect(() => { const leave = (event: KeyboardEvent) => { if (event.key === "Escape") onLeave(); }; window.addEventListener("keydown", leave); return () => window.removeEventListener("keydown", leave); }, []);
   return <main id="main-content" className="bench-game" tabIndex={-1}>
     {games[id]({ onLeave, read: <RouteLink to={lessonFor(game.topics[0])} onNavigate={onNavigate} className="try-read">Read about it<ArrowRight size={20} aria-hidden="true" /></RouteLink> })}

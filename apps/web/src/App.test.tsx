@@ -722,10 +722,10 @@ describe("Brainbuilder web app", () => {
     render(<App />);
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("Storage full"); });
     await user.click(screen.getByRole("button", { name: /save bite/i }));
-    expect(screen.getByRole("status", { name: "Saved learning status" })).toHaveTextContent("Saved for this visit. This browser could not save the change.");
+    expect(screen.getByRole("status", { name: "Saved learning status" })).toHaveTextContent("Saved for this visit. This device could not save the change.");
     expect(screen.getByRole("button", { name: /save bite/i })).toHaveAttribute("aria-pressed", "true");
     await user.click(screen.getByRole("button", { name: /save bite/i }));
-    expect(screen.getByRole("status", { name: "Saved learning status" })).toHaveTextContent("Removed for this visit. This browser could not save the change.");
+    expect(screen.getByRole("status", { name: "Saved learning status" })).toHaveTextContent("Removed for this visit. This device could not save the change.");
     expect(screen.getByRole("button", { name: /save bite/i })).toHaveAttribute("aria-pressed", "false");
   });
 

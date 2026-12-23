@@ -200,4 +200,4 @@ Machine, part, bench, shelf, open it up, drifting, retune. The full list with wh
 
 ## Where this has reached
 
-The tokens, logo, fonts and shared web controls are in place, so existing screens already pick up the new colours and type. Their layouts are still the old ones and are replaced as the rebuild goes on. Native reads the same colours and sizes but still loads its earlier display font. The previous system is kept in [history](docs/design-system/history/DESIGN-learning-workspace-2026-12.md).
+The tokens, logo, fonts and shared web controls are in place, so existing screens already pick up the new colours and type. The phone app draws its tabs and Bench from the same tokens and type, and shows the web pages for everything else. The previous system is kept in [history](docs/design-system/history/DESIGN-learning-workspace-2026-12.md).

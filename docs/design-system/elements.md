@@ -2,7 +2,7 @@
 
 This bounded workshop extends the approved evergreen daylight/dark direction with three live examples: a binary-search learning object, supporting hints and study selections. Existing learner flows do not use these new controls yet. The examples keep state locally and do not write learning records or save preferences.
 
-Open the web [Elements and motion workshop](http://127.0.0.1:5173/design-system/elements). On native, run `npm run design:workshop --workspace @brainbuilder/mobile` and choose **Elements and motion**. The `EXPO_PUBLIC_DESIGN_SYSTEM=1` launch flag selects the design reference; normal builds open the app. Native workshop section choices are local examples, not a replacement navigation system.
+Open the web [Elements and motion workshop](http://127.0.0.1:5173/design-system/elements). The phone app shows the web pages, so it has the same elements. What this page says of a native version describes the first phone app, which is gone.
 
 ## Imports and ownership
 

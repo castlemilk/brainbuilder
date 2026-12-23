@@ -2,7 +2,7 @@
 
 The learning workspace includes three curated labs. Binary search asks the learner to inspect the midpoint and narrow a sorted interval over three targets. Stack puzzles require building the requested stack using push and top-only pop. The water-cycle lab connects warming, cooling, rainfall, and collection to changes in water's phase and location. The water scene is a simplified teaching model.
 
-All three use `packages/learning-model/src/interactive-labs.ts` for deterministic rules, feedback, hints, reset, and completion. Web uses `InteractiveLab.tsx` with a lazy Three.js scene and anime.js transitions. The native app uses `NativeInteractiveLab.tsx` with Pressable controls and React Native Animated for these three labs. The same rule state determines both results.
+All three use `packages/learning-model/src/interactive-labs.ts` for deterministic rules, feedback, hints, reset, and completion. Web uses `InteractiveLab.tsx` with a lazy Three.js scene and anime.js transitions. The phone app shows the same page.
 
 ## Factor fort
 
@@ -25,9 +25,9 @@ The [simulation](../packages/learning-model/src/fort-battle.ts) advances at 20 t
 
 `labForLesson` selects a lab only for the choice slot of an explicitly registered lesson ID. Each completed lab contributes one boolean result to the existing three-game lesson. Hints and mistakes make that result guided practice, and reset retains that evidence. The final continuation is guarded against duplicate commits.
 
-Generic order and match games keep the existing import schema and evaluation. Web adds draggable sequence tiles and drawn connections, with equivalent tap and keyboard controls. Native retains its accessible generic controls. Unregistered imported lessons remain playable through the generic game types.
+Generic order and match games keep the existing import schema and evaluation. Web adds draggable sequence tiles and drawn connections, with equivalent tap and keyboard controls. Unregistered imported lessons remain playable through the generic game types.
 
-To add a lab, define its concept, legal actions, misconception feedback, completion rule, and authored rounds in the shared model. Add explicit routing, web and native adapters, and behavioral tests. If imported scenarios need new data, extend validation deliberately instead of selecting a specialized simulation from topic keywords. The reusable `interactive-learning-games` Codex skill contains the workflow and rendering references.
+To add a lab, define its concept, legal actions, misconception feedback, completion rule, and authored rounds in the shared model. Add explicit routing, a web adapter and behavioral tests. If imported scenarios need new data, extend validation deliberately instead of selecting a specialized simulation from topic keywords. The reusable `interactive-learning-games` Codex skill contains the workflow and rendering references.
 
 ## Interaction and rendering
 
@@ -39,7 +39,7 @@ Pointer dragging uses explicit grips, capture, a movement threshold, and cancell
 
 - `npm run test -w packages/learning-model`: rule invariants, complete strategies, invalid moves, and scoring evidence.
 - `npm run test -w apps/web`: complete game journeys, direct manipulation, focus, duplicate continuation, fallback, and scene lifecycle. Scene tests use the real Three.js raycaster and transforms with a mocked GPU renderer.
-- `npm run test -w apps/mobile`: native control journeys alongside existing native regression tests.
+- `npm run test -w apps/mobile`: the phone's own tabs, Bench and saved progress.
 - `npm run build:site` and `npm run build -w apps/mobile`: production web, iOS, and Android exports. Native export is not an App Store release.
 
 Check the island in a WebGL browser and on physical devices in both orientations. Automated rule and component tests cannot verify lighting, framing or touch comfort.

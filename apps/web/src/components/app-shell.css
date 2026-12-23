@@ -34,6 +34,7 @@
   min-width: 0;
   flex-shrink: 0;
 }
+.app-back { display: inline-flex; align-items: center; align-self: flex-start; gap: 7px; min-height: 44px; margin-bottom: -8px; color: var(--bb-action); font: 600 17px/1.3 var(--bb-font-body); }
 /* Route announcements focus static landmarks. Leave control and keyboard focus rings intact. */
 .app-shell > main:focus,
 .app-shell main h1[tabindex="-1"]:focus {

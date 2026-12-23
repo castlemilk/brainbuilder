@@ -1,3 +1,4 @@
+import { copyText } from "../lib/outside";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { LifeBuoy, Copy, ExternalLink, Eye } from "../design/icons/glyphs";
 import {
@@ -112,7 +113,7 @@ function SupportForm({ draft, onChange, review, onReview }: {
   async function copyReport() {
     setCopy("copying");
     try {
-      await navigator.clipboard.writeText(text);
+      await copyText(text);
       setCopy("copied");
     } catch {
       report.current?.focus();

@@ -1,3 +1,4 @@
+import { here, place } from "../lib/place";
 import { readEnrollment } from "../paths/enrollment";
 import { buildAlgorithmsDataStructuresCourse, type Course } from "@brainbuilder/courseware";
 import { keepAnswered } from "@brainbuilder/courseware/kit";
@@ -38,9 +39,9 @@ const again = (now: Feed, options: Partial<FeedOptions>): Feed => more({ ...now,
 export function useFeed({ profile }: ReturnType<typeof useFeedProfile>, course?: Course) {
   const { lessons } = useLearningStore();
   // This page's place in the history says which feed it had. A fresh visit starts with things that haven't been seen.
-  const [now, setNow] = useState<Feed>(() => (feed && history.state?.brainbuilderFeed === feed.id ? feed : start(profile, lessons, course)));
+  const [now, setNow] = useState<Feed>(() => (feed && place.state?.brainbuilderFeed === feed.id ? feed : start(profile, lessons, course)));
   useEffect(() => { feed = now; }, [now]);
-  useEffect(() => { try { history.replaceState({ ...history.state, brainbuilderFeed: now.id }, ""); } catch { /* Going back starts a new one. */ } }, [now.id]);
+  useEffect(() => { try { place.replace(here(), { ...place.state, brainbuilderFeed: now.id }); } catch { /* Going back starts a new one. */ } }, [now.id]);
   const [games, setGames] = useState(() => getPosts().games), tastes = tastesFrom(profile), taste = JSON.stringify(tastes);
   useEffect(() => { setNow((old) => (JSON.stringify(old.options.tastes) === taste ? old : again(old, { tastes: JSON.parse(taste) }))); }, [taste]);
   return {

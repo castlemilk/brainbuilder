@@ -1,3 +1,4 @@
+import { copyText, saveFile } from "../lib/outside";
 import { ArrowRight, BookOpen, Check, Copy, Download, ExternalLink } from "../design/icons/glyphs";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { buildMaterialPrompt, type MicroLesson } from "@brainbuilder/learning-model";
@@ -93,7 +94,7 @@ export function MaterialStudio({ onStart }: { onStart?: (lesson: MicroLesson) =>
     setCopying(true);
     setCopyResult(null);
     try {
-      await navigator.clipboard.writeText(buildMaterialPrompt(topic));
+      await copyText(buildMaterialPrompt(topic));
       if (topic === currentTopic.current) setCopyResult("copied");
     } catch {
       if (topic === currentTopic.current) setCopyResult("manual");
@@ -126,15 +127,7 @@ export function MaterialStudio({ onStart }: { onStart?: (lesson: MicroLesson) =>
     }
   }
   function exportMaterial() {
-    const blob = new Blob([JSON.stringify({ lessons: getCustomLessons() }, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "brainbuilder-lessons.json";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    saveFile("brainbuilder-lessons.json", JSON.stringify({ lessons: getCustomLessons() }, null, 2), "application/json");
   }
   return (
     <div className="micro-material">

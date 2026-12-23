@@ -1,9 +1,10 @@
-import { BookOpen, Bookmark, Boxes, Chart, Code2, GalleryVertical, Gamepad2, Hammer, Settings, Telescope, Route } from "../design/icons/glyphs";
+import { ArrowLeft, BookOpen, Bookmark, Boxes, Chart, Code2, GalleryVertical, Gamepad2, Hammer, Settings, Telescope, Route } from "../design/icons/glyphs";
 import type { ReactNode } from "react";
 import type { Navigate } from "../lib/navigation";
 import type { AppRoute } from "../lib/routes";
 import { BrandLockup } from "../design/workshop/Brand";
 import { RouteLink } from "./RouteLink";
+import { place as at } from "../lib/place";
 import "./app-shell.css";
 
 const destinations = [
@@ -58,6 +59,17 @@ function placeIn(route: AppRoute) {
   }
 }
 
+/** An iPhone has no back button of its own, and these pages have no link back either, because a browser always has one. */
+function needsAWayBack(route: AppRoute) {
+  switch (route.name) {
+    case "shelf": return !!route.machineId;
+    case "learn": return ![...new URLSearchParams(at.search).keys()].some((key) => ["view", "start"].includes(key));
+    case "play": return !route.gameId && !route.worldId && !route.labId;
+    case "algorithms": return !route.id;
+    case "course": case "practice": case "library": case "progress": case "topic": case "not-found": return true;
+    default: return false;
+  }
+}
 function layout(route: AppRoute) {
   if (route.name === "practice" || route.name === "workspace") return "practice-shell";
   if (route.name === "play") return "play-shell";
@@ -74,9 +86,9 @@ const status = {
   offline: "Using local cache",
 };
 
-type Props = { route: AppRoute; onNavigate: Navigate; children: ReactNode; apiState: ApiState };
+type Props = { route: AppRoute; onNavigate: Navigate; children: ReactNode; apiState: ApiState; /** Without the ways round, for the phone app, which has its own. */ bare?: boolean };
 
-export function AppShell({ route, onNavigate, apiState, children }: Props) {
+export function AppShell({ route, onNavigate, apiState, children, bare = false }: Props) {
   const current = section(route);
   const place = placeIn(route);
   const showStatus =
@@ -84,10 +96,10 @@ export function AppShell({ route, onNavigate, apiState, children }: Props) {
     (apiState !== "local" && ["home", "explore", "course", "progress", "library"].includes(route.name));
   return (
     <div className={`app-shell today-shell studio-shell ${layout(route)}`} data-page={route.name}>
-      <a href="#main-content" className="skip-link">
+      {!bare && <a href="#main-content" className="skip-link">
         Skip to content
-      </a>
-      <aside className="app-sidebar" aria-label="Primary">
+      </a>}
+      {!bare && <aside className="app-sidebar" aria-label="Primary">
         <RouteLink className="app-brand" to="/" onNavigate={onNavigate} aria-label="Brainbuilder, your bench">
           <BrandLockup height={30} />
         </RouteLink>
@@ -115,8 +127,9 @@ export function AppShell({ route, onNavigate, apiState, children }: Props) {
           <Settings size={20} aria-hidden="true" />
           Settings
         </RouteLink>
-      </aside>
+      </aside>}
       <main id="main-content" tabIndex={-1}>
+        {bare && at.canGoBack && needsAWayBack(route) && <button type="button" className="app-back" onClick={() => at.back()}><ArrowLeft size={18} aria-hidden="true" />Back</button>}
         {children}
         {showStatus && (
           <p role="status" className="app-status" data-offline={apiState === "offline"}>
@@ -125,7 +138,7 @@ export function AppShell({ route, onNavigate, apiState, children }: Props) {
           </p>
         )}
       </main>
-      <nav className="app-tabs" aria-label="Mobile main">
+      {!bare && <nav className="app-tabs" aria-label="Mobile main">
         {destinations.map(({ id, icon: Icon, label, path }) => (
           <button
             key={id}
@@ -138,7 +151,7 @@ export function AppShell({ route, onNavigate, apiState, children }: Props) {
             <span>{label}</span>
           </button>
         ))}
-      </nav>
+      </nav>}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { askSite, siteAddress } from "../lib/outside";
 import { plainFrom, type Language } from "@brainbuilder/courseware/runner";
 import { checkedLanguages, codingProblems, runCodingProblem, type CodingProblem, type CheckedLanguage, type CodingRunResult } from "@brainbuilder/learning-model";
 import { ArrowRight, Check, X } from "../design/icons/glyphs";
@@ -8,7 +9,7 @@ import type { Navigate } from "../lib/navigation";
 import { isSuccessfulSubmission } from "./storage";
 
 /** Where the code checker answers, when that isn’t the address this page came from. */
-const checker = (import.meta.env.VITE_CODE_API_URL || import.meta.env.VITE_API_URL) as string | undefined;
+const checker = () => (import.meta.env.VITE_CODE_API_URL || import.meta.env.VITE_API_URL || siteAddress()) as string | undefined;
 const away = "The full check runs on our server, and this page can’t reach it. Your code’s kept, and the examples still run here.";
 /** The server knows five languages. TypeScript is JavaScript once the types are rubbed out. */
 const asSent = (language: Language): CheckedLanguage => language === "typescript" ? "javascript" : language;
@@ -22,7 +23,7 @@ export function FullCheck({ problem, language, code, onSolved, onNavigate }: { p
   useEffect(() => {
     if (asked) return;
     const controller = new AbortController();
-    void checkedLanguages(checker, { signal: controller.signal }).then((languages) => { if (languages && !controller.signal.aborted) setAble(languages); });
+    void checkedLanguages(checker(), { fetcher: askSite, signal: controller.signal }).then((languages) => { if (languages && !controller.signal.aborted) setAble(languages); });
     return () => controller.abort();
   }, [asked]);
   useEffect(() => () => request.current?.abort(), []);
@@ -36,7 +37,7 @@ export function FullCheck({ problem, language, code, onSolved, onNavigate }: { p
     request.current = controller; setState({ code, running: true });
     const stale = () => latest.current.code !== sent.code || latest.current.language !== sent.language;
     try {
-      const result = await runCodingProblem(checker, { problemId: problem.id, language: asSent(language), code: plain, mode: "submit" }, { signal: controller.signal });
+      const result = await runCodingProblem(checker(), { problemId: problem.id, language: asSent(language), code: plain, mode: "submit" }, { fetcher: askSite, signal: controller.signal });
       if (stale() || controller.signal.aborted) return;
       setState({ code, result });
       if (isSuccessfulSubmission("submit", result) && result.total === problem.testCount) onSolved();

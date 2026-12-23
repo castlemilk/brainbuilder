@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "rea
 import { Button } from "../design/components";
 import { LanguagePicker } from "../design/icons";
 import { Rich } from "../design/course";
-import { followLink, type Navigate } from "../lib/navigation";
+import { closeLink, type Navigate } from "../lib/navigation";
 import { CodeEditor } from "../practice/CodeEditor";
 import { readDraft, saveDraft } from "../practice/storage";
 import { useCodeLanguage } from "../stepper/language";
@@ -42,7 +42,7 @@ export function Workbench({ work, back, note, actions, tabs, check, onLanguage, 
   const names = namesIn(code, language, work.call[language], watching.args.length), verdict = verdicts.find((one) => one.example === watching);
   return <main id="main-content" className="wb" tabIndex={-1} data-pane={pane} onKeyDown={stepKeys(player)}>
     <header className="wb-top bb-on-surface">
-      <a href={back.href} className="ck-top-key" aria-label={back.label} onClick={(event) => followLink(event, onNavigate)}><X size={24} aria-hidden="true" /></a>
+      <a href={back.href} className="ck-top-key" aria-label={back.label} onClick={(event) => closeLink(event, onNavigate)}><X size={24} aria-hidden="true" /></a>
       <div className="wb-name"><h1>{work.title}</h1>{note}</div>
       <div className="wb-tools">{actions}<LanguagePicker language={language} onPick={pick} /></div>
     </header>
@@ -55,7 +55,7 @@ export function Workbench({ work, back, note, actions, tabs, check, onLanguage, 
       <section className="wb-code" aria-label="Code">
         <CodeEditor key={language} language={language} value={code} label={`Code editor for ${work.title}`} onChange={change} onRun={go} line={old || waiting ? undefined : step?.line} bad={trouble && !quiet && !waiting ? trouble.line : undefined} onLine={jump}
           tools={clearing ? <span className="wb-clear"><span>Put back the code it came with?</span><button type="button" onClick={() => { change(work.start[language]); setClearing(false); }}>Yes, reset</button><button type="button" onClick={() => setClearing(false)}>Keep mine</button></span> : <button type="button" onClick={() => setClearing(true)}><RotateCcw size={15} aria-hidden="true" /> Reset</button>} />
-        <div className="wb-do"><Button onClick={go}><Play size={20} aria-hidden="true" />Run it</Button>{check?.(bench)}<p role="status">{saved ? "Kept on this device" : "This browser isn’t letting us keep it, so take a copy"}</p></div>
+        <div className="wb-do"><Button onClick={go}><Play size={20} aria-hidden="true" />Run it</Button>{check?.(bench)}<p role="status">{saved ? "Kept on this device" : "This device isn’t letting us keep it, so take a copy"}</p></div>
         {trouble && !waiting && <p className="wb-trouble" role={quiet ? undefined : "alert"} data-quiet={quiet || undefined}>{quiet ? "Not finished yet. The drawing will catch up when it can run." : <>{trouble.line && <strong>Line {trouble.line}.</strong>} <Rich>{trouble.says}</Rich></>}</p>}
       </section>
       <section className="wb-show" aria-label="Watch it run">

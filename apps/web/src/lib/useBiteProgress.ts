@@ -64,7 +64,7 @@ export function useBiteProgress({ home, route, apiUrl, completeCustom, onAward, 
         ? undefined
         : {
             id,
-            notice: `${saved ? "Saved" : "Removed"} for this visit. This browser could not save the change.`,
+            notice: `${saved ? "Saved" : "Removed"} for this visit. This device could not save the change.`,
           },
     );
   }

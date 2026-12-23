@@ -52,15 +52,9 @@ The network has six stations and positive weighted bridges. In mission one,
 `Harbor → Pine pass → Observatory` cost 9. The rules calculate the answer with
 a small deterministic Dijkstra pass rather than hard-coding a completion flag.
 
-## Native adapter
+## On a phone
 
-`apps/mobile/src/worlds/NativeExplorationWorld.tsx` exposes
-`NativeExplorationWorld({ worldId, onBack })` and
-`NativeWorldsGallery({ onSelect })`; `apps/mobile/src/worlds/index.ts` re-exports
-them for the mobile entrypoint. The adapter uses station Pressables, a map and
-station list, route and bridge readouts, visible action buttons, accessibility
-announcements, dynamic text sizing, dark-mode colors, and 48px action targets.
-It has no rendering dependency on WebGL. The map is supplemental; the station
+The phone app shows the web page itself, 3D and all. The map is supplemental; the station
 list and semantic actions carry the complete interaction.
 
 The shipped web adapter lives in
@@ -82,9 +76,7 @@ semantic actions provide an equivalent path without the canvas.
 
 Map controls collapse on small screens. Touch scrolling stays enabled until the
 learner explicitly enables rotation. Reference stations and all connections are
-secondary to the mission. Native uses a wrapping station grid with no overlapping touch targets, supports the same
-inspection/travel pattern and lets React Native apply the preferred text size
-once. Native has a semantic map, not a Three.js rendering dependency.
+secondary to the mission.
 
 Authored local meshes are intentional and reusable. Keep material and geometry
 ownership explicit, cap pixel ratio on phones, and animate accepted transitions
@@ -133,6 +125,4 @@ Run the focused checks with:
 
 ```sh
 npx vitest run packages/learning-model/src/exploration-worlds.test.ts
-npm test -w apps/mobile -- --runInBand src/worlds/NativeExplorationWorld.test.tsx
-npm run typecheck -w apps/mobile
 ```

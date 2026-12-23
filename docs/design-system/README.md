@@ -7,7 +7,7 @@ The system keeps the learning material and the next useful action visible. It co
 - Web workshop: [local design reference](http://127.0.0.1:5173/design-system).
 - Component compositions and assets: [live reference library](http://127.0.0.1:5173/design-system/references), with [API and reuse guidance](reference-v1/README.md).
 - Learner adoption: [real course/lesson and DP patterns](course-adoption-v1/README.md), including native counterparts and the application direction study.
-- Native workshop: run `npm run design:workshop --workspace @brainbuilder/mobile`. The explicit `EXPO_PUBLIC_DESIGN_SYSTEM=1` launch flag selects the reference; normal builds open the app.
+- Phone: its own controls for the tabs and Bench are in `apps/mobile/src/phone/kit.tsx`, on the same tokens. Every other page there is the web one, so these components are what people see.
 - Direction: [imagegen board](direction-v1.png), with its exact [prompt](direction-v1.json). Built-in imagegen produced this guidance study. These durable copies are byte-identical to the original `.impeccable/mocks/design-system/direction-v1.png` and adjacent JSON recorded by the review. Generated example claims and estimates are not product copy.
 
 Further [elevated direction studies](explorations/elevated-v1/README.md) explore an evergreen daylight/dark pair. The approved direction now has a bounded [Elements and motion workshop](elements.md), with [component/motion boards and provenance](explorations/elements-v1/README.md). These boards guide exploration; the live components and shared tokens remain implementation authority.
@@ -37,7 +37,7 @@ Use `@brainbuilder/design-system` for platform-neutral values and types. Web imp
 
 ## Components
 
-Web imports from `apps/web/src/design/components.tsx`; native imports from `apps/mobile/src/design/components.tsx`.
+Web imports from `apps/web/src/design/components.tsx`; the phone shows those same components, and imports from `apps/mobile/src/phone/kit.tsx` for the parts it draws itself.
 
 | Component / pattern | Contract |
 | --- | --- |
@@ -64,9 +64,8 @@ Web imports from `apps/web/src/design/components.tsx`; native imports from `apps
 <ActionLink href="/learn" onNavigate={navigate}>Start session</ActionLink>
 <SearchField label="Find a subject" value={query} onChange={setQuery} />
 
-// Native
-<Button label="Save changes" loading={saving} onPress={save} />
-<SearchField label="Find a subject" value={query} onChange={setQuery} />
+// Phone, for the tabs and Bench
+<Key wide onPress={carryOn}>Carry on</Key>
 ```
 
 ## Gamma provenance

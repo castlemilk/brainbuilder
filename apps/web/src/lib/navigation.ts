@@ -1,4 +1,5 @@
 import type { MouseEvent } from "react";
+import { place } from "./place";
 
 export type Navigate = (to: string) => void;
 
@@ -23,4 +24,14 @@ export function followLink(event: MouseEvent<HTMLAnchorElement>, onNavigate: Nav
     return;
   event.preventDefault();
   onNavigate(href);
+}
+
+/** A page can ask first when there's something to lose. */
+export const mayLeave = (to: string) => window.dispatchEvent(new CustomEvent("brainbuilder:before-navigate", { detail: to, cancelable: true }));
+
+/** The cross on a page that has the whole screen. On a phone it goes back to where the page was opened, whichever page that was. */
+export function closeLink(event: MouseEvent<HTMLAnchorElement>, onNavigate: Navigate) {
+  if (!place.close) return followLink(event, onNavigate);
+  event.preventDefault();
+  if (mayLeave(new URL(event.currentTarget.href).pathname)) place.close();
 }

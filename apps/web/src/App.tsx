@@ -1,3 +1,4 @@
+import { place } from "./lib/place";
 import { ReviewQueuePage } from "./reviews/ReviewQueuePage";
 import { StudyPlansPage } from "./plans/StudyPlansPage";
 import { ActivityPage } from "./activity/ActivityPage";
@@ -60,7 +61,8 @@ const DynamicProgrammingCourse = lazy(() =>
   import("./dp/DynamicProgrammingCourse").then((module) => ({ default: module.DynamicProgrammingCourse })),
 );
 
-function AppContent() {
+/** Every page. The phone app draws its own tabs and keeps its own record of visits, so there it's `bare`. */
+export function AppContent({ bare = false }: { bare?: boolean }) {
   useLearningTools();
   const apiUrl = import.meta.env.VITE_API_URL as string | undefined;
   const { route, navigate } = useAppNavigation();
@@ -92,8 +94,8 @@ function AppContent() {
     onOffline: () => setApiState(apiUrl ? "offline" : "local"),
   });
   // Before anything's drawn, so the first page already knows whether somebody's new, back or been away.
-  useState(startVisit);
-  useEffect(followVisits, []);
+  useState(() => { if (!bare) startVisit(); });
+  useEffect(() => (bare ? undefined : followVisits()), [bare]);
   useEffect(() => {
     if (!apiUrl) {
       return;
@@ -221,8 +223,8 @@ function AppContent() {
   }
 
   // A short lesson is a lesson like any other, so it gets the whole page.
-  const short = route.name === "learn" && shortQueue(window.location.search);
-  if (short) return <ShortLessonPage key={window.location.search} queue={short} onNavigate={navigate} />;
+  const short = route.name === "learn" && shortQueue(place.search);
+  if (short) return <ShortLessonPage key={place.search} queue={short} onNavigate={navigate} />;
 
   if (route.name === "scrolling") {
     return (
@@ -261,7 +263,7 @@ function AppContent() {
     );
 
   return (
-    <AppShell route={route} onNavigate={navigate} apiState={apiState}>
+    <AppShell route={route} onNavigate={navigate} apiState={apiState} bare={bare}>
       {pathsNotice && ["home", "explore", "topic", "feed", "library", "progress", "play"].includes(route.name) && (
         <StateNotice error>{pathsNotice}</StateNotice>
       )}

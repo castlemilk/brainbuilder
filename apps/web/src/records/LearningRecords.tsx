@@ -100,7 +100,7 @@ export function LearningRecords({ feed = [], paths = [], onNavigate }: Props) {
     setNotice(
       persisted
         ? "Removed from Saved learning."
-        : "Removed for this visit. This browser could not save the change.",
+        : "Removed for this visit. This device could not save the change.",
     );
   }
 

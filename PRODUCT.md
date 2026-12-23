@@ -39,7 +39,7 @@ Learners may use Brainbuilder at a desk, on a bus, or between commitments. The p
 ## Evidence on Hand
 
 - Web application: `apps/web/src/App.tsx`
-- Native mobile application: `apps/mobile/src/MobileApp.tsx`
+- Native mobile application: `apps/mobile/src/phone/Shell.tsx`, which shows the pages in `apps/web/src`
 - Shared course content: `packages/courseware/src/index.ts`
 - Shared learner model: `packages/learning-model/src/index.ts`
 - Local API: `backend/cmd/server/main.go`

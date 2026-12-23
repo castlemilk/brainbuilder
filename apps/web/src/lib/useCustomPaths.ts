@@ -72,7 +72,7 @@ export function useCustomPaths(catalogue: LearningHome) {
       try {
         localStorage.setItem(customPathsKey, JSON.stringify(paths));
       } catch {
-        notice = "This browser couldn’t save your paths. Changes will last for this visit.";
+        notice = "This device couldn’t save your paths. Changes will last for this visit.";
       }
     }
     latest.current = { paths, notice };

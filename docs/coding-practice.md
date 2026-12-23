@@ -1,6 +1,6 @@
 # Coding practice
 
-Brainbuilder has one original coding curriculum shared by the Vite web app and Expo native apps. Open **Coding practice** from Home, Play or the algorithms course. Web exercises have shareable `/practice/:problemId` URLs. Native course labs open the corresponding exercise directly.
+Brainbuilder has one original coding curriculum shared by the Vite web app and Expo native apps. Open **Coding practice** from Home, Play or the algorithms course. Web exercises have shareable `/practice/:problemId` URLs. The phone app shows the same workspace.
 
 Each exercise includes a precise function contract, constraints, runnable examples, progressive hints, learning objectives, an approach explanation, a walkthrough, complexity analysis, related course lessons, and complete JavaScript/Python reference solutions. Learners can filter by category, difficulty, completion or bookmarks. Reference solutions are available for study; revealing one does not award completion.
 
@@ -21,7 +21,7 @@ npm run dev:runner
 
 In a second terminal, run `npm run dev:web`. The existing Go API serves both the learning RPC endpoints and the code execution endpoints. Cluster installation and operational limits are documented in the execution deployment guide.
 
-Web development proxies `/api/code` to `http://127.0.0.1:8080` by default. `VITE_API_URL` overrides that target. Production web calls the same-origin reverse proxy. Native defaults to the hosted Brainbuilder runner; `EXPO_PUBLIC_API_URL` overrides it for a development server accessible from the device. Learning material and editing remain available when the runner is offline; execution shows a recoverable error.
+Web development proxies `/api/code` to `http://127.0.0.1:8080` by default. `VITE_API_URL` overrides that target. Production web calls the same-origin reverse proxy. The phone asks the hosted Brainbuilder site, from the app rather than the page, because a page inside an app can't ask across to a site; `EXPO_PUBLIC_API_URL` overrides it for a development server accessible from the device. Learning material and editing remain available when the runner is offline; execution shows a recoverable error.
 
 ## Curriculum source
 

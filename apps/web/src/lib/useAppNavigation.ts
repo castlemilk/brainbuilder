@@ -1,31 +1,28 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import type { Navigate } from "./navigation";
+import { mayLeave, type Navigate } from "./navigation";
+import { here, place } from "./place";
 import { readRoute, type AppRoute } from "./routes";
 
 type Visit = { route: AppRoute; top?: number };
 
 function localPage(to: string) {
-  if (!to.startsWith("/") || to.startsWith("//") || to.includes("\\")) return false;
-  try {
-    return new URL(to, location.href).origin === location.origin;
-  } catch {
-    return false;
-  }
+  // Browsers drop tabs and line breaks from an address, so "/\t/elsewhere" would leave the site.
+  return to.startsWith("/") && !to.startsWith("//") && !/[\\\t\n\r]/.test(to);
 }
 
 // A URL can occur several times in the same history, each with a different
 // reading position. Assign a key only when there is something to remember.
 function rememberPosition(positions: Map<string, number>) {
   const top = document.getElementById("main-content")?.scrollTop || window.scrollY;
-  let id = history.state?.brainbuilderEntry;
+  let id = place.state?.brainbuilderEntry as string | undefined;
   if (top <= 0) {
-    positions.delete(id);
+    if (id) positions.delete(id);
     return;
   }
   if (!id) {
     id = crypto.getRandomValues(new Uint32Array(2)).join("-");
     try {
-      history.replaceState({ ...history.state, brainbuilderEntry: id }, "");
+      place.replace(here(), { ...place.state, brainbuilderEntry: id });
     } catch {
       // History writes can be rate-limited while filtering. Keep navigation available.
       return;
@@ -38,7 +35,7 @@ export function useAppNavigation() {
   const [visit, setVisit] = useState<Visit>(() => ({ route: readRoute() }));
   const positions = useRef(new Map<string, number>());
   const returningToPlay = useRef(false);
-  const displayedUrl = useRef(location.href);
+  const displayedUrl = useRef(here());
 
   useLayoutEffect(() => {
     const restoration = history.scrollRestoration;
@@ -54,51 +51,50 @@ export function useAppNavigation() {
     function beforeAnchor(event: MouseEvent) {
       // The workspace can change its query without remounting the shell.
       if (event.target instanceof Element && event.target.closest('a[href^="#"]')) {
-        displayedUrl.current = location.href;
+        displayedUrl.current = here();
       }
     }
     function onPop() {
       returningToPlay.current = false;
       const previous = displayedUrl.current;
-      displayedUrl.current = location.href;
+      displayedUrl.current = here();
       // Native fragment jumps (including Skip to content) must not restart
       // the active lesson or take over the browser's anchor positioning.
-      if (previous !== location.href && previous.split("#")[0] === location.href.split("#")[0]) return;
-      setVisit({ route: readRoute(), top: positions.current.get(history.state?.brainbuilderEntry) ?? 0 });
+      if (previous !== here() && previous.split("#")[0] === here().split("#")[0]) return;
+      setVisit({ route: readRoute(), top: positions.current.get(place.state?.brainbuilderEntry as string) ?? 0 });
     }
     window.addEventListener("scroll", onScroll, { capture: true, passive: true });
     window.addEventListener("click", beforeAnchor, true);
-    window.addEventListener("popstate", onPop);
+    const stop = place.onReturn(onPop);
     return () => {
       window.removeEventListener("scroll", onScroll, true);
       window.removeEventListener("click", beforeAnchor, true);
-      window.removeEventListener("popstate", onPop);
+      stop();
       history.scrollRestoration = restoration;
     };
   }, []);
 
   const navigate = useCallback<Navigate>((to) => {
     if (!localPage(to) || returningToPlay.current) return;
-    const request = new CustomEvent("brainbuilder:before-navigate", { detail: to, cancelable: true });
-    if (!window.dispatchEvent(request)) return;
+    if (!mayLeave(to)) return;
 
-    const here = location.pathname + location.search + location.hash;
-    if (here !== to) {
+    const from = here();
+    if (from !== to) {
       rememberPosition(positions.current);
       if (
         to === "/play" &&
-        here.startsWith("/play?") &&
-        history.state?.brainbuilderFromPlay === true &&
-        history.length > 1
+        from.startsWith("/play?") &&
+        place.state?.brainbuilderFromPlay === true &&
+        place.canGoBack
       ) {
         returningToPlay.current = true;
-        history.back();
+        place.back();
         return;
       }
-      const fromPlay = here === "/play" && to.startsWith("/play?");
-      history.pushState(fromPlay ? { brainbuilderFromPlay: true } : {}, "", to);
+      const fromPlay = from === "/play" && to.startsWith("/play?");
+      place.push(to, fromPlay ? { brainbuilderFromPlay: true } : {});
     }
-    displayedUrl.current = location.href;
+    displayedUrl.current = here();
     setVisit({ route: readRoute(), top: 0 });
   }, []);
 

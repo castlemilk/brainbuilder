@@ -1,6 +1,0 @@
-import { fireEvent,render } from "@testing-library/react-native";
-import { Text,Linking } from "react-native";
-import { NativeRecoveryBoundary } from "./NativeRecoveryBoundary";
-afterEach(()=>jest.restoreAllMocks());
-it("remounts a failed screen and does not display raw error details",async()=>{jest.spyOn(console,"error").mockImplementation(()=>{});let broken=true;function Screen(){if(broken)throw Error("private detail");return <Text>Screen recovered</Text>;}const app=await render(<NativeRecoveryBoundary><Screen/></NativeRecoveryBoundary>);expect(app.getByRole("button",{name:"Try again"})).toBeTruthy();expect(app.queryByText(/private detail/)).toBeNull();broken=false;await fireEvent.press(app.getByRole("button",{name:"Try again"}));expect(app.getByText("Screen recovered")).toBeTruthy();});
-it("keeps support reachable if a mail app cannot open",async()=>{jest.spyOn(console,"error").mockImplementation(()=>{});jest.spyOn(Linking,"openURL").mockRejectedValue(Error("no app"));function Screen(){throw Error("broken");return null;}const app=await render(<NativeRecoveryBoundary><Screen/></NativeRecoveryBoundary>);await fireEvent.press(app.getByLabelText("Email support"));expect(await app.findByText(/Email could not open/)).toBeTruthy();expect(app.getByRole("button",{name:"Try again"})).toBeTruthy();});
