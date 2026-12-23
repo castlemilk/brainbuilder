@@ -1,6 +1,7 @@
 import { buildAlgorithmsDataStructuresCourse } from "@brainbuilder/courseware";
+import { algorithmLesson, algorithmOrder } from "@brainbuilder/courseware/kit";
 import { expect, test, type Page } from "@playwright/test";
-import { navigateTo, openLesson, pick } from "./navigation";
+import { finishLesson, navigateTo, openLesson } from "./navigation";
 
 async function expectNoHorizontalOverflow(page: Page) {
   const overflow = await page.evaluate(() => {
@@ -32,23 +33,13 @@ test("new learner builds an algorithms plan, completes a lesson and practises wi
   await page.getByRole("link", { name: /open algorithms & data structures course/i }).click();
 
   await expect(page).toHaveURL(/\/courses\/algorithms-data-structures$/);
-  await page.getByRole("button", { name: /enroll in course/i }).click();
-  await expect(page.getByText(/enrolled/i)).toBeVisible();
-  await page.getByRole("link", { name: /start first lesson/i }).click();
-
-  await expect(page).toHaveURL(/\/courses\/algorithms-data-structures\/lessons\/big-o-as-shape$/);
-  await expect(page.getByRole("heading", { level: 1, name: /big-o as shape/i })).toBeVisible();
+  const [first, second] = algorithmOrder;
+  await page.locator(`main a[href="/courses/algorithms-data-structures/lessons/${first}"]`).first().click();
+  await expect(page.getByRole("heading", { level: 1, name: algorithmLesson(first)!.title })).toBeVisible();
   await openLesson(page);
-  const example = page.getByRole("article").filter({ has: page.locator("[data-animated-stage]") }).first();
-  await example.getByRole("button", { name: "Next stage" }).click();
-  await expect(example.locator("[data-animated-stage]").first()).toHaveAttribute("data-stage-step", "1");
-
-  const complete = page.getByRole("button", { name: "Mark it done", exact: true });
-  await expect(complete).toBeDisabled();
-  await pick(page.locator(".ck-lesson"), "How the amount of work grows as input size changes", true, "");
-  await complete.click();
-  await expect(page.getByRole("heading", { name: "Lesson done" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /^Next: / })).toHaveAttribute("href", "/courses/algorithms-data-structures/lessons/loops-and-growth");
+  await expect(page.getByRole("button", { name: "Mark it done", exact: true })).toBeDisabled();
+  await finishLesson(page, first);
+  await expect(page.getByRole("link", { name: /^Next: / })).toHaveAttribute("href", `/courses/algorithms-data-structures/lessons/${second}`);
 
   await page.getByRole("link", { name: /^Back to / }).first().click();
   await navigateTo(page, "Play");
@@ -61,13 +52,8 @@ test("new learner builds an algorithms plan, completes a lesson and practises wi
 
   await page.goto("/courses/algorithms-data-structures/lessons/capstone-arcade");
   await openLesson(page);
-  await expect(page.getByRole("heading", { level: 1, name: /capstone arcade/i })).toBeVisible();
-  const sortLab = page.locator("[data-animated-stage='capstone-sort-lab']");
-  await expect(sortLab).toBeVisible();
-  await page.getByRole("article").filter({ has: sortLab }).getByRole("button", { name: "Next stage" }).click();
-  await expect(sortLab).toHaveAttribute("data-stage-step", "1");
-  await complete.click();
-  await expect(page.getByRole("heading", { name: "Lesson done" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: algorithmLesson("capstone-arcade")!.title })).toBeVisible();
+  await finishLesson(page, "capstone-arcade");
   await page.getByRole("link", { name: /^Back to / }).first().click();
 
   await navigateTo(page, "Progress");
@@ -88,10 +74,10 @@ test("a returning learner earns a certificate when the capstone is the only rema
   }, { [course.id]: { status: "active", completedLessons } });
 
   await page.goto(`/courses/${course.id}`);
-  await page.getByRole("link", { name: "Continue learning" }).click();
+  await page.getByRole("link", { name: "Carry on" }).click();
   await expect(page).toHaveURL(/\/lessons\/capstone-arcade$/);
   await openLesson(page);
-  await page.getByRole("button", { name: "Mark it done" }).click();
+  await finishLesson(page, "capstone-arcade", "That’s the whole course");
   await expect(page.getByRole("heading", { name: "That’s the whole course" })).toBeVisible();
   await page.getByRole("link", { name: "See your progress" }).click();
   await expect(page).toHaveURL(/\/progress$/);

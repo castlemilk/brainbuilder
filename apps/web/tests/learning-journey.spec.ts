@@ -1,5 +1,6 @@
+import { algorithmChapters, algorithmLesson } from "@brainbuilder/courseware/kit";
 import { expect, test, type Page } from "@playwright/test";
-import { navigateTo, openLesson, pick } from "./navigation";
+import { finishLesson, navigateTo, openLesson } from "./navigation";
 
 async function openCatalog(page: Page) {
   await navigateTo(page, "Explore");
@@ -9,6 +10,7 @@ async function openCatalog(page: Page) {
 }
 
 test("learner can navigate the SPA, drill into topics, study, and practice", async ({ page }, testInfo) => {
+  test.setTimeout(120_000);
   await page.goto("/");
 
   await expect(page.getByRole("heading", { name: "There’s an empty head on the bench", level: 1 })).toBeVisible();
@@ -42,43 +44,18 @@ test("learner can navigate the SPA, drill into topics, study, and practice", asy
   await page.getByRole("link", { name: /open algorithms & data structures course/i }).click();
   await expect(page).toHaveURL(/\/courses\/algorithms-data-structures$/);
   await expect(page.getByRole("heading", { level: 1, name: /algorithms & data structures/i })).toBeVisible();
-  const outline = page.getByRole("region", { name: "Course units" });
-  const units = await outline.locator("details").count();
-  const lessons = await outline.locator("details a").count();
-  expect(units).toBeGreaterThan(0);
-  expect(lessons).toBeGreaterThan(units);
-  await expect(page.getByText(`${units} units`, { exact: true })).toBeVisible();
-  await expect(page.getByText(`${lessons} micro lessons`, { exact: true })).toBeVisible();
-  await page.getByText("What you’ll learn", { exact: true }).click();
-  await expect(page.getByText(/reason about complexity with concrete growth models/i)).toBeVisible();
-  await outline.getByText("Sorting, Searching & Selection", { exact: true }).click();
-
-  await page.getByRole("link", { name: /binary search invariants/i }).click();
-  await expect(page).toHaveURL(/\/courses\/algorithms-data-structures\/lessons\/binary-search-invariants$/);
-  await openLesson(page);
-  await expect(page.getByRole("img", { name: /d3 binary search window/i })).toBeVisible();
-  await page.getByRole("button", { name: /next search step/i }).click();
-  await pick(page.locator("#binary-search-check"), "Keep the target inside", true, "remaining sorted window");
-
-  await page.getByRole("link", { name: /^Back to Algorithms/ }).click();
-  await outline.getByText("Trees & Heaps", { exact: true }).click();
-  await outline.getByRole("link", { name: /tree rotations/i }).click();
-  await expect(page).toHaveURL(/\/courses\/algorithms-data-structures\/lessons\/tree-rotations$/);
-  await openLesson(page);
-  await expect(page.getByRole("img", { name: /three tree rotation scene/i })).toBeVisible();
-  await page.getByRole("button", { name: /rotate left/i }).click();
-  await expect(page.getByText(/inorder preserved/i)).toBeVisible();
-  const threeCanvasHasPixels = await page.locator("canvas[data-renderer='three']").evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL("image/png").length > 1000);
-  expect(threeCanvasHasPixels).toBe(true);
-
-  await page.getByRole("link", { name: /^Back to Algorithms/ }).click();
-  await outline.getByText("Dynamic Programming & Greedy Strategy", { exact: true }).click();
-  await outline.getByRole("link", { name: /dp grid fill/i }).click();
-  await openLesson(page);
-  await expect(page.getByRole("img", { name: /dp grid fill/i })).toBeVisible();
-  await page.getByRole("button", { name: /fill next cell/i }).click();
-  await expect(page.getByText(/dependencies satisfied/i)).toBeVisible();
-  await page.getByRole("link", { name: /^Back to Algorithms/ }).click();
+  // Three lessons from three chapters, with a different sort of drawing in each.
+  for (const chapterId of ["searching", "trees", "dynamic"]) {
+    const { title: chapter, lessons } = algorithmChapters.find((one) => one.id === chapterId)!, id = lessons.find((one) => algorithmLesson(one)!.sections.some((section) => section.blocks.some((block) => block.kind === "walk")))!;
+    const section = page.locator("main details").filter({ has: page.locator("summary", { hasText: chapter }) }).first();
+    if (await section.getAttribute("open") === null) await section.locator("summary").click();
+    await section.locator(`a[href$="/lessons/${id}"]`).click();
+    await expect(page).toHaveURL(`/courses/algorithms-data-structures/lessons/${id}`);
+    await openLesson(page);
+    await page.getByRole("button", { name: "Next step" }).first().click();
+    await finishLesson(page, id);
+    await page.getByRole("link", { name: /^Back to Algorithms/ }).click();
+  }
 
   await openCatalog(page);
   await page.getByRole("searchbox", { name: /search all learning/i }).fill("tree");

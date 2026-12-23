@@ -76,7 +76,7 @@ function CellRow({ row, label, tall, room, many }: { row: RowFrame; label: strin
           {!moves && mark(cell) && <span className="sr-only">{mark(cell)}</span>}
         </li>; })}
     </ol>
-    {room > 0 && <div className="ck-pointers" style={{ "--room": room } as CSSProperties}>{pointers.map((one, i) => <i key={one.label} data-off={one.at < 0 || one.at >= cells.length || undefined} style={{ left: `calc((100% + var(--gap)) * ${(one.at + 0.5) / cells.length} - var(--gap) / 2)`, "--stack": stacked[i] } as CSSProperties}>{one.label}<span className="sr-only"> is at {cells[one.at] ? cells[one.at].under ?? cells[one.at].text : "neither end"}. </span></i>)}</div>}
+    {room > 0 && <div className="ck-pointers" style={{ "--room": room } as CSSProperties}>{pointers.map((one, i) => <i key={one.label} data-off={one.at < 0 || one.at >= cells.length || undefined} style={{ /* Past either end it stays by the edge, so a narrow screen never has to scroll to it. */ left: `clamp(0px, (100% + var(--gap)) * ${(one.at + 0.5) / cells.length} - var(--gap) / 2, 100%)`, "--stack": stacked[i] } as CSSProperties}>{one.label}<span className="sr-only"> is at {cells[one.at] ? cells[one.at].under ?? cells[one.at].text : "neither end"}. </span></i>)}</div>}
   </div>;
 }
 const roomFor = (rows: readonly RowFrame[]) => Math.max(0, ...rows.map(({ pointers = [] }) => Math.max(0, ...pointers.map((one) => pointers.filter((other) => other.at === one.at).length))));

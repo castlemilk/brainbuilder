@@ -60,17 +60,19 @@ test("page and tab bar reflow across the sidebar breakpoint", async ({ page }, t
       for (const width of mobile ? [390, 320] : [1366, 1024, 768]) {
         await page.setViewportSize({ width, height: mobile ? 760 : 850 });
         const label = path + " at " + width + "px";
+        // Workspaces and lessons take the whole screen, and have their own way back.
+        const whole = /^\/practice\/./.test(path);
         const nav = page.getByRole("navigation", { name: width < 1024 ? "Mobile main" : "Main", exact: true });
-        await expect(nav, label).toBeVisible();
+        if (whole) await expect(nav, label).toHaveCount(0); else await expect(nav, label).toBeVisible();
         const problems = await page.evaluate(() => {
           const issues: string[] = [];
           const main = document.querySelector("main")!;
-          const tabs = document.querySelector<HTMLElement>(".app-tabs")!;
-          for (const el of [document.documentElement, document.body, main, tabs]) {
+          const tabs = document.querySelector<HTMLElement>(".app-tabs");
+          for (const el of [document.documentElement, document.body, main, ...(tabs ? [tabs] : [])]) {
             if (el.scrollWidth > el.clientWidth + 1)
               issues.push(el.tagName + " overflow " + (el.scrollWidth - el.clientWidth));
           }
-          if (tabs.clientHeight) {
+          if (tabs?.clientHeight) {
             if (main.getBoundingClientRect().bottom > tabs.getBoundingClientRect().top + 1)
               issues.push("Tabs overlap main");
             for (const button of tabs.querySelectorAll("button")) {
@@ -90,9 +92,9 @@ test("page and tab bar reflow across the sidebar breakpoint", async ({ page }, t
 
 test("an unknown exercise offers a working route back to practice", async ({ page }) => {
   await page.goto("/practice/two-sum");
-  await expect(page.getByRole("heading", { name: "Exercise unavailable" })).toBeVisible();
-  await page.getByRole("button", { name: "Browse coding practice" }).click();
-  await expect(page.getByRole("heading", { name: "Coding practice" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "That problem isn’t here" })).toBeVisible();
+  await page.getByRole("button", { name: "See all the problems" }).click();
+  await expect(page.getByRole("heading", { name: "Problems to solve" })).toBeVisible();
 });
 
 test("the error and the editable draft stay visible together at larger text sizes", async ({ page }) => {

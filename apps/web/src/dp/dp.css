@@ -34,7 +34,7 @@
 .dp-traps li, .dp-given li { position: relative; padding-left: 26px; }
 .dp-traps li::before, .dp-given li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 12px; height: 12px; border-radius: 50%; background: var(--bb-bench-go); }
 .dp-sources { display: grid; gap: 14px; }
-.dp-sources a { color: var(--bb-action); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.dp-sources a { display: inline-flex; align-items: center; min-height: 44px; color: var(--bb-action); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .dp-sources p { color: var(--bb-muted); font-size: 16px; line-height: 1.5; }
 
 /* ---------- your turn ---------- */
