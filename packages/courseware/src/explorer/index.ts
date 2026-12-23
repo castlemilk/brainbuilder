@@ -1,5 +1,9 @@
 import type { Chapter } from "../kit/algorithms";
 import { drawer, run, type Language, type Look, type Picture, type Trace, type Value } from "../runner";
+import { cpp } from "./code/cpp";
+import { go } from "./code/go";
+import { java } from "./code/java";
+import { typescript } from "./code/typescript";
 import { finding } from "./finding";
 import { keeping } from "./keeping";
 import { pairing } from "./pairing";
@@ -10,21 +14,25 @@ import type { Act, Entry, Field, Given, Job, Note, Values } from "./types";
 
 export * from "./types";
 /** Every job, in the order the course teaches them. A new chapter adds its jobs here, and everything else follows. */
-export const jobs: readonly Job[] = [keeping, finding, pairing, stretching, turning, joining, without, lettering, ordering];
+const drafts: readonly Job[] = [keeping, finding, pairing, stretching, turning, joining, without, lettering, ordering];
+const pages = (raw: string) => new Map(raw.trim().split(/^# /m).slice(1).map((one) => [one.slice(0, one.indexOf("\n")).trim(), one.slice(one.indexOf("\n") + 1).trimEnd()] as const));
+const more = { typescript: pages(typescript), java: pages(java), cpp: pages(cpp), go: pages(go) };
+const everyLanguage = (entry: Entry, act: Act): Act => { const found = Object.entries(more).flatMap(([language, all]) => { const code = all.get(`${entry.id}.${act.id}`); return code ? [[language, code] as const] : []; }); return { ...act, code: { ...act.code, ...Object.fromEntries(found) }, call: { ...act.call, ...Object.fromEntries(found.map(([language]) => [language, act.call.javascript])) } }; };
+export const jobs: readonly Job[] = drafts.map((job) => ({ ...job, entries: job.entries.map((entry) => ({ ...entry, acts: entry.acts.map((act) => everyLanguage(entry, act)) })) }));
 export const entries: readonly Entry[] = jobs.flatMap((job) => job.entries);
 export const entry = (id: string) => entries.find((one) => one.id === id);
 export const jobOf = (id: string) => jobs.find((job) => job.entries.some((one) => one.id === id));
 export const jobsIn = (chapter: Chapter["id"]) => jobs.filter((job) => job.chapter === chapter);
-/** The entries that show what a lesson teaches. */
 /** Lessons with no entry of their own that lean on one taught next door. */
 const alongside: Record<string, string> = { "binary-search-invariants": "binary-search", "technique-lower-bound": "binary-search", "technique-sequence-cursors": "two-fingers", "challenge-two-sum": "remember", "hash-table-load": "remember", "technique-linked-rewiring": "linked-list", "challenge-bubble-impl": "bubble-sort", "technique-sorting-partition": "quick-sort", "selection-partition": "quick-sort", "choose-sort": "merge-sort" };
+/** The entries that show what a lesson teaches. */
 export const entriesFor = (lesson: string) => { const own = entries.filter((one) => one.lesson === lesson); return own.length ? own : entries.filter((one) => one.id === alongside[lesson]); };
 export const entriesForProblem = (problem: string) => entries.filter((one) => one.problems?.includes(problem));
 
 const noteAt = /\s*(?:\/\/|#)= (\w+)\s*$/;
 /** The code as somebody would write it, without the marks. */
-export const codeOf = (act: Act, language: Language) => act.code[language].split("\n").map((line) => line.replace(noteAt, "")).join("\n");
-const marksOf = (act: Act, language: Language) => new Map(act.code[language].split("\n").flatMap((line, i) => { const key = noteAt.exec(line)?.[1]; return key ? [[i + 1, key] as const] : []; }));
+export const codeOf = (act: Act, language: Language) => (act.code[language] ?? "").split("\n").map((line) => line.replace(noteAt, "")).join("\n");
+const marksOf = (act: Act, language: Language) => new Map((act.code[language] ?? "").split("\n").flatMap((line, i) => { const key = noteAt.exec(line)?.[1]; return key ? [[i + 1, key] as const] : []; }));
 
 /* ---------- Filling in the words ---------- */
 type Heap = Trace["steps"][number]["heap"];
@@ -42,7 +50,7 @@ function worth(text: string, vars: ReadonlyMap<string, Value>, heap: Heap): Valu
   const sum = (): Value => { let value = one(); while (parts[0] === "+" || parts[0] === "-") { const sign = parts.shift(), by = one(); value = typeof value === "number" && typeof by === "number" ? (sign === "+" ? value + by : value - by) : undefined; } return value; };
   return sum();
 }
-const spoken = (value: Value) => (typeof value === "number" ? (value === -Infinity ? "nothing yet" : String(value).replace("-", "−")) : typeof value === "string" ? value : value === null || value === undefined ? "nothing" : String(value));
+const spoken = (value: Value) => (typeof value === "number" ? (value === -Infinity || value <= -2147483648 ? "nothing yet" : String(value).replace("-", "−")) : typeof value === "string" ? value : value === null || value === undefined ? "nothing" : String(value));
 const fill = (words: string, vars: ReadonlyMap<string, Value>, heap: Heap) => words.replace(/\{([^}]+)\}/g, (_, inside: string) => spoken(worth(inside, vars, heap)));
 
 /* ---------- Running one ---------- */
@@ -51,7 +59,7 @@ export type Show = { trace: Trace; beats: readonly Beat[]; code: string; picture
 export const argsOf = (act: Act, values: Values): readonly unknown[] => act.args?.(values) ?? act.fields.map((field) => values[field.id]);
 /** Runs it, and keeps the moments worth stopping at. */
 export function show(act: Act, language: Language, values: Values): Show {
-  const code = codeOf(act, language), marks = marksOf(act, language), trace = run(language, code, { name: act.call[language], args: argsOf(act, values) });
+  const code = codeOf(act, language), marks = marksOf(act, language), trace = run(language, code, { name: act.call[language] ?? act.call.javascript, args: argsOf(act, values) });
   const beats = trace.steps.flatMap((step, at): Beat[] => {
     const note: Note | undefined = act.notes[marks.get(step.line) ?? ""];
     if (!note || (typeof note !== "string" && step.kind !== "ask")) return [];

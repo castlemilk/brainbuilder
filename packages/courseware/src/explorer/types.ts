@@ -10,11 +10,13 @@ export type Given = string | number | readonly number[];
 export type Values = Record<string, Given>;
 /** Said when the run gets to a line. `{name}` is filled in with what's in it at that moment, and so is `{list[i]}`. */
 export type Note = Words | { yes?: Words; no?: Words };
+/** JavaScript and Python are written with the act. The rest are in `code/`, and are added when the jobs are put together. */
+export type Written = Readonly<Record<"javascript" | "python", string> & Partial<Record<Language, string>>>;
 export type Act = {
   id: string; title: string;
   /** A line that ends with `//= key` or `#= key` is one worth stopping at, and `notes` says what to say there. */
-  code: Record<Language, string>;
-  call: Record<Language, string>;
+  code: Written;
+  call: Written;
   notes: Record<string, Note>;
   fields: readonly Field[];
   /** When what goes in isn't what's typed: a chain is typed as a row. */

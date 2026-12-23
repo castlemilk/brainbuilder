@@ -1,5 +1,5 @@
 /**
- * Runs every worked answer in the real language, against every example. The page's own runner is checked by the tests;
+ * Runs every worked answer, and all the explorer's code, in the real language, against every example. The page's own runner is checked by the tests;
  * this checks that the answers are right in Java, C++, Go and TypeScript themselves.
  *
  *   node scripts/check-answers.mjs [java|cpp|go|typescript …]
@@ -11,6 +11,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
 import { open } from "../src/answers/book.ts";
 import { cpp } from "../src/answers/cpp.ts";
 import { go } from "../src/answers/go.ts";
@@ -19,14 +20,16 @@ import { typescript } from "../src/answers/typescript.ts";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 const catalog = JSON.parse(readFileSync(join(root, "packages/learning-model/src/coding-public-catalog.json"), "utf8"));
-const problems = Array.isArray(catalog) ? catalog : (catalog.problems ?? Object.values(catalog)[0]);
-const names = Object.fromEntries(problems.map((one) => [one.id, one.functionName]));
-const books = { java, cpp, go, typescript };
+const answers = Array.isArray(catalog) ? catalog : (catalog.problems ?? Object.values(catalog)[0]), books = { java, cpp, go, typescript };
+const { jobs, argsOf, codeOf } = await (async () => { const { outputFiles } = await build({ entryPoints: [join(root, "packages/courseware/src/explorer/index.ts")], bundle: true, write: false, format: "esm", platform: "node", logLevel: "error" }); return import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString("base64")}`); })();
+/** The explorer's code, told apart by entry and act. What the JavaScript says is what the others have to say. */
+const shown = jobs.flatMap((job) => job.entries.flatMap((entry) => entry.acts.map((act) => ({ id: `${entry.id}.${act.id}`, functionName: act.call.javascript, act, tests: job.presets.map(({ values }) => { const args = argsOf(act, values); return { args, expected: new Function("args", `${codeOf(act, "javascript")}\nreturn ${act.call.javascript}(...args);`)(structuredClone(args)) }; }) }))));
+const sets = [{ title: "answers", problems: answers, raw: (language) => books[language] }, { title: "explorer", problems: shown, raw: (language) => shown.map((one) => `# ${one.id}\n${codeOf(one.act, language)}`).join("\n\n") }];
 const text = JSON.stringify;
 
 /** What the main function takes, as the language writes it. */
 function takes(language, answer, name) {
-  const line = answer.split("\n").find((one) => new RegExp(`\\b${name}\\(`).test(one) && /\{$/.test(one)), inside = line.slice(line.indexOf(`${name}(`) + name.length + 1);
+  const line = answer.split("\n").find((one) => new RegExp(`\\b${name}\\(`).test(one) && /^\s*(?!if|for|while|return)\S.*\{$/.test(one)), inside = line.slice(line.indexOf(`${name}(`) + name.length + 1);
   let deep = 1, end = 0; while (deep) { const one = inside[end++]; if ("(<[{".includes(one)) deep += 1; if (")>]}".includes(one)) deep -= 1; }
   const parts = []; let now = ""; deep = 0;
   for (const one of inside.slice(0, end - 1)) { if ("(<[{".includes(one)) deep += 1; if (")>]}".includes(one)) deep -= 1; if (one === "," && !deep) { parts.push(now.trim()); now = ""; } else now += one; }
@@ -40,6 +43,7 @@ const writes = {
     if (type.startsWith("List<")) return `new ArrayList<>(Arrays.asList(${value.map((one) => writes.java(type.slice(5, -1), one)).join(", ")}))`;
     if (type === "Op") return `new Op(${text(value[0])}, new int[] {${value.slice(1).join(", ")}})`;
     if (type === "Links") return `links(${writes.java("int[]", value.values)}, ${writes.java("int[]", value.next.map((one) => one ?? -1))}, ${value.head ?? -1})`;
+    if (type === "Node" && value && "next" in value) return `new Node(${value.value}, ${writes.java("Node", value.next)})`;
     if (type === "Node") return value ? `new Node(${value.value}, ${writes.java("Node", value.left)}, ${writes.java("Node", value.right)})` : "null";
     return text(value);
   },
@@ -47,6 +51,7 @@ const writes = {
     if (type.startsWith("vector<")) return `${type}{${value.map((one) => writes.cpp(type.slice(7, -1), one)).join(", ")}}`;
     if (type === "Op") return `Op{${text(value[0])}, {${value.slice(1).join(", ")}}}`;
     if (type === "Links") return `Links{{${value.values.join(", ")}}, {${value.next.map((one) => one ?? -1).join(", ")}}, ${value.head ?? -1}}`;
+    if (type === "Node*" && value && "next" in value) return `new Node{${value.value}, ${writes.cpp(type, value.next)}}`;
     if (type === "Node*") return value ? `new Node{${value.value}, ${writes.cpp(type, value.left)}, ${writes.cpp(type, value.right)}}` : "nullptr";
     return type === "string" ? `string(${text(value)})` : text(value);
   },
@@ -54,6 +59,7 @@ const writes = {
     if (type.startsWith("[]")) return `${type}{${value.map((one) => writes.go(type.slice(2), one)).join(", ")}}`;
     if (type === "Op") return `Op{${text(value[0])}, []int{${value.slice(1).join(", ")}}}`;
     if (type === "Links") return `Links{[]int{${value.values.join(", ")}}, []int{${value.next.map((one) => one ?? -1).join(", ")}}, ${value.head ?? -1}}`;
+    if (type === "*Node" && value && "next" in value) return `&Node{${value.value}, ${writes.go(type, value.next)}}`;
     if (type === "*Node") return value ? `&Node{${value.value}, ${writes.go(type, value.left)}, ${writes.go(type, value.right)}}` : "nil";
     return text(value);
   },
@@ -65,7 +71,7 @@ const back = (value) => (value && typeof value === "object" && Array.isArray(val
 const run = (command, args, cwd) => { const out = spawnSync(command, args, { cwd, encoding: "utf8", maxBuffer: 1 << 26 }); if (out.error?.code === "ENOENT") throw new Error(`${command} isn't installed, so these weren't checked`); if (out.status !== 0) throw new Error(`${command} said no:\n${(out.stderr || out.stdout).slice(0, 4000)}`); return out.stdout; };
 
 const checks = {
-  java(book, dir) {
+  java(book, dir, problems) {
     problems.forEach((one, i) => {
       const { answer } = book[one.id], types = takes("java", answer, one.functionName), all = answer.replace("class Solution", "class Solution");
       mkdirSync(join(dir, `p${i}`));
@@ -75,16 +81,16 @@ const checks = {
     run("javac", ["-d", "out", "Main.java", ...problems.map((_, i) => `p${i}/Checks.java`)], dir);
     return run("java", ["-cp", "out", "Main"], dir);
   },
-  cpp(book, dir) {
+  cpp(book, dir, problems) {
     const show = `template <class T> void say(const T& one) { if constexpr (is_same_v<T, bool>) cout << (one ? "true" : "false"); else if constexpr (is_same_v<T, char>) cout << '"' << one << '"'; else cout << one; }\nvoid say(const string& one) { cout << '"' << one << '"'; }\ntemplate <class T> void say(const optional<T>& one) { if (one) say(*one); else cout << "null"; }\ntemplate <class T> void say(const vector<T>& all);\ntemplate <class T> void say(const map<string, T>& all) { cout << "{"; bool first = true; for (auto& [key, one] : all) { if (!first) cout << ","; first = false; cout << '"' << key << "\\":"; say(one); } cout << "}"; }\n`;
     writeFileSync(join(dir, "main.cpp"), `#include <bits/stdc++.h>\nusing namespace std;\n${problems.map((one, i) => {
       const { answer } = book[one.id], types = takes("cpp", answer, one.functionName), has = (name) => new RegExp(`^struct ${name}`, "m").test(answer);
-      return `namespace p${i} {\n${answer}\n${show}${has("Node") ? 'void say(Node* one) { if (!one) { cout << "null"; return; } cout << "{\\"value\\":" << one->value << ",\\"left\\":"; say(one->left); cout << ",\\"right\\":"; say(one->right); cout << "}"; }\n' : ""}${has("Links") ? 'void say(const Links& one) { cout << "{\\"values\\":"; say(one.values); cout << ",\\"next\\":"; say(one.next); cout << ",\\"head\\":" << one.head << "}"; }\n' : ""}${has("Run") ? 'void say(const Run& one) { cout << "["; say(one.letter); cout << "," << one.count << "]"; }\n' : ""}template <class T> void say(const vector<T>& all) { cout << "["; for (size_t i = 0; i < all.size(); i++) { if (i) cout << ","; if constexpr (is_same_v<T, bool>) say((bool)all[i]); else say(all[i]); } cout << "]"; }\nvoid run() {\n${one.tests.map((test) => `say(${one.functionName}(${test.args.map((value, j) => writes.cpp(types[j], value)).join(", ")})); cout << "\\n";`).join("\n")}\n}\n}`;
+      return `namespace p${i} {\n${answer}\n${show}${has("Node") && /Node\* next;/.test(answer) ? 'void say(Node* one) { if (!one) { cout << "null"; return; } cout << "{\\"value\\":" << one->value << ",\\"next\\":"; say(one->next); cout << "}"; }\n' : has("Node") ? 'void say(Node* one) { if (!one) { cout << "null"; return; } cout << "{\\"value\\":" << one->value << ",\\"left\\":"; say(one->left); cout << ",\\"right\\":"; say(one->right); cout << "}"; }\n' : ""}${has("Links") ? 'void say(const Links& one) { cout << "{\\"values\\":"; say(one.values); cout << ",\\"next\\":"; say(one.next); cout << ",\\"head\\":" << one.head << "}"; }\n' : ""}${has("Run") ? 'void say(const Run& one) { cout << "["; say(one.letter); cout << "," << one.count << "]"; }\n' : ""}template <class T> void say(const vector<T>& all) { cout << "["; for (size_t i = 0; i < all.size(); i++) { if (i) cout << ","; if constexpr (is_same_v<T, bool>) say((bool)all[i]); else say(all[i]); } cout << "]"; }\nvoid run() {\n${one.tests.map((test) => `{ ${test.args.map((value, j) => `${types[j]} a${j} = ${writes.cpp(types[j], value)};`).join(" ")} say(${one.functionName}(${test.args.map((_, j) => `a${j}`).join(", ")})); cout << "\\n"; }`).join("\n")}\n}\n}`;
     }).join("\n")}\nint main() {\n${problems.map((_, i) => `p${i}::run();`).join("\n")}\n}\n`);
     run("g++", ["-std=c++17", "-O0", "-fsanitize=address,undefined", "-fno-sanitize-recover=undefined", "-o", "main", "main.cpp"], dir);
     const out = spawnSync("./main", { cwd: dir, encoding: "utf8", maxBuffer: 1 << 26, env: { ...process.env, ASAN_OPTIONS: "detect_leaks=0" } }); if (out.status !== 0) throw new Error(`it stopped part way:\n${out.stderr.slice(0, 2000)}`); return out.stdout;
   },
-  go(book, dir) {
+  go(book, dir, problems) {
     const from = { heap: "container/heap", sort: "sort", slices: "slices", strings: "strings", math: "math", strconv: "strconv" };
     writeFileSync(join(dir, "go.mod"), "module check\n\ngo 1.22\n");
     problems.forEach((one, i) => {
@@ -97,7 +103,7 @@ const checks = {
     const untidy = run("gofmt", ["-l", ...problems.map((_, i) => `p${i}/answer.go`)], dir).trim(); if (untidy) console.log(`go: gofmt would change ${untidy.split("\n").map((path) => problems[Number(/p(\d+)/.exec(path)[1])].id).join(", ")}`);
     return run("go", ["run", "."], dir);
   },
-  typescript(book, dir) {
+  typescript(book, dir, problems) {
     problems.forEach((one, i) => writeFileSync(join(dir, `p${i}.ts`), `${book[one.id].answer}\nexport const out = [\n${one.tests.map((test) => `${one.functionName}(${test.args.map(text).join(", ")}),`).join("\n")}\n];\n`));
     writeFileSync(join(dir, "main.ts"), `${problems.map((_, i) => `import { out as o${i} } from "./p${i}.js";`).join("\n")}\nfor (const all of [${problems.map((_, i) => `o${i}`).join(", ")}]) for (const one of all) console.log(JSON.stringify(one));\n`);
     writeFileSync(join(dir, "package.json"), '{"type":"module"}');
@@ -111,10 +117,13 @@ let bad = 0;
 for (const language of wanted) {
   const dir = mkdtempSync(join(tmpdir(), `answers-${language}-`));
   try {
-    const book = open(language, books[language], names), missing = problems.filter((one) => !book[one.id]); if (missing.length) throw new Error(`no answer for ${missing.map((one) => one.id).join(", ")}`);
-    const lines = checks[language](book, dir).trimEnd().split("\n"); let at = 0, right = 0;
-    for (const one of problems) for (const test of one.tests) { const said = back(JSON.parse(lines[at++] ?? '"nothing"')); if (same(said, test.expected)) right += 1; else { bad += 1; console.log(`${language} ${one.id}: ${text(test.args).slice(0, 80)} gave ${text(said)?.slice(0, 80)}, not ${text(test.expected).slice(0, 80)}`); } }
-    console.log(`${language}: ${right} of ${at} examples right, ${problems.length} answers`);
+    for (const { title, problems, raw } of sets) {
+      const home = join(dir, title); mkdirSync(home);
+      const book = open(language, raw(language), Object.fromEntries(problems.map((one) => [one.id, one.functionName]))), missing = problems.filter((one) => !book[one.id]); if (missing.length) throw new Error(`nothing for ${missing.map((one) => one.id).join(", ")}`);
+      const lines = checks[language](book, home, problems).trimEnd().split("\n"); let at = 0, right = 0;
+      for (const one of problems) for (const test of one.tests) { const said = back(JSON.parse(lines[at++] ?? '"nothing"')); if (same(said, test.expected)) right += 1; else { bad += 1; console.log(`${language} ${one.id}: ${text(test.args).slice(0, 80)} gave ${text(said)?.slice(0, 80)}, not ${text(test.expected).slice(0, 80)}`); } }
+      console.log(`${language} ${title}: ${right} of ${at} examples right, ${problems.length} pieces of code`);
+    }
   } catch (problem) { bad += 1; console.log(`${language}: ${problem.message}`); } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 process.exitCode = bad ? 1 : 0;

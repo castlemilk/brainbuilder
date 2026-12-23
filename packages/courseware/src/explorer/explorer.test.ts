@@ -1,6 +1,7 @@
 import { codingProblems } from "@brainbuilder/learning-model";
 import { describe, expect, it } from "vitest";
 import { algorithmChapters, algorithmOrder } from "../kit/algorithms";
+import { languages } from "../runner";
 import { codeOf, entries, fieldsFor, growth, jobs, show, tidyAll } from "./index";
 
 const cases = jobs.flatMap((job) => job.entries.flatMap((entry) => entry.acts.map((act) => [`${entry.id} ${act.id}`, { job, entry, act }] as const)));
@@ -10,22 +11,24 @@ describe("the explorer", () => {
     for (const job of jobs) expect(algorithmChapters.map((chapter) => chapter.id)).toContain(job.chapter);
     for (const entry of entries) { if (entry.lesson) expect(algorithmOrder).toContain(entry.lesson); for (const id of entry.problems ?? []) expect(codingProblems.map((problem) => problem.id)).toContain(id); }
   });
-  it.each(cases)("%s tells the same story in both languages, whatever goes in", (_, { job, act }) => {
+  it.each(cases)("%s tells the same story in every language, whatever goes in", (_, { job, act }) => {
     const used = new Set<string>();
     for (const { values } of job.presets) {
-      const given = tidyAll(act.fields, values), js = show(act, "javascript", given), python = show(act, "python", given);
-      for (const one of [js, python]) {
-        expect(one.trace.trouble).toBeUndefined();
+      const given = tidyAll(act.fields, values), all = languages.map((language) => ({ language, ...show(act, language, given) })), [js] = all;
+      for (const one of all) {
+        expect(one.trace.trouble, one.language).toBeUndefined();
         expect(one.beats.length).toBeGreaterThan(1);
         one.beats.forEach((beat, i) => { expect(beat.says).not.toMatch(/nothing(?! yet|’s|\b)|undefined|NaN|[{}`]|—/); const drawn = one.picture(i); expect(drawn.pieces.length).toBeGreaterThan(0); });
       }
-      expect(python.trace.result).toEqual(js.trace.result);
-      expect(python.beats.map((beat) => beat.says)).toEqual(js.beats.map((beat) => beat.says));
+      for (const one of all) {
+        expect(one.trace.result, one.language).toEqual(js.trace.result);
+        expect(one.beats.map((beat) => beat.says), one.language).toEqual(js.beats.map((beat) => beat.says));
+      }
       js.beats.forEach((beat) => used.add(String(beat.line)));
     }
     expect(codeOf(act, "javascript")).not.toMatch(/\/\/=/);
     for (const key of [...act.code.javascript.matchAll(/\/\/= (\w+)/g)].map((match) => match[1])) expect(act.notes).toHaveProperty(key);
-    for (const key of [...act.code.python.matchAll(/#= (\w+)/g)].map((match) => match[1])) expect(act.notes).toHaveProperty(key);
+    for (const key of languages.flatMap((language) => [...act.code[language]!.matchAll(/(?:#|\/\/)= (\w+)/g)]).map((match) => match[1])) expect(act.notes).toHaveProperty(key);
   });
   it.each(jobs.map((job) => [job.id, job] as const))("gets the same answer every way to %s", (_, job) => {
     for (const act of job.entries[0].acts) for (const { values } of job.presets) {
