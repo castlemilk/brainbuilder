@@ -1,6 +1,7 @@
 import { plain, type Cell, type Count, type Figure, type Mark, type RowFrame } from "@brainbuilder/courseware/kit";
 import { Check, X } from "../icons/glyphs";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Earth, Ground, Waves } from "./Earth";
 import { CoursePicture } from "./Picture";
 import { Rich } from "./Rich";
 import { Tip } from "./Tip";
@@ -43,6 +44,9 @@ function draw(figure: Figure, frame: number): ReactNode {
     case "code": return <Code figure={figure} frame={frame} />;
     case "timeline": return <Timeline figure={figure} frame={frame} />;
     case "table": return <Table figure={figure} frame={frame} />;
+    case "earth": return <Earth figure={figure} frame={frame} />;
+    case "waves": return <Waves figure={figure} frame={frame} />;
+    case "ground": return <Ground figure={figure} frame={frame} />;
     case "pair": return <div className="ck-pair">{figure.figures.map((one, i) => <FigureView key={i} figure={one} frame={frame} />)}</div>;
   }
 }

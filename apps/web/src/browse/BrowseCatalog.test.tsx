@@ -73,7 +73,7 @@ it("moves from a search directly to the first result and keeps the input availab
   await user.type(search, "tree{Enter}");
   expect(screen.getAllByRole("link")[0]).toHaveFocus();
   await user.clear(search);
-  await user.type(search, "volcanoes{Enter}");
+  await user.type(search, "xylophones{Enter}");
   expect(search).toHaveFocus();
   expect(screen.getByText("No results found")).toBeVisible();
 });

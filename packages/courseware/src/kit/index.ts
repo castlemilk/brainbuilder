@@ -1,18 +1,21 @@
 import { findingThingsFast } from "./courses/finding-things-fast";
 import { whereTheRainGoes } from "./courses/where-the-rain-goes";
+import { insideTheEarth } from "./courses/inside-the-earth";
 import type { KitCourse } from "./types";
 import { algorithmsKit } from "./algorithms";
 export * from "./types";
 export * from "./words";
 export * from "./progress";
 export * from "./figures";
+export * from "./earth";
+export * from "./atlas";
 export * from "./check";
 export * from "./hooks";
 export { algorithmWords } from "./courses/algorithm-words";
 export * from "./algorithms";
 export * from "./short";
-export { findingThingsFast, whereTheRainGoes };
-export const kitCourses: readonly KitCourse[] = [findingThingsFast, whereTheRainGoes];
+export { findingThingsFast, insideTheEarth, whereTheRainGoes };
+export const kitCourses: readonly KitCourse[] = [findingThingsFast, insideTheEarth, whereTheRainGoes];
 /** Everything made from the kit, the rebuilt algorithms lessons included. For anything that works on lessons rather than on whole courses. */
 export const taughtCourses: readonly KitCourse[] = [...kitCourses, algorithmsKit];
 export const kitCourse = (id: string) => kitCourses.find((course) => course.id === id);

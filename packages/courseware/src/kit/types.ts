@@ -1,4 +1,5 @@
 import type { Language } from "../runner";
+import type { LayerId, WaveKind } from "./earth";
 /**
  * The course kit. A course is data: pictures are drawn from states, and every number on the page comes from the
  * same place the explanation does. Web and native draw it, neither of them decides anything.
@@ -12,6 +13,7 @@ export const pictureIds = [
   "card-drawer", "coat-rail", "sorted-cards", "first-broken", "markers", "rain-cloud", "hillside", "street", "pebble-tank", "tray",
   "apprentice-reading", "apprentice-asleep", "apprentice-looking",
   "plates", "cold-glass", "food-chain", "station", "old-letter", "ball-game", "bus-window", "cat-book", "blue-cushion", "fallen-tower", "notes-and-phone", "counter-bag", "three-blues", "sweet-jar", "ten-beads",
+  "earth-cutaway", "drill-rig", "quake-drum", "slow-putty", "puzzle-globe", "fault-blocks", "volcano", "island-belt",
 ] as const;
 export type PictureId = (typeof pictureIds)[number];
 
@@ -63,8 +65,20 @@ export type Figure =
   | { kind: "code"; label: string; language: Language; code: string; frames: readonly { lines: readonly number[] }[] }
   | { kind: "timeline"; label: string; events: readonly { when: string; title: string; body: Words }[]; frames: readonly { at: number }[] }
   | { kind: "table"; label: string; head: readonly string[]; rows: readonly (readonly Words[])[]; frames: readonly { row?: number }[] }
+  /** The Earth in 3D: turn it, cut it open, go down into it, or light up the edges of its plates. */
+  | { kind: "earth"; label: string; frames: readonly EarthFrame[] }
+  /** Waves from one earthquake, traced through the Earth. */
+  | { kind: "waves"; label: string; frames: readonly WavesFrame[] }
+  /** A slice of ground that moves: plates parting, meeting or sliding, a hot spot, or the mantle turning over. */
+  | { kind: "ground"; label: string; scene: GroundScene; frames: readonly GroundFrame[] }
   /** Two drawings that move together, such as code and the list it's working on. */
   | { kind: "pair"; label: string; figures: readonly [Figure, Figure]; frames: readonly object[] };
+export type EdgeKind = "apart" | "together" | "past";
+export type EarthFrame = { /** Cut a wedge out, so the layers show. */ open?: boolean; lit?: LayerId; /** How far down the probe is, in km. */ depth?: number; /** Draw where plates meet: all of them, or one kind lit. */ edges?: EdgeKind | "all"; /** The place that faces you, as longitude and latitude. */ face?: readonly [number, number] };
+export type WavesFrame = { waves: readonly WaveKind[]; /** How long since it started. Leave it out for the whole journey. */ minutes?: number; /** Radius of the core in km, when it isn't the real one. */ core?: number; /** Draw what's inside, instead of leaving it to be worked out. */ inside?: boolean; /** Leave the inner core out, as everybody did until 1936. */ plain?: boolean; /** Mark the stretch where nothing straight arrives. */ shadow?: boolean };
+export type GroundScene = "ridge" | "trench" | "crash" | "slide" | "turning" | "hotspot";
+/** `at` runs from 0 to 1 and moves the whole scene. On a slide, `pulled` and `slipped` are metres instead. */
+export type GroundFrame = { at: number; pulled?: number; slipped?: number; count?: Count };
 export type CompareSide = { title: string; picture?: PictureId; points: readonly Words[] };
 
 /* ---------- Blocks: what a step of a lesson is made of ---------- */

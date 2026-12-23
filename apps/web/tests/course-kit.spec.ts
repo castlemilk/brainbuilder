@@ -135,3 +135,24 @@ test("the explorer keeps its drawings above the keys while they run", async ({ p
   await page.getByRole("button", { name: "Surprise me" }).click();
   await expect(page.locator(".ex-lab .st-stage").first()).toBeInViewport();
 });
+
+test("the Earth turns, opens and lets you find its core", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/courses/inside-the-earth");
+  await expect(page.getByRole("heading", { name: "Inside the Earth", level: 1 })).toBeVisible();
+  await page.goto("/courses/inside-the-earth/lessons/a-long-way-down");
+  await page.locator(".ck-on button").click();
+  const walk = page.getByRole("region", { name: "From the outside in" });
+  await walk.scrollIntoViewIfNeeded();
+  // It's either the 3D Earth or the flat one that stands in for it. Both name the layers.
+  await expect(walk.locator(".ck-earth")).toBeVisible();
+  await walk.getByRole("button", { name: "Next step" }).click();
+  await expect(walk.locator(".ck-earth").getByText("Outer core", { exact: true })).toBeVisible({ timeout: 20_000 });
+  await openLesson(page);
+  await expectNoHorizontalOverflow(page, "the first Earth lesson");
+  await page.goto("/courses/inside-the-earth/lessons/listen-to-an-earthquake");
+  await openLesson(page);
+  await page.getByRole("slider", { name: "Size of the core" }).fill("3500");
+  await expect(page.getByText("That matches the real Earth.")).toBeVisible();
+  await expectNoHorizontalOverflow(page, "finding the core");
+});
