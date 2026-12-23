@@ -2,6 +2,7 @@ import { browseLessonReturn } from "../browse/location";
 import { LearnWorkspace, workspaceTabs } from "./LearnWorkspace";
 import { SessionCompletion, SessionReflection } from "./SessionReview";
 import { feedLessonReturn } from "../discovery/lesson-origin";
+import { StoryPlayer } from "../discovery/StoryPlayer";
 import { InteractiveLab } from "./games/InteractiveLab";
 import { ProbabilityLab } from "./games/ProbabilityLab";
 import { ConnectionBoard, SequenceBoard } from "./games/ManipulationBoards";
@@ -176,7 +177,7 @@ export function AdaptiveLearning({ onNavigate, navigation }: { onNavigate: Navig
     returning.current = false;
   }, [index, finished, queue]);
   useEffect(() => {
-    document.title = `${queue[index]?.title ?? (finished ? "Session complete" : workspaceTabs.find((tab) => tab.id === view)?.label)} — Brainbuilder`;
+    document.title = `${queue[index]?.title ?? (finished ? "Session complete" : workspaceTabs.find((tab) => tab.id === view)?.title)} — Brainbuilder`;
   }, [queue, index, finished, view]);
   useEffect(() => {
     if (!queue.length) return;
@@ -272,7 +273,7 @@ export function AdaptiveLearning({ onNavigate, navigation }: { onNavigate: Navig
           {reviewReturn
             ? "Back to review queue"
             : browseReturn
-              ? "Back to browse"
+              ? "Back to Explore"
               : feedReturn === "/feed"
                 ? "Back to For you"
                 : "Back to feed"}
@@ -393,7 +394,6 @@ export function AdaptiveLearning({ onNavigate, navigation }: { onNavigate: Navig
         <LearnWorkspace
           heading={heading}
           view={view}
-          onView={chooseView}
           onNavigate={onNavigate}
           state={state}
           lessons={lessons}
@@ -529,6 +529,7 @@ export function MicroSession({
             <h3>Make it concrete</h3>
             <p>{lesson.example}</p>
           </div>
+          {lesson.presentation?.story && <StoryPlayer story={lesson.presentation.story} answer={lesson.presentation.explainer?.answer} question={lesson.presentation.explainer?.question.trim()} />}
           <button
             className="micro-button primary"
             onClick={() => {

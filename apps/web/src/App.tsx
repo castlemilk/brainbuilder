@@ -43,7 +43,6 @@ import { CoursePage, CourseLessonPage } from "./paths/CoursePages";
 import { kitCourse } from "@brainbuilder/courseware/kit";
 import { KitCoursePage, KitLessonPage } from "./courses/KitCoursePages";
 import { isBenchGame } from "./games/bench/ids";
-import { BrowsePage } from "./components/BrowsePage";
 import { TopicPage } from "./components/TopicPage";
 import { FeedPage } from "./components/FeedPage";
 import { PlayPage } from "./components/PlayPage";
@@ -178,17 +177,6 @@ function AppContent() {
       );
     }
     if (route.name === "learn") return <AdaptiveLearning navigation={route} onNavigate={navigate} />;
-    if (route.name === "browse") {
-      return (
-        <BrowsePage
-          navigation={route}
-          home={home}
-          course={course}
-          session={session}
-          onNavigate={navigate}
-        />
-      );
-    }
     if (route.name === "topic") {
       return <TopicPage course={course} home={home} topicId={route.topicId} onNavigate={navigate} />;
     }
@@ -224,7 +212,7 @@ function AppContent() {
     }
     if (route.name === "not-found") return <MissingPage kind="page" onNavigate={navigate} />;
     if (route.name === "algorithms") return route.id ? <ExplorerPage id={route.id} beside={route.beside} act={route.act} onNavigate={navigate} /> : <AlgorithmsPage onNavigate={navigate} />;
-    if (route.name === "explore") return <ExplorePage onNavigate={navigate} />;
+    if (route.name === "explore") return <ExplorePage navigation={route} home={home} course={course} session={session} onNavigate={navigate} />;
     if (route.name === "shelf") {
       if (!route.machineId) return <ShelfPage onNavigate={navigate} />;
       return route.retune ? <RetunePage key={route.machineId} machineId={route.machineId} onNavigate={navigate} /> : <ShelfMachinePage machineId={route.machineId} onNavigate={navigate} />;
@@ -274,7 +262,7 @@ function AppContent() {
 
   return (
     <AppShell route={route} onNavigate={navigate} apiState={apiState}>
-      {pathsNotice && ["home", "browse", "topic", "feed", "library", "progress", "play"].includes(route.name) && (
+      {pathsNotice && ["home", "explore", "topic", "feed", "library", "progress", "play"].includes(route.name) && (
         <StateNotice error>{pathsNotice}</StateNotice>
       )}
       {progressNotice &&

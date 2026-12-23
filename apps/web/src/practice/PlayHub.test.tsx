@@ -3,17 +3,13 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { PlayPage } from "../components/PlayPage";
 
-it("waits for a lab choice and keeps coding and concept games within reach", () => {
+it("waits for a lab choice and doesn't offer anything that has a page of its own", () => {
   const home = buildLearningHome("taylor");
   const onNavigate = vi.fn();
   render(<PlayPage home={home} onNavigate={onNavigate} />);
   expect(screen.queryByRole("heading", { name: home.playgrounds[0].title })).toBeNull();
   expect(screen.queryByRole("button", { name: "Select bar 1" })).toBeNull();
-  expect(screen.getByRole("link", { name: "Open coding practice" })).toHaveAttribute("href", "/practice");
-  expect(screen.getByRole("link", { name: "Explore concept games" })).toHaveAttribute(
-    "href",
-    "/learn?view=games",
-  );
+  expect(screen.queryByRole("link", { name: /coding practice|concept games/i })).toBeNull();
   fireEvent.click(screen.getByText("Choose a lab"));
   fireEvent.click(screen.getByRole("link", { name: home.playgrounds[0].title }));
   expect(onNavigate).toHaveBeenCalledWith(`/play?lab=${home.playgrounds[0].id}`);
@@ -65,7 +61,7 @@ it("keeps the requested lab unselected when its deep link is broken", () => {
   expect(screen.getByRole("heading", { name: "Practice labs", level: 1 })).toBeVisible();
   expect(screen.getByRole("status")).toHaveTextContent("This lab is unavailable");
   expect(screen.queryByRole("button", { name: "Select bar 1" })).toBeNull();
-  expect(screen.getByRole("link", { name: "Back to Play" })).toHaveAttribute("href", "/play");
+  expect(screen.getByRole("link", { name: "Back to Games" })).toHaveAttribute("href", "/play");
   fireEvent.click(screen.getByText("Choose a lab"));
   const choice = screen.getByRole("link", { name: /Trace tree height/ });
   expect(choice).not.toHaveAttribute("aria-current");

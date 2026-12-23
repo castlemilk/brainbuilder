@@ -123,22 +123,21 @@ test("a long path name and its selected module reflow on narrow screens", async 
   await expect(page.getByText(/Lesson 3 of 4/)).toBeVisible();
 });
 
-test("the Explore stream only changes ideas when the learner asks", async ({ page }) => {
-  await page.goto("/feed?view=discover");
-  const reader = page.getByRole("region", { name: "Learning discovery stream" });
-  const article = reader.getByRole("article");
-  const title = article.getByRole("heading", { level: 2 });
-  await expect(article).toHaveCount(1);
-  const first = await title.innerText();
-  for (const width of [390, 1366, 320, 1024, 390]) {
-    await page.setViewportSize({ width, height: 844 });
-    await page.getByRole("link", { name: "Study this idea" }).scrollIntoViewIfNeeded();
-    await expect(article).toHaveCount(1);
-    await expect(title).toHaveText(first);
-  }
-  await reader.getByRole("button", { name: "Next idea" }).click();
-  await expect(title).not.toHaveText(first);
-  await expect(article).toHaveCount(1);
-  await reader.getByRole("button", { name: "Previous idea" }).click();
-  await expect(title).toHaveText(first);
+test("Explore turns into results as you type, without losing the box, and back again", async ({ page }) => {
+  await page.goto("/explore");
+  const search = page.getByRole("searchbox", { name: "Search all learning" }), shelf = page.getByRole("heading", { name: "Courses", exact: true });
+  await expect(shelf).toBeVisible();
+  await search.click();
+  await page.keyboard.type("binary serach");
+  await expect(search).toBeFocused();
+  await expect(shelf).toHaveCount(0);
+  await expect(page.getByRole("status").filter({ hasText: "binary search" })).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("main").locator(".browse-results a").first()).toBeFocused();
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await expect(shelf).toBeVisible();
+  await page.getByRole("navigation", { name: "Subjects" }).getByRole("button", { name: "Science" }).click();
+  await expect(page).toHaveURL(/subject=Science/);
+  await page.reload();
+  await expect(page.getByRole("link", { name: "Open Follow a drop of water" })).toBeVisible();
 });

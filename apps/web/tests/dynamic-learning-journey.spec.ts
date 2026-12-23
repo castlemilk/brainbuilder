@@ -38,8 +38,6 @@ test("a path made before the maker went still opens and finishes its lesson, qui
   await expect(page.getByRole("button", { name: "Key ideas module" })).toHaveAttribute("aria-pressed", "true");
 
   await navigateTo(page, "Explore");
-  await page.getByRole("main").getByRole("link", { name: /^Every course/ }).click();
-  await expect(page).toHaveURL(/\/browse$/);
   await page.getByRole("searchbox", { name: "Search all learning" }).fill("Atomic Habits");
   await page.getByRole("link", { name: "Open Atomic Habits", exact: true }).click();
   await page.getByRole("link", { name: /practice build atomic habits recall loop/i }).click();
@@ -66,7 +64,7 @@ test("a filtered search survives leaving a lesson and a reload", async ({ page }
   const search = "/browse?q=Cut+the+search&kind=lesson";
   await page.goto(search);
   await page.getByRole("link", { name: "Open Cut the search in half" }).click();
-  await page.getByRole("link", { name: "Back to browse. Your place is kept." }).click();
+  await page.getByRole("link", { name: "Back to Explore. Your place is kept." }).click();
   await expect(page).toHaveURL(search);
   await page.reload();
   await expect(page.getByRole("searchbox", { name: "Search all learning" })).toHaveValue("Cut the search");

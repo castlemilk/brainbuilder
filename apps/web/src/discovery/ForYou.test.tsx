@@ -37,18 +37,6 @@ it("opens interests only on request, saves the choice and comes back to the feed
   expect(document.querySelectorAll(".clip").length).toBeGreaterThan(3);
 });
 
-it("ends a two-lesson subject after two different ideas and only restarts by request", async () => {
-  const user = userEvent.setup();
-  openFeed("/feed?view=discover&subject=Science");
-  const current = () => screen.getByRole("article").getAttribute("aria-label");
-  expect(current()).toMatch(/Follow a drop of water/);
-  await user.click(button("Next idea"));
-  expect(current()).toMatch(/What it takes to feed one heron/);
-  expect(button("Next idea")).toBeDisabled();
-  await user.click(button("Start again"));
-  expect(current()).toMatch(/Follow a drop of water/);
-});
-
 it.each(["{broken", '{"version":2}'])("does not replace saved interests it can't read %s", async (raw) => {
   const user = userEvent.setup();
   localStorage.setItem(feedProfileKey, raw);

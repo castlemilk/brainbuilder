@@ -43,7 +43,7 @@ it("preserves keyboard focus while filtering or showing another page of results"
   const types = within(screen.getByRole("group", { name: "Result type" }));
   await user.click(types.getByRole("button", { name: "Courses" }));
   await user.keyboard("{ArrowRight}");
-  expect(types.getByRole("button", { name: "Paths", pressed: true })).toHaveFocus();
+  expect(types.getByRole("button", { name: "Lessons", pressed: true })).toHaveFocus();
   await user.click(screen.getByRole("button", { name: "Clear filters" }));
   expect(screen.getByRole("searchbox")).toHaveFocus();
   expect(screen.getAllByRole("link")).toHaveLength(previous);
@@ -54,13 +54,13 @@ it("returns focus to the subject control after a click or Escape", async () => {
   render(<Catalog />);
   const trigger = screen.getByRole("button", { name: "Subjects: All" });
   await user.click(trigger);
-  await user.click(screen.getByRole("radio", { name: "Data Structures" }));
-  expect(trigger).toHaveAccessibleName("Subjects: Data Structures");
+  await user.click(screen.getByRole("radio", { name: "History" }));
+  expect(trigger).toHaveAccessibleName("Subjects: History");
   expect(trigger).toHaveFocus();
   expect(trigger).toHaveAttribute("aria-expanded", "false");
   await user.click(trigger);
   await user.tab();
-  expect(screen.getByRole("radio", { name: "Data Structures" })).toHaveFocus();
+  expect(screen.getByRole("radio", { name: "History" })).toHaveFocus();
   await user.keyboard("{Escape}");
   expect(trigger).toHaveFocus();
   expect(trigger).toHaveAttribute("aria-expanded", "false");

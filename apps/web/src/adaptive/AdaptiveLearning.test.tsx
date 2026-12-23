@@ -23,12 +23,12 @@ afterEach(() => {
 });
 describe("microlearning journeys", () => {
   it("resets nested views when the shell navigates to Learn again", () => {
-    window.history.replaceState({}, "", "/learn?view=games");
+    window.history.replaceState({}, "", "/learn?view=material");
     const view = render(<AdaptiveLearning navigation={{}} onNavigate={() => {}} />);
-    expect(screen.getByRole("heading", { name: "Concept games", level: 1 })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Bring your own", level: 1 })).toBeVisible();
     window.history.pushState({}, "", "/learn");
     view.rerender(<AdaptiveLearning navigation={{}} onNavigate={() => {}} />);
-    expect(screen.getByRole("heading", { name: "Next steps", level: 1 })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Short lessons", level: 1 })).toBeVisible();
   });
   it("runs a complete three-game session and persists earned progress", async () => {
     const user = userEvent.setup();
@@ -64,8 +64,8 @@ describe("microlearning journeys", () => {
     expect(screen.getByText("3 of 3 checks without help")).toBeInTheDocument();
     expect(screen.getByText("I can explain it")).toBeInTheDocument();
     expect(screen.getByText("Progress saved on this device.")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", {name:"See my next steps"}));
-    expect(screen.getByRole("heading", {name:"Next steps"})).toBeInTheDocument();
+    await user.click(screen.getByRole("button", {name:"More short lessons"}));
+    expect(screen.getByRole("heading", {name:"Short lessons"})).toBeInTheDocument();
     const saved = JSON.parse(localStorage.getItem(adaptiveStorageKey)!);
     expect(saved.completedSessions).toBe(1);
     expect(saved.xp).toBe(30);
@@ -191,7 +191,7 @@ describe("learning workspace resilience", () => {
     window.history.replaceState({}, "", "/learn?lesson=gone&start=1");
     render(<App />);
     expect(screen.getByRole("alert")).toHaveTextContent(/unavailable on this device/i);
-    await user.click(screen.getByRole("button", { name: "Begin session" }));
+    await user.click(screen.getByRole("button", { name: /^Start (\d|the one)/ }));
     expect(screen.queryByRole("alert")).toBeNull();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(microLessons[0].title);
     expect(window.location.search).not.toContain("gone");
@@ -229,38 +229,28 @@ describe("learning workspace resilience", () => {
     expect(input).toHaveValue("");
     expect(screen.queryByRole("alert")).toBeNull();
   });
-  it("keeps material drafts across tabs and restores committed tab URLs", async () => {
+  it("keeps a material draft while you look at something else", async () => {
     const user = userEvent.setup();
-    render(<AdaptiveLearning onNavigate={() => {}} />);
-    await user.click(screen.getByRole("tab", { name: "My material" }));
-    const input = screen.getByRole("textbox", {
-      name: /paste the lesson json/i,
-    });
-    await user.type(input, "in-progress material");
-    await user.click(screen.getByRole("tab", { name: "Concept games" }));
-    expect(window.location.search).toContain("view=games");
-    await user.keyboard("{ArrowRight}");
-    expect(screen.getByRole("tab", { name: "My material" })).toHaveFocus();
-    expect(window.location.search).toContain("view=material");
-    expect(
-      screen.getByRole("textbox", { name: /paste the lesson json/i }),
-    ).toHaveValue("in-progress material");
+    window.history.replaceState({}, "", "/learn?view=material");
+    const view = render(<App />);
+    const input = () => screen.getByRole("textbox", { name: /paste the lesson json/i });
+    await user.type(input(), "in-progress material");
+    await user.click(within(screen.getByRole("main")).getByRole("link", { name: "Short lessons" }));
+    expect(screen.queryByRole("textbox", { name: /paste the lesson json/i })).toBeNull();
+    await user.click(screen.getByRole("link", { name: "Bring your own lessons" }));
+    expect(input()).toHaveValue("in-progress material");
     await user.click(screen.getByRole("button", { name: "Discard draft" }));
-    expect(
-      screen.getByRole("textbox", { name: /paste the lesson json/i }),
-    ).toHaveValue("");
+    expect(input()).toHaveValue("");
+    view.unmount();
   });
-  it("recovers invalid query values into an accessible default tab", () => {
+  it("recovers invalid query values into the list", () => {
     window.history.replaceState(
       {},
       "",
       "/learn?view=missing&subject=missing&minutes=99",
     );
     render(<AdaptiveLearning onNavigate={() => {}} />);
-    expect(screen.getByRole("tab", { name: "Session" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    expect(screen.getByRole("heading", { name: "Short lessons" })).toBeVisible();
     expect(screen.getByRole("combobox", { name: "Subject" })).toHaveValue(
       "All subjects",
     );
@@ -322,9 +312,9 @@ describe("Learn planner", () => {
     const state = recordMicroLesson(emptyAdaptiveState(), "water-cycle", 0, "again");
     localStorage.setItem(adaptiveStorageKey, JSON.stringify(state));
     render(<App />);
-    expect(screen.getByText(microLessons[0].title)).toBeVisible();
+    expect(screen.getByRole("button", { name: "Start 2" })).toBeVisible();
     vi.setSystemTime(state.concepts["water-cycle"].dueAt);
-    fireEvent.click(screen.getByRole("button", { name: "Begin session" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Start (\d|the one)/ }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(microLessons[0].title);
     expect(screen.getByText("1 more after this")).toBeVisible();
   });
@@ -338,7 +328,7 @@ describe("Learn planner", () => {
     vi.setSystemTime(state.concepts["water-cycle"].dueAt);
     fireEvent(window, new Event("focus"));
     expect(screen.getByText("Review ready")).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "Begin session" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Start (\d|the one)/ }));
     fireEvent(window, new Event("focus"));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Follow a drop of water");
   });
@@ -350,30 +340,24 @@ describe("Learn planner", () => {
     localStorage.setItem(adaptiveStorageKey, JSON.stringify(state));
     window.history.replaceState({}, "", "/learn?minutes=2");
     const view = render(<App />);
-    expect(screen.getByText("Follow a drop of water")).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "Begin session" }));
+    expect(screen.getByRole("region", { name: "Do a few in a row" })).toHaveTextContent("Follow a drop of water");
+    fireEvent.click(screen.getByRole("button", { name: /^Start (\d|the one)/ }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Follow a drop of water");
     view.unmount();
     render(<App />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Follow a drop of water");
   });
 
-  it("adjusts the planned ideas, preserves explicit lesson links and skips duplicate history entries", async () => {
-    const user = userEvent.setup();
-    const { unmount } = render(<App />);
-    expect(screen.getByRole("heading", { name: "Next steps" })).not.toHaveFocus();
-    expect(screen.getByRole("heading", { name: "Your next 2 ideas" })).toBeVisible();
+  it("plans as many as there's time for, and lists every lesson under its subject", async () => {
+    const user = userEvent.setup(), { unmount } = render(<App />);
+    expect(screen.getByRole("heading", { name: "Short lessons" })).not.toHaveFocus();
+    expect(screen.getByRole("button", { name: "Start 2" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: "2 min" }));
-    expect(screen.getByRole("heading", { name: "Your next idea" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Start the one that’s next" })).toBeVisible();
     expect(window.location.search).toContain("minutes=2");
-    const push = vi.spyOn(window.history, "pushState");
-    await user.click(screen.getByRole("tab", { name: "Session" }));
-    expect(push).not.toHaveBeenCalled();
+    for (const lesson of builtInLessons) expect(screen.getByRole("link", { name: new RegExp(`^${lesson.title.replace(/[?]/g, "\\?")}`) })).toHaveAttribute("href", `/learn?lesson=${lesson.id}&start=1`);
     const single = builtInLessons[1];
-    expect(screen.getByText(single.title)).not.toBeVisible();
-    await user.click(screen.getByText("More ideas"));
-    expect(screen.getByText(single.title)).toBeVisible();
-    await user.click(screen.getByText(single.title));
+    await user.click(screen.getByRole("link", { name: new RegExp(`^${single.title}`) }));
     expect(new URLSearchParams(window.location.search).get("lesson")).toBe(single.id);
     unmount();
     render(<App />);
@@ -381,19 +365,9 @@ describe("Learn planner", () => {
     expect(screen.queryByText(/more after this/)).toBeNull();
   });
 
-  it("reopens the same single game from its URL after a refresh", async () => {
-    const user = userEvent.setup();
-    const { unmount } = render(<AdaptiveLearning onNavigate={() => {}} />);
-    await user.click(screen.getByRole("tab", { name: "Concept games" }));
-    const lesson = builtInLessons[1];
-    const gameList = screen.getByText(lesson.title).closest("details")!;
-    expect(gameList).not.toHaveAttribute("open");
-    await user.click(screen.getByText(lesson.title));
-    expect(gameList).toHaveAttribute("open");
-    await user.click(within(gameList).getAllByRole("button")[1]);
-    const params = new URLSearchParams(window.location.search);
-    expect(params.get("game")).toBe(lesson.games[1].kind);
-    unmount();
+  it("opens a single game from its URL", async () => {
+    const user = userEvent.setup(), lesson = builtInLessons[1];
+    window.history.replaceState({}, "", `/learn?lesson=${lesson.id}&game=${lesson.games[1].kind}&start=1`);
     render(<AdaptiveLearning onNavigate={() => {}} />);
     await user.click(screen.getByRole("button", { name: /try it in a game/i }));
     expect(screen.getByText("Game 1 / 1")).toBeVisible();

@@ -111,10 +111,10 @@ describe("retuning", () => {
 });
 
 describe("explore", () => {
-  it("reaches every part of the old platform", async () => {
+  it("reaches everything there is, once", async () => {
     open("/explore");
     const main = within(screen.getByRole("main"));
-    for (const href of ["/learn", "/feed", "/learn/scroll", "/courses/algorithms-data-structures", "/courses/dynamic-programming", "/practice", "/play", "/browse", "/progress", "/library", "/reviews", "/study-plans", "/achievements"])
+    for (const href of ["/learn", "/learn/scroll", "/courses/algorithms-data-structures", "/courses/dynamic-programming", "/practice", "/play", "/algorithms", "/browse", "/progress", "/library", "/reviews", "/study-plans", "/achievements"])
       expect(main.getAllByRole("link").some((link) => link.getAttribute("href") === href), href).toBe(true);
   });
 });

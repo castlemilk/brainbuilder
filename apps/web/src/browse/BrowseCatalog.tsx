@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BookOpen, ChevronDown, ChevronRight, FlaskConical, GraduationCap, Route } from "../design/icons/glyphs";
 import { plainDPLessons } from "@brainbuilder/courseware";
 import { jobs } from "@brainbuilder/courseware/explorer";
@@ -22,7 +22,7 @@ import {
   type MicroLesson,
 } from "@brainbuilder/learning-model";
 import { useLearningStore } from "../adaptive/store";
-import { Button, ChoiceGroup, SearchField } from "../design/components";
+import { ActionLink, Button, ChoiceGroup, SearchField } from "../design/components";
 import { followLink } from "../lib/navigation";
 import { ScreenState, StateNotice } from "../states/ScreenState";
 import { browseLessonPath } from "./location";
@@ -39,8 +39,8 @@ const doing: BrowseItem[] = [
   ...codingProblems.map((problem) => ({ id: `problem/${problem.id}`, title: problem.title, summary: problem.summary, subject: "Algorithms", kind: "lab" as const, label: "Coding problem", keywords: `${problem.category} ${problem.difficulty} ${problem.id.replace(/-/g, " ")} code`, path: `/practice/${problem.id}` })),
   ...topicGames.map((game) => ({ id: `game/${game.id}`, title: game.title, summary: game.play, subject: game.subject, kind: "lab" as const, label: "Game", keywords: "game play", path: game.href })),
 ];
-/** Everything there is to find, whole courses first. */
-export const allItems = (home: LearningHome, course: BrowseCourse, lessons: MicroLesson[]) => [...kitItems.filter((item) => item.kind === "course"), ...buildBrowseCatalog(home, course, lessons, plainDPLessons), ...kitItems.filter((item) => item.kind === "lesson"), ...doing];
+/** Everything there is to find, whole courses first. The two sample paths only point at lessons that are in here already, so they stay out. */
+export const allItems = (home: LearningHome, course: BrowseCourse, lessons: MicroLesson[]) => [...kitItems.filter((item) => item.kind === "course"), ...buildBrowseCatalog(home, course, lessons, plainDPLessons).filter((item) => item.kind !== "path" || item.id.startsWith("custom-")).map((item) => (item.subject === "Data Structures" ? { ...item, subject: "Algorithms" } : item)), ...kitItems.filter((item) => item.kind === "lesson"), ...doing];
 const resultIcons = { course: GraduationCap, path: Route, lesson: BookOpen, lab: FlaskConical };
 const pageSize = emptyBrowseState().limit;
 
@@ -51,6 +51,8 @@ type BrowseProps = {
   state: BrowseState;
   onChange: (state: BrowseState) => void;
   onNavigate: (path: string) => void;
+  /** What to show before anybody has asked for anything. Without it, that's the whole list. */
+  shelves?: ReactNode;
 };
 
 function SubjectFilter({
@@ -143,6 +145,7 @@ export function BrowseCatalog({
   state: requested,
   onChange,
   onNavigate,
+  shelves,
 }: BrowseProps) {
   const { lessons, storageNotice } = useLearningStore();
   const items = useMemo(
@@ -175,10 +178,11 @@ export function BrowseCatalog({
     input.current?.focus();
   };
   const active = !!state.query || state.kind !== "all" || !!state.subject;
+  const shelved = !!shelves && !active;
   const goals = profile && learnerObjectives.filter((goal) => profile.objectiveIds.includes(goal.id));
   return (
     <section className="browse-page">
-      <h1>Browse</h1>
+      <h1>Explore</h1>
       <div className="browse-controls">
         <SearchField
           id="catalog-search"
@@ -187,8 +191,8 @@ export function BrowseCatalog({
           clearLabel="Clear search"
           value={state.query}
           onChange={(query) => change({ query })}
-          placeholder="Title, topic or skill"
-          aria-controls="browse-results"
+          placeholder="Try weather, chance or sorting"
+          aria-controls={shelved ? undefined : "browse-results"}
           enterKeyHint="search"
           onKeyDown={(event) => {
             if (event.key !== "Enter" || event.nativeEvent.isComposing || !results.length) return;
@@ -196,9 +200,22 @@ export function BrowseCatalog({
             resultsList.current?.querySelector("a")?.focus();
           }}
         />
+        {shelved ? (
+          <nav className="browse-subjects" aria-label="Subjects">
+            {subjects.map((subject) => (
+              <button key={subject} type="button" onClick={() => change({ subject })}>
+                {subject}
+              </button>
+            ))}
+            <ActionLink variant="quiet" href="/browse" onNavigate={onNavigate}>
+              See everything
+            </ActionLink>
+          </nav>
+        ) : (
+          <>
         <ChoiceGroup
           label="Result type"
-          choices={types}
+          choices={types.filter(({ value }) => value !== "path" || state.kind === "path" || items.some((item) => item.kind === "path"))}
           value={state.kind}
           onChange={(kind) => change({ kind })}
         />
@@ -213,6 +230,8 @@ export function BrowseCatalog({
             </details>
           ) : null}
         </div>
+          </>
+        )}
       </div>
       {storageNotice && (
         <StateNotice
@@ -227,7 +246,7 @@ export function BrowseCatalog({
           {storageNotice}
         </StateNotice>
       )}
-      <section id="browse-results" aria-labelledby="browse-results-heading">
+      {shelved ? shelves : <section id="browse-results" aria-labelledby="browse-results-heading">
         <div className="browse-result-heading">
           <div role="status">
             <h2 id="browse-results-heading">
@@ -261,7 +280,7 @@ export function BrowseCatalog({
             Show more results
           </Button>
         )}
-      </section>
+      </section>}
     </section>
   );
 }

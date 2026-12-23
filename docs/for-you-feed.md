@@ -47,7 +47,7 @@ Nothing counts missed days.
 
 ## The phone app and Explore
 
-The phone app's For you tab still uses the earlier stream described here, until the new one moves over. On the web, Explore (`/feed?view=discover`) retains strict subject filtering. Courses (`/feed?view=courses`) and course links retain authored order and explicit opt-in review.
+The phone app's For you tab still uses the earlier stream described here, until the new one moves over. On the web, the feed's old Explore and Courses tabs are gone. Looking around by subject happens in Explore, and old links (`/feed?view=discover&subject=Science`) open it on that subject. The rest of this section is about the phone app.
 
 Learners choose subjects and/or individual course collections, including imported material. They may skip setup or reopen Your interests. Applying interests starts a fresh mix. Cancel preserves the active feed. More/Less from this course is one replaceable, reversible vote per collection; feedback affects future batches, preserving delivered cards and their positions.
 
