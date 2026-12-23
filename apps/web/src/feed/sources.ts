@@ -1,7 +1,9 @@
-import { artworkForLesson, benchPlan, longCourseStream, machine as findMachine, machineName, machines, microLessons, studyPlan, topicGames, type AdaptiveState, type FeedProfile, type LearningArtworkKey, type LearningSlide,  type MachineId, type MicroLesson, type Post, type Tastes, type TopicGame, type Workshop } from "@brainbuilder/learning-model";
+import { artworkForLesson, benchPlan, longCourseStream, machine as findMachine, machineName, machines, studyPlan, topicGames, type AdaptiveState, type FeedProfile, type LearningArtworkKey, type LearningSlide,  type MachineId, type MicroLesson, type Post, type Tastes, type TopicGame, type Workshop } from "@brainbuilder/learning-model";
 import type { PartId } from "@brainbuilder/design-system";
 import type { Course, CourseEnrollment } from "@brainbuilder/courseware";
-import { algorithmLesson, algorithmsId, courseStanding, dueKeeps, hooks, kitCourses, taughtCourses, tastes, type Block, type Choice, type Courses, type KitCourse, type KitLesson, type PictureId, type Taste, type Term } from "@brainbuilder/courseware/kit";
+import { algorithmLesson, algorithmsId, courseStanding, dueKeeps, hooks, kitCourses, shortLesson, taughtCourses, tastes, type Block, type Choice, type Courses, type KitCourse, type KitLesson, type PictureId, type Taste, type Term } from "@brainbuilder/courseware/kit";
+
+import { builtInLessons } from "../adaptive/store";
 
 export type Picture = { course: PictureId } | { topic: LearningArtworkKey } | { part: PartId };
 type Shown<K extends Block["kind"]> = Extract<Block, { kind: K }>;
@@ -43,8 +45,9 @@ const topicOf = (course: KitCourse, lesson: KitLesson) => (course.id === algorit
 const kindOf = { walk: "steps", figure: "look", model: "model", depth: "depth", trap: "myth" } as const;
 const blockTitle = (block: Shown<keyof typeof kindOf>, lesson: KitLesson) => block.feed?.title ?? (block.kind === "walk" || block.kind === "model" ? block.title : block.kind === "depth" ? block.question : block.kind === "trap" ? block.think : lesson.title);
 
+const shortPicture = (lesson: MicroLesson): Picture => { const now = shortLesson(lesson.id); return now ? { course: now.picture } : { topic: artworkForLesson(lesson) }; };
 /** Everything that could turn up, with the lessons somebody's finished left out. */
-export function postSources({ workshop, courses, progress, lessons = microLessons, course, enrollment, now = Date.now() }: { workshop: Workshop; courses: Courses; progress: AdaptiveState; lessons?: readonly MicroLesson[]; course?: Course; enrollment?: CourseEnrollment; now?: number }): PostContent[] {
+export function postSources({ workshop, courses, progress, lessons = builtInLessons, course, enrollment, now = Date.now() }: { workshop: Workshop; courses: Courses; progress: AdaptiveState; lessons?: readonly MicroLesson[]; course?: Course; enrollment?: CourseEnrollment; now?: number }): PostContent[] {
   const plan = benchPlan(workshop, now), posts: PostContent[] = [];
   const finished = (lesson: string, of: KitCourse) => of.id === algorithmsId && !!enrollment?.completedLessons[lesson];
   const read = (key: string) => !!courses.lessons[key]?.doneAt;
@@ -79,7 +82,12 @@ export function postSources({ workshop, courses, progress, lessons = microLesson
   }
   for (const lesson of lessons) {
     if (progress.concepts[lesson.id]) continue;
-    posts.push({ id: `short:${lesson.id}`, kind: "idea", subject: lesson.subject, topic: `short:${lesson.id}`, title: lesson.title, view: { show: "idea", ...firstThought(lesson.idea), example: lesson.example, picture: { topic: artworkForLesson(lesson) } }, more: { label: "The two-minute lesson", href: `/learn?lesson=${encodeURIComponent(lesson.id)}&start=1` } });
+    const topic = `short:${lesson.id}` as const, more = { label: "The short lesson", href: `/learn?lesson=${encodeURIComponent(lesson.id)}&start=1` }, base = { subject: lesson.subject, topic, more }, now = shortLesson(lesson.id);
+    if (!now) { posts.push({ ...base, id: topic, kind: "idea", title: lesson.title, view: { show: "idea", ...firstThought(lesson.idea), example: lesson.example, picture: { topic: artworkForLesson(lesson) } } }); continue; }
+    // It opens on a question that needs nothing before it, so that's what turns up here too.
+    const [opening] = now.sections[0].blocks;
+    if (opening.kind === "check" || opening.kind === "guess") posts.push({ ...base, id: topic, kind: "wonder", title: now.title, view: { show: "wonder", block: opening, picture: { course: now.picture } } });
+    now.sections.flatMap((section) => section.blocks).forEach((block, i) => { if (block.feed && block.kind in kindOf) { const shown = block as Shown<keyof typeof kindOf>; posts.push({ ...base, id: `${topic}/${i}`, kind: kindOf[shown.kind], title: blockTitle(shown, now), view: { show: "block", block: shown, lead: block.feed.lead } }); } });
   }
   if (course) for (const { lessons: unit } of longCourseStream(course, "Software engineering")) for (const lesson of unit) {
     const { explainer } = lesson;
@@ -93,7 +101,7 @@ export function postSources({ workshop, courses, progress, lessons = microLesson
 
   for (const due of dueKeeps(courses, taughtCourses, now)) posts.push({ id: `keep:${due.id}`, kind: "keep", subject: due.course.subject, topic: topicOf(due.course, due.lesson), title: due.lesson.title, from: `“${due.lesson.title}”`, since: due.since, terms: due.course.terms, view: { show: "check", block: { kind: "check", id: due.id, ask: due.keep.ask, choices: due.keep.choices } }, more: { label: "Go back to the lesson", href: lessonLink(due.course, due.lesson) } });
   // Short lessons keep their own calendar, so going over one happens in its own place.
-  for (const { kind, lesson } of studyPlan(progress, [...lessons], { view: "plan" }, now).recommendations) if (kind === "due") posts.push({ id: `due:${lesson.id}`, kind: "keep", subject: lesson.subject, topic: `short:${lesson.id}`, title: lesson.title, from: `“${lesson.title}”`, since: now, view: { show: "go", text: "You’ve done this one before. It’s quicker the second time.", picture: { topic: artworkForLesson(lesson) } }, more: { label: "Go over it again", href: `/learn?lesson=${encodeURIComponent(lesson.id)}&start=1` } });
+  for (const { kind, lesson } of studyPlan(progress, [...lessons], { view: "plan" }, now).recommendations) if (kind === "due") posts.push({ id: `due:${lesson.id}`, kind: "keep", subject: lesson.subject, topic: `short:${lesson.id}`, title: lesson.title, from: `“${lesson.title}”`, since: now, view: { show: "go", text: "You’ve done this one before. It’s quicker the second time.", picture: shortPicture(lesson) }, more: { label: "Go over it again", href: `/learn?lesson=${encodeURIComponent(lesson.id)}&start=1` } });
   for (const one of plan.drifting) posts.push({ id: `retune:${one.id}`, kind: "retune", topic: `machine:${one.id}`, title: `Retune ${machineName(workshop, one.id)}`, since: workshop.machines[one.id]!.dueAt, view: { show: "go", text: "Three quick questions, about a minute. Then it’ll hold for longer.", picture: { part: one.part } }, more: { label: "Retune it", href: `/shelf/${one.id}/retune` } });
 
   const reading = kitCourses.map((one) => ({ one, standing: courseStanding(courses, one) })).filter(({ standing }) => standing.resuming && standing.next).sort((a, b) => b.standing.touched - a.standing.touched)[0];

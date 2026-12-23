@@ -44,6 +44,19 @@ Add the course to `kitCourses` in `kit/index.ts`. It then shows up in Explore, C
 
 `npm test --workspace @brainbuilder/courseware` checks every course for missing words, questions without a right answer, unused terms, diagrams with too few frames and sections with nothing to do.
 
+## Short lessons
+
+A short lesson is one idea in about two minutes, with no course round it. There are sixteen in `packages/courseware/src/kit/short`, and they use the same pieces. The shape is fixed, and `short.test.ts` checks it:
+
+1. **The picture and a question.** The first block is a `check` or a `guess` that makes sense with nothing before it. For You shows that same question on its own.
+2. **How it works.** One explainer or model, with `feed` on it if it stands alone.
+3. **Something to try,** in a new situation.
+4. **One keep.** When the lesson comes back for review, it's only this question, with the whole lesson a press away.
+
+Its id is the id of the lesson in `packages/learning-model/src/micro-content.ts`, so old links, saved lessons, reviews and the phone app keep working. The web takes its title and wording from the kit. `ShortLessonPage` draws it, and `short-session.ts` decides what a `/learn` link opens. Lessons somebody imports, and single concept games, still use the older player.
+
+Anything said about children names its source in `sources`, and the page shows it.
+
 ## Older lessons
 
 The 92 algorithm lessons keep their content and use the same lesson page, word cards and questions. They can move to the kit one at a time.

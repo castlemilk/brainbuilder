@@ -43,7 +43,7 @@ it("ends a two-lesson subject after two different ideas and only restarts by req
   const current = () => screen.getByRole("article").getAttribute("aria-label");
   expect(current()).toMatch(/Follow a drop of water/);
   await user.click(button("Next idea"));
-  expect(current()).toMatch(/Trace energy through a food chain/);
+  expect(current()).toMatch(/What it takes to feed one heron/);
   expect(button("Next idea")).toBeDisabled();
   await user.click(button("Start again"));
   expect(current()).toMatch(/Follow a drop of water/);

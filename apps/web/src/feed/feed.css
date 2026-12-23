@@ -57,6 +57,10 @@
 .clip-model .ck-figure[data-kind="chart"] svg { max-height: 26cqh; } .clip-model .ck-knobs { gap: 4px; } .clip-model .ck-knobs:has(> :nth-child(3)) input { height: 40px; }
 
 .clip[data-show="model"] .clip-rail { grid-auto-flow: column; } .clip[data-show="model"] > footer { padding-right: 140px; }
+/* A question needs the whole width, so nothing floats over its last answer. */
+@container clips (max-width: 759.98px) { .clip:has(.ck-choices) .clip-rail { grid-auto-flow: column; } .clip:has(.ck-choices) > footer { padding-right: 140px; } .clip[data-kind="wonder"]:has(.ck-choices) .clip-body > img { height: min(16cqh, 46cqi); } }
+/* Only the moment being talked about says what happened, so the whole run fits on a screen. */
+.clip .ck-timeline li:is([data-place="ahead"], [data-place="done"]) p { display: none; } .clip .ck-timeline li { padding-bottom: 14px; }
 @container clips (max-width: 759.98px) { .clip[data-knobs="3"] :is(.ck-goal, .ck-axes) { display: none; } .clip[data-knobs="3"] .ck-plot { height: 25cqh; } .clip[data-knobs="3"] .ck-model-words { padding-block: 12px 14px; } }
 
 /* a machine, running */

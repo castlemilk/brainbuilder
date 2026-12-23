@@ -59,7 +59,7 @@ test("page and tab bar reflow across the sidebar breakpoint", async ({ page }, t
         await page.setViewportSize({ width, height: mobile ? 760 : 850 });
         const label = path + " at " + width + "px";
         // Workspaces and lessons take the whole screen, and have their own way back.
-        const whole = /^\/practice\/./.test(path);
+        const whole = /^\/practice\/.|^\/learn\?lesson=/.test(path);
         const nav = page.getByRole("navigation", { name: width < 1024 ? "Mobile main" : "Main", exact: true });
         if (whole) await expect(nav, label).toHaveCount(0); else await expect(nav, label).toBeVisible();
         const problems = await page.evaluate(() => {
