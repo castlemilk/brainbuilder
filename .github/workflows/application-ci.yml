@@ -12,6 +12,8 @@ concurrency:
   group: application-ci-${{ github.ref }}
   cancel-in-progress: true
 
+# No npm or Go cache: packing and unpacking one on these runners can hang after
+# every check has passed, until the job is cancelled at its time limit.
 jobs:
   application-checks:
     name: Application checks
@@ -30,12 +32,12 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: npm
+          package-manager-cache: false
 
       - uses: actions/setup-go@v6
         with:
           go-version-file: backend/go.mod
-          cache-dependency-path: backend/go.sum
+          cache: false
 
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --fund=false
@@ -72,7 +74,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: npm
+          package-manager-cache: false
 
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --fund=false
