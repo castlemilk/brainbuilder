@@ -3,9 +3,20 @@
 import argparse
 import json
 from pathlib import Path
+import sys
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "backend/runner"))
+from check_languages import worked_answers  # noqa: E402
+
+WRONG = {
+    "javascript": "function twoSum(){return [];}",
+    "python": "def twoSum(values,target):\n    return []",
+    "java": "class Solution { public int[] twoSum(int[] values, int target) { return new int[0]; } }",
+    "cpp": "vector<int> twoSum(vector<int> values, int target) { return {}; }",
+    "go": "func twoSum(values []int, target int) []int { return []int{} }",
+}
 
 
 def main():
@@ -19,7 +30,7 @@ def main():
     def request(path, payload=None):
         data = None if payload is None else json.dumps(payload).encode()
         req = urllib.request.Request(origin + path, data=data, headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=50) as response:
+        with urllib.request.urlopen(req, timeout=70) as response:
             return json.load(response)
 
     def run(language, code, mode="submit"):
@@ -30,14 +41,15 @@ def main():
                 assert case["label"].startswith("Hidden test "), "private case label leaked"
         return result
 
-    assert request("/api/code/health")["ready"] is True
+    health = request("/api/code/health")
+    assert health["ready"] is True and set(health["languages"]) == set(WRONG), health
     print("PASS runner readiness", flush=True)
-    for language in ("javascript", "python"):
-        accepted = run(language, problem["solutions"][language])
+    worked = worked_answers()
+    for language in WRONG:
+        accepted = run(language, problem["solutions"].get(language) or worked[language][problem["id"]]["answer"])
         assert accepted["status"] == "passed" and accepted["passed"] == accepted["total"] == len(problem["tests"]), accepted
         print("PASS", language, "accepted and private results redacted", flush=True)
-        code = "function twoSum(){return [];}" if language == "javascript" else "def twoSum(values,target):\n    return []"
-        rejected = run(language, code)
+        rejected = run(language, WRONG[language])
         assert rejected["status"] == "failed" and rejected["passed"] < rejected["total"], rejected
         print("PASS", language, "incorrect submission rejected", flush=True)
     timeout = run("javascript", "function twoSum(){while(true){}}", "sample")

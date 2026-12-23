@@ -9,7 +9,7 @@ function RouteTitle({ route }: { route: AppRoute }) {
     if (route.name === "learn" || (route.name === "feed" && !route.biteId)) return;
     const main = document.getElementById("main-content");
     const heading = main?.querySelector(route.name === "feed" ? "article :is(h1,h2)" : "h1");
-    const title = route.name === "home" ? "Home" : heading?.textContent?.trim();
+    const title = route.name === "home" ? "Your bench" : heading?.textContent?.trim();
     document.title = title ? `${title} — Brainbuilder` : "Brainbuilder";
   }, [route]);
   return null;

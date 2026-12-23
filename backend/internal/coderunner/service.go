@@ -13,12 +13,25 @@ import (
 	"os"
 	"reflect"
 	"regexp"
+	"slices"
 	"strings"
 	"sync"
 	"time"
 )
 
 const MaxCodeBytes = 32 << 10
+
+// Languages lists what the worker can run, in the order clients should offer it.
+var Languages = []string{"javascript", "python", "java", "cpp", "go"}
+
+// limit is how long one request may take, public and private containers together.
+// Java, C++ and Go are compiled first, once in each container.
+func limit(language string) time.Duration {
+	if language == "javascript" || language == "python" {
+		return 35 * time.Second
+	}
+	return 55 * time.Second
+}
 
 type Test struct {
 	ID       string `json:"id"`
@@ -69,6 +82,9 @@ type Output struct {
 	Stdout  string          `json:"stdout"`
 	Error   string          `json:"error"`
 	Timeout bool            `json:"timeout"`
+	// Refused means the code didn't compile, so no case ran. Error is the
+	// compiler's complaint and depends on nothing but the learner's own code.
+	Refused bool `json:"refused"`
 }
 type Health struct {
 	Ready     bool     `json:"ready"`
@@ -190,8 +206,8 @@ func (s *Service) run(w http.ResponseWriter, r *http.Request) {
 		errorResponse(w, 400, "Send one JSON request.")
 		return
 	}
-	if req.Language != "javascript" && req.Language != "python" {
-		errorResponse(w, 400, "Choose JavaScript or Python.")
+	if !slices.Contains(Languages, req.Language) {
+		errorResponse(w, 400, "Choose JavaScript, Python, Java, C++ or Go.")
 		return
 	}
 	if req.Mode != "sample" && req.Mode != "submit" {
@@ -225,9 +241,10 @@ func (s *Service) run(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	start := time.Now()
-	ctx, cancel := context.WithTimeout(r.Context(), 35*time.Second)
+	ctx, cancel := context.WithTimeout(r.Context(), limit(req.Language))
 	defer cancel()
 	outputs := make([]Output, len(tests))
+	refusal := ""
 	var runErr error
 	// Public cases and private cases must use different disposable containers.
 	// Learner code can inspect its own container's environment and filesystem,
@@ -244,6 +261,13 @@ func (s *Service) run(w http.ResponseWriter, r *http.Request) {
 		if len(indices) == 0 {
 			continue
 		}
+		if refusal != "" {
+			// The same code won't compile the second time either.
+			for _, index := range indices {
+				outputs[index] = Output{Error: refusal}
+			}
+			continue
+		}
 		var batch []Output
 		batch, runErr = s.executor.Execute(ctx, input)
 		if runErr != nil {
@@ -255,6 +279,9 @@ func (s *Service) run(w http.ResponseWriter, r *http.Request) {
 		}
 		for i, index := range indices {
 			outputs[index] = batch[i]
+		}
+		if batch[0].Refused {
+			refusal = truncate(batch[0].Error, 1024)
 		}
 	}
 	response := Response{Status: "passed", Total: len(tests), Results: []Result{}, Stdout: "", DurationMS: time.Since(start).Milliseconds()}
@@ -268,6 +295,7 @@ func (s *Service) run(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, 200, response)
 		return
 	}
+	response.Error = refusal
 	for i, test := range tests {
 		output := outputs[i]
 		var actual any

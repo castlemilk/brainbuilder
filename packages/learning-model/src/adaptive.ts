@@ -42,6 +42,13 @@ export function recommendLessons(lessons: MicroLesson[], state: AdaptiveState, s
   }).sort((a, b) => b.priority - a.priority || a.index - b.index);
 }
 export function sessionLength(minutes: number) { return minutes <= 2 ? 1 : minutes <= 5 ? 2 : 4; }
+/** Counts one practice today. Machines use it too, so every kind of learning shows on the same calendar. */
+export function recordStudyDay(state: AdaptiveState, now = Date.now()): AdaptiveState {
+  const today = localStudyDate(now), previous = state.dailyPractice?.[today];
+  const studyDates = [...new Set([...state.studyDates, today])].sort().slice(-365);
+  const dailyPractice = Object.fromEntries(Object.entries({ ...state.dailyPractice, [today]: { count: (previous?.count ?? (state.studyDates.includes(today) ? 1 : 0)) + 1, exact: previous?.exact ?? !state.studyDates.includes(today) } }).filter(([date]) => studyDates.includes(date)));
+  return { ...state, studyDates, dailyPractice };
+}
 export function recordMicroLesson(state: AdaptiveState, lessonId: string, score: number, confidence: Confidence, now = Date.now()): AdaptiveState {
   if (!Number.isFinite(score) || score < 0 || score > 1) throw new Error("Score must be between 0 and 1.");
   if (!validId(lessonId) || !Number.isFinite(now)) throw new Error("Invalid lesson ID or time.");
@@ -52,9 +59,7 @@ export function recordMicroLesson(state: AdaptiveState, lessonId: string, score:
   const mastery = early && successful ? old.mastery : Math.round(Math.max(0, Math.min(100, (old?.mastery ?? 0) * 0.65 + score * 35 + (successful ? 15 : 0))));
   // Replaying before a review is due provides practice, but cannot farm XP.
   const reward = !old || old.dueAt <= now ? Math.round(10 + score * 20) : 0;
-  const today = localStudyDate(now), previous = state.dailyPractice?.[today];
-  const studyDates = [...new Set([...state.studyDates, today])].sort().slice(-365);
-  const dailyPractice = Object.fromEntries(Object.entries({ ...state.dailyPractice, [today]: { count: (previous?.count ?? (state.studyDates.includes(today) ? 1 : 0)) + 1, exact: previous?.exact ?? !state.studyDates.includes(today) } }).filter(([date]) => studyDates.includes(date)));
+  const { studyDates, dailyPractice } = recordStudyDay(state, now);
   return { ...state, dailyPractice, xp: state.xp + reward, studyDates, concepts: { ...state.concepts, [lessonId]: { attempts: (old?.attempts ?? 0) + 1, mastery, intervalDays, dueAt: early && successful ? old.dueAt : successful ? now + intervalDays * day : early ? Math.min(old.dueAt, now + 10 * 60_000) : now + 10 * 60_000, lastPracticedAt: now, lastScore: score } } };
 }
 export function isGameCorrect(game: MicroGame, answer: number | string[] | Record<string, string>): boolean {

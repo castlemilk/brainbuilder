@@ -1,4 +1,4 @@
-import { Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
+import { Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2, VolumeX } from "../design/icons/glyphs";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { buildBinarySearchTrace, type FeedBite, type LearningMode } from "@brainbuilder/learning-model";
 import "./lesson-player.css";

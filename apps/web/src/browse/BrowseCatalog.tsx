@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { BookOpen, ChevronDown, ChevronRight, FlaskConical, GraduationCap, Route } from "lucide-react";
-import { dynamicProgrammingLessons } from "@brainbuilder/courseware";
+import { BookOpen, ChevronDown, ChevronRight, FlaskConical, GraduationCap, Route } from "../design/icons/glyphs";
+import { plainDPLessons } from "@brainbuilder/courseware";
+import { kitCourses } from "@brainbuilder/courseware/kit";
 import {
   buildBrowseCatalog,
   browseActionLabel,
@@ -24,6 +25,10 @@ import { browseLessonPath } from "./location";
 import "./browse.css";
 
 const types = browseKinds.map(({ id, label }) => ({ value: id, label }));
+const kitItems: BrowseItem[] = kitCourses.flatMap((course) => [
+  { id: course.id, title: course.title, summary: course.promise, subject: course.subject, kind: "course" as const, keywords: course.terms.map((term) => term.word).join(" "), path: `/courses/${course.id}` },
+  ...course.lessons.map((lesson) => ({ id: `${course.id}/${lesson.id}`, courseId: course.id, title: lesson.title, summary: lesson.promise, subject: course.subject, kind: "lesson" as const, keywords: course.title, path: `/courses/${course.id}/lessons/${lesson.id}` })),
+]);
 const resultIcons = { course: GraduationCap, path: Route, lesson: BookOpen, lab: FlaskConical };
 const pageSize = emptyBrowseState().limit;
 
@@ -131,7 +136,7 @@ export function BrowseCatalog({
 }: BrowseProps) {
   const { lessons, storageNotice } = useLearningStore();
   const items = useMemo(
-    () => buildBrowseCatalog(home, course, lessons, dynamicProgrammingLessons),
+    () => [...kitItems.filter((item) => item.kind === "course"), ...buildBrowseCatalog(home, course, lessons, plainDPLessons), ...kitItems.filter((item) => item.kind === "lesson")],
     [home, course, lessons],
   );
   const subjects = useMemo(() => [...new Set(items.map((item) => item.subject))].sort(), [items]);

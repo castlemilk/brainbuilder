@@ -2,6 +2,10 @@ import { dynamicProgrammingLessons } from "./content/dynamic-programming";
 export { dynamicProgrammingLessons } from "./content/dynamic-programming";
 export type { DPBoard, DPCellValue, DPChallenge, DPChallengeEvidence, DPLesson, DPTraceStep, DPWorkshopState } from "./dp-types";
 export * from "./dp-workshop";
+export { plainStages, plainWorkshops, type PlainWorkshop } from "./dp-plain";
+import { plainLesson } from "./dp-plain-challenges";
+/** The same workshops in everyday words: what the web shows. */
+export const plainDPLessons = dynamicProgrammingLessons.map(plainLesson);
 
 export const dynamicProgrammingStages = [
   { id: 1 as const, title: "Define the state", summary: "Name the subproblem, establish its base, and replace repeated recursion with reusable answers." },

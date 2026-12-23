@@ -66,7 +66,7 @@ describe("courseware framework", () => {
     const lesson = findLesson(course, "binary-search-invariants");
     const interactions = findInteractiveBlocks(course);
 
-    expect(lesson?.title).toBe("Binary Search Invariants");
+    expect(lesson?.title).toBe("The promise in a search");
     expect(lesson?.blocks.some((block) => block.kind === "diagram" && block.renderer.family === "d3")).toBe(true);
     expect(interactions.map((block) => block.id)).toEqual(expect.arrayContaining([
       "binary-search-window",

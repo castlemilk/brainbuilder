@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Check, ChevronRight, UserRound } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, UserRound, Settings } from "../design/icons/glyphs";
 import {
   learnerObjectives, profileValidation, toggleLearnerObjective,
   type LearnerProfile, type LearnerObjectiveId,
@@ -76,7 +76,7 @@ export function ProfilePage({ profile, notice, initialEditing = false, onSave, o
       )}
       <footer className="profile-footer">
         {!notice.text && <p>Profile details stay on this device.</p>}
-        <ActionLink variant="quiet" href="/settings" onNavigate={onNavigate}>Settings</ActionLink>
+        <ActionLink variant="quiet" href="/settings" onNavigate={onNavigate}><Settings size={20} />Settings</ActionLink>
       </footer>
     </AccountPage>
   );

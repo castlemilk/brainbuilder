@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "../design/icons/glyphs";
 import {
   emptyFeedProfile,
   feedProfileKey,
@@ -157,7 +157,7 @@ export function InterestPicker({
       <p className="feed-local-note">Your choices stay on this device.</p>
       <div className="interest-actions">
         <button className="micro-button primary" onClick={submit}>
-          {selected.size ? "Build my feed" : "Show all subjects"}
+          {selected.size ? "Save my picks" : "Show all subjects"}
           <ArrowRight size={16} />
         </button>
         <button className="micro-button quiet" onClick={onCancel}>

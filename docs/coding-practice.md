@@ -32,3 +32,19 @@ Regenerate with `node packages/learning-model/scripts/generate-coding-public.mjs
 The server accepts a problem id, language, source, and `sample`/`submit` mode at `POST /api/code/run`. Tests and expected outputs are chosen on the server. It never executes learner code inside the API or app process. Public cases and private cases use separate disposable execution containers so private arguments cannot reach public output through a shared worker. Private diagnostics and stdout are not returned.
 
 Execution uses network-denied non-root containers with a read-only root filesystem, dropped capabilities, seccomp, a small temporary filesystem, concurrency/rate limits, process limits, and time/memory/output limits. Production creates jobs in a dedicated restricted Kubernetes namespace. The cluster currently uses standard containers sharing the node kernel; a configured gVisor/Kata RuntimeClass can provide an additional isolation boundary. The deployment guide documents this limit and the required network-policy enforcement.
+
+## Languages
+
+Every problem and every algorithm in the explorer can be written in JavaScript, TypeScript, Python, Java, C++ or Go. The choice is kept as `brainbuilder.code-language`, and each language has its own draft.
+
+| Language | Runs and draws in the page | "Check it" on the server |
+| --- | --- | --- |
+| JavaScript, Python | Yes | Yes |
+| TypeScript | Yes, with its types rubbed out | Yes, sent as JavaScript with its types rubbed out |
+| Java, C++, Go | Yes | Yes, once the server has been released with them. The page asks `GET /api/code/health` which languages the server takes, and until it lists these three it says so and shows no button |
+
+The page runs all six with its own interpreters (`packages/courseware/src/runner`). There's no compiler, so types aren't checked, and only the parts of each language that these problems need are there. Anything else gets a plain message that names it.
+
+On the server they're compiled and run for real. `docs/code-execution.md` says how, and how to check them.
+
+The worked answers for the four newer languages are in `packages/courseware/src/answers`, and the explorer's code is in `packages/courseware/src/explorer/code`. `node --experimental-strip-types --no-warnings scripts/check-answers.mjs` in `packages/courseware` compiles every one with the real tools and runs it against every example. Run it after changing any of them. It needs `javac`, `g++`, `go` and `tsc`.

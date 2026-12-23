@@ -66,9 +66,9 @@ async function swipeUp(page: Page, target: Locator) {
   }
 }
 
-test("home opens a finite learning session and skipping never becomes a checked answer", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("link", { name: "Open scrolling lessons", exact: true }).click();
+test("Explore opens a finite learning session and skipping never becomes a checked answer", async ({ page }) => {
+  await page.goto("/explore");
+  await page.getByRole("main").getByRole("link", { name: /^Scrolling lessons/ }).click();
   await expect(page).toHaveURL(/\/learn\/scroll(?:\?.*)?$/);
   await expectCard(page, "discover-linear");
 
@@ -87,8 +87,8 @@ test("home opens a finite learning session and skipping never becomes a checked 
   await expect(card(page)).toContainText(/no later check yet/i);
   await expect(page.getByRole("button", { name: "Next card", exact: true })).toBeDisabled();
   await card(page).getByRole("button", { name: "Save and leave", exact: true }).click();
-  await expect(page).toHaveURL(/\/$/);
-  await page.getByRole("link", { name: "Open scrolling lessons", exact: true }).click();
+  await expect(page).toHaveURL(/\/explore$/);
+  await page.getByRole("main").getByRole("link", { name: /^Scrolling lessons/ }).click();
   await expectCard(page, "path-close");
   await page.getByRole("button", { name: "Open the full course", exact: true }).click();
   await expect(page).toHaveURL(/\/courses\/algorithms-data-structures$/);

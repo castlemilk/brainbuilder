@@ -5,141 +5,105 @@ import { intuitionTopics, type IntuitionPuzzle } from "@brainbuilder/courseware"
 import { IntuitionLesson, IntuitionWorkshop, intuitionStorageKey } from "./IntuitionWorkshop";
 
 beforeEach(() => localStorage.clear());
-const escape = (label: string) => label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-function openGame() { fireEvent.click(screen.getByRole("button", { name: "Play the intuition game" })); }
-function tileButton(puzzle: IntuitionPuzzle, id: string) {
-  const label = puzzle.board.tiles.find(tile => tile.id === id)!.label;
-  return within(screen.getByRole("group", { name: "Game board tiles" })).getByRole("button", { name: new RegExp(`^${escape(label)}(?:\\s|$)`) });
-}
+const tiles = () => screen.getByRole("group", { name: /^Pick/ });
+const tileButton = (puzzle: IntuitionPuzzle, id: string) => within(tiles()).getAllByRole("button")[puzzle.board.tiles.findIndex((tile) => tile.id === id)]!;
+const press = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
 function chooseAnswer(puzzle: IntuitionPuzzle) {
   for (const id of puzzle.answer) fireEvent.click(tileButton(puzzle, id));
-  fireEvent.click(screen.getByRole("button", { name: "Check reasoning" }));
+  press("Check it");
 }
+const saved = (topic = intuitionTopics[0]!) => JSON.parse(localStorage.getItem(intuitionStorageKey(topic))!);
 
-describe("optional intuition decision games", () => {
-  it("shows the analogy, bridge, and limitation before expanding any game", () => {
-    const topic = intuitionTopics[0]!;
+describe("boards to solve", () => {
+  it("waits to be asked, explains a mistake, and remembers what happened after starting again", () => {
+    const topic = intuitionTopics[0]!, puzzle = topic.puzzles[0]!;
+    const wrong = puzzle.board.tiles.find((tile) => !puzzle.answer.includes(tile.id))!;
     render(<IntuitionWorkshop topic={topic} />);
-    expect(screen.getByText(topic.eli5)).toBeInTheDocument();
-    expect(screen.getByText(topic.bridge, { exact: false })).toBeInTheDocument();
-    expect(screen.getByText(topic.analogyLimit, { exact: false })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Play the intuition game" })).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("group", { name: "Game board tiles" })).not.toBeInTheDocument();
-    expect(screen.getByText(`0 of ${topic.puzzles.length} boards passed`)).toBeInTheDocument();
-  });
-
-  it("requires an explicit check, explains a mistake, and preserves evidence on restart", () => {
-    const topic = intuitionTopics[0]!;
-    const puzzle = topic.puzzles[0]!;
-    const wrong = puzzle.board.tiles.find(tile => !puzzle.answer.includes(tile.id))!;
-    render(<IntuitionWorkshop topic={topic} />);
-    openGame();
-    const rounds = within(screen.getByRole("group", { name: "Intuition game rounds" }));
-    expect(rounds.getByRole("button", { name: /2\. Apply/ })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Check reasoning" })).toBeDisabled();
+    const rounds = within(screen.getByRole("group", { name: "Boards" }));
+    expect(rounds.getByRole("button", { name: /^2\./ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Check it" })).toBeDisabled();
     fireEvent.click(tileButton(puzzle, wrong.id));
     expect(tileButton(puzzle, wrong.id)).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: "Next board" })).toBeDisabled();
-    fireEvent.click(screen.getByRole("button", { name: "Check reasoning" }));
+    expect(screen.queryByRole("button", { name: "Next board" })).toBeNull();
+    press("Check it");
     expect(screen.getByRole("status")).toHaveTextContent(puzzle.misconception);
-    fireEvent.click(screen.getByRole("button", { name: "Restart this board" }));
-    expect(screen.getByText("1 attempt")).toBeInTheDocument();
+    press("Start this one again");
+    expect(screen.getByText("1 go so far.")).toBeInTheDocument();
     chooseAnswer(puzzle);
-    expect(screen.getByText("Passed after another attempt, without help.")).toBeInTheDocument();
-    expect(rounds.getByRole("button", { name: /2\. Apply/ })).toBeEnabled();
-    expect(rounds.getByRole("button", { name: /3\. New case/ })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Board passed" })).toBeDisabled();
-    fireEvent.click(screen.getByRole("button", { name: "Restart this board" }));
-    expect(screen.getByText(`1 of ${topic.puzzles.length} boards passed`)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Check reasoning" })).toBeDisabled();
-    const saved = JSON.parse(localStorage.getItem(intuitionStorageKey(topic))!);
-    expect(saved.attempts[0]).toBe(2);
-    expect(saved.firstAttemptCorrect[0]).toBe(false);
-    expect(saved.solved[0]).toBe(true);
-    expect(saved.roundSolved).toBe(false);
+    expect(screen.getByText("Done, in 2 goes.")).toBeInTheDocument();
+    expect(rounds.getByRole("button", { name: /^2\./ })).toBeEnabled();
+    expect(rounds.getByRole("button", { name: /^3\./ })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Check it" })).toBeNull();
+    press("Start this one again");
+    expect(rounds.getByRole("button", { name: /^1\..*Done/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Check it" })).toBeDisabled();
+    expect(saved()).toMatchObject({ roundSolved: false });
+    expect([saved().attempts[0], saved().firstAttemptCorrect[0], saved().solved[0]]).toEqual([2, false, true]);
   });
 
-  it("saves hints and reveals without passing, then restores them after remount", () => {
+  it("keeps hints and answers shown without counting them as solved, and restores them", () => {
     const topic = intuitionTopics[0]!;
-    const rendered = render(<IntuitionWorkshop topic={topic} />);
-    openGame();
-    fireEvent.click(screen.getByRole("button", { name: "Show hint" }));
-    fireEvent.click(screen.getByRole("button", { name: "Show solution" }));
-    expect(screen.getByText(`0 of ${topic.puzzles.length} boards passed`)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Next board" })).toBeDisabled();
-    expect(JSON.parse(localStorage.getItem(intuitionStorageKey(topic))!)).toMatchObject({ roundSolved: false, attempts: [0, 0, 0], hintsUsed: [true, false, false], revealed: [true, false, false] });
-    rendered.unmount();
+    const first = render(<IntuitionWorkshop topic={topic} />);
+    press("Give me a hint");
+    expect(screen.getByText(topic.puzzles[0]!.hint, { exact: false })).toBeInTheDocument();
+    press("Show me");
+    expect(screen.queryByRole("button", { name: "Next board" })).toBeNull();
+    expect(saved()).toMatchObject({ roundSolved: false, attempts: [0, 0, 0], hintsUsed: [true, false, false], revealed: [true, false, false] });
+    first.unmount();
     render(<IntuitionWorkshop topic={topic} />);
-    openGame();
-    expect(screen.getByRole("button", { name: "Solution shown" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Show me" })).toBeNull();
     for (const id of topic.puzzles[0]!.answer) expect(tileButton(topic.puzzles[0]!, id)).toHaveAttribute("aria-pressed", "true");
-    fireEvent.click(screen.getByRole("button", { name: "Check reasoning" }));
-    expect(screen.getByText("Passed with help recorded.")).toBeInTheDocument();
+    press("Check it");
+    expect(screen.getByText("Done, with some help.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Next board" })).toBeEnabled();
     expect(localStorage.getItem("brainbuilder.course-enrollments")).toBeNull();
     expect(localStorage.getItem("brainbuilder.coding.progress.v1")).toBeNull();
   });
 
-  it("uses the same semantic tile actions from the keyboard and moves focus to the next board", async () => {
-    const user = userEvent.setup();
-    const topic = intuitionTopics[0]!;
+  it("works from the keyboard, and moves to the next board's name", async () => {
+    const user = userEvent.setup(), topic = intuitionTopics[0]!;
     render(<IntuitionWorkshop topic={topic} />);
-    const opener = screen.getByRole("button", { name: "Play the intuition game" });
-    opener.focus();
-    await user.keyboard("{Enter}");
-    expect(opener).toHaveAttribute("aria-expanded", "true");
     for (const id of topic.puzzles[0]!.answer) {
       const tile = tileButton(topic.puzzles[0]!, id);
       tile.focus();
       await user.keyboard(" ");
       expect(tile).toHaveAttribute("aria-pressed", "true");
     }
-    screen.getByRole("button", { name: "Check reasoning" }).focus();
+    screen.getByRole("button", { name: "Check it" }).focus();
     await user.keyboard("{Enter}");
     screen.getByRole("button", { name: "Next board" }).focus();
     await user.keyboard("{Enter}");
     expect(screen.getByRole("heading", { name: topic.puzzles[1]!.title })).toHaveFocus();
   });
 
-  it("opts in only known lessons, including the DP knapsack workshop", () => {
-    const topic = intuitionTopics.find(item => item.dpLessonIds?.includes("dp-knapsack"))!;
-    const rendered = render(<IntuitionLesson lessonId="an-unrelated-lesson" />);
-    expect(rendered.container).toBeEmptyDOMElement();
-    rendered.rerender(<IntuitionLesson lessonId="dp-knapsack" />);
-    expect(screen.getByRole("region", { name: `${topic.title} intuition` })).toBeInTheDocument();
+  it("shows only for lessons that have boards, the knapsack workshop among them", () => {
+    const view = render(<IntuitionLesson lessonId="an-unrelated-lesson" />);
+    expect(view.container).toBeEmptyDOMElement();
+    view.rerender(<IntuitionLesson lessonId="dp-knapsack" />);
+    expect(screen.getByRole("region", { name: "Three boards to solve" })).toBeInTheDocument();
   });
 
-  it("keeps controls playable when device storage fails", () => {
+  it("carries on when the device can't store anything", () => {
     const topic = intuitionTopics[0]!;
     const save = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("Storage is unavailable"); });
     try {
       render(<IntuitionWorkshop topic={topic} />);
-      openGame();
-      expect(screen.getByText(/device storage is unavailable/i)).toBeInTheDocument();
+      expect(screen.getByText(/leave this page open/i)).toBeInTheDocument();
       chooseAnswer(topic.puzzles[0]!);
       expect(screen.getByRole("button", { name: "Next board" })).toBeEnabled();
-      expect(screen.getByText(`1 of ${topic.puzzles.length} boards passed`)).toBeInTheDocument();
     } finally { save.mockRestore(); }
   });
 
-  it.each(intuitionTopics)("plays all three boards through actual controls: $title", topic => {
+  it.each(intuitionTopics)("solves all three through the real buttons: $title", (topic) => {
     render(<IntuitionWorkshop topic={topic} />);
-    openGame();
-    for (let index = 0; index < topic.puzzles.length; index++) {
-      const puzzle = topic.puzzles[index]!;
+    topic.puzzles.forEach((puzzle, index) => {
       expect(screen.getByRole("heading", { name: puzzle.title })).toBeInTheDocument();
       chooseAnswer(puzzle);
       expect(screen.getByRole("status")).toHaveTextContent(puzzle.success);
-      expect(screen.getByText("Correct on your first attempt, without help.")).toBeInTheDocument();
-      if (index < topic.puzzles.length - 1) fireEvent.click(screen.getByRole("button", { name: "Next board" }));
-    }
-    expect(screen.getByRole("heading", { name: "All boards passed" })).toBeInTheDocument();
-    expect(screen.getByText(`${topic.puzzles.length} of ${topic.puzzles.length} correct on the first attempt without help.`)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Close the game" }));
-    expect(screen.queryByRole("group", { name: "Game board tiles" })).not.toBeInTheDocument();
-    openGame();
-    expect(screen.getByRole("heading", { name: "All boards passed" })).toBeInTheDocument();
+      expect(screen.getByText("Right first time.")).toBeInTheDocument();
+      if (index < topic.puzzles.length - 1) press("Next board");
+    });
+    expect(screen.getByRole("heading", { name: "All three done" })).toBeInTheDocument();
     expect(localStorage.getItem("brainbuilder.course-enrollments")).toBeNull();
     expect(localStorage.getItem("brainbuilder.coding.progress.v1")).toBeNull();
   });

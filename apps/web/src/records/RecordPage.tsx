@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "../design/icons/glyphs";
 import { useEffect, useId, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import { ActionLink, ChoiceGroup } from "../design/components";
 import { ScreenState } from "../states/ScreenState";

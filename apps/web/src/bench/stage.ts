@@ -41,6 +41,8 @@ export class Stage {
   onGrab: (hits: Intersection[]) => boolean = () => false;
   onDrag: (dx: number, dy: number) => void = () => {};
   onRelease: () => void = () => {};
+  /** Finish every tween at once. Pressing a key while something runs skips to the end of it. */
+  hurry = false;
 
   private readonly tweens = new Set<Tween>();
   private readonly ray = new Raycaster();
@@ -57,6 +59,9 @@ export class Stage {
   private disposed = false;
   private last = 0;
   private request = 0;
+  /** Goes up when the device can't keep up: first fewer pixels, then no shadows. */
+  private thrift = 0;
+  private late = 0;
 
   constructor(private readonly canvas: HTMLCanvasElement, private readonly options: StageOptions = {}) {
     this.yaw = options.yaw ?? 0.35;
@@ -124,7 +129,7 @@ export class Stage {
     const height = this.canvas.clientHeight || 1;
     this.width = width;
     this.height = height;
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width < 700 ? 1.75 : 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, [width < 700 ? 1.75 : 2, 1, 0.7][this.thrift]));
     this.renderer.setSize(width, height, false);
     const { left, right, top, bottom } = this.insets;
     const freeWidth = Math.max(60, width - left - right);
@@ -136,6 +141,10 @@ export class Stage {
     this.camera.updateProjectionMatrix();
   }
 
+  setRatio(ratio: number) {
+    this.options.ratio = ratio;
+    this.resize();
+  }
   /** Tell the camera which parts of the canvas are covered by panels. */
   setInsets(insets: Partial<Insets>) {
     this.insets = { left: 0, right: 0, top: 0, bottom: 0, ...insets };
@@ -143,8 +152,10 @@ export class Stage {
   }
 
   tween(seconds: number, apply: (t: number) => void, ease = easeInOut) {
+    // With reduced motion things are simply where they end up.
+    if (this.reducedMotion) { apply(1); return Promise.resolve(); }
     return new Promise<void>((done) => {
-      this.tweens.add({ time: 0, seconds: this.reducedMotion ? 0.001 : seconds, apply, ease, done });
+      this.tweens.add({ time: 0, seconds, apply, ease, done });
     });
   }
   wait(seconds: number) {
@@ -169,7 +180,7 @@ export class Stage {
 
   frame(seconds: number) {
     for (const tween of [...this.tweens]) {
-      tween.time += seconds;
+      tween.time += this.hurry ? seconds * 12 : seconds;
       const t = clamp(tween.time / tween.seconds);
       tween.apply(tween.ease(t));
       if (t >= 1) {
@@ -198,10 +209,20 @@ export class Stage {
   private readonly loop = (now: number) => {
     if (this.disposed) return;
     this.request = requestAnimationFrame(this.loop);
-    const seconds = Math.min(0.05, (now - (this.last || now)) / 1000);
+    const passed = (now - (this.last || now)) / 1000;
     this.last = now;
-    if (this.visible && !document.hidden) this.frame(seconds);
+    if (!this.visible || document.hidden) return;
+    this.frame(Math.min(0.1, passed));
+    // A pause of a second or more is a hidden tab or a busy page, not a slow one.
+    this.late = passed > 0.055 && passed < 1 ? this.late + 1 : Math.max(0, this.late - 1);
+    if (this.late > 14 && this.thrift < 2) this.economise();
   };
+  private economise() {
+    this.thrift += 1;
+    this.late = 0;
+    if (this.thrift === 2) this.scene.traverse((node) => { if (node instanceof DirectionalLight) node.castShadow = false; });
+    this.resize();
+  }
 
   private hits(event: PointerEvent) {
     const box = this.canvas.getBoundingClientRect();

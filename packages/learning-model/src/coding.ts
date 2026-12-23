@@ -1,6 +1,9 @@
+import { plainProblems } from "./coding-plain";
 import catalog from "./coding-public-catalog.json";
 
 export type CodingLanguage = "javascript" | "python";
+/** Everything the server's checker can be built to run. Ask `checkedLanguages` which of them a server has today. */
+export type CheckedLanguage = CodingLanguage | "java" | "cpp" | "go";
 export type CodingDifficulty = "Easy" | "Medium" | "Hard";
 
 export interface CodingProblem {
@@ -9,6 +12,8 @@ export interface CodingProblem {
   category: string;
   difficulty: CodingDifficulty;
   summary: string;
+  /** What it asks, in a sentence or two. `prompt` is the exact version. */
+  ask: string;
   prompt: string;
   objectives: string[];
   constraints: string[];
@@ -28,7 +33,7 @@ export interface CodingProblem {
 
 export interface CodingRunRequest {
   problemId: string;
-  language: CodingLanguage;
+  language: CheckedLanguage;
   code: string;
   mode: "sample" | "submit";
 }
@@ -44,7 +49,8 @@ export interface CodingRunResult {
 }
 
 /** The generated learner catalog excludes private test inputs and answers. */
-export const codingProblems = catalog as CodingProblem[];
+/** The catalogue holds the exact task and its checks. The name, the question and the hints are said plainly. */
+export const codingProblems: CodingProblem[] = (catalog as Omit<CodingProblem, "ask">[]).map((problem) => { const { title, ask, hints } = plainProblems[problem.id]; return { ...problem, title, ask, hints: [...hints] }; });
 export const codingCategories = [...new Set(codingProblems.map((problem) => problem.category))];
 
 export function findCodingProblem(id: string): CodingProblem | undefined {

@@ -120,6 +120,32 @@ func TestCallerCannotProvideTestsOrOversizedCode(t *testing.T) {
 		t.Fatal("oversized code accepted")
 	}
 }
+func TestEveryLanguageReachesTheWorker(t *testing.T) {
+	for _, language := range Languages {
+		f := &fakeExecutor{outputs: []Output{{Actual: json.RawMessage(`5`)}}}
+		w := call(testService(t, f), `{"problemId":"sum","language":"`+language+`","mode":"sample","code":"x"}`)
+		if w.Code != 200 || f.input.Language != language {
+			t.Errorf("%s: %s", language, w.Body.String())
+		}
+	}
+}
+func TestCompileErrorIsSaidOnceAndSkipsThePrivateContainer(t *testing.T) {
+	f := &fakeExecutor{outputs: []Output{{Refused: true, Error: "Solution.java:2: error: cannot find symbol"}}}
+	w := call(testService(t, f), `{"problemId":"sum","language":"java","mode":"submit","code":"x"}`)
+	var response Response
+	if err := json.Unmarshal(w.Body.Bytes(), &response); err != nil {
+		t.Fatal(err)
+	}
+	if response.Status != "error" || response.Passed != 0 || response.Total != 2 || !strings.Contains(response.Error, "Solution.java:2") {
+		t.Fatalf("unexpected response: %+v", response)
+	}
+	if len(f.calls) != 1 {
+		t.Fatal("started a private container for code that doesn't compile")
+	}
+	if response.Results[1].Error != "Hidden test could not complete." {
+		t.Fatal("private case said more than it should")
+	}
+}
 func TestTimeoutAndConcurrency(t *testing.T) {
 	f := &fakeExecutor{outputs: []Output{{Timeout: true, Error: "Time limit exceeded."}, {Actual: json.RawMessage(`108`)}}}
 	s := testService(t, f)

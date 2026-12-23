@@ -1,5 +1,5 @@
 import { useReducer, useRef } from "react";
-import { ArrowRight, Eye, Lightbulb, RotateCcw } from "lucide-react";
+import { ArrowRight, Eye, Lightbulb, RotateCcw } from "../../design/icons/glyphs";
 import {
   actOnProbabilityLab,
   createProbabilityLab,

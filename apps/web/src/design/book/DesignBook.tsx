@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { casings, designPrinciples, foundation, machineStates, machineStateText, partIds, parts, vocabulary, type CasingId, type PartId } from "@brainbuilder/design-system";
 import { PartBench, useReducedMotion } from "../../bench/PartBench";
 import { ScreenState, StateNotice } from "../../states/ScreenState";
@@ -6,9 +6,11 @@ import { AnswerGroup, Button, ChoiceGroup, HintDisclosure, SearchField, TaskChec
 import { Apprentice, type Mood } from "../workshop/Apprentice";
 import { BrandLockup, BrandMark, MarkLoader } from "../workshop/Brand";
 import { BenchCard, CasingPicker, Dial, Lamp, PartBox, PartImage, ShelfTile, StepTube } from "../workshop/Machines";
+import { Chapter, chapters, slug } from "./Chapter";
+import { Arriving, Courses, Diagrams } from "./CourseChapters";
+import { ForYou } from "./FeedChapter";
+import { Icons } from "./IconChapter";
 import "./book.css";
-
-const chapters = ["Logo", "Colour", "Type", "Controls", "Machines", "Lessons", "Motion", "Apprentice", "Screens", "Words"] as const;
 
 /** The design system, shown with the components the product uses. Example data only; nothing here is saved. */
 export function DesignBook() {
@@ -18,7 +20,7 @@ export function DesignBook() {
   return <div className="bb-system bk" data-bb-theme={theme === "system" ? undefined : theme}>
     <header className="bk-hero">
       <PartBench part={part} casing={casing} insets={(width, height) => (width > 900 ? { left: width * 0.36, right: 24, top: 70, bottom: 150 } : { top: 150, bottom: Math.min(330, height * 0.44) })}>
-        <div className="bk-top"><BrandLockup ink="reversed" height={34} /><nav aria-label="Chapters">{chapters.map((chapter) => <a key={chapter} href={`#${chapter.toLowerCase()}`}>{chapter}</a>)}</nav></div>
+        <div className="bk-top"><BrandLockup ink="reversed" height={34} /><nav aria-label="Chapters">{chapters.map((chapter) => <a key={chapter} href={`#${slug(chapter)}`}>{chapter}</a>)}</nav></div>
         <h1>Everything is built from twelve parts</h1>
         <div className="bk-rail" role="group" aria-label="Pick a part">{partIds.map((id) => <button key={id} type="button" aria-pressed={part === id} aria-label={parts[id].name} title={parts[id].name} onClick={() => setPart(id)}><PartImage part={id} size={72} /></button>)}</div>
       </PartBench>
@@ -29,18 +31,19 @@ export function DesignBook() {
       <Colour />
       <Type />
       <Controls theme={theme} setTheme={setTheme} />
+      <Icons />
       <Machines casing={casing} setCasing={setCasing} />
       <Lessons />
+      <Courses />
+      <Diagrams />
+      <Arriving />
+      <ForYou />
       <Motion />
       <Workmate casing={casing} />
       <Screens casing={casing} />
       <Words />
     </main>
   </div>;
-}
-
-function Chapter({ title, intro, children, className = "" }: { title: (typeof chapters)[number]; intro: string; children: ReactNode; className?: string }) {
-  return <section id={title.toLowerCase()} className={`bk-chapter ${className}`}><div className="bk-intro"><h2>{title}</h2><p>{intro}</p></div>{children}</section>;
 }
 
 function Logo() {
@@ -122,7 +125,7 @@ function Lessons() {
   const [answer, setAnswer] = useState("");
   const [checked, setChecked] = useState(false);
   const [box, setBox] = useState(false);
-  return <Chapter title="Lessons" intro="Every lesson follows the same order: watch it work, take the controls, break it, open it up, use it somewhere else.">
+  return <Chapter title="Lessons" intro="A machine lesson follows the same order every time: watch it work, take the controls, break it, open it up, use it somewhere else.">
     <div className="bk-lesson">
       <div className="bk-lesson-panel bb-on-surface"><StepTube steps={7} current={3} />
         <AnswerGroup label="The scale is level. What decides now?" options={[{ value: "a", label: "The side with bigger marbles" }, { value: "b", label: "Nothing, until you move a dial" }, { value: "c", label: "Whichever side was heavier before" }]} value={answer} onChange={(value) => { setAnswer(value); setChecked(false); }} />
@@ -177,7 +180,7 @@ function Screens({ casing }: { casing: CasingId }) {
     <div className="bk-screens">
       <figure><div className="bk-phone"><div className="bk-phone-bar"><BrandMark size={30} /><Apprentice size={38} decorative casing={foundation.casing[casing]} /></div>
         <BenchCard part="scale" title="Teach it to choose" steps={7} current={3} action={{ label: "Carry on" }}>Your sorter still throws out soft ones. One dial fixes it.</BenchCard>
-        <h3>Got a minute?</h3><PartBox part="queue" title="Who gets served next?" minutes={1} onOpen={() => {}} /></div><figcaption><strong>Bench</strong>One thing to carry on with, and one small thing for a spare minute.</figcaption></figure>
+        <h3>Something’s drifting</h3><PartBox part="queue" title="Retune the supper queue" minutes={1} onOpen={() => {}} /></div><figcaption><strong>Bench</strong>One thing to carry on with, and one small thing that needs a hand.</figcaption></figure>
       <figure><div className="bk-phone bk-phone-field"><div className="bk-phone-scene"><StepTube steps={7} current={3} /><PartImage part="scale" size={300} /></div><div className="bk-phone-sheet"><h3>Turn softness up until it keeps the soft one</h3><div className="bk-row"><Dial label="Softness counts" value={4} onChange={() => {}} /><Button>Run a peach</Button></div></div></div><figcaption><strong>Lesson</strong>The machine gets the space. Controls sit under the thumb.</figcaption></figure>
       <figure><div className="bk-phone"><h3 className="bk-phone-title">Your shelf</h3><p>Five machines. One needs a retune.</p><div className="bb-shelf"><ShelfTile part="stack" title="Undo tube" state="drifting" casing={casing} /><ShelfTile part="scale" title="Peach sorter" state="running" casing={casing} /><ShelfTile part="columns" title="Half and half" state="running" casing={casing} /><ShelfTile part="tree" title="Twenty questions" state="building" casing={casing} /></div></div><figcaption><strong>Shelf</strong>What you’ve built, in your colour. The drifting one comes first.</figcaption></figure>
     </div>

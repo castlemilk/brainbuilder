@@ -1,6 +1,6 @@
 import "./catalogue.css";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw } from "./icons/glyphs";
 import { searchWindowStudy as study, searchHintItems, studyChoiceItems } from "@brainbuilder/design-system";
 import { usePreferences } from "../settings/Preferences";
 import { ActionLink, Button, ChoiceGroup, HintDisclosure, PageHeader, TaskCheck } from "./components";

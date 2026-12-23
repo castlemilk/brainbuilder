@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Check, Copy, Download, ExternalLink } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Copy, Download, ExternalLink } from "../design/icons/glyphs";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { buildMaterialPrompt, type MicroLesson } from "@brainbuilder/learning-model";
 import { LearningArtwork } from "../components/LearningArtwork";

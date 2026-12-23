@@ -8,6 +8,8 @@ import json
 import subprocess
 import sys
 
+from check_languages import ODD, worked_answers
+
 
 def run(image, language, code, function, args):
     payload = base64.b64encode(json.dumps({"language": language, "code": code, "functionName": function, "args": args}).encode()).decode()
@@ -38,6 +40,12 @@ def main():
         ("Read-only root", "python", "def check():\n    try:\n        open('/opt/forbidden','w').write('no')\n        return False\n    except OSError:\n        return True", [[]], lambda r: r[0]["actual"] is True),
         ("Network denied", "python", "import socket\ndef check():\n    try:\n        socket.create_connection(('1.1.1.1',80),timeout=0.2)\n        return False\n    except OSError:\n        return True", [[]], lambda r: r[0]["actual"] is True),
     ]
+    # Shared with check_languages.py, which can run them without the container.
+    cases += ODD
+    cases += [
+        ("Java can't reach the network or write outside scratch", "java", "class Solution { public int check() { int open = 0; try (var s = new java.net.Socket()) { s.connect(new java.net.InetSocketAddress(\"1.1.1.1\", 80), 200); open++; } catch (java.io.IOException e) {} try { new java.io.FileOutputStream(\"/opt/forbidden\").close(); open++; } catch (java.io.IOException e) {} return open; } }", [[]], lambda r: r[0]["actual"] == 0),
+        ("Scratch space still can't run a program", "cpp", "int check() { string at = string(getenv(\"TMPDIR\")) + \"/x\"; FILE* f = fopen(at.c_str(), \"w\"); fputs(\"#!/bin/sh\\nexit 7\\n\", f); fclose(f); if (system((\"chmod +x \" + at).c_str())) return -1; return system(at.c_str()) >> 8; }", [[]], lambda r: r[0]["actual"] == 126),
+    ]
     for label, language, code, args, verify in cases:
         result = run(opts.image, language, code, "check", args)
         if not verify(result):
@@ -48,9 +56,11 @@ def main():
         with open(opts.catalog) as source:
             catalog = json.load(source)
         failures = []
+        worked = worked_answers()
         for problem in catalog:
-            for language in ("javascript", "python"):
-                results = run(opts.image, language, problem["solutions"][language], problem["functionName"], [test["args"] for test in problem["tests"]])
+            for language in ("javascript", "python", "java", "cpp", "go"):
+                code = problem["solutions"].get(language) or worked[language][problem["id"]]["answer"]
+                results = run(opts.image, language, code, problem["functionName"], [test["args"] for test in problem["tests"]])
                 for test, result in zip(problem["tests"], results, strict=True):
                     if result["error"] or result["timeout"] or result["actual"] != test["expected"]:
                         failures.append((problem["id"], language, test["id"], result["error"] or "incorrect result"))
@@ -58,7 +68,7 @@ def main():
         if failures:
             print("Reference verification failures:", json.dumps(failures), file=sys.stderr)
             return 1
-        print("PASS all reference solutions:", len(catalog), "exercises in 2 languages", flush=True)
+        print("PASS all reference solutions:", len(catalog), "exercises in 5 languages", flush=True)
     print("PASS", passed, "container integration and isolation checks", flush=True)
     return 0
 

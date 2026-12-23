@@ -42,10 +42,10 @@ function oracle(root: Node | null, expectedKeys: number[]) {
       height = Math.max(height, depth);
       return;
     }
-    expect(node.key).toBeGreaterThan(lower);
-    expect(node.key).toBeLessThan(upper);
-    expect(node.right?.red ?? false).toBe(false);
-    expect(redParent && node.red).toBe(false);
+    // Asked of about 65,000 boxes, so these are plain checks that only reach for the test library when one is wrong.
+    if (!(node.key > lower && node.key < upper)) expect.fail(`${node.key} should be between ${lower} and ${upper}`);
+    if (node.right?.red) expect.fail(`${node.key} has a red link on its right`);
+    if (redParent && node.red) expect.fail(`${node.key} is red under red`);
     const next = blacks + (node.red ? 0 : 1);
     visit(node.left, lower, node.key, next, depth + 1, node.red);
     ordered.push(node.key);
@@ -73,8 +73,9 @@ describe("red-black insertion teaching material", () => {
         root = code.llrbInsert(root, key);
         expect(code.llrbInspect(root)).toEqual(oracle(root, inserted));
         expect(Array.from(code.llrbInorder(root))).toEqual([...new Set(inserted)].sort((a, b) => a - b));
-        for (const query of [-4, -3, 0, 0.25, 2, 5, 9, 27, 256])
-          expect(code.llrbHas(root, query), `${keys.join(",")} / ${query}`).toBe(inserted.includes(query));
+        // One comparison for all of them.
+        const queries = [-4, -3, 0, 0.25, 2, 5, 9, 27, 256];
+        expect(queries.map((query) => [query, code.llrbHas(root, query)]), keys.join(",")).toEqual(queries.map((query) => [query, inserted.includes(query)]));
         checkedPrefixes++;
       }
     }

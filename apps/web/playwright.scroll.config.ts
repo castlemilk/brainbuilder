@@ -5,7 +5,7 @@ const localChromium = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
 // The learning prototype is local-first and does not require the API server.
 export default defineConfig({
   testDir: "./tests",
-  testMatch: "scrolling-learning.spec.ts",
+  testMatch: ["scrolling-learning.spec.ts", "workshop.spec.ts"],
   timeout: 45_000,
   expect: { timeout: 8_000 },
   workers: 1,

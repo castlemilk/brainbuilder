@@ -29,6 +29,15 @@ export async function runCodingProblem(
   return body;
 }
 
+/** What this server can check today. A server that can't be reached, or is older than this question, gives nothing. */
+export async function checkedLanguages(apiUrl: string | undefined, options: { signal?: AbortSignal; fetcher?: typeof fetch } = {}): Promise<readonly string[] | undefined> {
+  try {
+    const response = await (options.fetcher ?? fetch)(`${(apiUrl ?? "").replace(/\/+$/, "")}/api/code/health`, { signal: options.signal });
+    const { languages } = await response.json() as { languages?: unknown };
+    return Array.isArray(languages) ? languages.filter((one): one is string => typeof one === "string") : undefined;
+  } catch { return undefined; }
+}
+
 export function isCodingRunResult(value: unknown): value is CodingRunResult {
   if (!value || typeof value !== "object") return false;
   const result = value as CodingRunResult;

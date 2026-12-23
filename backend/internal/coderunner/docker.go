@@ -78,7 +78,7 @@ func (d *DockerExecutor) Execute(ctx context.Context, input Input) ([]Output, er
 	return results, nil
 }
 func (d *DockerExecutor) Health(ctx context.Context) Health {
-	h := Health{Backend: "docker", Isolation: "hardened containers; shared host kernel", Languages: []string{"javascript", "python"}}
+	h := Health{Backend: "docker", Isolation: "hardened containers; shared host kernel", Languages: Languages}
 	if d.Runtime != "" {
 		h.Isolation = d.Runtime
 	}
@@ -96,5 +96,5 @@ func (*DisabledExecutor) Execute(context.Context, Input) ([]Output, error) {
 	return nil, errors.New("runner disabled")
 }
 func (*DisabledExecutor) Health(context.Context) Health {
-	return Health{Backend: "disabled", Languages: []string{"javascript", "python"}, Message: "Configure BRAINBUILDER_RUNNER=docker or kubernetes."}
+	return Health{Backend: "disabled", Languages: Languages, Message: "Configure BRAINBUILDER_RUNNER=docker or kubernetes."}
 }

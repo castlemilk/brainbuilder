@@ -16,8 +16,8 @@ spec:
         - path: {type: PathPrefix, value: /brainbuilder.learning.v1.LearningService}
         - path: {type: Exact, value: /healthz}
       timeouts:
-        request: 45s
-        backendRequest: 40s
+        request: 70s
+        backendRequest: 65s
       backendRefs: [{name: brainbuilder-api, port: 8080}]
     {{- if .Values.web.enabled }}
     - matches:

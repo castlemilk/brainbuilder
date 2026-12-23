@@ -1,19 +1,20 @@
+import { algorithmChapters, algorithmLesson } from "@brainbuilder/courseware/kit";
 import { expect, test, type Page } from "@playwright/test";
-import { navigateTo } from "./navigation";
+import { finishLesson, navigateTo, openLesson } from "./navigation";
 
 async function openCatalog(page: Page) {
-  await navigateTo(page, "For you");
-  await page.getByRole("link", { name: "Full course library" }).click();
+  await navigateTo(page, "Explore");
+  await page.getByRole("main").getByRole("link", { name: /^Every course/ }).click();
   await expect(page).toHaveURL(/\/browse$/);
   await expect(page.getByRole("heading", { name: "Browse", exact: true })).toBeVisible();
 }
 
 test("learner can navigate the SPA, drill into topics, study, and practice", async ({ page }, testInfo) => {
+  test.setTimeout(120_000);
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { name: "Cut the search in half", level: 1 })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Start this session" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Explore the practice labs" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "There’s an empty head on the bench", level: 1 })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Build the first machine" })).toBeVisible();
 
   if (testInfo.project.name.includes("desktop")) {
     await expect(page.getByText("Synced to API")).toBeVisible();
@@ -43,42 +44,18 @@ test("learner can navigate the SPA, drill into topics, study, and practice", asy
   await page.getByRole("link", { name: /open algorithms & data structures course/i }).click();
   await expect(page).toHaveURL(/\/courses\/algorithms-data-structures$/);
   await expect(page.getByRole("heading", { level: 1, name: /algorithms & data structures/i })).toBeVisible();
-  const outline = page.getByRole("region", { name: "Course units" });
-  const units = await outline.locator("details").count();
-  const lessons = await outline.locator("details a").count();
-  expect(units).toBeGreaterThan(0);
-  expect(lessons).toBeGreaterThan(units);
-  await expect(page.getByText(`${units} units`, { exact: true })).toBeVisible();
-  await expect(page.getByText(`${lessons} micro lessons`, { exact: true })).toBeVisible();
-  await page.getByText("What you’ll learn", { exact: true }).click();
-  await expect(page.getByText(/reason about complexity with concrete growth models/i)).toBeVisible();
-  await outline.getByText("Sorting, Searching & Selection", { exact: true }).click();
-
-  await page.getByRole("link", { name: /binary search invariants/i }).click();
-  await expect(page).toHaveURL(/\/courses\/algorithms-data-structures\/lessons\/binary-search-invariants$/);
-  await expect(page.getByRole("img", { name: /d3 binary search window/i })).toBeVisible();
-  await page.getByRole("button", { name: /next search step/i }).click();
-  const answer = page.getByRole("radio", { name: /keep the target inside/i });
-  await answer.check();
-  await page.getByRole("article").filter({ has: answer }).getByRole("button", { name: "Check answer" }).click();
-  await expect(page.getByText(/right.*remaining sorted window/i)).toBeVisible();
-
-  await page.getByRole("link", { name: "Course outline" }).click();
-  await outline.getByText("Trees & Heaps", { exact: true }).click();
-  await outline.getByRole("link", { name: /tree rotations/i }).click();
-  await expect(page).toHaveURL(/\/courses\/algorithms-data-structures\/lessons\/tree-rotations$/);
-  await expect(page.getByRole("img", { name: /three tree rotation scene/i })).toBeVisible();
-  await page.getByRole("button", { name: /rotate left/i }).click();
-  await expect(page.getByText(/inorder preserved/i)).toBeVisible();
-  const threeCanvasHasPixels = await page.locator("canvas[data-renderer='three']").evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL("image/png").length > 1000);
-  expect(threeCanvasHasPixels).toBe(true);
-
-  await page.getByRole("link", { name: "Course outline" }).click();
-  await outline.getByText("Dynamic Programming & Greedy Strategy", { exact: true }).click();
-  await outline.getByRole("link", { name: /dp grid fill/i }).click();
-  await expect(page.getByRole("img", { name: /dp grid fill/i })).toBeVisible();
-  await page.getByRole("button", { name: /fill next cell/i }).click();
-  await expect(page.getByText(/dependencies satisfied/i)).toBeVisible();
+  // Three lessons from three chapters, with a different sort of drawing in each.
+  for (const chapterId of ["searching", "trees", "dynamic"]) {
+    const { title: chapter, lessons } = algorithmChapters.find((one) => one.id === chapterId)!, id = lessons.find((one) => algorithmLesson(one)!.sections.some((section) => section.blocks.some((block) => block.kind === "walk")))!;
+    const section = page.locator("main details").filter({ has: page.locator("summary", { hasText: chapter }) }).first();
+    if (await section.getAttribute("open") === null) await section.locator("summary").click();
+    await section.locator(`a[href$="/lessons/${id}"]`).click();
+    await expect(page).toHaveURL(`/courses/algorithms-data-structures/lessons/${id}`);
+    await openLesson(page);
+    await page.getByRole("button", { name: "Next step" }).first().click();
+    await finishLesson(page, id);
+    await page.getByRole("link", { name: /^Back to Algorithms/ }).click();
+  }
 
   await openCatalog(page);
   await page.getByRole("searchbox", { name: /search all learning/i }).fill("tree");
@@ -149,7 +126,7 @@ test("learner can navigate the SPA, drill into topics, study, and practice", asy
   await expect(page).toHaveURL(/\/play\?lab=bubble-sort-lab$/);
   await page.getByRole("button", { name: "Select bar 1" }).click();
   await page.getByRole("button", { name: "Select bar 2" }).click();
-  await expect(page.getByText("swaps: 1")).toBeVisible();
+  await expect(page.getByText(/^Swapped bar 1 and bar 2/)).toBeVisible();
 
   const hasHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   expect(hasHorizontalOverflow).toBe(false);

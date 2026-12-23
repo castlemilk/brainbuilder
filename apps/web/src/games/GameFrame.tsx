@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
-import { ArrowRight, CheckCircle2, CircleAlert, Lightbulb, RotateCcw } from "lucide-react";
+import { ArrowRight, CheckCircle2, CircleAlert, Lightbulb, RotateCcw } from "../design/icons/glyphs";
 import { quickGames, type QuickGameId } from "@brainbuilder/learning-model";
 import { Button } from "../design/components";
 

@@ -168,7 +168,7 @@ describe("mixed stream", () => {
         onNavigate={vi.fn()}
       />,
     );
-    const read = within(screen.getByRole("article", { name: "Linear Search, Read & reflect" }));
+    const read = within(screen.getByRole("article", { name: "Linear search, Read & reflect" }));
     expect(
       read.getByRole("heading", {
         name: "When is linear search the right tool?",
@@ -188,7 +188,7 @@ describe("mixed stream", () => {
     expect(read.queryByText("Explain when linear search is the right tool")).not.toBeInTheDocument();
     expect(screen.queryByText(/0[123] · (Question|Explore|Answer)/)).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Slides" }));
-    const deck = within(screen.getByRole("article", { name: "Linear Search, Swipe through" }));
+    const deck = within(screen.getByRole("article", { name: "Linear search, Swipe through" }));
     Object.defineProperty(deck.getByLabelText("Horizontal reading slides"), "scrollTo", {
       value: vi.fn(),
       configurable: true,
@@ -206,7 +206,7 @@ describe("mixed stream", () => {
       ).getByText(lesson.explainer!.answer),
     ).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Story" }));
-    const story = within(screen.getByRole("article", { name: "Linear Search, Guided carousel" }));
+    const story = within(screen.getByRole("article", { name: "Linear search, Guided carousel" }));
     expect(story.queryByText("Reveal answer")).not.toBeInTheDocument();
     for (let i = 0; i < 20 && !story.queryByRole("button", { name: "Start again" }); i++) {
       const next = story.getByRole("button", { name: "Next" });
@@ -271,8 +271,8 @@ describe("mixed stream", () => {
     const user = userEvent.setup();
     render(<DiscoveryFeed onNavigate={vi.fn()} />);
     await user.click(screen.getByRole("button", { name: "Courses" }));
-    const article = screen.getAllByRole("article")[0];
-    await user.click(within(article).getByRole("button", { name: /Explore Software engineering/ }));
+    expect(screen.getByRole("button", { name: "Open Finding things fast" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Explore Software engineering/ }));
     expect(screen.getByRole("button", { name: "All courses" })).toBeInTheDocument();
   });
 });

@@ -8,7 +8,9 @@
     "./tokens": "./src/tokens.json",
     "./tokens.css": "./tokens.css",
     "./parts/*": "./assets/parts/*",
-    "./logo/*": "./assets/logo/*"
+    "./logo/*": "./assets/logo/*",
+    "./course/*": "./assets/course/*",
+    "./topics/*": "./assets/topics/*"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",

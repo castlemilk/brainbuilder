@@ -1,24 +1,18 @@
 import { feedLessonPath } from "./lesson-origin";
-import { ConceptArtwork } from "../components/ConceptArtwork";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import {
   ArrowLeft,
-  SlidersHorizontal,
-  Ellipsis,
   ArrowRight,
   BookOpen,
   ChevronLeft,
   ChevronRight,
   Layers,
   X,
-} from "lucide-react";
+} from "../design/icons/glyphs";
+import { kitCourses } from "@brainbuilder/courseware/kit";
+import { CoursePicture } from "../design/course";
 import { buildAlgorithmsDataStructuresCourse, type Course } from "@brainbuilder/courseware";
 import {
-  forYouSession,
-  feedFeedback,
-  feedSeen,
-  type FeedProfile,
-  type AdaptiveState,
   type StreamFormat,
   longCourseStream,
   microStreamCourses,
@@ -36,15 +30,11 @@ import { LearningArtwork } from "../components/LearningArtwork";
 import { useLearningStore } from "../adaptive/store";
 import { MicroGamePlayer } from "../adaptive/AdaptiveLearning";
 import { StoryPlayer } from "./StoryPlayer";
-import { InterestPicker, useFeedProfile, type SaveProfile } from "./ForYouPreferences";
+import { InterestPicker, useFeedProfile } from "./ForYouPreferences";
+import { ForYouPage } from "../feed/ForYouPage";
 import "./discovery.css";
 import { ActionLink, ChoiceGroup } from "../design/components";
 import { useCarousel } from "./useCarousel";
-type Personalization = {
-  profile: FeedProfile;
-  state: AdaptiveState;
-  save: SaveProfile;
-};
 export function DiscoveryFeed({
   course: catalogueCourse,
   onNavigate,
@@ -52,8 +42,9 @@ export function DiscoveryFeed({
   onNavigate: (path: string) => void;
   course?: Course;
 }) {
-  const { lessons, state } = useLearningStore();
-  const { profile, save, notice } = useFeedProfile();
+  const { lessons } = useLearningStore();
+  const feed = useFeedProfile();
+  const { profile, save, notice } = feed;
   // The shell handles sidebar links and Back. In-page filters replace the
   // current URL without a popstate event, so refresh this view on replacement.
   const query = new URLSearchParams(window.location.search);
@@ -79,12 +70,8 @@ export function DiscoveryFeed({
   const topic = query.get("subject");
   const subject = mode === "discover" && !course && topic && subjects.includes(topic) ? topic : "All subjects";
   const picking = mode === "for-you" && query.get("interests") === "1";
-  const interestButton = useRef<HTMLButtonElement>(null);
-  const wasPicking = useRef(picking);
-  useEffect(() => {
-    if (wasPicking.current && !picking) interestButton.current?.focus();
-    wasPicking.current = picking;
-  }, [picking]);
+  const picked = useRef(false);
+  if (picking) picked.current = true;
   const filtered = useMemo(
     () =>
       subject === "All subjects"
@@ -104,6 +91,7 @@ export function DiscoveryFeed({
   useEffect(() => {
     document.title = `${title} · Brainbuilder`;
   }, [title]);
+  if (mode === "for-you" && !picking) return <ForYouPage feed={feed} course={catalogueCourse} onNavigate={onNavigate} onInterests={() => show({ interests: "1" })} back={picked.current} />;
   return (
     <div className="discovery micro-learning">
       <header className="discovery-header">
@@ -123,17 +111,6 @@ export function DiscoveryFeed({
           </button>
         </nav>
         <div className="discovery-tools">
-          {mode === "for-you" && !picking && (
-            <button
-              ref={interestButton}
-              onClick={() => show({ interests: "1" })}
-              aria-label="Your interests"
-              title="Your interests"
-            >
-              <SlidersHorizontal size={19} aria-hidden="true" />
-              <span>Interests</span>
-            </button>
-          )}
           <ActionLink
             href="/browse"
             variant="quiet"
@@ -163,6 +140,18 @@ export function DiscoveryFeed({
         />
       ) : catalogue ? (
         <div className="stream-courses">
+          {kitCourses.map((item) => (
+            <article key={item.id}>
+              <button onClick={() => onNavigate(`/courses/${item.id}`)} aria-label={`Open ${item.title}`}>
+                <CoursePicture picture={item.picture} size={64} />
+                <span>
+                  <strong>{item.title}</strong>
+                  <small>{item.lessons.length} lessons</small>
+                </span>
+                <ChevronRight aria-hidden="true" size={18} />
+              </button>
+            </article>
+          ))}
           {courses.map((item) => (
             <article key={item.id}>
               <button onClick={() => choose(item)} aria-label={`Explore ${item.title}`}>
@@ -188,8 +177,7 @@ export function DiscoveryFeed({
         </div>
       ) : (
         <>
-          {mode === "discover" &&
-            (course ? (
+          {course ? (
               <div className="stream-toolbar">
                 <button onClick={() => show({ view: "courses" })}>
                   <ArrowLeft size={16} aria-hidden="true" />
@@ -213,11 +201,10 @@ export function DiscoveryFeed({
                   ))}
                 </select>
               </label>
-            ))}
+            )}
           <LearningStream
             key={JSON.stringify([mode, selected, subject])}
             courses={filtered}
-            personalization={mode === "for-you" ? { profile, state, save } : undefined}
             selected={selected}
             onCourse={choose}
             onNavigate={onNavigate}
@@ -234,7 +221,6 @@ export function DiscoveryFeed({
 type StreamProps = {
   courses: StreamCourse[];
   selected?: string;
-  personalization?: Personalization;
   onCourse: (course: StreamCourse) => void;
   onNavigate: (path: string) => void;
 };
@@ -250,40 +236,24 @@ function readPosition(key: string, count: number) {
 }
 
 // One explicit cursor. Neither scrolling, resizing nor changing presentation can advance it.
-export function LearningStream({ courses, selected, personalization, onCourse, onNavigate }: StreamProps) {
+export function LearningStream({ courses, selected, onCourse, onNavigate }: StreamProps) {
   // The visible list and ranking session share one catalogue until navigation.
   // An import in another tab must not move the reader or append a duplicate.
   const [{ ideas, bookmark }] = useState(() => ({
     ideas: streamIdeas(courses, selected),
     bookmark: "brainbuilder.ideas:" + JSON.stringify(selected ?? courses.map((c) => c.id)),
   }));
-  const [session] = useState(() =>
-    personalization ? forYouSession(courses, personalization.profile, "ideas") : undefined,
-  );
-  const [index, setIndex] = useState(() => session?.index ?? readPosition(bookmark, ideas.length));
-  const recommendation =
-    personalization && session
-      ? session.feed.page(index, 1, personalization.profile, personalization.state)[0]
-      : undefined;
-  const item = session ? recommendation : ideas[index];
-  const seen = useRef<string | undefined>(undefined);
+  const [index, setIndex] = useState(() => readPosition(bookmark, ideas.length));
+  const item = ideas[index];
   const reader = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (!personalization || !recommendation || seen.current === recommendation.key) return;
-    seen.current = recommendation.key;
-    personalization.save((current) => feedSeen(current, recommendation));
-  }, [personalization, recommendation]);
 
   if (!item) return <p className="stream-end">No ideas available. Try a different subject.</p>;
   function go(to: number) {
     if (to < 0 || to >= ideas.length || to === index) return;
-    if (session) session.index = to;
-    else {
-      try {
-        sessionStorage.setItem(bookmark, String(to));
-      } catch {
-        /* The current visit still works. */
-      }
+    try {
+      sessionStorage.setItem(bookmark, String(to));
+    } catch {
+      /* The current visit still works. */
     }
     setIndex(to);
   }
@@ -306,7 +276,7 @@ export function LearningStream({ courses, selected, personalization, onCourse, o
         <button
           aria-label="Previous idea"
           title="Previous idea"
-          disabled={index <= (session?.feed.startIndex ?? 0)}
+          disabled={index === 0}
           onClick={() => go(index - 1)}
         >
           <ArrowLeft size={20} aria-hidden="true" />
@@ -324,7 +294,6 @@ export function LearningStream({ courses, selected, personalization, onCourse, o
       <StreamCard
         key={JSON.stringify([item.course.id, item.lesson.id])}
         entry={item}
-        personalization={personalization}
         onCourse={selected ? undefined : () => onCourse(item.course)}
         onNavigate={onNavigate}
       />
@@ -353,7 +322,7 @@ export function LearningStream({ courses, selected, personalization, onCourse, o
   );
 }
 
-type Idea = Pick<StreamEntry, "lesson" | "course" | "format"> & { reason?: string };
+type Idea = Pick<StreamEntry, "lesson" | "course" | "format">;
 const labels: Record<StreamFormat, string> = {
   read: "Read",
   slides: "Slides",
@@ -361,96 +330,14 @@ const labels: Record<StreamFormat, string> = {
   challenge: "Challenge",
 };
 
-function IdeaOptions({
-  entry,
-  personalization,
-  onCourse,
-}: {
-  entry: Idea;
-  personalization?: Personalization;
-  onCourse?: () => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    function dismiss(event: Event) {
-      if (!root.current?.contains(event.target as Node)) setOpen(false);
-    }
-    document.addEventListener("pointerdown", dismiss);
-    document.addEventListener("focusin", dismiss);
-    return () => {
-      document.removeEventListener("pointerdown", dismiss);
-      document.removeEventListener("focusin", dismiss);
-    };
-  }, [open]);
-  const vote = personalization?.profile.feedback[entry.course.id];
-  return (
-    <div
-      className="idea-options"
-      ref={root}
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && open) {
-          setOpen(false);
-          trigger.current?.focus();
-        }
-      }}
-    >
-      <button ref={trigger} aria-label="Idea options" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <Ellipsis aria-hidden="true" size={21} />
-      </button>
-      {open && (
-        <div className="idea-menu">
-          {entry.reason && <p>{entry.reason}</p>}
-          {onCourse && (
-            <button onClick={onCourse}>
-              <Layers size={17} aria-hidden="true" />
-              {entry.course.title}
-              <ChevronRight size={16} aria-hidden="true" />
-            </button>
-          )}
-          {personalization && (
-            <>
-              {([1, -1] as const).map((value) => (
-                <button
-                  key={value}
-                  aria-pressed={vote === value}
-                  onClick={() =>
-                    personalization.save((current) => {
-                      const id = entry.course.id;
-                      // Undo only the vote the reader saw, preserving a newer vote in another tab.
-                      if ((vote === value) !== (current.feedback[id] === value)) return current;
-                      return feedFeedback(current, id, value);
-                    })
-                  }
-                >
-                  {value === 1 ? "More from this course" : "Less from this course"}
-                </button>
-              ))}
-              {vote && (
-                <small role="status">
-                  {vote === 1 ? "More" : "Fewer"} ideas from this course. Press again to undo.
-                </small>
-              )}
-            </>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
 function StreamCard({
   entry,
   onCourse,
   onNavigate,
-  personalization,
 }: {
   entry: Idea;
   onCourse?: () => void;
   onNavigate: StreamProps["onNavigate"];
-  personalization?: Personalization;
 }) {
   const { lesson } = entry;
   const [format, setFormat] = useState(entry.format);
@@ -462,17 +349,16 @@ function StreamCard({
     <article className="stream-card" aria-label={`${lesson.title}, ${streamFormats[format]}`}>
       <div className="idea-meta">
         <span>{lesson.subject}</span>
-        {(onCourse || personalization) && (
-          <IdeaOptions entry={entry} onCourse={onCourse} personalization={personalization} />
+        {onCourse && (
+          <button onClick={onCourse}>
+            <Layers size={17} aria-hidden="true" />
+            {entry.course.title}
+          </button>
         )}
       </div>
       <div className="feed-card-intro">
         <h2>{lesson.title}</h2>
-        {lesson.lessonId === "binary-search-window" ? (
-          <ConceptArtwork art="selection" className="feed-card-art" priority />
-        ) : (
-          <LearningArtwork art={lesson.art} variant="cover" className="feed-card-art" priority />
-        )}
+        <LearningArtwork art={lesson.art} variant="cover" className="feed-card-art" priority />
       </div>
       {formats.length > 1 && (
         <ChoiceGroup

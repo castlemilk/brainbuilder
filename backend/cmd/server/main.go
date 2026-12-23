@@ -61,7 +61,7 @@ func run(ctx context.Context, getenv func(string) string, stderr io.Writer) erro
 		Handler:           httpapi.NewHandler(catalog.NewService(), runner),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
-		WriteTimeout:      45 * time.Second,
+		WriteTimeout:      65 * time.Second,
 		IdleTimeout:       60 * time.Second,
 		MaxHeaderBytes:    16 << 10,
 	}

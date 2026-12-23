@@ -1,29 +1,46 @@
-import {
-  BookOpen,
-  Bookmark,
-  ChartNoAxesCombined,
-  Compass,
-  Gamepad2,
-  GraduationCap,
-  Home,
-  Settings,
-} from "lucide-react";
+import { BookOpen, Bookmark, Boxes, Chart, Code2, Compass, GalleryVertical, Gamepad2, Hammer, Settings, Telescope, Route } from "../design/icons/glyphs";
 import type { ReactNode } from "react";
 import type { Navigate } from "../lib/navigation";
 import type { AppRoute } from "../lib/routes";
+import { BrandLockup } from "../design/workshop/Brand";
 import { RouteLink } from "./RouteLink";
 import "./app-shell.css";
 
 const destinations = [
-  { id: "home", label: "Home", path: "/", icon: Home },
-  { id: "feed", label: "For you", path: "/feed", icon: Compass },
-  { id: "learn", label: "Learn", path: "/learn", icon: GraduationCap },
+  { id: "bench", label: "Bench", path: "/", icon: Hammer },
+  { id: "feed", label: "For you", path: "/feed", icon: GalleryVertical },
+  { id: "shelf", label: "Shelf", path: "/shelf", icon: Boxes },
+  { id: "explore", label: "Explore", path: "/explore", icon: Telescope },
+] as const;
+/** What's inside Explore. Shown beside the page once you're in there. */
+const places = [
+  { id: "learn", label: "Learn", path: "/learn", icon: BookOpen },
+  { id: "algorithms", label: "Algorithm explorer", path: "/algorithms", icon: Route },
+  { id: "practice", label: "Practice", path: "/practice", icon: Code2 },
   { id: "play", label: "Play", path: "/play", icon: Gamepad2 },
+  { id: "browse", label: "Browse all courses", path: "/browse", icon: Compass },
   { id: "library", label: "Saved", path: "/library", icon: Bookmark },
-  { id: "progress", label: "Progress", path: "/progress", icon: ChartNoAxesCombined },
+  { id: "progress", label: "Progress", path: "/progress", icon: Chart },
 ] as const;
 
 function section(route: AppRoute) {
+  switch (route.name) {
+    case "home":
+      return "bench";
+    case "shelf":
+    case "build":
+      return "shelf";
+    case "feed":
+      return route.biteId ? "explore" : "feed";
+    case "settings":
+    case "signin":
+    case "profile":
+      return "you";
+    default:
+      return "explore";
+  }
+}
+function placeIn(route: AppRoute) {
   switch (route.name) {
     case "reviews":
     case "plans":
@@ -32,24 +49,21 @@ function section(route: AppRoute) {
     case "goals":
     case "achievements":
       return "progress";
-    case "practice":
-      return "play";
     case "course":
       return "learn";
     case "feed":
-      return route.biteId ? "learn" : "feed";
+      return "learn";
     case "topic":
       return "browse";
-    case "signin":
-    case "profile":
-      return "home";
+    case "workspace":
+      return "practice";
     default:
       return route.name;
   }
 }
 
 function layout(route: AppRoute) {
-  if (route.name === "practice") return "practice-shell";
+  if (route.name === "practice" || route.name === "workspace") return "practice-shell";
   if (route.name === "play") return "play-shell";
   if (route.name === "learn" || (route.name === "course" && route.courseId === "dynamic-programming"))
     return "learning-shell";
@@ -68,51 +82,43 @@ type Props = { route: AppRoute; onNavigate: Navigate; children: ReactNode; apiSt
 
 export function AppShell({ route, onNavigate, apiState, children }: Props) {
   const current = section(route);
-  // Browse and settings live in the desktop shortcuts, outside the primary six tabs.
-  const currentTab = current === "browse" ? "learn" : current === "settings" ? "home" : current;
+  const place = placeIn(route);
   const showStatus =
     route.name === "topic" ||
-    (apiState !== "local" && ["home", "course", "progress", "library"].includes(route.name));
+    (apiState !== "local" && ["home", "explore", "course", "progress", "library"].includes(route.name));
   return (
     <div className={`app-shell today-shell studio-shell ${layout(route)}`} data-page={route.name}>
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
       <aside className="app-sidebar" aria-label="Primary">
-        <RouteLink className="app-brand" to="/" onNavigate={onNavigate}>
-          brainbuilder
+        <RouteLink className="app-brand" to="/" onNavigate={onNavigate} aria-label="Brainbuilder, your bench">
+          <BrandLockup height={30} />
         </RouteLink>
         <nav aria-label="Main">
           {destinations.map(({ id, icon: Icon, label, path }) => (
-            <RouteLink
-              key={id}
-              to={path}
-              onNavigate={onNavigate}
-              aria-current={current === id ? "page" : undefined}
-            >
-              <Icon size={20} aria-hidden="true" />
-              {label}
-            </RouteLink>
+            <div key={id}>
+              <RouteLink to={path} onNavigate={onNavigate} aria-current={current === id && (id !== "explore" || route.name === "explore") ? "page" : undefined} data-within={current === id || undefined}>
+                <Icon size={22} aria-hidden="true" />
+                {label}
+              </RouteLink>
+              {id === "explore" && current === "explore" && (
+                <div className="app-places">
+                  {places.map((one) => (
+                    <RouteLink key={one.id} to={one.path} onNavigate={onNavigate} aria-current={place === one.id ? "page" : undefined}>
+                      <one.icon size={19} />
+                      {one.label}
+                    </RouteLink>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
         </nav>
-        <div className="app-shortcuts">
-          <RouteLink
-            to="/browse"
-            onNavigate={onNavigate}
-            aria-current={current === "browse" ? "page" : undefined}
-          >
-            <BookOpen size={20} aria-hidden="true" />
-            Browse all courses
-          </RouteLink>
-          <RouteLink
-            to="/settings"
-            onNavigate={onNavigate}
-            aria-current={current === "settings" ? "page" : undefined}
-          >
-            <Settings size={20} aria-hidden="true" />
-            Settings
-          </RouteLink>
-        </div>
+        <RouteLink className="app-settings" to="/settings" onNavigate={onNavigate} aria-current={route.name === "settings" ? "page" : undefined}>
+          <Settings size={20} aria-hidden="true" />
+          Settings
+        </RouteLink>
       </aside>
       <main id="main-content" tabIndex={-1}>
         {children}
@@ -130,9 +136,9 @@ export function AppShell({ route, onNavigate, apiState, children }: Props) {
             type="button"
             onClick={() => onNavigate(path)}
             aria-label={`${label} tab`}
-            aria-current={currentTab === id ? "page" : undefined}
+            aria-current={current === id ? "page" : undefined}
           >
-            <Icon size={20} aria-hidden="true" />
+            <Icon size={24} aria-hidden="true" />
             <span>{label}</span>
           </button>
         ))}

@@ -8,7 +8,7 @@ import {
   RecordTabs,
   useRecordTime,
 } from "../records/RecordPage";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "../design/icons/glyphs";
 import {
   insightCopy as copy,
   insightsPath,

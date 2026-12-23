@@ -1,4 +1,4 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "../design/icons/glyphs";
 import type { LearningArtworkKey } from "@brainbuilder/learning-model";
 import { LearningArtwork } from "../components/LearningArtwork";
 import { RouteLink } from "../components/RouteLink";

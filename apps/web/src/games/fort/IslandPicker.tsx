@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Check, CircleX, X } from "lucide-react";
+import { ArrowRight, Check, CircleX, X } from "../../design/icons/glyphs";
 import { fortFactors, fortMaps, validFortValue, type Battle, type FortMap } from "@brainbuilder/learning-model";
 
 function Chart({ island }: { island: FortMap }) {

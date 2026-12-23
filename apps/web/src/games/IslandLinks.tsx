@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useReducer, useRef } from "react";
-import { Check, X } from "lucide-react";
+import { Check, X } from "../design/icons/glyphs";
 import { actOnIslandLinks, createIslandLinks, islandLinksView } from "@brainbuilder/learning-model";
 import { useReducedMotion } from "../adaptive/games/motion";
 import { GameFrame } from "./GameFrame";

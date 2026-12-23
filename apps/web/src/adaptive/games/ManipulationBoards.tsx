@@ -7,7 +7,7 @@ import {
   type RefObject,
 } from "react";
 import { animate, type JSAnimation } from "animejs";
-import { ArrowDown, ArrowUp, GripVertical, X } from "lucide-react";
+import { ArrowDown, ArrowUp, GripVertical, X } from "../../design/icons/glyphs";
 import { shuffled, type MatchGame } from "@brainbuilder/learning-model";
 import { useReducedMotion } from "./motion";
 import "./games.css";

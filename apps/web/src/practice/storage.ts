@@ -1,4 +1,5 @@
-import { codingProblems, type CodingLanguage, type CodingRunResult } from "@brainbuilder/learning-model";
+import type { Language } from "@brainbuilder/courseware/runner";
+import { codingProblems, type CodingRunResult } from "@brainbuilder/learning-model";
 
 export type PracticeProgress = { solved: Record<string, string>; bookmarks: string[]; lastProblemId?: string };
 const progressKey = "brainbuilder.coding.progress.v1";
@@ -18,10 +19,10 @@ export function readPracticeProgress(): PracticeProgress {
 export function savePracticeProgress(progress: PracticeProgress): boolean {
   try { localStorage.setItem(progressKey, JSON.stringify(progress)); return true; } catch { return false; }
 }
-export function readDraft(id: string, language: CodingLanguage, starter: string): string {
+export function readDraft(id: string, language: Language, starter: string): string {
   try { return localStorage.getItem(`brainbuilder.coding.draft.v1.${id}.${language}`) ?? starter; } catch { return starter; }
 }
-export function saveDraft(id: string, language: CodingLanguage, source: string): boolean {
+export function saveDraft(id: string, language: Language, source: string): boolean {
   try { localStorage.setItem(`brainbuilder.coding.draft.v1.${id}.${language}`, source); return true; } catch { return false; }
 }
 export function isSuccessfulSubmission(mode: "sample" | "submit", result: CodingRunResult): boolean {

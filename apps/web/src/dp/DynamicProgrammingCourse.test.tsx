@@ -1,10 +1,11 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { dynamicProgrammingLessons, type DPChallenge } from "@brainbuilder/courseware";
+import { plainDPLessons as dynamicProgrammingLessons, type DPChallenge } from "@brainbuilder/courseware";
 import { DynamicProgrammingCourse, DPTable } from "./DynamicProgrammingCourse";
 import { dpStorageKey } from "./dp-storage";
 
 beforeEach(() => localStorage.clear());
+const shown = (text: string) => text.replaceAll("`", "");
 
 function fillCorrect(challenge: DPChallenge) {
   const form = within(screen.getByRole("form", { name: challenge.title }));
@@ -25,7 +26,7 @@ describe("dynamic programming workshops", () => {
     const links = screen.getAllByRole("link").filter(link => link.getAttribute("href")?.includes("/lessons/"));
     expect(links).toHaveLength(dynamicProgrammingLessons.length + 1);
     const finalLesson = dynamicProgrammingLessons.at(-1)!;
-    fireEvent.click(screen.getByRole("link", { name: new RegExp(finalLesson.title) }));
+    fireEvent.click(screen.getByRole("link", { name: (name) => name.includes(finalLesson.title) }));
     expect(navigate).toHaveBeenCalledWith(`/courses/dynamic-programming/lessons/${finalLesson.id}`);
     expect(localStorage.getItem("brainbuilder.coding.progress.v1")).toBeNull();
   });
@@ -45,11 +46,11 @@ describe("dynamic programming workshops", () => {
     fireEvent.click(form.getByRole("radio", { name: wrong.label }));
     expect(next).toBeDisabled();
     fireEvent.click(form.getByRole("button", { name: "Check answer" }));
-    expect(form.getByRole("status")).toHaveTextContent(wrong.feedback);
+    expect(form.getByRole("status")).toHaveTextContent(shown(wrong.feedback));
     expect(next).toBeDisabled();
     fillCorrect(first);
-    expect(form.getByRole("status")).toHaveTextContent(first.successFeedback);
-    expect(screen.getByRole("region", { name: "Challenge explanation" })).toHaveTextContent(first.solution[0]!);
+    expect(form.getByRole("status")).toHaveTextContent(shown(first.successFeedback));
+    expect(screen.getByRole("region", { name: "Challenge explanation" })).toHaveTextContent(shown(first.solution[0]!));
     expect(next).toBeEnabled();
     expect(levels.getByRole("button", { name: /3\./ })).toBeDisabled();
     expect(screen.getByText(/passed after another attempt, without help/i)).toBeInTheDocument();
@@ -103,7 +104,6 @@ describe("dynamic programming workshops", () => {
     fireEvent.click(screen.getByRole("button", { name: /^next challenge/i }));
     fillCorrect(lesson.challenges[2]!);
     expect(screen.getByRole("heading", { name: "Workshop complete" })).toBeInTheDocument();
-    expect(screen.getByText(/records this workshop only/i)).toBeInTheDocument();
     rendered.unmount();
     render(<DynamicProgrammingCourse onNavigate={navigate} />);
     expect(screen.getByRole("progressbar", { name: /dynamic programming workshop progress/i })).toHaveAttribute("aria-valuenow", "1");
@@ -115,8 +115,8 @@ describe("dynamic programming workshops", () => {
     render(<DPTable board={{ caption: "Count routes", rowLabels: ["ways"], columnLabels: ["0", "1", "2"], cells: [[1, 1, null]], activeCells: [[0, 2]], dependencyCells: [[0, 0], [0, 1]] }} />);
     expect(screen.getByRole("table", { name: "Count routes" })).toBeInTheDocument();
     expect(screen.getByRole("rowheader", { name: "ways" })).toBeInTheDocument();
-    expect(screen.getByRole("cell", { name: "? Current" })).toBeInTheDocument();
-    expect(screen.getAllByRole("cell", { name: "1 Dependency" })).toHaveLength(2);
+    expect(screen.getByRole("cell", { name: "? Now" })).toBeInTheDocument();
+    expect(screen.getAllByRole("cell", { name: "1 Used" })).toHaveLength(2);
     expect(screen.getByRole("region", { name: /scroll horizontally if needed/i })).toHaveAttribute("tabindex", "0");
   });
 
@@ -132,7 +132,7 @@ describe("dynamic programming workshops", () => {
       const right = challenge.options.find(option => option.id === challenge.correctOptionId)!;
       fireEvent.click(form.getByRole("radio", { name: wrong.label }));
       fireEvent.click(form.getByRole("button", { name: "Check answer" }));
-      expect(form.getByRole("status")).toHaveTextContent(wrong.feedback);
+      expect(form.getByRole("status")).toHaveTextContent(shown(wrong.feedback));
       fireEvent.click(form.getByRole("radio", { name: right.label }));
       expect(form.queryByRole("status")).toBeNull();
       expect(form.getByText("1 attempt")).toBeVisible();
@@ -179,12 +179,12 @@ describe("dynamic programming workshops", () => {
       const challenge = lesson.challenges[index]!;
       expect(screen.getByRole("form", { name: challenge.title })).toBeInTheDocument();
       fillCorrect(challenge);
-      expect(within(screen.getByRole("form", { name: challenge.title })).getByRole("status")).toHaveTextContent(challenge.successFeedback);
-      expect(screen.getByRole("region", { name: "Challenge explanation" })).toHaveTextContent(challenge.solution[0]!);
+      expect(within(screen.getByRole("form", { name: challenge.title })).getByRole("status")).toHaveTextContent(shown(challenge.successFeedback));
+      expect(screen.getByRole("region", { name: "Challenge explanation" })).toHaveTextContent(shown(challenge.solution[0]!));
       if (index < lesson.challenges.length - 1) fireEvent.click(screen.getByRole("button", { name: /^next challenge/i }));
     }
     expect(screen.getByRole("heading", { name: "Workshop complete" })).toBeInTheDocument();
-    expect(screen.getByText(/3 of 3 correct on the first attempt without help/)).toBeInTheDocument();
+    expect(screen.getByText(/3 of 3 right first time without help/)).toBeInTheDocument();
     expect(localStorage.getItem("brainbuilder.coding.progress.v1")).toBeNull();
     expect(localStorage.getItem("brainbuilder.course-enrollments")).toBeNull();
   });

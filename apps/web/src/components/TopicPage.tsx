@@ -6,7 +6,7 @@ import {
   type LearningHome,
   type LearningMode,
 } from "@brainbuilder/learning-model";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "../design/icons/glyphs";
 import { useRef, useState } from "react";
 import { ActionLink, ChoiceGroup } from "../design/components";
 import { slugify } from "../lib/custom-learning";

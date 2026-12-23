@@ -1,6 +1,6 @@
 // Adapted from Gamma Search field. Source and usage notes: docs/design-system/gamma-search-field.json.
 import { useId, useRef, useState, type RefObject, type InputHTMLAttributes } from "react";
-import { Search, X } from "lucide-react";
+import { Search, X } from "./icons/glyphs";
 
 export type SearchFieldProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,

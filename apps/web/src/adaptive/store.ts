@@ -43,6 +43,8 @@ export function saveValue(key: string, value: unknown): boolean {
   window.dispatchEvent(new Event(learningChanged));
   return saved;
 }
+/** Stops later saves from overwriting data this version can't make sense of. */
+export const preserveUnreadable = (key: string) => { unreadable.add(key); };
 export function getSavedLessons() {
   const value=loadValue(savedLearningKey);
   if (value!=null && (!Array.isArray(value)||value.some(id=>typeof id!=="string"||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)))) unreadable.add(savedLearningKey);

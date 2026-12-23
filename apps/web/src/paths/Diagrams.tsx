@@ -1,5 +1,5 @@
 import { useReducedMotion } from "../adaptive/games/motion";
-import { CirclePause, CirclePlay, RotateCcw, StepBack, StepForward } from "lucide-react";
+import { CirclePause, CirclePlay, RotateCcw, StepBack, StepForward } from "../design/icons/glyphs";
 import { useEffect, useId, useMemo, useState, type CSSProperties } from "react";
 import { type DiagramBlock } from "@brainbuilder/courseware";
 import { buildBinarySearchTrace } from "@brainbuilder/learning-model";

@@ -9,6 +9,7 @@ import {
   quickGames,
   buildLearningHome,
   type LearningHome,
+  findCodingProblem,
 } from "@brainbuilder/learning-model";
 import { RecoveryBoundary } from "./states/RecoveryBoundary";
 import { HelpPage } from "./help/HelpPage";
@@ -19,6 +20,7 @@ import { ProfilePage } from "./profile/ProfilePage";
 import { loadWebProfile, saveWebProfile } from "./profile/storage";
 import { LearningRecords } from "./records/LearningRecords";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { followVisits, startVisit } from "./feed/visit";
 import { buildAlgorithmsDataStructuresCourse, getCourseProgressNotice } from "@brainbuilder/courseware";
 import { fetchLearningHome } from "./lib/api";
 import { AdaptiveLearning } from "./adaptive/AdaptiveLearning";
@@ -33,8 +35,14 @@ import { StateNotice } from "./states/ScreenState";
 import { useAppNavigation } from "./lib/useAppNavigation";
 import { MissingPage, RouteContent } from "./components/RouteContent";
 import { AppShell, type ApiState } from "./components/AppShell";
-import { HomePage } from "./today/HomePage";
+import { BenchPage } from "./workshop/BenchPage";
+import { ExplorePage } from "./workshop/ExplorePage";
+import { RetunePage, ShelfMachinePage, ShelfPage } from "./workshop/ShelfPages";
+import { BuildPage } from "./workshop/BuildPage";
 import { CoursePage, CourseLessonPage } from "./paths/CoursePages";
+import { kitCourse } from "@brainbuilder/courseware/kit";
+import { KitCoursePage, KitLessonPage } from "./courses/KitCoursePages";
+import { isBenchGame } from "./games/bench/ids";
 import { BrowsePage } from "./components/BrowsePage";
 import { TopicPage } from "./components/TopicPage";
 import { FeedPage } from "./components/FeedPage";
@@ -42,9 +50,13 @@ import { PlayPage } from "./components/PlayPage";
 
 const ScrollingLearningPage = lazy(() => import("./scroll-learning/ScrollingLearningPage"));
 const QuickGame = lazy(() => import("./games/QuickGame"));
+const BenchGame = lazy(() => import("./games/bench/BenchGame"));
 const PracticeWorkspace = lazy(() =>
   import("./practice/PracticeWorkspace").then((module) => ({ default: module.PracticeWorkspace })),
 );
+const WorkspacePage = lazy(() => import("./workbench/WorkspacePage").then((module) => ({ default: module.WorkspacePage })));
+const AlgorithmsPage = lazy(() => import("./explorer/AlgorithmsPage").then((module) => ({ default: module.AlgorithmsPage })));
+const ExplorerPage = lazy(() => import("./explorer/ExplorerPage").then((module) => ({ default: module.ExplorerPage })));
 const DynamicProgrammingCourse = lazy(() =>
   import("./dp/DynamicProgrammingCourse").then((module) => ({ default: module.DynamicProgrammingCourse })),
 );
@@ -80,6 +92,9 @@ function AppContent() {
     onAward: (xp) => awardProgress(xp, "quiz-check"),
     onOffline: () => setApiState(apiUrl ? "offline" : "local"),
   });
+  // Before anything's drawn, so the first page already knows whether somebody's new, back or been away.
+  useState(startVisit);
+  useEffect(followVisits, []);
   useEffect(() => {
     if (!apiUrl) {
       return;
@@ -185,23 +200,11 @@ function AppContent() {
     }
     if (route.name === "course") {
       if (route.courseId === "dynamic-programming")
-        return <DynamicProgrammingCourse lessonId={route.lessonId} onNavigate={navigate} />;
+        return <DynamicProgrammingCourse onNavigate={navigate} />;
+      const kit = kitCourse(route.courseId);
+      if (kit) return <KitCoursePage key={kit.id} course={kit} onNavigate={navigate} />;
       if (route.courseId !== course.id) return <MissingPage kind="course" onNavigate={navigate} />;
-      if (route.lessonId) {
-        return (
-          <CourseLessonPage
-            course={course}
-            lessonId={route.lessonId}
-            enrollment={enrollment}
-            results={courseResults}
-            onNavigate={navigate}
-            onEnroll={enrollCourse}
-            onCompleteLesson={completeCourseLesson}
-            onAnswer={answerCourseCheck}
-          />
-        );
-      }
-      return <CoursePage course={course} enrollment={enrollment} onNavigate={navigate} onEnroll={enrollCourse} />;
+      return <CoursePage course={course} enrollment={enrollment} onNavigate={navigate} />;
     }
     if (route.name === "feed") {
       if (!route.biteId) return <DiscoveryFeed course={course} onNavigate={navigate} />;
@@ -241,16 +244,50 @@ function AppContent() {
       );
     }
     if (route.name === "not-found") return <MissingPage kind="page" onNavigate={navigate} />;
-    return <HomePage live={apiState === "synced"} home={home} course={course} session={session} onNavigate={navigate} />;
+    if (route.name === "algorithms") return route.id ? <ExplorerPage id={route.id} beside={route.beside} act={route.act} onNavigate={navigate} /> : <AlgorithmsPage onNavigate={navigate} />;
+    if (route.name === "explore") return <ExplorePage onNavigate={navigate} />;
+    if (route.name === "shelf") {
+      if (!route.machineId) return <ShelfPage onNavigate={navigate} />;
+      return route.retune ? <RetunePage key={route.machineId} machineId={route.machineId} onNavigate={navigate} /> : <ShelfMachinePage machineId={route.machineId} onNavigate={navigate} />;
+    }
+    return <BenchPage session={session} onNavigate={navigate} />;
   }
 
   if (route.name === "scrolling") {
     return (
       <Suspense fallback={<main role="status">Opening scrolling lessons…</main>}>
-        <ScrollingLearningPage onExit={() => navigate("/")} onOpenCourse={() => navigate(`/courses/${course.id}`)} />
+        <ScrollingLearningPage onExit={() => navigate("/explore")} onOpenCourse={() => navigate(`/courses/${course.id}`)} />
       </Suspense>
     );
   }
+
+  // A machine takes the whole screen, so there's nothing beside it but the way out.
+  if (route.name === "build") return <BuildPage machineId={route.machineId} onNavigate={navigate} />;
+
+  // Writing code needs the whole width, so it's a page of its own.
+  if (route.name === "workspace" || (route.name === "practice" && route.problemId && findCodingProblem(route.problemId)))
+    return (
+      <Suspense fallback={<main id="main-content" className="wb" role="status">Setting out the bench…</main>}>
+        {route.name === "workspace" ? <WorkspacePage from={route.from} act={route.act} onNavigate={navigate} /> : <PracticeWorkspace problemId={route.problemId} onNavigate={navigate} />}
+      </Suspense>
+    );
+  if (route.name === "play" && isBenchGame(route.gameId)) return <Suspense fallback={<main id="main-content" className="bench-game" />}><BenchGame key={route.gameId} id={route.gameId!} onNavigate={navigate} /></Suspense>;
+  if (route.name === "course" && route.lessonId && route.courseId === "dynamic-programming") return <Suspense fallback={<main id="main-content" className="ck-lesson" />}><DynamicProgrammingCourse lessonId={route.lessonId} onNavigate={navigate} /></Suspense>;
+  if (route.name === "course" && route.lessonId && kitCourse(route.courseId)) return <KitLessonPage courseId={route.courseId} lessonId={route.lessonId} onNavigate={navigate} />;
+  if (route.name === "course" && route.lessonId && route.courseId === course.id)
+    return (
+      <CourseLessonPage
+        course={course}
+        lessonId={route.lessonId}
+        enrollment={enrollment}
+        results={courseResults}
+        notice={progressNotice || courseNotice}
+        onNavigate={navigate}
+        onEnroll={enrollCourse}
+        onCompleteLesson={completeCourseLesson}
+        onAnswer={answerCourseCheck}
+      />
+    );
 
   return (
     <AppShell route={route} onNavigate={navigate} apiState={apiState}>

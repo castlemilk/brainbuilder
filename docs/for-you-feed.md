@@ -1,6 +1,53 @@
-# For you discovery
+# For you
 
-For you is the main `/feed` entry on web and the For you native tab. Home links directly to it. Explore (`/feed?view=discover`) retains strict subject filtering. Courses (`/feed?view=courses`) and course links retain authored order and explicit opt-in review.
+`/feed` is a stack of full screens. Each one says or shows a single idea in a few seconds, and a swipe, a push on the wheel or an arrow key brings the next. There's no end to reach in a day and nothing to finish.
+
+## What's on a screen
+
+| Screen | Where it comes from |
+| --- | --- |
+| A film of a diagram or a worked example, which plays itself and can be held still | `walk` blocks and the older lessons' steps |
+| A 3D machine from the bench, running | Each machine's "watch" beat, until it's been built |
+| Something to move | `model` blocks |
+| A question with an answer in it | Hooks |
+| A common mistake, turned over | `trap` blocks |
+| A word, a short idea, a picture with parts | Terms, short lessons, `figure` blocks |
+| Two questions, pick one | `tastes`, which is how it learns what somebody likes without a form |
+| A game | `topicGames`, for the few topics that have one |
+| Something from before | Course ideas that are due, machines that have drifted, a lesson half read |
+
+Every screen of learning links to its lesson.
+
+## How the next one's picked
+
+- `packages/learning-model/src/posts.ts` picks. It has no page code in it and no randomness: the same day and the same history give the same order.
+- Most screens are learning. A game comes no sooner than the fifth screen and at most one in six, and only for a topic or subject that's just gone by. "Leave games out" turns them off.
+- Kinds, subjects and topics are spaced out. One screen in five comes from outside what somebody has picked.
+- One thing at a time comes back from before, at least six screens apart, or twelve after two weeks away.
+- Older, harder lessons wait until the rest has gone by, unless somebody likes the subject.
+- The heart adds a subject to the same interests the Interests page shows. What's already gone by stays, and the rest is picked again.
+- Saved under `brainbuilder.posts.v1`: what's been on screen for a second or more, and whether games are wanted. Going Back from a lesson finds the same screen. A new visit starts with things that haven't been seen.
+
+## How it moves
+
+`apps/web/src/feed/swipe.ts`. Fingers use the browser's own scroll snapping. A wheel or a trackpad moves one screen for each push, however long it coasts. Arrow keys, Page Up and Down and space work unless a slider or a text box has them. Screens that aren't showing are inert. With reduced motion, nothing plays until it's asked to.
+
+## Arriving
+
+`packages/learning-model/src/visits.ts` works out what kind of visit it is. A visit ends after four hours away.
+
+| Visit | What the bench does | Why |
+| --- | --- | --- |
+| Nothing done yet | One machine to build and one question to guess at | Making something beats choosing something |
+| Same day | The next step, a peek at For you, the line | |
+| Another day | One question from last time, first | A day later is when recalling something helps it stick |
+| Two weeks or more | "Nothing's been lost", one easy question, one machine to retune, and the rest can wait | A pile of overdue things is a reason to leave |
+
+Nothing counts missed days.
+
+## The phone app and Explore
+
+The phone app's For you tab still uses the earlier stream described here, until the new one moves over. On the web, Explore (`/feed?view=discover`) retains strict subject filtering. Courses (`/feed?view=courses`) and course links retain authored order and explicit opt-in review.
 
 Learners choose subjects and/or individual course collections, including imported material. They may skip setup or reopen Your interests. Applying interests starts a fresh mix. Cancel preserves the active feed. More/Less from this course is one replaceable, reversible vote per collection; feedback affects future batches, preserving delivered cards and their positions.
 

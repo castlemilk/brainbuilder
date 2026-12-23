@@ -1,0 +1,13 @@
+{
+  "name": "brainbuilder",
+  "framework": "node",
+  "repository": "castlemilk/brainbuilder",
+  "production_branch": "main",
+  "public_access": true,
+  "build_settings": {
+    "root_directory": "",
+    "install_command": "npm ci --ignore-scripts --no-audit --fund=false",
+    "build_command": "VITE_CODE_API_URL=https://brainbuilder.apps.deephost.benebsworth.com npm run build:deephost",
+    "output_directory": "dist-deephost"
+  }
+}

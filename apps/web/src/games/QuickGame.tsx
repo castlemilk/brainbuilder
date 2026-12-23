@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "../design/icons/glyphs";
 import type { QuickGameId } from "@brainbuilder/learning-model";
 import { ActionLink } from "../design/components";
 import { FactorFort } from "./FactorFort";

@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronRight, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ChevronRight, type LucideIcon, Check } from "../design/icons/glyphs";
 import type { ReactNode } from "react";
 import { ActionLink, Button } from "../design/components";
 import "./settings.css";
@@ -47,7 +47,7 @@ export function SaveActions({ saving, disabled, onCancel }: {
 }) {
   return (
     <div className="account-actions">
-      <Button type="submit" loading={saving} disabled={disabled}>Save changes</Button>
+      <Button type="submit" loading={saving} disabled={disabled}><Check size={20} />Save changes</Button>
       <Button variant="quiet" disabled={saving} onClick={onCancel}>Cancel changes</Button>
     </div>
   );

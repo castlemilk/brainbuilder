@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
-import { Check, Circle, Grid2X2, Grip, Leaf, Minus, Mountain, Rotate3D, Sun, Waves } from "lucide-react";
+import { Check, Circle, Grid2X2, Grip, Leaf, Minus, Mountain, Rotate3D, Sun, Waves } from "../design/icons/glyphs";
 import { createShelf, shelfColours, shelfOptions, shelfTurn, type ShelfCan, type ShelfState } from "@brainbuilder/learning-model";
 import { useReducedMotion } from "../adaptive/games/motion";
 import { Button } from "../design/components";
