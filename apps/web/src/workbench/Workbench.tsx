@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "rea
 import { Button } from "../design/components";
 import { LanguagePicker } from "../design/icons";
 import { Rich } from "../design/course";
-import { followLink, type Navigate } from "../lib/navigation";
+import { closeLink, type Navigate } from "../lib/navigation";
 import { CodeEditor } from "../practice/CodeEditor";
 import { readDraft, saveDraft } from "../practice/storage";
 import { useCodeLanguage } from "../stepper/language";
@@ -42,7 +42,7 @@ export function Workbench({ work, back, note, actions, tabs, check, onLanguage, 
   const names = namesIn(code, language, work.call[language], watching.args.length), verdict = verdicts.find((one) => one.example === watching);
   return <main id="main-content" className="wb" tabIndex={-1} data-pane={pane} onKeyDown={stepKeys(player)}>
     <header className="wb-top bb-on-surface">
-      <a href={back.href} className="ck-top-key" aria-label={back.label} onClick={(event) => followLink(event, onNavigate)}><X size={24} aria-hidden="true" /></a>
+      <a href={back.href} className="ck-top-key" aria-label={back.label} onClick={(event) => closeLink(event, onNavigate)}><X size={24} aria-hidden="true" /></a>
       <div className="wb-name"><h1>{work.title}</h1>{note}</div>
       <div className="wb-tools">{actions}<LanguagePicker language={language} onPick={pick} /></div>
     </header>

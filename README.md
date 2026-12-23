@@ -79,7 +79,7 @@ To connect the web app to that service, start it from the repository root with:
 VITE_API_URL=http://127.0.0.1:8080 npm run dev:web
 ```
 
-Start Expo with `npm run dev:mobile`. Native API access uses `EXPO_PUBLIC_API_URL`; a physical device needs an address it can reach. See the [delivery guide](docs/microlearning/Delivery-Guide.md#run-and-validation-reference) for checks and platform limitations.
+Start Expo with `npm run dev:mobile`. The phone draws its own tabs and Bench, and shows every other page from `apps/web/src` inside one Expo DOM component (`apps/mobile/src/phone/Surface.tsx`), so a lesson is written once. Native API access uses `EXPO_PUBLIC_API_URL`; a physical device needs an address it can reach. See the [delivery guide](docs/microlearning/Delivery-Guide.md#run-and-validation-reference) for checks and platform limitations.
 
 Without an API URL, the prototype uses seeded local data. Seeded progress and simulated controls do not establish actual learning history, real audio or offline availability; the review and backlog identify those gaps.
 

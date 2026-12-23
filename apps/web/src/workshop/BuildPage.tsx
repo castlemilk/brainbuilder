@@ -97,7 +97,7 @@ function Lesson({ machine, onNavigate }: { machine: AnyMachine; onNavigate: Navi
     <MachineStage id={machine.id} state={state} scene={scene} open={open} panel={panel} casing={casing} hurry={hurry} onSettled={onSettled}
       onTap={(action) => { if (beat?.kind === "play" && !busy && !solved && allowed(machine, settled, action, beat.controls)) step(action); }} />
     <div className="bb-lesson-top">
-      <RouteLink className="bb-lesson-close" to={again ? `/shelf/${machine.id}` : "/"} onNavigate={onNavigate} aria-label="Leave this machine. Your place is kept."><X size={24} aria-hidden="true" /></RouteLink>
+      <RouteLink closes className="bb-lesson-close" to={again ? `/shelf/${machine.id}` : "/"} onNavigate={onNavigate} aria-label="Leave this machine. Your place is kept."><X size={24} aria-hidden="true" /></RouteLink>
       <StepTube steps={beats.length + 1} current={Math.min(at, beats.length)} />
     </div>
     <div className="bb-lesson-panel" ref={panel}>

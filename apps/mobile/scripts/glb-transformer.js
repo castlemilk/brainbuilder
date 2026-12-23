@@ -1,4 +1,5 @@
 const { unstable_transformerPath } = require("expo/metro-config");
+const { readWebSource } = require("./web-source");
 const expo = require(unstable_transformerPath);
 
 // Read the original bytes before Metro decodes module sources as UTF-8.
@@ -9,6 +10,9 @@ module.exports = {
     if (filename.endsWith(".glb")) {
       const url = `data:model/gltf-binary;base64,${data.toString("base64")}`;
       data = Buffer.from(`module.exports = "${url}";`);
+    } else if (/\.(tsx?|css)$/.test(filename)) {
+      const text = data.toString("utf8"), read = readWebSource(filename, text);
+      if (read !== text) data = Buffer.from(read);
     }
     return expo.transform(config, projectRoot, filename, data, options);
   },

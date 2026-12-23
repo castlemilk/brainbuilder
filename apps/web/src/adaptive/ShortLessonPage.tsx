@@ -1,3 +1,4 @@
+import { place } from "../lib/place";
 import { answer, finishLesson, lessonKey, openSection, pieces, sayBack, shortCourse, shortLesson, shortLessons, type Block, type ShortLesson } from "@brainbuilder/courseware/kit";
 import { labForLesson, recordMicroLesson, reviewSessionReturn, type Confidence } from "@brainbuilder/learning-model";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -38,7 +39,7 @@ const returnTo = (search: string): { href: string; label: string } => {
 
 /** Two minutes on one idea: a picture and a question, how it works, one thing to try, one thing to keep. */
 export function ShortLessonPage({ queue, onNavigate }: { queue: readonly string[]; onNavigate: Navigate }) {
-  const [lesson] = useState(() => shortLesson(queue[0])!), [search] = useState(() => window.location.search);
+  const [lesson] = useState(() => shortLesson(queue[0])!), [search] = useState(() => place.search);
   const { savedLessonIds, save } = useLearningStore(), courses = useCourses();
   const key = lessonKey(shortCourse.id, lesson.id), record = courses.lessons[key];
   // Coming back to go over it is one question, with the lesson there for whoever wants it.

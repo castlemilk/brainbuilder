@@ -1,3 +1,4 @@
+import { place } from "../lib/place";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Activity, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Bookmark, BookOpen, Check, CheckCircle2, ChevronRight, Circle, Info, Pause, Play, RotateCcw, X, AlertCircle, Compass, Route } from "../design/icons/glyphs";
 import { BrandLockup } from "../design/workshop/Brand";
@@ -19,7 +20,7 @@ function readSession() {
   try { loaded = loadCheckpoint(window.localStorage); }
   catch { loaded = { status: "unavailable", error: "Saved progress could not be read on this device." }; }
   let state = loaded.status === "ready" ? loaded.state : createInitialState();
-  const navigation = new URLSearchParams(window.location.search).get("navigation");
+  const navigation = new URLSearchParams(place.search).get("navigation");
   if (navigation === "buttons" || navigation === "scroll") state = transition(state, { type: "navigation", navigation });
   state = transition(state, { type: "visit" });
   return { state, restored: loaded.status === "ready", blocked: loaded.status === "invalid" || loaded.status === "unsupported", error: "error" in loaded ? loaded.error : null };
@@ -267,8 +268,8 @@ export default function ScrollingLearningPage({ onExit, onOpenCourse }: Scrollin
   const switchView = (view: ScrollState["view"]) => dispatch({ type: "view", view });
   const toggleNavigation = () => {
     const navigation = state.navigation === "scroll" ? "buttons" : "scroll";
-    const url = new URL(window.location.href); url.searchParams.set("navigation", navigation);
-    window.history.replaceState(window.history.state, "", url);
+    const params = new URLSearchParams(place.search); params.set("navigation", navigation);
+    place.replace(`${place.path}?${params}${place.hash}`);
     dispatch({ type: "navigation", navigation });
   };
   const followPath = () => switchView("path");

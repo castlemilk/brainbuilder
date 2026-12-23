@@ -1,7 +1,7 @@
 import type { Term } from "@brainbuilder/courseware/kit";
 import { ArrowRight, BookA, X } from "../icons/glyphs";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { followLink, type Navigate } from "../../lib/navigation";
+import { closeLink, type Navigate } from "../../lib/navigation";
 import { Button } from "../components";
 import { StepTube } from "../workshop/Machines";
 import { Rich } from "./Rich";
@@ -38,7 +38,7 @@ export function LessonPlayer({ title, promise, picture, sections, opened, onOpen
   function go() { moved.current = true; const next = at + 1; setAt(next); onOpen(next); }
   return <main id="main-content" className="ck-lesson" ref={root} tabIndex={-1}>
     <header className="ck-top bb-on-surface">
-      <a href={back.href} className="ck-top-key" aria-label={back.label} onClick={(event) => followLink(event, onNavigate)}><X size={24} aria-hidden="true" /></a>
+      <a href={back.href} className="ck-top-key" aria-label={back.label} onClick={(event) => closeLink(event, onNavigate)}><X size={24} aria-hidden="true" /></a>
       <StepTube steps={sections.length + 1} current={Math.min(reading, at)} label="Part" />
       {terms.length > 0 ? <button type="button" className="ck-top-key" onClick={() => setDrawer(true)} aria-haspopup="dialog"><BookA size={22} aria-hidden="true" /><span>Words</span></button> : <span />}
     </header>

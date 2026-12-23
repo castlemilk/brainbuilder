@@ -74,9 +74,9 @@ const status = {
   offline: "Using local cache",
 };
 
-type Props = { route: AppRoute; onNavigate: Navigate; children: ReactNode; apiState: ApiState };
+type Props = { route: AppRoute; onNavigate: Navigate; children: ReactNode; apiState: ApiState; /** Without the ways round, for the phone app, which has its own. */ bare?: boolean };
 
-export function AppShell({ route, onNavigate, apiState, children }: Props) {
+export function AppShell({ route, onNavigate, apiState, children, bare = false }: Props) {
   const current = section(route);
   const place = placeIn(route);
   const showStatus =
@@ -84,10 +84,10 @@ export function AppShell({ route, onNavigate, apiState, children }: Props) {
     (apiState !== "local" && ["home", "explore", "course", "progress", "library"].includes(route.name));
   return (
     <div className={`app-shell today-shell studio-shell ${layout(route)}`} data-page={route.name}>
-      <a href="#main-content" className="skip-link">
+      {!bare && <a href="#main-content" className="skip-link">
         Skip to content
-      </a>
-      <aside className="app-sidebar" aria-label="Primary">
+      </a>}
+      {!bare && <aside className="app-sidebar" aria-label="Primary">
         <RouteLink className="app-brand" to="/" onNavigate={onNavigate} aria-label="Brainbuilder, your bench">
           <BrandLockup height={30} />
         </RouteLink>
@@ -115,7 +115,7 @@ export function AppShell({ route, onNavigate, apiState, children }: Props) {
           <Settings size={20} aria-hidden="true" />
           Settings
         </RouteLink>
-      </aside>
+      </aside>}
       <main id="main-content" tabIndex={-1}>
         {children}
         {showStatus && (
@@ -125,7 +125,7 @@ export function AppShell({ route, onNavigate, apiState, children }: Props) {
           </p>
         )}
       </main>
-      <nav className="app-tabs" aria-label="Mobile main">
+      {!bare && <nav className="app-tabs" aria-label="Mobile main">
         {destinations.map(({ id, icon: Icon, label, path }) => (
           <button
             key={id}
@@ -138,7 +138,7 @@ export function AppShell({ route, onNavigate, apiState, children }: Props) {
             <span>{label}</span>
           </button>
         ))}
-      </nav>
+      </nav>}
     </div>
   );
 }

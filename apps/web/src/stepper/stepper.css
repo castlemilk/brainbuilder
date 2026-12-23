@@ -39,7 +39,7 @@
 .st-speed input:checked + span { background: var(--bb-surface); box-shadow: 0 2px 0 var(--bb-casing-edge); }
 .st-speed input:focus-visible + span { outline: 3px solid var(--bb-action); }
 
-.st-sheet { position: fixed; inset: 0 0 0 auto; width: min(620px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 22px 26px 40px; border: 0; background: var(--bb-canvas); color: var(--bb-ink); font: 400 18px/1.6 var(--bb-font-body); overscroll-behavior: contain; animation: ck-slide var(--bb-motion-settle) var(--bb-motion-ease); }
+.st-sheet { position: fixed; inset: 0 0 0 auto; width: min(620px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: calc(22px + env(safe-area-inset-top)) 26px calc(40px + env(safe-area-inset-bottom)); border: 0; background: var(--bb-canvas); color: var(--bb-ink); font: 400 18px/1.6 var(--bb-font-body); overscroll-behavior: contain; animation: ck-slide var(--bb-motion-settle) var(--bb-motion-ease); }
 .st-sheet[open] { display: grid; gap: 26px; align-content: start; }
 .st-sheet::backdrop { background: rgb(16 21 56 / 0.5); }
 .st-sheet :where(h2, h3, h4, p, ul, ol, dl, dd) { margin: 0; padding: 0; }
@@ -55,6 +55,6 @@
   .st-scrub output { display: none; }
   .st-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; }
   .st-keys { grid-column: 1 / -1; }
-  .st-sheet { padding: 18px 16px 32px; }
+  .st-sheet { padding: calc(18px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) { .st-sheet, .st-stage * { animation: none !important; transition: none !important; } }

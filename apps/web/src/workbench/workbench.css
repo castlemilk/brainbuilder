@@ -1,5 +1,5 @@
 /* A page of its own: read, write and watch, side by side. */
-.wb { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; height: 100dvh; padding: 14px 18px 18px; background: var(--bb-canvas); color: var(--bb-ink); font: 400 17px/1.55 var(--bb-font-body); outline: none; overflow: clip; }
+.wb { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; height: 100dvh; padding: calc(14px + env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom)); background: var(--bb-canvas); color: var(--bb-ink); font: 400 17px/1.55 var(--bb-font-body); outline: none; overflow: clip; }
 .wb :where(h1, h2, h3, h4, p, ul, ol, dl, dd, pre) { margin: 0; padding: 0; }
 .wb :where(ul, ol) { list-style: none; }
 .wb-top { display: flex; align-items: center; gap: 16px; min-width: 0; }
@@ -95,7 +95,7 @@
   .wb[data-pane="side"] .wb-show, .wb:not([data-pane="side"]) .wb-side { display: none; }
 }
 @media (max-width: 819.98px) {
-  .wb { gap: 10px; padding: 10px 12px 10px; }
+  .wb { gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom)); }
   .wb-top { flex-wrap: wrap; gap: 8px 12px; }
   .wb-name { flex-basis: calc(100% - 70px); }
   .wb-name h1 { font-size: 20px; }

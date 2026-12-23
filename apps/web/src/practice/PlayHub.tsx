@@ -37,7 +37,7 @@ export function PlayHub({ onNavigate, unavailableWorld }: { onNavigate: Navigate
         <div className="quick-links">
           {quickGames.map((game) => (
             <ActionLink key={game.id} variant="quiet" href={`/play?game=${game.id}`} onNavigate={onNavigate}>
-              <img src={`/images/art/game-${game.id}.webp`} width="480" height="320" alt="" />
+              <img src={gameArt(game.id)} width="480" height="320" alt="" />
               <span>
                 <strong>
                   {game.title}

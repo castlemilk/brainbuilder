@@ -1,3 +1,4 @@
+import { place } from "../lib/place";
 import { codingProblems, explorationWorlds, topicGames, type LearnerProfile, type LearningHome } from "@brainbuilder/learning-model";
 import type { Course } from "@brainbuilder/courseware";
 import { entries } from "@brainbuilder/courseware/explorer";
@@ -19,7 +20,7 @@ type Props = { home: LearningHome; course: Course; session: LearnerProfile | nul
 export function ExplorePage({ home, course, session, navigation, onNavigate }: Props) {
   const { state, update } = useBrowseLocation(navigation);
   return <BrowseCatalog profile={session} home={home} course={course} state={state} onChange={update} onNavigate={onNavigate}
-    shelves={window.location.pathname === "/explore" ? <Shelves course={course} onNavigate={onNavigate} /> : undefined} />;
+    shelves={place.path === "/explore" ? <Shelves course={course} onNavigate={onNavigate} /> : undefined} />;
 }
 
 type Place = { to: string; title: string; detail: string; icon?: Glyph; part?: PartId; picture?: PictureId };

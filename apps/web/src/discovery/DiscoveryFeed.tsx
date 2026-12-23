@@ -1,3 +1,4 @@
+import { place } from "../lib/place";
 import type { Course } from "@brainbuilder/courseware";
 import { buildAlgorithmsDataStructuresCourse } from "@brainbuilder/courseware";
 import { longCourseStream, microStreamCourses } from "@brainbuilder/learning-model";
@@ -13,10 +14,10 @@ export function DiscoveryFeed({ course, onNavigate }: { onNavigate: (path: strin
   const feed = useFeedProfile();
   const { profile, save, notice } = feed;
   const [, refresh] = useReducer((revision: number) => revision + 1, 0);
-  const picking = new URLSearchParams(window.location.search).get("interests") === "1", picked = useRef(false);
+  const picking = new URLSearchParams(place.search).get("interests") === "1", picked = useRef(false);
   if (picking) picked.current = true;
   function show(interests: boolean) {
-    window.history.replaceState(window.history.state, "", interests ? "/feed?interests=1" : "/feed");
+    place.replace(interests ? "/feed?interests=1" : "/feed");
     refresh();
   }
   const courses = useMemo(() => [...microStreamCourses(lessons), ...longCourseStream(course ?? buildAlgorithmsDataStructuresCourse(), "Software engineering")], [lessons, course]);

@@ -44,6 +44,7 @@
     ],
     "moduleNameMapper": {
       "^@brainbuilder/courseware$": "<rootDir>/../../packages/courseware/src/index.ts",
+      "^@brainbuilder/courseware/kit$": "<rootDir>/../../packages/courseware/src/kit/index.ts",
       "^@brainbuilder/learning-model$": "<rootDir>/../../packages/learning-model/src/index.ts",
       "^@brainbuilder/design-system$": "<rootDir>/../../packages/design-system/src/index.ts"
     },

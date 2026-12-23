@@ -1,0 +1,7 @@
+/* The web app's pages, inside the phone. The app draws the tabs, so a page only has its own space to fill. */
+html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.phone-surface { flex: 1 1 100%; min-width: 0; min-height: calc(var(--dvh, 1dvh) * 100); background: var(--bb-canvas); }
+/* In a browser it's a piece of the window, so it does its own scrolling. On a phone the whole page is this. */
+.phone-surface[data-boxed] { position: relative; height: calc(var(--dvh, 1dvh) * 100); overflow: hidden auto; }
+.phone-surface > .app-shell { grid-template-rows: minmax(0, 1fr); }
+.phone-surface :is(button, a, label, summary) { -webkit-user-select: none; user-select: none; touch-action: manipulation; }

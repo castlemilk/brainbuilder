@@ -1,3 +1,4 @@
+import { place } from "../lib/place";
 import { browseKinds, emptyBrowseState, type BrowseState } from "@brainbuilder/learning-model";
 import { useLayoutEffect, useMemo, useState } from "react";
 
@@ -45,25 +46,24 @@ export function browseLessonReturn(search: string) {
 }
 
 export function useBrowseLocation(navigation?: object) {
-  const [search, setSearch] = useState(() => window.location.search);
+  const [search, setSearch] = useState(() => place.search);
   const state = useMemo(() => readBrowseState(search), [search]);
 
   useLayoutEffect(() => {
-    const sync = () => setSearch(window.location.search);
+    const sync = () => setSearch(place.search);
     sync();
     // The shell passes a new route on both same-page navigation and browser history changes.
     if (navigation) return;
-    window.addEventListener("popstate", sync);
-    return () => window.removeEventListener("popstate", sync);
+    return place.onReturn(sync);
   }, [navigation]);
 
   function update(next: BrowseState) {
-    const { pathname, search, hash } = window.location;
+    const { path, search, hash } = place;
     const nextSearch = browseSearch(next, search);
     setSearch(nextSearch);
     if (search !== nextSearch) {
       try {
-        window.history.replaceState(window.history.state, "", pathname + nextSearch + hash);
+        place.replace(path + nextSearch + hash);
       } catch {
         // Some browsers rate-limit history writes during typing. Filtering still works.
       }

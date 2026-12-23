@@ -236,7 +236,7 @@ tasks:
     desc: Export and serve the Expo web app for browser tests
     cmds:
       - task: build:mobile:web
-      - python3 -m http.server 5183 --directory apps/mobile/dist/web --bind 127.0.0.1
+      - cd apps/web && npx vite preview --outDir ../mobile/dist/web --host 127.0.0.1 --port 5183 --strictPort
 
   dev:backend:e2e:
     desc: Start the API for web browser tests

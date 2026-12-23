@@ -180,7 +180,7 @@ function DPWorkshop({ lesson, onNavigate }: { lesson: DPLesson; onNavigate: Navi
 
   return <main id="main-content" className="ck-lesson dp-workshop" tabIndex={-1} aria-label={`${lesson.title} workshop`}>
     <header className="ck-top bb-on-surface">
-      <RouteLink to={coursePath} onNavigate={onNavigate} className="ck-top-key" aria-label="Back to dynamic programming"><X size={24} aria-hidden="true" /></RouteLink>
+      <RouteLink closes to={coursePath} onNavigate={onNavigate} className="ck-top-key" aria-label="Back to dynamic programming"><X size={24} aria-hidden="true" /></RouteLink>
       <StepTube steps={stage.length} current={stage.indexOf(lesson)} label={`${plainStages[lesson.stage].title}, workshop`} /><span />
     </header>
     <div className="ck-title"><div><h1>{lesson.title}</h1><p>{lesson.summary}</p></div><PartImage part="table" size={210} /></div>

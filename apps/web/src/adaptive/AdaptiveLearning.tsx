@@ -1,3 +1,4 @@
+import { place } from "../lib/place";
 import { browseLessonReturn } from "../browse/location";
 import { LearnWorkspace, workspaceTabs } from "./LearnWorkspace";
 import { SessionCompletion, SessionReflection } from "./SessionReview";
@@ -47,7 +48,7 @@ export { MaterialStudio } from "./MaterialStudio";
 export function AdaptiveLearning({ onNavigate, navigation }: { onNavigate: Navigate; navigation?: object }) {
   const { state, lessons, save, savedLessonIds } = useLearningStore();
   function readSelections() {
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(place.search);
     const requestedMinutes = Number(params.get("minutes") ?? 5);
     const requestedSubject = params.get("subject") ?? "All subjects";
     return {
@@ -61,9 +62,9 @@ export function AdaptiveLearning({ onNavigate, navigation }: { onNavigate: Navig
       courseId: params.get("course"),
     };
   }
-  const reviewReturn = reviewSessionReturn(window.location.search);
-  const browseReturn = new URLSearchParams(window.location.search).get("from") === "browse";
-  const feedReturn = feedLessonReturn(window.location.search);
+  const reviewReturn = reviewSessionReturn(place.search);
+  const browseReturn = new URLSearchParams(place.search).get("from") === "browse";
+  const feedReturn = feedLessonReturn(place.search);
   const [initial] = useState(readSelections);
   const [minutes, setMinutes] = useState(initial.minutes);
   const [subject, setSubject] = useState(initial.subject);
@@ -112,7 +113,7 @@ export function AdaptiveLearning({ onNavigate, navigation }: { onNavigate: Navig
     },
     push = false,
   ) {
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(place.search);
     if (next.start !== undefined) {
       params.delete("idea");
       params.delete("lesson");
@@ -123,11 +124,7 @@ export function AdaptiveLearning({ onNavigate, navigation }: { onNavigate: Navig
       if (value === false || value === undefined) params.delete(key);
       else params.set(key, value === true ? "1" : String(value));
     });
-    window.history[push ? "pushState" : "replaceState"](
-      push ? {} : window.history.state,
-      "",
-      params.size ? `/learn?${params}` : "/learn",
-    );
+    place[push ? "push" : "replace"](params.size ? `/learn?${params}` : "/learn");
   }
   function chooseView(next: typeof view) {
     if (next === view && !finished) return;
@@ -264,7 +261,7 @@ export function AdaptiveLearning({ onNavigate, navigation }: { onNavigate: Navig
   }
   const lesson = queue[index];
   const bookmarked = lesson && savedLessonIds.includes(lesson.id);
-  const returnHref = reviewReturn ?? (browseReturn ? browseLessonReturn(window.location.search) : feedReturn);
+  const returnHref = reviewReturn ?? (browseReturn ? browseLessonReturn(place.search) : feedReturn);
   return (
     <section className={`micro-workspace${lesson ? " is-studying" : ""}`}>
       {returnHref && (
