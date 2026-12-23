@@ -18,9 +18,7 @@ function Catalog() {
       state={state}
       onChange={setState}
       onNavigate={vi.fn()}
-    >
-      <p>Custom path</p>
-    </BrowseCatalog>
+    />
   );
 }
 

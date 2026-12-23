@@ -28,7 +28,6 @@ import { DiscoveryFeed } from "./discovery/DiscoveryFeed";
 import { useLearningTools } from "./adaptive/webmcp";
 import { ShortLessonPage } from "./adaptive/ShortLessonPage";
 import { shortQueue } from "./adaptive/short-session";
-import type { CustomLearningDraft } from "./lib/custom-learning";
 import { useBiteProgress } from "./lib/useBiteProgress";
 import { useCustomPaths } from "./lib/useCustomPaths";
 import { useCourseProgress } from "./paths/useCourseProgress";
@@ -74,7 +73,7 @@ function AppContent() {
     text: initialProfile.notice,
     error: !!initialProfile.notice,
   });
-  const { home, create, complete, notice: pathsNotice } = useCustomPaths(catalogue);
+  const { home, complete, notice: pathsNotice } = useCustomPaths(catalogue);
   const {
     enrollment,
     courseResults,
@@ -120,11 +119,6 @@ function AppContent() {
       cancelled = true;
     };
   }, [apiUrl]);
-
-  function createCustomLearningPath(draft: CustomLearningDraft) {
-    const id = create(draft);
-    navigate(`/topics/${id}`);
-  }
 
   function completeSignIn(nextSession: LearnerSession) {
     const creating = !session;
@@ -191,7 +185,6 @@ function AppContent() {
           home={home}
           course={course}
           session={session}
-          onCreateCustomLearning={createCustomLearningPath}
           onNavigate={navigate}
         />
       );

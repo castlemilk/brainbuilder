@@ -25,7 +25,7 @@ export function TopicPage({ course, home, topicId, onNavigate }: TopicProps) {
     return (
       <section className="lesson-detail">
         <h1>Topic not found</h1>
-        <p>Look for a topic in the course library or build a custom path.</p>
+        <p>It may have moved. Have a look through every course.</p>
         <ActionLink href="/browse" onNavigate={onNavigate}>
           Browse learning
         </ActionLink>
@@ -55,6 +55,7 @@ function TopicPath({ path, home, course, onNavigate }: Omit<TopicProps, "topicId
         <div>
           <h1>{path.title}</h1>
           <p>{custom ? path.subtitle : browsePathSummary(path)}</p>
+          {custom && <p>These are prompts to work through with your own book or notes. They don’t teach the subject.</p>}
           {custom && (
             <div className="topic-completion">
               <progress value={path.progress} max={1} aria-label="Path progress" />

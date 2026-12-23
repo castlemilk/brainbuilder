@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, it, vi } from "vitest";
 import { buildLearningHome, emptyBrowseState } from "@brainbuilder/learning-model";
@@ -11,7 +11,6 @@ const props = {
   course: buildAlgorithmsDataStructuresCourse(),
   session: null,
   onNavigate: vi.fn(),
-  onCreateCustomLearning: vi.fn(),
 };
 const initialHref = window.location.href;
 afterEach(() => {
@@ -115,27 +114,4 @@ it("keeps filtering if a browser declines a history write", async () => {
   replace.mockRestore();
   await user.type(screen.getByRole("searchbox"), "test");
   expect(new URLSearchParams(location.search).get("kind")).toBe("course");
-});
-
-it("keeps custom path drafts off the URL and lets the keyboard set type and mode", async () => {
-  const user = userEvent.setup();
-  window.history.replaceState(null, "", "/browse");
-  render(<BrowsePage {...props} />);
-  await user.click(screen.getByText("Build a custom path"));
-  const form = within(screen.getByRole("form", { name: "Build custom learning path" }));
-  const input = form.getByRole("textbox", { name: "Custom learning goal" });
-  expect(input).toHaveAttribute("maxlength", "120");
-  await user.type(input, "    ");
-  const submit = form.getByRole("button", { name: "Build custom path" });
-  expect(submit).toBeDisabled();
-  await user.type(input, "My book  ");
-  await user.click(form.getByRole("button", { name: "Topic" }));
-  await user.keyboard("{ArrowRight}");
-  expect(form.getByRole("button", { name: "Book", pressed: true })).toHaveFocus();
-  await user.click(form.getByRole("button", { name: "Text" }));
-  await user.keyboard("{ArrowRight}");
-  expect(form.getByRole("button", { name: "Audio", pressed: true })).toHaveFocus();
-  expect(location.search).toBe("");
-  await user.click(submit);
-  expect(props.onCreateCustomLearning).toHaveBeenCalledWith({ title: "My book", kind: "book", mode: "audio" });
 });

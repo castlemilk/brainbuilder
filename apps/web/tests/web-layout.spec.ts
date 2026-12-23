@@ -109,10 +109,8 @@ test("the error and the editable draft stay visible together at larger text size
 
 test("a long path name and its selected module reflow on narrow screens", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
-  await page.goto("/browse");
-  await page.getByText("Build a custom path", { exact: true }).click();
-  await page.getByRole("textbox", { name: "Custom learning goal" }).fill("Origami".repeat(15));
-  await page.getByRole("button", { name: "Build custom path" }).click();
+  await page.addInitScript((paths) => { if (!localStorage.getItem("brainbuilder.custom-paths.v1")) localStorage.setItem("brainbuilder.custom-paths.v1", paths); }, JSON.stringify([{ id: "custom-origami", title: "Origami".repeat(15), kind: "book", mode: "visual", completed: [] }]));
+  await page.goto("/topics/custom-origami");
   await page.getByRole("button", { name: "Practice loop module" }).click();
   const preview = page.getByRole("region", { name: "Practice loop" });
   await expect(preview).toBeFocused();
