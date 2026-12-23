@@ -32,7 +32,7 @@
 .ck-top { position: sticky; z-index: 20; top: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin-inline: calc(max(18px, env(safe-area-inset-left)) * -1); padding: 12px max(18px, env(safe-area-inset-left)); background: color-mix(in srgb, var(--bb-canvas), transparent 8%); }
 .ck-top > :last-child { justify-self: end; }
 .ck-top .bb-tube { justify-self: center; }
-.ck-top-key { display: inline-flex; align-items: center; justify-content: center; gap: 8px; justify-self: start; min-width: 48px; height: 48px; padding: 0 13px; margin-bottom: 4px; border: 0; border-radius: 16px; background: var(--bb-surface); color: var(--bb-ink); box-shadow: 0 4px 0 var(--bb-casing-edge); font: 700 16px/1 var(--bb-font-body); cursor: pointer; transition: translate var(--bb-motion-press), box-shadow var(--bb-motion-press); }
+.ck-top-key { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; justify-self: start; min-width: 48px; height: 48px; padding: 0 13px; margin-bottom: 4px; border: 0; border-radius: 16px; background: var(--bb-surface); color: var(--bb-ink); box-shadow: 0 4px 0 var(--bb-casing-edge); font: 700 16px/1 var(--bb-font-body); cursor: pointer; transition: translate var(--bb-motion-press), box-shadow var(--bb-motion-press); }
 .ck-top-key:active { translate: 0 3px; box-shadow: 0 1px 0 var(--bb-casing-edge); }
 .ck-title { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 40px; max-width: 980px; margin: 22px auto 0; padding: 36px 44px; border-radius: var(--bb-radius-machine); background: var(--bb-bench-field); color: var(--bb-bench-on-field); }
 .ck-title h1 { font-size: clamp(28px, 4.2vw, 46px); line-height: 1.1; }
@@ -122,7 +122,7 @@
 .ck-net :is([data-mark="now"], [data-mark="good"], [data-mark="keep"]) .ck-arrow { stroke: #101538; stroke-width: 4; }
 .ck-net-node { position: absolute; display: grid; place-items: center; width: clamp(28px, 9cqi, 56px); height: clamp(28px, 9cqi, 56px); border-radius: 50%; background: #fff; color: #101538; box-shadow: 0 5px 0 #B9C3F5; translate: -50% -50%; transition: left 0.45s var(--bb-motion-ease), top 0.45s var(--bb-motion-ease), background-color var(--bb-motion-fast), opacity var(--bb-motion-fast); }
 .ck-net[data-many] .ck-net-node { width: clamp(26px, 7.4cqi, 48px); height: clamp(26px, 7.4cqi, 48px); }
-.ck-net-node[data-long] { width: auto; padding-inline: clamp(6px, 2cqi, 14px); border-radius: clamp(9px, 2.4cqi, 16px); }
+.ck-net .ck-net-node[data-long] { width: auto; padding-inline: clamp(6px, 2cqi, 14px); border-radius: clamp(9px, 2.4cqi, 16px); }
 .ck-net-node b { font: 700 clamp(12px, 3.2cqi, 19px)/1 var(--bb-font-display); letter-spacing: -0.04em; white-space: nowrap; }
 .ck-net-node small { position: absolute; top: calc(100% + 9px); padding: 1px 7px; border-radius: 7px; background: #101538; color: #fff; font: 700 13px/1.4 var(--bb-font-body); white-space: nowrap; animation: ck-pop var(--bb-motion-settle) var(--bb-motion-snap); }
 .ck-net-node[data-mark="now"] { background: var(--bb-bench-flow); box-shadow: 0 5px 0 var(--bb-bench-flow-edge); }
@@ -424,6 +424,7 @@
   .ck-lesson { font-size: 17px; padding-bottom: 80px; }
   .ck-top .bb-tube i { width: 11px; height: 11px; }
   .ck-top .bb-tube { gap: 4px; padding: 5px 6px; }
+  .ck-top { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
   .ck-title { grid-template-columns: minmax(0, 1fr); margin-top: 8px; padding: 22px 24px 28px; border-radius: 26px; }
   .ck-title .ck-picture { order: -1; justify-self: center; width: 170px; }
   .ck-title p { margin-top: 10px; font-size: 18px; }

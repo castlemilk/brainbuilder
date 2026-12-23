@@ -29,7 +29,7 @@ function ownWords(block: Block): Words[] {
     case "check": return [block.ask, ...choices(block.choices)];
     case "guess": return [block.ask, block.why];
     case "order": return [block.ask, block.why];
-    case "sort": return [block.ask, ...block.items.map((item) => item.why)];
+    case "sort": return [block.ask, ...block.items.flatMap((item) => [item.text, item.why])];
     case "model": return [block.text, ...(block.goal ? [block.goal.text, block.goal.done] : [])];
     case "worked": return [block.problem, ...block.steps.flatMap((step) => [step.say, ...(step.yours ? [step.yours.ask, ...choices(step.yours.choices)] : [])])];
     case "drive": return [block.text, block.done, ...block.turns.flatMap((turn) => [turn.ask, ...choices(turn.choices)])];
@@ -91,6 +91,8 @@ export function courseFaults(course: KitCourse): string[] {
       const where = `${lesson.id}/${section.id}/${block.kind}`;
       if ("id" in block) { if (ids.has(block.id)) faults.push(`${where}: ${block.id} is used twice`); ids.add(block.id); }
       wordsIn(block).forEach((words) => mark(words, where));
+      // Titles are shown as they are, so a mark in one would come out as stars.
+      for (const words of [section.title, "title" in block ? block.title : "", ...(block.kind === "walk" ? block.steps.map((step) => step.title ?? "") : block.kind === "sort" ? block.bins : block.kind === "order" ? block.items : [])]) if (/\*\*|`|\[\[/.test(words)) faults.push(`${where}: “${words}” can't carry marks`);
       const figure = figureIn(block);
       if (figure) faults.push(...figureFaults(figure, where));
       if (block.kind === "walk" && block.steps.length !== block.figure.frames.length) faults.push(`${where}: ${block.steps.length} steps and ${block.figure.frames.length} drawings`);

@@ -66,7 +66,7 @@ function CellRow({ row, label, tall, room, many }: { row: RowFrame; label: strin
   const height = (text: string) => tall ? { "--tall": Math.max(0, Number(text)) / tall } as CSSProperties : undefined;
   const mark = (cell: Cell) => cell.mark && said[cell.mark] ? `, ${said[cell.mark]}` : "";
   return <div className="ck-row" data-many={many || undefined} data-tall={tall ? true : undefined} data-under={under || undefined} style={{ "--cells": cells.length, "--room": room } as CSSProperties}>
-    {span && <i className="ck-span" aria-hidden="true" style={{ left: across(span.from, cells.length), width: `calc((100% + var(--gap)) * ${(span.to - span.from + 1) / cells.length} - var(--gap))` }}>{span.label && <b>{span.label}</b>}</i>}
+    {span && <i className="ck-span" aria-hidden="true" style={{ left: across(span.from, cells.length), width: `calc((100% + var(--gap)) * ${(span.to - span.from + 1) / cells.length} + 2px)` }}>{span.label && <b>{span.label}</b>}</i>}
     {moves && <p className="sr-only">{label}: {cells.map((cell) => cell.text + mark(cell)).join("; ")}</p>}
     <ol className="ck-cells" aria-label={moves ? undefined : label} aria-hidden={moves || undefined}>
       {slots.map(({ id, slot, at }) => { const cell = cells[at];

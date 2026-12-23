@@ -138,12 +138,12 @@ export function Sort({ block }: { block: Of<"sort"> }) {
   const next = useRef<HTMLButtonElement>(null);
   function drop(bin: number) { const all = [...picks, bin]; setPicks(all); setWaiting(true); if (all.length === block.items.length) onAnswer?.(block.id, all.every((pick, i) => pick === block.items[i].bin)); requestAnimationFrame(() => next.current?.focus({ preventScroll: true })); }
   return <section className="ck-task ck-sort"><h3><Rich>{block.ask}</Rich></h3>
-    {!over ? <><p className="ck-sort-item" key={at}><small>{at + 1} of {block.items.length}</small>{item.text}</p>
-      <div className="ck-sort-bins" role="group" aria-label={item.text}>{block.bins.map((bin, i) => <button key={bin} type="button" disabled={waiting} aria-pressed={waiting && picks[at] === i} data-mark={!waiting ? undefined : i === item.bin ? "right" : picks[at] === i ? "wrong" : undefined} onClick={() => drop(i)}>{bin}{waiting && i === item.bin && <Check size={20} aria-hidden="true" />}{waiting && picks[at] === i && i !== item.bin && <X size={20} aria-hidden="true" />}</button>)}</div>
+    {!over ? <><p className="ck-sort-item" key={at}><small>{at + 1} of {block.items.length}</small><Rich flat>{item.text}</Rich></p>
+      <div className="ck-sort-bins" role="group" aria-label={words(item.text)}>{block.bins.map((bin, i) => <button key={bin} type="button" disabled={waiting} aria-pressed={waiting && picks[at] === i} data-mark={!waiting ? undefined : i === item.bin ? "right" : picks[at] === i ? "wrong" : undefined} onClick={() => drop(i)}>{bin}{waiting && i === item.bin && <Check size={20} aria-hidden="true" />}{waiting && picks[at] === i && i !== item.bin && <X size={20} aria-hidden="true" />}</button>)}</div>
       <p className="ck-why" role="status">{waiting && <><strong>{picks[at] === item.bin ? "Yes." : `It’s “${block.bins[item.bin]}”.`}</strong> <Rich>{item.why}</Rich></>}</p>
       {waiting && <div className="ck-keys"><Button ref={next} onClick={() => setWaiting(false)}>{at + 1 < block.items.length ? "Next one" : "See them all"}</Button></div>}</>
       : <p className="ck-why" role="status"><strong>{right === block.items.length ? "All of them, first time." : `${right} of ${block.items.length} first time.`}</strong> {right < block.items.length && "They’re all in the right place now, so have a look through."}</p>}
-    {placed > 0 && <div className="ck-sort-kept">{block.bins.map((bin, i) => <section key={bin}><h4>{bin}</h4><ul>{block.items.slice(0, placed).filter((one) => one.bin === i).map((one) => <li key={one.text}>{one.text}</li>)}</ul></section>)}</div>}
+    {placed > 0 && <div className="ck-sort-kept">{block.bins.map((bin, i) => <section key={bin}><h4>{bin}</h4><ul>{block.items.slice(0, placed).filter((one) => one.bin === i).map((one) => <li key={one.text}><Rich flat>{one.text}</Rich></li>)}</ul></section>)}</div>}
   </section>;
 }
 
@@ -212,7 +212,7 @@ export function Explain({ block }: { block: Of<"explain"> }) {
   const { said, onSay } = useCourse();
   const id = useId();
   const [text, setText] = useState(said?.[block.id] ?? ""), [shown, setShown] = useState(!!said?.[block.id]);
-  return <section className="ck-explain"><CoursePicture picture="apprentice-looking" size={170} /><div><label htmlFor={id}>{block.ask}</label>
+  return <section className="ck-explain"><CoursePicture picture="apprentice-looking" size={170} /><div><label htmlFor={id}><Rich flat>{block.ask}</Rich></label>
     <textarea id={id} rows={3} value={text} maxLength={2000} placeholder="Say it your way" onChange={(event) => setText(event.target.value)} onBlur={() => { if (text.trim() !== (said?.[block.id] ?? "")) onSay?.(block.id, text.trim()); }} />
     {shown ? <div className="ck-ours" role="status"><strong>Here’s how we’d put it</strong><p><Rich>{block.ours}</Rich></p></div> : <div className="ck-keys"><Button variant="secondary" onClick={() => { onSay?.(block.id, text.trim()); setShown(true); }}>{text.trim() ? "Compare with ours" : "See how we’d put it"}</Button></div>}</div></section>;
 }
