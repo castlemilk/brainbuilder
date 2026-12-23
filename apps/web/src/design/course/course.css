@@ -401,8 +401,8 @@
 .ck-ours { margin-top: 18px; padding: 18px 22px 20px; border-radius: 20px; background: var(--bb-selection); }
 
 /* Chains and networks need the whole width, so what you turn goes underneath. */
-.ck-model:not(.clip *):has(> .ck-figure[data-kind="net"]) { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 860px) { .ck-model:not(.clip *):has(> .ck-figure[data-kind="net"]) .ck-knobs { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 40px; } }
+.ck-model:not(.clip *):has(> .ck-figure:is([data-kind="net"], [data-kind="pair"])) { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .ck-model:not(.clip *):has(> .ck-figure:is([data-kind="net"], [data-kind="pair"])) .ck-knobs { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 40px; } }
 
 /* ---------- the end of a lesson, and words ---------- */
 .ck-end { padding-top: 8px; }

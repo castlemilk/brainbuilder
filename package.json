@@ -19,6 +19,8 @@
     "e2e": "npm run e2e --workspaces --if-present",
     "extract:examples": "npm run build -w packages/example-miner && node packages/example-miner/dist/cli.js",
     "build:site": "npm run build -w apps/web && node scripts/stage-site.mjs",
+    "build:deephost": "npm run build -w packages/learning-model -w packages/courseware -w apps/web && node scripts/stage-deephost.mjs",
+    "test:deephost": "node --test scripts/stage-deephost.test.mjs",
     "content:pipeline": "node scripts/content-pipeline.mjs",
     "test:content-pipeline": "node --test scripts/content-pipeline.test.mjs",
     "runner:build": "docker build -f backend/runner/Dockerfile -t brainbuilder-runner:local .",

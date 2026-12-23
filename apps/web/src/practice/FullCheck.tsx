@@ -7,6 +7,8 @@ import { checkedOnServer, languageNames } from "../design/icons";
 import type { Navigate } from "../lib/navigation";
 import { isSuccessfulSubmission } from "./storage";
 
+/** Where the code checker answers, when that isn’t the address this page came from. */
+const checker = (import.meta.env.VITE_CODE_API_URL || import.meta.env.VITE_API_URL) as string | undefined;
 const away = "The full check runs on our server, and this page can’t reach it. Your code’s kept, and the examples still run here.";
 /** The check that counts. It has cases nobody's shown, so it's marked on the server and nowhere else. */
 export function FullCheck({ problem, language, code, onSolved, onNavigate }: { problem: CodingProblem; language: Language; code: string; onSolved: () => void; onNavigate: Navigate }) {
@@ -24,7 +26,7 @@ export function FullCheck({ problem, language, code, onSolved, onNavigate }: { p
     request.current = controller; setState({ code, running: true });
     const stale = () => latest.current.code !== sent.code || latest.current.language !== sent.language;
     try {
-      const result = await runCodingProblem(import.meta.env.VITE_API_URL, { problemId: problem.id, language: language === "python" ? "python" : "javascript", code: plain, mode: "submit" }, { signal: controller.signal });
+      const result = await runCodingProblem(checker, { problemId: problem.id, language: language === "python" ? "python" : "javascript", code: plain, mode: "submit" }, { signal: controller.signal });
       if (stale() || controller.signal.aborted) return;
       setState({ code, result });
       if (isSuccessfulSubmission("submit", result) && result.total === problem.testCount) onSolved();
