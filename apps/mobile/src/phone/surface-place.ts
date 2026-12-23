@@ -43,6 +43,9 @@ export function surfacePlace(first: Stop, canGoBack: boolean, tell: (step: Surfa
       heard = stop.id;
       if (sent.delete(stop.id) || stop.id === now.id) return false;
       now = stop;
+      // Wherever it was heading, the app has settled it.
+      sent.clear();
+      back = canGoBack;
       return true;
     },
     returned: () => { for (const listener of [...returning]) listener(); },

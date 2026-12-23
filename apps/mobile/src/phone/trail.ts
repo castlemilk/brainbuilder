@@ -27,7 +27,9 @@ export type Move =
   | { do: "close" };
 export function move(trail: Trail, step: Move): Trail {
   switch (step.do) {
-    case "go": return at(trail).url === step.url && !step.id ? trail : [...trail, { ...stop(step.url), ...(step.id ? { id: step.id } : {}) }] as unknown as Trail;
+    // Somewhere they've already been is a way back to it, not another copy of it on top.
+    case "go": if (step.url === "/") return trail.length > 1 ? [trail[0]] : trail; { const been = trail.findIndex((one) => one.url === step.url); if (been >= 0 && been < trail.length - 1) return trail.slice(0, been + 1) as unknown as Trail; }
+      return at(trail).url === step.url && !step.id ? trail : [...trail, { ...stop(step.url), ...(step.id ? { id: step.id } : {}) }] as unknown as Trail;
     case "tab": return at(trail).url === step.url ? trail : start(step.url);
     case "change": return trail.map((one) => (one.id === step.id ? { ...one, url: step.url } : one)) as unknown as Trail;
     case "close": { let left = trail; while (left.length > 1 && takesTheScreen(at(left).url)) left = move(left, { do: "back" }); return left === trail ? move(trail, { do: "back" }) : left; }
@@ -49,5 +51,5 @@ export function tabFor(url: string): TabId | undefined {
 export function takesTheScreen(url: string) {
   const { path, asks } = split(url);
   return /^\/build\/[^/]+$/.test(path) || /^\/courses\/[^/]+\/lessons\/[^/]+$/.test(path) || !!findCodingProblem(path.replace(/^\/practice\//, "")) || path === "/workspace" || path === "/learn/scroll"
-    || (path === "/learn" && asks.get("start") === "1" && !asks.has("game")) || (path === "/play" && isBenchGame(asks.get("game") ?? undefined));
+    || (path === "/learn" && asks.get("start") === "1" && !asks.has("game")) || (path === "/play" && (asks.get("game") === "fort" || isBenchGame(asks.get("game") ?? undefined)));
 }

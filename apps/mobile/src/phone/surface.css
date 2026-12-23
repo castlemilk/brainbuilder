@@ -5,3 +5,5 @@ html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent
 .phone-surface[data-boxed] { position: relative; height: calc(var(--dvh, 1dvh) * 100); overflow: hidden auto; }
 .phone-surface > .app-shell { grid-template-rows: minmax(0, 1fr); }
 .phone-surface :is(button, a, label, summary) { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+/* Moving on puts the focus on a page's heading, for a screen reader. It isn't something to press, so nobody else needs to see that. */
+.phone-surface main h1[tabindex="-1"]:focus-visible { outline: none; text-decoration: none; }

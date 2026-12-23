@@ -555,7 +555,7 @@ export default function WorldDiorama({
         <div>
           <strong>Use the world map below.</strong>
           <p>
-            The 3D preview is unavailable in this browser. Station buttons and mission
+            The 3D preview is unavailable here. Station buttons and mission
             actions remain fully playable.
           </p>
         </div>

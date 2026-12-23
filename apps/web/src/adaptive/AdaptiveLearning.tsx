@@ -322,7 +322,7 @@ export function AdaptiveLearning({ onNavigate, navigation }: { onNavigate: Navig
                         ? removing
                           ? "Removed from Saved learning."
                           : "Added to Saved learning on this device."
-                        : "Saved learning is available for this visit. This browser could not save the change.",
+                        : "Saved learning is available for this visit. This device could not save the change.",
                     );
                   }}
                 >

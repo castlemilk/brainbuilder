@@ -20,7 +20,7 @@ const savedTastes = () => { try { return readFeedProfile(loadValue(feedProfileKe
 /** The first thing anybody sees. It meets somebody new, somebody back the next day and somebody who's been away. */
 export function Bench({ now, onGo }: { now: number; onGo: Go }) {
   const [visit] = useState(getVisit);
-  return <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 40, gap: 32 }} contentInsetAdjustmentBehavior="never" keyboardShouldPersistTaps="handled">
+  return <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 40, gap: 32, width: "100%", maxWidth: 680, alignSelf: "center" }} automaticallyAdjustKeyboardInsets contentInsetAdjustmentBehavior="never" keyboardShouldPersistTaps="handled">
     {visit === "new" ? <FirstVisit onGo={onGo} /> : <Back now={now} visit={visit} onGo={onGo} />}
   </ScrollView>;
 }

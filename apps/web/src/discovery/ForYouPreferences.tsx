@@ -9,7 +9,7 @@ import {
   type StreamCourse,
 } from "@brainbuilder/learning-model";
 
-const temporary = "Your preferences are available for this visit. This browser could not save them.";
+const temporary = "Your preferences are available for this visit. This device could not save them.";
 const unreadable = "Saved interests couldn’t be read. Changes will last for this visit only.";
 
 type Snapshot = {

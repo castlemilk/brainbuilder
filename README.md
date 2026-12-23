@@ -47,7 +47,7 @@ The code review baseline is [`abf70fa012356038ffa5a2c4092584d452724e5e`](https:/
 | Location | Purpose |
 | --- | --- |
 | [apps/web](apps/web) | React/Vite web application and browser tests. |
-| [apps/mobile](apps/mobile) | Expo/React Native application, component tests, Expo web tests and an iOS Maestro flow. |
+| [apps/mobile](apps/mobile) | The phone app: its own tabs and Bench around the web app's pages, with unit tests, browser tests of its web export and an iOS Maestro flow. |
 | [backend](backend) | Go Connect API, catalog and backend tests. |
 | [packages/learning-model](packages/learning-model) | Shared learning types and prototype data/scoring helpers. |
 | [packages/courseware](packages/courseware) | Shared algorithms/data-structures content and activity definitions. |

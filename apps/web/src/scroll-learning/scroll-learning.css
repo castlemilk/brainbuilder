@@ -30,7 +30,7 @@
 .sl-brand-subtitle { display: block; font-size: 0.88rem; font-weight: 400; letter-spacing: 0; color: var(--sl-muted); line-height: 1.35; }
 .sl-icon-button { border: 0; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-width: 2.75rem; min-height: 2.75rem; border-radius: 50%; padding: .55rem; flex-shrink: 0; }
 .sl-icon-button:hover { background: var(--bb-selection); }
-.sl-back { margin-left: -.6rem; margin-right: .2rem; color: var(--sl-muted); }
+.sl-header .sl-back { margin-left: -.6rem; margin-right: .2rem; color: var(--sl-muted); }
 .sl-tabs { display: flex; padding: .3rem; background: var(--bb-selection); border: 1px solid var(--bb-line); border-radius: 3rem; }
 .sl-tabs button { background: transparent; border: 0; border-radius: 2rem; padding: .6rem 1.55rem; min-height: 2.7rem; font-size: .92rem; color: var(--bb-muted); }
 .sl-tabs button[aria-selected=true] { background: var(--bb-surface); color: var(--sl-ink); box-shadow: 0 2px 7px var(--bb-line); }
@@ -239,7 +239,7 @@
   .sl-brand { font-size: 1.15rem; gap: .45rem; }
   .sl-brand-symbol { width: 2.15rem; height: 2.15rem; }
   .sl-brand-symbol svg { width: 21px; height: 21px; }
-  .sl-back { margin-right: 0; min-width: 2rem; width: 2rem; padding: .3rem; }
+  .sl-header .sl-back { margin-right: 0; min-width: 2rem; width: 2rem; padding: .3rem; }
   .sl-brand-subtitle { font-size: 0.88rem; }
   .sl-header-actions { margin-left: auto; }
   .sl-header-actions .sl-icon-button { min-width: 2.4rem; padding: .4rem; }

@@ -36,6 +36,21 @@ test("For you moves on by one, and a lesson opened from it goes back to the same
   await expect(now).toHaveText(second);
 });
 
+test("pages that rely on a browser's back button have one of their own, and it goes where you'd been", async ({ page }) => {
+  await page.goto("/");
+  await tab(page, "Explore").click();
+  await expect(page.getByRole("heading", { name: "Explore" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Back", exact: true })).toHaveCount(0);
+  await page.getByRole("link", { name: /^Short lessons/ }).click();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Explore" })).toBeVisible();
+  // Settings has its own way home, and going home isn't one more page on the pile.
+  await tab(page, "Bench").click();
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("link", { name: "Home" }).click();
+  await expect(tab(page, "Bench")).toHaveAttribute("aria-selected", "true");
+});
+
 test("every kind of page fits, lights its tab and hides the tabs when it needs the room", async ({ page }) => {
   test.setTimeout(120_000);
   for (const [url, name, whole] of appRoutes.filter(([url]) => url !== "/")) await test.step(url, async () => {

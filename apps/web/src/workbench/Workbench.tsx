@@ -55,7 +55,7 @@ export function Workbench({ work, back, note, actions, tabs, check, onLanguage, 
       <section className="wb-code" aria-label="Code">
         <CodeEditor key={language} language={language} value={code} label={`Code editor for ${work.title}`} onChange={change} onRun={go} line={old || waiting ? undefined : step?.line} bad={trouble && !quiet && !waiting ? trouble.line : undefined} onLine={jump}
           tools={clearing ? <span className="wb-clear"><span>Put back the code it came with?</span><button type="button" onClick={() => { change(work.start[language]); setClearing(false); }}>Yes, reset</button><button type="button" onClick={() => setClearing(false)}>Keep mine</button></span> : <button type="button" onClick={() => setClearing(true)}><RotateCcw size={15} aria-hidden="true" /> Reset</button>} />
-        <div className="wb-do"><Button onClick={go}><Play size={20} aria-hidden="true" />Run it</Button>{check?.(bench)}<p role="status">{saved ? "Kept on this device" : "This browser isn’t letting us keep it, so take a copy"}</p></div>
+        <div className="wb-do"><Button onClick={go}><Play size={20} aria-hidden="true" />Run it</Button>{check?.(bench)}<p role="status">{saved ? "Kept on this device" : "This device isn’t letting us keep it, so take a copy"}</p></div>
         {trouble && !waiting && <p className="wb-trouble" role={quiet ? undefined : "alert"} data-quiet={quiet || undefined}>{quiet ? "Not finished yet. The drawing will catch up when it can run." : <>{trouble.line && <strong>Line {trouble.line}.</strong>} <Rich>{trouble.says}</Rich></>}</p>}
       </section>
       <section className="wb-show" aria-label="Watch it run">

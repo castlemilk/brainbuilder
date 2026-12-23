@@ -81,7 +81,7 @@ Reading, glossary, source footer, course contents and style recipes are markup/C
 
 The live example stores selection, checked result, step and open hints locally. It writes no learning records or preferences. New learner adoption must connect actual authored content, assessment, recovery and persistence deliberately; copying a reference must not invent a learner result.
 
-Native counterparts now live in `apps/mobile/src/design/reference-components.tsx` and are reexported by native `design/components.tsx`. They retain growing `LearningText`, uncapped system scaling and minimum-size controls. AnswerGroup uses a named radiogroup and radio choices with checked/disabled state; option descriptions use `accessibilityHint`. Its API shares the web selection props and `hideLabel`, but has no `describedBy` prop. LessonPosition uses a named progressbar and explicit current-step text, including `compact` mode. No web component can be imported into native. Use static `require(...)` or static imports of the canonical PNG source, contain sizing and original aspect ratio; adapt the relative path to the consuming file. Never rely on a constructed runtime asset path.
+The phone app shows the web pages, so it uses these same components. The canonical PNGs can also be required directly by `apps/mobile`; use a static path and keep the original aspect ratio.
 
 ## Assets and contribution
 

@@ -47,5 +47,5 @@ export function Bench<T>({ make, onReady, onTap, top, bottom }: Props<T>) {
     })();
     return () => { dropped = true; sizes?.disconnect(); tools?.dispose(); running.current?.dispose(); running.current = null; };
   }, [top, bottom]);
-  return <div className="try-stage" data-status={status} aria-hidden={status !== "unavailable" || undefined}><canvas ref={canvas} />{status === "unavailable" && <p>This browser can’t draw the bench. Try it with 3D graphics turned on.</p>}</div>;
+  return <div className="try-stage" data-status={status} aria-hidden={status !== "unavailable" || undefined}><canvas ref={canvas} />{status === "unavailable" && <p>This device can’t draw the bench. Try it with 3D graphics turned on.</p>}</div>;
 }

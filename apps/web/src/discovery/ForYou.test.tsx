@@ -98,7 +98,7 @@ it("preserves a newer record even when a failed save was pending", async () => {
   const write = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("Unavailable"); });
   const view = openFeed();
   await like(user);
-  expect(screen.getByText(/browser could not save/)).toHaveAttribute("role", "status");
+  expect(screen.getByText(/device could not save/)).toHaveAttribute("role", "status");
   view.unmount();
   write.mockRestore();
   const newer = '{"version":2,"preferences":["History"]}';

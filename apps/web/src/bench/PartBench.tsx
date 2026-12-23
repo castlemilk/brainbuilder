@@ -107,7 +107,7 @@ export function PartBench({ part, casing = "chalk", insets, children }: { part: 
       <h2>{parts[part].name}</h2>
       <p className="bb-part-says" aria-live="polite">{said || parts[part].does}</p>
       {status !== "unavailable" ? <div className="bb-part-keys"><Button onClick={() => void operate()} disabled={status !== "ready"} loading={busy}>Run it</Button><Button variant="secondary" aria-pressed={open} disabled={status !== "ready" || busy} onClick={() => void toggle(!open)}>{open ? "Close it" : "Open it up"}</Button></div>
-        : <p>3D isn’t available in this browser, so this is a picture of it.</p>}
+        : <p>3D isn’t available here, so this is a picture of it.</p>}
     </div>
   </div>;
 }

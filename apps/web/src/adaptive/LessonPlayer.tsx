@@ -84,7 +84,7 @@ function Playback({ bite, mode, notes: customNotes }: PlayerProps & { mode: Lear
         setAudioError(
           audio
             ? "Narration couldn’t start. Read the steps below."
-            : "Audio is unavailable in this browser. The visual lesson still plays.",
+            : "Audio is unavailable here. The visual lesson still plays.",
         );
       };
       window.speechSynthesis.speak(utterance);
@@ -115,7 +115,7 @@ function Playback({ bite, mode, notes: customNotes }: PlayerProps & { mode: Lear
       <section className="bite-player bite-transcript">
         <h3>Lesson transcript</h3>
         {audio && (
-          <p role="status">{audioError || "Narration is unavailable in this browser. Read the steps below."}</p>
+          <p role="status">{audioError || "Narration is unavailable here. Read the steps below."}</p>
         )}
         <ol>
           {notes.map((note, index) => (

@@ -23,6 +23,14 @@ it("closes a run of lessons at the page the first was opened from", () => {
   expect(at(move(move(start(), { do: "go", url: "/courses/x" }), { do: "close" })).url).toBe("/");
 });
 
+it("goes back to somewhere it's been rather than piling up copies", () => {
+  let trail = start("/settings");
+  trail = move(trail, { do: "go", url: "/help" });
+  trail = move(trail, { do: "go", url: "/settings" });
+  expect(trail.map((one) => one.url)).toEqual(["/", "/settings"]);
+  expect(move(trail, { do: "go", url: "/" }).map((one) => one.url)).toEqual(["/"]);
+});
+
 it("stays put for the page it's already on", () => {
   const trail = move(start(), { do: "tab", url: "/feed" });
   expect(move(trail, { do: "tab", url: "/feed" })).toBe(trail);

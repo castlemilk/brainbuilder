@@ -8,7 +8,7 @@ Select a 2, 5 or 10 minute session (one, two or four ideas, capped by available 
 
 Scoring is a transparent heuristic, not a validated psychometric estimate. A successful review needs at least 70% unaided accuracy and confidence above “Still fuzzy.” Successful scheduled reviews expand spacing up to 30 days; mistakes pull review forward to ten minutes. Successful practice before a review is due does not increase mastery, extend spacing or award extra XP. Each completed idea saves immediately. An unfinished idea must be restarted if the session is left.
 
-Web progress and custom material use device-local browser storage. Native progress and material use Expo's document directory with serialized writes and a retained session snapshot. Unreadable native storage is preserved rather than overwritten. There is no account-based cross-device sync for this new module; web export and native sharing can move lesson material between devices.
+Web progress and custom material use device-local browser storage. The phone app keeps each thing in its own file in Expo's document directory (`apps/mobile/src/phone/keep.ts`) and shares it with the pages it shows. A file it can't read is left alone rather than written over. What the first phone app saved is carried over once, by `carry-over.ts`. There is no account-based cross-device sync for this new module; web export and native sharing can move lesson material between devices.
 
 ## Material and ChatGPT
 
@@ -31,4 +31,4 @@ The old feed Play button only toggled a UI boolean, and the tree bite reused a s
 
 The existing Vite app is published as a private Sites SPA. `.openai/hosting.json` points to the registered site and the root `dist` deployment directory. `npm run build:site` builds the existing web app and stages its static output there. A clean copy of the source is used for publishing so unrelated working-tree staging is preserved.
 
-The Expo app includes a Learn tab with the same lesson loop, content, games and import review. Native source/export validation does not publish an App Store or Play Store update.
+The Expo app shows these same pages, with everything they need inside it. Native source/export validation does not publish an App Store or Play Store update.

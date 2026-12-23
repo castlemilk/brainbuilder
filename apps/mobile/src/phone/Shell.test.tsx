@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { finishMachine, emptyWorkshop, machines } from "@brainbuilder/learning-model";
+import { Linking } from "react-native";
 import * as FileSystem from "expo-file-system/legacy";
 import Surface from "./Surface";
 import type { SurfaceProps } from "./Surface";
@@ -45,6 +46,34 @@ it("keeps what a page did, on the phone and on the bench", async () => {
   await fireEvent.press(screen.getByRole("tab", { name: "Bench" }));
   await waitFor(() => expect(screen.getAllByText("Peachy").length).toBeGreaterThan(0));
   await waitFor(() => expect(FileSystem.moveAsync).toHaveBeenCalledWith({ from: expect.stringContaining("brainbuilder.workshop.v1.json.pending"), to: expect.stringContaining("brainbuilder.workshop.v1.json") }));
+});
+
+it("hands everything over once to the page that asks, then only what the phone itself changes", async () => {
+  await open({ "brainbuilder.visits.v1": today, "brainbuilder.workshop.v1": finishMachine(emptyWorkshop(), machines[0].id, { casing: "mint" }) });
+  await act(async () => { await latest().onOpen("page-a"); });
+  expect(latest().handover).toMatchObject({ to: "page-a", saved: { "brainbuilder.visits.v1": expect.any(String) } });
+  await act(async () => { await latest().onKeep("brainbuilder.posts.v1", "{}"); });
+  expect(latest().news).toEqual([]);
+  await fireEvent.changeText(screen.getByLabelText("Give it a name"), "Pip");
+  await fireEvent.press(screen.getByRole("button", { name: "Save" }));
+  expect(latest().news).toEqual([{ at: expect.any(Number), key: "brainbuilder.workshop.v1", value: expect.stringContaining("Pip") }]);
+  // The phone can put a page away and open it again. It gets everything afresh, up to now.
+  await act(async () => { await latest().onDrawn(latest().at.id); });
+  expect(latest().handover!.saved).toEqual({});
+  await act(async () => { await latest().onOpen("page-b"); });
+  expect(latest().handover).toMatchObject({ to: "page-b", saved: { "brainbuilder.workshop.v1": expect.stringContaining("Pip"), "brainbuilder.posts.v1": "{}" }, at: latest().news.at(-1)!.at });
+});
+
+it("asks the site and nowhere else, and opens other people's pages outside", async () => {
+  await open();
+  const asked = jest.spyOn(globalThis, "fetch").mockResolvedValue({ status: 200, text: async () => "[]" } as Response);
+  await expect(latest().onAsk(`${latest().site}/api/code/run`, "POST", "{}")).resolves.toEqual({ status: 200, body: "[]" });
+  await expect(latest().onAsk("https://example.com/", "GET", null)).rejects.toThrow();
+  expect(asked).toHaveBeenCalledTimes(1);
+  const opened = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
+  await latest().onLeave("https://example.com/source");
+  await latest().onLeave("tel:000");
+  expect(opened.mock.calls).toEqual([["https://example.com/source"]]);
 });
 
 it("moves between tabs, and a second press on one changes nothing", async () => {

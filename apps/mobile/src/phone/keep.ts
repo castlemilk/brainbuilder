@@ -1,5 +1,6 @@
 import * as FileSystem from "expo-file-system/legacy";
 import { Platform } from "react-native";
+import { carryOver } from "./carry-over";
 
 /**
  * Everything somebody's done, kept on the phone. The web app's own code reads and writes `localStorage`, so this puts
@@ -96,4 +97,5 @@ export const openKeep = () => (opening ??= (async () => {
   if (isBrowser) return;
   putInPlace(keep, globalThis as unknown as Record<string, unknown>);
   if (FileSystem.documentDirectory) await keep.open();
+  carryOver(keep);
 })());
