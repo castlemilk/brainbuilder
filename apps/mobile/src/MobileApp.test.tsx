@@ -17,6 +17,7 @@ jest.mock("./dp/storage", () => ({ ...jest.requireActual("./dp/storage"), loadNa
 
 /** Lessons get renamed as they're rewritten, and their ids don't. */
 const titled = (id: string) => courseware.buildAlgorithmsDataStructuresCourse().units.flatMap((unit) => unit.lessons).find((lesson) => lesson.id === id)!.title;
+const problemTitled = (id: string) => codingProblems.find((problem) => problem.id === id)!.title;
 describe("Brainbuilder mobile app", () => {
   beforeEach(() => {
     (loadNativePreferences as jest.Mock).mockResolvedValue({ preferences: { version: 1, motion: "system" }, notice: "" });
@@ -301,7 +302,7 @@ describe("Brainbuilder mobile app", () => {
     expect(app.getByText("Implement Two Sum")).toBeTruthy();
     expect(app.queryByText(/Open the web app to run/)).toBeNull();
     await fireEvent.press(app.getByLabelText("Open coding practice for this lesson"));
-    await waitFor(() => expect(app.getByText("Find a Target Pair")).toBeTruthy());
+    await waitFor(() => expect(app.getByText(problemTitled("pair-indices"))).toBeTruthy());
     await fireEvent.press(app.getByRole("button", { name: "Editor" }));
     expect(app.getByLabelText("JavaScript code editor").props.value).toContain("function twoSum(");
   });
@@ -314,7 +315,7 @@ describe("Brainbuilder mobile app", () => {
     for (let index = 0; index < 4; index++) await fireEvent.press(app.getByLabelText("Next material"));
     expect(app.getByText("Walk the search path")).toBeTruthy();
     await fireEvent.press(app.getByLabelText("Open coding practice for this lesson"));
-    await waitFor(() => expect(app.getByText("Build a BST and Trace a Lookup")).toBeTruthy());
+    await waitFor(() => expect(app.getByText(problemTitled("search-path"))).toBeTruthy());
     await fireEvent.press(app.getByRole("button", { name: "Editor" }));
     expect(app.getByLabelText("JavaScript code editor").props.value).toContain("searchPath");
   });
@@ -506,8 +507,8 @@ describe("Brainbuilder mobile app", () => {
   it("opens the ordered foundations from a coding exercise and returns to practice without solving it", async () => {
     const app = await render(<MobileApp />);
     await fireEvent.press(app.getByLabelText("Open coding practice"));
-    await waitFor(() => expect(app.getByLabelText("Open Find a Target Pair")).toBeTruthy());
-    await fireEvent.press(app.getByLabelText("Open Find a Target Pair"));
+    await waitFor(() => expect(app.getByLabelText(`Open ${problemTitled("pair-indices")}`)).toBeTruthy());
+    await fireEvent.press(app.getByLabelText(`Open ${problemTitled("pair-indices")}`));
     await fireEvent.press(app.getByRole("button", { name: "Learn" }));
     const primary = courseware.getTechniqueLesson(courseware.getProblemTechniqueIds("pair-indices")[0])!;
     const plan = courseware.techniqueLearningPlan("pair-indices");
@@ -515,8 +516,8 @@ describe("Brainbuilder mobile app", () => {
     await fireEvent.press(app.getByRole("button", { name: `Read ${titled(primary.id)}` }));
     expect(app.getAllByText(titled(primary.id)).length).toBeGreaterThan(0);
     expect(app.getAllByRole("link").length).toBeGreaterThan(0);
-    await fireEvent.press(app.getByLabelText("Practice Find a Target Pair"));
-    await waitFor(() => expect(app.getByText("Find a Target Pair")).toBeTruthy());
+    await fireEvent.press(app.getByLabelText(`Practice ${problemTitled("pair-indices")}`));
+    await waitFor(() => expect(app.getByText(problemTitled("pair-indices"))).toBeTruthy());
     expect(app.queryByText(/Arrays · Easy · Solved/)).toBeNull();
   });
 

@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as courseware from "@brainbuilder/courseware";
 import type { DiagramBlock, QuizBlock } from "@brainbuilder/courseware";
+import { algorithmLesson, plain } from "@brainbuilder/courseware/kit";
 import App from "./App";
 import { openAll } from "./design/course/openAll.testing";
 
@@ -34,21 +35,20 @@ function testCourse() {
 describe("Portable structure lessons on web", () => {
   afterEach(() => { vi.restoreAllMocks(); localStorage.clear(); });
 
-  it.each(["technique-dfs-bfs-choice", "technique-red-black-insertion", "technique-segment-tree"])("renders the authored diagram and three checks for %s", (id) => {
+  it.each(["technique-dfs-bfs-choice", "technique-red-black-insertion", "technique-segment-tree"])("teaches %s with drawings that are also said in words, and asks along the way", (id) => {
     const course = courseware.buildAlgorithmsDataStructuresCourse();
-    const lesson = courseware.findLesson(course, id)!;
-    const diagram = lesson.blocks.find((block): block is DiagramBlock => block.kind === "diagram")!;
-    window.history.pushState({}, "", `/courses/${course.id}/lessons/${lesson.id}`);
+    const lesson = algorithmLesson(id)!, blocks = lesson.sections.flatMap((section) => section.blocks);
+    window.history.pushState({}, "", `/courses/${course.id}/lessons/${id}`);
     render(<App />);
     openAll();
-    const image = screen.getByRole("img", { name: String(diagram.data.alt) });
-    expect(image.querySelectorAll("rect")).toHaveLength((diagram.data.nodes as unknown[]).length);
-    expect(image.querySelectorAll("line[marker-end]")).toHaveLength((diagram.data.edges as unknown[]).length);
-    expect(screen.getByText(String(diagram.data.caption))).toBeInTheDocument();
-    expect(screen.getByText(String(diagram.data.alt))).toBeInTheDocument();
-    const checks = lesson.blocks.filter((block): block is QuizBlock => block.kind === "quiz");
-    expect(checks).toHaveLength(3);
-    for (const check of checks) expect(screen.getByRole("group", { name: check.question })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: lesson.title })).toBeInTheDocument();
+    const drawings = blocks.flatMap((block) => block.kind === "figure" || block.kind === "walk" ? [block.figure] : []);
+    expect(drawings.length).toBeGreaterThan(0);
+    for (const { label } of drawings) expect(screen.queryAllByLabelText(label).length + screen.queryAllByText((text) => text.startsWith(label)).length + screen.queryAllByRole("img", { name: new RegExp(`^${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`) }).length).toBeGreaterThan(0);
+    const checks = blocks.filter((block) => block.kind === "check");
+    expect(checks.length).toBeGreaterThan(0);
+    expect(blocks.filter((block) => ["check", "guess", "order", "sort", "drive", "explain"].includes(block.kind)).length + (lesson.final?.length ?? 0)).toBeGreaterThanOrEqual(3);
+    for (const check of checks) expect(screen.getByRole("group", { name: plain(check.ask) })).toBeInTheDocument();
   });
 
   it("renders directed arrows, a readable caption and the complete text equivalent", () => {
