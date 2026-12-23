@@ -47,7 +47,7 @@ export function DailyGoalsPage({
     setSaving(false);
     onNavigate("/goals");
   }
-  const action = <RecordAction href="/learn" label="Choose an idea" onNavigate={onNavigate} />;
+  const action = <RecordAction href="/" label="Go to the bench" onNavigate={onNavigate} />;
   return (
     <RecordPage
       className="daily-goals-page"
@@ -152,7 +152,7 @@ export function DailyGoalsPage({
           </RecordLink>
           {message && <StateNotice>{message}</StateNotice>}
           <RecordDetails label="What counts as practice">
-            <p>{copy.practice}</p>
+            <p>Finishing a lesson, a machine, a workshop, a problem or a short lesson. Going back over something counts too. Scrolling For you doesn’t.</p>
             <p>{copy.local}</p>
           </RecordDetails>
         </>

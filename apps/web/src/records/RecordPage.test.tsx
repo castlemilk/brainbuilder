@@ -12,8 +12,7 @@ it("keeps focus in Saved after a removal and on the empty-state action after the
   const user = userEvent.setup();
   const [first, second] = microLessons;
   localStorage.setItem(savedLearningKey, JSON.stringify([first.id, second.id]));
-  const course = { title: "Algorithms", total: 2, completed: 0, href: "/courses/algorithms" };
-  render(<LearningRecords view="saved" course={course} onNavigate={vi.fn()} />);
+  render(<LearningRecords onNavigate={vi.fn()} />);
   await user.click(screen.getByRole("button", { name: `Remove ${first.title} from Saved` }));
   expect(screen.getByRole("link", { name: /Open session/ })).toHaveFocus();
   await user.click(screen.getByRole("button", { name: `Remove ${second.title} from Saved` }));

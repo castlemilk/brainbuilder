@@ -3,21 +3,13 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildLearningHome,
-  adaptiveStorageKey,
-  emptyAdaptiveState,
   microLessons,
-  recordMicroLesson,
   savedLearningKey,
 } from "@brainbuilder/learning-model";
 import { getSavedLessons, setSavedLessons } from "../adaptive/store";
 import { withCustomPaths } from "../lib/custom-learning";
 import { LearningRecords } from "./LearningRecords";
-const course = {
-  title: "Algorithms & Data Structures",
-  total: 92,
-  completed: 0,
-  href: "/courses/algorithms-data-structures",
-};
+import { ProgressPage } from "./ProgressPage";
 beforeEach(() => {
   localStorage.clear();
   // A failed save also leaves a visit-only snapshot in the learning store.
@@ -29,32 +21,17 @@ describe("learning records", () => {
     localStorage.setItem(savedLearningKey, "broken");
     const navigate = vi.fn(),
       user = userEvent.setup();
-    render(<LearningRecords view="saved" course={course} onNavigate={navigate} />);
+    render(<LearningRecords onNavigate={navigate} />);
     expect(screen.getByRole("heading", { name: "Learning unavailable" })).toBeInTheDocument();
     expect(screen.queryByText("Nothing saved yet.")).not.toBeInTheDocument();
     await user.click(screen.getByRole("link", { name: "Open Help" }));
     expect(navigate).toHaveBeenCalledWith("/help/your-data");
     expect(localStorage.getItem(savedLearningKey)).toBe("broken");
   });
-  it("uses actual practice dates, and opens the due lesson", async () => {
-    const user = userEvent.setup();
-    const navigate = vi.fn();
-    const state = recordMicroLesson(emptyAdaptiveState(), microLessons[0].id, 0, "again", Date.now() - 86400000);
-    state.completedSessions = 1;
-    localStorage.setItem(adaptiveStorageKey, JSON.stringify(state));
-    render(<LearningRecords view="progress" course={course} onNavigate={navigate} />);
-    expect(screen.getByText("1 session finished · 1 idea practiced · 1 ready to review")).toBeInTheDocument();
-    expect(screen.queryByText(/mastery|diamond league/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Daily goals" })).toHaveAttribute("href", "/goals");
-    await user.click(
-      screen.getByRole("link", { name: new RegExp(microLessons[0].title + ".*review ready", "i") }),
-    );
-    expect(navigate).toHaveBeenCalledWith(`/learn?lesson=${microLessons[0].id}&start=1`);
-  });
   it("shows storage failure after removal and keeps the current visit usable", async () => {
     const user = userEvent.setup();
     localStorage.setItem(savedLearningKey, JSON.stringify([microLessons[0].id]));
-    render(<LearningRecords view="saved" course={course} onNavigate={vi.fn()} />);
+    render(<LearningRecords onNavigate={vi.fn()} />);
     const spy = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new Error("Full");
     });
@@ -83,14 +60,14 @@ describe("custom paths in learning records", () => {
   ]);
   const paths = home.paths.filter((path) => path.id.startsWith("custom-"));
 
-  it.each(["progress", "saved"] as const)(
+  it.each([["Progress", ProgressPage], ["Saved", LearningRecords]] as const)(
     "opens paths directly in %s without requiring sessions or saved lessons",
-    async (view) => {
+    async (_, Page) => {
       const user = userEvent.setup();
       const navigate = vi.fn();
-      render(<LearningRecords view={view} course={course} paths={paths} onNavigate={navigate} />);
+      render(<Page paths={paths} onNavigate={navigate} />);
       expect(screen.getByRole("heading", { name: "Custom paths" })).toBeVisible();
-      expect(screen.queryByText(/nothing saved yet|your first session starts the story/i)).toBeNull();
+      expect(screen.queryByText(/nothing saved yet/i)).toBeNull();
       const resume = screen.getByRole("link", { name: /Light.*1 of 4 modules complete.*Key ideas/ });
       expect(resume).toHaveAttribute("href", "/topics/custom-light");
       expect(
@@ -104,7 +81,7 @@ describe("custom paths in learning records", () => {
   it("respects a saved bite’s mode, keeping focus on the path after removing the last saved lesson", async () => {
     const user = userEvent.setup();
     localStorage.setItem(savedLearningKey, JSON.stringify(["custom-light-bite"]));
-    render(<LearningRecords view="saved" course={course} paths={paths} feed={home.feed} onNavigate={vi.fn()} />);
+    render(<LearningRecords paths={paths} feed={home.feed} onNavigate={vi.fn()} />);
     expect(screen.getByRole("link", { name: /Open lesson/ })).toHaveAttribute(
       "href",
       "/feed?bite=custom-light-bite&mode=audio",
@@ -116,23 +93,16 @@ describe("custom paths in learning records", () => {
 
   it("keeps paths available alongside a saved data error", () => {
     localStorage.setItem(savedLearningKey, "broken");
-    render(<LearningRecords view="saved" course={course} paths={paths} onNavigate={vi.fn()} />);
+    render(<LearningRecords paths={paths} onNavigate={vi.fn()} />);
     expect(screen.getByRole("heading", { name: "Custom paths" })).toBeVisible();
     expect(screen.getByRole("heading", { name: "Learning unavailable" })).toBeVisible();
     expect(localStorage.getItem(savedLearningKey)).toBe("broken");
   });
 });
 
-it.each(["progress", "saved"] as const)("starts %s with the relevant action and no duplicate tabs", (view) => {
-  render(<LearningRecords view={view} course={course} onNavigate={vi.fn()} />);
-  expect(
-    screen.getByRole("heading", { level: 1, name: view === "progress" ? "Progress" : "Saved" }),
-  ).toBeVisible();
+it("starts Saved with one thing to do and no tabs", () => {
+  render(<LearningRecords onNavigate={vi.fn()} />);
+  expect(screen.getByRole("heading", { level: 1, name: "Saved" })).toBeVisible();
   expect(screen.queryByRole("navigation", { name: "Your learning" })).toBeNull();
-  expect(
-    screen.getByRole("link", { name: view === "progress" ? "Start a session" : "Explore lessons" }),
-  ).toHaveAttribute("href", "/learn");
-  if (view === "progress") {
-    expect(screen.getByRole("navigation", { name: "Learning tools" }).querySelectorAll("a")).toHaveLength(6);
-  }
+  expect(screen.getByRole("link", { name: "Explore lessons" })).toHaveAttribute("href", "/learn");
 });

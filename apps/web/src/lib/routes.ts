@@ -30,7 +30,6 @@ export type AppRoute =
   | { name: "progress" }
   | { name: "reviews"; location: import("@brainbuilder/learning-model").ReviewQueueLocation }
   | { name: "plans"; location: import("@brainbuilder/learning-model").StudyPlanLocation }
-  | { name: "insights"; location: import("@brainbuilder/learning-model").InsightsLocation }
   | { name: "activity"; location: import("@brainbuilder/learning-model").ActivityLocation }
   | { name: "goals"; view: "today" | "edit" | "streak" }
   | { name: "achievements"; milestoneId?: string; filter: AchievementFilter };
@@ -69,21 +68,8 @@ export function readRoute(): AppRoute {
     return { name: "reviews", location: readReviewQueueLocation(pathname, window.location.search) };
   if (pathname === "/study-plans" || pathname === "/recommendations" || pathname.startsWith("/recommendations/"))
     return { name: "plans", location: readStudyPlanLocation(pathname, window.location.search) };
-  if (
-    pathname === "/insights" ||
-    pathname === "/insights/statistics" ||
-    pathname.startsWith("/insights/statistics/")
-  )
-    return {
-      name: "insights",
-      location: {
-        view: pathname === "/insights" ? "insights" : "statistics",
-        range: params.get("range") === "30" ? 30 : 7,
-        metric: pathname.startsWith("/insights/statistics/")
-          ? pathname.slice("/insights/statistics/".length)
-          : undefined,
-      },
-    };
+  // Insights is part of Progress now. Old links still land somewhere useful.
+  if (pathname === "/insights" || pathname.startsWith("/insights/")) return { name: "progress" };
   if (pathname === "/activity" || pathname === "/activity/history" || pathname.startsWith("/activity/day/"))
     return {
       name: "activity",

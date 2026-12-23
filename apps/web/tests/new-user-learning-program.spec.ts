@@ -58,8 +58,8 @@ test("new learner builds an algorithms plan, completes a lesson and practises wi
 
   await navigateTo(page, "Progress");
   await expect(page).toHaveURL(/\/progress$/);
-  await expect(page.getByRole("heading", { name: "Course progress", exact: true })).toBeVisible();
-  await expect(page.getByText(/^2 of \d+ lessons complete$/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Part way through", exact: true })).toBeVisible();
+  await expect(page.getByText(/^2 of \d+ lessons done$/)).toBeVisible();
   await expect(page.getByText(/course complete|certificate ready/i)).toHaveCount(0);
   await expectNoHorizontalOverflow(page);
 });
@@ -81,6 +81,8 @@ test("a returning learner earns a certificate when the capstone is the only rema
   await expect(page.getByRole("heading", { name: "That’s the whole course" })).toBeVisible();
   await page.getByRole("link", { name: "See your progress" }).click();
   await expect(page).toHaveURL(/\/progress$/);
-  await expect(page.getByText(`${lessons.length} of ${lessons.length} lessons complete`)).toBeVisible();
-  await expect(page.getByText(/^Course complete\./)).toBeVisible();
+  await expect(page.getByText(`You’ve finished ${lessons.length} lessons.`)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Part way through" })).toHaveCount(0);
+  await page.goto("/shelf");
+  await expect(page.getByRole("link", { name: /^Algorithms & Data Structures.*Course, finished/ })).toBeVisible();
 });

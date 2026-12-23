@@ -1,0 +1,59 @@
+/* What's under way, what's been finished, and what's ready to go over. Shared by the bench, the shelf and Progress. */
+.hi-underway, .hi-done, .hi-week ol { margin: 0; padding: 0; list-style: none; }
+.hi-underway { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+.hi-underway a { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 16px; height: 100%; padding: 14px 18px 14px 14px; border-radius: var(--bb-radius-panel); background: var(--bb-surface); color: var(--bb-ink); text-decoration: none; box-shadow: 0 var(--bb-depth-key) 0 var(--bb-casing-edge); transition: translate var(--bb-motion-press), box-shadow var(--bb-motion-press); }
+.hi-underway a:hover { background: color-mix(in srgb, var(--bb-surface), var(--bb-selection) 50%); }
+.hi-underway a:active { translate: 0 4px; box-shadow: 0 var(--bb-depth-press) 0 var(--bb-casing-edge); }
+.hi-underway img, .hi-underway a > svg:first-child { width: 84px; height: 84px; object-fit: contain; }
+.hi-underway a > span { display: grid; gap: 3px; min-width: 0; }
+.hi-underway strong, .hi-done strong { font: 700 var(--bb-type-label-size)/1.35 var(--bb-font-body); }
+.hi-underway a > span > span { font-size: var(--bb-type-label-size); line-height: 1.45; }
+.hi-underway small, .hi-done small, .hi-milestones small { color: var(--bb-muted); font-size: var(--bb-type-caption-size); line-height: 1.45; }
+.hi-underway progress { appearance: none; width: 100%; height: 10px; margin-top: 5px; border: 0; border-radius: 5px; background: var(--bb-selection); overflow: hidden; }
+.hi-underway progress::-webkit-progress-bar { background: var(--bb-selection); }
+.hi-underway progress::-webkit-progress-value { border-radius: 5px; background: var(--bb-bench-flow); }
+.hi-underway progress::-moz-progress-bar { border-radius: 5px; background: var(--bb-bench-flow); }
+.hi-keepsake { --casing: var(--bb-bench-flow); }
+.bb-shelf-keepsakes { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+.bb-shelf-page > section > h2:not(.bb-bench-card *, .bb-levels *) { margin-bottom: 22px; }
+.hi-keepsake .bb-shelf-stand svg { width: 124px; height: 124px; margin-bottom: 6px; }
+
+.hi-progress { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; }
+.hi-progress > *, .hi-progress h1, .hi-progress h2, .hi-progress h3 { margin: 0; }
+.hi-progress h2 { margin-bottom: 16px; }
+.hi-progress .hi-sum { margin-top: -26px; font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
+.hi-fresh p { margin: 0 0 20px; }
+.hi-week { display: grid; gap: 18px 36px; justify-items: start; }
+.hi-week h2 { margin: 0; }
+.hi-week ol { display: grid; grid-template-columns: repeat(7, minmax(0, 38px)); gap: clamp(5px, 2.4vw, 10px); max-width: 100%; }
+.hi-week li { display: grid; justify-items: stretch; text-align: center; gap: 6px; font-weight: 600; font-size: var(--bb-type-caption-size); }
+.hi-week i { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--bb-surface); box-shadow: inset 0 0 0 2px var(--bb-casing-edge); color: var(--bb-ink); }
+.hi-week li[data-on] i { background: var(--bb-bench-flow); box-shadow: none; }
+.hi-week li[data-today] i { outline: 2px solid var(--bb-ink); outline-offset: 2px; }
+.hi-week nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.hi-week nav a, .hi-more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--bb-action); font-weight: 600; text-underline-offset: 4px; }
+.hi-over { display: grid; gap: 20px; }
+.hi-over > p { margin: 0; }
+.hi-ask { display: grid; gap: 14px; justify-items: start; padding: 22px 24px 24px; border-radius: var(--bb-radius-panel); background: var(--bb-surface); box-shadow: 0 var(--bb-depth-key) 0 var(--bb-casing-edge); }
+.hi-ask > * { width: 100%; }
+.hi-ask > button { width: auto; }
+.hi-ask > p { margin: 0; color: var(--bb-muted); font-size: var(--bb-type-caption-size); }
+.hi-drift { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; }
+.hi-day { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 32px; padding-block: 14px; border-top: 1px solid var(--bb-line); }
+.hi-day + button { margin-top: 14px; }
+.hi-day h3 { padding-top: 11px; font: 700 var(--bb-type-label-size)/1.4 var(--bb-font-body); }
+.hi-done a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; min-height: 44px; padding-block: 10px; color: var(--bb-ink); text-decoration: none; }
+.hi-done a:hover strong, .hi-milestones:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.hi-milestones { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: var(--bb-radius-panel); background: var(--bb-selection); color: var(--bb-ink); text-decoration: none; }
+.hi-milestones span { display: grid; gap: 3px; }
+.hi-lately { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin: 0; }
+.hi-lately a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--bb-action); font-weight: 600; text-underline-offset: 4px; }
+@media (max-width: 640px) { .bb-shelf-keepsakes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 760px) {
+  .hi-day { grid-template-columns: 210px minmax(0, 1fr); }
+  .hi-week { grid-template-columns: auto auto 1fr; align-items: end; }
+  .hi-week h2 { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .hi-underway a { transition: none; } }
+.hi-reviews { margin-bottom: 36px; }
+.hi-reviews h2 { margin-bottom: 16px; }

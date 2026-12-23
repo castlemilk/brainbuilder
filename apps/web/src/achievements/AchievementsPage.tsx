@@ -1,14 +1,14 @@
 import { ActionLink, ChoiceGroup } from "../design/components";
-import { RecordLink, RecordPage, RecordDetails, RecordUnavailable } from "../records/RecordPage";
+import { RecordLink, RecordPage, RecordDetails, RecordUnavailable, useRecordTime } from "../records/RecordPage";
 import { ArrowRight, CheckCircle2, Circle } from "../design/icons/glyphs";
 import {
-  achievementCopy,
   achievementFilters,
   achievementSnapshot,
   filterMilestones,
   type AchievementFilter,
 } from "@brainbuilder/learning-model";
 import { useLearningStore } from "../adaptive/store";
+import { useHistory, wholeRecord } from "../records/history";
 import { ScreenState } from "../states/ScreenState";
 import "./achievements.css";
 
@@ -22,7 +22,8 @@ export function AchievementsPage({
   onNavigate: (path: string) => void;
 }) {
   const { state, unavailable } = useLearningStore();
-  const snapshot = achievementSnapshot(state),
+  const history = useHistory(useRecordTime());
+  const snapshot = achievementSnapshot(state, wholeRecord(history)),
     milestone = snapshot.milestones.find((m) => m.id === milestoneId);
   const listPath = `/achievements${filter === "all" ? "" : `?filter=${filter}`}`;
   const rows = filterMilestones(snapshot.milestones, filter);
@@ -61,11 +62,11 @@ export function AchievementsPage({
               <p>{milestone.criterion}</p>
             </section>
             <section className="bb-section">
-              <h2>Your recorded activity</h2>
+              <h2>So far</h2>
               <p>{milestone.activityLabel}</p>
             </section>
-            <ActionLink href={milestone.earned ? "/progress" : "/learn"} onNavigate={onNavigate}>
-              {milestone.earned ? "View practice" : "Choose an idea"}
+            <ActionLink href={milestone.earned ? "/progress" : "/"} onNavigate={onNavigate}>
+              {milestone.earned ? "See your progress" : "Go to the bench"}
               <ArrowRight size={19} aria-hidden="true" />
             </ActionLink>
           </>
@@ -119,13 +120,13 @@ export function AchievementsPage({
               title={filter === "earned" ? "No achievements yet" : "These milestones are reached"}
               description={
                 filter === "earned"
-                  ? "Complete one idea’s checks and rate your confidence to earn your first milestone."
-                  : "You can revisit any idea."
+                  ? "Finish anything at all to reach the first one."
+                  : "There’s always something to go back over."
               }
               action={{
-                label: filter === "earned" ? "Choose an idea" : "Review an idea",
-                href: "/learn",
-                onAction: () => onNavigate("/learn"),
+                label: filter === "earned" ? "Go to the bench" : "See your progress",
+                href: filter === "earned" ? "/" : "/progress",
+                onAction: () => onNavigate(filter === "earned" ? "/" : "/progress"),
               }}
               secondary={{ label: "Show all milestones", onAction: () => onNavigate("/achievements") }}
             />
@@ -134,8 +135,8 @@ export function AchievementsPage({
       )}
       {!unavailable.progress && !milestoneId && (
         <RecordDetails label="What counts toward a milestone">
-          <p>{achievementCopy.scope}</p>
-          <p>{achievementCopy.local}</p>
+          <p>Lessons, machines, workshops, problems and short lessons all count. Scrolling For you doesn’t.</p>
+          <p>It’s all worked out from what’s kept on this device.</p>
         </RecordDetails>
       )}
     </RecordPage>

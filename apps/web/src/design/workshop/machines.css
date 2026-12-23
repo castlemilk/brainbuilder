@@ -53,7 +53,7 @@ a.bb-shelf-tile:hover .bb-shelf-stand img { translate: 0 -7px; }
 .bb-bench-words { display: grid; justify-items: start; }
 .bb-bench-words .bb-tube { margin-bottom: 24px; }
 .bb-bench-card :focus-visible { outline-color: var(--bb-bench-flow); }
-.bb-bench-card .bb-part-image { justify-self: center; width: min(100%, 360px); }
+.bb-bench-card > img { justify-self: center; width: min(100%, 360px); height: auto; }
 
 .bb-part-box { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 16px; width: 100%; padding: 12px 20px 12px 14px; border: 0; border-radius: var(--bb-radius-panel); background: var(--bb-surface); color: var(--bb-ink); text-align: start; text-decoration: none; box-shadow: 0 var(--bb-depth-key) 0 var(--bb-casing-edge); cursor: pointer; transition: translate var(--bb-motion-press), box-shadow var(--bb-motion-press); }
 .bb-part-box strong { display: block; font: 700 var(--bb-type-label-size)/1.35 var(--bb-font-body); }
@@ -63,7 +63,7 @@ a.bb-shelf-tile:hover .bb-shelf-stand img { translate: 0 -7px; }
 
 @media (max-width: 700px) {
   .bb-bench-card { grid-template-columns: minmax(0, 1fr); padding: 26px 22px 28px; border-radius: 26px; }
-  .bb-bench-card .bb-part-image { order: -1; width: min(66%, 240px); }
+  .bb-bench-card > img { order: -1; width: min(66%, 240px); }
   .bb-bench-card p { font-size: 17px; }
   .bb-bench-words .bb-button { width: 100%; }
   .bb-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }

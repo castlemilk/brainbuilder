@@ -24,8 +24,6 @@ const paths = [
   "/reviews/spacing",
   "/study-plans",
   "/recommendations",
-  "/insights",
-  "/insights/statistics",
   "/activity",
   "/activity/history",
   "/goals",

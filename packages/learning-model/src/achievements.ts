@@ -1,6 +1,6 @@
 import { dailyPracticeIsReadable, readAdaptiveState, type AdaptiveState } from "./adaptive";
 
-type Metric = "ideas" | "sessions" | "returns" | "days";
+type Metric = "ideas" | "sessions" | "returns" | "days" | "machines" | "courses";
 export const achievementFilters = [{ id: "all", label: "All" }, { id: "earned", label: "Earned" }, { id: "next", label: "Next" }] as const;
 export type AchievementFilter = (typeof achievementFilters)[number]["id"];
 export const milestoneDefinitions = [
@@ -10,7 +10,18 @@ export const milestoneDefinitions = [
   { id: "return-to-idea", title: "Back to an idea", metric: "returns", target: 1, unit: "repeated idea", plural: "repeated ideas", criterion: "Practice the same idea at least twice. The two practices can happen on the same day." },
   { id: "three-days", title: "Three learning days", metric: "days", target: 3, unit: "learning day", plural: "learning days", criterion: "Record idea practice on three different calendar days. The days do not need to be consecutive." },
   { id: "five-sessions", title: "Five sessions finished", metric: "sessions", target: 5, unit: "session", plural: "sessions", criterion: "Finish five planned micro sessions. Each session counts once, however many ideas it contains." },
-] as const satisfies readonly { id: string; title: string; metric: Metric; target: number; unit: string; plural: string; criterion: string }[];
+] as const satisfies readonly MilestoneDefinition[];
+type MilestoneDefinition = { id: string; title: string; metric: Metric; target: number; unit: string; plural: string; criterion: string };
+/** What somebody's done across the whole app, for an app that keeps track of all of it. */
+export type WholeRecord = { /** Lessons, machines, workshops, problems and short lessons finished. */ things: number; machines: number; courses: number; /** Gone over a second time. */ again: number };
+export const wholeMilestones = [
+  { id: "first-practice", title: "First thing finished", metric: "ideas", target: 1, unit: "thing", plural: "things", criterion: "Finish anything: a lesson, a machine, a workshop, a problem or a short lesson. Opening one to look doesn’t count." },
+  { id: "first-machine", title: "First machine built", metric: "machines", target: 1, unit: "machine", plural: "machines", criterion: "Build a machine and put it on the shelf." },
+  { id: "five-ideas", title: "Five things finished", metric: "ideas", target: 5, unit: "thing", plural: "things", criterion: "Finish five different things. Doing the same one again is good for you, but it doesn’t add to this." },
+  { id: "return-to-idea", title: "Gone back over something", metric: "returns", target: 1, unit: "thing", plural: "things", criterion: "Answer a question about something you’ve finished, or retune a machine." },
+  { id: "three-days", title: "Three learning days", metric: "days", target: 3, unit: "day", plural: "days", criterion: "Finish something, or go back over it, on three different days. They don’t have to be in a row." },
+  { id: "whole-course", title: "A whole course", metric: "courses", target: 1, unit: "course", plural: "courses", criterion: "Finish every lesson in a course. It gets a place on your shelf." },
+] as const satisfies readonly MilestoneDefinition[];
 export const achievementCopy = {
   intro: "Milestones from your practice on this device.",
   caveat: "Milestones record activity, not lasting understanding.",
@@ -30,10 +41,11 @@ export function activityRecordIsReadable(value: unknown): value is AdaptiveState
   const parsed = readAdaptiveState(value);
   return Object.keys(raw.concepts).length === Object.keys(parsed.concepts).length && Object.values(raw.concepts).every(p => Number.isInteger(p.attempts));
 }
-export function achievementSnapshot(state: AdaptiveState) {
+/** With the whole record, milestones count everything. Without it, only practised ideas. */
+export function achievementSnapshot(state: AdaptiveState, whole?: WholeRecord) {
   const practices = Object.values(state.concepts).filter(p => Number.isInteger(p.attempts) && p.attempts > 0);
-  const metrics: Record<Metric, number> = { ideas: practices.length, sessions: Number.isInteger(state.completedSessions) ? Math.max(0, state.completedSessions) : 0, returns: practices.filter(p => p.attempts >= 2).length, days: new Set(state.studyDates.filter(validDay)).size };
-  const milestones = milestoneDefinitions.map(definition => {
+  const metrics: Record<Metric, number> = { ideas: whole?.things ?? practices.length, machines: whole?.machines ?? 0, courses: whole?.courses ?? 0, sessions: Number.isInteger(state.completedSessions) ? Math.max(0, state.completedSessions) : 0, returns: whole?.again ?? practices.filter(p => p.attempts >= 2).length, days: new Set(state.studyDates.filter(validDay)).size };
+  const milestones = (whole ? wholeMilestones : milestoneDefinitions).map((definition: MilestoneDefinition) => {
     const current = metrics[definition.metric], earned = current >= definition.target;
     return { ...definition, current, earned, status: earned ? "Milestone reached" : "Not reached yet", progress: Math.min(current, definition.target), progressLabel: `${Math.min(current, definition.target)} of ${definition.target} ${definition.target === 1 ? definition.unit : definition.plural}`, activityLabel: `${current} ${current === 1 ? definition.unit : definition.plural} recorded.` };
   });

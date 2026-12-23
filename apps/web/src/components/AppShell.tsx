@@ -44,7 +44,6 @@ function placeIn(route: AppRoute) {
   switch (route.name) {
     case "reviews":
     case "plans":
-    case "insights":
     case "activity":
     case "goals":
     case "achievements":
