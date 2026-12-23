@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { buildAlgorithmsDataStructuresCourse } from "../../index";
 import { algorithmChapters, algorithmLessons, algorithmOrder, algorithmsId, algorithmsKit, asks, courseFaults, pieces, plain, startOf, termsIn, wordsIn } from "..";
+import { fill } from "./hashing";
+import { warmer } from "./stacks";
 import { chase, distinctSteps, exclusiveProducts, mergeSteps, pairSteps } from "./run";
 
 const course = buildAlgorithmsDataStructuresCourse(), lessons = course.units.flatMap((unit) => unit.lessons);
@@ -58,4 +60,9 @@ describe("what the array lessons say happens", () => {
 describe("what the chain lessons say happens", () => {
   it("meets on 3 and finds the way in at 2", () => { const { steps, meet, walk } = chase(2, 3); expect(steps.map(({ slow, fast }) => [slow, fast])).toEqual([[0, 0], [1, 2], [2, 4], [3, 3]]); expect([meet, walk.length - 1, walk.at(-1)]).toEqual([3, 2, { front: 2, back: 2 }]); expect(chase(1, 3).walk.at(-1)?.front).toBe(1); });
   it("always finds the way in, whatever the shape", () => { for (let tail = 0; tail < 9; tail += 1) for (let loop = 1; loop < 9; loop += 1) { const { walk, meet } = chase(tail, loop); expect(walk.at(-1)?.front, `${tail}+${loop}`).toBe(tail); expect(meet === tail, `${tail}+${loop}`).toBe(tail % loop === 0); } });
+});
+
+describe("what the hashing and stack lessons say happens", () => {
+  it("settles three days at once", () => { expect(warmer([6, 5, 5, 8, 7]).at(-1)?.answers.map((one) => one || 0)).toEqual([3, 2, 1, 0, 0]); expect(warmer([5, 5, 6]).at(-1)?.answers.map((one) => one || 0)).toEqual([2, 1, 0]); expect(warmer([9, 7, 4, 8]).at(-1)?.settled).toEqual([2, 1]); });
+  it("puts every name in one drawer", () => { for (const drawers of [4, 8, 20]) expect(fill(["Ana", "Bo", "Cy", "Di"], drawers).flat().sort()).toEqual(["Ana", "Bo", "Cy", "Di"]); });
 });

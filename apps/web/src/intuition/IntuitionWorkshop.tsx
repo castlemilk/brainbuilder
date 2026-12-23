@@ -66,7 +66,7 @@ export function IntuitionWorkshop({ topic, brief }: { topic: IntuitionTopic; bri
 
   return (
     <section className="intuition-workshop" aria-label={`${topic.title} intuition`}>
-      {brief ? <header><h2>Three boards to solve</h2><p>{topic.objective}</p></header> : <><header>
+      {brief ? <header><h2>Three boards to solve</h2><p>The same idea, a bit harder each time.</p></header> : <><header>
         <p className="intuition-eyebrow">An everyday explanation · Optional practice</p>
         <h2>Build the intuition: {topic.title}</h2>
       </header>
@@ -94,7 +94,7 @@ export function IntuitionWorkshop({ topic, brief }: { topic: IntuitionTopic; bri
         </div>
         {expanded && (
           <div id={gameId}>
-            {!brief && <p className="intuition-prompt">{topic.objective}</p>}
+            <p className="intuition-prompt">{topic.objective}</p>
             <div className="intuition-rounds" role="group" aria-label="Intuition game rounds">
               {topic.puzzles.map((puzzle, index) => {
                 const unlocked = topic.puzzles.slice(0, index).every((_, previous) => state.solved[previous]);
