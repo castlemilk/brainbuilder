@@ -3,6 +3,10 @@ import { buildAlgorithmsDataStructuresCourse } from "../../index";
 import { algorithmChapters, algorithmLessons, algorithmOrder, algorithmsId, algorithmsKit, asks, courseFaults, pieces, plain, startOf, termsIn, wordsIn } from "..";
 import { fill } from "./hashing";
 import { warmer } from "./stacks";
+import { layouts, pickings, queens } from "./trying";
+import { cheapest, coinRow, fixes, gaps, howMany, asking, mapWays, packed, runs, shared, sharedLetters, squeeze, unpack, ways } from "./dynamic";
+import { book, fewest, grab, reachOf } from "./greedy";
+import { blocks as heldIn, boxes, covers, smallest, touches } from "./ranges";
 import { chase, distinctSteps, exclusiveProducts, mergeSteps, pairSteps } from "./run";
 
 const course = buildAlgorithmsDataStructuresCourse(), lessons = course.units.flatMap((unit) => unit.lessons);
@@ -65,4 +69,41 @@ describe("what the chain lessons say happens", () => {
 describe("what the hashing and stack lessons say happens", () => {
   it("settles three days at once", () => { expect(warmer([6, 5, 5, 8, 7]).at(-1)?.answers.map((one) => one || 0)).toEqual([3, 2, 1, 0, 0]); expect(warmer([5, 5, 6]).at(-1)?.answers.map((one) => one || 0)).toEqual([2, 1, 0]); expect(warmer([9, 7, 4, 8]).at(-1)?.settled).toEqual([2, 1]); });
   it("puts every name in one drawer", () => { for (const drawers of [4, 8, 20]) expect(fill(["Ana", "Bo", "Cy", "Di"], drawers).flat().sort()).toEqual(["Ana", "Bo", "Cy", "Di"]); });
+});
+
+describe("what the trying lessons say happens", () => {
+  it("finds both handfuls of 4", () => expect(pickings([1, 3, 4], 4).filter((stop) => stop.end === "found").map((stop) => stop.way)).toEqual(["yy", "nny"]));
+  it("lays out each word once", () => { expect(layouts(["B", "A", "A"]).words).toEqual(["AAB", "ABA", "BAA"]); expect(layouts(["B", "A", "A"], false).words).toHaveLength(6); expect(layouts(["A", "A", "B", "B", "C"]).words).toHaveLength(30); });
+  it("places the queens", () => { expect(queens(4).boards).toEqual([[1, 3, 0, 2], [2, 0, 3, 1]]); expect([5, 6, 7, 8].map((size) => queens(size).boards.length)).toEqual([10, 4, 40, 92]); });
+});
+
+describe("what the grabbing lessons say happens", () => {
+  it("catches out 6 and not 18", () => { expect(grab([1, 3, 4], 6)).toEqual([4, 1, 1]); expect(fewest([1, 3, 4], 6)).toEqual([3, 3]); for (let owed = 1; owed < 60; owed += 1) expect(grab([1, 2, 5, 10], owed).length, `${owed}`).toBe(fewest([1, 2, 5, 10], owed).length); });
+  it("fits in the most by booking whoever ends first", () => {
+    const most = (meets: Parameters<typeof book>[0]): number => { let best = 0; for (let mask = 0; mask < 2 ** meets.length; mask += 1) { const some = meets.filter((_, i) => mask & (1 << i)).sort((a, b) => a[1] - b[1]); if (some.every((one, i) => !i || one[1] >= some[i - 1][2])) best = Math.max(best, some.length); } return best; };
+    let seed = 7; const next = (to: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % to; };
+    for (let day = 0; day < 200; day += 1) { const meets = Array.from({ length: 6 }, (_, i) => { const start = next(9); return [String(i), start, start + 1 + next(5)] as const; }); expect(book(meets, "end").length).toBe(most(meets)); }
+  });
+  it("crosses the river, and stops at the gap", () => { expect(reachOf([2, 0, 2, 0, 1, 0]).map((step) => step.far)).toEqual([2, 2, 4, 4, 5]); expect(reachOf([1, 0, 3]).at(-1)).toEqual({ i: 2, far: 1, ok: false }); });
+});
+
+describe("what the stretch lessons say happens", () => {
+  const values = [3, 1, 4, 2, 5, 1, 2, 6];
+  it("adds up any start from its blocks", () => { const held = heldIn(values); for (let k = 0; k <= 8; k += 1) expect(covers(k).reduce((sum, i) => sum + held[i - 1], 0)).toBe(values.slice(0, k).reduce((sum, v) => sum + v, 0)); expect(covers(7)).toEqual([7, 6, 4]); });
+  it("changes every block a day is in, and no others", () => { const held = heldIn(values); values.forEach((_, i) => { const now = heldIn(values.map((v, j) => (j === i ? v + 4 : v))); expect(now.flatMap((v, j) => (v === held[j] ? [] : [j + 1]))).toEqual(touches(i + 1, 8)); }); });
+  it("covers any stretch exactly", () => { const row = [8, 3, 6, 2, 7, 9, 4, 5], tree = smallest(row); for (let from = 0; from < 8; from += 1) for (let to = from + 1; to <= 8; to += 1) expect(Math.min(...boxes(8, from, to).map((id) => tree[id])), `${from} to ${to}`).toBe(Math.min(...row.slice(from, to))); expect(boxes(8, 1, 6).map((id) => tree[id])).toEqual([3, 2, 7]); });
+});
+
+describe("what the never-twice lessons say happens", () => {
+  it("counts the questions it draws", () => { for (let k = 1; k < 12; k += 1) { expect(asking(k, false).asks).toHaveLength(howMany(k)); if (k > 1) expect(asking(k, true).asks).toHaveLength(2 * k - 1); } expect(ways(9)[9]).toBe(55); });
+  it("finds the cheap way and the best few days", () => { expect(cheapest([0, 3, 2, 6, 1, 4])).toEqual([0, 3, 2, 8, 3, 7]); expect(runs([-4, 3, -1, 5, -8, 2]).at(-1)).toMatchObject({ here: 2, best: 7, bestAt: [1, 3] }); expect(runs([-5, -2]).at(-1)?.best).toBe(-2); });
+  it("counts ways across town", () => { expect(mapWays([], 3, 4)[2][3]).toBe(10); expect(mapWays(["1,1"], 3, 3)[2][2]).toBe(2); });
+  it("pays with the fewest, or says it can't", () => { expect(coinRow([1, 3, 4], 6)).toEqual([0, 1, 2, 1, 1, 2, 2]); expect(coinRow([2], 3)).toEqual([0, "–", 1, "–"]); });
+  it("packs the best bag, and packs a thing once unless it's told otherwise", () => {
+    const kit = [{ name: "Torch", kg: 1, worth: 4 }, { name: "Tent", kg: 3, worth: 9 }, { name: "Stove", kg: 2, worth: 6 }, { name: "Rope", kg: 4, worth: 11 }];
+    for (let room = 1; room <= 10; room += 1) { let best = 0; for (let mask = 0; mask < 16; mask += 1) { const some = kit.filter((_, i) => mask & (1 << i)); if (some.reduce((sum, one) => sum + one.kg, 0) <= room) best = Math.max(best, some.reduce((sum, one) => sum + one.worth, 0)); } expect(packed(kit, room)[4][room]).toBe(best); expect(kit.filter((one) => unpack(kit, room).includes(one.name)).reduce((sum, one) => sum + one.worth, 0)).toBe(best); }
+    expect(squeeze([0, 0, 0, 0, 0], 2, 3, true).at(-1)?.row).toEqual([0, 0, 3, 3, 3]); expect(squeeze([0, 0, 0, 0, 0], 2, 3, false).at(-1)?.row).toEqual([0, 0, 3, 3, 6]);
+  });
+  it("compares two words", () => { expect(sharedLetters("CART", "CHAT").out).toBe("CAT"); expect(shared("STONE", "NOTES")[5][5]).toBe(2); expect(shared("LISTEN", "SILENT")[6][6]).toBe(3); expect(fixes("HOSE", "HOUSE")[4][5]).toBe(1); expect(fixes("KITTEN", "SITTING")[6][7]).toBe(3); expect(fixes("CAT", "CUTS")[3][4]).toBe(2); });
+  it("cuts up what can be cut up", () => { expect(gaps("cars", ["car", "ca", "rs"]).can).toEqual([true, false, true, true, true]); expect(gaps("carbs", ["car", "ca", "rs"]).can.at(-1)).toBe(false); expect(gaps("nowhere", ["no", "now", "here", "where"]).can.at(-1)).toBe(true); });
 });

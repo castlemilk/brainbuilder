@@ -7,15 +7,20 @@ import { chainLessons } from "./chains";
 import { growthLessons } from "./growth";
 import { hashingLessons } from "./hashing";
 import { searchingLessons } from "./searching";
+import { choosingLessons } from "./choosing";
+import { dynamicLessons } from "./dynamic";
+import { greedyLessons } from "./greedy";
 import { graphLessons } from "./graphs";
+import { rangeLessons } from "./ranges";
 import { heapLessons } from "./heaps";
 import { sortingLessons } from "./sorting";
 import { treeLessons } from "./trees";
+import { tryingLessons } from "./trying";
 import { stackLessons } from "./stacks";
 
 export const algorithmsId = "algorithms-data-structures";
 /** Lessons from the algorithms course, rebuilt from the kit. They keep the ids they had, so links and progress still work. */
-export const algorithmLessons: readonly KitLesson[] = [...arrayLessons, ...chainLessons, ...growthLessons, ...hashingLessons, ...stackLessons, ...searchingLessons, ...sortingLessons, ...treeLessons, ...heapLessons, ...graphLessons];
+export const algorithmLessons: readonly KitLesson[] = [...arrayLessons, ...chainLessons, ...growthLessons, ...hashingLessons, ...stackLessons, ...searchingLessons, ...sortingLessons, ...treeLessons, ...heapLessons, ...graphLessons, ...tryingLessons, ...greedyLessons, ...rangeLessons, ...dynamicLessons, ...choosingLessons];
 const byId = new Map(algorithmLessons.map((lesson) => [lesson.id, lesson]));
 export const algorithmLesson = (id: string) => byId.get(id);
 
