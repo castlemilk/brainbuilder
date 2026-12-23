@@ -1,23 +1,25 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { ArrowRight, Bookmark, Check, Search } from "lucide-react";
-import { codingCategories, codingProblems } from "@brainbuilder/learning-model";
-import { DynamicProgrammingLaunch } from "../dp/DPLaunch";
+import { algorithmChapters } from "@brainbuilder/courseware/kit";
+import { codingProblems, codingVideoForProblem } from "@brainbuilder/learning-model";
+import type { PartId } from "@brainbuilder/design-system";
+import { RouteLink } from "../components/RouteLink";
+import { ActionLink, Button } from "../design/components";
+import { PartImage } from "../design/workshop/Machines";
+import { problemsForChapter } from "../paths/problems";
 import type { PracticeProgress } from "./storage";
+import "../design/course/course.css";
+import "../paths/course-map.css";
 
-const pageSize = 12;
-export const initialLibrary = {
-  query: "",
-  category: "All topics",
-  difficulty: "All levels",
-  status: "All exercises",
-  limit: pageSize,
-};
-
+export const initialLibrary = { query: "", difficulty: "Any", status: "All" };
 const filters = [
-  { key: "category", label: "Topic", choices: codingCategories },
-  { key: "difficulty", label: "Difficulty", choices: ["Easy", "Medium", "Hard"] },
-  { key: "status", label: "Progress", choices: ["Unsolved", "Solved", "Saved"] },
+  { key: "difficulty", label: "How hard", choices: ["Any", "Easy", "Medium", "Hard"] },
+  { key: "status", label: "Show", choices: ["All", "To do", "Solved", "Saved"] },
 ] as const;
+
+/** Each problem once, under the first chapter that teaches it. */
+const shelved = new Set<string>();
+const chapters = algorithmChapters.map((chapter) => ({ ...chapter, problems: problemsForChapter(chapter).filter((problem) => !shelved.has(problem.id) && shelved.add(problem.id)) })).filter((chapter) => chapter.problems.length > 0);
 
 type LibraryProps = {
   courseId: string;
@@ -29,164 +31,45 @@ type LibraryProps = {
 };
 
 export function ProblemLibrary({ courseId, progress, state, onChange, onNavigate, onBookmark }: LibraryProps) {
-  const { query, category, difficulty, status, limit } = state;
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const search = useRef<HTMLInputElement>(null);
-  const firstNewExercise = useRef<HTMLButtonElement>(null);
-  const showMore = useRef(false);
-  const term = query.trim().toLowerCase();
-  const active = filters.filter(({ key }) => state[key] !== initialLibrary[key]);
-  const filtered = codingProblems.filter((problem) => {
-    if (category !== initialLibrary.category && problem.category !== category) return false;
-    if (difficulty !== initialLibrary.difficulty && problem.difficulty !== difficulty) return false;
-    if (status === "Solved" && !progress.solved[problem.id]) return false;
-    if (status === "Unsolved" && progress.solved[problem.id]) return false;
-    if (status === "Saved" && !progress.bookmarks.includes(problem.id)) return false;
-    return `${problem.title} ${problem.category} ${problem.summary}`.toLowerCase().includes(term);
-  });
-  const next = codingProblems.find((problem) => !progress.solved[problem.id]);
-  const solvedCount = Object.keys(progress.solved).length;
+  const { query, difficulty, status } = state, term = query.trim().toLowerCase(), search = useRef<HTMLInputElement>(null);
+  const solved = (id: string) => Boolean(progress.solved[id]);
+  const narrowed = Boolean(term) || filters.some(({ key }) => state[key] !== initialLibrary[key]);
+  const shown = chapters.map((chapter) => ({ ...chapter, found: chapter.problems.filter((problem) =>
+    (difficulty === "Any" || problem.difficulty === difficulty) &&
+    (status === "All" || (status === "Solved" ? solved(problem.id) : status === "Saved" ? progress.bookmarks.includes(problem.id) : !solved(problem.id))) &&
+    `${problem.title} ${problem.category} ${problem.summary} ${chapter.title}`.toLowerCase().includes(term)) })).filter((chapter) => chapter.found.length > 0);
+  const next = chapters.flatMap((chapter) => chapter.problems).find((problem) => !solved(problem.id));
+  const done = codingProblems.filter((problem) => solved(problem.id)).length, found = shown.reduce((all, chapter) => all + chapter.found.length, 0);
+  useLayoutEffect(() => { document.title = "Problems to solve — Brainbuilder"; }, []);
 
-  useLayoutEffect(() => {
-    if (showMore.current) firstNewExercise.current?.focus();
-    showMore.current = false;
-  }, [limit]);
-
-  return (
-    <section className="practice-library" aria-label="Coding practice library">
-      <header className="practice-library-header">
-        <div>
-          <h1>Coding practice</h1>
-          <p>
-            {solvedCount} of {codingProblems.length} solved on this device
-          </p>
-        </div>
-        {next && (
-          <button className="practice-primary" onClick={() => onNavigate(`/practice/${next.id}`)}>
-            {solvedCount ? "Continue practice" : "Start practice"} <ArrowRight size={17} aria-hidden="true" />
-          </button>
-        )}
-      </header>
-      <div className="practice-search-tools">
-        <label className="practice-search">
-          <strong>Search exercises</strong>
-          <span>
-            <Search size={18} aria-hidden="true" />
-            <input
-              ref={search}
-              value={query}
-              onChange={(event) => onChange({ ...state, query: event.target.value, limit: pageSize })}
-              placeholder="Title or concept"
-            />
-          </span>
-        </label>
-        <button
-          className="practice-secondary"
-          aria-expanded={filtersOpen}
-          aria-controls="practice-library-filters"
-          onClick={() => setFiltersOpen(!filtersOpen)}
-        >
-          Filters
-        </button>
-      </div>
-      <div className="practice-filters" id="practice-library-filters" hidden={!filtersOpen}>
-        {filters.map(({ key, label, choices }) => (
-          <label key={key}>
-            <span>{label}</span>
-            <select
-              value={state[key]}
-              onChange={(event) => onChange({ ...state, [key]: event.target.value, limit: pageSize })}
-            >
-              <option>{initialLibrary[key]}</option>
-              {choices.map((choice) => (
-                <option key={choice}>{choice}</option>
-              ))}
-            </select>
-          </label>
-        ))}
-      </div>
-      <div className="practice-result-summary">
-        <p className="practice-result-count" role="status">
-          {filtered.length} {filtered.length === 1 ? "exercise" : "exercises"}
-          {active.map(({ key }) => ` · ${state[key]}`)}
-        </p>
-        {(query || active.length > 0) && (
-          <button
-            className="practice-back"
-            onClick={() => {
-              onChange(initialLibrary);
-              search.current?.focus();
-            }}
-          >
-            Clear filters
-          </button>
-        )}
-      </div>
-      <ul className="practice-problem-list">
-        {filtered.slice(0, limit).map((problem, index) => {
-          const saved = progress.bookmarks.includes(problem.id);
-          const solved = Boolean(progress.solved[problem.id]);
-          const detailId = `exercise-${problem.id}`;
-          return (
-            <li key={problem.id} className="practice-problem-row">
-              <button
-                ref={index === limit - pageSize ? firstNewExercise : undefined}
-                className="practice-problem-open"
-                aria-label={`Open ${problem.title}`}
-                aria-describedby={detailId}
-                onClick={() => onNavigate(`/practice/${problem.id}`)}
-              >
-                <strong>{problem.title}</strong>
-                <span id={detailId}>
-                  {solved && (
-                    <span className="practice-completed">
-                      <Check size={16} aria-hidden="true" /> Solved ·{" "}
-                    </span>
-                  )}
-                  {problem.category} · {problem.difficulty}
-                </span>
-              </button>
-              <button
-                className="practice-icon-button"
-                aria-label={`${saved ? "Unsave" : "Save"} ${problem.title}`}
-                aria-pressed={saved}
-                onClick={() => onBookmark(problem.id)}
-              >
-                <Bookmark size={18} fill={saved ? "currentColor" : "none"} aria-hidden="true" />
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      {filtered.length > limit && (
-        <button
-          className="practice-back"
-          onClick={() => {
-            showMore.current = true;
-            onChange({ ...state, limit: limit + pageSize });
-          }}
-        >
-          Show more exercises
-        </button>
-      )}
-      {!filtered.length && (
-        <div className="practice-empty">
-          <h2>No matching exercises</h2>
-          <p>Try another search or clear the filters.</p>
-        </div>
-      )}
-      <div className="practice-support">
-        <section className="practice-technique-intro" aria-label="Learn algorithms and data structures">
-          <div>
-            <h2>Learn the techniques</h2>
-            <p>Compare worked solutions in JavaScript and Python.</p>
-          </div>
-          <button className="practice-secondary" onClick={() => onNavigate(`/courses/${courseId}`)}>
-            Explore the learning path <ArrowRight size={17} aria-hidden="true" />
-          </button>
-        </section>
-        <DynamicProgrammingLaunch onNavigate={onNavigate} />
-      </div>
+  return <section className="ck-course practice-library" aria-label="Problems to solve">
+    <header className="practice-head">
+      <h1>Problems to solve</h1>
+      <p>Write some code and watch it run. {done ? `You’ve solved ${done} of ${codingProblems.length}.` : `There are ${codingProblems.length}, in the order the course teaches them.`}</p>
+      {next && <ActionLink href={`/practice/${next.id}`} onNavigate={onNavigate}>{done ? "Try the next one" : "Try the first one"}<ArrowRight size={20} aria-hidden="true" /></ActionLink>}
+    </header>
+    <div className="practice-tools">
+      <label className="practice-search"><strong>Find a problem</strong><span><Search size={20} aria-hidden="true" /><input ref={search} value={query} onChange={(event) => onChange({ ...state, query: event.target.value })} placeholder="A name or an idea" /></span></label>
+      {filters.map(({ key, label, choices }) => <div key={key} className="practice-narrow"><strong id={`practice-${key}`}>{label}</strong><fieldset className="st-speed" aria-labelledby={`practice-${key}`}>{choices.map((choice) => <label key={choice}><input type="radio" name={`practice-${key}`} checked={state[key] === choice} onChange={() => onChange({ ...state, [key]: choice })} /><span>{choice}</span></label>)}</fieldset></div>)}
+    </div>
+    <p className="practice-found" role="status">{narrowed && (found ? `${found} ${found === 1 ? "problem fits" : "problems fit"}.` : "Nothing fits that.")}{narrowed && <Button variant="quiet" onClick={() => { onChange(initialLibrary); search.current?.focus(); }}>Show them all</Button>}</p>
+    <div className="cm-chapters">
+      {shown.map((chapter) => { const ready = chapter.problems.filter((problem) => solved(problem.id)).length;
+        return <details key={`${chapter.id}${narrowed}`} className="cm-chapter" open={narrowed || chapter.problems.some((problem) => problem.id === next?.id)}>
+          <summary><PartImage part={chapter.part as PartId} size={104} /><span className="cm-words"><strong>{chapter.title}</strong><span>{chapter.promise}</span></span>
+            <span className="cm-count"><span className="cm-marbles" aria-hidden="true">{chapter.problems.map((problem) => <i key={problem.id} data-done={solved(problem.id) || undefined} data-next={problem.id === next?.id || undefined} />)}</span><small>{ready ? `${ready} of ${chapter.problems.length} solved` : `${chapter.problems.length} ${chapter.problems.length === 1 ? "problem" : "problems"}`}</small></span></summary>
+          <ol>{chapter.found.map((problem) => { const saved = progress.bookmarks.includes(problem.id);
+            return <li key={problem.id} className="practice-row" data-done={solved(problem.id) || undefined} data-next={problem.id === next?.id || undefined}>
+              <RouteLink to={`/practice/${problem.id}`} onNavigate={onNavigate}><i aria-hidden="true">{solved(problem.id) && <Check size={16} strokeWidth={4} />}</i><span><strong>{problem.title}</strong><small>{solved(problem.id) ? "Solved" : problem.difficulty}{codingVideoForProblem(problem.id) && ". Has a video"}</small></span></RouteLink>
+              <button type="button" className="practice-save" aria-label={`${saved ? "Unsave" : "Save"} ${problem.title}`} aria-pressed={saved} onClick={() => onBookmark(problem.id)}><Bookmark size={20} fill={saved ? "currentColor" : "none"} aria-hidden="true" /></button>
+            </li>; })}</ol>
+        </details>; })}
+    </div>
+    <section className="cm-more" aria-labelledby="practice-more"><h2 id="practice-more">Not ready to write one yet?</h2>
+      <RouteLink to="/algorithms" onNavigate={onNavigate}><strong>Algorithm explorer</strong><span>Watch one work on your own numbers first.</span></RouteLink>
+      <RouteLink to="/workspace" onNavigate={onNavigate}><strong>An empty workspace</strong><span>Write anything you like. Nothing’s marked.</span></RouteLink>
+      <RouteLink to={`/courses/${courseId}`} onNavigate={onNavigate}><strong>The course</strong><span>Learn the ideas one at a time.</span></RouteLink>
+      <RouteLink to="/courses/dynamic-programming" onNavigate={onNavigate}><strong>Dynamic programming workshops</strong><span>A course of its own, for the hardest ones here.</span></RouteLink>
     </section>
-  );
+  </section>;
 }

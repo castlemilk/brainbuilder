@@ -1,7 +1,7 @@
 import type { Figure, KitLesson, RowsFrame } from "../types";
 import { letterSum } from "../figures";
 import { beside, cells, js, n, named } from "./run";
-import { check, depth, drive, explain, guess, keep, last, lesson, no, ok, order, part, say, shown, sort, trap, walk } from "./write";
+import { check, drive, explain, guess, keep, last, lesson, no, ok, order, part, say, shown, sort, trap, walk } from "./write";
 
 /* ---------- Load ---------- */
 const people = ["Ana", "Bo", "Cy", "Di", "Eve", "Flo", "Gil", "Hal", "Ivy", "Jo", "Kai", "Lea", "Max", "Nia", "Oz", "Pia", "Quin", "Rex", "Sam", "Tia"];
@@ -29,7 +29,7 @@ const load = lesson("hash-table-load", "Hash table load", "say when a table need
   last("When a table gets more drawers, what’s it protecting?", ok("How quickly it finds things", "Fuller drawers mean more to look through in each."), no("How much memory it uses", "It’s using more. That’s the price."), no("The order things were added", "Moving to new drawers can shuffle the order. That isn’t what it’s for.")));
 
 /* ---------- Membership ---------- */
-const nums = [4, 1, 6, 9, 5], target = 14;
+const nums = [4, 1, 6, 9, 5];
 const pairFrames: RowsFrame[] = nums.slice(0, 4).map((_, at) => ({ rows: [named("Numbers", nums, (i) => (i === at ? "now" : i < at ? "gone" : "plain"), { under: String }), { name: "Seen so far, and where", cells: cells([0, 1, 2, 3].map((i) => (i < at ? nums[i] : "")), (i) => (i < at ? "keep" : "plain"), (i) => (i < at ? `at ${i}` : " ")) }] }));
 pairFrames.push({ rows: [named("Numbers", nums, (i) => (i === 4 ? "good" : i === 3 ? "good" : "gone"), { under: String }), { name: "Seen so far, and where", cells: cells([4, 1, 6, 9], (i) => (i === 3 ? "good" : "keep"), (i) => `at ${i}`) }] });
 const ask = (need: number, found: boolean, why: string) => [ok(found ? "Yes, that’s the pair" : "No, write this one down", why), no(found ? "No, write this one down" : "Yes, that’s the pair", found ? `Look again. ${need} is there.` : `${need} isn’t in what you’ve seen.`)];

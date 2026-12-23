@@ -44,10 +44,14 @@ export type CodingSolutionVideo = {
   chapters: CodingVideoChapter[];
   sourceHash: string;
   audioTranscript?: CodingAudioTranscript;
+  /** A cut made to be watched without sound. Without one, the narrated film is played with the sound off. */
+  silent?: { src: string };
+  /** The words are drawn into the film itself, so a caption track on top would say everything twice. */
+  captionsInPicture?: boolean;
 };
 
 /** Only rendered, published videos belong in this generated catalog. */
-export const codingSolutionVideos = catalog.videos as CodingSolutionVideo[];
+export const codingSolutionVideos: CodingSolutionVideo[] = (catalog.videos as CodingSolutionVideo[]).map((video) => ({ captionsInPicture: true, ...video }));
 
 export function codingVideoForProblem(problemId: string, language?: CodingLanguage): CodingSolutionVideo | undefined {
   return codingSolutionVideos.find(video => video.problemId === problemId && (!language || video.language === language));

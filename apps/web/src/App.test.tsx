@@ -8,6 +8,14 @@ import { buildLearningHome } from "@brainbuilder/learning-model";
 import App from "./App";
 import { openAll } from "./design/course/openAll.testing";
 
+/** Shows a lesson the old way, as any lesson without a rebuilt version is shown. */
+function openOlder(id: string) {
+  const course = buildAlgorithmsDataStructuresCourse();
+  courseware.findLesson(course, id)!.id = `older-${id}`;
+  vi.spyOn(courseware, "buildAlgorithmsDataStructuresCourse").mockReturnValue(course);
+  window.history.pushState({}, "", `/courses/${course.id}/lessons/older-${id}`);
+}
+
 describe("Brainbuilder web app", () => {
   beforeEach(() => {
     window.history.pushState({}, "", "/");
@@ -215,23 +223,21 @@ describe("Brainbuilder web app", () => {
     }
 
     await user.click(screen.getByText("Searching"));
-    await user.click(screen.getByRole("link", { name: /binary search invariants/i }));
+    await user.click(screen.getByRole("link", { name: /the promise in a search/i }));
     expect(window.location.pathname).toBe("/courses/algorithms-data-structures/lessons/binary-search-invariants");
-    expect(screen.getByRole("heading", { level: 1, name: /binary search invariants/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /the promise in a search/i })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Check yourself" })).toBeNull();
     openAll();
-    expect(screen.getByRole("img", { name: /d3 binary search window/i })).toBeInTheDocument();
-    for (const name of ["See it move", "Go through it", "Check yourself", "Make it yours"]) expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
-    expect(screen.getByText(/the sorted window is the contract/i)).toBeInTheDocument();
-    expect(screen.getByText(/say why the discarded half cannot contain the target/i)).toBeInTheDocument();
+    for (const name of ["Check yourself", "Use it"]) expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Watch it work/ })).toHaveAttribute("href", expect.stringMatching(/^\/algorithms\//));
 
-    await user.click(screen.getByRole("button", { name: /keep the target inside/i }));
-    expect(screen.getByText(/right.*remaining sorted window/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /always stays inside what’s left/i }));
+    expect(screen.getByText(/You only ever throw away places it can’t be/)).toBeInTheDocument();
   });
 
   it("renders advanced interactive course blocks for three-dimensional and grid practice", async () => {
     const user = userEvent.setup();
-    window.history.pushState({}, "", "/courses/algorithms-data-structures/lessons/tree-rotations");
+    openOlder("tree-rotations");
     render(<App />);
 
     expect(screen.getByRole("heading", { level: 1, name: /tree rotations/i })).toBeInTheDocument();
@@ -283,8 +289,9 @@ describe("Brainbuilder web app", () => {
     expect(screen.getByText(/^Hint 2: Sort the pairs/i)).toBeInTheDocument();
   });
 
-  it("makes generic course stages interactive instead of renderer placeholders", async () => {    const user = userEvent.setup();
-    window.history.pushState({}, "", "/courses/algorithms-data-structures/lessons/hash-table-load");
+  it("makes generic course stages interactive instead of renderer placeholders", async () => {
+    const user = userEvent.setup();
+    openOlder("hash-table-load");
     render(<App />);
     openAll();
 
@@ -301,7 +308,7 @@ describe("Brainbuilder web app", () => {
   });
 
   it("deduplicates shared controls inside generic animated stages", () => {
-    window.history.pushState({}, "", "/courses/algorithms-data-structures/lessons/bfs-dfs-frontiers");
+    openOlder("bfs-dfs-frontiers");
     render(<App />);
     openAll();
 
@@ -319,7 +326,7 @@ describe("Brainbuilder web app", () => {
     const lessonView = render(<App />);
     openAll();
 
-    const wrongAnswer = screen.getByRole("button", { name: /the exact runtime on your laptop/i });
+    const wrongAnswer = screen.getByRole("button", { name: /the exact time it takes on your laptop/i });
     await user.click(wrongAnswer);
     expect(wrongAnswer).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText("Not that one.")).toBeInTheDocument();
@@ -477,7 +484,7 @@ describe("Brainbuilder web app", () => {
     render(<App />);
     openAll();
 
-    const correctAnswer = screen.getByRole("button", { name: /keep the target inside/i });
+    const correctAnswer = screen.getByRole("button", { name: /always stays inside what’s left/i });
     await user.click(correctAnswer);
     expect(correctAnswer).toBeDisabled();
     await user.click(screen.getByRole("link", { name: /^back to algorithms/i }));
@@ -597,7 +604,7 @@ describe("Brainbuilder web app", () => {
 
     expect(window.location.pathname).toBe("/courses/algorithms-data-structures/lessons/big-o-as-shape");
     openAll();
-    await user.click(screen.getByRole("button", { name: /how the amount of work grows as input size changes/i }));
+    await user.click(screen.getByRole("button", { name: /how the work grows when there’s more to do/i }));
     await user.click(screen.getByRole("button", { name: "Mark it done" }));
 
     expect(screen.getByRole("heading", { name: "Lesson done" })).toBeInTheDocument();
@@ -635,6 +642,7 @@ describe("Brainbuilder web app", () => {
     const user = userEvent.setup();
     const course = buildAlgorithmsDataStructuresCourse();
     const lesson = course.units[0]!.lessons[0]!;
+    lesson.id = "older-lesson";
     const firstCheck = lesson.blocks.find(block => block.kind === "quiz")!;
     if (firstCheck.kind !== "quiz") throw new Error("Expected an assessment");
     lesson.blocks.push({ ...firstCheck, id: "additional-application-check", question: "Apply the rule to a second case", options: firstCheck.options.map(option => ({ ...option, label: `Second case: ${option.label}` })) });

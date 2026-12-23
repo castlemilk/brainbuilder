@@ -15,6 +15,7 @@ const destinations = [
 /** What's inside Explore. Shown beside the page once you're in there. */
 const places = [
   { id: "learn", label: "Learn", path: "/learn" },
+  { id: "algorithms", label: "Algorithm explorer", path: "/algorithms" },
   { id: "practice", label: "Practice", path: "/practice" },
   { id: "play", label: "Play", path: "/play" },
   { id: "browse", label: "Browse all courses", path: "/browse" },
@@ -54,13 +55,15 @@ function placeIn(route: AppRoute) {
       return "learn";
     case "topic":
       return "browse";
+    case "workspace":
+      return "practice";
     default:
       return route.name;
   }
 }
 
 function layout(route: AppRoute) {
-  if (route.name === "practice") return "practice-shell";
+  if (route.name === "practice" || route.name === "workspace") return "practice-shell";
   if (route.name === "play") return "play-shell";
   if (route.name === "learn" || (route.name === "course" && route.courseId === "dynamic-programming"))
     return "learning-shell";

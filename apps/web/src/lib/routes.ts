@@ -13,6 +13,8 @@ export type AppRoute =
   | { name: "build"; machineId: string }
   | { name: "shelf"; machineId?: string; retune: boolean }
   | { name: "explore" }
+  | { name: "algorithms"; id?: string; beside?: string; act?: string }
+  | { name: "workspace"; from?: string; act?: string }
   | { name: "not-found" }
   | { name: "signin" }
   | { name: "profile" }
@@ -46,6 +48,11 @@ export function readRoute(): AppRoute {
   const params = new URLSearchParams(window.location.search);
 
   if (pathname === "/explore") return { name: "explore" };
+  if (/^\/algorithms(\/[^/]+)?$/.test(pathname)) {
+    const id = pathname.split("/")[2];
+    return { name: "algorithms", id: id && decodeSegment(id), beside: params.get("beside") ?? undefined, act: params.get("do") ?? undefined };
+  }
+  if (pathname === "/workspace") return { name: "workspace", from: params.get("from") ?? undefined, act: params.get("do") ?? undefined };
   if (/^\/build\/[^/]+$/.test(pathname)) return { name: "build", machineId: decodeSegment(pathname.slice("/build/".length)) };
   if (/^\/shelf(\/[^/]+(\/retune)?)?$/.test(pathname)) {
     const [, , machineId, retune] = pathname.split("/");

@@ -92,7 +92,6 @@ const twoStacks = lesson("technique-two-stack-queue", "A queue made of piles", "
   last("In has 8 with 10 on top. Out has 6 with 4 on top. Who’s next?", ok("4", "Out still has people on it, and its top is the oldest of all."), no("8, after tipping across", "You’d be putting 8 on top of 4 and 6, who were here first."), no("10", "That’s the newest of the lot.")));
 
 /* ---------- Minimum ---------- */
-const lows = [7, 3, 5];
 const lowAt = (list: readonly number[]) => list.map((_, i) => Math.min(...list.slice(0, i + 1)));
 const minFrame = (list: readonly number[], note: "keep" | "now" | "good" = "keep"): RowsFrame => ({ rows: [pile("Pile", list, 4), named("Smallest from here down", pad(lowAt(list), 4), (i) => (i === list.length - 1 ? note : i < list.length ? "keep" : "plain"))] });
 const minStack = lesson("technique-augmented-stack", "The pile that remembers", "know the smallest thing on a pile at any moment, without looking through it", 6, "sorted-cards", [

@@ -16,3 +16,4 @@ export const kitCourses: readonly KitCourse[] = [findingThingsFast, whereTheRain
 export const taughtCourses: readonly KitCourse[] = [...kitCourses, algorithmsKit];
 export const kitCourse = (id: string) => kitCourses.find((course) => course.id === id);
 export * from "./guide";
+export * from "./explainers";

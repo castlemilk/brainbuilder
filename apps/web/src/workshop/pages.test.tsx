@@ -67,7 +67,7 @@ describe("the shelf", () => {
     await user.click(screen.getByRole("radio", { name: "Rose" }));
     expect(screen.getByRole("heading", { level: 1, name: "Halver" })).toBeInTheDocument();
     expect(getWorkshop().machines["half-and-half"]).toMatchObject({ name: "Halver", casing: "rose" });
-    expect(screen.getByRole("link", { name: /Binary Search Invariants/i })).toHaveAttribute("href", "/courses/algorithms-data-structures/lessons/binary-search-invariants");
+    expect(screen.getByRole("link", { name: /The promise in a search/i })).toHaveAttribute("href", "/courses/algorithms-data-structures/lessons/binary-search-invariants");
   });
   it("sends an unbuilt machine back to its box", () => {
     open("/shelf/way-home");

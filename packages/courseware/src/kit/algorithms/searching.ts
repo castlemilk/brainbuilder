@@ -1,5 +1,5 @@
 import type { CellsFrame, KitLesson, Mark } from "../types";
-import { firstYes, halve, mostLooks, scanFrames } from "../figures";
+import { firstYes, halve, mostLooks } from "../figures";
 import { beside, js, line, n } from "./run";
 import { check, drive, explain, keep, last, lesson, no, ok, order, part, say, shown, sort, trap, walk } from "./write";
 

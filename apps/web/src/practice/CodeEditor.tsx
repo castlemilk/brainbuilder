@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { basicSetup } from "codemirror";
-import { Compartment, EditorSelection, EditorState } from "@codemirror/state";
-import { EditorView, keymap } from "@codemirror/view";
+import { Compartment, EditorSelection, EditorState, StateEffect, StateField } from "@codemirror/state";
+import { Decoration, EditorView, keymap, lineNumbers, type DecorationSet } from "@codemirror/view";
 import { indentWithTab, redo, undo } from "@codemirror/commands";
 import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
@@ -9,14 +9,33 @@ import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { tags } from "@lezer/highlight";
 import type { CodingLanguage } from "@brainbuilder/learning-model";
 
-export function CodeEditor({ value, language, label, onChange, onRun, onSubmit, readOnly = false }: {
+/** The line that's running, and the line that broke. Both clear as soon as somebody types. */
+const lit = StateEffect.define<{ line?: number; bad?: number }>();
+const litLines = StateField.define<DecorationSet>({
+  create: () => Decoration.none,
+  update(marks, change) {
+    let next = change.docChanged ? Decoration.none : marks;
+    for (const effect of change.effects) if (effect.is(lit)) {
+      const { line, bad } = effect.value, at = (number: number | undefined, name: string) => (number && number <= change.state.doc.lines ? [Decoration.line({ class: name }).range(change.state.doc.line(number).from)] : []);
+      next = Decoration.set([...at(line, "cm-running"), ...at(bad, "cm-broken")], true);
+    }
+    return next;
+  },
+  provide: (field) => EditorView.decorations.from(field),
+});
+
+export function CodeEditor({ value, language, label, onChange, onRun, onSubmit, line, bad, onLine, tools, readOnly = false }: {
   value: string; language: CodingLanguage; label: string; onChange: (value: string) => void;
   onRun?: () => void; onSubmit?: () => void; readOnly?: boolean;
+  line?: number; bad?: number;
+  /** Called with a line when its number is pressed. */
+  onLine?: (line: number) => void;
+  tools?: ReactNode;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const editor = useRef<EditorView | null>(null);
-  const callbacks = useRef({ onChange, onRun, onSubmit });
-  callbacks.current = { onChange, onRun, onSubmit };
+  const callbacks = useRef({ onChange, onRun, onSubmit, onLine });
+  callbacks.current = { onChange, onRun, onSubmit, onLine };
   const languageConfig = useRef(new Compartment());
   const initial = useRef({ value, language, label, readOnly });
   useEffect(() => {
@@ -26,7 +45,7 @@ export function CodeEditor({ value, language, label, onChange, onRun, onSubmit, 
       parent: host.current,
       state: EditorState.create({
         doc: config.value,
-        extensions: [basicSetup, languageConfig.current.of(config.language === "python" ? python() : javascript()),
+        extensions: [lineNumbers({ domEventHandlers: { mousedown(view, block) { if (!callbacks.current.onLine) return false; callbacks.current.onLine(view.state.doc.lineAt(block.from).number); return true; } } }), basicSetup, litLines, languageConfig.current.of(config.language === "python" ? python() : javascript()),
           EditorView.lineWrapping,
           syntaxHighlighting(HighlightStyle.define([
             { tag: tags.keyword, color: "#C9B8FF" },
@@ -44,12 +63,17 @@ export function CodeEditor({ value, language, label, onChange, onRun, onSubmit, 
             if (update.docChanged) callbacks.current.onChange(update.state.doc.toString());
           }),
           EditorView.theme({
-            "&": { backgroundColor: "#101538", color: "#F2F4FF", fontSize: "1rem", maxHeight: "min(560px, 65dvh)" },
+            "&": { backgroundColor: "#101538", color: "#F2F4FF", fontSize: "var(--editor-size, 1rem)", maxHeight: "var(--editor-max, min(560px, 65dvh))", height: "var(--editor-height, auto)" },
             ".cm-scroller": { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", overflow: "auto" },
-            ".cm-content": { padding: "16px 0", minHeight: "min(320px, 48dvh)", caretColor: "#FFC800" },
+            ".cm-content": { padding: "16px 0", minHeight: "var(--editor-min, min(320px, 48dvh))", caretColor: "#FFC800" },
             ".cm-line": { padding: "0 12px" },
             ".cm-gutters": { backgroundColor: "#101538", color: "#A6AEDC", border: "none", padding: "0 4px" },
             ".cm-activeLine, .cm-activeLineGutter": { backgroundColor: "#1E2762" },
+            ".cm-running, .cm-running.cm-activeLine": { backgroundColor: "#FFC800", color: "#101538" },
+            ".cm-running *": { color: "#101538 !important" },
+            ".cm-broken, .cm-broken.cm-activeLine": { backgroundColor: "#7A1E10", boxShadow: "inset 5px 0 0 #FF4B2B" },
+            ".cm-lineNumbers .cm-gutterElement": { cursor: "pointer", minWidth: "30px" },
+            "&:not(.cm-focused) .cm-activeLine:not(.cm-running, .cm-broken), &:not(.cm-focused) .cm-activeLineGutter": { backgroundColor: "transparent" },
             "&.cm-focused": { outline: "none" },
             "&.cm-focused .cm-selectionBackground, .cm-selectionBackground": { backgroundColor: "#3A49A8" },
             ".cm-content ::selection, .cm-content::selection": { backgroundColor: "#3A49A8", color: "#F2F4FF" },
@@ -68,11 +92,22 @@ export function CodeEditor({ value, language, label, onChange, onRun, onSubmit, 
   useEffect(() => {
     editor.current?.dispatch({ effects: languageConfig.current.reconfigure(language === "python" ? python() : javascript()) });
   }, [language]);
+  useEffect(() => {
+    const view = editor.current;
+    if (!view) return;
+    view.dispatch({ effects: lit.of({ line, bad }) });
+    const at = line ?? bad, scroller = view.scrollDOM;
+    if (!at || at > view.state.doc.lines) return;
+    // Only the editor scrolls to keep up, never the page.
+    const spot = view.lineBlockAt(view.state.doc.line(at).from);
+    if (spot.top < scroller.scrollTop || spot.bottom > scroller.scrollTop + scroller.clientHeight - 20) scroller.scrollTop = Math.max(0, spot.top - scroller.clientHeight / 3);
+  }, [line, bad, value]);
   return <div className="practice-code-editor">
     {!readOnly && <div className="practice-edit-tools">
       <button type="button" aria-label="Undo code edit" onClick={() => { if (editor.current) { undo(editor.current); editor.current.focus(); } }}>Undo</button>
       <button type="button" aria-label="Redo code edit" onClick={() => { if (editor.current) { redo(editor.current); editor.current.focus(); } }}>Redo</button>
       <button type="button" aria-label="Select all code" onClick={() => { if (editor.current) { editor.current.dispatch({ selection: EditorSelection.single(0, editor.current.state.doc.length) }); editor.current.focus(); } }}>Select all</button>
+      {tools}
     </div>}
     <div ref={host} className="practice-codemirror" />
   </div>;

@@ -109,26 +109,35 @@ describe("solution video", () => {
     expect(load).toHaveBeenCalledOnce(); expect(screen.queryByRole("alert")).toBeNull();
   });
 
-  it("only exposes published videos under revealed solutions and viewing does not solve an exercise", () => {
+  it("plays with the sound or with captions only, and remembers which", () => {
+    const plain = { ...video, captionsInPicture: false }, app = render(<VideoWalkthrough video={plain} />), player = () => screen.getByLabelText(video.title) as HTMLVideoElement;
+    expect(player().muted).toBe(false);
+    fireEvent.click(screen.getByRole("radio", { name: "Captions only" }));
+    expect(player().muted).toBe(true);
+    app.unmount();
+    render(<VideoWalkthrough video={{ ...plain, silent: { src: "/videos/pair-indices/silent.mp4" } }} />);
+    expect(screen.getByRole("radio", { name: "Captions only" })).toBeChecked();
+    expect(player().querySelector("source")).toHaveAttribute("src", "/videos/pair-indices/silent.mp4");
+    fireEvent.click(screen.getByRole("radio", { name: "Narrated" }));
+    expect(player().querySelector("source")).toHaveAttribute("src", video.src);
+  });
+
+  it("has a place of its own beside a problem, and watching doesn't solve anything", () => {
     vi.mocked(codingVideoForProblem).mockReturnValue(videoWithAudio);
     render(<PracticeWorkspace problemId={codingProblems[0].id} onNavigate={vi.fn()} />);
     expect(screen.queryByLabelText(video.title)).toBeNull();
-    fireEvent.click(screen.getByRole("tab", { name: "Solution" }));
-    expect(screen.queryByLabelText(video.title)).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Reveal worked solution" }));
-    fireEvent.click(screen.getByText("Read audio transcript"));
-    fireEvent.click(screen.getByRole("button", { name: "Jump to audio at 1:00" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Watch" }));
     fireEvent.ended(screen.getByLabelText(video.title));
     expect(localStorage.getItem("brainbuilder.coding.progress.v1")).toBeNull();
-    fireEvent.click(screen.getByRole("tab", { name: "Problem" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Task" }));
     expect(screen.queryByLabelText(video.title)).toBeNull();
   });
 
-  it("keeps the existing text solution for exercises without a video", () => {
+  it("shows nothing about films on a problem without one", () => {
     render(<PracticeWorkspace problemId={codingProblems[0].id} onNavigate={vi.fn()} />);
-    fireEvent.click(screen.getByRole("tab", { name: "Solution" }));
-    fireEvent.click(screen.getByRole("button", { name: "Reveal worked solution" }));
-    expect(screen.getByRole("textbox", { name: "javascript worked solution" })).toBeTruthy();
-    expect(screen.queryByText("Video walkthrough")).toBeNull();
+    expect(screen.queryByRole("tab", { name: "Watch" })).toBeNull();
+    fireEvent.click(screen.getByRole("tab", { name: "Answer" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show me the answer" }));
+    expect(screen.getByLabelText("The answer")).toBeVisible();
   });
 });

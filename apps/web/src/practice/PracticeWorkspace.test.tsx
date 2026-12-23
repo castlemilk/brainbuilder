@@ -1,9 +1,9 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { codingProblems, type CodingRunResult } from "@brainbuilder/learning-model";
-import { dpLearningPathForProblem, getProblemTechniqueIds, getTechniqueLesson, techniqueLearningPlan } from "@brainbuilder/courseware";
+import { dpLearningPathForProblem, techniqueLearningPlan } from "@brainbuilder/courseware";
 import { PracticeWorkspace } from "./PracticeWorkspace";
-vi.mock("./CodeEditor", () => ({ CodeEditor: ({ value, label, onChange, readOnly }: { value: string; label: string; onChange: (value: string) => void; readOnly?: boolean }) => <textarea aria-label={label} value={value} readOnly={readOnly} onChange={(event) => onChange(event.target.value)} /> }));
+vi.mock("./CodeEditor", () => ({ CodeEditor: ({ value, label, onChange, readOnly, tools }: { value: string; label: string; onChange: (value: string) => void; readOnly?: boolean; tools?: React.ReactNode }) => <>{tools}<textarea aria-label={label} value={value} readOnly={readOnly} onChange={(event) => onChange(event.target.value)} /></> }));
 const problem = codingProblems[0];
 const accepted: CodingRunResult = { status: "passed", passed: problem.testCount, total: problem.testCount, results: Array.from({ length: problem.testCount }, (_, index) => ({ id: `case-${index}`, label: `Case ${index}`, passed: true, hidden: index > 1, expected: 1, actual: 1 })), stdout: "", durationMs: 10 };
 beforeEach(() => { localStorage.clear(); vi.restoreAllMocks(); });
@@ -11,131 +11,158 @@ describe("practice workflow", () => {
   it("opens the technique curriculum from the problem library", () => {
     const navigate = vi.fn();
     render(<PracticeWorkspace onNavigate={navigate} />);
-    fireEvent.click(screen.getByRole("button", { name: /explore the learning path/i }));
+    fireEvent.click(screen.getByRole("link", { name: /The course/ }));
     expect(navigate).toHaveBeenCalledWith("/courses/algorithms-data-structures");
   });
-  it("opens incremental DP workshops from the exercise's learning material without solving it", () => {
-    const navigate = vi.fn();
-    const dpProblem = codingProblems.find(item => item.id === "zero-one-knapsack")!;
+  it("shows the workshops and lessons that build up to a problem, without solving it", () => {
+    const navigate = vi.fn(), fetcher = vi.spyOn(globalThis, "fetch");
+    const dpProblem = codingProblems.find((item) => item.id === "zero-one-knapsack")!;
     render(<PracticeWorkspace problemId={dpProblem.id} onNavigate={navigate} />);
     fireEvent.click(screen.getByRole("tab", { name: "Learn" }));
-    const plan = dpLearningPathForProblem(dpProblem.id);
-    expect(plan.length).toBeGreaterThan(0);
-    const section = screen.getByRole("region", { name: "Dynamic programming learning sequence" });
-    const workshop = plan.at(-1)!;
-    fireEvent.click(within(section).getByRole("button", { name: new RegExp(workshop.title) }));
+    const workshop = dpLearningPathForProblem(dpProblem.id).at(-1)!;
+    fireEvent.click(within(screen.getByRole("region", { name: "Dynamic programming learning sequence" })).getByRole("link", { name: new RegExp(workshop.title) }));
     expect(navigate).toHaveBeenCalledWith(`/courses/dynamic-programming/lessons/${workshop.id}`);
-    expect(localStorage.getItem("brainbuilder.coding.progress.v1")).toBeNull();
-    expect(screen.queryByText("Solved")).toBeNull();
-  });
-  it("teaches prerequisites in order and opens actual lessons without solving the exercise", () => {
-    const navigate = vi.fn();
-    const fetcher = vi.spyOn(globalThis, "fetch");
-    render(<PracticeWorkspace problemId={problem.id} onNavigate={navigate} />);
-    fireEvent.click(screen.getByRole("tab", { name: "Learn" }));
-    const plan = techniqueLearningPlan(problem.id);
-    const primary = getTechniqueLesson(getProblemTechniqueIds(problem.id)[0])!;
-    expect(screen.getByText(primary.recognition)).toBeInTheDocument();
-    expect(screen.getAllByRole("listitem").slice(-plan.length).map(item => item.textContent)).toEqual(plan.map(lesson => expect.stringContaining(lesson.title)));
-    fireEvent.click(screen.getByRole("button", { name: new RegExp(primary.title, "i") }));
-    expect(navigate).toHaveBeenCalledWith(`/courses/algorithms-data-structures/lessons/${primary.id}`);
+    const plan = techniqueLearningPlan(dpProblem.id), lessons = within(screen.getByRole("region", { name: "Lessons" })).getAllByRole("link");
+    expect(lessons.map((link) => link.getAttribute("href"))).toEqual(plan.map((lesson) => `/courses/algorithms-data-structures/lessons/${lesson.id}`));
     expect(fetcher).not.toHaveBeenCalled();
     expect(localStorage.getItem("brainbuilder.coding.progress.v1")).toBeNull();
     expect(screen.queryByText("Solved")).toBeNull();
   });
-  it("shows exercises in batches and searches the entire library by summary", () => {
-    const view = render(<PracticeWorkspace onNavigate={vi.fn()} />);
-    const last = codingProblems.at(-1)!;
-    const rows = () => screen.getAllByRole("listitem");
-    const initial = rows().length;
-    expect(initial).toBeLessThan(codingProblems.length);
-    expect(screen.queryByText(problem.summary)).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Show more exercises" }));
-    expect(screen.getByRole("button", { name: `Open ${codingProblems[initial].title}` })).toHaveFocus();
-    view.rerender(<PracticeWorkspace onNavigate={vi.fn()} problemId={codingProblems[initial].id} />);
+  it("explains the idea behind a problem, and points at it in the explorer", () => {
+    render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
+    fireEvent.click(screen.getByRole("tab", { name: "Learn" }));
+    expect(screen.getByRole("heading", { name: "Have I seen you before?" })).toBeVisible();
+    expect(screen.getByRole("link", { name: /Remember who’s gone by/ })).toHaveAttribute("href", "/algorithms/remember");
+  });
+  it("puts every problem under one chapter, with the next one's chapter open", () => {
+    const { container } = render(<PracticeWorkspace onNavigate={vi.fn()} />);
+    const ids = Array.from(container.querySelectorAll("li a"), (link) => link.getAttribute("href")!.split("/").at(-1));
+    expect(ids).toHaveLength(codingProblems.length);
+    expect(new Set(ids)).toEqual(new Set(codingProblems.map((item) => item.id)));
+    expect(container.querySelectorAll("details[open]")).toHaveLength(1);
+    expect(container.querySelector("details[open] li[data-next]")).not.toBeNull();
+  });
+  it("searches titles, summaries and chapters, and opens what it finds", () => {
+    const navigate = vi.fn(), last = codingProblems.at(-1)!, { container } = render(<PracticeWorkspace onNavigate={navigate} />);
+    fireEvent.change(screen.getByLabelText("Find a problem"), { target: { value: last.summary } });
+    fireEvent.click(screen.getByRole("link", { name: new RegExp(last.title) }));
+    expect(navigate).toHaveBeenCalledWith(`/practice/${last.id}`);
+    fireEvent.change(screen.getByLabelText("Find a problem"), { target: { value: "zzz" } });
+    expect(screen.getByRole("status")).toHaveTextContent("Nothing fits that.");
+    fireEvent.click(screen.getByRole("button", { name: "Show them all" }));
+    expect(screen.getByLabelText("Find a problem")).toHaveFocus();
+    expect(container.querySelectorAll("li a")).toHaveLength(codingProblems.length);
+  });
+  it("keeps the narrowed list while you work on a problem, and clears it in one press", () => {
+    const view = render(<PracticeWorkspace onNavigate={vi.fn()} />), hard = codingProblems.filter((item) => item.difficulty === problem.difficulty);
+    fireEvent.click(screen.getByRole("radio", { name: problem.difficulty }));
+    expect(view.container.querySelectorAll("li a")).toHaveLength(hard.length);
+    fireEvent.change(screen.getByLabelText("Find a problem"), { target: { value: problem.title } });
+    view.rerender(<PracticeWorkspace onNavigate={vi.fn()} problemId={problem.id} />);
     view.rerender(<PracticeWorkspace onNavigate={vi.fn()} />);
-    expect(rows().length).toBeGreaterThan(initial);
-    fireEvent.change(screen.getByLabelText("Search exercises"), { target: { value: last.summary } });
-    expect(screen.getByRole("button", { name: `Open ${last.title}` })).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
-    expect(screen.getByLabelText("Search exercises")).toHaveFocus();
-    expect(rows()).toHaveLength(initial);
+    expect(screen.getByLabelText("Find a problem")).toHaveValue(problem.title);
+    expect(screen.getByRole("radio", { name: problem.difficulty })).toBeChecked();
+    fireEvent.click(screen.getByRole("button", { name: "Show them all" }));
+    expect(screen.getByLabelText("Find a problem")).toHaveValue("");
+    expect(screen.getByRole("radio", { name: "Any" })).toBeChecked();
   });
-  it("filters real curriculum and opens a selected exercise", () => {
-    const navigate = vi.fn();
-    render(<PracticeWorkspace onNavigate={navigate} />);
-    expect(screen.queryByRole("combobox", { name: "Difficulty" })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
-    fireEvent.change(screen.getByRole("combobox", { name: "Difficulty" }), { target: { value: problem.difficulty } });
-    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
-    expect(screen.queryByRole("combobox", { name: "Difficulty" })).toBeNull();
-    fireEvent.change(screen.getByRole("textbox", { name: "Search exercises" }), { target: { value: problem.title } });
-    fireEvent.click(screen.getByRole("button", { name: `Open ${problem.title}` }));
-    expect(navigate).toHaveBeenCalledWith(`/practice/${problem.id}`);
+  it("shows only what you've saved", () => {
+    const { container } = render(<PracticeWorkspace onNavigate={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: `Save ${problem.title}` }));
+    fireEvent.click(screen.getByRole("radio", { name: "Saved" }));
+    expect(container.querySelectorAll("li a")).toHaveLength(1);
+    expect(screen.getByRole("button", { name: `Unsave ${problem.title}` })).toHaveAttribute("aria-pressed", "true");
   });
-  it("restores the filtered list after working on a problem and clears all filters together", () => {
-    const navigate = vi.fn();
-    const view = render(<PracticeWorkspace onNavigate={navigate} />);
-    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
-    fireEvent.change(screen.getByLabelText("Difficulty"), { target: { value: problem.difficulty } });
-    fireEvent.change(screen.getByLabelText("Search exercises"), { target: { value: problem.title } });
-    view.rerender(<PracticeWorkspace onNavigate={navigate} problemId={problem.id} />);
-    view.rerender(<PracticeWorkspace onNavigate={navigate} />);
-    expect(screen.getByLabelText("Search exercises")).toHaveValue(problem.title);
-    expect(screen.getByRole("status")).toHaveTextContent(problem.difficulty);
-    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
-    expect(screen.getByLabelText("Search exercises")).toHaveValue("");
-    expect(screen.getByRole("status")).toHaveTextContent(`${codingProblems.length} exercises`);
-  });
-  it("keeps examples separate from submitted completion and persists drafts per language", async () => {
+  const editor = () => screen.getByRole("textbox", { name: `Code editor for ${problem.title}` });
+  const write = (code: string) => fireEvent.change(editor(), { target: { value: code } });
+  it("runs the examples here in the page, and leaves solving to the full check", async () => {
     const fetcher = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true, json: async () => accepted } as Response);
     render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
-    fireEvent.change(screen.getByRole("textbox", { name: `Code editor for ${problem.title}` }), { target: { value: "function answer() { return 1; }" } });
-    fireEvent.click(screen.getByRole("button", { name: "Run examples" }));
-    await screen.findByText(`${problem.testCount}/${problem.testCount} tests passed`);
-    expect(screen.queryByText("Solution accepted. You passed every test.")).toBeNull();
+    const example = () => screen.getByRole("button", { name: new RegExp(problem.tests[0].label) });
+    expect(example()).not.toHaveAttribute("data-right");
+    write(problem.solutions.javascript);
+    fireEvent.click(screen.getByRole("button", { name: "Run it" }));
+    await waitFor(() => expect(example()).toHaveAttribute("data-right", "true"));
+    expect(screen.getByText("It gave back").nextSibling).toHaveTextContent("[1, 3]");
+    expect(fetcher).not.toHaveBeenCalled();
     expect(localStorage.getItem("brainbuilder.coding.progress.v1")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Submit solution" }));
-    await screen.findByText("Solution accepted. You passed every test.");
+    fireEvent.click(screen.getByRole("button", { name: "Check it" }));
+    await screen.findByText(/It got all .* right/);
     expect(JSON.parse(localStorage.getItem("brainbuilder.coding.progress.v1")!).solved[problem.id]).toBeTruthy();
-    expect(JSON.parse(fetcher.mock.calls[1][1]?.body as string)).toMatchObject({ problemId: problem.id, mode: "submit", language: "javascript" });
-    fireEvent.change(screen.getByLabelText("Code language"), { target: { value: "python" } });
-    expect(screen.getByRole("textbox", { name: `Code editor for ${problem.title}` })).toHaveValue(problem.starterCode.python);
-    fireEvent.change(screen.getByLabelText("Code language"), { target: { value: "javascript" } });
-    expect(screen.getByRole("textbox", { name: `Code editor for ${problem.title}` })).toHaveValue("function answer() { return 1; }");
+    expect(JSON.parse(fetcher.mock.calls[0][1]?.body as string)).toMatchObject({ problemId: problem.id, mode: "submit", language: "javascript" });
   });
-  it("rejects results after code changes while a request is pending", async () => {
+  it("shows what a wrong answer gave back, and says what broke in plain words", async () => {
+    render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
+    write("function twoSum(values, target) {\n  return [0, 0];\n}");
+    fireEvent.click(screen.getByRole("button", { name: "Run it" }));
+    expect((await screen.findByText("It should be")).nextSibling).toHaveTextContent("[1, 3]");
+    write("function twoSum(values, target) {\n  return valeus;\n}");
+    fireEvent.click(screen.getByRole("button", { name: "Run it" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Line 2. There's no valeus here");
+  });
+  it("runs on numbers of your own", async () => {
+    render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
+    write(problem.solutions.javascript);
+    fireEvent.click(screen.getByRole("button", { name: "Try your own" }));
+    fireEvent.change(screen.getByLabelText("values"), { target: { value: "10, 20, 5" } });
+    fireEvent.change(screen.getByLabelText("target"), { target: { value: "25" } });
+    fireEvent.click(screen.getByRole("button", { name: "Run it" }));
+    await waitFor(() => expect(screen.getByText("It gave back").nextSibling).toHaveTextContent("[1, 2]"));
+    fireEvent.change(screen.getByLabelText("target"), { target: { value: "[" } });
+    expect(screen.getByLabelText("target")).toHaveAttribute("aria-invalid", "true");
+  });
+  it("asks before it puts back the code it came with", () => {
+    render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
+    const start = (editor() as HTMLTextAreaElement).value;
+    write("keep me");
+    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(editor()).toHaveValue("keep me");
+    fireEvent.click(screen.getByRole("button", { name: "Yes, reset" }));
+    expect(editor()).toHaveValue(start);
+  });
+  it("keeps a draft for each language", () => {
+    render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
+    write("function answer() { return 1; }");
+    fireEvent.click(screen.getByRole("radio", { name: "Python" }));
+    expect(editor()).toHaveValue("def twoSum(values, target):\n    # Hand the answer back with return.\n    pass");
+    fireEvent.click(screen.getByRole("radio", { name: "JavaScript" }));
+    expect(editor()).toHaveValue("function answer() { return 1; }");
+  });
+  it("treats a draft that's only the old starting code as nothing written", () => {
+    localStorage.setItem(`brainbuilder.coding.draft.v1.${problem.id}.javascript`, problem.starterCode.javascript);
+    render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
+    expect((editor() as HTMLTextAreaElement).value).not.toContain("throw");
+  });
+  it("throws away an answer about code that has changed since", async () => {
     let complete!: (response: Response) => void;
     vi.spyOn(globalThis, "fetch").mockImplementation(() => new Promise((resolve) => { complete = resolve; }));
     render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: "Submit solution" }));
-    fireEvent.change(screen.getByRole("textbox", { name: `Code editor for ${problem.title}` }), { target: { value: "edited while running" } });
+    fireEvent.click(screen.getByRole("button", { name: "Check it" }));
+    write("edited while running");
     complete({ ok: true, json: async () => accepted } as Response);
-    await waitFor(() => expect(screen.getByRole("button", { name: "Submit solution" })).toBeEnabled());
-    expect(screen.queryByText("Solution accepted. You passed every test.")).toBeNull();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Check it" })).toBeEnabled());
+    expect(screen.queryByText(/It got all/)).toBeNull();
     expect(localStorage.getItem("brainbuilder.coding.progress.v1")).toBeNull();
   });
-  it("preserves a bookmark saved while submission results are pending", async () => {
+  it("keeps a bookmark made while the check is running", async () => {
     let complete!: (response: Response) => void;
     vi.spyOn(globalThis, "fetch").mockImplementation(() => new Promise((resolve) => { complete = resolve; }));
     render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: "Submit solution" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check it" }));
     fireEvent.click(screen.getByRole("button", { name: "Save exercise" }));
     complete({ ok: true, json: async () => accepted } as Response);
-    await screen.findByText("Solution accepted. You passed every test.");
+    await screen.findByText(/It got all/);
     const saved = JSON.parse(localStorage.getItem("brainbuilder.coding.progress.v1")!);
     expect(saved.bookmarks).toContain(problem.id);
     expect(saved.solved[problem.id]).toBeTruthy();
   });
-  it("handles a runner outage with recovery and requires reset confirmation", async () => {
+  it("says so when the server can't be reached, and keeps your code", async () => {
     vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("Failed to fetch"));
     render(<PracticeWorkspace problemId={problem.id} onNavigate={vi.fn()} />);
-    fireEvent.change(screen.getByRole("textbox", { name: `Code editor for ${problem.title}` }), { target: { value: "keep me" } });
-    fireEvent.click(screen.getByRole("button", { name: "Run examples" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Check your connection");
-    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
-    expect(screen.getByRole("textbox", { name: `Code editor for ${problem.title}` })).toHaveValue("keep me");
-    fireEvent.click(screen.getByRole("button", { name: "Reset draft" }));
-    expect(screen.getByRole("textbox", { name: `Code editor for ${problem.title}` })).toHaveValue(problem.starterCode.javascript);
+    write("keep me");
+    fireEvent.click(screen.getByRole("button", { name: "Check it" }));
+    expect(await screen.findByText(/this page can’t reach it/)).toHaveAttribute("role", "alert");
+    expect(localStorage.getItem("brainbuilder.coding.progress.v1")).toBeNull();
+    expect(editor()).toHaveValue("keep me");
   });
 });

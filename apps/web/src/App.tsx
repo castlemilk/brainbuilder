@@ -9,6 +9,7 @@ import {
   quickGames,
   buildLearningHome,
   type LearningHome,
+  findCodingProblem,
 } from "@brainbuilder/learning-model";
 import { RecoveryBoundary } from "./states/RecoveryBoundary";
 import { HelpPage } from "./help/HelpPage";
@@ -53,6 +54,9 @@ const BenchGame = lazy(() => import("./games/bench/BenchGame"));
 const PracticeWorkspace = lazy(() =>
   import("./practice/PracticeWorkspace").then((module) => ({ default: module.PracticeWorkspace })),
 );
+const WorkspacePage = lazy(() => import("./workbench/WorkspacePage").then((module) => ({ default: module.WorkspacePage })));
+const AlgorithmsPage = lazy(() => import("./explorer/AlgorithmsPage").then((module) => ({ default: module.AlgorithmsPage })));
+const ExplorerPage = lazy(() => import("./explorer/ExplorerPage").then((module) => ({ default: module.ExplorerPage })));
 const DynamicProgrammingCourse = lazy(() =>
   import("./dp/DynamicProgrammingCourse").then((module) => ({ default: module.DynamicProgrammingCourse })),
 );
@@ -240,6 +244,7 @@ function AppContent() {
       );
     }
     if (route.name === "not-found") return <MissingPage kind="page" onNavigate={navigate} />;
+    if (route.name === "algorithms") return route.id ? <ExplorerPage id={route.id} beside={route.beside} act={route.act} onNavigate={navigate} /> : <AlgorithmsPage onNavigate={navigate} />;
     if (route.name === "explore") return <ExplorePage onNavigate={navigate} />;
     if (route.name === "shelf") {
       if (!route.machineId) return <ShelfPage onNavigate={navigate} />;
@@ -259,6 +264,13 @@ function AppContent() {
   // A machine takes the whole screen, so there's nothing beside it but the way out.
   if (route.name === "build") return <BuildPage machineId={route.machineId} onNavigate={navigate} />;
 
+  // Writing code needs the whole width, so it's a page of its own.
+  if (route.name === "workspace" || (route.name === "practice" && route.problemId && findCodingProblem(route.problemId)))
+    return (
+      <Suspense fallback={<main id="main-content" className="wb" role="status">Setting out the bench…</main>}>
+        {route.name === "workspace" ? <WorkspacePage from={route.from} act={route.act} onNavigate={navigate} /> : <PracticeWorkspace problemId={route.problemId} onNavigate={navigate} />}
+      </Suspense>
+    );
   if (route.name === "play" && isBenchGame(route.gameId)) return <Suspense fallback={<main id="main-content" className="bench-game" />}><BenchGame key={route.gameId} id={route.gameId!} onNavigate={navigate} /></Suspense>;
   if (route.name === "course" && route.lessonId && kitCourse(route.courseId)) return <KitLessonPage courseId={route.courseId} lessonId={route.lessonId} onNavigate={navigate} />;
   if (route.name === "course" && route.lessonId && route.courseId === course.id)

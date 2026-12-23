@@ -42,7 +42,8 @@ export function CoursePage({ course, enrollment, onNavigate }: { course: Course;
     </section>
     <details className="ck-fold cm-can"><summary>What you’ll be able to do</summary><ul>{(course.id === algorithmsId ? algorithmsKit.can : course.outcomes).map((outcome) => <li key={outcome}>{outcome}</li>)}</ul></details>
     {course.id === algorithmsId && <section className="cm-more" aria-labelledby="cm-more"><h2 id="cm-more">Go further</h2>
-      <RouteLink to="/practice" onNavigate={onNavigate}><strong>Coding practice</strong><span>{codingProblems.length} problems to write and run in JavaScript or Python.</span></RouteLink>
+      <RouteLink to="/algorithms" onNavigate={onNavigate}><strong>Algorithm explorer</strong><span>Put your own numbers in, and run two ways side by side.</span></RouteLink>
+      <RouteLink to="/practice" onNavigate={onNavigate}><strong>Problems to solve</strong><span>{codingProblems.length} to write in JavaScript or Python, and the drawing moves with your code.</span></RouteLink>
       <RouteLink to="/courses/dynamic-programming" onNavigate={onNavigate}><strong>Dynamic programming workshops</strong><span>A course of its own, for when “never work it out twice” clicks.</span></RouteLink></section>}
   </div>;
 }

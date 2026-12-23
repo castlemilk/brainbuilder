@@ -9,6 +9,7 @@ import { openAll } from "./design/course/openAll.testing";
 function testCourse() {
   const course = structuredClone(courseware.buildAlgorithmsDataStructuresCourse());
   const lesson = course.units[0]!.lessons[0]!;
+  lesson.id = "older-lesson";
   const diagram: DiagramBlock = {
     id: "structure-example", kind: "diagram", title: "Follow the directed edges", modality: "watch",
     renderer: { family: "svg", component: "structure-diagram", fallback: "S leads to A; A leads to T.", nativeTarget: "both" },

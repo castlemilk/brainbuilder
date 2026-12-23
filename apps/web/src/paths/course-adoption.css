@@ -29,3 +29,9 @@
   .course-lesson-view .bb-course-check .bb-button { width: 100%; }
   :is(.course-lesson-view, .dp-course) .bb-answer-option { padding: var(--bb-space-md); gap: var(--bb-space-md); }
 }
+
+.cl-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.cl-doors > :is(a, button) { display: grid; align-content: start; gap: 3px; padding: 20px 22px 22px; border: 0; border-radius: 24px; background: var(--bb-bench-field); color: var(--bb-bench-on-field); font: 400 17px/1.45 var(--bb-font-body); text-align: start; text-decoration: none; cursor: pointer; }
+.cl-doors > :is(a, button):hover { background: var(--bb-bench-field-deep); }
+.cl-doors > :is(a, button) svg { margin-bottom: 6px; color: var(--bb-bench-flow); }
+.cl-doors strong { font: 700 19px/1.3 var(--bb-font-display); letter-spacing: -0.03em; word-spacing: 0.1em; }

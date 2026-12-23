@@ -12,11 +12,11 @@ import { machine as findMachine } from "@brainbuilder/learning-model";
 import { getWorkshop } from "../workshop/store";
 import { problemsForLesson } from "./problems";
 import { CodeListing } from "./CodeListing";
+import { LessonDoors } from "./LessonDoors";
 import { lessonsInOrder } from "./CourseMap";
 import { ChevronRight } from "lucide-react";
 import {
   findLesson,
-  intuitionForLesson,
   getLessonLearningGuide,
   getTechniqueLesson,
   type CodeTraceBlock,
@@ -127,6 +127,7 @@ export function CourseLessonPage({
   // The same end for every lesson: the check that counts, then somewhere to use it.
   const checking: PlayerSection[] = quizBlocks.length ? [{ id: "check", title: "Check yourself", content: <div className="ck-read ck-stackup">{quizBlocks.map((quiz, i) => { const final = kit?.final?.[i]; return <section key={quiz.id} id={quiz.id} className="ck-task">{final ? <Choices ask={final.ask} choices={final.choices} solved={results[quiz.id]?.correct} onTry={(pick) => onAnswer(quiz.id, final.choices[pick].right ? quiz.correctOptionId : quiz.options.find((option) => option.id !== quiz.correctOptionId)!.id)} /> : <Choices ask={quiz.question} solved={results[quiz.id]?.correct} choices={quiz.options.map((option) => (option.id === quiz.correctOptionId ? { text: option.label, right: true, why: quiz.feedback } : { text: option.label, why: quiz.optionFeedback?.[option.id] ?? quiz.incorrectFeedback }))} onTry={(pick) => onAnswer(quiz.id, quiz.options[pick].id)} />}</section>; })}</div> }] : [];
   const using = <>
+    {kit && <LessonDoors lesson={selectedLesson.id} onNavigate={onNavigate} />}
     {kept.length > 0 && <div className="ck-host course-lesson-view">{kept.map(show)}</div>}
     {kit && <div className="ck-host course-lesson-view"><IntuitionLesson lessonId={selectedLesson.id} brief /></div>}
     {relatedProblems.length > 0 && <section className="ck-read ck-list" aria-label="Practice these techniques"><h3>Problems that use it</h3><ul>{relatedProblems.map((problem) => <li key={problem.id}><RouteLink to={`/practice/${problem.id}`} onNavigate={onNavigate}><span>{problem.title}<small>{problem.category}, {problem.difficulty.toLowerCase()}</small></span><ChevronRight size={20} aria-hidden="true" /></RouteLink></li>)}</ul></section>}
@@ -137,7 +138,7 @@ export function CourseLessonPage({
     ...kit.sections.map((section) => ({ id: section.id, title: section.title, content: <Blocks blocks={section.blocks} /> })),
     ...(programs.length ? [{ id: "program", title: "All of it, in code", content: <CodeListing blocks={programs} /> }] : []),
     ...checking,
-    ...(kept.length || relatedProblems.length || intuitionForLesson(selectedLesson.id) ? [{ id: "yours", title: "Use it", content: using }] : []),
+    { id: "yours", title: "Use it", content: using },
   ] : [];
   const reading = readings.map((block, i) => ({ id: block.id, title: i === 0 ? "The idea" : block.title, content: <><BlockView block={{ kind: "say", text: block.body.map(words) }} />{i === 0 && guide && <><BlockView block={{ kind: "say", text: [words(guide.mentalModel)] }} /><BlockView block={{ kind: "aside", tone: "why", title: "Why it works", text: words(guide.why) }} /></>}</> }));
   const sections: PlayerSection[] = kit ? rebuilt : [

@@ -24,7 +24,7 @@ export type Pointer = { at: number; label: string };
 /** A frame drawn round a stretch of cells, both ends included. */
 export type Span = { from: number; to: number; label?: string };
 export type Count = { label: string; value: number | string };
-export type RowFrame = { cells: readonly Cell[]; pointers?: readonly Pointer[]; span?: Span };
+export type RowFrame = { cells: readonly Cell[]; pointers?: readonly Pointer[]; span?: Span; /** Space to keep under it for this many pointers, one on another, when the frames can't say. */ room?: number };
 export type CellsFrame = RowFrame & { count?: Count };
 export type RowsFrame = { rows: readonly (RowFrame & { name: string })[]; count?: Count };
 export type GridFrame = { head?: readonly string[]; rows: readonly { name?: string; cells: readonly Cell[] }[]; count?: Count };

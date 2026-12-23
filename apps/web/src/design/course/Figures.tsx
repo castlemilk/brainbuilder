@@ -84,13 +84,13 @@ const roomFor = (rows: readonly RowFrame[]) => Math.max(0, ...rows.map(({ pointe
 function Cells({ figure, frame }: Kind<"cells">) {
   const now = figure.frames[frame];
   const tall = figure.tall ? Math.max(1, ...figure.frames.flatMap((one) => one.cells.map((cell) => Number(cell.text) || 0))) : undefined;
-  return <><Counter count={now.count} /><CellRow row={now} label={figure.label} tall={tall} room={roomFor(figure.frames)} many={now.cells.length > 10} /></>;
+  return <><Counter count={now.count} /><CellRow row={now} label={figure.label} tall={tall} room={now.room ?? roomFor(figure.frames)} many={now.cells.length > 10} /></>;
 }
 
 function Rows({ figure, frame }: Kind<"rows">) {
   const now = figure.frames[frame];
   const widest = Math.max(...figure.frames.flatMap((one) => one.rows.map((row) => row.cells.length)));
-  return <><Counter count={now.count} /><div className="ck-rows" style={{ "--widest": widest } as CSSProperties}>{now.rows.map((row, i) => <section key={row.name}><h4>{row.name}</h4><CellRow row={row} label={row.name} room={roomFor(figure.frames.flatMap((one) => one.rows[i] ?? []))} many={widest > 8} /></section>)}</div></>;
+  return <><Counter count={now.count} /><div className="ck-rows" style={{ "--widest": widest } as CSSProperties}>{now.rows.map((row, i) => <section key={row.name}><h4>{row.name}</h4><CellRow row={row} label={row.name} room={row.room ?? roomFor(figure.frames.flatMap((one) => one.rows[i] ?? []))} many={widest > 8} /></section>)}</div></>;
 }
 
 function Grid({ figure, frame }: Kind<"grid">) {
