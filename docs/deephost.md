@@ -1,6 +1,6 @@
 # Releasing through Deephost
 
-Use **Brainbuilder release** on the checked `main` revision, target `web`. The isolated Cuttlefish runner builds, checks and publishes `brainbuilder-web.tar.gz` on the matching `web-<short SHA>` GitHub release. Only this archive should be served. Set the DeepHost install command to check the full Git revision. Set its build command to download the matching public archive, verify the SHA-256 from the release and unpack to `dist-deephost`. Keep automatic source builds off. Use target `verify-web` on the same commit to check public routes, video delivery and grading after rollout.
+Use **Brainbuilder release** on the checked `main` revision, target `web`. The isolated Cuttlefish runner builds, checks and publishes `brainbuilder-web.tar.gz` on the matching `web-<short SHA>` GitHub release. Only this archive should be served. Set the DeepHost install command to check the full Git revision. Set its build command to download the matching public archive, verify the SHA-256 from the release and unpack to `dist-deephost`. Keep automatic source builds off. Use target `verify-web` after rollout. Supply the DeepHost release ID and the deployed commit if it differs from the workflow commit.
 
 ## What goes where
 
@@ -38,7 +38,7 @@ A release starts from Deephost's console, from its hosted MCP connection, or by 
 2. Deploy the full commit from `main`, production, framework `node`.
 3. Attach the address Deephost gives the app, `<organisation>-brainbuilder`, on its shared domain.
 4. Wait for the build to succeed and its release to be ready and carrying traffic.
-5. Open `/`, `/healthz`, one deep link and one video, and check each answer's `X-Dh-Release` header names that release. Then submit one right and one wrong JavaScript answer.
+5. Check that the router answers `/healthz` with `ok`. This path returns before app routing. Verify that `/`, `/revision.txt`, one deep link and one video all carry the expected `X-Dh-Release` header. Then submit one right and one wrong JavaScript answer.
 
 **Going back:** choose the earlier release and promote it. Releases are kept whole, so nothing is rebuilt. A first release has nothing earlier to go back to, but the present site is untouched while the new one has its own address.
 

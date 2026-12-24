@@ -7,6 +7,14 @@ on:
         required: true
         type: choice
         options: [web, testflight, verify-web]
+      web_revision:
+        description: Full deployed commit for verify-web (defaults to this commit)
+        type: string
+        required: false
+      web_release:
+        description: DeepHost release ID for verify-web (optional)
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -81,3 +89,6 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/check-web-release.py
+        env:
+          WEB_REVISION: ${{ inputs.web_revision || github.sha }}
+          WEB_RELEASE: ${{ inputs.web_release }}
