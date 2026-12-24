@@ -1,12 +1,12 @@
 # Releasing through Deephost
 
-Written from Deephost's own source and guides at `5bd2a00`, not from a release on it. Nothing here has run on the cluster yet.
+Use **Brainbuilder release** on the checked `main` revision, target `web`. The isolated Cuttlefish runner builds, checks and publishes `brainbuilder-web.tar.gz` on the matching `web-<short SHA>` GitHub release. Only this archive should be served. Set the DeepHost install command to check the full Git revision. Set its build command to download the matching public archive, verify the SHA-256 from the release and unpack to `dist-deephost`. Keep automatic source builds off. Use target `verify-web` on the same commit to check public routes, video delivery and grading after rollout.
 
 ## What goes where
 
 | Part | Through Deephost? | Why |
 | --- | --- | --- |
-| The web app | Yes, as a `node` app built from this repository | Deephost clones the repository, runs our install and build commands, and serves the folder we name |
+| The web app | Yes, as a `node` app built from this repository | Deephost imports the Cuttlefish package and serves the folder we name |
 | The code checker's API | Not yet | It starts a short-lived Kubernetes job for every check, and reads the private cases from a file only it can see. A Deephost image app gets no Kubernetes permission and takes secrets as environment values only |
 | The runner | Not yet | Learners' code needs a fresh, sealed container with no network for each batch. Deephost's shared runtime is for trusted code, as its own guides say |
 
@@ -23,7 +23,7 @@ To carry the checker too, Deephost would need a job kind that runs one image onc
 
 Deephost's `static` kind can't be used: it answers 404 for `/practice/pair-indices` and every other address that isn't a file. `npm run test:deephost` checks the handler.
 
-To rehearse the build, use a clean clone:
+To rehearse the build, use a clean clone on Cuttlefish:
 
 ```sh
 npm ci --ignore-scripts --no-audit --fund=false
@@ -34,7 +34,7 @@ VITE_CODE_API_URL=https://brainbuilder.apps.deephost.benebsworth.com npm run bui
 
 A release starts from Deephost's console, from its hosted MCP connection, or by itself on a push to `main` if push deployments are turned on. All three need someone signed in to the Deephost organisation. Leave push deployments off until the first release has been checked.
 
-1. Create the app with the settings in `app.json`. New apps ask visitors to sign in, so set **Deployment access** to **Public**.
+1. Use the app identity from `app.json` and the archive import settings above. New apps ask visitors to sign in, so set **Deployment access** to **Public**.
 2. Deploy the full commit from `main`, production, framework `node`.
 3. Attach the address Deephost gives the app, `<organisation>-brainbuilder`, on its shared domain.
 4. Wait for the build to succeed and its release to be ready and carrying traffic.

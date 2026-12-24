@@ -1,0 +1,83 @@
+name: Brainbuilder release
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Release step
+        required: true
+        type: choice
+        options: [web, testflight, verify-web]
+
+permissions:
+  contents: read
+concurrency:
+  group: brainbuilder-release-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  web:
+    if: github.repository == 'castlemilk/brainbuilder' && github.ref == 'refs/heads/main' && inputs.target == 'web'
+    runs-on: [self-hosted, cuttlefish, isolated, linux]
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --fund=false
+      - run: npm run test:deephost
+      - name: Package the Node handler and site
+        env:
+          VITE_CODE_API_URL: https://brainbuilder.apps.deephost.benebsworth.com
+        run: |
+          npm run build:deephost
+          test -s dist-deephost/site/index.html
+          test -s dist-deephost/site/videos/pair-indices/walkthrough.mp4
+          printf '%s\n' "$GITHUB_SHA" > dist-deephost/site/revision.txt
+          tar -C dist-deephost -czf brainbuilder-web.tar.gz server.js package.json site
+          sha256sum brainbuilder-web.tar.gz
+      - name: Publish the checked archive for DeepHost
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const name = 'brainbuilder-web.tar.gz'
+            const data = require('node:fs').readFileSync(name)
+            const digest = require('node:crypto').createHash('sha256').update(data).digest('hex')
+            const tag = 'web-' + context.sha.slice(0, 12)
+            const { data: release } = await github.rest.repos.createRelease({
+              ...context.repo, tag_name: tag, target_commitish: context.sha, draft: true,
+              name: 'Brainbuilder web · ' + tag.slice(4),
+              body: 'DeepHost web package from ' + context.sha + '\n\nSHA-256 `' + digest + '`'
+            })
+            const params = { ...context.repo, release_id: release.id }
+            const { data: asset } = await github.rest.repos.uploadReleaseAsset({ ...params, name, data })
+            if (asset.size !== data.length || asset.digest !== 'sha256:' + digest) {
+              throw Error('Uploaded archive did not match the built package')
+            }
+            await github.rest.repos.updateRelease({ ...params, draft: false })
+
+  testflight:
+    if: github.repository == 'castlemilk/brainbuilder' && github.ref == 'refs/heads/main' && inputs.target == 'testflight'
+    runs-on: [self-hosted, cuttlefish, macOS, ARM64, brainbuilder-signing]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Archive, verify and upload to internal TestFlight
+        run: bash apps/mobile/scripts/testflight.sh
+
+  verify-web:
+    if: github.repository == 'castlemilk/brainbuilder' && github.ref == 'refs/heads/main' && inputs.target == 'verify-web'
+    runs-on: [self-hosted, cuttlefish, isolated, linux]
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check-web-release.py

@@ -5,12 +5,16 @@
 - **App name:** Brainbuilder
 - **Bundle identifier:** `com.brainbuilder.app`
 - **Version:** `1.0`
-- **Current release build number:** `3`
+- **Source build number:** `4`
 - **Platforms:** iOS and iPadOS; Android is configured in parallel
 - **Orientation:** Portrait
 - **Tablet support:** Enabled
 
-## Current TestFlight Release
+## TestFlight release workflow
+
+Run **Brainbuilder release** on the checked `main` revision with target `testflight`. The Cuttlefish Mac must be registered for this repository with `brainbuilder-signing`. It needs the pinned Node version, Xcode, CocoaPods, an active App Store profile, its signing identity, the three App Store Connect environment variables below, and `BRAINBUILDER_EXPORT_OPTIONS` pointing to a manual export plist outside the checkout. Use an explicit certificate fingerprint, profile UUID and `manageAppVersionAndBuildNumber=false`. This workflow reuses the profile, verifies the exported app and uploads to TestFlight. Confirm Apple processing and internal group membership before announcing a build.
+
+## Previous TestFlight release
 
 Version **1.0 (3)** has been archived and exported locally with the current learning material: ten intuition topics and thirty progressive game boards, the algorithm and data structure course, dynamic programming, coding practice and walkthrough transcripts. Inspection of the signed archive's embedded Hermes JavaScript bundle found all ten intuition topic titles, all thirty puzzle identifiers and the public HTTPS endpoint; it found zero identifiers from the hidden private grading tests. This content inspection covers the embedded bundle only.
 
