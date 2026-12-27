@@ -464,7 +464,7 @@ export function runJavaScript(code: string, { name, args }: Call, options: RunOp
         if (!can && Array.isArray(before)) tongue!.alike(before, list);
         if (node.does === "append") for (const one of node.spreads ? [...((given[0] as unknown[]) ?? [])] : given) shelf!.push(list, one);
         else { const from = node.from ? Number(given[0]) : 0, to = node.to ? Number(given.at(-1)) : list.length; if (from < 0 || to > list.length || from > to) return fail(`you can't cut from ${from} to ${to}. There ${list.length === 1 ? "is 1 place" : `are ${list.length} places`}`); list.length = to; if (from) list.splice(0, from); recorder.move(list, from ? 0 : to); }
-        if (list !== before) bind(node.target, list, scope, frame); frame.seen.set(node.target, list); return list;
+        if (list !== before || node.target.object?.ty?.n === "map") bind(node.target, list, scope, frame); frame.seen.set(node.target, list); return list;
       }
       case "Literal": return node.regex ? new RegExp(node.regex.pattern, node.regex.flags) : node.value;
       case "Identifier": { const slot = scope.find(node.name); if (!slot) return fail(node.name === "_" ? "`_` throws a value away, so it can't be read" : `there's no \`${node.name}\` here. Check the spelling, and that it's made before this line`); if (!slot.ready) return fail(`\`${node.name}\` is used before the line that makes it`); return slot.value; }
