@@ -1,5 +1,9 @@
 import { plainProblems } from "./coding-plain";
+import { clearAnswers } from "./answers";
 import catalog from "./coding-public-catalog.json";
+import { hereProblems, type HereChecks } from "./here";
+
+export type { HereCase, HereChecks } from "./here";
 
 export type CodingLanguage = "javascript" | "python";
 /** Everything the server's checker can be built to run. Ask `checkedLanguages` which of them a server has today. */
@@ -29,6 +33,8 @@ export interface CodingProblem {
   testCount: number;
   hiddenTestCount: number;
   tests: { id: string; label: string; args: unknown[]; expected: unknown; hidden: boolean }[];
+  /** The page can check this one itself. Without it, only the server knows all the cases. */
+  here?: HereChecks;
 }
 
 export interface CodingRunRequest {
@@ -48,9 +54,15 @@ export interface CodingRunResult {
   error?: string;
 }
 
+/** Where the answers shown don't all do it the same way, say what each way costs. */
+const otherWays: Record<string, Partial<CodingProblem["complexity"]>> = {
+  "common-subsequence": { space: "O(mn), or O(n) if you only keep the last row" },
+  "edit-distance": { space: "O(mn), or O(n) if you only keep the last row" },
+  "anagram-groups": { time: "O(n × k log k) sorting each word, or O(n × k) counting its letters" },
+};
 /** The generated learner catalog excludes private test inputs and answers. */
 /** The catalogue holds the exact task and its checks. The name, the question and the hints are said plainly. */
-export const codingProblems: CodingProblem[] = (catalog as Omit<CodingProblem, "ask">[]).map((problem) => { const { title, ask, hints } = plainProblems[problem.id]; return { ...problem, title, ask, hints: [...hints] }; });
+export const codingProblems: CodingProblem[] = [...(catalog as Omit<CodingProblem, "ask">[]).map((problem) => { const { title, ask, hints } = plainProblems[problem.id]; return { ...problem, title, ask, hints: [...hints], solutions: clearAnswers(problem.id), complexity: { ...problem.complexity, ...otherWays[problem.id] } }; }), ...hereProblems];
 export const codingCategories = [...new Set(codingProblems.map((problem) => problem.category))];
 
 export function findCodingProblem(id: string): CodingProblem | undefined {

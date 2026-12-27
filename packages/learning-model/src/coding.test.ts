@@ -14,6 +14,12 @@ const referenceProblems: CodingProblem[] = hasPrivateCatalog
   ? JSON.parse(readFileSync(privateCatalog, "utf8"))
   : publicProblems;
 
+/** The page's own problems, with every case it checks. */
+const hereWhole: CodingProblem[] = codingProblems.filter((problem) => problem.here).map((problem) => ({ ...problem, tests: problem.here!.cases.map((test, i) => ({ id: `${problem.id}-${i + 1}`, label: test.label, args: [...test.args], expected: test.expected, hidden: false })) }));
+
+/** The answers people see, which are longer than the catalogue's own and do the same. */
+const shownWhole: CodingProblem[] = referenceProblems.map((problem) => ({ ...problem, solutions: findCodingProblem(problem.id)!.solutions, shown: true }));
+
 const jsRunner = `
 const fs = require('node:fs');
 const problem = JSON.parse(fs.readFileSync(0, 'utf8'));
@@ -155,8 +161,11 @@ describe("original coding curriculum", () => {
         expect(checkedLabs).toBe(12);
       });
 
-      for (const problem of referenceProblems) {
-        it(`${problem.id} passes all ${hasPrivateCatalog ? "public and private" : "public"} cases without mutating input`, () => {
+      it("shows an answer to every problem that somebody could read", () => {
+        for (const problem of codingProblems) for (const line of problem.solutions[language].split("\n")) { expect(line.length, `${problem.id}: ${line}`).toBeLessThanOrEqual(100); expect(line.replace(/for \(.*?;.*?;/, "").match(/;/g)?.length ?? 0, `${problem.id}: ${line}`).toBeLessThanOrEqual(language === "python" ? 0 : 1); }
+      });
+      for (const problem of [...referenceProblems, ...hereWhole, ...shownWhole]) {
+        it(`${problem.id}${"shown" in problem ? ", as shown," : ""} passes all ${hasPrivateCatalog ? "public and private" : "public"} cases without mutating input`, () => {
           const actual = runReference(problem, language);
           expect(actual).toEqual(problem.tests.map((test) => ({ id: test.id, actual: test.expected })));
         });

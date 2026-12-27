@@ -30,7 +30,7 @@ export type Step = {
   moves: number;
 };
 export type Trouble = { line?: number; says: string; kind: "spelling" | "running" | "long" | "missing" };
-export type Trace = { steps: readonly Step[]; result?: unknown; trouble?: Trouble; printed: readonly string[]; looks: number; moves: number; /** The steps past this many weren't kept. */ cut?: boolean };
+export type Trace = { steps: readonly Step[]; result?: unknown; trouble?: Trouble; printed: readonly string[]; looks: number; moves: number; /** Everything it did, looks and moves included. For comparing two ways of doing the same thing. */ work: number; /** The steps past this many weren't kept. */ cut?: boolean };
 export type Call = { name: string; args: readonly unknown[] };
 export type RunOptions = { /** How many steps to keep. */ keep?: number; /** How much work before it's stopped. */ limit?: number; /** Count, but don't keep the steps. */ quiet?: boolean };
 
@@ -55,6 +55,8 @@ export class Recorder {
   moves = 0;
   cut = false;
   private work = 0;
+  /** Looks inside things like `includes` don't tick, so they're counted here too. */
+  get done() { return this.work + this.looks + this.moves; }
   private ids = new WeakMap<object, number>();
   private things = new WeakMap<object, Thing>();
   private nextId = 1;
@@ -126,7 +128,7 @@ export class Recorder {
     this.steps.push({ line, kind, says: says(), ...(yes !== undefined && { yes }), vars: now.map(([name, value]) => [name, this.value(value)] as const), heap: this.heap(now.map(([, value]) => value)), looked, changed, calls: [...this.calls], looks: this.looks, moves: this.moves });
   }
   trace(result: unknown, trouble?: Trouble): Trace {
-    return { steps: this.steps, ...(trouble ? { trouble } : { result }), printed: this.printed, looks: this.looks, moves: this.moves, ...(this.cut && { cut: true }) };
+    return { steps: this.steps, ...(trouble ? { trouble } : { result }), printed: this.printed, looks: this.looks, moves: this.moves, work: this.done, ...(this.cut && { cut: true }) };
   }
 }
 

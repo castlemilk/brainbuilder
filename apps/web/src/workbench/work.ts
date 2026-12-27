@@ -18,7 +18,7 @@ const gap = (code: string) => code.replace(/^(\s*)(\/\/|#) .*\n/m, "$1$2 Hand th
 const names = Object.fromEntries(codingProblems.map((problem) => [problem.id, problem.functionName]));
 /** The start and the worked answer. JavaScript and Python come with the problem, and the rest with the course. */
 export function answerFor(problem: CodingProblem, language: Language): Answer {
-  return language === "javascript" || language === "python" ? { start: problem.starterCode[language], answer: problem.solutions[language].replace(/^ {4,8}(?=\S| )/gm, (space) => space.slice(4)) } : answersIn(language satisfies TypedLanguage, names)[problem.id];
+  return language === "javascript" || language === "python" ? { start: problem.starterCode[language], answer: problem.solutions[language].trimEnd() } : answersIn(language satisfies TypedLanguage, names)[problem.id];
 }
 const each = <T>(make: (language: Language) => T) => Object.fromEntries(languages.map((language) => [language, make(language)])) as Record<Language, T>;
 export const problemWork = (problem: CodingProblem): Work => ({ id: problem.id, title: problem.title, empty: true, start: each((language) => gap(answerFor(problem, language).start)), call: each(() => problem.functionName), examples: problem.tests.map((test) => ({ id: test.id, label: test.label, args: test.args, expected: { value: test.expected } })) });
