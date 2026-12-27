@@ -15,6 +15,7 @@ export const blockGuide: Record<BlockKind, Guide> = {
   model: { name: "Try it", use: "Let people change something and see what it does.", care: "Two dials at most, and a goal, so there’s a reason to touch them." },
   worked: { name: "Worked example", use: "Do one together, handing over the last steps.", care: "Start with yours, end with theirs." },
   drive: { name: "Your move", use: "Let people run it, one decision at a time.", care: "Every turn is a real choice the method makes. Four to eight turns, then stop." },
+  program: { name: "Whole answer", use: "Show the code that does it, in the reader’s own language.", care: "Only after they’ve run it by hand. It comes from the problem, so it’s always one that’s been tested." },
   aside: { name: "Aside", use: "A story, or somewhere this turns up in the world.", care: "One in a lesson. If it’s needed to follow the rest, it isn’t an aside." },
   machine: { name: "Machine link", use: "Point at the machine that does this job.", care: "Only when the machine shows the same idea." },
   explain: { name: "Say it back", use: "Let people put it in their own words.", care: "Never marked. Ours is there to compare with." },

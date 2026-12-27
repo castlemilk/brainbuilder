@@ -67,6 +67,17 @@ The 92 algorithm lessons keep their content and use the same lesson page, word c
 
 A piece of a lesson can also be a screen in For you. Give it `feed: {}`, or `feed: { title, lead }` when the lesson's own title or the section before it is needed to make sense of it. Walkthroughs, figures, models, traps and depth switches can do this. It works when the piece says one thing, needs nothing from the paragraph above it and fits a phone screen, so leave it off tables and side-by-side comparisons. Terms and hooks go in by themselves.
 
+## The interview course
+
+`packages/courseware/src/kit/interviews` is a kit course with practice built round it. Its page isn't the usual course page: it shows one next step, and each approach with its problems.
+
+- `patterns.ts` lists the approaches: the name an interviewer uses, the lesson that teaches it here, the lessons to do first, and problems from easiest to hardest.
+- `unseen.ts` holds questions that never say what they're about. Each has the approach that fits, why the tempting ones don't, what gave it away, what it costs, and often a change that flips the answer.
+- `talks.ts` holds what there is to say about each problem: what to ask, the slow way, the plan, the cost, and the whole thing said out loud.
+- `practice.ts` decides what comes next and when things come back. It's saved on the device under `brainbuilder.interviews.v1`.
+
+To add an approach, add its lesson, its entry in `patterns.ts`, at least three unseen questions, and a talk for each problem. `interviews.test.ts` says what's missing. A `program` block shows a problem's own tested answer in whichever language the reader writes.
+
 ## A game, if there's a good one
 
 Most lessons have no game, and nothing in a lesson asks for one or shows a gap without one. When a game teaches the same idea, add the lesson's topic to it in `packages/learning-model/src/games.ts` (`kit:course/lesson`, `lesson:id`, `short:id` or `machine:id`). The offer then appears at the end of the lesson and now and then in For you.

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { ArrowRight, Bookmark, Check, Code2, FlaskConical, GraduationCap, Search, Telescope } from "../design/icons/glyphs";
+import { ArrowRight, Bookmark, Check, Code2, FlaskConical, GraduationCap, Search, Target, Telescope } from "../design/icons/glyphs";
 import { algorithmChapters } from "@brainbuilder/courseware/kit";
 import { codingProblems, codingVideoForProblem } from "@brainbuilder/learning-model";
 import { RouteLink } from "../components/RouteLink";
@@ -65,6 +65,7 @@ export function ProblemLibrary({ courseId, progress, state, onChange, onNavigate
         </details>; })}
     </div>
     <section className="cm-more" aria-labelledby="practice-more"><h2 id="practice-more">Not ready to write one yet?</h2>
+      <RouteLink to="/courses/coding-interviews" onNavigate={onNavigate}><Target size={26} /><strong>Coding interviews</strong><span>Spot the approach, then write it with less help each time.</span></RouteLink>
       <RouteLink to="/algorithms" onNavigate={onNavigate}><Telescope size={26} /><strong>Algorithm explorer</strong><span>Watch one work on your own numbers first.</span></RouteLink>
       <RouteLink to="/workspace" onNavigate={onNavigate}><Code2 size={26} /><strong>An empty workspace</strong><span>Write anything you like. Nothing’s marked.</span></RouteLink>
       <RouteLink to={`/courses/${courseId}`} onNavigate={onNavigate}><GraduationCap size={26} /><strong>The course</strong><span>Learn the ideas one at a time.</span></RouteLink>

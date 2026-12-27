@@ -1,7 +1,7 @@
 import { pieces, startOf, type Block, type Choice, type Knobs } from "@brainbuilder/courseware/kit";
 import { optionOrder } from "@brainbuilder/learning-model";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, X } from "../icons/glyphs";
-import { useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { lazy, Suspense, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Button } from "../components";
 import { PartImage, StepTube } from "../workshop/Machines";
 import { followLink } from "../../lib/navigation";
@@ -10,6 +10,8 @@ import { FigureView } from "./Figures";
 import { CoursePicture } from "./Picture";
 import { Rich } from "./Rich";
 
+/** It brings every answer in six languages with it, so it only comes when a lesson has one. */
+const ProgramView = lazy(() => import("../../interviews/ProgramView"));
 type Of<K extends Block["kind"]> = Extract<Block, { kind: K }>;
 export const words = (text: string) => pieces(text).map((piece) => piece.text).join("");
 
@@ -29,6 +31,7 @@ export function BlockView({ block }: { block: Block }) {
     case "worked": return <Worked block={block} />;
     case "drive": return <Drive block={block} />;
     case "aside": return <aside className="ck-aside" data-tone={block.tone}>{block.picture && <CoursePicture picture={block.picture} size={120} />}<div><h3>{block.title}</h3><p><Rich>{block.text}</Rich></p></div></aside>;
+    case "program": return <Suspense fallback={<p role="status">Getting the code…</p>}><ProgramView block={block} /></Suspense>;
     case "machine": return <MachineLink block={block} />;
     case "explain": return <Explain block={block} />;
   }

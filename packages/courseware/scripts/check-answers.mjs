@@ -26,11 +26,11 @@ const root = fileURLToPath(new URL("../../..", import.meta.url));
 const catalog = JSON.parse(readFileSync(join(root, "packages/learning-model/src/coding-public-catalog.json"), "utf8"));
 const answers = Array.isArray(catalog) ? catalog : (catalog.problems ?? Object.values(catalog)[0]), books = { java, cpp, go, typescript };
 const load = async (path) => { const { outputFiles } = await build({ entryPoints: [join(root, path)], bundle: true, write: false, format: "esm", platform: "node", logLevel: "error" }); return import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString("base64")}`); };
-const { jobs, argsOf, codeOf } = await load("packages/courseware/src/explorer/index.ts"), { hereProblems } = await load("packages/learning-model/src/here/index.ts");
+const { jobs, argsOf, codeOf } = await load("packages/courseware/src/explorer/index.ts"), { hereProblems } = await load("packages/learning-model/src/here/index.ts"), { casesHere, codingProblems } = await load("packages/learning-model/src/coding.ts");
 const booksHere = { java: javaHere, cpp: cppHere, go: goHere, typescript: typescriptHere };
 /** The explorer's code, told apart by entry and act. What the JavaScript says is what the others have to say. */
 const shown = jobs.flatMap((job) => job.entries.flatMap((entry) => entry.acts.map((act) => ({ id: `${entry.id}.${act.id}`, functionName: act.call.javascript, act, tests: job.presets.map(({ values }) => { const args = argsOf(act, values); return { args, expected: new Function("args", `${codeOf(act, "javascript")}\nreturn ${act.call.javascript}(...args);`)(structuredClone(args)) }; }) }))));
-const sets = [{ title: "answers", problems: answers, raw: (language) => books[language] }, { title: "here", problems: hereProblems.map((one) => ({ ...one, tests: one.here.cases })), raw: (language) => booksHere[language] }, { title: "explorer", problems: shown, raw: (language) => shown.map((one) => `# ${one.id}\n${codeOf(one.act, language)}`).join("\n\n") }];
+const sets = [{ title: "answers", problems: answers, raw: (language) => books[language] }, { title: "here", problems: hereProblems.map((one) => ({ ...one, tests: one.here.cases })), raw: (language) => booksHere[language] }, { title: "more", problems: codingProblems.filter((one) => !one.here && casesHere(one)).map((one) => ({ ...one, tests: casesHere(one).cases })), raw: (language) => books[language] }, { title: "explorer", problems: shown, raw: (language) => shown.map((one) => `# ${one.id}\n${codeOf(one.act, language)}`).join("\n\n") }];
 const text = JSON.stringify;
 
 /** What the main function takes, as the language writes it. */
@@ -125,7 +125,7 @@ for (const language of wanted) {
   try {
     for (const { title, problems, raw } of sets) {
       const home = join(dir, title); mkdirSync(home);
-      const book = open(language, raw(language), Object.fromEntries(problems.map((one) => [one.id, one.functionName]))), missing = problems.filter((one) => !book[one.id]); if (missing.length) throw new Error(`nothing for ${missing.map((one) => one.id).join(", ")}`);
+      const book = open(language, raw(language), Object.fromEntries([...(title === "more" ? codingProblems : []), ...problems].map((one) => [one.id, one.functionName]))), missing = problems.filter((one) => !book[one.id]); if (missing.length) throw new Error(`nothing for ${missing.map((one) => one.id).join(", ")}`);
       const lines = checks[language](book, home, problems).trimEnd().split("\n"); let at = 0, right = 0;
       for (const one of problems) for (const test of one.tests) { const said = back(JSON.parse(lines[at++] ?? '"nothing"')); if (same(said, test.expected)) right += 1; else { bad += 1; console.log(`${language} ${one.id}: ${text(test.args).slice(0, 80)} gave ${text(said)?.slice(0, 80)}, not ${text(test.expected).slice(0, 80)}`); } }
       console.log(`${language} ${title}: ${right} of ${at} examples right, ${problems.length} pieces of code`);

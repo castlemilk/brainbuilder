@@ -55,7 +55,9 @@ const problemTechniques: Record<string, string[]> = {
   "fewest-coins": ["capacity-dp"], "edit-distance": ["paired-prefix-dp"], "obstacle-paths": ["grid-counting-dp"],
   "word-segmentation": ["boundary-feasibility-dp"], "meeting-schedule": ["greedy-exchange"], "jump-reachability": ["greedy-reach"],
   "prefix-suggestions": ["trie-prefix"], "connected-components": ["union-find"], "first-redundant-edge": ["union-find"],
-  "least-recent-cache": ["lru-recency"], "mutable-range-sums": ["fenwick-blocks"], "search-path": ["bst-search-insert"]
+  "least-recent-cache": ["lru-recency"], "mutable-range-sums": ["fenwick-blocks"], "search-path": ["bst-search-insert"],
+  "stretch-totals": ["prefix-suffix"], "three-that-cancel": ["@two-pointers"], "widest-tank": ["@two-pointers"], "zeroes-last": ["@two-pointers"],
+  "best-days": ["@sliding-window"], "shortest-enough": ["@sliding-window"], "all-one-letter": ["distinct-window"], "smallest-cover": ["distinct-window"]
 };
 export function getProblemTechniqueIds(problemId: string): string[] {
   return (problemTechniques[problemId] ?? []).map(id => id.startsWith("@") ? id.slice(1) : technique(id));

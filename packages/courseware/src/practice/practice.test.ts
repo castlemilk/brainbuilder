@@ -1,4 +1,4 @@
-import { codingProblems } from "@brainbuilder/learning-model";
+import { casesHere, codingProblems } from "@brainbuilder/learning-model";
 import { describe, expect, it } from "vitest";
 import { answersIn } from "../answers";
 import { languages, run, same, type Language } from "../runner";
@@ -21,7 +21,7 @@ describe.each(languages)("lines in %s", (language) => {
   });
 });
 
-const here = codingProblems.filter((problem) => problem.here);
+const here = codingProblems.filter((problem) => casesHere(problem)).map((problem) => ({ ...problem, here: casesHere(problem) }));
 describe.each(languages)("checking in the page, in %s", (language) => {
   it.each(here.map((problem) => [problem.id, problem] as const))("passes a good answer to %s", (id, problem) => {
     const good = answer(id, language), result = checkHere({ language, code: good, name: problem.functionName, answer: good, ...problem.here! });

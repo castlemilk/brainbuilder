@@ -41,8 +41,9 @@ import { ExplorePage } from "./workshop/ExplorePage";
 import { RetunePage, ShelfMachinePage, ShelfPage } from "./workshop/ShelfPages";
 import { BuildPage } from "./workshop/BuildPage";
 import { CoursePage, CourseLessonPage } from "./paths/CoursePages";
-import { kitCourse } from "@brainbuilder/courseware/kit";
+import { codingInterviews, kitCourse } from "@brainbuilder/courseware/kit";
 import { KitCoursePage, KitLessonPage } from "./courses/KitCoursePages";
+import { InterviewCourse } from "./interviews/InterviewCourse";
 import { isBenchGame } from "./games/bench/ids";
 import { TopicPage } from "./components/TopicPage";
 import { FeedPage } from "./components/FeedPage";
@@ -54,6 +55,7 @@ const BenchGame = lazy(() => import("./games/bench/BenchGame"));
 const PracticeWorkspace = lazy(() =>
   import("./practice/PracticeWorkspace").then((module) => ({ default: module.PracticeWorkspace })),
 );
+const InterviewPages = lazy(() => import("./interviews/InterviewPages"));
 const WorkspacePage = lazy(() => import("./workbench/WorkspacePage").then((module) => ({ default: module.WorkspacePage })));
 const AlgorithmsPage = lazy(() => import("./explorer/AlgorithmsPage").then((module) => ({ default: module.AlgorithmsPage })));
 const ExplorerPage = lazy(() => import("./explorer/ExplorerPage").then((module) => ({ default: module.ExplorerPage })));
@@ -186,6 +188,7 @@ export function AppContent({ bare = false }: { bare?: boolean }) {
       if (route.courseId === "dynamic-programming")
         return <DynamicProgrammingCourse onNavigate={navigate} />;
       const kit = kitCourse(route.courseId);
+      if (kit === codingInterviews) return <InterviewCourse onNavigate={navigate} />;
       if (kit) return <KitCoursePage key={kit.id} course={kit} onNavigate={navigate} />;
       if (route.courseId !== course.id) return <MissingPage kind="course" onNavigate={navigate} />;
       return <CoursePage course={course} enrollment={enrollment} onNavigate={navigate} />;
@@ -236,6 +239,9 @@ export function AppContent({ bare = false }: { bare?: boolean }) {
 
   // A machine takes the whole screen, so there's nothing beside it but the way out.
   if (route.name === "build") return <BuildPage machineId={route.machineId} onNavigate={navigate} />;
+
+  if (route.name === "interviews" || (route.name === "practice" && route.way))
+    return <Suspense fallback={<main id="main-content" className="ck-lesson" role="status">Setting out the bench…</main>}><InterviewPages key={`${route.name === "interviews" ? route.page : route.way}/${route.problemId}`} page={route.name === "interviews" ? route.page : route.way!} problemId={route.problemId} onNavigate={navigate} /></Suspense>;
 
   // Writing code needs the whole width, so it's a page of its own.
   if (route.name === "workspace" || (route.name === "practice" && route.problemId && findCodingProblem(route.problemId)))

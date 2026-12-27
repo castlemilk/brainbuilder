@@ -1,7 +1,7 @@
 import { plainProblems } from "./coding-plain";
 import { clearAnswers } from "./answers";
 import catalog from "./coding-public-catalog.json";
-import { hereProblems, type HereChecks } from "./here";
+import { hereProblems, moreCases, type HereChecks } from "./here";
 
 export type { HereCase, HereChecks } from "./here";
 
@@ -67,6 +67,12 @@ export const codingCategories = [...new Set(codingProblems.map((problem) => prob
 
 export function findCodingProblem(id: string): CodingProblem | undefined {
   return codingProblems.find((problem) => problem.id === id);
+}
+
+/** What this device can check an answer against without a server, if it's enough to go on. */
+export function casesHere(problem: CodingProblem): HereChecks | undefined {
+  const more = moreCases[problem.id];
+  return problem.here ?? (more && { ...more, cases: [...problem.tests.map(({ label, args, expected }) => ({ label, args, expected })), ...more.cases] });
 }
 
 /** Every former inline course coding exercise opens this same tested workspace. */

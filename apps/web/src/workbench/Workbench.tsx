@@ -23,9 +23,9 @@ const panes = [{ id: "side", label: "Read", icon: BookOpen }, { id: "code", labe
  * Write on one side, watch it on the other. The drawing is made from what the code really did, so it's as right or as
  * wrong as the code is.
  */
-export function Workbench({ work, back, note, actions, tabs, check, onLanguage, onNavigate }: { work: Work; back: { href: string; label: string }; note?: ReactNode; actions?: ReactNode; tabs: (bench: Bench) => readonly SideTab[]; /** The check that counts, if there is one. */ check?: (bench: Bench) => ReactNode; onLanguage?: (language: Language) => void; onNavigate: Navigate }) {
+export function Workbench({ work, back, note, actions, tabs, check, pane: opens = "side", onLanguage, onNavigate }: { work: Work; /** Which side a phone opens on. */ pane?: "side" | "code"; back: { href: string; label: string }; note?: ReactNode; actions?: ReactNode; tabs: (bench: Bench) => readonly SideTab[]; /** The check that counts, if there is one. */ check?: (bench: Bench) => ReactNode; onLanguage?: (language: Language) => void; onNavigate: Navigate }) {
   const [language, keepLanguage] = useCodeLanguage(), [code, setCode] = useState(() => draftOf(work, language));
-  const [saved, setSaved] = useState(true), [clearing, setClearing] = useState(false), [tab, setTab] = useState(0), [pane, setPane] = useState<(typeof panes)[number]["id"]>("side");
+  const [saved, setSaved] = useState(true), [clearing, setClearing] = useState(false), [tab, setTab] = useState(0), [pane, setPane] = useState<(typeof panes)[number]["id"]>(opens);
   const [own, setOwn] = useState<Example>(), [picked, setPicked] = useState(work.examples[0].id);
   const watching = picked === "own" && own ? own : work.examples.find((one) => one.id === picked) ?? work.examples[0];
   const { trace, drawn, old, draw, verdicts, waiting, asked, untouched, runNow } = useRuns(work, language, code, watching);

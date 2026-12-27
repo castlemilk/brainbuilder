@@ -1,4 +1,4 @@
-import { termsIn, wordsIn, answer, courseStanding, finishLesson, kitCourse, lessonKey, meetWord, openSection, sayBack, type KitCourse, type KitLesson } from "@brainbuilder/courseware/kit";
+import { codingInterviews, nextStep, termsIn, wordsIn, answer, courseStanding, finishLesson, kitCourse, lessonKey, meetWord, openSection, sayBack, type KitCourse, type KitLesson } from "@brainbuilder/courseware/kit";
 import { gamesFor, machine as findMachine } from "@brainbuilder/learning-model";
 import { ArrowRight, Check } from "../design/icons/glyphs";
 import { useEffect, useMemo, useState } from "react";
@@ -9,6 +9,8 @@ import { Blocks, CoursePicture, CourseProvider, LessonPlayer, Rich, termMap, Wor
 import { TopicGame } from "../games/TopicGame";
 import type { Navigate } from "../lib/navigation";
 import { countToday, getWorkshop } from "../workshop/store";
+import { saying } from "../interviews/InterviewCourse";
+import { getInterviews, hrefOf, lessonDone, opening } from "../interviews/store";
 import { changeCourses, useCourses } from "./store";
 import "./courses.css";
 
@@ -66,11 +68,13 @@ function Lesson({ course, lesson, onNavigate }: { course: KitCourse; lesson: Kit
   useEffect(() => { changeCourses((all) => openSection(all, key, 0)); }, [key]);
   // Said once, in the first lesson anybody opens. It stays put while they try it, or the card would go with it.
   const [firstEver] = useState(() => courses.words.length === 0 && Object.keys(courses.lessons).every((one) => one === key) && !record?.doneAt);
-  const next = course.lessons[course.lessons.indexOf(lesson) + 1];
+  // In the interview course a lesson leads to writing something, and not straight to the next lesson.
+  const step = course === codingInterviews ? nextStep(getInterviews(), (id) => id === lesson.id || lessonDone(courses, id), opening, Date.now()) : undefined;
+  const following = course.lessons[course.lessons.indexOf(lesson) + 1], next = step ? { to: hrefOf(step), title: saying(step).key, line: step.do === "lesson" ? "" : saying(step).line } : following && { to: `/courses/${course.id}/lessons/${following.id}`, title: following.title, line: "" };
   return <CourseProvider value={surroundings}><LessonPlayer title={lesson.title} promise={`By the end you can ${lesson.promise}.`} picture={lesson.picture && <CoursePicture picture={lesson.picture} size={260} eager />}
     back={{ href: `/courses/${course.id}`, label: `Back to ${course.title}. Your place is kept.` }} notice={firstEver && <p className="ck-first">Underlined words open a small card. Try <Rich>{`[[${firstTerm(lesson)}|${surroundings.terms.get(firstTerm(lesson))?.word}]]`}</Rich>.</p>} opened={record?.doneAt ? 0 : (record?.section ?? 0)} onOpen={open} terms={course.terms} met={met} onNavigate={onNavigate}
     sections={lesson.sections.map((section) => ({ id: section.id, title: section.title, content: <Blocks blocks={section.blocks} /> }))}
     ending={<><div className="ck-finish"><CoursePicture picture="apprentice-reading" size={230} /><div><h2 tabIndex={-1}>{lesson.keeps.length === 1 ? "One thing to keep" : `${["", "", "Two", "Three", "Four"][lesson.keeps.length]} things to keep`}</h2>
       <ul>{lesson.keeps.map((keep) => <li key={keep.id}><Rich>{keep.idea}</Rich></li>)}</ul><p>{lesson.keeps.length === 1 ? "It’ll" : "They’ll"} turn up again in a day or two as a quick question, so you don’t have to write anything down.</p>
-      <div className="ck-keys">{next ? <ActionLink href={`/courses/${course.id}/lessons/${next.id}`} onNavigate={onNavigate}>Next: {next.title}<ArrowRight size={20} aria-hidden="true" /></ActionLink> : <ActionLink href={`/courses/${course.id}`} onNavigate={onNavigate}>That’s the whole course</ActionLink>}<ActionLink variant="quiet" href="/" onNavigate={onNavigate}>Stop here for today</ActionLink></div></div></div><TopicGame topic={`kit:${course.id}/${lesson.id}`} onNavigate={onNavigate} /></>} /></CourseProvider>;
+      <div className="ck-keys">{next?.line && <p className="ck-finish-next">{next.line}</p>}{next ? <ActionLink href={next.to} onNavigate={onNavigate}>Next: {next.title}<ArrowRight size={20} aria-hidden="true" /></ActionLink> : <ActionLink href={`/courses/${course.id}`} onNavigate={onNavigate}>That’s the whole course</ActionLink>}<ActionLink variant="quiet" href="/" onNavigate={onNavigate}>Stop here for today</ActionLink></div></div></div><TopicGame topic={`kit:${course.id}/${lesson.id}`} onNavigate={onNavigate} /></>} /></CourseProvider>;
 }
