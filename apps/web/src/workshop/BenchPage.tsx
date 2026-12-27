@@ -11,6 +11,7 @@ import { BlockView, Choices, CoursePicture, CourseProvider, termMap } from "../d
 import { Apprentice } from "../design/workshop/Apprentice";
 import { BenchCard, Lamp, PartBox, PartImage } from "../design/workshop/Machines";
 import type { Navigate } from "../lib/navigation";
+import { listed } from "../lib/listed";
 import { countDone, useHistory } from "../records/history";
 import { HistoryPicture, soFar, UnderwayList } from "../records/HistoryViews";
 import { useRecordTime } from "../records/RecordPage";
@@ -21,7 +22,6 @@ import { useVisit } from "../feed/visit";
 import { changeWorkshop, countToday, useWorkshop } from "./store";
 import "./workshop.css";
 
-const list = new Intl.ListFormat("en", { type: "conjunction" });
 /** The bench meets people where they are: somebody new, somebody back the next day, and somebody who's been gone a while. */
 export function BenchPage({ session, onNavigate }: { session: LearnerProfile | null; onNavigate: Navigate }) {
   const workshop = useWorkshop();
@@ -111,7 +111,7 @@ function Mind({ workshop, abilities, learnt }: { workshop: Workshop; abilities: 
     <Apprentice size={148} casing={casing} mood={can.length || learnt ? "curious" : "resting"} look={[-0.6, 0.2]} decorative />
     <div>
       <h2>{workshop.mind || "Your apprentice"}</h2>
-      <p>{can.length ? `Can ${list.format(can)}.` : learnt ? `No machines in it yet, but you’ve finished ${learnt} together.` : "Can’t do a thing yet."}</p>
+      <p>{can.length ? `Can ${listed(can)}.` : learnt ? `No machines in it yet, but you’ve finished ${learnt} together.` : "Can’t do a thing yet."}</p>
       {can.length > 0 && !workshop.mind && <form onSubmit={(event) => { event.preventDefault(); if (draft.trim()) changeWorkshop((one) => nameMind(one, draft)); }}><TextField label="Give it a name" value={draft} maxLength={16} onChange={(event) => setDraft(event.target.value)} /><Button type="submit" variant="secondary">Save</Button></form>}
     </div>
   </section>;
