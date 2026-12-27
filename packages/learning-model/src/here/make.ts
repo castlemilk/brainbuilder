@@ -40,3 +40,13 @@ export function numbers(count: number, from: number, to: number, seed = 7): numb
   return Array.from({ length: count }, () => { at = (at * 48271) % 2147483647; return from + (at % (to - from + 1)); });
 }
 export const letters = (count: number, among: string, seed = 7) => numbers(count, 0, among.length - 1, seed).map((at) => among[at]).join("");
+export type Chain = { value: number; next: Chain } | null;
+export type Tree = { value: number; left: Tree; right: Tree } | null;
+export const chain = (values: readonly number[]): Chain => values.reduceRight<Chain>((next, value) => ({ value, next }), null);
+/** A tree from its rows, top first, with null where there's nobody. */
+export function tree(rows: readonly (number | null)[]): Tree {
+  if (rows[0] == null) return null;
+  const root = { value: rows[0], left: null as Tree, right: null as Tree }, waiting = [root];
+  for (let i = 1; i < rows.length; i += 2) { const here = waiting.shift()!; for (const side of ["left", "right"] as const) { const value = rows[side === "left" ? i : i + 1]; if (value != null) { const fresh = { value, left: null as Tree, right: null as Tree }; here[side] = fresh; waiting.push(fresh); } } }
+  return root;
+}

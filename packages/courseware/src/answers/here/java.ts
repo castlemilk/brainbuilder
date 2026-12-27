@@ -318,4 +318,167 @@ public double[] runningMiddle(int[] values) {
   }
   return out;
 }
+
+# damp-spreads
+public int daysToSpread(int[][] wall) {
+  int rows = wall.length, cols = rows == 0 ? 0 : wall[0].length, dry = 0, days = 0;
+  int[][] grid = new int[rows][cols];
+  Deque<int[]> fresh = new ArrayDeque<>();
+  for (int row = 0; row < rows; row++) {
+    for (int col = 0; col < cols; col++) {
+      grid[row][col] = wall[row][col];
+      if (grid[row][col] == 1) dry++;
+      if (grid[row][col] == 2) fresh.add(new int[] {row, col});
+    }
+  }
+  int[][] ways = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+  while (!fresh.isEmpty() && dry > 0) {
+    int today = fresh.size();
+    for (int i = 0; i < today; i++) {
+      int[] brick = fresh.poll();
+      for (int[] way : ways) {
+        int r = brick[0] + way[0], c = brick[1] + way[1];
+        if (r < 0 || r >= rows || c < 0 || c >= cols || grid[r][c] != 1) continue;
+        grid[r][c] = 2;
+        dry--;
+        fresh.add(new int[] {r, c});
+      }
+    }
+    days++;
+  }
+  return dry == 0 ? days : -1;
+}
+
+# two-teams
+public boolean canSplit(int people, int[][] rows) {
+  List<List<Integer>> rivals = new ArrayList<>();
+  for (int i = 0; i < people; i++) rivals.add(new ArrayList<>());
+  for (int[] row : rows) {
+    rivals.get(row[0]).add(row[1]);
+    rivals.get(row[1]).add(row[0]);
+  }
+  int[] team = new int[people];
+  for (int first = 0; first < people; first++) {
+    if (team[first] != 0) continue;
+    team[first] = 1;
+    Deque<Integer> waiting = new ArrayDeque<>();
+    waiting.push(first);
+    while (!waiting.isEmpty()) {
+      int one = waiting.pop();
+      for (int rival : rivals.get(one)) {
+        if (team[rival] == team[one]) return false;
+        if (team[rival] != 0) continue;
+        team[rival] = -team[one];
+        waiting.push(rival);
+      }
+    }
+  }
+  return true;
+}
+
+# every-topping
+private void choose(int[] toppings, int i, List<Integer> chosen, List<List<Integer>> out) {
+  if (i == toppings.length) {
+    out.add(new ArrayList<>(chosen));
+    return;
+  }
+  chosen.add(toppings[i]);
+  choose(toppings, i + 1, chosen, out);
+  chosen.remove(chosen.size() - 1);
+  choose(toppings, i + 1, chosen, out);
+}
+
+public List<List<Integer>> everyPizza(int[] toppings) {
+  List<List<Integer>> out = new ArrayList<>();
+  choose(toppings, 0, new ArrayList<>(), out);
+  return out;
+}
+
+# word-in-grid
+private boolean spell(String[] grid, String word, boolean[][] used, int row, int col, int at) {
+  if (at == word.length()) return true;
+  if (row < 0 || row >= grid.length || col < 0 || col >= grid[0].length()) return false;
+  if (used[row][col] || grid[row].charAt(col) != word.charAt(at)) return false;
+  used[row][col] = true;
+  boolean found = spell(grid, word, used, row + 1, col, at + 1)
+      || spell(grid, word, used, row - 1, col, at + 1)
+      || spell(grid, word, used, row, col + 1, at + 1)
+      || spell(grid, word, used, row, col - 1, at + 1);
+  used[row][col] = false;
+  return found;
+}
+
+public boolean canTrace(String[] grid, String word) {
+  boolean[][] used = new boolean[grid.length][grid[0].length()];
+  for (int row = 0; row < grid.length; row++) {
+    for (int col = 0; col < grid[0].length(); col++) {
+      if (spell(grid, word, used, row, col, 0)) return true;
+    }
+  }
+  return false;
+}
+
+# no-two-neighbours
+public int bestPitches(int[] takings) {
+  int twoBack = 0, best = 0;
+  for (int pitch : takings) {
+    int next = Math.max(best, twoBack + pitch);
+    twoBack = best;
+    best = next;
+  }
+  return best;
+}
+
+# longest-climb
+public int longestClimb(int[] heights) {
+  int[] ending = new int[heights.length];
+  int best = 0;
+  for (int i = 0; i < heights.length; i++) {
+    ending[i] = 1;
+    for (int j = 0; j < i; j++) {
+      if (heights[j] < heights[i]) ending[i] = Math.max(ending[i], ending[j] + 1);
+    }
+    best = Math.max(best, ending[i]);
+  }
+  return best;
+}
+
+# equal-split
+public boolean canShare(int[] weights) {
+  int total = 0;
+  for (int weight : weights) total += weight;
+  if (total % 2 == 1) return false;
+  int half = total / 2;
+  boolean[] can = new boolean[half + 1];
+  can[0] = true;
+  for (int weight : weights) {
+    for (int w = half; w >= weight; w--) {
+      if (can[w - weight]) can[w] = true;
+    }
+  }
+  return can[half];
+}
+
+# one-trade
+public int bestTrade(int[] prices) {
+  int cheapest = Integer.MAX_VALUE, best = 0;
+  for (int price : prices) {
+    cheapest = Math.min(cheapest, price);
+    best = Math.max(best, price - cheapest);
+  }
+  return best;
+}
+
+# fewest-jumps
+public int fewestHops(int[] springs) {
+  int hops = 0, end = 0, furthest = 0;
+  for (int i = 0; i < springs.length - 1; i++) {
+    furthest = Math.max(furthest, i + springs[i]);
+    if (i == end) {
+      hops++;
+      end = furthest;
+    }
+  }
+  return hops;
+}
 `;
