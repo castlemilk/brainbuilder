@@ -60,7 +60,8 @@ describe("the shelf", () => {
     const user = userEvent.setup();
     open("/shelf/half-and-half", build(["half-and-half"]));
     await user.click(await screen.findByRole("button", { name: "Look under column 8" }));
-    expect(await screen.findByText(/Column 8 is too/)).toBeInTheDocument();
+    // The answer waits for the 3D code to arrive, and on a busy machine that alone can take over a second.
+    expect(await screen.findByText(/Column 8 is too/, undefined, { timeout: 15_000 })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Open it up" }));
     expect(screen.getByRole("heading", { name: "The two markers" })).toBeInTheDocument();
     await user.type(screen.getByLabelText("Name"), "Halver");
