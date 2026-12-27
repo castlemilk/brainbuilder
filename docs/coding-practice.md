@@ -33,6 +33,10 @@ The server accepts a problem id, language, source, and `sample`/`submit` mode at
 
 Execution uses network-denied non-root containers with a read-only root filesystem, dropped capabilities, seccomp, a small temporary filesystem, concurrency/rate limits, process limits, and time/memory/output limits. Production creates jobs in a dedicated restricted Kubernetes namespace. The cluster currently uses standard containers sharing the node kernel; a configured gVisor/Kata RuntimeClass can provide an additional isolation boundary. The deployment guide documents this limit and the required network-policy enforcement.
 
+## Problems the page checks itself
+
+Problems in `packages/learning-model/src/here` aren't known to the server. They carry their own cases, and usually a big one that a slow way can't finish in a fair number of steps, so the page can say "right, but slow". `older.ts` adds cases to some of the first 58 for practice rounds; the server's check is still what marks those as solved. Every new problem needs a slow, plain version in `here.test.ts` to be compared with, and an answer in TypeScript, Java, C++ and Go in `packages/courseware/src/answers/here`. `node packages/courseware/scripts/check-answers.mjs` runs them all in the real languages.
+
 ## Languages
 
 Every problem and every algorithm in the explorer can be written in JavaScript, TypeScript, Python, Java, C++ or Go. The choice is kept as `brainbuilder.code-language`, and each language has its own draft.

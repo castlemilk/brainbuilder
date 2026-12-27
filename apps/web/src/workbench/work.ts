@@ -18,7 +18,7 @@ const gap = (code: string) => code.replace(/^(\s*)(\/\/|#) .*\n/m, "$1$2 Hand th
 const names = Object.fromEntries(codingProblems.map((problem) => [problem.id, problem.functionName]));
 /** The start and the worked answer. JavaScript and Python come with the problem, and the rest with the course. */
 export function answerFor(problem: CodingProblem, language: Language): Answer {
-  return language === "javascript" || language === "python" ? { start: problem.starterCode[language], answer: problem.solutions[language].replace(/^ {4,8}(?=\S| )/gm, (space) => space.slice(4)) } : answersIn(language satisfies TypedLanguage, names)[problem.id];
+  return language === "javascript" || language === "python" ? { start: problem.starterCode[language], answer: problem.solutions[language].trimEnd() } : answersIn(language satisfies TypedLanguage, names)[problem.id];
 }
 const each = <T>(make: (language: Language) => T) => Object.fromEntries(languages.map((language) => [language, make(language)])) as Record<Language, T>;
 export const problemWork = (problem: CodingProblem): Work => ({ id: problem.id, title: problem.title, empty: true, start: each((language) => gap(answerFor(problem, language).start)), call: each(() => problem.functionName), examples: problem.tests.map((test) => ({ id: test.id, label: test.label, args: test.args, expected: { value: test.expected } })) });
@@ -58,4 +58,10 @@ const isLink = (value: unknown): value is Link => typeof value === "object" && v
 export function shownValue(value: unknown): string {
   if (isLink(value)) { const out: string[] = []; for (let link: Link | null = value; link && out.length < 40; link = link.next) out.push(JSON.stringify(link.value)); return out.join(" → "); }
   return JSON.stringify(value)?.replace(/,(?=\S)/g, ", ").replace(/":/g, "\": ") ?? "nothing";
+}
+/** The same start with the plan written in it, a comment for each step, short enough for a phone. */
+export function plannedWork(problem: CodingProblem, plan: readonly string[]): Work {
+  const work = problemWork(problem);
+  const wrapped = (text: string, first: string, rest: string) => text.split(" ").reduce<string[]>((lines, word) => { const now = lines[lines.length - 1]; if (now.length + word.length > 40 && now.length > first.length) lines.push(`${rest}${word}`); else lines[lines.length - 1] = `${now}${now.endsWith(" ") ? "" : " "}${word}`; return lines; }, [first]);
+  return { ...work, id: `${problem.id}.plan`, start: each((language) => work.start[language].replace(/^([ \t]*)(\/\/|#) Hand the answer.*$/m, (line, space: string, mark: string) => `${plan.flatMap((step, i) => [...wrapped(step, `${mark} ${i + 1}. `, `${mark}    `).map((one) => space + one), ""]).join("\n")}\n${line}`)) };
 }

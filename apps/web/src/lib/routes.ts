@@ -9,7 +9,8 @@ import {
 import { isLessonMode } from "./lesson-modes";
 
 export type AppRoute =
-  | { name: "practice"; problemId?: string }
+  | { name: "practice"; problemId?: string; way?: "lines" | "plan" }
+  | { name: "interviews"; page: "spot" | "round"; problemId?: string }
   | { name: "home" }
   | { name: "build"; machineId: string }
   | { name: "shelf"; machineId?: string; retune: boolean }
@@ -58,6 +59,10 @@ export function readRoute(): AppRoute {
     const [, , machineId, retune] = pathname.split("/");
     return { name: "shelf", machineId: machineId && decodeSegment(machineId), retune: !!retune };
   }
+  // The same problem with some help: its lines to put in order, or its plan to write from.
+  if (/^\/practice\/[^/]+\/(lines|plan)$/.test(pathname)) { const [, , id, way] = pathname.split("/"); return { name: "practice", problemId: decodeSegment(id), way: way as "lines" | "plan" }; }
+  if (pathname === "/interviews") return { name: "course", courseId: "coding-interviews" };
+  if (pathname === "/interviews/spot" || /^\/interviews\/round(\/[^/]+)?$/.test(pathname)) { const [, , page, id] = pathname.split("/"); return { name: "interviews", page: page as "spot" | "round", problemId: id && decodeSegment(id) }; }
   if (pathname === "/practice" || pathname.startsWith("/practice/"))
     return {
       name: "practice",

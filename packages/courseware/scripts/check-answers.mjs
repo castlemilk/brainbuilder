@@ -17,14 +17,20 @@ import { cpp } from "../src/answers/cpp.ts";
 import { go } from "../src/answers/go.ts";
 import { java } from "../src/answers/java.ts";
 import { typescript } from "../src/answers/typescript.ts";
+import { cpp as cppHere } from "../src/answers/here/cpp.ts";
+import { go as goHere } from "../src/answers/here/go.ts";
+import { java as javaHere } from "../src/answers/here/java.ts";
+import { typescript as typescriptHere } from "../src/answers/here/typescript.ts";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 const catalog = JSON.parse(readFileSync(join(root, "packages/learning-model/src/coding-public-catalog.json"), "utf8"));
 const answers = Array.isArray(catalog) ? catalog : (catalog.problems ?? Object.values(catalog)[0]), books = { java, cpp, go, typescript };
-const { jobs, argsOf, codeOf } = await (async () => { const { outputFiles } = await build({ entryPoints: [join(root, "packages/courseware/src/explorer/index.ts")], bundle: true, write: false, format: "esm", platform: "node", logLevel: "error" }); return import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString("base64")}`); })();
+const load = async (path) => { const { outputFiles } = await build({ entryPoints: [join(root, path)], bundle: true, write: false, format: "esm", platform: "node", logLevel: "error" }); return import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString("base64")}`); };
+const { jobs, argsOf, codeOf } = await load("packages/courseware/src/explorer/index.ts"), { hereProblems } = await load("packages/learning-model/src/here/index.ts"), { casesHere, codingProblems } = await load("packages/learning-model/src/coding.ts");
+const booksHere = { java: javaHere, cpp: cppHere, go: goHere, typescript: typescriptHere };
 /** The explorer's code, told apart by entry and act. What the JavaScript says is what the others have to say. */
 const shown = jobs.flatMap((job) => job.entries.flatMap((entry) => entry.acts.map((act) => ({ id: `${entry.id}.${act.id}`, functionName: act.call.javascript, act, tests: job.presets.map(({ values }) => { const args = argsOf(act, values); return { args, expected: new Function("args", `${codeOf(act, "javascript")}\nreturn ${act.call.javascript}(...args);`)(structuredClone(args)) }; }) }))));
-const sets = [{ title: "answers", problems: answers, raw: (language) => books[language] }, { title: "explorer", problems: shown, raw: (language) => shown.map((one) => `# ${one.id}\n${codeOf(one.act, language)}`).join("\n\n") }];
+const sets = [{ title: "answers", problems: answers, raw: (language) => books[language] }, { title: "here", problems: hereProblems.map((one) => ({ ...one, tests: one.here.cases })), raw: (language) => booksHere[language] }, { title: "more", problems: codingProblems.filter((one) => !one.here && casesHere(one)).map((one) => ({ ...one, tests: casesHere(one).cases })), raw: (language) => books[language] }, { title: "explorer", problems: shown, raw: (language) => shown.map((one) => `# ${one.id}\n${codeOf(one.act, language)}`).join("\n\n") }];
 const text = JSON.stringify;
 
 /** What the main function takes, as the language writes it. */
@@ -98,7 +104,7 @@ const checks = {
       mkdirSync(join(dir, `p${i}`)); writeFileSync(join(dir, `p${i}`, "answer.go"), `package p${i}\n\n${uses.map((path) => `import "${path}"\n`).join("")}${uses.length ? "\n" : ""}${answer}\n`);
       writeFileSync(join(dir, `p${i}`, "run.go"), `package p${i}\n\nfunc Checks(out func(any)) {\n${one.tests.map((test) => `\tout(${one.functionName}(${test.args.map((value, j) => writes.go(types[j], value)).join(", ")}))`).join("\n")}\n}\n`);
     });
-    writeFileSync(join(dir, "main.go"), `package main\n\nimport (\n"fmt"\n"reflect"\n"sort"\n"strings"\n${problems.map((_, i) => `"check/p${i}"`).join("\n")}\n)\n\nfunc json(one reflect.Value) string {\nswitch one.Kind() {\ncase reflect.Invalid: return "null"\ncase reflect.Interface, reflect.Pointer: if one.IsNil() { return "null" }; return json(one.Elem())\ncase reflect.Int: return fmt.Sprint(one.Int())\ncase reflect.Bool: return fmt.Sprint(one.Bool())\ncase reflect.String: return "\\"" + one.String() + "\\""\ncase reflect.Slice: parts := []string{}; for i := 0; i < one.Len(); i++ { parts = append(parts, json(one.Index(i))) }; return "[" + strings.Join(parts, ",") + "]"\ncase reflect.Map: parts := []string{}; for _, key := range one.MapKeys() { parts = append(parts, json(key) + ":" + json(one.MapIndex(key))) }; sort.Strings(parts); return "{" + strings.Join(parts, ",") + "}"\ncase reflect.Struct: parts := []string{}; run := one.Type().Name() == "Run"; for i := 0; i < one.NumField(); i++ { value := json(one.Field(i)); if !run { value = "\\"" + one.Type().Field(i).Name + "\\":" + value }; parts = append(parts, value) }; if run { return "[" + strings.Join(parts, ",") + "]" }; return "{" + strings.Join(parts, ",") + "}"\n}\nreturn "\\"?\\""\n}\n\nfunc main() {\nout := func(one any) { fmt.Println(json(reflect.ValueOf(one))) }\n${problems.map((_, i) => `p${i}.Checks(out)`).join("\n")}\n}\n`);
+    writeFileSync(join(dir, "main.go"), `package main\n\nimport (\n"fmt"\n"reflect"\n"sort"\n"strings"\n${problems.map((_, i) => `"check/p${i}"`).join("\n")}\n)\n\nfunc json(one reflect.Value) string {\nswitch one.Kind() {\ncase reflect.Invalid: return "null"\ncase reflect.Interface, reflect.Pointer: if one.IsNil() { return "null" }; return json(one.Elem())\ncase reflect.Int: return fmt.Sprint(one.Int())\ncase reflect.Float64: return fmt.Sprint(one.Float())\ncase reflect.Bool: return fmt.Sprint(one.Bool())\ncase reflect.String: return "\\"" + one.String() + "\\""\ncase reflect.Slice: parts := []string{}; for i := 0; i < one.Len(); i++ { parts = append(parts, json(one.Index(i))) }; return "[" + strings.Join(parts, ",") + "]"\ncase reflect.Map: parts := []string{}; for _, key := range one.MapKeys() { parts = append(parts, json(key) + ":" + json(one.MapIndex(key))) }; sort.Strings(parts); return "{" + strings.Join(parts, ",") + "}"\ncase reflect.Struct: parts := []string{}; run := one.Type().Name() == "Run"; for i := 0; i < one.NumField(); i++ { value := json(one.Field(i)); if !run { value = "\\"" + one.Type().Field(i).Name + "\\":" + value }; parts = append(parts, value) }; if run { return "[" + strings.Join(parts, ",") + "]" }; return "{" + strings.Join(parts, ",") + "}"\n}\nreturn "\\"?\\""\n}\n\nfunc main() {\nout := func(one any) { fmt.Println(json(reflect.ValueOf(one))) }\n${problems.map((_, i) => `p${i}.Checks(out)`).join("\n")}\n}\n`);
     run("go", ["vet", "./..."], dir);
     const untidy = run("gofmt", ["-l", ...problems.map((_, i) => `p${i}/answer.go`)], dir).trim(); if (untidy) console.log(`go: gofmt would change ${untidy.split("\n").map((path) => problems[Number(/p(\d+)/.exec(path)[1])].id).join(", ")}`);
     return run("go", ["run", "."], dir);
@@ -119,7 +125,7 @@ for (const language of wanted) {
   try {
     for (const { title, problems, raw } of sets) {
       const home = join(dir, title); mkdirSync(home);
-      const book = open(language, raw(language), Object.fromEntries(problems.map((one) => [one.id, one.functionName]))), missing = problems.filter((one) => !book[one.id]); if (missing.length) throw new Error(`nothing for ${missing.map((one) => one.id).join(", ")}`);
+      const book = open(language, raw(language), Object.fromEntries([...(title === "more" ? codingProblems : []), ...problems].map((one) => [one.id, one.functionName]))), missing = problems.filter((one) => !book[one.id]); if (missing.length) throw new Error(`nothing for ${missing.map((one) => one.id).join(", ")}`);
       const lines = checks[language](book, home, problems).trimEnd().split("\n"); let at = 0, right = 0;
       for (const one of problems) for (const test of one.tests) { const said = back(JSON.parse(lines[at++] ?? '"nothing"')); if (same(said, test.expected)) right += 1; else { bad += 1; console.log(`${language} ${one.id}: ${text(test.args).slice(0, 80)} gave ${text(said)?.slice(0, 80)}, not ${text(test.expected).slice(0, 80)}`); } }
       console.log(`${language} ${title}: ${right} of ${at} examples right, ${problems.length} pieces of code`);

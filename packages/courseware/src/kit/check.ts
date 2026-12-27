@@ -33,6 +33,7 @@ function ownWords(block: Block): Words[] {
     case "model": return [block.text, ...(block.goal ? [block.goal.text, block.goal.done] : [])];
     case "worked": return [block.problem, ...block.steps.flatMap((step) => [step.say, ...(step.yours ? [step.yours.ask, ...choices(step.yours.choices)] : [])])];
     case "drive": return [block.text, block.done, ...block.turns.flatMap((turn) => [turn.ask, ...choices(turn.choices)])];
+    case "program": return [block.text];
     case "aside": return [block.text];
     case "machine": return [block.text];
     case "explain": return [block.ask, block.ours];

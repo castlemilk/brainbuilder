@@ -107,6 +107,8 @@ export type Block = OnItsOwn & (
   | { kind: "worked"; id: string; title: string; problem: Words; steps: readonly WorkedStep[] }
   /** You run it. The drawing waits for your move and changes when it's right, so frame n waits for turn n. */
   | { kind: "drive"; id: string; title: string; text: Words; figure: Figure; turns: readonly { ask: Words; choices: readonly Choice[] }[]; done: Words }
+  /** A whole answer, in whichever language the reader writes. It's the same one the problem's own page shows. */
+  | { kind: "program"; id: string; title: string; text: Words; /** The problem it answers. */ problem: string }
   | { kind: "aside"; tone: "why" | "wild" | "story"; title: string; text: Words; picture?: PictureId }
   | { kind: "machine"; machine: string; text: Words }
   /** Say it back. Kept with the lesson, never marked. */

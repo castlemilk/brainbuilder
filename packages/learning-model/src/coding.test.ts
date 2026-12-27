@@ -14,6 +14,12 @@ const referenceProblems: CodingProblem[] = hasPrivateCatalog
   ? JSON.parse(readFileSync(privateCatalog, "utf8"))
   : publicProblems;
 
+/** The page's own problems, with every case it checks. */
+const hereWhole: CodingProblem[] = codingProblems.filter((problem) => problem.here).map((problem) => ({ ...problem, tests: problem.here!.cases.map((test, i) => ({ id: `${problem.id}-${i + 1}`, label: test.label, args: [...test.args], expected: test.expected, hidden: false })) }));
+
+/** The answers people see, which are longer than the catalogue's own and do the same. */
+const shownWhole: CodingProblem[] = referenceProblems.map((problem) => ({ ...problem, solutions: findCodingProblem(problem.id)!.solutions, shown: true }));
+
 const jsRunner = `
 const fs = require('node:fs');
 const problem = JSON.parse(fs.readFileSync(0, 'utf8'));
@@ -22,7 +28,7 @@ const results = problem.tests.map(test => {
   const args = JSON.parse(JSON.stringify(test.args));
   const before = JSON.stringify(args);
   const actual = solution(...args);
-  if (JSON.stringify(args) !== before) throw new Error('Mutated input for ' + test.id);
+  if (!problem.here?.changes && JSON.stringify(args) !== before) throw new Error('Mutated input for ' + test.id);
   return { id: test.id, actual };
 });
 process.stdout.write(JSON.stringify(results));
@@ -39,7 +45,7 @@ for test in problem['tests']:
     args = json.loads(json.dumps(test['args']))
     before = json.dumps(args, sort_keys=True)
     actual = solution(*args)
-    if json.dumps(args, sort_keys=True) != before:
+    if not (problem.get('here') or {}).get('changes') and json.dumps(args, sort_keys=True) != before:
         raise AssertionError('Mutated input for ' + test['id'])
     results.append({'id':test['id'],'actual':actual})
 json.dump(results, sys.stdout, allow_nan=False)
@@ -155,8 +161,11 @@ describe("original coding curriculum", () => {
         expect(checkedLabs).toBe(12);
       });
 
-      for (const problem of referenceProblems) {
-        it(`${problem.id} passes all ${hasPrivateCatalog ? "public and private" : "public"} cases without mutating input`, () => {
+      it("shows an answer to every problem that somebody could read", () => {
+        for (const problem of codingProblems) for (const line of problem.solutions[language].split("\n")) { expect(line.length, `${problem.id}: ${line}`).toBeLessThanOrEqual(100); expect(line.replace(/for \(.*?;.*?;/, "").match(/;/g)?.length ?? 0, `${problem.id}: ${line}`).toBeLessThanOrEqual(language === "python" ? 0 : 1); }
+      });
+      for (const problem of [...referenceProblems, ...hereWhole, ...shownWhole]) {
+        it(`${problem.id}${"shown" in problem ? ", as shown," : ""} passes all ${hasPrivateCatalog ? "public and private" : "public"} cases without mutating input`, () => {
           const actual = runReference(problem, language);
           expect(actual).toEqual(problem.tests.map((test) => ({ id: test.id, actual: test.expected })));
         });

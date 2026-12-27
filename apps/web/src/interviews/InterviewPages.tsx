@@ -1,0 +1,24 @@
+import { nextRound, patternOfProblem } from "@brainbuilder/courseware/kit";
+import { findCodingProblem } from "@brainbuilder/learning-model";
+import { useEffect } from "react";
+import { MissingPage } from "../components/RouteContent";
+import { getCourses } from "../courses/store";
+import type { Navigate } from "../lib/navigation";
+import { LinesPage } from "./LinesPage";
+import { PlanPage } from "./PlanPage";
+import { RoundPage } from "./RoundPage";
+import { SpotPage } from "./SpotPage";
+import { getInterviews, learnedIn } from "./store";
+
+/** Practice that takes the whole screen. */
+export default function InterviewPages({ page, problemId, onNavigate }: { page: "spot" | "round" | "lines" | "plan"; problemId?: string; onNavigate: Navigate }) {
+  const asked = problemId && patternOfProblem(problemId) ? findCodingProblem(problemId) : undefined;
+  // One place for each round, so going back finds the same one.
+  const { open } = getInterviews(), picked = page === "round" && !problemId ? (open && patternOfProblem(open.problem) ? open.problem : nextRound(getInterviews(), learnedIn(getCourses()), Date.now())) : undefined;
+  useEffect(() => { if (picked) onNavigate(`/interviews/round/${picked}`); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  if (page === "spot") return <SpotPage onNavigate={onNavigate} />;
+  if (picked) return <main id="main-content" className="ck-lesson" role="status" />;
+  if (!asked) return <main id="main-content"><MissingPage kind="page" onNavigate={onNavigate} /></main>;
+  const Page = page === "round" ? RoundPage : page === "lines" ? LinesPage : PlanPage;
+  return <Page key={asked.id} problem={asked} onNavigate={onNavigate} />;
+}

@@ -25,6 +25,10 @@
     "./explorer": {
       "types": "./src/explorer/index.ts",
       "import": "./src/explorer/index.ts"
+    },
+    "./practice": {
+      "types": "./src/practice/index.ts",
+      "import": "./src/practice/index.ts"
     }
   },
   "scripts": {

@@ -6,6 +6,8 @@ import type { Navigate } from "../lib/navigation";
 import { Workbench } from "../workbench/Workbench";
 import { problemWork } from "../workbench/work";
 import { FullCheck } from "./FullCheck";
+import { HereCheck } from "../interviews/HereCheck";
+import "../interviews/interviews.css";
 import { AnswerTab, HintsTab, LearnTab, TaskTab } from "./ProblemTabs";
 import { initialLibrary, ProblemLibrary } from "./ProblemLibrary";
 import { VideoWalkthrough } from "./VideoWalkthrough";
@@ -34,7 +36,7 @@ function Problem({ problem, onNavigate, bookmarked, onBookmark, solved, onSolved
   return <Workbench work={work} back={{ href: "/practice", label: "Back to all the problems" }} onNavigate={onNavigate}
     note={<p>{problem.category}, {problem.difficulty.toLowerCase()}{solved && <span className="practice-completed"> <Check size={16} strokeWidth={3} aria-hidden="true" /> Solved</span>}</p>}
     actions={<button className="ck-top-key" type="button" onClick={onBookmark} aria-label={`${bookmarked ? "Unsave" : "Save"} exercise`} aria-pressed={bookmarked}><Bookmark size={22} fill={bookmarked ? "var(--bb-bench-flow)" : "none"} aria-hidden="true" /></button>}
-    check={({ language, code }) => <FullCheck problem={problem} language={language} code={code} onSolved={onSolved} onNavigate={onNavigate} />}
+    check={({ language, code }) => problem.here ? <HereCheck problem={problem} language={language} code={code} onPassed={onSolved} /> : <FullCheck problem={problem} language={language} code={code} onSolved={onSolved} onNavigate={onNavigate} />}
     tabs={({ language }) => { const video = codingVideoForProblem(problem.id, language === "python" ? "python" : "javascript") ?? codingVideoForProblem(problem.id);
       return [
         { id: "task", label: "Task", icon: Task, content: <TaskTab problem={problem} /> },

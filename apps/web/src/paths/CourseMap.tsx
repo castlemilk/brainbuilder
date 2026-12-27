@@ -7,7 +7,7 @@ import { useEffect } from "react";
 import { RouteLink } from "../components/RouteLink";
 import { ActionLink } from "../design/components";
 import { CoursePicture } from "../design/course";
-import { Code2, FlaskConical, Telescope } from "../design/icons/glyphs";
+import { Code2, FlaskConical, Target, Telescope } from "../design/icons/glyphs";
 import { TopicIcon, topicIds, type TopicId } from "../design/icons";
 import { PartImage } from "../design/workshop/Machines";
 import type { Navigate } from "../lib/navigation";
@@ -44,6 +44,7 @@ export function CoursePage({ course, enrollment, onNavigate }: { course: Course;
     </section>
     <details className="ck-fold cm-can"><summary>What you’ll be able to do</summary><ul>{(course.id === algorithmsId ? algorithmsKit.can : course.outcomes).map((outcome) => <li key={outcome}>{outcome}</li>)}</ul></details>
     {course.id === algorithmsId && <section className="cm-more" aria-labelledby="cm-more"><h2 id="cm-more">Go further</h2>
+      <RouteLink to="/courses/coding-interviews" onNavigate={onNavigate}><Target size={26} /><strong>Coding interviews</strong><span>Hear what an unseen question wants, write it with nobody helping, and explain it.</span></RouteLink>
       <RouteLink to="/algorithms" onNavigate={onNavigate}><Telescope size={26} /><strong>Algorithm explorer</strong><span>Put your own numbers in, and run two ways side by side.</span></RouteLink>
       <RouteLink to="/practice" onNavigate={onNavigate}><Code2 size={26} /><strong>Problems to solve</strong><span>{codingProblems.length} to write in any of six languages, and the drawing moves with your code.</span></RouteLink>
       <RouteLink to="/courses/dynamic-programming" onNavigate={onNavigate}><FlaskConical size={26} /><strong>Dynamic programming workshops</strong><span>A course of its own, for when “never work it out twice” clicks.</span></RouteLink></section>}

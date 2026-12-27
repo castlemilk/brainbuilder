@@ -94,7 +94,7 @@ const rewiring: KitLesson = {
       { kind: "order", id: "loop", ask: "Put one round of the loop in order.", items: ["Remember the next box", "Point this box backwards", "Move previous to this box", "Move current to the one you remembered"], why: "Swap the last two and `previous` would land on the wrong box." },
       { kind: "trap", feed: { title: "Turn the arrows, not the boxes" }, think: "Swap the values round and you’ve reversed it.", really: "It’d read right, and it isn’t the same thing.", why: "Something else in the program might be holding on to box B. If you swap what’s inside, it’s suddenly holding a different value. Turn the arrows and every box is still itself." },
       { kind: "check", id: "zero", ask: "The boxes are kept by number, and the first one’s number 0. Why is `while (current)` a bug?", choices: [
-        { text: "0 counts as false in JavaScript, so it stops before it starts", right: true, why: "Ask the question you mean: `current !== null`." },
+        { text: "0 counts as false in JavaScript, so it stops before it starts", right: true, why: "Ask the question you mean: `current !== null`. When the boxes are real objects there’s no number 0, and `while (current)` is fine." },
         { text: "It’d go round for ever", why: "It’s the opposite. It never goes round at all." },
         { text: "It isn’t one, it’s just shorter", why: "It’s shorter, and it breaks on box 0." },
       ] },
