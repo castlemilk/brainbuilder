@@ -6,6 +6,10 @@ import { partnerSteps, runsFrom } from "./lessons-hash";
 import { tankSteps, writeSteps } from "./lessons-pointers";
 import { squeezeSteps } from "./lessons-window";
 import { bestFew, halves } from "./lessons-heap";
+import { bestTo, endingAt } from "./lessons-build";
+import { dampDays } from "./lessons-graphs";
+import { biggestFirst, hopSteps } from "./lessons-greedy";
+import { choosing } from "./lessons-trying";
 import { gapSteps, turnSteps } from "./lessons-links";
 import { wayUp } from "./lessons-trees";
 import { runningTotals, stretchSteps } from "./lessons-totals";
@@ -14,7 +18,7 @@ import { codingInterviews, costs, patternOfProblem, patterns, talks, unseen } fr
 await loadEveryProblem();
 
 /** Older pages use their own letters. This is the same cost in the ones used here. */
-const older: Readonly<Record<string, string>> = { "middle-link": "O(n)", "cycle-entry": "O(n)", "kth-largest": "O(n log k)", "merge-streams": "O(n log k)" };
+const older: Readonly<Record<string, string>> = { "middle-link": "O(n)", "cycle-entry": "O(n)", "kth-largest": "O(n log k)", "merge-streams": "O(n log k)", "count-islands": "O(n)", "damp-spreads": "O(n)", "word-in-grid": "O(n × 3ᴸ)", "fewest-coins": "O(n × m)", "word-segmentation": "O(n × m)", "edit-distance": "O(n × m)" };
 describe("the approaches", () => {
   it("each lead to a lesson here, lessons to do first, and problems that can be checked and talked about", () => {
     for (const one of patterns) {
@@ -61,6 +65,10 @@ describe("numbers the lessons quote", () => {
     expect(wayUp({ v: "a", l: { v: "b", l: { v: "c" }, r: { v: "d" } } }).at(-1)).toEqual({ id: "a", left: 2, right: 0, up: 3, best: 2 });
     expect(bestFew([6, 2, 9, 4, 7, 1], 3).at(-1)).toEqual({ value: 1, kept: [6, 7, 9], out: 1 });
     expect(halves([5, 2, 8, 9]).map((one) => one.middle)).toEqual([5, 3.5, 5, 6.5]);
+    expect(dampDays([[2, 1, 1, 1], [1, 0, 1, 1], [1, 1, 1, 2]]).at(-1)).toEqual([[0, 1, 2, 2], [1, -2, 2, 1], [2, 2, 1, 0]]);
+    expect(choosing(3).filter((one) => one.way.length === 3).map((one) => one.way)).toEqual(["yyy", "yyn", "yny", "ynn", "nyy", "nyn", "nny", "nnn"]);
+    expect(bestTo([7, 2, 3, 9, 1])).toEqual([7, 7, 10, 16, 16]); expect(endingAt([5, 2, 8, 6, 3, 6])).toEqual([1, 1, 2, 2, 2, 3]);
+    expect(hopSteps([3, 1, 4, 1, 1, 2, 1, 0]).map((step) => [step.from, step.to])).toEqual([[0, 0], [1, 3], [4, 6], [7, 7]]); expect(biggestFirst([1, 3, 4], 6)).toEqual([4, 1, 1]);
     expect(tankSteps([2, 7, 4, 6, 3]).map((step) => step.holds)).toEqual([8, 9, 12, 4]);
     expect(writeSteps([0, 5, 0, 0, 8, 2]).at(-1)!.list).toEqual([5, 8, 2, 0, 0, 0]);
     expect(squeezeSteps([2, 3, 1, 2, 4, 3], 7).at(-1)!.best).toBe(2);

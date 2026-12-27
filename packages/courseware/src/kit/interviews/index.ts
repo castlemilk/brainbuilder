@@ -1,5 +1,9 @@
 import { algorithmWords } from "../courses/algorithm-words";
 import type { KitCourse, KitLesson } from "../types";
+import { buildLesson } from "./lessons-build";
+import { graphsLesson } from "./lessons-graphs";
+import { greedyLesson } from "./lessons-greedy";
+import { tryingLesson } from "./lessons-trying";
 import { heapLesson } from "./lessons-heap";
 import { linksLesson } from "./lessons-links";
 import { treesLesson } from "./lessons-trees";
@@ -16,9 +20,9 @@ export * from "./unseen";
 export * from "./talks";
 export * from "./practice";
 
-const lessons: readonly KitLesson[] = [...startLessons, hashLesson, pointersLesson, windowLesson, totalsLesson, stackLesson, searchLesson, intervalsLesson, linksLesson, treesLesson, heapLesson];
+const lessons: readonly KitLesson[] = [...startLessons, hashLesson, pointersLesson, windowLesson, totalsLesson, stackLesson, searchLesson, intervalsLesson, linksLesson, treesLesson, heapLesson, graphsLesson, tryingLesson, buildLesson, greedyLesson];
 /** The words this course teaches, and where. */
-const words: Readonly<Record<string, string>> = { "hash-map": "seen-it-before", "two-pointers": "two-places-at-once", "sliding-window": "stretch-and-squeeze", "prefix-sum": "one-take-away-another", stack: "waiting-on-top", queue: "waiting-on-top", "binary-search": "guess-and-halve", "linked-list": "hold-the-next-one", node: "hold-the-next-one", tree: "ask-each-side", dfs: "ask-each-side", bfs: "ask-each-side", recursion: "ask-each-side", heap: "the-best-few", logarithmic: "the-best-few" };
+const words: Readonly<Record<string, string>> = { "hash-map": "seen-it-before", "two-pointers": "two-places-at-once", "sliding-window": "stretch-and-squeeze", "prefix-sum": "one-take-away-another", stack: "waiting-on-top", queue: "waiting-on-top", "binary-search": "guess-and-halve", "linked-list": "hold-the-next-one", node: "hold-the-next-one", tree: "ask-each-side", dfs: "ask-each-side", bfs: "find-the-network", graph: "find-the-network", topological: "find-the-network", "dynamic-programming": "what-does-it-hold", memoization: "what-does-it-hold", greedy: "no-going-back", recursion: "ask-each-side", heap: "the-best-few", logarithmic: "the-best-few" };
 /** The interview course: what they're listening for, then one lesson for each approach, on telling it apart, writing it and saying what it costs. */
 export const codingInterviews: KitCourse = {
   id: "coding-interviews", version: 1, title: "Coding interviews", subject: "Computer science", picture: "notes-and-phone",
