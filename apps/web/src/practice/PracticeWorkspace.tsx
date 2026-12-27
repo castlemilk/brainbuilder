@@ -4,6 +4,7 @@ import { codingVideoForProblem, findCodingProblem, type CodingProblem } from "@b
 import { buildAlgorithmsDataStructuresCourse } from "@brainbuilder/courseware";
 import type { Navigate } from "../lib/navigation";
 import { Workbench } from "../workbench/Workbench";
+import { useWholeProblem } from "../workbench/whole";
 import { problemWork } from "../workbench/work";
 import { FullCheck } from "./FullCheck";
 import { HereCheck } from "../interviews/HereCheck";
@@ -32,6 +33,7 @@ export function PracticeWorkspace({ problemId, onNavigate }: { problemId?: strin
 }
 
 function Problem({ problem, onNavigate, bookmarked, onBookmark, solved, onSolved }: { problem: CodingProblem; onNavigate: Navigate; bookmarked: boolean; onBookmark: () => void; solved: boolean; onSolved: () => void }) {
+  useWholeProblem(problem.id);
   const [work] = useState(() => problemWork(problem)), [hints, setHints] = useState(0), [shown, setShown] = useState(false);
   return <Workbench work={work} back={{ href: "/practice", label: "Back to all the problems" }} onNavigate={onNavigate}
     note={<p>{problem.category}, {problem.difficulty.toLowerCase()}{solved && <span className="practice-completed"> <Check size={16} strokeWidth={3} aria-hidden="true" /> Solved</span>}</p>}

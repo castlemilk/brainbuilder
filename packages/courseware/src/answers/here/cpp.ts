@@ -323,4 +323,162 @@ vector<double> runningMiddle(const vector<int>& values) {
   }
   return out;
 }
+
+# damp-spreads
+int daysToSpread(vector<vector<int>> wall) {
+  int dry = 0, days = 0;
+  vector<pair<int, int>> fresh;
+  for (int row = 0; row < wall.size(); row++) {
+    for (int col = 0; col < wall[row].size(); col++) {
+      if (wall[row][col] == 1) dry++;
+      if (wall[row][col] == 2) fresh.push_back({row, col});
+    }
+  }
+  vector<pair<int, int>> ways = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+  while (!fresh.empty() && dry > 0) {
+    vector<pair<int, int>> next;
+    for (auto [row, col] : fresh) {
+      for (auto [down, along] : ways) {
+        int r = row + down, c = col + along;
+        if (r < 0 || r >= wall.size() || c < 0 || c >= wall[0].size()) continue;
+        if (wall[r][c] != 1) continue;
+        wall[r][c] = 2;
+        dry--;
+        next.push_back({r, c});
+      }
+    }
+    fresh = next;
+    days++;
+  }
+  return dry == 0 ? days : -1;
+}
+
+# two-teams
+bool canSplit(int people, const vector<vector<int>>& rows) {
+  vector<vector<int>> rivals(people);
+  for (const vector<int>& row : rows) {
+    rivals[row[0]].push_back(row[1]);
+    rivals[row[1]].push_back(row[0]);
+  }
+  vector<int> team(people, 0);
+  for (int first = 0; first < people; first++) {
+    if (team[first] != 0) continue;
+    team[first] = 1;
+    vector<int> waiting = {first};
+    while (!waiting.empty()) {
+      int one = waiting.back();
+      waiting.pop_back();
+      for (int rival : rivals[one]) {
+        if (team[rival] == team[one]) return false;
+        if (team[rival] != 0) continue;
+        team[rival] = -team[one];
+        waiting.push_back(rival);
+      }
+    }
+  }
+  return true;
+}
+
+# every-topping
+void choose(const vector<int>& toppings, int i, vector<int>& chosen, vector<vector<int>>& out) {
+  if (i == toppings.size()) {
+    out.push_back(chosen);
+    return;
+  }
+  chosen.push_back(toppings[i]);
+  choose(toppings, i + 1, chosen, out);
+  chosen.pop_back();
+  choose(toppings, i + 1, chosen, out);
+}
+
+vector<vector<int>> everyPizza(const vector<int>& toppings) {
+  vector<vector<int>> out;
+  vector<int> chosen;
+  choose(toppings, 0, chosen, out);
+  return out;
+}
+
+# word-in-grid
+bool spell(vector<string>& grid, const string& word, int row, int col, int at) {
+  if (at == word.size()) return true;
+  if (row < 0 || row >= grid.size() || col < 0 || col >= grid[0].size()) return false;
+  if (grid[row][col] != word[at]) return false;
+  grid[row][col] = '#';
+  bool found = spell(grid, word, row + 1, col, at + 1) || spell(grid, word, row - 1, col, at + 1)
+      || spell(grid, word, row, col + 1, at + 1) || spell(grid, word, row, col - 1, at + 1);
+  grid[row][col] = word[at];
+  return found;
+}
+
+bool canTrace(vector<string> grid, string word) {
+  for (int row = 0; row < grid.size(); row++) {
+    for (int col = 0; col < grid[0].size(); col++) {
+      if (spell(grid, word, row, col, 0)) return true;
+    }
+  }
+  return false;
+}
+
+# no-two-neighbours
+int bestPitches(const vector<int>& takings) {
+  int twoBack = 0, best = 0;
+  for (int pitch : takings) {
+    int next = max(best, twoBack + pitch);
+    twoBack = best;
+    best = next;
+  }
+  return best;
+}
+
+# longest-climb
+int longestClimb(const vector<int>& heights) {
+  vector<int> ending(heights.size(), 1);
+  int best = 0;
+  for (int i = 0; i < heights.size(); i++) {
+    for (int j = 0; j < i; j++) {
+      if (heights[j] < heights[i]) ending[i] = max(ending[i], ending[j] + 1);
+    }
+    best = max(best, ending[i]);
+  }
+  return best;
+}
+
+# equal-split
+bool canShare(const vector<int>& weights) {
+  int total = 0;
+  for (int weight : weights) total += weight;
+  if (total % 2 == 1) return false;
+  int half = total / 2;
+  vector<bool> can(half + 1, false);
+  can[0] = true;
+  for (int weight : weights) {
+    for (int w = half; w >= weight; w--) {
+      if (can[w - weight]) can[w] = true;
+    }
+  }
+  return can[half];
+}
+
+# one-trade
+int bestTrade(const vector<int>& prices) {
+  int cheapest = INT_MAX, best = 0;
+  for (int price : prices) {
+    cheapest = min(cheapest, price);
+    best = max(best, price - cheapest);
+  }
+  return best;
+}
+
+# fewest-jumps
+int fewestHops(const vector<int>& springs) {
+  int hops = 0, end = 0, furthest = 0;
+  for (int i = 0; i + 1 < springs.size(); i++) {
+    furthest = max(furthest, i + springs[i]);
+    if (i == end) {
+      hops++;
+      end = furthest;
+    }
+  }
+  return hops;
+}
 `;

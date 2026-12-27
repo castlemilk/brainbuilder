@@ -1,6 +1,7 @@
 import { codingInterviews, emptyCourses, finishLesson, lessonKey, nextUnseen, emptyInterviews, pattern, patterns, unseen, talks } from "@brainbuilder/courseware/kit";
+import { loadEveryAnswer } from "@brainbuilder/courseware/answers";
 import { languages } from "@brainbuilder/courseware/runner";
-import { findCodingProblem } from "@brainbuilder/learning-model";
+import { findCodingProblem, loadEveryProblem } from "@brainbuilder/learning-model";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 import App from "../App";
@@ -8,6 +9,8 @@ import { plannedWork } from "../workbench/work";
 import { jumble } from "@brainbuilder/courseware/practice";
 import { changeCourses } from "../courses/store";
 import { getInterviews } from "./store";
+
+await Promise.all([loadEveryProblem(), loadEveryAnswer()]);
 
 beforeEach(() => { localStorage.clear(); window.scrollTo = () => {}; Element.prototype.scrollIntoView = () => {}; vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null); });
 const open = (path: string) => { window.history.pushState({}, "", path); return render(<App />); };

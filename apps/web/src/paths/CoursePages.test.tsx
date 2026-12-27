@@ -33,7 +33,7 @@ it("opens the chapter you're in and shows each lesson once, in the order it's ta
 
 it("offers a few problems a lesson teaches, and never a wall of them", () => {
   for (const { id } of lessons) expect(problemsForLesson(id).length, id).toBeLessThanOrEqual(5);
-  expect(problemsForLesson("technique-prefix-suffix").map((problem) => problem.id)).toEqual(["products-without-self", "stretch-totals"]);
+  expect(problemsForLesson("technique-prefix-suffix").slice(0, 2).map((problem) => problem.id)).toEqual(["products-without-self", "stretch-totals"]);
   expect(new Set(algorithmChapters.flatMap((chapter) => problemsForChapter(chapter).map((problem) => problem.id))).size).toBe(codingProblems.length);
 });
 

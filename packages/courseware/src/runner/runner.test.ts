@@ -1,6 +1,8 @@
-import { codingProblems } from "@brainbuilder/learning-model";
+import { codingProblems, loadEveryProblem } from "@brainbuilder/learning-model";
 import { describe, expect, it } from "vitest";
 import { run, same } from "./index";
+
+await loadEveryProblem();
 
 const answers = codingProblems.map((problem) => [problem.id, problem] as const);
 describe.each(["javascript", "python"] as const)("running %s", (language) => {

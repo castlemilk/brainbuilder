@@ -1,0 +1,30 @@
+import { numbers } from "../make";
+import { stretches, sum, type Slow } from "../slow";
+
+const upwards = (list: readonly number[]) => [...list].sort((a, b) => a - b);
+/** Every way of taking some of a list, none and all included, each in the order it was in. */
+const handfuls = (list: readonly number[]): number[][] => (list.length ? handfuls(list.slice(1)).flatMap((rest) => [rest, [list[0], ...rest]]) : [[]]);
+const grid = (seed: number) => { const wide = 1 + (seed % 4), tall = (seed >> 2) % 5, all = numbers(wide * tall, 0, 9, seed); return Array.from({ length: tall }, (_, row) => all.slice(row * wide, (row + 1) * wide)); };
+
+export const plainly: Slow = {
+  "is-this-your-bus": { args: (seed) => [numbers(seed % 9, 1, 3, seed), numbers(seed % 5, 1, 3, seed + 3)], answer: (route: number[], wanted: number[]) => handfuls(route).some((some) => some.join() === wanted.join() && some.length === wanted.length) },
+  "what-a-miss-costs": { args: (seed) => [upwards(numbers(seed % 9, -6, 6, seed))], answer: (misses: number[]) => upwards(misses.map((one) => one ** 2)) },
+  "darts-league": { args: (seed) => { const count = seed % 8, team = numbers(count, 0, 3, seed), other = numbers(count, 1, 3, seed + 1), score = numbers(2 * count, 0, 3, seed + 2); return [team.map((one, i) => ["ABCD"[one], "ABCD"[(one + other[i]) % 4]]), team.map((_, i) => [score[2 * i], score[2 * i + 1]])]; }, answer: (games: string[][], scores: number[][]) => { const points = (name: string) => sum(games.map((pair, i) => { const at = pair.indexOf(name), gap = at < 0 ? -1 : scores[i][at] - scores[i][1 - at]; return gap > 0 ? 3 : gap === 0 ? 1 : 0; })), names = games.flat(), most = Math.max(...names.map(points)); return names.find((name) => points(name) === most) ?? ""; } },
+  "honesty-box": { args: (seed) => [numbers(seed % 9, 1, 3 + (seed % 9), seed)], answer: (coins: number[]) => { const made = new Set(handfuls(coins).map(sum)); let price = 1; while (made.has(price)) price += 1; return price; } },
+  "eggs-by-day": { args: (seed) => [grid(seed)], answer: (eggs: number[][]) => { const out: number[][] = []; eggs.forEach((row, hen) => row.forEach((one, day) => { (out[day] ??= [])[hen] = one; })); return out; } },
+  "odd-boots": { args: (seed) => [numbers(1 + (seed % 7), 0, 25, seed), numbers(1 + (seed % 5), 0, 25, seed + 4)], answer: (lefts: number[], rights: number[]) => lefts.flatMap((left) => rights.map((right) => [left, right])).sort((a, b) => Math.abs(a[0] - a[1]) - Math.abs(b[0] - b[1]) || a[0] - b[0] || a[1] - b[1])[0] },
+  "one-way-hill": { args: (seed) => [seed % 3 ? numbers(seed % 6, 0, 2, seed) : upwards(numbers(seed % 9, 0, 5, seed)).map((one) => (seed % 2 ? one : -one))], answer: (heights: number[]) => [upwards(heights), upwards(heights).reverse()].some((one) => one.join() === heights.join()) },
+  "mowing-order": { args: (seed) => [grid(seed)], answer: (lawn: number[][]) => { const left = lawn.map((row) => [...row]), order: number[] = []; while (left.length) { order.push(...left.shift()!); const turned = (left[0] ?? []).map((_, col) => left.map((row) => row[col])).reverse(); left.splice(0, left.length, ...turned); } return order; } },
+  "over-the-top": { args: (seed) => [numbers(seed % 11, 0, 5, seed)], answer: (heights: number[]) => Math.max(0, ...stretches(heights).filter(({ from, to }) => { const hill = heights.slice(from, to + 1), top = hill.indexOf(Math.max(...hill)); return top > 0 && top < hill.length - 1 && hill.every((one, i) => i === 0 || (i <= top ? one > hill[i - 1] : one < hill[i - 1])); }).map(({ from, to }) => to - from + 1)) },
+  "locker-taken": { args: (seed) => [numbers(seed % 9, 1, Math.max(1, seed % 9), seed)], answer: (picks: number[]) => { const at = picks.map((_, i) => i).filter((i) => picks.slice(0, i).includes(picks[i])); return at.length ? picks[Math.min(...at)] : 0; } },
+  "room-for-a-towel": { args: (seed) => [numbers(seed % 11, 0, 3 + (seed % 3), seed).map((one) => (one === 0 ? 1 : seed % 5 ? 0 : one % 2))], answer: (spots: number[]) => { const free = spots.map((_, i) => i).filter((i) => !spots[i]), room = (place: number) => Math.min(spots.length, ...spots.flatMap((one, i) => (one ? [Math.abs(i - place)] : []))), most = Math.max(...free.map(room)); return free.find((place) => room(place) === most) ?? -1; } },
+  "two-tickets-short": { args: (seed) => { const all = Array.from({ length: 2 + (seed % 9) }, (_, i) => i + 1), at = numbers(all.length, 0, 999, seed); return [all.sort((a, b) => at[a - 1] - at[b - 1]).slice(2)]; }, answer: (tickets: number[]) => Array.from({ length: tickets.length + 2 }, (_, i) => i + 1).filter((one) => !tickets.includes(one)) },
+  "more-than-half": { args: (seed) => [numbers(seed % 10, 1, 2 + (seed % 2), seed)], answer: (votes: number[]) => votes.find((one) => votes.filter((other) => other === one).length > votes.length / 2) ?? 0 },
+  "sell-one-buy-one": { args: (seed) => [numbers(seed % 10, -9, 9, seed), (seed % 13) - 6], answer: (prices: number[], budget: number) => prices.filter((one) => one < 0).flatMap((sell) => prices.filter((one) => one > 0 && sell + one <= budget).map((buy) => [sell, buy])).sort((a, b) => sum(b) - sum(a) || a[1] - b[1])[0] ?? [] },
+  "hand-of-cards": { args: (seed) => [numbers(seed % 11, 0, 12, seed)], answer: (cards: number[]) => upwards(cards) },
+  "heavy-slabs": { args: (seed) => [numbers(seed % 11, 1, 12, seed)], answer: (slabs: number[]) => upwards(slabs) },
+  "three-crates": { args: (seed) => [numbers(seed % 11, 1, 3, seed), [[1, 2, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1], [1, 3, 2], [2, 1, 3]][seed % 6]], answer: (bottles: number[], order: number[]) => order.flatMap((kind) => bottles.filter((one) => one === kind)) },
+  "school-photo": { args: (seed) => [numbers(seed % 14, 1, 15, seed)], answer: (heights: number[]) => upwards(heights) },
+  "ten-pigeonholes": { args: (seed) => [numbers(seed % 11, 0, 10 ** (1 + (seed % 5)), seed)], answer: (parcels: number[]) => upwards(parcels) },
+  "wave-overtakes": { args: (seed) => [numbers(seed % 12, 1, 6, seed)], answer: (waves: number[]) => stretches(waves).filter(({ from, to }) => waves[from] > waves[to]).length },
+};

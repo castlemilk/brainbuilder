@@ -352,4 +352,157 @@ function runningMiddle(values: number[]): number[] {
   }
   return out;
 }
+
+# damp-spreads
+function daysToSpread(wall: number[][]): number {
+  const grid = wall.map((row) => [...row]);
+  let dry = 0, days = 0, fresh: number[][] = [];
+  for (let row = 0; row < grid.length; row++) {
+    for (let col = 0; col < grid[row].length; col++) {
+      if (grid[row][col] === 1) dry++;
+      if (grid[row][col] === 2) fresh.push([row, col]);
+    }
+  }
+  while (fresh.length > 0 && dry > 0) {
+    const next: number[][] = [];
+    for (const [row, col] of fresh) {
+      for (const [down, along] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const r = row + down, c = col + along;
+        if (r < 0 || r >= grid.length || c < 0 || c >= grid[0].length || grid[r][c] !== 1) continue;
+        grid[r][c] = 2;
+        dry--;
+        next.push([r, c]);
+      }
+    }
+    fresh = next;
+    days++;
+  }
+  return dry === 0 ? days : -1;
+}
+
+# two-teams
+function canSplit(people: number, rows: number[][]): boolean {
+  const rivals: number[][] = Array.from({ length: people }, () => []);
+  for (const [a, b] of rows) {
+    rivals[a].push(b);
+    rivals[b].push(a);
+  }
+  const team = new Array<number>(people).fill(0);
+  for (let first = 0; first < people; first++) {
+    if (team[first] !== 0) continue;
+    team[first] = 1;
+    const waiting = [first];
+    while (waiting.length > 0) {
+      const one = waiting.pop()!;
+      for (const rival of rivals[one]) {
+        if (team[rival] === team[one]) return false;
+        if (team[rival] !== 0) continue;
+        team[rival] = -team[one];
+        waiting.push(rival);
+      }
+    }
+  }
+  return true;
+}
+
+# every-topping
+function everyPizza(toppings: number[]): number[][] {
+  const out: number[][] = [], chosen: number[] = [];
+  function choose(i: number): void {
+    if (i === toppings.length) {
+      out.push([...chosen]);
+      return;
+    }
+    chosen.push(toppings[i]);
+    choose(i + 1);
+    chosen.pop();
+    choose(i + 1);
+  }
+  choose(0);
+  return out;
+}
+
+# word-in-grid
+function canTrace(grid: string[], word: string): boolean {
+  const used: boolean[][] = grid.map((row) => new Array<boolean>(row.length).fill(false));
+  function spell(row: number, col: number, at: number): boolean {
+    if (at === word.length) return true;
+    if (row < 0 || row >= grid.length || col < 0 || col >= grid[0].length) return false;
+    if (used[row][col] || grid[row][col] !== word[at]) return false;
+    used[row][col] = true;
+    const found = spell(row + 1, col, at + 1) || spell(row - 1, col, at + 1)
+      || spell(row, col + 1, at + 1) || spell(row, col - 1, at + 1);
+    used[row][col] = false;
+    return found;
+  }
+  for (let row = 0; row < grid.length; row++) {
+    for (let col = 0; col < grid[0].length; col++) {
+      if (spell(row, col, 0)) return true;
+    }
+  }
+  return false;
+}
+
+# no-two-neighbours
+function bestPitches(takings: number[]): number {
+  let twoBack = 0, best = 0;
+  for (const pitch of takings) {
+    const next = Math.max(best, twoBack + pitch);
+    twoBack = best;
+    best = next;
+  }
+  return best;
+}
+
+# longest-climb
+function longestClimb(heights: number[]): number {
+  const ending: number[] = [];
+  let best = 0;
+  for (let i = 0; i < heights.length; i++) {
+    ending[i] = 1;
+    for (let j = 0; j < i; j++) {
+      if (heights[j] < heights[i]) ending[i] = Math.max(ending[i], ending[j] + 1);
+    }
+    best = Math.max(best, ending[i]);
+  }
+  return best;
+}
+
+# equal-split
+function canShare(weights: number[]): boolean {
+  let total = 0;
+  for (const weight of weights) total += weight;
+  if (total % 2 === 1) return false;
+  const half = total / 2, can = new Array<boolean>(half + 1).fill(false);
+  can[0] = true;
+  for (const weight of weights) {
+    for (let w = half; w >= weight; w--) {
+      if (can[w - weight]) can[w] = true;
+    }
+  }
+  return can[half];
+}
+
+# one-trade
+function bestTrade(prices: number[]): number {
+  let cheapest = Infinity, best = 0;
+  for (const price of prices) {
+    cheapest = Math.min(cheapest, price);
+    best = Math.max(best, price - cheapest);
+  }
+  return best;
+}
+
+# fewest-jumps
+function fewestHops(springs: number[]): number {
+  let hops = 0, end = 0, furthest = 0;
+  for (let i = 0; i < springs.length - 1; i++) {
+    furthest = Math.max(furthest, i + springs[i]);
+    if (i === end) {
+      hops++;
+      end = furthest;
+    }
+  }
+  return hops;
+}
 `;

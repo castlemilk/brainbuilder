@@ -2,7 +2,9 @@
  * Runs every worked answer, and all the explorer's code, in the real language, against every example. The page's own runner is checked by the tests;
  * this checks that the answers are right in Java, C++, Go and TypeScript themselves.
  *
- *   node scripts/check-answers.mjs [java|cpp|go|typescript …]
+ *   node scripts/check-answers.mjs [java|cpp|go|typescript …] [--set lists]
+ *
+ * With --set, only that set of problems from learning-model/src/here/sets is checked.
  *
  * It needs a JDK, g++, Go and this repo's TypeScript. Anything that isn't installed is said, not skipped quietly.
  */
@@ -26,11 +28,14 @@ const root = fileURLToPath(new URL("../../..", import.meta.url));
 const catalog = JSON.parse(readFileSync(join(root, "packages/learning-model/src/coding-public-catalog.json"), "utf8"));
 const answers = Array.isArray(catalog) ? catalog : (catalog.problems ?? Object.values(catalog)[0]), books = { java, cpp, go, typescript };
 const load = async (path) => { const { outputFiles } = await build({ entryPoints: [join(root, path)], bundle: true, write: false, format: "esm", platform: "node", logLevel: "error" }); return import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString("base64")}`); };
-const { jobs, argsOf, codeOf } = await load("packages/courseware/src/explorer/index.ts"), { hereProblems } = await load("packages/learning-model/src/here/index.ts"), { casesHere, codingProblems } = await load("packages/learning-model/src/coding.ts");
-const booksHere = { java: javaHere, cpp: cppHere, go: goHere, typescript: typescriptHere };
+const { jobs, argsOf, codeOf } = await load("packages/courseware/src/explorer/index.ts"), { hereProblems, loadEveryProblem, setOfProblem } = await load("packages/learning-model/src/here/index.ts"), { files: answerFiles } = await load("packages/courseware/src/answers/here/index.ts"), { casesHere, codingProblems } = await load("packages/learning-model/src/coding.ts");
+await loadEveryProblem();
+const answerSets = Object.fromEntries(await Promise.all(Object.entries(answerFiles).map(async ([set, file]) => [set, await file()])));
+const all = (language) => Object.values(answerSets).map((one) => one[language]).join(""), booksHere = { java: javaHere + all("java"), cpp: cppHere + all("cpp"), go: goHere + all("go"), typescript: typescriptHere + all("typescript") };
+const at = process.argv.indexOf("--set"), only = at > 0 ? process.argv[at + 1] : undefined, words = process.argv.slice(2).filter((_, i) => at < 0 || (i + 2 !== at && i + 1 !== at));
 /** The explorer's code, told apart by entry and act. What the JavaScript says is what the others have to say. */
 const shown = jobs.flatMap((job) => job.entries.flatMap((entry) => entry.acts.map((act) => ({ id: `${entry.id}.${act.id}`, functionName: act.call.javascript, act, tests: job.presets.map(({ values }) => { const args = argsOf(act, values); return { args, expected: new Function("args", `${codeOf(act, "javascript")}\nreturn ${act.call.javascript}(...args);`)(structuredClone(args)) }; }) }))));
-const sets = [{ title: "answers", problems: answers, raw: (language) => books[language] }, { title: "here", problems: hereProblems.map((one) => ({ ...one, tests: one.here.cases })), raw: (language) => booksHere[language] }, { title: "more", problems: codingProblems.filter((one) => !one.here && casesHere(one)).map((one) => ({ ...one, tests: casesHere(one).cases })), raw: (language) => books[language] }, { title: "explorer", problems: shown, raw: (language) => shown.map((one) => `# ${one.id}\n${codeOf(one.act, language)}`).join("\n\n") }];
+const sets = only ? [{ title: "here", problems: hereProblems.filter((one) => setOfProblem(one.id) === only).map((one) => ({ ...one, tests: one.here.cases })), raw: (language) => answerSets[only][language] }] : [{ title: "answers", problems: answers, raw: (language) => books[language] }, { title: "here", problems: hereProblems.map((one) => ({ ...one, tests: one.here.cases })), raw: (language) => booksHere[language] }, { title: "more", problems: codingProblems.filter((one) => !one.here && casesHere(one)).map((one) => ({ ...one, tests: casesHere(one).cases })), raw: (language) => books[language] }, { title: "explorer", problems: shown, raw: (language) => shown.map((one) => `# ${one.id}\n${codeOf(one.act, language)}`).join("\n\n") }];
 const text = JSON.stringify;
 
 /** What the main function takes, as the language writes it. */
@@ -92,7 +97,7 @@ const checks = {
     writeFileSync(join(dir, "main.cpp"), `#include <bits/stdc++.h>\nusing namespace std;\n${problems.map((one, i) => {
       const { answer } = book[one.id], types = takes("cpp", answer, one.functionName), has = (name) => new RegExp(`^struct ${name}`, "m").test(answer);
       return `namespace p${i} {\n${answer}\n${show}${has("Node") && /Node\* next;/.test(answer) ? 'void say(Node* one) { if (!one) { cout << "null"; return; } cout << "{\\"value\\":" << one->value << ",\\"next\\":"; say(one->next); cout << "}"; }\n' : has("Node") ? 'void say(Node* one) { if (!one) { cout << "null"; return; } cout << "{\\"value\\":" << one->value << ",\\"left\\":"; say(one->left); cout << ",\\"right\\":"; say(one->right); cout << "}"; }\n' : ""}${has("Links") ? 'void say(const Links& one) { cout << "{\\"values\\":"; say(one.values); cout << ",\\"next\\":"; say(one.next); cout << ",\\"head\\":" << one.head << "}"; }\n' : ""}${has("Run") ? 'void say(const Run& one) { cout << "["; say(one.letter); cout << "," << one.count << "]"; }\n' : ""}template <class T> void say(const vector<T>& all) { cout << "["; for (size_t i = 0; i < all.size(); i++) { if (i) cout << ","; if constexpr (is_same_v<T, bool>) say((bool)all[i]); else say(all[i]); } cout << "]"; }\nvoid run() {\n${one.tests.map((test) => `{ ${test.args.map((value, j) => `${types[j]} a${j} = ${writes.cpp(types[j], value)};`).join(" ")} say(${one.functionName}(${test.args.map((_, j) => `a${j}`).join(", ")})); cout << "\\n"; }`).join("\n")}\n}\n}`;
-    }).join("\n")}\nint main() {\n${problems.map((_, i) => `p${i}::run();`).join("\n")}\n}\n`);
+    }).join("\n")}\nint main() {\ncout << setprecision(15);\n${problems.map((_, i) => `p${i}::run();`).join("\n")}\n}\n`);
     run("g++", ["-std=c++17", "-O0", "-fsanitize=address,undefined", "-fno-sanitize-recover=undefined", "-o", "main", "main.cpp"], dir);
     const out = spawnSync("./main", { cwd: dir, encoding: "utf8", maxBuffer: 1 << 26, env: { ...process.env, ASAN_OPTIONS: "detect_leaks=0" } }); if (out.status !== 0) throw new Error(`it stopped part way:\n${out.stderr.slice(0, 2000)}`); return out.stdout;
   },
@@ -118,7 +123,7 @@ const checks = {
   },
 };
 
-const wanted = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(checks);
+const wanted = words.length ? words : Object.keys(checks);
 let bad = 0;
 for (const language of wanted) {
   const dir = mkdtempSync(join(tmpdir(), `answers-${language}-`));

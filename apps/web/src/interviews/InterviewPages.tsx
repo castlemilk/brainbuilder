@@ -1,9 +1,10 @@
 import { nextRound, patternOfProblem } from "@brainbuilder/courseware/kit";
 import { findCodingProblem } from "@brainbuilder/learning-model";
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { MissingPage } from "../components/RouteContent";
 import { getCourses } from "../courses/store";
 import type { Navigate } from "../lib/navigation";
+import { useWholeProblem } from "../workbench/whole";
 import { LinesPage } from "./LinesPage";
 import { PlanPage } from "./PlanPage";
 import { RoundPage } from "./RoundPage";
@@ -20,5 +21,6 @@ export default function InterviewPages({ page, problemId, onNavigate }: { page: 
   if (picked) return <main id="main-content" className="ck-lesson" role="status" />;
   if (!asked) return <main id="main-content"><MissingPage kind="page" onNavigate={onNavigate} /></main>;
   const Page = page === "round" ? RoundPage : page === "lines" ? LinesPage : PlanPage;
-  return <Page key={asked.id} problem={asked} onNavigate={onNavigate} />;
+  return <Whole key={asked.id} id={asked.id}><Page problem={asked} onNavigate={onNavigate} /></Whole>;
 }
+function Whole({ id, children }: { id: string; children: ReactNode }) { useWholeProblem(id); return children; }

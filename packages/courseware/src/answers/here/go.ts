@@ -410,4 +410,198 @@ func runningMiddle(values []int) []float64 {
 	}
 	return out
 }
+
+# damp-spreads
+func daysToSpread(wall [][]int) int {
+	grid := [][]int{}
+	fresh := [][]int{}
+	dry, days := 0, 0
+	for row, bricks := range wall {
+		grid = append(grid, append([]int{}, bricks...))
+		for col, brick := range bricks {
+			if brick == 1 {
+				dry++
+			}
+			if brick == 2 {
+				fresh = append(fresh, []int{row, col})
+			}
+		}
+	}
+	ways := [][]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}
+	for len(fresh) > 0 && dry > 0 {
+		next := [][]int{}
+		for _, brick := range fresh {
+			for _, way := range ways {
+				r, c := brick[0]+way[0], brick[1]+way[1]
+				if r < 0 || r >= len(grid) || c < 0 || c >= len(grid[0]) || grid[r][c] != 1 {
+					continue
+				}
+				grid[r][c] = 2
+				dry--
+				next = append(next, []int{r, c})
+			}
+		}
+		fresh = next
+		days++
+	}
+	if dry > 0 {
+		return -1
+	}
+	return days
+}
+
+# two-teams
+func canSplit(people int, rows [][]int) bool {
+	rivals := make([][]int, people)
+	for _, row := range rows {
+		a, b := row[0], row[1]
+		rivals[a] = append(rivals[a], b)
+		rivals[b] = append(rivals[b], a)
+	}
+	team := make([]int, people)
+	for first := 0; first < people; first++ {
+		if team[first] != 0 {
+			continue
+		}
+		team[first] = 1
+		waiting := []int{first}
+		for len(waiting) > 0 {
+			one := waiting[len(waiting)-1]
+			waiting = waiting[:len(waiting)-1]
+			for _, rival := range rivals[one] {
+				if team[rival] == team[one] {
+					return false
+				}
+				if team[rival] != 0 {
+					continue
+				}
+				team[rival] = -team[one]
+				waiting = append(waiting, rival)
+			}
+		}
+	}
+	return true
+}
+
+# every-topping
+func everyPizza(toppings []int) [][]int {
+	out := [][]int{}
+	chosen := []int{}
+	var choose func(i int)
+	choose = func(i int) {
+		if i == len(toppings) {
+			out = append(out, append([]int{}, chosen...))
+			return
+		}
+		chosen = append(chosen, toppings[i])
+		choose(i + 1)
+		chosen = chosen[:len(chosen)-1]
+		choose(i + 1)
+	}
+	choose(0)
+	return out
+}
+
+# word-in-grid
+func canTrace(grid []string, word string) bool {
+	used := make([][]bool, len(grid))
+	for i := range used {
+		used[i] = make([]bool, len(grid[i]))
+	}
+	var spell func(row, col, at int) bool
+	spell = func(row, col, at int) bool {
+		if at == len(word) {
+			return true
+		}
+		if row < 0 || row >= len(grid) || col < 0 || col >= len(grid[0]) {
+			return false
+		}
+		if used[row][col] || grid[row][col] != word[at] {
+			return false
+		}
+		used[row][col] = true
+		found := spell(row+1, col, at+1) || spell(row-1, col, at+1) ||
+			spell(row, col+1, at+1) || spell(row, col-1, at+1)
+		used[row][col] = false
+		return found
+	}
+	for row := range grid {
+		for col := range grid[row] {
+			if spell(row, col, 0) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+# no-two-neighbours
+func bestPitches(takings []int) int {
+	twoBack, best := 0, 0
+	for _, pitch := range takings {
+		twoBack, best = best, max(best, twoBack+pitch)
+	}
+	return best
+}
+
+# longest-climb
+func longestClimb(heights []int) int {
+	ending := make([]int, len(heights))
+	best := 0
+	for i := range heights {
+		ending[i] = 1
+		for j := 0; j < i; j++ {
+			if heights[j] < heights[i] {
+				ending[i] = max(ending[i], ending[j]+1)
+			}
+		}
+		best = max(best, ending[i])
+	}
+	return best
+}
+
+# equal-split
+func canShare(weights []int) bool {
+	total := 0
+	for _, weight := range weights {
+		total += weight
+	}
+	if total%2 == 1 {
+		return false
+	}
+	half := total / 2
+	can := make([]bool, half+1)
+	can[0] = true
+	for _, weight := range weights {
+		for w := half; w >= weight; w-- {
+			if can[w-weight] {
+				can[w] = true
+			}
+		}
+	}
+	return can[half]
+}
+
+# one-trade
+func bestTrade(prices []int) int {
+	cheapest, best := math.MaxInt32, 0
+	for _, price := range prices {
+		cheapest = min(cheapest, price)
+		best = max(best, price-cheapest)
+	}
+	return best
+}
+
+# fewest-jumps
+func fewestHops(springs []int) int {
+	hops, end, furthest := 0, 0, 0
+	for i := 0; i < len(springs)-1; i++ {
+		furthest = max(furthest, i+springs[i])
+		if i == end {
+			hops++
+			end = furthest
+		}
+	}
+	return hops
+}
 `;

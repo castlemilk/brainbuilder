@@ -1,7 +1,9 @@
-import { codingProblems } from "@brainbuilder/learning-model";
+import { codingProblems, loadEveryProblem } from "@brainbuilder/learning-model";
 import { describe, expect, it } from "vitest";
-import { answersIn, type TypedLanguage } from "../../answers";
+import { answersIn, loadEveryAnswer, type TypedLanguage } from "../../answers";
 import { drawer, run, same } from "../index";
+
+await Promise.all([loadEveryProblem(), loadEveryAnswer()]);
 
 const names = Object.fromEntries(codingProblems.map((problem) => [problem.id, problem.functionName]));
 describe.each(["typescript", "java", "cpp", "go"] as const)("worked answers in %s", (language) => {
@@ -66,6 +68,11 @@ describe("doing things the way each language does", () => {
   it("shows a class's own fields, and lets a method use them by name", () => {
     const trace = go("java", "class Solution {\n  int count = 0;\n  int f(int[] a) {\n    for (int x : a) add(x);\n    return count;\n  }\n  void add(int x) { count += x; }\n}", [1, 2]);
     expect(trace.result).toBe(3); expect(trace.steps.at(-1)!.vars.map(([name]) => name)).toContain("count");
+  });
+  it("adds to a list in a Go map that hasn't got one yet, and puts a long list in order without taking for ever", () => {
+    expect(go("go", "func f(a []int) int {\n\tm := map[int][]int{}\n\tfor _, x := range a {\n\t\tm[x%2] = append(m[x%2], x)\n\t}\n\treturn len(m[1])*10 + len(m)\n}", [1, 2, 3, 5]).result).toBe(32);
+    const long = Array.from({ length: 200 }, (_, i) => (i * 73) % 200), sorted = go("go", "func f(a []int) []int {\n\tsort.Slice(a, func(i, j int) bool { return a[i] < a[j] })\n\treturn a\n}", long);
+    expect(sorted.result).toEqual(long.map((_, i) => i));
   });
   it("says what's wrong, and on which line", () => {
     expect(go("java", "int f(int a) {\n  int b = a\n  return b;\n}", 1).trouble).toMatchObject({ kind: "spelling", line: 2, says: expect.stringMatching(/semicolon/) });

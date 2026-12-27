@@ -1,15 +1,6 @@
-import { make, numbers } from "./make";
+import { chain, make, numbers, tree, type Tree } from "./make";
 
-export type Chain = { value: number; next: Chain } | null;
-export type Tree = { value: number; left: Tree; right: Tree } | null;
-export const chain = (values: readonly number[]): Chain => values.reduceRight<Chain>((next, value) => ({ value, next }), null);
-/** A tree from its rows, top first, with null where there's nobody. */
-export function tree(rows: readonly (number | null)[]): Tree {
-  if (rows[0] == null) return null;
-  const root = { value: rows[0], left: null as Tree, right: null as Tree }, waiting = [root];
-  for (let i = 1; i < rows.length; i += 2) { const here = waiting.shift()!; for (const side of ["left", "right"] as const) { const value = rows[side === "left" ? i : i + 1]; if (value != null) { const fresh = { value, left: null as Tree, right: null as Tree }; here[side] = fresh; waiting.push(fresh); } } }
-  return root;
-}
+export { chain, tree, type Chain, type Tree } from "./make";
 const boxes = "Each box is {value, next}, where next is another box or null. The chain’s given as its first box, or null if it’s empty.", nodes = "Each one is {value, left, right}, where left and right are the ones under it or null. The tree’s given as its top one, or null if it’s empty.";
 const heapCode = `function push(heap, value) {
   heap.push(value);
