@@ -28,7 +28,7 @@ const results = problem.tests.map(test => {
   const args = JSON.parse(JSON.stringify(test.args));
   const before = JSON.stringify(args);
   const actual = solution(...args);
-  if (JSON.stringify(args) !== before) throw new Error('Mutated input for ' + test.id);
+  if (!problem.here?.changes && JSON.stringify(args) !== before) throw new Error('Mutated input for ' + test.id);
   return { id: test.id, actual };
 });
 process.stdout.write(JSON.stringify(results));
@@ -45,7 +45,7 @@ for test in problem['tests']:
     args = json.loads(json.dumps(test['args']))
     before = json.dumps(args, sort_keys=True)
     actual = solution(*args)
-    if json.dumps(args, sort_keys=True) != before:
+    if not (problem.get('here') or {}).get('changes') and json.dumps(args, sort_keys=True) != before:
         raise AssertionError('Mutated input for ' + test['id'])
     results.append({'id':test['id'],'actual':actual})
 json.dump(results, sys.stdout, allow_nan=False)

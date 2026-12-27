@@ -215,4 +215,112 @@ int roomsNeeded(const vector<vector<int>>& meetings) {
   }
   return most;
 }
+
+# drop-from-end
+struct Node {
+  int value;
+  Node* next;
+};
+
+Node* dropFromEnd(Node* first, int place) {
+  Node start{0, first};
+  Node* front = &start;
+  Node* back = &start;
+  for (int i = 0; i < place; i++) front = front->next;
+  while (front->next != nullptr) {
+    front = front->next;
+    back = back->next;
+  }
+  back->next = back->next->next;
+  return start.next;
+}
+
+# longest-way
++Node
+
+int deep(Node* node, int& best) {
+  if (node == nullptr) return 0;
+  int left = deep(node->left, best), right = deep(node->right, best);
+  best = max(best, left + right);
+  return 1 + max(left, right);
+}
+
+int longestWay(Node* root) {
+  int best = 0;
+  deep(root, best);
+  return best;
+}
+
+# shared-boss
++Node
+
+Node* find(Node* node, int first, int second) {
+  if (node == nullptr || node->value == first || node->value == second) return node;
+  Node* left = find(node->left, first, second);
+  Node* right = find(node->right, first, second);
+  if (left != nullptr && right != nullptr) return node;
+  return left != nullptr ? left : right;
+}
+
+int sharedBoss(Node* root, int first, int second) {
+  return find(root, first, second)->value;
+}
+
+# tree-rows
++Node
+
+vector<vector<int>> treeRows(Node* root) {
+  vector<vector<int>> rows;
+  queue<Node*> waiting;
+  if (root != nullptr) waiting.push(root);
+  while (!waiting.empty()) {
+    vector<int> row;
+    int size = waiting.size();
+    for (int i = 0; i < size; i++) {
+      Node* node = waiting.front();
+      waiting.pop();
+      row.push_back(node->value);
+      if (node->left != nullptr) waiting.push(node->left);
+      if (node->right != nullptr) waiting.push(node->right);
+    }
+    rows.push_back(row);
+  }
+  return rows;
+}
+
+# most-common
+vector<int> mostCommon(const vector<int>& values, int k) {
+  unordered_map<int, int> counts;
+  for (int value : values) counts[value]++;
+  priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> best;
+  for (auto& [value, count] : counts) {
+    best.push({count, -value});
+    if (best.size() > k) best.pop();
+  }
+  vector<int> out;
+  while (!best.empty()) {
+    out.push_back(-best.top().second);
+    best.pop();
+  }
+  reverse(out.begin(), out.end());
+  return out;
+}
+
+# running-middle
+vector<double> runningMiddle(const vector<int>& values) {
+  priority_queue<int> small;
+  priority_queue<int, vector<int>, greater<int>> big;
+  vector<double> out;
+  for (int value : values) {
+    small.push(value);
+    big.push(small.top());
+    small.pop();
+    if (big.size() > small.size()) {
+      small.push(big.top());
+      big.pop();
+    }
+    out.push_back(small.size() > big.size() ? small.top() : (small.top() + big.top()) / 2.0);
+  }
+  return out;
+}
 `;

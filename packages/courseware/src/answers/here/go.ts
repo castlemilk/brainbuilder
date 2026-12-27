@@ -255,4 +255,159 @@ func roomsNeeded(meetings [][]int) int {
 	}
 	return most
 }
+
+# drop-from-end
+type Node struct {
+	value int
+	next  *Node
+}
+
+func dropFromEnd(first *Node, place int) *Node {
+	start := &Node{0, first}
+	front, back := start, start
+	for i := 0; i < place; i++ {
+		front = front.next
+	}
+	for front.next != nil {
+		front = front.next
+		back = back.next
+	}
+	back.next = back.next.next
+	return start.next
+}
+
+# longest-way
++Node
+
+func longestWay(root *Node) int {
+	best := 0
+	var deep func(node *Node) int
+	deep = func(node *Node) int {
+		if node == nil {
+			return 0
+		}
+		left, right := deep(node.left), deep(node.right)
+		best = max(best, left+right)
+		return 1 + max(left, right)
+	}
+	deep(root)
+	return best
+}
+
+# shared-boss
++Node
+
+func find(node *Node, first, second int) *Node {
+	if node == nil || node.value == first || node.value == second {
+		return node
+	}
+	left, right := find(node.left, first, second), find(node.right, first, second)
+	if left != nil && right != nil {
+		return node
+	}
+	if left != nil {
+		return left
+	}
+	return right
+}
+
+func sharedBoss(root *Node, first, second int) int {
+	return find(root, first, second).value
+}
+
+# tree-rows
++Node
+
+func treeRows(root *Node) [][]int {
+	rows := [][]int{}
+	waiting := []*Node{}
+	if root != nil {
+		waiting = append(waiting, root)
+	}
+	for len(waiting) > 0 {
+		row, next := []int{}, []*Node{}
+		for _, node := range waiting {
+			row = append(row, node.value)
+			if node.left != nil {
+				next = append(next, node.left)
+			}
+			if node.right != nil {
+				next = append(next, node.right)
+			}
+		}
+		rows = append(rows, row)
+		waiting = next
+	}
+	return rows
+}
+
+# most-common
+type Entry struct{ value, count int }
+type Worst []Entry
+
+func (h Worst) Len() int { return len(h) }
+func (h Worst) Less(i, j int) bool {
+	if h[i].count != h[j].count {
+		return h[i].count < h[j].count
+	}
+	return h[i].value > h[j].value
+}
+func (h Worst) Swap(i, j int)   { h[i], h[j] = h[j], h[i] }
+func (h *Worst) Push(entry any) { *h = append(*h, entry.(Entry)) }
+func (h *Worst) Pop() any {
+	last := (*h)[len(*h)-1]
+	*h = (*h)[:len(*h)-1]
+	return last
+}
+
+func mostCommon(values []int, k int) []int {
+	counts := map[int]int{}
+	for _, value := range values {
+		counts[value]++
+	}
+	best := &Worst{}
+	for value, count := range counts {
+		heap.Push(best, Entry{value, count})
+		if best.Len() > k {
+			heap.Pop(best)
+		}
+	}
+	out := make([]int, best.Len())
+	for i := len(out) - 1; i >= 0; i-- {
+		out[i] = heap.Pop(best).(Entry).value
+	}
+	return out
+}
+
+# running-middle
+type Smallest []int
+
+func (h Smallest) Len() int           { return len(h) }
+func (h Smallest) Less(i, j int) bool { return h[i] < h[j] }
+func (h Smallest) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }
+func (h *Smallest) Push(value any)    { *h = append(*h, value.(int)) }
+func (h *Smallest) Pop() any {
+	last := (*h)[len(*h)-1]
+	*h = (*h)[:len(*h)-1]
+	return last
+}
+
+func runningMiddle(values []int) []float64 {
+	// The small half is kept as minuses, so its biggest is on top.
+	small, big := &Smallest{}, &Smallest{}
+	out := []float64{}
+	for _, value := range values {
+		heap.Push(small, -value)
+		heap.Push(big, -heap.Pop(small).(int))
+		if big.Len() > small.Len() {
+			heap.Push(small, -heap.Pop(big).(int))
+		}
+		if small.Len() > big.Len() {
+			out = append(out, float64(-(*small)[0]))
+		} else {
+			out = append(out, float64((*big)[0]-(*small)[0])/2)
+		}
+	}
+	return out
+}
 `;

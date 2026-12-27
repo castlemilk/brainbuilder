@@ -58,6 +58,7 @@ const problemTechniques: Record<string, string[]> = {
   "least-recent-cache": ["lru-recency"], "mutable-range-sums": ["fenwick-blocks"], "search-path": ["bst-search-insert"],
   "stretch-totals": ["prefix-suffix"], "three-that-cancel": ["@two-pointers"], "widest-tank": ["@two-pointers"], "zeroes-last": ["@two-pointers"],
   "backwards-sums": ["@stack-queue-contracts"], "biggest-poster": ["monotonic-stack"], "smallest-boat": ["lower-bound"], "join-bookings": ["@greedy-intervals"], "rooms-needed": ["@greedy-intervals"],
+  "drop-from-end": ["linked-rewiring"], "longest-way": ["tree-recursion"], "shared-boss": ["tree-recursion"], "tree-rows": ["@tree-traversals"], "most-common": ["heap-top-k"], "running-middle": ["@heap-invariants"],
   "best-days": ["@sliding-window"], "shortest-enough": ["@sliding-window"], "all-one-letter": ["distinct-window"], "smallest-cover": ["distinct-window"]
 };
 export function getProblemTechniqueIds(problemId: string): string[] {

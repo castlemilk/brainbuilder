@@ -216,4 +216,106 @@ public int roomsNeeded(int[][] meetings) {
   }
   return most;
 }
+
+# drop-from-end
+class Node {
+  int value;
+  Node next;
+
+  Node(int value, Node next) {
+    this.value = value;
+    this.next = next;
+  }
+}
+
+public Node dropFromEnd(Node first, int place) {
+  Node start = new Node(0, first);
+  Node front = start, back = start;
+  for (int i = 0; i < place; i++) front = front.next;
+  while (front.next != null) {
+    front = front.next;
+    back = back.next;
+  }
+  back.next = back.next.next;
+  return start.next;
+}
+
+# longest-way
++Node
+
+private int deep(Node node, int[] best) {
+  if (node == null) return 0;
+  int left = deep(node.left, best), right = deep(node.right, best);
+  best[0] = Math.max(best[0], left + right);
+  return 1 + Math.max(left, right);
+}
+
+public int longestWay(Node root) {
+  int[] best = new int[1];
+  deep(root, best);
+  return best[0];
+}
+
+# shared-boss
++Node
+
+private Node find(Node node, int first, int second) {
+  if (node == null || node.value == first || node.value == second) return node;
+  Node left = find(node.left, first, second), right = find(node.right, first, second);
+  if (left != null && right != null) return node;
+  return left != null ? left : right;
+}
+
+public int sharedBoss(Node root, int first, int second) {
+  return find(root, first, second).value;
+}
+
+# tree-rows
++Node
+
+public List<List<Integer>> treeRows(Node root) {
+  List<List<Integer>> rows = new ArrayList<>();
+  Deque<Node> waiting = new ArrayDeque<>();
+  if (root != null) waiting.add(root);
+  while (!waiting.isEmpty()) {
+    List<Integer> row = new ArrayList<>();
+    int size = waiting.size();
+    for (int i = 0; i < size; i++) {
+      Node node = waiting.poll();
+      row.add(node.value);
+      if (node.left != null) waiting.add(node.left);
+      if (node.right != null) waiting.add(node.right);
+    }
+    rows.add(row);
+  }
+  return rows;
+}
+
+# most-common
+public List<Integer> mostCommon(int[] values, int k) {
+  Map<Integer, Integer> counts = new HashMap<>();
+  for (int value : values) counts.put(value, counts.getOrDefault(value, 0) + 1);
+  PriorityQueue<int[]> best = new PriorityQueue<>((a, b) -> a[1] != b[1] ? a[1] - b[1] : b[0] - a[0]);
+  for (int value : counts.keySet()) {
+    best.offer(new int[] {value, counts.get(value)});
+    if (best.size() > k) best.poll();
+  }
+  List<Integer> out = new ArrayList<>();
+  while (!best.isEmpty()) out.add(best.poll()[0]);
+  Collections.reverse(out);
+  return out;
+}
+
+# running-middle
+public double[] runningMiddle(int[] values) {
+  PriorityQueue<Integer> small = new PriorityQueue<>((a, b) -> b - a), big = new PriorityQueue<>();
+  double[] out = new double[values.length];
+  for (int i = 0; i < values.length; i++) {
+    small.offer(values[i]);
+    big.offer(small.poll());
+    if (big.size() > small.size()) small.offer(big.poll());
+    out[i] = small.size() > big.size() ? small.peek() : (small.peek() + big.peek()) / 2.0;
+  }
+  return out;
+}
 `;

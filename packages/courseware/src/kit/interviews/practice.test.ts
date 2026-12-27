@@ -37,7 +37,7 @@ it("leads all the way through, with less help each time, and stops when there's 
   const words = walked.map((step) => ("problem" in step ? `${step.do} ${step.problem}` : step.do === "lesson" ? step.lesson : step.do));
   expect(words.slice(0, 8)).toEqual(["one", "two", "seen-it-before", "lines first-unique", "round first-unique", "plan pair-indices", "round pair-indices", "two-places-at-once"]);
   expect(words.filter((word) => word.startsWith("round"))).toHaveLength(patterns.flatMap((one) => one.problems).length);
-  expect(walked.length).toBeLessThan(60);
+  expect(walked.length).toBeLessThan(200);
   expect(nextStep(state, () => true, opening, 40 * day)).toMatchObject({ do: "round", again: true });
 });
 it("starts clean from anything it can't read", () => {

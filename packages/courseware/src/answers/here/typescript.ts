@@ -202,4 +202,154 @@ function roomsNeeded(meetings: number[][]): number {
   }
   return most;
 }
+
+# drop-from-end
+type Node = { value: number; next: Node | null };
+
+function dropFromEnd(first: Node | null, place: number): Node | null {
+  const start: Node = { value: 0, next: first };
+  let front = start, back = start;
+  for (let i = 0; i < place; i++) front = front.next!;
+  while (front.next !== null) {
+    front = front.next;
+    back = back.next!;
+  }
+  back.next = back.next!.next;
+  return start.next;
+}
+
+# longest-way
++Node
+
+function longestWay(root: Node | null): number {
+  let best = 0;
+  function deep(node: Node | null): number {
+    if (node === null) return 0;
+    const left = deep(node.left), right = deep(node.right);
+    best = Math.max(best, left + right);
+    return 1 + Math.max(left, right);
+  }
+  deep(root);
+  return best;
+}
+
+# shared-boss
++Node
+
+function find(node: Node | null, first: number, second: number): Node | null {
+  if (node === null || node.value === first || node.value === second) return node;
+  const left = find(node.left, first, second), right = find(node.right, first, second);
+  if (left !== null && right !== null) return node;
+  return left !== null ? left : right;
+}
+
+function sharedBoss(root: Node | null, first: number, second: number): number {
+  return find(root, first, second)!.value;
+}
+
+# tree-rows
++Node
+
+function treeRows(root: Node | null): number[][] {
+  const rows: number[][] = [];
+  let waiting: Node[] = root === null ? [] : [root];
+  while (waiting.length > 0) {
+    const row: number[] = [], next: Node[] = [];
+    for (const node of waiting) {
+      row.push(node.value);
+      if (node.left !== null) next.push(node.left);
+      if (node.right !== null) next.push(node.right);
+    }
+    rows.push(row);
+    waiting = next;
+  }
+  return rows;
+}
+
+# most-common
+type Entry = { value: number; count: number };
+
+function worse(a: Entry, b: Entry): boolean {
+  return a.count !== b.count ? a.count < b.count : a.value > b.value;
+}
+
+function push(heap: Entry[], entry: Entry): void {
+  heap.push(entry);
+  let i = heap.length - 1;
+  while (i > 0) {
+    const up = (i - 1) >> 1;
+    if (!worse(heap[i], heap[up])) break;
+    [heap[up], heap[i]] = [heap[i], heap[up]];
+    i = up;
+  }
+}
+
+function pop(heap: Entry[]): Entry {
+  const top = heap[0], last = heap.pop()!;
+  if (heap.length === 0) return top;
+  heap[0] = last;
+  let i = 0;
+  while (true) {
+    let worst = i;
+    for (const down of [2 * i + 1, 2 * i + 2]) {
+      if (down < heap.length && worse(heap[down], heap[worst])) worst = down;
+    }
+    if (worst === i) return top;
+    [heap[i], heap[worst]] = [heap[worst], heap[i]];
+    i = worst;
+  }
+}
+
+function mostCommon(values: number[], k: number): number[] {
+  const counts = new Map<number, number>();
+  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+  const best: Entry[] = [];
+  for (const [value, count] of counts) {
+    push(best, { value, count });
+    if (best.length > k) pop(best);
+  }
+  const out: number[] = [];
+  while (best.length > 0) out.push(pop(best).value);
+  return out.reverse();
+}
+
+# running-middle
+function push(heap: number[], value: number): void {
+  heap.push(value);
+  let i = heap.length - 1;
+  while (i > 0) {
+    const up = (i - 1) >> 1;
+    if (heap[up] <= heap[i]) break;
+    [heap[up], heap[i]] = [heap[i], heap[up]];
+    i = up;
+  }
+}
+
+function pop(heap: number[]): number {
+  const top = heap[0], last = heap.pop()!;
+  if (heap.length === 0) return top;
+  heap[0] = last;
+  let i = 0;
+  while (true) {
+    let least = i;
+    for (const down of [2 * i + 1, 2 * i + 2]) {
+      if (down < heap.length && heap[down] < heap[least]) least = down;
+    }
+    if (least === i) return top;
+    [heap[i], heap[least]] = [heap[least], heap[i]];
+    i = least;
+  }
+}
+
+function runningMiddle(values: number[]): number[] {
+  // The small half is kept as minuses, so its biggest is on top.
+  const small: number[] = [], big: number[] = [], out: number[] = [];
+  for (const value of values) {
+    push(small, -value);
+    push(big, -pop(small));
+    if (big.length > small.length) push(small, -pop(big));
+    out.push(small.length > big.length ? 0 - small[0] : (big[0] - small[0]) / 2);
+  }
+  return out;
+}
 `;

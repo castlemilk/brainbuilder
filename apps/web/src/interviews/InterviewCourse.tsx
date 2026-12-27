@@ -54,7 +54,7 @@ function LessonRow({ id, done, next, onNavigate }: { id: string; done: boolean; 
   const one = lessonOf(id);
   return <li><RouteLink className="iv-lesson" data-done={done || undefined} data-next={next || undefined} to={`${interviewsHref}/lessons/${id}`} onNavigate={onNavigate}><i aria-hidden="true">{done && <Check size={18} strokeWidth={3.5} />}</i><span><strong>{one.title}</strong><small>{done ? "Done" : `Lesson, ${minutes(one.minutes)}`}</small></span></RouteLink></li>;
 }
-const icons = { stack: "stacks", search: "searching", intervals: "greedy", hash: "remember", pointers: "two-fingers", window: "sliding-window", totals: "ranges" } as const satisfies Record<Pattern["id"], TopicId>;
+const icons = { links: "chains", trees: "trees", heap: "heaps", stack: "stacks", search: "searching", intervals: "greedy", hash: "remember", pointers: "two-fingers", window: "sliding-window", totals: "ranges" } as const satisfies Record<Pattern["id"], TopicId>;
 const ways = [["lines", "Lines", "Put the lines in order"], ["plan", "Plan", "Write it with the plan"], ["round", "Alone", "A practice round"]] as const;
 function Approach({ one, state, courses, next, open, onNavigate }: { one: Pattern; state: Interviews; courses: Courses; next?: Step; open: boolean; onNavigate: Navigate }) {
   const steps = stepsFor(one.id), done = steps.filter((step) => isDone(step, state, courses)).length;

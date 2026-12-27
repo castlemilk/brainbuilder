@@ -4,7 +4,7 @@ const bookings = (count: number, wide: number, long: number, seed = 7) => { cons
 /** Piles, halving and things that overlap. */
 export const orderProblems = [
   make({
-    id: "backwards-sums", title: "Sums written backwards", category: "Stacks", difficulty: "Medium", fn: "workOut", takes: ["tokens"],
+    id: "backwards-sums", title: "Sums written backwards", category: "Stacks & Queues", difficulty: "Medium", fn: "workOut", takes: ["tokens"],
     ask: "Each sign comes after the two things it works on, so “3 4 +” is 7. Work out the answer.",
     exactly: "Given a list of pieces, each a whole number or one of + - * /, return the value. A sign works on the two values just before it, with the earlier one on the left, and its answer takes their place. Dividing drops anything after the point, so −7 / 2 is −3. The list always makes sense, and nothing’s ever divided by 0.",
     limits: ["1 ≤ tokens.length ≤ 10,000", "Every value on the way is between −1,000,000,000 and 1,000,000,000"],
@@ -50,7 +50,7 @@ export const orderProblems = [
     return pile[0]`,
   }),
   make({
-    id: "biggest-poster", title: "The biggest poster", category: "Stacks", difficulty: "Hard", fn: "biggestPoster", takes: ["heights"],
+    id: "biggest-poster", title: "The biggest poster", category: "Stacks & Queues", difficulty: "Hard", fn: "biggestPoster", takes: ["heights"],
     ask: "Boards of different heights stand side by side. What’s the biggest rectangle you could stick on them without it going over the top?",
     exactly: "Given the heights of boards that are each 1 wide and stand side by side, return the area of the largest upright rectangle that fits entirely on them. It can cover any number of boards in a row, and it can only be as tall as the shortest of those. Return 0 if there are no boards.",
     limits: ["0 ≤ heights.length ≤ 50,000", "Every height is between 0 and 10,000"],

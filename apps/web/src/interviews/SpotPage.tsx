@@ -1,4 +1,4 @@
-import { costs, nextUnseen, optionsFor, pattern, spotted, type Choice, type PatternId, type Unseen } from "@brainbuilder/courseware/kit";
+import { costs, costsNear, nextUnseen, optionsFor, pattern, spotted, type Choice, type PatternId, type Unseen } from "@brainbuilder/courseware/kit";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ActionLink, Button } from "../design/components";
 import { Choices, Rich } from "../design/course";
@@ -16,9 +16,8 @@ function approaches(one: Unseen, fits: PatternId, why: string): Choice[] {
     return { text: named(id), why: tempting ?? (id === one.fits && fits !== one.fits ? "That was the way before the change. Read what’s different." : "Read it again. What does it make you do over and over?") };
   });
 }
-const near = (time: string) => { const at = costs.indexOf(time as (typeof costs)[number]); return costs.filter((cost, i) => cost === time || (cost !== "O(n log w)" && Math.abs(i - at) <= 2)).slice(0, 4); };
-const because: Partial<Record<string, string>> = { "O(1)": "One step, however much there is.", "O(log n)": "Each look halves what’s left.", "O(n)": "One pass, with a step or two for each thing.", "O(n log w)": "Each check’s a walk, and halving takes about log w checks. Here w is how far apart the smallest and biggest answers could be.", "O(n log n)": "Putting them in order costs that much. The walk after it is only O(n).", "O(n²)": "A walk along the list for each one you hold." };
-const costChoices = (one: Unseen): Choice[] => near(one.time).map((cost) => cost === one.time ? { text: cost, right: true, why: one.time === "O(1)" && one.fits === "totals" ? "Once the totals are made, each answer is one take away. Making them is O(n), and you do that once." : because[one.time]! } : { text: cost, why: costs.indexOf(cost) < costs.indexOf(one.time) ? "That’s quicker than it can be. What do you have to look at?" : "That’s the slow way. Count what your way does for each thing." });
+const because: Partial<Record<string, string>> = { "O(1)": "One step, however much there is.", "O(log n)": "Each look halves what’s left.", "O(n)": "One pass, with a step or two for each thing.", "O(n log w)": "Each check’s a walk, and halving takes about log w checks. Here w is how far apart the smallest and biggest answers could be.", "O(n log k)": "Each one goes through a heap that only holds k of them, and that’s about log k steps.", "O(n log n)": "Putting them in order costs that much. The walk after it is only O(n).", "O(n²)": "A walk along the list for each one you hold." };
+const costChoices = (one: Unseen): Choice[] => costsNear(one.time).map((cost) => cost === one.time ? { text: cost, right: true, why: one.time === "O(1)" && one.fits === "totals" ? "Once the totals are made, each answer is one take away. Making them is O(n), and you do that once." : because[one.time]! } : { text: cost, why: costs.indexOf(cost) < costs.indexOf(one.time) ? "That’s quicker than it can be. What do you have to look at?" : "That’s the slow way. Count what your way does for each thing." });
 
 /** A few questions in a row with nothing to say what they're about, because that's how they come. */
 export function SpotPage({ onNavigate }: { onNavigate: Navigate }) {
