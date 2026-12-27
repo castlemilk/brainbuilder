@@ -6,6 +6,7 @@ import { partnerSteps, runsFrom } from "./lessons-hash";
 import { tankSteps, writeSteps } from "./lessons-pointers";
 import { squeezeSteps } from "./lessons-window";
 import { bestFew, halves } from "./lessons-heap";
+import { addressOf, countLetters, groundwork, halvings, joinedSteps } from "./lessons-basics";
 import { bestTo, endingAt } from "./lessons-build";
 import { dampDays } from "./lessons-graphs";
 import { biggestFirst, hopSteps } from "./lessons-greedy";
@@ -53,6 +54,10 @@ describe("questions with nothing to say what they're about", () => {
   });
 });
 
+it("the basics go somewhere, each once", () => {
+  expect(new Set(groundwork.map((one) => one.lesson)).size).toBe(groundwork.length);
+  for (const one of groundwork) expect(one.course === "here" ? codingInterviews.lessons.some(({ id }) => id === one.lesson) : algorithmLesson(one.lesson), one.lesson).toBeTruthy();
+});
 describe("numbers the lessons quote", () => {
   it("rules out what won't fit in a second", () => {
     expect([10, 20, 100, 400, 5000, 100_000, 1_000_000].map((size) => affords(size).at(-1))).toEqual(["O(2ⁿ)", "O(2ⁿ)", "O(n³)", "O(n³)", "O(n²)", "O(n log n)", "O(n log n)"]);
@@ -65,6 +70,7 @@ describe("numbers the lessons quote", () => {
     expect(wayUp({ v: "a", l: { v: "b", l: { v: "c" }, r: { v: "d" } } }).at(-1)).toEqual({ id: "a", left: 2, right: 0, up: 3, best: 2 });
     expect(bestFew([6, 2, 9, 4, 7, 1], 3).at(-1)).toEqual({ value: 1, kept: [6, 7, 9], out: 1 });
     expect(halves([5, 2, 8, 9]).map((one) => one.middle)).toEqual([5, 3.5, 5, 6.5]);
+    expect([0, 3].map(addressOf)).toEqual([800, 824]); expect([1, 16, 1000, 1024, 1_000_000].map(halvings)).toEqual([0, 4, 9, 10, 19]); expect(joinedSteps(100_000)).toBeGreaterThan(1_000_000_000); expect(countLetters("banana").at(-1)).toEqual({ b: 1, a: 3, n: 2 });
     expect(dampDays([[2, 1, 1, 1], [1, 0, 1, 1], [1, 1, 1, 2]]).at(-1)).toEqual([[0, 1, 2, 2], [1, -2, 2, 1], [2, 2, 1, 0]]);
     expect(choosing(3).filter((one) => one.way.length === 3).map((one) => one.way)).toEqual(["yyy", "yyn", "yny", "ynn", "nyy", "nyn", "nny", "nnn"]);
     expect(bestTo([7, 2, 3, 9, 1])).toEqual([7, 7, 10, 16, 16]); expect(endingAt([5, 2, 8, 6, 3, 6])).toEqual([1, 1, 2, 2, 2, 3]);
