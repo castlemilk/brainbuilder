@@ -178,7 +178,7 @@ const sequenceCursors: KitLesson = {
         { ask: "4 or 2?", choices: take("b", "2 goes. The first line’s finger hasn’t moved, because nobody left it.", "4 can wait. There’s still a 2 out here.") },
         { ask: "4 or 4. It’s a tie.", choices: [
           { text: "Take one from the first line", right: true, why: "One goes and the other stays for next time. Always taking the first line’s on a tie keeps equals in the order they came." },
-          { text: "Let both 4s through and move both", why: "It’d come out right here, but it’s a second rule you don’t need, and it breaks when a line has two 4s in a row." },
+          { text: "Let both 4s through and move both", why: "They’d come out in order, but it’s a second rule you don’t need. Taking one at a time already handles it." },
           { text: "Let one through and skip the other", why: "Then a real person’s vanished. Both 4s are in the line, so both have to come out." },
         ] },
         { ask: "4 or 4 again.", choices: take("tie", "Same rule, same line. Now the first line’s empty.", "It’d be sorted, but you’ve changed your rule for ties halfway through.") },
