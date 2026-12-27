@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 const { readWebSource } = require("../../scripts/web-source") as { readWebSource(file: string, text: string): string };
 const web = (name: string) => resolve(__dirname, "../../../web/src", name);
@@ -26,7 +27,26 @@ it("lets the phone say how big a page is and how much room its edges need", () =
   expect(readWebSource(web("index.css"), ".a { height: 100dvh; padding-top: env(safe-area-inset-top); }")).toBe(".a { height: calc(var(--dvh, 1dvh) * 100); padding-top: var(--phone-top, 0px); }");
 });
 
-it("touches nothing outside the web app", () => {
+it("packs in what our own packages fetch later, and nothing else about them", () => {
+  const file = resolve(__dirname, "../../../../packages/learning-model/src/here/sets/index.ts");
+  expect(readWebSource(file, `const a = () => import("./trees").then((file) => file.problems), b = "100vh"; type C = typeof import("./c");`))
+    .toBe(`const a = () => Promise.resolve().then(() => require("./trees")).then((file) => file.problems), b = "100vh"; type C = typeof import("./c");`);
+});
+
+it("leaves nothing to fetch later in any file the phone could show, because one is enough to stop the app being packed", () => {
+  const repo = resolve(__dirname, "../../../.."), folders = ["apps/web/src", ...readdirSync(resolve(repo, "packages")).map((name) => `packages/${name}/src`)], left: string[] = [];
+  let packed = 0;
+  for (const folder of folders) for (const name of readdirSync(resolve(repo, folder), { recursive: true }) as string[]) {
+    if (!/\.tsx?$/.test(name) || /\.(test|spec)\.tsx?$/.test(name)) continue;
+    const text = readFileSync(resolve(repo, folder, name), "utf8"), read = readWebSource(resolve(repo, folder, name), text);
+    if (read !== text && read.includes("Promise.resolve().then(() => require(")) packed += 1;
+    if (/(?:=>|await|return|\(|,|=)\s*import\(/.test(read)) left.push(`${folder}/${name}`);
+  }
+  expect(left).toEqual([]);
+  expect(packed).toBeGreaterThan(2);
+});
+
+it("touches nothing outside the web app and our packages", () => {
   const text = `const A = () => import("./a"); .b { height: 100vh }`;
   expect(readWebSource(resolve(__dirname, "Bench.tsx"), text)).toBe(text);
 });

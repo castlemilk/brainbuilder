@@ -5,7 +5,7 @@
 - **App name:** Brainbuilder
 - **Bundle identifier:** `com.brainbuilder.app`
 - **Version:** `1.0`
-- **Source build number:** `4`
+- **Source build number:** `5`
 - **Platforms:** iOS and iPadOS; Android is configured in parallel
 - **Orientation:** Portrait
 - **Tablet support:** Enabled

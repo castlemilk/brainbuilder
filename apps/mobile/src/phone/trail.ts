@@ -23,7 +23,7 @@ export type Move =
   | { do: "tab"; url: string }
   | { do: "change"; url: string; id: string }
   | { do: "back" }
-  /** Out of a lesson, however many were read one after another, to the page the first was opened from. */
+  /** Out of a lesson, however many were read one after another, to the page the first was opened from, or to a test that's still going. */
   | { do: "close" };
 export function move(trail: Trail, step: Move): Trail {
   switch (step.do) {
@@ -32,7 +32,7 @@ export function move(trail: Trail, step: Move): Trail {
       return at(trail).url === step.url && !step.id ? trail : [...trail, { ...stop(step.url), ...(step.id ? { id: step.id } : {}) }] as unknown as Trail;
     case "tab": return at(trail).url === step.url ? trail : start(step.url);
     case "change": return trail.map((one) => (one.id === step.id ? { ...one, url: step.url } : one)) as unknown as Trail;
-    case "close": { let left = trail; while (left.length > 1 && takesTheScreen(at(left).url)) left = move(left, { do: "back" }); return left === trail ? move(trail, { do: "back" }) : left; }
+    case "close": { let left = move(trail, { do: "back" }); if (takesTheScreen(at(trail).url)) while (left.length > 1 && takesTheScreen(at(left).url) && !hasPagesOfItsOwn(at(left).url)) left = move(left, { do: "back" }); return left; }
     case "back": return trail.length > 1 ? (trail.slice(0, -1) as unknown as Trail) : at(trail).url === "/" ? trail : start();
   }
 }
@@ -50,6 +50,8 @@ export function tabFor(url: string): TabId | undefined {
 /** A lesson, a machine or a game has the whole screen, with its own way out. A browser test holds this to what the pages do. */
 export function takesTheScreen(url: string) {
   const { path, asks } = split(url);
-  return /^\/build\/[^/]+$/.test(path) || /^\/courses\/[^/]+\/lessons\/[^/]+$/.test(path) || !!findCodingProblem(path.replace(/^\/practice\//, "")) || /^\/practice\/[^/]+\/(lines|plan)$/.test(path) || /^\/interviews\/(spot|round(\/[^/]+)?)$/.test(path) || path === "/workspace" || path === "/learn/scroll"
+  return /^\/build\/[^/]+$/.test(path) || /^\/courses\/[^/]+\/lessons\/[^/]+$/.test(path) || !!findCodingProblem(path.replace(/^\/practice\//, "")) || /^\/practice\/[^/]+\/(lines|plan)$/.test(path) || /^\/interviews\/(spot|about-you|mock|(round|test|friend)(\/[^/]+)?)$/.test(path) || path === "/workspace" || path === "/learn/scroll"
     || (path === "/learn" && asks.get("start") === "1" && !asks.has("game")) || (path === "/play" && (asks.get("game") === "fort" || isBenchGame(asks.get("game") ?? undefined)));
 }
+/** A test's questions, an interview's problem and a friend's notes are opened from a page that has the whole screen too. Closing one goes back to it. */
+const hasPagesOfItsOwn = (url: string) => /^\/interviews\/(about-you|mock|test|friend(\/[^/]+)?)$/.test(split(url).path);
