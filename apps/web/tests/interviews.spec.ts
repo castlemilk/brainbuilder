@@ -92,7 +92,10 @@ test("the real thing: a timed test, questions about you, a whole interview and a
   await page.goto("/interviews/test"); await expect(page.getByRole("heading", { level: 1, name: "Pick a test" })).toBeVisible(); await picture(page, info, "tests", true);
   await page.getByRole("button", { name: "Start A first call" }).click(); await picture(page, info, "test-board", true);
   // The questions weren't on the page's first load, so this fetches them.
-  await page.locator(".iv-board a").first().click(); await expect(page.getByRole("button", { name: "Check it" })).toBeAttached(); await expect(page.locator(".wb-read")).toContainText(/Given|Return|return/); await picture(page, info, "test-problem");
+  await page.locator(".iv-board a").first().click(); await expect(page.locator(".wb-read")).toContainText(/Given|Return|return/); await picture(page, info, "test-problem");
+  // A phone shows one part at a time, so the code is a tap away.
+  const code = page.locator(".wb-panes").getByRole("button", { name: "Code", exact: true }); if (await code.isVisible()) await code.click();
+  await expect(page.getByRole("button", { name: "Check it" })).toBeVisible(); await picture(page, info, "test-code");
   await page.getByRole("link", { name: /Back to the questions/ }).click(); await page.getByRole("button", { name: "Finish early" }).click(); await page.getByRole("button", { name: "Yes, finish" }).click(); await picture(page, info, "test-end", true);
   await page.goto("/interviews/about-you"); await page.locator(".iv-story > summary").first().click(); await page.getByRole("textbox", { name: /What did you do/ }).fill("I sat with them for a morning, and saw it fail."); await picture(page, info, "stories", true);
   await page.getByRole("button", { name: "Ask me one" }).click(); await page.getByRole("button", { name: "I’ve said it" }).click(); await picture(page, info, "about-you", true);
