@@ -21,12 +21,12 @@ const approach = (id: Parameters<typeof pattern>[0]) => pick(new RegExp(`^${patt
 it("shows the way there, with one thing to do next", async () => {
   open("/courses/coding-interviews");
   expect(await screen.findByRole("heading", { level: 1, name: "Coding interviews" })).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /^Start/ })).toHaveAttribute("href", "/courses/coding-interviews/lessons/what-theyre-listening-for");
+  expect(screen.getByText("Start").closest("a")).toHaveAttribute("href", "/courses/coding-interviews/lessons/what-theyre-listening-for");
   for (const one of patterns) expect(screen.getAllByText(one.name).length).toBeGreaterThan(0);
   act(() => { for (const id of ["what-theyre-listening-for", "what-you-can-afford", "seen-it-before"]) changeCourses((all) => finishLesson(all, lessonKey(codingInterviews.id, id))); });
   expect(screen.getByText("Every line’s there. Put them in order.")).toBeInTheDocument();
   // Everything written for an approach is there to try, and so are the basics.
-  expect(screen.getAllByText(/^\d+ more that wants? this$/)).toHaveLength(patterns.length); expect(screen.getByRole("link", { name: "Text is a row of letters", hidden: true })).toHaveAttribute("href", "/courses/coding-interviews/lessons/text-is-a-row");
+  expect(screen.getAllByText(/^\d+ more that wants? this$/)).toHaveLength(patterns.length); expect(screen.getByText("Text is a row of letters").closest("a")).toHaveAttribute("href", "/courses/coding-interviews/lessons/text-is-a-row");
   expect(emptyCourses().words).toEqual([]);
 });
 
