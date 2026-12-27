@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { getLessons, getProgress, learningChanged } from "../adaptive/store";
 import { getCourses } from "../courses/store";
 import { readDPWorkshop } from "../dp/dp-storage";
+import { listed } from "../lib/listed";
 import { readEnrollment } from "../paths/enrollment";
 import { readPracticeProgress } from "../practice/storage";
 import { getWorkshop } from "../workshop/store";
@@ -123,7 +124,6 @@ export function useHistory(now: number): History {
 export const wholeRecord = (history: History) => ({ things: history.done.length, machines: history.done.filter((one) => one.kind === "machine").length, courses: history.courses, again: history.again });
 
 const kinds: Record<DoneKind, [one: string, many: string]> = { machine: ["machine", "machines"], lesson: ["lesson", "lessons"], workshop: ["workshop", "workshops"], problem: ["problem", "problems"], idea: ["short lesson", "short lessons"] };
-const list = new Intl.ListFormat("en", { type: "conjunction" });
 /** "2 machines and 5 lessons" */
-export const countDone = (done: readonly Done[]) => list.format((Object.keys(kinds) as DoneKind[]).flatMap((kind) => { const count = done.filter((one) => one.kind === kind).length; return count ? [`${count} ${kinds[kind][count === 1 ? 0 : 1]}`] : []; }));
+export const countDone = (done: readonly Done[]) => listed((Object.keys(kinds) as DoneKind[]).flatMap((kind) => { const count = done.filter((one) => one.kind === kind).length; return count ? [`${count} ${kinds[kind][count === 1 ? 0 : 1]}`] : []; }));
 export const kindName = (kind: DoneKind) => { const [one] = kinds[kind]; return one[0].toUpperCase() + one.slice(1); };

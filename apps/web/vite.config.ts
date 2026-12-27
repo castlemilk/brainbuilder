@@ -35,7 +35,8 @@ export default defineConfig({
     environment: "jsdom",
     // Limit simultaneous DOMs on shared runners. Long keyboard journeys render multiple screens.
     maxWorkers: 3,
-    testTimeout: 20_000,
+    // The longest take 14 seconds on a quiet runner, and the runners share a machine that can be three times slower.
+    testTimeout: 60_000,
     // Node 26 exposes an unconfigured localStorage that shadows jsdom's storage.
     execArgv: process.allowedNodeEnvironmentFlags.has("--no-experimental-webstorage") ? ["--no-experimental-webstorage"] : [],
     setupFiles: "./src/vitest.setup.ts",
