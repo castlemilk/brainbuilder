@@ -8,9 +8,10 @@ import {
 } from "@brainbuilder/learning-model";
 import { isLessonMode } from "./lesson-modes";
 
+type InterviewPage = "spot" | "round" | "test" | "mock" | "friend" | "about-you";
 export type AppRoute =
   | { name: "practice"; problemId?: string; way?: "lines" | "plan" }
-  | { name: "interviews"; page: "spot" | "round"; problemId?: string }
+  | { name: "interviews"; page: InterviewPage; problemId?: string }
   | { name: "home" }
   | { name: "build"; machineId: string }
   | { name: "shelf"; machineId?: string; retune: boolean }
@@ -62,7 +63,7 @@ export function readRoute(): AppRoute {
   // The same problem with some help: its lines to put in order, or its plan to write from.
   if (/^\/practice\/[^/]+\/(lines|plan)$/.test(pathname)) { const [, , id, way] = pathname.split("/"); return { name: "practice", problemId: decodeSegment(id), way: way as "lines" | "plan" }; }
   if (pathname === "/interviews") return { name: "course", courseId: "coding-interviews" };
-  if (pathname === "/interviews/spot" || /^\/interviews\/round(\/[^/]+)?$/.test(pathname)) { const [, , page, id] = pathname.split("/"); return { name: "interviews", page: page as "spot" | "round", problemId: id && decodeSegment(id) }; }
+  if (/^\/interviews\/(spot|about-you|mock|(round|test|friend)(\/[^/]+)?)$/.test(pathname)) { const [, , page, id] = pathname.split("/"); return { name: "interviews", page: page as InterviewPage, problemId: id && decodeSegment(id) }; }
   if (pathname === "/practice" || pathname.startsWith("/practice/"))
     return {
       name: "practice",

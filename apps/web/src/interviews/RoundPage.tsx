@@ -20,7 +20,7 @@ const saidMinutes = (count: number) => (count === 1 ? "1 minute" : `${count} min
 const worse = (a: How, b: How): How => (a === "looked" || b === "looked" ? "looked" : a === "nudged" || b === "nudged" ? "nudged" : "alone");
 
 /** It counts up and never down. It's there to be noticed afterwards. */
-function Clock({ from }: { from: number }) {
+export function Clock({ from }: { from: number }) {
   const [minutes, setMinutes] = useState(() => minutesSince(from));
   useEffect(() => { const timer = window.setInterval(() => setMinutes(minutesSince(from)), 5000); return () => window.clearInterval(timer); }, [from]);
   return <p className="iv-clock"><Clock3 size={19} aria-hidden="true" /><span className="sr-only">So far: </span>{minutes} min</p>;
@@ -37,17 +37,19 @@ export function RoundPage({ problem, onNavigate }: { problem: CodingProblem; onN
   const talk = talks[problem.id], fits = patternOfProblem(problem.id)!.id;
   // One that was left in the middle carries on. A new one starts from an empty page, whatever was written last time.
   const [begun] = useState(() => { const { open } = getInterviews(); if (open?.problem === problem.id) return open; const start = problemWork(problem).start; for (const language of languages) saveDraft(`round.${problem.id}`, language, start[language]); return { problem: problem.id, stage: 0, startedAt: Date.now(), how: "alone" as How }; });
+  // Part of a whole interview: nobody offers four ways to choose from there, and it goes back when it’s done.
+  const [mock] = useState(() => getInterviews().openMock?.problem === problem.id);
   const [stage, setStage] = useState(Math.min(begun.stage, stages - 2)), [how, setHow] = useState<How>(begun.how), [finished, setFinished] = useState<{ minutes: number; due: number }>();
   const page = useRef<HTMLElement>(null), moved = useRef(false);
   useEffect(() => { document.title = `Practice round: ${problem.title} — Brainbuilder`; }, [problem]);
   useEffect(() => { if (!finished) changeInterviews((state) => openRound(state, { problem: problem.id, stage, startedAt: begun.startedAt, how })); }, [stage, how, finished, begun, problem.id]);
   useEffect(() => { if (!moved.current) return; page.current?.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true }); window.scrollTo?.({ top: 0 }); }, [stage]);
   const go = (next: number) => { moved.current = true; setStage(next); }, helped = (more: How) => setHow((now) => worse(now, more));
-  function finish() { const minutes = minutesSince(begun.startedAt), now = Date.now(); changeInterviews((state) => roundDone(state, problem.id, how, minutes, now)); countToday(); setFinished({ minutes, due: getInterviews().rounds[problem.id].due }); go(4); }
+  function finish() { const minutes = minutesSince(begun.startedAt), now = Date.now(); changeInterviews((state) => roundDone(state, problem.id, how, minutes, now)); countToday(); if (mock) { changeInterviews((state) => (state.openMock ? { ...state, openMock: { ...state.openMock, stage: 3 } } : state)); onNavigate("/interviews/mock"); return; } setFinished({ minutes, due: getInterviews().rounds[problem.id].due }); go(4); }
   if (stage === 2) return <Write problem={problem} talk={talk} startedAt={begun.startedAt} how={how} onHelped={helped} onDone={() => go(3)} onNavigate={onNavigate} />;
-  return <Sheet ref={page} back={{ href: interviewsHref, label: "Leave the round. Your place is kept." }} steps={stages} current={stage} label="Part" aside={finished ? undefined : <Clock from={begun.startedAt} />} onNavigate={onNavigate}>
+  return <Sheet ref={page} back={{ href: mock ? "/interviews/mock" : interviewsHref, label: "Leave the round. Your place is kept." }} steps={stages} current={stage} label="Part" aside={finished ? undefined : <Clock from={begun.startedAt} />} onNavigate={onNavigate}>
     {stage === 0 && <Ask problem={problem} talk={talk} onNext={() => go(1)} />}
-    {stage === 1 && <Plan talk={talk} fits={fits} onSlip={() => helped("nudged")} onNext={() => go(2)} />}
+    {stage === 1 && <Plan bare={mock} talk={talk} fits={fits} onSlip={() => helped("nudged")} onNext={() => go(2)} />}
     {stage === 3 && <Say talk={talk} onNext={finish} />}
     {stage === 4 && finished && <End problem={problem} how={how} minutes={finished.minutes} days={daysUntil(finished.due, Date.now())} fits={fits} onNavigate={onNavigate} />}
   </Sheet>;
@@ -61,8 +63,9 @@ function Ask({ problem, talk, onNext }: { problem: CodingProblem; talk: Talk; on
       <ul className="iv-asks">{talk.asks.map(([ask, told], i) => <li key={ask}><button type="button" aria-expanded={asked.includes(i)} onClick={() => setAsked((all) => (all.includes(i) ? all : [...all, i]))}><Rich flat>{ask}</Rich></button>{asked.includes(i) && <p role="status"><Rich>{told}</Rich></p>}</li>)}</ul></section>
     <div className="ck-keys"><Button onClick={onNext}>I know what it’s asking<ArrowRight size={20} aria-hidden="true" /></Button></div></div>;
 }
-function Plan({ talk, fits, onSlip, onNext }: { talk: Talk; fits: PatternId; onSlip: () => void; onNext: () => void }) {
+function Plan({ bare, talk, fits, onSlip, onNext }: { bare?: boolean; talk: Talk; fits: PatternId; onSlip: () => void; onNext: () => void }) {
   const [at, setAt] = useState(0), slow = useMemo(() => costChoices(talk.slow.time, "Say that out loud first. It’s a real answer, and it shows what needs fixing.", "Count it. How much does it do for each one, and how many are there?", times), [talk]), which = useMemo(() => approaches(fits, talk), [fits, talk]);
+  if (bare) return <div className="iv-ask"><div><h1 tabIndex={-1}>How would you do it?</h1><p>Say all of this out loud, as if they’re across the table.</p></div><section className="ck-task"><ol className="wb-steps"><li>The slowest way that works, and what it costs.</li><li>What it does again and again.</li><li>What would stop it doing that.</li><li>Your plan, in two or three sentences.</li></ol></section><div className="ck-keys"><Button onClick={onNext}>Write it<ArrowRight size={20} aria-hidden="true" /></Button></div></div>;
   return <div className="iv-ask"><h1 tabIndex={-1}>How would you do it?</h1>
     <section className="ck-task"><p className="iv-slow"><strong>The slow way.</strong> <Rich>{talk.slow.way}</Rich></p><Choices ask="What does that cost?" choices={slow} onRight={() => setAt(1)} /></section>
     {at >= 1 && <section className="ck-task"><Choices ask="What would do better?" choices={which} onFirst={(right) => { if (!right) onSlip(); }} onRight={() => setAt(2)} /></section>}

@@ -84,3 +84,21 @@ test("a whole practice round", async ({ page }, info) => {
   await page.goto(`/courses/${codingInterviews.id}`);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
+
+test("the real thing: a timed test, questions about you, a whole interview and a friend's notes", async ({ page }, info) => {
+  test.setTimeout(150_000);
+  await page.goto(`/courses/${codingInterviews.id}`);
+  await page.getByRole("heading", { name: "The real thing" }).scrollIntoViewIfNeeded(); await picture(page, info, "real-thing");
+  await page.goto("/interviews/test"); await expect(page.getByRole("heading", { level: 1, name: "Pick a test" })).toBeVisible(); await picture(page, info, "tests", true);
+  await page.getByRole("button", { name: "Start A first call" }).click(); await picture(page, info, "test-board", true);
+  // The questions weren't on the page's first load, so this fetches them.
+  await page.locator(".iv-board a").first().click(); await expect(page.getByRole("button", { name: "Check it" })).toBeAttached(); await expect(page.locator(".wb-read")).toContainText(/Given|Return|return/); await picture(page, info, "test-problem");
+  await page.getByRole("link", { name: /Back to the questions/ }).click(); await page.getByRole("button", { name: "Finish early" }).click(); await page.getByRole("button", { name: "Yes, finish" }).click(); await picture(page, info, "test-end", true);
+  await page.goto("/interviews/about-you"); await page.locator(".iv-story > summary").first().click(); await page.getByRole("textbox", { name: /What did you do/ }).fill("I sat with them for a morning, and saw it fail."); await picture(page, info, "stories", true);
+  await page.getByRole("button", { name: "Ask me one" }).click(); await page.getByRole("button", { name: "I’ve said it" }).click(); await picture(page, info, "about-you", true);
+  await page.goto("/interviews/mock"); await picture(page, info, "mock", true); await page.getByRole("button", { name: "Start" }).click(); await page.getByRole("button", { name: "I’ve said it" }).click(); await page.getByRole("button", { name: "On to the problem" }).click();
+  await expect(page.getByRole("button", { name: "I know what it’s asking" })).toBeVisible(); await page.goto("/interviews/mock"); await page.getByRole("button", { name: "I’ve run out of time" }).click(); await page.getByRole("button", { name: "I’ve asked two" }).click();
+  for (const group of await page.locator(".iv-marks fieldset").all()) await group.getByRole("radio").nth(2).check({ force: true });
+  await picture(page, info, "marks", true); await page.getByRole("button", { name: "See what to work on" }).click(); await picture(page, info, "mock-end", true);
+  await page.goto("/interviews/friend"); await picture(page, info, "friend", true); await page.goto("/interviews/friend/best-days"); await expect(page.getByRole("heading", { name: "1. Read this out" })).toBeVisible(); await picture(page, info, "friend-notes", true);
+});

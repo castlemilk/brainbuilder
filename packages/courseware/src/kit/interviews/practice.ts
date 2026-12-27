@@ -1,4 +1,5 @@
 import { patterns, type PatternId, type Unseen } from "./patterns";
+import { wholeIsReadable, type Whole } from "./timed";
 import { unseen } from "./unseen";
 
 /** What somebody's done to get ready, and when each thing should come back. Kept on the device. */
@@ -9,7 +10,7 @@ type Again = { /** Good ones in a row. */ runs: number; at: number; due: number 
 export type RoundRecord = Again & { how: How; minutes: number };
 /** A round that's been started, so that closing the app in the middle doesn't lose it. */
 export type OpenRound = { problem: string; stage: number; startedAt: number; how: How };
-export type Interviews = {
+export type Interviews = Whole & {
   version: 1;
   /** Unseen questions answered. */ spots: Readonly<Record<string, Again>>;
   /** Problems done with the lines given. */ lines: Readonly<Record<string, number>>;
@@ -26,7 +27,7 @@ const isHow = (value: unknown): value is How => value === "alone" || value === "
 const isRound = (value: unknown): value is RoundRecord => isAgain(value) && "how" in value && isHow(value.how) && "minutes" in value && isTime(value.minutes);
 const isOpen = (value: unknown): value is OpenRound => isRecord(value) && typeof value.problem === "string" && isTime(value.stage) && isTime(value.startedAt) && isHow(value.how);
 const every = (value: unknown, good: (one: unknown) => boolean) => isRecord(value) && Object.values(value).every(good);
-export const interviewsAreReadable = (value: unknown): value is Interviews => isRecord(value) && value.version === 1 && every(value.spots, isAgain) && every(value.lines, isTime) && every(value.plan, isTime) && every(value.rounds, isRound) && (value.open === undefined || isOpen(value.open));
+export const interviewsAreReadable = (value: unknown): value is Interviews => isRecord(value) && value.version === 1 && every(value.spots, isAgain) && every(value.lines, isTime) && every(value.plan, isTime) && every(value.rounds, isRound) && (value.open === undefined || isOpen(value.open)) && wholeIsReadable(value);
 export const readInterviews = (value: unknown): Interviews => (interviewsAreReadable(value) ? value : emptyInterviews());
 
 /** Right first time comes back in 2, 7, then 21 days. A slip comes back today. */

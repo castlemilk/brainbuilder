@@ -1,4 +1,4 @@
-import { codingInterviews, nextStep, termsIn, wordsIn, answer, courseStanding, finishLesson, kitCourse, lessonKey, meetWord, openSection, sayBack, type KitCourse, type KitLesson } from "@brainbuilder/courseware/kit";
+import { algorithmLesson, algorithmsId, codingInterviews, groundwork, nextStep, termsIn, wordsIn, answer, courseStanding, finishLesson, kitCourse, lessonKey, meetWord, openSection, sayBack, type KitCourse, type KitLesson } from "@brainbuilder/courseware/kit";
 import { gamesFor, machine as findMachine } from "@brainbuilder/learning-model";
 import { ArrowRight, Check } from "../design/icons/glyphs";
 import { useEffect, useMemo, useState } from "react";
@@ -70,7 +70,9 @@ function Lesson({ course, lesson, onNavigate }: { course: KitCourse; lesson: Kit
   const [firstEver] = useState(() => courses.words.length === 0 && Object.keys(courses.lessons).every((one) => one === key) && !record?.doneAt);
   // In the interview course a lesson leads to writing something, and not straight to the next lesson.
   const step = course === codingInterviews ? nextStep(getInterviews(), (id) => id === lesson.id || lessonDone(courses, id), opening, Date.now()) : undefined;
-  const following = course.lessons[course.lessons.indexOf(lesson) + 1], next = step ? { to: hrefOf(step), title: saying(step).key, line: step.do === "lesson" ? "" : saying(step).line } : following && { to: `/courses/${course.id}/lessons/${following.id}`, title: following.title, line: "" };
+  // The basics are in an order of their own, and some of them are in the algorithms course.
+  const at = course === codingInterviews ? groundwork.findIndex((one) => one.course === "here" && one.lesson === lesson.id) : -1, basics = at >= 0 ? groundwork[at + 1] : undefined;
+  const following = course.lessons[course.lessons.indexOf(lesson) + 1], next = basics ? { to: `/courses/${basics.course === "here" ? course.id : algorithmsId}/lessons/${basics.lesson}`, title: (basics.course === "here" ? course.lessons.find((one) => one.id === basics.lesson) : algorithmLesson(basics.lesson))!.title, line: "" } : step ? { to: hrefOf(step), title: saying(step).key, line: step.do === "lesson" ? "" : saying(step).line } : following && { to: `/courses/${course.id}/lessons/${following.id}`, title: following.title, line: "" };
   return <CourseProvider value={surroundings}><LessonPlayer title={lesson.title} promise={`By the end you can ${lesson.promise}.`} picture={lesson.picture && <CoursePicture picture={lesson.picture} size={260} eager />}
     back={{ href: `/courses/${course.id}`, label: `Back to ${course.title}. Your place is kept.` }} notice={firstEver && <p className="ck-first">Underlined words open a small card. Try <Rich>{`[[${firstTerm(lesson)}|${surroundings.terms.get(firstTerm(lesson))?.word}]]`}</Rich>.</p>} opened={record?.doneAt ? 0 : (record?.section ?? 0)} onOpen={open} terms={course.terms} met={met} onNavigate={onNavigate}
     sections={lesson.sections.map((section) => ({ id: section.id, title: section.title, content: <Blocks blocks={section.blocks} /> }))}

@@ -1,4 +1,4 @@
-import { emptyInterviews, interviewsAreReadable, interviewsKey, lessonKey, patterns, readInterviews, codingInterviews, type Courses, type Interviews, type PatternId, type Step } from "@brainbuilder/courseware/kit";
+import { emptyInterviews, groundwork, interviewsAreReadable, interviewsKey, lessonKey, patterns, readInterviews, codingInterviews, type Courses, type Interviews, type PatternId, type Step } from "@brainbuilder/courseware/kit";
 import { useEffect, useState } from "react";
 import { learningChanged, loadValue, preserveUnreadable, saveValue } from "../adaptive/store";
 
@@ -24,3 +24,5 @@ export const lessonDone = (courses: Courses, lesson: string) => !!courses.lesson
 export const learnedIn = (courses: Courses): PatternId[] => patterns.filter((one) => lessonDone(courses, one.lesson)).map((one) => one.id);
 /** The lessons before the first approach. */
 export const opening = codingInterviews.lessons.map((one) => one.id).slice(0, codingInterviews.lessons.findIndex((one) => patterns.some((pattern) => pattern.lesson === one.id)));
+/** And the ones after the last approach. */
+export const closing = codingInterviews.lessons.map((one) => one.id).slice(1 + codingInterviews.lessons.map((one) => patterns.some((pattern) => pattern.lesson === one.id)).lastIndexOf(true)).filter((id) => !groundwork.some((one) => one.lesson === id));
