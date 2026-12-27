@@ -2,6 +2,9 @@ import { algorithmWords } from "../courses/algorithm-words";
 import type { KitCourse, KitLesson } from "../types";
 import { hashLesson } from "./lessons-hash";
 import { pointersLesson } from "./lessons-pointers";
+import { intervalsLesson } from "./lessons-intervals";
+import { searchLesson } from "./lessons-search";
+import { stackLesson } from "./lessons-stack";
 import { startLessons } from "./lessons-start";
 import { totalsLesson } from "./lessons-totals";
 import { windowLesson } from "./lessons-window";
@@ -10,9 +13,9 @@ export * from "./unseen";
 export * from "./talks";
 export * from "./practice";
 
-const lessons: readonly KitLesson[] = [...startLessons, hashLesson, pointersLesson, windowLesson, totalsLesson];
+const lessons: readonly KitLesson[] = [...startLessons, hashLesson, pointersLesson, windowLesson, totalsLesson, stackLesson, searchLesson, intervalsLesson];
 /** The words this course teaches, and where. */
-const words: Readonly<Record<string, string>> = { "hash-map": "seen-it-before", "two-pointers": "two-places-at-once", "sliding-window": "stretch-and-squeeze", "prefix-sum": "one-take-away-another" };
+const words: Readonly<Record<string, string>> = { "hash-map": "seen-it-before", "two-pointers": "two-places-at-once", "sliding-window": "stretch-and-squeeze", "prefix-sum": "one-take-away-another", stack: "waiting-on-top", queue: "waiting-on-top", "binary-search": "guess-and-halve" };
 /** The interview course: what they're listening for, then one lesson for each approach, on telling it apart, writing it and saying what it costs. */
 export const codingInterviews: KitCourse = {
   id: "coding-interviews", version: 1, title: "Coding interviews", subject: "Computer science", picture: "notes-and-phone",

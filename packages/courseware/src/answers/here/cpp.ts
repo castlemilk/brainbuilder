@@ -120,4 +120,99 @@ string smallestCover(const string& text, const string& wanted) {
   }
   return size > n ? "" : text.substr(from, size);
 }
+
+# backwards-sums
+int workOut(const vector<string>& tokens) {
+  vector<int> pile;
+  for (const string& token : tokens) {
+    if (token != "+" && token != "-" && token != "*" && token != "/") {
+      pile.push_back(stoi(token));
+      continue;
+    }
+    int right = pile.back();
+    pile.pop_back();
+    int left = pile.back();
+    pile.pop_back();
+    if (token == "+") pile.push_back(left + right);
+    else if (token == "-") pile.push_back(left - right);
+    else if (token == "*") pile.push_back(left * right);
+    else pile.push_back(left / right);
+  }
+  return pile[0];
+}
+
+# biggest-poster
+int biggestPoster(const vector<int>& heights) {
+  vector<int> waiting;
+  int best = 0, n = heights.size();
+  for (int i = 0; i <= n; i++) {
+    int height = i == n ? 0 : heights[i];
+    while (!waiting.empty() && heights[waiting.back()] >= height) {
+      int tall = heights[waiting.back()];
+      waiting.pop_back();
+      int left = waiting.empty() ? -1 : waiting.back();
+      best = max(best, tall * (i - left - 1));
+    }
+    waiting.push_back(i);
+  }
+  return best;
+}
+
+# smallest-boat
+int daysFor(const vector<int>& parcels, int limit) {
+  int used = 1, load = 0;
+  for (int parcel : parcels) {
+    if (load + parcel > limit) {
+      used++;
+      load = 0;
+    }
+    load += parcel;
+  }
+  return used;
+}
+
+int smallestBoat(const vector<int>& parcels, int days) {
+  int low = 0, high = 0;
+  for (int parcel : parcels) {
+    low = max(low, parcel);
+    high += parcel;
+  }
+  while (low < high) {
+    int mid = low + (high - low) / 2;
+    if (daysFor(parcels, mid) <= days) high = mid;
+    else low = mid + 1;
+  }
+  return low;
+}
+
+# join-bookings
+vector<vector<int>> joinBookings(vector<vector<int>> bookings) {
+  sort(bookings.begin(), bookings.end());
+  vector<vector<int>> out;
+  for (const vector<int>& one : bookings) {
+    if (!out.empty() && one[0] <= out.back()[1]) {
+      out.back()[1] = max(out.back()[1], one[1]);
+    } else {
+      out.push_back(one);
+    }
+  }
+  return out;
+}
+
+# rooms-needed
+int roomsNeeded(const vector<vector<int>>& meetings) {
+  vector<int> starts, ends;
+  for (const vector<int>& one : meetings) {
+    starts.push_back(one[0]);
+    ends.push_back(one[1]);
+  }
+  sort(starts.begin(), starts.end());
+  sort(ends.begin(), ends.end());
+  int ended = 0, most = 0, n = starts.size();
+  for (int i = 0; i < n; i++) {
+    while (ends[ended] <= starts[i]) ended++;
+    most = max(most, i + 1 - ended);
+  }
+  return most;
+}
 `;

@@ -16,8 +16,9 @@ function approaches(one: Unseen, fits: PatternId, why: string): Choice[] {
     return { text: named(id), why: tempting ?? (id === one.fits && fits !== one.fits ? "That was the way before the change. Read what’s different." : "Read it again. What does it make you do over and over?") };
   });
 }
-const near = (time: string) => { const at = costs.indexOf(time as (typeof costs)[number]); return [...new Set([Math.max(0, at - 1), at, Math.min(costs.length - 1, at + 1), Math.min(costs.length - 1, at + 2)])].map((i) => costs[i]); };
-const costChoices = (one: Unseen): Choice[] => near(one.time).map((cost) => cost === one.time ? { text: cost, right: true, why: one.time === "O(1)" ? "Once the totals are made, each answer is one take away. Making them is O(n), and you do that once." : one.time === "O(n²)" ? "A walk along the list for each one you hold." : "One pass, with a step or two for each thing." } : { text: cost, why: costs.indexOf(cost) < costs.indexOf(one.time) ? "That’s quicker than it can be. What do you have to look at?" : "That’s the slow way. Count what your way does for each thing." });
+const near = (time: string) => { const at = costs.indexOf(time as (typeof costs)[number]); return costs.filter((cost, i) => cost === time || (cost !== "O(n log w)" && Math.abs(i - at) <= 2)).slice(0, 4); };
+const because: Partial<Record<string, string>> = { "O(1)": "One step, however much there is.", "O(log n)": "Each look halves what’s left.", "O(n)": "One pass, with a step or two for each thing.", "O(n log w)": "Each check’s a walk, and halving takes about log w checks. Here w is how far apart the smallest and biggest answers could be.", "O(n log n)": "Putting them in order costs that much. The walk after it is only O(n).", "O(n²)": "A walk along the list for each one you hold." };
+const costChoices = (one: Unseen): Choice[] => near(one.time).map((cost) => cost === one.time ? { text: cost, right: true, why: one.time === "O(1)" && one.fits === "totals" ? "Once the totals are made, each answer is one take away. Making them is O(n), and you do that once." : because[one.time]! } : { text: cost, why: costs.indexOf(cost) < costs.indexOf(one.time) ? "That’s quicker than it can be. What do you have to look at?" : "That’s the slow way. Count what your way does for each thing." });
 
 /** A few questions in a row with nothing to say what they're about, because that's how they come. */
 export function SpotPage({ onNavigate }: { onNavigate: Navigate }) {
@@ -42,7 +43,7 @@ function Question({ one, last, onFirst, onNext }: { one: Unseen; last: boolean; 
   return <div className="iv-ask" ref={whole}>
     <h1 tabIndex={-1}>{one.ask}</h1>
     <div className="ck-task"><Choices ask="How would you go about it?" choices={first} onFirst={onFirst} onRight={() => on(1)} /></div>
-    {stage >= 1 && <div className="ck-task"><Choices ask="What would each go cost, if there are n of them?" choices={cost} onRight={() => on(2)} /></div>}
+    {stage >= 1 && <div className="ck-task"><Choices ask="What does it cost, if there are n of them?" choices={cost} onRight={() => on(2)} /></div>}
     {stage >= 2 && twist && <div className="ck-task iv-twist"><p className="iv-twist-ask"><strong>One thing changes.</strong> {one.twist!.ask}</p><Choices ask="Now what?" choices={twist} onRight={() => on(3)} /></div>}
     {stage >= end && <div className="ck-keys"><Button onClick={onNext}>{last ? "See how it went" : "Next question"}<ArrowRight size={20} aria-hidden="true" /></Button></div>}
   </div>;

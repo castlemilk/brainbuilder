@@ -126,4 +126,94 @@ public String smallestCover(String text, String wanted) {
   }
   return size > text.length() ? "" : text.substring(from, from + size);
 }
+
+# backwards-sums
+public int workOut(String[] tokens) {
+  Deque<Integer> pile = new ArrayDeque<>();
+  for (String token : tokens) {
+    if (!"+-*/".contains(token)) {
+      pile.push(Integer.parseInt(token));
+      continue;
+    }
+    int right = pile.pop(), left = pile.pop();
+    if (token.equals("+")) pile.push(left + right);
+    else if (token.equals("-")) pile.push(left - right);
+    else if (token.equals("*")) pile.push(left * right);
+    else pile.push(left / right);
+  }
+  return pile.pop();
+}
+
+# biggest-poster
+public int biggestPoster(int[] heights) {
+  Deque<Integer> waiting = new ArrayDeque<>();
+  int best = 0;
+  for (int i = 0; i <= heights.length; i++) {
+    int height = i == heights.length ? 0 : heights[i];
+    while (!waiting.isEmpty() && heights[waiting.peek()] >= height) {
+      int tall = heights[waiting.pop()];
+      int left = waiting.isEmpty() ? -1 : waiting.peek();
+      best = Math.max(best, tall * (i - left - 1));
+    }
+    waiting.push(i);
+  }
+  return best;
+}
+
+# smallest-boat
+private int daysFor(int[] parcels, int limit) {
+  int used = 1, load = 0;
+  for (int parcel : parcels) {
+    if (load + parcel > limit) {
+      used++;
+      load = 0;
+    }
+    load += parcel;
+  }
+  return used;
+}
+
+public int smallestBoat(int[] parcels, int days) {
+  int low = 0, high = 0;
+  for (int parcel : parcels) {
+    low = Math.max(low, parcel);
+    high += parcel;
+  }
+  while (low < high) {
+    int mid = low + (high - low) / 2;
+    if (daysFor(parcels, mid) <= days) high = mid;
+    else low = mid + 1;
+  }
+  return low;
+}
+
+# join-bookings
+public List<int[]> joinBookings(int[][] bookings) {
+  int[][] inOrder = bookings.clone();
+  Arrays.sort(inOrder, (a, b) -> a[0] - b[0]);
+  List<int[]> out = new ArrayList<>();
+  for (int[] one : inOrder) {
+    int[] last = out.isEmpty() ? null : out.get(out.size() - 1);
+    if (last != null && one[0] <= last[1]) last[1] = Math.max(last[1], one[1]);
+    else out.add(new int[] {one[0], one[1]});
+  }
+  return out;
+}
+
+# rooms-needed
+public int roomsNeeded(int[][] meetings) {
+  int[] starts = new int[meetings.length], ends = new int[meetings.length];
+  for (int i = 0; i < meetings.length; i++) {
+    starts[i] = meetings[i][0];
+    ends[i] = meetings[i][1];
+  }
+  Arrays.sort(starts);
+  Arrays.sort(ends);
+  int ended = 0, most = 0;
+  for (int i = 0; i < starts.length; i++) {
+    while (ends[ended] <= starts[i]) ended++;
+    most = Math.max(most, i + 1 - ended);
+  }
+  return most;
+}
 `;

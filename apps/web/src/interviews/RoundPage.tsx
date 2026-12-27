@@ -1,4 +1,4 @@
-import { daysUntil, openRound, optionsFor, pattern, patternOfProblem, roundDone, talks, unseen, type Choice, type Cost, type How, type PatternId, type Talk } from "@brainbuilder/courseware/kit";
+import { costs, daysUntil, openRound, optionsFor, pattern, patternOfProblem, roundDone, talks, unseen, type Choice, type Cost, type How, type PatternId, type Talk } from "@brainbuilder/courseware/kit";
 import { languages } from "@brainbuilder/courseware/runner";
 import type { CodingProblem } from "@brainbuilder/learning-model";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -29,7 +29,7 @@ function approaches(fits: PatternId, talk: Talk): Choice[] {
   const like = unseen.find((one) => one.fits === fits)!;
   return optionsFor(like).map((id) => id === fits ? { text: `**${pattern(id).name}.** ${pattern(id).does}.`, right: true, why: talk.clue } : { text: `**${pattern(id).name}.** ${pattern(id).does}.`, why: "It isn’t what’s slow about the slow way. What does that do again and again?" });
 }
-const costChoices = (right: Cost, why: string, wrong: string, among: readonly Cost[]): Choice[] => among.map((cost) => (cost === right ? { text: cost, right: true, why } : { text: cost, why: wrong }));
+const costChoices = (right: Cost, why: string, wrong: string, among: readonly Cost[]): Choice[] => (among.includes(right) ? among : costs.filter((cost) => cost === right || among.slice(1).includes(cost))).map((cost) => (cost === right ? { text: cost, right: true, why } : { text: cost, why: wrong }));
 const times: readonly Cost[] = ["O(log n)", "O(n)", "O(n log n)", "O(n²)"], rooms: readonly Cost[] = ["O(1)", "O(log n)", "O(n)", "O(n²)"];
 
 /** A whole question the way it goes in the room: ask, plan, write, then say what it costs. */

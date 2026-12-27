@@ -22,7 +22,7 @@ describe("the approaches", () => {
     for (const [id, talk] of Object.entries(talks)) {
       const { time } = findCodingProblem(id)!.complexity;
       if (id === "anagram-groups") continue; // Its page gives both ways, by word and by letter.
-      expect(time.replace("m + n", "n").replace("n + m", "n").startsWith(talk.time), `${id}: ${time} and ${talk.time}`).toBe(true);
+      expect(time.replace(/m \+ n|n \+ m|q/, "n").replace("log(n + 1)", "log n").startsWith(talk.time), `${id}: ${time} and ${talk.time}`).toBe(true);
       expect(costs.indexOf(talk.slow.time), id).toBeGreaterThanOrEqual(costs.indexOf(talk.time));
       expect(talk.asks.length).toBeGreaterThanOrEqual(3); expect(talk.plan.length).toBeGreaterThanOrEqual(3);
       for (const step of talk.plan) expect(step).not.toMatch(/[`*]|—/);

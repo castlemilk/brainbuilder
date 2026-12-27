@@ -120,4 +120,86 @@ function smallestCover(text: string, wanted: string): string {
   }
   return size === Infinity ? "" : text.slice(from, from + size);
 }
+
+# backwards-sums
+function workOut(tokens: string[]): number {
+  const pile: number[] = [];
+  for (const token of tokens) {
+    if (!["+", "-", "*", "/"].includes(token)) {
+      pile.push(Number(token));
+      continue;
+    }
+    const right = pile.pop()!, left = pile.pop()!;
+    if (token === "+") pile.push(left + right);
+    else if (token === "-") pile.push(left - right);
+    else if (token === "*") pile.push(left * right);
+    else pile.push(Math.trunc(left / right));
+  }
+  return pile[0];
+}
+
+# biggest-poster
+function biggestPoster(heights: number[]): number {
+  const waiting: number[] = [];
+  let best = 0;
+  for (let i = 0; i <= heights.length; i++) {
+    const height = i === heights.length ? 0 : heights[i];
+    while (waiting.length > 0 && heights[waiting.at(-1)!] >= height) {
+      const tall = heights[waiting.pop()!];
+      const left = waiting.length > 0 ? waiting.at(-1)! : -1;
+      best = Math.max(best, tall * (i - left - 1));
+    }
+    waiting.push(i);
+  }
+  return best;
+}
+
+# smallest-boat
+function smallestBoat(parcels: number[], days: number): number {
+  function daysFor(limit: number): number {
+    let used = 1, load = 0;
+    for (const parcel of parcels) {
+      if (load + parcel > limit) {
+        used++;
+        load = 0;
+      }
+      load += parcel;
+    }
+    return used;
+  }
+  let low = 0, high = 0;
+  for (const parcel of parcels) {
+    low = Math.max(low, parcel);
+    high += parcel;
+  }
+  while (low < high) {
+    const mid = low + Math.floor((high - low) / 2);
+    if (daysFor(mid) <= days) high = mid;
+    else low = mid + 1;
+  }
+  return low;
+}
+
+# join-bookings
+function joinBookings(bookings: number[][]): number[][] {
+  const inOrder = [...bookings].sort((a, b) => a[0] - b[0]), out: number[][] = [];
+  for (const [start, end] of inOrder) {
+    const last = out.at(-1);
+    if (last && start <= last[1]) last[1] = Math.max(last[1], end);
+    else out.push([start, end]);
+  }
+  return out;
+}
+
+# rooms-needed
+function roomsNeeded(meetings: number[][]): number {
+  const starts = meetings.map((one) => one[0]).sort((a, b) => a - b);
+  const ends = meetings.map((one) => one[1]).sort((a, b) => a - b);
+  let ended = 0, most = 0;
+  for (let i = 0; i < starts.length; i++) {
+    while (ends[ended] <= starts[i]) ended++;
+    most = Math.max(most, i + 1 - ended);
+  }
+  return most;
+}
 `;

@@ -4,7 +4,7 @@ import type { Words } from "../types";
  * The approaches interviews keep coming back to. Each has the name an interviewer would use, the lessons that teach it
  * properly, one lesson here on telling it apart and writing it, and problems to do alone, easiest first.
  */
-export const patternIds = ["hash", "pointers", "window", "totals"] as const;
+export const patternIds = ["hash", "pointers", "window", "totals", "stack", "search", "intervals"] as const;
 export type PatternId = (typeof patternIds)[number];
 export type Pattern = {
   id: PatternId;
@@ -20,13 +20,16 @@ export const patterns: readonly Pattern[] = [
   { id: "pointers", name: "Two pointers", does: "Two places in one list, moving by a rule", topic: "arrays", lesson: "two-places-at-once", first: ["array-indexing", "two-pointers", "technique-sequence-cursors"], problems: ["zeroes-last", "clean-palindrome", "merge-runs", "widest-tank", "three-that-cancel"] },
   { id: "window", name: "Sliding window", does: "A stretch that grows at one end and shrinks at the other", topic: "arrays", lesson: "stretch-and-squeeze", first: ["sliding-window", "technique-distinct-window"], problems: ["best-days", "distinct-window", "shortest-enough", "all-one-letter", "smallest-cover"] },
   { id: "totals", name: "Prefix sums", does: "Running totals, and one take away another", topic: "ranges", lesson: "one-take-away-another", first: ["technique-prefix-suffix"], problems: ["products-without-self", "stretch-totals"] },
+  { id: "stack", name: "Stack", does: "Keep things waiting, and take the newest first", topic: "stacks", lesson: "waiting-on-top", first: ["stack-queue-contracts", "technique-stack-nesting", "technique-monotonic-stack"], problems: ["balanced-brackets", "backwards-sums", "warmer-days", "minimum-stack", "biggest-poster"] },
+  { id: "search", name: "Binary search", does: "Halve what’s left, in a list or in the possible answers", topic: "searching", lesson: "guess-and-halve", first: ["binary-search-invariants", "binary-search-code", "technique-lower-bound"], problems: ["binary-first", "smallest-boat", "rotated-lookup"] },
+  { id: "intervals", name: "Sort the intervals", does: "Put starts or ends in order, then walk along once", topic: "greedy", lesson: "by-start-or-end", first: ["choose-sort", "greedy-intervals"], problems: ["join-bookings", "meeting-schedule", "rooms-needed"] },
 ];
 export const pattern = (id: PatternId) => patterns.find((one) => one.id === id)!;
 export const patternOfLesson = (lesson: string) => patterns.find((one) => one.lesson === lesson);
 export const patternOfProblem = (problem: string) => patterns.find((one) => one.problems.includes(problem));
 
-/** The costs people are asked for, quickest first. */
-export const costs = ["O(1)", "O(log n)", "O(n)", "O(n log n)", "O(n²)", "O(2ⁿ)"] as const;
+/** The costs people are asked for, quickest first. In O(n log w), w is how far apart the smallest and biggest answers could be. */
+export const costs = ["O(1)", "O(log n)", "O(n)", "O(n log w)", "O(n log n)", "O(n²)", "O(2ⁿ)"] as const;
 export type Cost = (typeof costs)[number];
 
 /** A question with nothing to say which approach it wants. */
