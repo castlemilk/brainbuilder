@@ -65,8 +65,8 @@ describe("original coding curriculum", () => {
     for (const category of ["Arrays", "Strings", "Hashing", "Linked Lists", "Stacks & Queues", "Binary Trees", "Binary Search Trees", "Graphs", "Searching", "Sorting", "Recursion & Backtracking", "Dynamic Programming", "Greedy", "Heaps", "Tries", "Union Find", "Advanced"]) {
       expect(codingCategories).toContain(category);
     }
-    expect(new Set(codingProblems.map((problem) => problem.difficulty))).toEqual(new Set(["Easy", "Medium", "Hard"]));
     for (const problem of codingProblems) {
+      expect(["Easy", "Medium", "Hard", "Very hard"]).toContain(problem.difficulty);
       expect(problem.summary.length).toBeGreaterThan(35);
       expect(problem.prompt.length).toBeGreaterThan(100);
       expect(problem.objectives.length).toBeGreaterThanOrEqual(2);

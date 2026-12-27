@@ -12,7 +12,7 @@ import "../paths/course-map.css";
 
 export const initialLibrary = { query: "", difficulty: "Any", status: "All" };
 const filters = [
-  { key: "difficulty", label: "How hard", choices: ["Any", "Easy", "Medium", "Hard"] },
+  { key: "difficulty", label: "How hard", choices: ["Any", "Easy", "Medium", "Hard", "Very hard"] },
   { key: "status", label: "Show", choices: ["All", "To do", "Solved", "Saved"] },
 ] as const;
 

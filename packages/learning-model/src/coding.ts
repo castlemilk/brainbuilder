@@ -8,7 +8,7 @@ export type { HereCase, HereChecks } from "./here";
 export type CodingLanguage = "javascript" | "python";
 /** Everything the server's checker can be built to run. Ask `checkedLanguages` which of them a server has today. */
 export type CheckedLanguage = CodingLanguage | "java" | "cpp" | "go";
-export type CodingDifficulty = "Easy" | "Medium" | "Hard";
+export type CodingDifficulty = "Easy" | "Medium" | "Hard" | "Very hard";
 
 export interface CodingProblem {
   id: string;

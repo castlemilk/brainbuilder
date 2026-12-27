@@ -2,7 +2,9 @@
  * Runs every worked answer, and all the explorer's code, in the real language, against every example. The page's own runner is checked by the tests;
  * this checks that the answers are right in Java, C++, Go and TypeScript themselves.
  *
- *   node scripts/check-answers.mjs [java|cpp|go|typescript …]
+ *   node scripts/check-answers.mjs [java|cpp|go|typescript …] [--set lists]
+ *
+ * With --set, only that set of problems from learning-model/src/here/sets is checked.
  *
  * It needs a JDK, g++, Go and this repo's TypeScript. Anything that isn't installed is said, not skipped quietly.
  */
@@ -26,11 +28,12 @@ const root = fileURLToPath(new URL("../../..", import.meta.url));
 const catalog = JSON.parse(readFileSync(join(root, "packages/learning-model/src/coding-public-catalog.json"), "utf8"));
 const answers = Array.isArray(catalog) ? catalog : (catalog.problems ?? Object.values(catalog)[0]), books = { java, cpp, go, typescript };
 const load = async (path) => { const { outputFiles } = await build({ entryPoints: [join(root, path)], bundle: true, write: false, format: "esm", platform: "node", logLevel: "error" }); return import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString("base64")}`); };
-const { jobs, argsOf, codeOf } = await load("packages/courseware/src/explorer/index.ts"), { hereProblems } = await load("packages/learning-model/src/here/index.ts"), { casesHere, codingProblems } = await load("packages/learning-model/src/coding.ts");
-const booksHere = { java: javaHere, cpp: cppHere, go: goHere, typescript: typescriptHere };
+const { jobs, argsOf, codeOf } = await load("packages/courseware/src/explorer/index.ts"), { hereProblems } = await load("packages/learning-model/src/here/index.ts"), { sets: answerSets } = await load("packages/courseware/src/answers/here/index.ts"), { sets: problemSets } = await load("packages/learning-model/src/here/sets/index.ts"), { casesHere, codingProblems } = await load("packages/learning-model/src/coding.ts");
+const all = (language) => Object.values(answerSets).map((one) => one[language]).join(""), booksHere = { java: javaHere + all("java"), cpp: cppHere + all("cpp"), go: goHere + all("go"), typescript: typescriptHere + all("typescript") };
+const at = process.argv.indexOf("--set"), only = at > 0 ? process.argv[at + 1] : undefined, words = process.argv.slice(2).filter((_, i) => at < 0 || (i + 2 !== at && i + 1 !== at));
 /** The explorer's code, told apart by entry and act. What the JavaScript says is what the others have to say. */
 const shown = jobs.flatMap((job) => job.entries.flatMap((entry) => entry.acts.map((act) => ({ id: `${entry.id}.${act.id}`, functionName: act.call.javascript, act, tests: job.presets.map(({ values }) => { const args = argsOf(act, values); return { args, expected: new Function("args", `${codeOf(act, "javascript")}\nreturn ${act.call.javascript}(...args);`)(structuredClone(args)) }; }) }))));
-const sets = [{ title: "answers", problems: answers, raw: (language) => books[language] }, { title: "here", problems: hereProblems.map((one) => ({ ...one, tests: one.here.cases })), raw: (language) => booksHere[language] }, { title: "more", problems: codingProblems.filter((one) => !one.here && casesHere(one)).map((one) => ({ ...one, tests: casesHere(one).cases })), raw: (language) => books[language] }, { title: "explorer", problems: shown, raw: (language) => shown.map((one) => `# ${one.id}\n${codeOf(one.act, language)}`).join("\n\n") }];
+const sets = only ? [{ title: "here", problems: problemSets[only].map((one) => ({ ...one, tests: one.here.cases })), raw: (language) => answerSets[only][language] }] : [{ title: "answers", problems: answers, raw: (language) => books[language] }, { title: "here", problems: hereProblems.map((one) => ({ ...one, tests: one.here.cases })), raw: (language) => booksHere[language] }, { title: "more", problems: codingProblems.filter((one) => !one.here && casesHere(one)).map((one) => ({ ...one, tests: casesHere(one).cases })), raw: (language) => books[language] }, { title: "explorer", problems: shown, raw: (language) => shown.map((one) => `# ${one.id}\n${codeOf(one.act, language)}`).join("\n\n") }];
 const text = JSON.stringify;
 
 /** What the main function takes, as the language writes it. */
@@ -118,7 +121,7 @@ const checks = {
   },
 };
 
-const wanted = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(checks);
+const wanted = words.length ? words : Object.keys(checks);
 let bad = 0;
 for (const language of wanted) {
   const dir = mkdtempSync(join(tmpdir(), `answers-${language}-`));
