@@ -23,6 +23,17 @@ it("closes a run of lessons at the page the first was opened from", () => {
   expect(at(move(move(start(), { do: "go", url: "/courses/x" }), { do: "close" })).url).toBe("/");
 });
 
+it("closes a question in a test, or the problem in an interview, at the page it was opened from", () => {
+  const course = move(start("/explore"), { do: "go", url: "/courses/coding-interviews" }), from = (...urls: string[]) => urls.reduce((trail, url) => move(trail, { do: "go", url }), course);
+  for (const [page, inside] of [["test", "test/best-days"], ["mock", "round/best-days"], ["friend", "friend/best-days"]].map((pair) => pair.map((one) => `/interviews/${one}`))) {
+    const back = move(from(page, inside), { do: "close" });
+    expect(at(back).url).toBe(page);
+    expect(at(move(back, { do: "close" })).url).toBe("/courses/coding-interviews");
+  }
+  expect(at(move(from("/interviews/friend", "/interviews/friend/best-days", "/workspace"), { do: "close" })).url).toBe("/interviews/friend/best-days");
+  expect(at(move(from("/interviews/about-you", "/courses/coding-interviews/lessons/tell-it-as-a-story"), { do: "close" })).url).toBe("/interviews/about-you");
+});
+
 it("goes back to somewhere it's been rather than piling up copies", () => {
   let trail = start("/settings");
   trail = move(trail, { do: "go", url: "/help" });

@@ -2,7 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const repo = path.resolve(__dirname, "../../..");
-const webSource = path.join(repo, "apps/web/src") + path.sep;
+const webSource = path.join(repo, "apps/web/src") + path.sep, packages = path.join(repo, "packages") + path.sep;
 const drawn = /\.(webp|png|svg|jpg)$/;
 
 const js = (value) => JSON.stringify(value);
@@ -18,11 +18,20 @@ function globFiles(from, pattern) {
 }
 
 /**
+ * Everything's already on the phone, so there's nothing to fetch later. It still isn't run until it's asked for. A page
+ * inside the app has to be one file, so an import that's left as it was stops the whole app from being packed.
+ * A type can be written `import("…")` as well, and those are left alone.
+ */
+const packedIn = (text) => text.replace(/(?<!(?::|<|\||typeof)\s*)\bimport\((["'])([^"']+)\1\)/g, (_, _quote, from) => `Promise.resolve().then(() => require(${js(from)}))`);
+
+/**
  * The phone app shows the web app's own lessons, so its bundler has to read files written for Vite. This turns the
- * few things only Vite understands into plain modules. It touches nothing outside `apps/web/src`.
+ * few things only Vite understands into plain modules. In our own packages it only sees to what's fetched later, and it
+ * touches nothing else.
  */
 function readWebSource(filename, text) {
   const file = path.resolve(repo, "apps/mobile", filename);
+  if (file.startsWith(packages) && /\.tsx?$/.test(file)) return packedIn(text);
   if (!file.startsWith(webSource)) return text;
   if (file.endsWith(".css")) {
     // The phone tells the page how much room its edges need, and how tall it is, because a page inside an app can't tell.
@@ -30,10 +39,7 @@ function readWebSource(filename, text) {
       `url("${inline(path.resolve(path.dirname(file), font))}")`);
   }
   if (!/\.tsx?$/.test(file)) return text;
-  return text
-    // Everything's already on the phone, so there's nothing to fetch later. It still isn't run until it's asked for.
-    // A type can be written `import("…")` as well, and those are left alone.
-    .replace(/(?<!(?::|<|\||typeof)\s*)\bimport\((["'])([^"']+)\1\)/g, (_, _quote, from) => `Promise.resolve().then(() => require(${js(from)}))`)
+  return packedIn(text)
     .replace(/import\.meta\.glob(?:<[^>]+>)?\(\s*(["'])(.+?)\1\s*,\s*\{[^}]*\}\s*\)/g, (_, _quote, pattern) =>
       `({${globFiles(file, pattern).map(([key, from]) => `${js(key)}: ${js(inline(from))}`).join(", ")}} as Record<string, string>)`)
     .replace(/import (\w+) from (["'])([^"']+)\2;?/g, (whole, name, _quote, from) =>
