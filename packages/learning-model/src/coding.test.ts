@@ -2,7 +2,9 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildAlgorithmsDataStructuresCourse, getTechniqueLesson, techniqueLearningPlan } from "../../courseware/src/index";
-import { codingCategories, codingLabProblemIds, codingProblemForLab, codingProblems, findCodingProblem, type CodingProblem } from "./coding";
+import { codingCategories, codingLabProblemIds, codingProblemForLab, codingProblems, findCodingProblem, loadEveryProblem, type CodingProblem } from "./coding";
+
+await loadEveryProblem();
 
 // Read the private fixture only in Node tests; application imports resolve to public JSON.
 const privateCatalog = new URL("./coding-catalog.json", import.meta.url);

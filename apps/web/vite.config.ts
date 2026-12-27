@@ -14,6 +14,8 @@ export default defineConfig({
           if (id.includes("node_modules/lucide-react")) return "icons";
           // Separate the stable React runtime without pulling exercise data into the initial page.
           if (/\/node_modules\/(react|react-dom|scheduler)\//.test(id)) return "react";
+          // Each set of answers is fetched when one of its problems is opened.
+          if (id.includes("/packages/courseware/src/answers/")) return undefined;
           if (id.includes("@brainbuilder/courseware") || id.includes("/packages/courseware/")) return "courseware";
         }
       }

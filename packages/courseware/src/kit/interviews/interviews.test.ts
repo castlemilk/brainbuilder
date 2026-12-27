@@ -1,4 +1,4 @@
-import { casesHere, findCodingProblem } from "@brainbuilder/learning-model";
+import { casesHere, findCodingProblem, loadEveryProblem } from "@brainbuilder/learning-model";
 import { describe, expect, it } from "vitest";
 import { algorithmLesson } from "../algorithms";
 import { affords } from "./lessons-start";
@@ -10,6 +10,8 @@ import { gapSteps, turnSteps } from "./lessons-links";
 import { wayUp } from "./lessons-trees";
 import { runningTotals, stretchSteps } from "./lessons-totals";
 import { codingInterviews, costs, patternOfProblem, patterns, talks, unseen } from ".";
+
+await loadEveryProblem();
 
 /** Older pages use their own letters. This is the same cost in the ones used here. */
 const older: Readonly<Record<string, string>> = { "middle-link": "O(n)", "cycle-entry": "O(n)", "kth-largest": "O(n log k)", "merge-streams": "O(n log k)" };

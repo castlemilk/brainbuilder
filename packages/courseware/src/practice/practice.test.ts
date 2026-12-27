@@ -1,8 +1,10 @@
-import { casesHere, codingProblems } from "@brainbuilder/learning-model";
+import { casesHere, codingProblems, loadEveryProblem } from "@brainbuilder/learning-model";
 import { describe, expect, it } from "vitest";
-import { answersIn } from "../answers";
+import { answersIn, loadEveryAnswer } from "../answers";
 import { languages, run, same, type Language } from "../runner";
 import { checkHere, jumble, piecesOf, programOf, shuffled, worthJumbling } from ".";
+
+await Promise.all([loadEveryProblem(), loadEveryAnswer()]);
 
 const names = Object.fromEntries(codingProblems.map((problem) => [problem.id, problem.functionName]));
 const answer = (id: string, language: Language) => (language === "javascript" || language === "python" ? codingProblems.find((one) => one.id === id)!.solutions[language] : answersIn(language, names)[id].answer);

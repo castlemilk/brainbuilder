@@ -4,7 +4,9 @@ import { chain, type Chain, type Tree } from "./linked";
 import { slowSets } from "./sets/slow";
 import { above, flat, spans, sprout, stretches, sum, type Slow } from "./slow";
 import { letters, numbers } from "./make";
-import { hereProblems } from ".";
+import { hereProblems, loadEveryProblem } from ".";
+
+await loadEveryProblem();
 
 const problem = (id: string) => hereProblems.find((one) => one.id === id)!;
 const solve = (id: string) => new Function(`${problem(id).solutions.javascript}; return ${problem(id).functionName};`)() as (...args: unknown[]) => unknown;

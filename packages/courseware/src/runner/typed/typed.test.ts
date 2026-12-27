@@ -1,7 +1,9 @@
-import { codingProblems } from "@brainbuilder/learning-model";
+import { codingProblems, loadEveryProblem } from "@brainbuilder/learning-model";
 import { describe, expect, it } from "vitest";
-import { answersIn, type TypedLanguage } from "../../answers";
+import { answersIn, loadEveryAnswer, type TypedLanguage } from "../../answers";
 import { drawer, run, same } from "../index";
+
+await Promise.all([loadEveryProblem(), loadEveryAnswer()]);
 
 const names = Object.fromEntries(codingProblems.map((problem) => [problem.id, problem.functionName]));
 describe.each(["typescript", "java", "cpp", "go"] as const)("worked answers in %s", (language) => {

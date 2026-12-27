@@ -4,6 +4,7 @@ import catalog from "./coding-public-catalog.json";
 import { hereProblems, moreCases, type HereChecks } from "./here";
 
 export type { HereCase, HereChecks } from "./here";
+export { loadEveryProblem, loadProblem, setOfProblem } from "./here";
 
 export type CodingLanguage = "javascript" | "python";
 /** Everything the server's checker can be built to run. Ask `checkedLanguages` which of them a server has today. */
