@@ -74,7 +74,7 @@
 .ck-cells [data-mark="gone"] .ck-cell[data-dot] i { background: none; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.6); }
 .ck-cell[data-dot] svg { top: 3px; right: 3px; }
 .ck-row[data-many] .ck-cell b { font-size: clamp(10px, 1.9vw, 18px); }
-.ck-row[data-many] .ck-cells small { font-size: 12px; }
+.ck-row[data-many] .ck-cells small { font-size: 13px; }
 .ck-row[data-tall] .ck-cell { min-height: 0; height: calc(34px + 130px * var(--tall)); place-items: end center; padding-bottom: 8px; }
 .ck-cell svg { position: absolute; top: 5px; right: 5px; }
 .ck-row[data-many] .ck-cell svg { position: static; }
@@ -438,6 +438,11 @@
   .ck-section > h2 { margin-bottom: -10px; }
   .ck-figure[data-on="bench"] { padding: 22px 16px; border-radius: 24px; }
   .ck-figure[data-kind="picture"] { padding: 6px; }
+  /* The display letters are wide, so on a phone they'd have to be tiny. These fit the same room and can be read. */
+  .ck-cell b, .ck-grid :is(td, th), .ck-net-node b { font: 700 16px/1.1 var(--bb-font-body); letter-spacing: -0.01em; }
+  .ck-rows .ck-cell b, .ck-grid :is(td, th), .ck-net-node b { font-size: 15px; }
+  .ck-row[data-many] .ck-cell b { font-size: 14px; }
+  .ck-cell[data-dot] b, .ck-grid[data-wide] :is(td, th) { font-size: 13px; }
   .ck-walk-words { width: calc(100% - 20px); padding: 22px 20px 24px; border-radius: 0 0 24px 24px; }
   .ck-steady h4 { font-size: 20px; }
   .ck-walk .ck-keys .bb-button--primary { flex: 1; }

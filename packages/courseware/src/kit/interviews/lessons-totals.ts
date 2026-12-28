@@ -8,7 +8,7 @@ const totals = runningTotals(rain);
 const between = (a: number, b: number) => totals[b + 1] - totals[a];
 const rainRows = (a?: number, b?: number) => ({ rows: [
   named("Rain", rain, (i) => (a !== undefined && i >= a && i <= b! ? "now" : "plain"), { under: (i) => `day ${i}` }),
-  named("So far", totals, (i) => (a !== undefined && i === b! + 1 ? "good" : a !== undefined && i === a ? "bad" : "plain"), { under: (i) => (i === 0 ? "before any" : `after ${i - 1}`) }),
+  named("So far", totals, (i) => (a !== undefined && i === b! + 1 ? "good" : a !== undefined && i === a ? "bad" : "plain"), { under: (i) => (i === 0 ? "start" : `to ${i - 1}`) }),
 ] });
 const rainFigure: Figure = { kind: "rows", label: "Rain, and the total so far", frames: [rainRows(), { ...rainRows(2, 4), count: { label: "Days 2 to 4", value: between(2, 4) } }, { ...rainRows(0, 2), count: { label: "Days 0 to 2", value: between(0, 2) } }] };
 

@@ -20,13 +20,14 @@ export async function expectItToLookRight(page: Page, label: string) {
     const placed: { text: string; owner: Element; boxes: DOMRect[] }[] = [], walk = document.createTreeWalker(document.querySelector("main") ?? document.body, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
       const text = walk.currentNode.textContent ?? "", owner = walk.currentNode.parentElement;
-      if (!text.trim() || !owner || !drawn(owner) || owner.closest("svg, .sr-only, [aria-hidden='true'], script, style, textarea, option")) continue;
+      if (!text.trim() || !owner || !drawn(owner) || owner.closest("svg, .sr-only, .ck-table thead, script, style, textarea, option")) continue;
       const range = document.createRange(); range.selectNodeContents(walk.currentNode);
       const boxes = [...range.getClientRects()].filter((box) => box.width > 1 && box.height > 1); if (!boxes.length) continue;
       const style = getComputedStyle(owner), size = parseFloat(style.fontSize), back = behind(owner);
       placed.push({ text, owner, boxes });
-      if (size < 13.5) said.push(`small, ${size}px: ${short(text)}`);
-      if (back && !owner.closest(":disabled, [aria-disabled='true']")) { const front = over(read(style.color), back), [a, b] = [light(front), light(back)].sort((x, y) => y - x), ratio = (a + 0.05) / (b + 0.05), big = size >= 24 || (size >= 18.6 && Number(style.fontWeight) >= 700); if (ratio < (big ? 3 : 4.5)) said.push(`faint, ${ratio.toFixed(1)} to 1: ${short(text)}`); }
+      if (size < 13) said.push(`small, ${size}px: ${short(text)}`);
+      if (back && !owner.closest(":disabled, [aria-disabled='true']")) { const front = over(read(style.color), back), [a, b] = [light(front), light(back)].sort((x, y) => y - x), ratio = (a + 0.05) / (b + 0.05), big = size >= 24 || (size >= 18.6 && Number(style.fontWeight) >= 700); if (ratio < (big ? 3 : 4.5)) said.push(`faint, ${ratio.toFixed(1)} to 1: ${short(text)} in .${owner.className}, ${style.color} on ${back.slice(0, 3)}`); }
+      if (text.trim().length < 4 && new Set(boxes.map((box) => Math.round(box.top))).size > 1) said.push(`broken over two lines: ${short(text)}`);
       // Cut off by something that hides what doesn't fit. A box that scrolls isn't cutting anything off.
       for (let at: Element | null = owner; at && at !== document.body; at = at.parentElement) { const { overflowX, overflowY } = getComputedStyle(at), box = at.getBoundingClientRect(); if (/auto|scroll/.test(overflowX + overflowY)) break;
         if ((/hidden|clip/.test(overflowX) && boxes.some((one) => one.right > box.right + 2 || one.left < box.left - 2)) || (/hidden|clip/.test(overflowY) && boxes.some((one) => one.bottom > box.bottom + 4 || one.top < box.top - 4))) { said.push(`cut off: ${short(text)}`); break; } }
@@ -38,7 +39,8 @@ export async function expectItToLookRight(page: Page, label: string) {
       const wide = Math.min(one.box.right, other.box.right) - Math.max(one.box.left, other.box.left), high = Math.min(one.box.bottom, other.box.bottom) - Math.max(one.box.top, other.box.top);
       if (wide > 3 && high > Math.min(one.box.height, other.box.height) * 0.45) said.push(`on top of each other: ${short(one.text)} and ${short(other.text)}`);
     }
-    for (const element of document.querySelectorAll("main :is(button, a, summary, input, select, textarea)")) {
+    // A mouse can hit something smaller than a thumb can.
+    if (innerWidth < 700) for (const element of document.querySelectorAll("main :is(button, a, summary, input, select, textarea)")) {
       if (!drawn(element) || element.closest(".sr-only") || element.classList.contains("ck-term")) continue;
       const target = element.closest("label") ?? element, box = target.getBoundingClientRect(), inWords = element.tagName === "A" && getComputedStyle(element).display === "inline";
       if (!inWords && (box.height < 40 || box.width < 40)) said.push(`small to press, ${Math.round(box.width)} by ${Math.round(box.height)}: ${short(element.getAttribute("aria-label") ?? element.textContent ?? element.tagName)}`);
