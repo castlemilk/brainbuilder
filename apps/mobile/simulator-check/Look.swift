@@ -1,0 +1,70 @@
+import XCTest
+
+/// Opens the app the way somebody would, keeps a picture of each page, and stops if a page never comes.
+final class Look: XCTestCase {
+  let app = XCUIApplication(bundleIdentifier: "com.brainbuilder.app")
+  let folder = ProcessInfo.processInfo.environment["PICTURES"] ?? "/tmp/brainbuilder-pictures"
+
+  override func setUp() { continueAfterFailure = false }
+
+  func picture(_ name: String) {
+    Thread.sleep(forTimeInterval: 0.8)
+    let shot = XCUIScreen.main.screenshot()
+    try? shot.pngRepresentation.write(to: URL(fileURLWithPath: "\(folder)/\(name).png"))
+    print("LOOK: \(name)")
+  }
+  func find(_ kinds: [XCUIElement.ElementType], _ words: String, starts: Bool = false) -> XCUIElement {
+    let like = NSPredicate(format: starts ? "label BEGINSWITH[c] %@" : "label CONTAINS[c] %@", words)
+    for kind in kinds { let one = app.descendants(matching: kind).matching(like).firstMatch; if one.exists { return one } }
+    return app.descendants(matching: kinds[0]).matching(like).firstMatch
+  }
+  func wait(_ words: String, _ seconds: TimeInterval = 40, _ kinds: [XCUIElement.ElementType] = [.staticText, .link, .button, .other]) {
+    let end = Date().addingTimeInterval(seconds)
+    while Date() < end { if find(kinds, words).exists { return }; Thread.sleep(forTimeInterval: 0.4) }
+    picture("missing-\(name.filter(\.isLetter).suffix(18))")
+    print("LOOK: page says \(app.debugDescription.prefix(6000).replacingOccurrences(of: "\n", with: " | "))")
+    XCTFail("Never saw “\(words)”")
+  }
+  /// Scrolls down until it's well inside the screen, then taps it.
+  func tap(_ words: String, _ kinds: [XCUIElement.ElementType] = [.link, .button], starts: Bool = false) {
+    let window = app.windows.firstMatch.frame.insetBy(dx: 0, dy: 120)
+    for _ in 0..<30 {
+      let one = find(kinds, words, starts: starts)
+      if one.exists, one.isHittable, window.contains(CGPoint(x: one.frame.midX, y: one.frame.midY)) { one.tap(); return }
+      app.swipeUp(velocity: 700)
+      Thread.sleep(forTimeInterval: 0.3)
+    }
+    picture("untapped-\(name.filter(\.isLetter).suffix(18))")
+    print("LOOK: page says \(app.debugDescription.prefix(6000).replacingOccurrences(of: "\n", with: " | "))")
+    XCTFail("Couldn’t reach “\(words)”")
+  }
+  func down(_ name: String, _ times: Int) { for i in 1...times { app.swipeUp(velocity: 900); picture("\(name)-\(i)") } }
+  func open() {
+    app.launch()
+    XCTAssertTrue(app.wait(for: .runningForeground, timeout: 60), "It never came to the front")
+    wait("Explore", 90)
+  }
+  func course() { open(); tap("Explore", [.button, .other, .any]); wait("Coding interviews"); tap("Coding interviews"); wait("The way there") }
+
+  func test1_FirstScreen() { open(); picture("01-first-screen"); XCTAssertEqual(app.state, .runningForeground) }
+  func test2_Course() {
+    open(); tap("Explore", [.button, .other, .any]); wait("Coding interviews"); picture("02-explore")
+    tap("Coding interviews"); wait("The way there"); picture("03-course"); down("03-course", 6)
+  }
+  func test9_TimedTest() {
+    course(); tap("A timed test"); wait("Pick a test"); picture("04-tests")
+    tap("Start A first call", [.button]); wait("Read them all"); picture("05-test-board")
+    app.webViews.links.element(boundBy: 1).tap(); wait("Back to the questions", 40, [.link, .button]); picture("06-test-question")
+    let code = find([.button], "Code"); if code.exists { code.tap(); picture("07-test-code") }
+  }
+  func test4_NightBefore() { course(); tap("The night before"); wait("Whatever they ask"); picture("08-night-before"); down("08-night-before", 3) }
+  func test3_Lesson() {
+    course(); tap("Start", [.link], starts: true)
+    wait("Keep going", 40, [.button]); picture("09-lesson"); down("09-lesson", 1)
+    for i in 1...3 { let on = find([.button], "Keep going"); if !on.exists { break }; tap("Keep going", [.button]); down("10-lesson-part-\(i)", 1) }
+  }
+  func test5_AboutYou() { course(); tap("Questions about you"); wait("Your stories"); picture("11-about-you"); tap("Ask me one", [.button]); wait("Say it out loud"); picture("12-about-you-asked") }
+  func test6_WholeInterview() { course(); tap("A whole interview"); wait("Start", 40, [.button]); picture("13-whole-interview") }
+  func test7_WhichApproach() { course(); tap("Which approach?", [.link], starts: true); wait("How would you go about it?"); picture("14-which-approach"); down("14-which-approach", 1) }
+  func test8_Round() { course(); tap("A practice round"); wait("Say it back out loud"); picture("15-round"); tap("I know what it", [.button]); wait("The slow way"); picture("16-round-plan") }
+}
