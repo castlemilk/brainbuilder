@@ -28,7 +28,7 @@ final class Look: XCTestCase {
   }
   /// Scrolls down until it's well inside the screen, then taps it.
   func tap(_ words: String, _ kinds: [XCUIElement.ElementType] = [.link, .button], starts: Bool = false) {
-    let window = app.windows.firstMatch.frame.insetBy(dx: 0, dy: 120)
+    let whole = app.windows.firstMatch.frame, window = CGRect(x: 0, y: 110, width: whole.width, height: whole.height - 160)
     for _ in 0..<30 {
       let one = find(kinds, words, starts: starts)
       if one.exists, one.isHittable, window.contains(CGPoint(x: one.frame.midX, y: one.frame.midY)) { one.tap(); return }
@@ -57,9 +57,14 @@ final class Look: XCTestCase {
   func test2_Course() {
     open(); explore(); wait("Coding interviews"); picture("02-explore")
     tap("Coding interviews"); wait("The way there"); picture("03-course"); down("03-course", 6)
+    for _ in 1...14 { app.swipeUp(velocity: 2500) }; picture("03-course-end")
+  }
+  func test8d_Tabs() {
+    open()
+    for one in ["For you", "Shelf", "Bench"] { app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", one)).firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); Thread.sleep(forTimeInterval: 4); picture("20-\(one.replacingOccurrences(of: " ", with: "-"))") }
   }
   func test8b_Approach() {
-    course(); tap("Hash map or set", [.button, .disclosureTriangle, .other, .staticText]); picture("17-approach"); down("17-approach", 1)
+    course(); tap("Tree recursion", [.button, .disclosureTriangle, .other, .staticText]); picture("17-approach"); down("17-approach", 1)
     tap("Lines: put the lines in order"); wait("Lines to place", 40, [.other, .staticText, .any]); picture("18-lines"); down("18-lines", 1)
   }
   func test8c_WindowLesson() {
@@ -70,7 +75,7 @@ final class Look: XCTestCase {
     course(); tap("A timed test"); wait("Pick a test"); picture("04-tests")
     tap("Start A first call", [.button]); wait("Read them all"); picture("05-test-board")
     app.webViews.links.element(boundBy: 1).tap(); wait("Back to the questions", 40, [.link, .button]); picture("06-test-question")
-    let code = find([.button], "Code"); if code.exists { code.tap(); picture("07-test-code") }
+    let code = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Code")).firstMatch; if code.exists { print("LOOK: code is \(code.elementType.rawValue)"); code.tap(); picture("07-test-code") }
   }
   func test4_NightBefore() { course(); tap("The night before"); wait("Whatever they ask"); picture("08-night-before"); down("08-night-before", 3) }
   func test3_Lesson() {
