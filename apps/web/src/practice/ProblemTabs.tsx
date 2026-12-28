@@ -9,12 +9,13 @@ import { RouteLink } from "../components/RouteLink";
 import { Button } from "../design/components";
 import { BlockView, CourseProvider, FigureView, Rich, termMap } from "../design/course";
 import type { Navigate } from "../lib/navigation";
-import { answerFor, shownValue } from "../workbench/work";
+import { Shown } from "../workbench/Shown";
+import { answerFor } from "../workbench/work";
 
 const words = termMap(algorithmsKit.terms), lessonAt = (id: string) => `/courses/algorithms-data-structures/lessons/${id}`;
 export function TaskTab({ problem }: { problem: CodingProblem }) {
   return <><p>{problem.ask}</p>
-    {problem.examples.map((example, i) => <div key={i} className="wb-example"><span><strong>In</strong> <code>{example.input.map(shownValue).join(" and ")}</code></span><span><strong>Out</strong> <code>{shownValue(example.output)}</code></span><p>{example.explanation}</p></div>)}
+    {problem.examples.map((example, i) => <div key={i} className="wb-example"><span><strong>In</strong> <Shown values={example.input} /></span><span><strong>Out</strong> <Shown values={[example.output]} /></span><p>{example.explanation}</p></div>)}
     <h3>Exactly what to return</h3><p>{problem.prompt}</p>
     <h3>The limits</h3><ul className="wb-list">{problem.constraints.map((one) => <li key={one}>{one}</li>)}</ul>
     <p>Keep the name <code>{problem.functionName}</code>, and hand the answer back with <code>return</code>.</p></>;

@@ -68,13 +68,15 @@ function Lesson({ course, lesson, onNavigate }: { course: KitCourse; lesson: Kit
   useEffect(() => { changeCourses((all) => openSection(all, key, 0)); }, [key]);
   // Said once, in the first lesson anybody opens. It stays put while they try it, or the card would go with it.
   const [firstEver] = useState(() => courses.words.length === 0 && Object.keys(courses.lessons).every((one) => one === key) && !record?.doneAt);
+  // A lesson can have no such words in it, and then there's nothing to try.
+  const tryWord = surroundings.terms.get(firstTerm(lesson));
   // In the interview course a lesson leads to writing something, and not straight to the next lesson.
   const step = course === codingInterviews ? nextStep(getInterviews(), (id) => id === lesson.id || lessonDone(courses, id), opening, Date.now()) : undefined;
   // The basics are in an order of their own, and some of them are in the algorithms course.
   const at = course === codingInterviews ? groundwork.findIndex((one) => one.course === "here" && one.lesson === lesson.id) : -1, basics = at >= 0 ? groundwork[at + 1] : undefined;
   const following = course.lessons[course.lessons.indexOf(lesson) + 1], next = basics ? { to: `/courses/${basics.course === "here" ? course.id : algorithmsId}/lessons/${basics.lesson}`, title: (basics.course === "here" ? course.lessons.find((one) => one.id === basics.lesson) : algorithmLesson(basics.lesson))!.title, line: "" } : step ? { to: hrefOf(step), title: saying(step).key, line: step.do === "lesson" ? "" : saying(step).line } : following && { to: `/courses/${course.id}/lessons/${following.id}`, title: following.title, line: "" };
   return <CourseProvider value={surroundings}><LessonPlayer title={lesson.title} promise={`By the end you can ${lesson.promise}.`} picture={lesson.picture && <CoursePicture picture={lesson.picture} size={260} eager />}
-    back={{ href: `/courses/${course.id}`, label: `Back to ${course.title}. Your place is kept.` }} notice={firstEver && <p className="ck-first">Underlined words open a small card. Try <Rich>{`[[${firstTerm(lesson)}|${surroundings.terms.get(firstTerm(lesson))?.word}]]`}</Rich>.</p>} opened={record?.doneAt ? 0 : (record?.section ?? 0)} onOpen={open} terms={course.terms} met={met} onNavigate={onNavigate}
+    back={{ href: `/courses/${course.id}`, label: `Back to ${course.title}. Your place is kept.` }} notice={firstEver && tryWord && <p className="ck-first">Underlined words open a small card. Try <Rich>{`[[${tryWord.id}|${tryWord.word}]]`}</Rich>.</p>} opened={record?.doneAt ? 0 : (record?.section ?? 0)} onOpen={open} terms={course.terms} met={met} onNavigate={onNavigate}
     sections={lesson.sections.map((section) => ({ id: section.id, title: section.title, content: <Blocks blocks={section.blocks} /> }))}
     ending={<><div className="ck-finish"><CoursePicture picture="apprentice-reading" size={230} /><div><h2 tabIndex={-1}>{lesson.keeps.length === 1 ? "One thing to keep" : `${["", "", "Two", "Three", "Four"][lesson.keeps.length]} things to keep`}</h2>
       <ul>{lesson.keeps.map((keep) => <li key={keep.id}><Rich>{keep.idea}</Rich></li>)}</ul><p>{lesson.keeps.length === 1 ? "It’ll" : "They’ll"} turn up again in a day or two as a quick question, so you don’t have to write anything down.</p>

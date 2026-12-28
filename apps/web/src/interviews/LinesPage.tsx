@@ -8,7 +8,8 @@ import { LanguagePicker } from "../design/icons";
 import { ArrowRight, RotateCcw } from "../design/icons/glyphs";
 import type { Navigate } from "../lib/navigation";
 import { useCodeLanguage } from "../stepper/language";
-import { answerFor, shownValue } from "../workbench/work";
+import { Shown } from "../workbench/Shown";
+import { answerFor } from "../workbench/work";
 import { HereVerdict, useHereCheck } from "./HereCheck";
 import { Sheet } from "./Sheet";
 import { changeInterviews, interviewsHref } from "./store";
@@ -31,7 +32,7 @@ function Lines({ problem, language, onLanguage, onNavigate }: { problem: CodingP
   const slip = () => { const at = placed.findIndex((id, i) => byId.get(id)!.text !== loose[i].text || byId.get(id)!.deep !== loose[i].deep); setHint(at); };
   const row = (one: Piece) => ({ paddingInlineStart: `${12 + one.deep * 6}px` });
   return <Sheet back={{ href: interviewsHref, label: "Back to the interview course" }} steps={2} current={won ? 1 : 0} label="Part" aside={<LanguagePicker language={language} onPick={onLanguage} />} onNavigate={onNavigate}>
-    <div className="iv-lines"><div className="iv-lines-ask"><h1>{problem.title}</h1><p>{problem.ask}</p><p className="iv-eg"><code>{problem.examples[0].input.map(shownValue).join(" and ")}</code> gives <code>{shownValue(problem.examples[0].output)}</code></p></div>
+    <div className="iv-lines"><div className="iv-lines-ask"><h1>{problem.title}</h1><p>{problem.ask}</p><p className="iv-eg"><Shown values={problem.examples[0].input} /> gives <Shown values={[problem.examples[0].output]} /></p></div>
       <section className="iv-code" aria-label="Your code"><ol>
         {above.map((one) => <li key={one.id} data-given="true" style={row(one)}><code>{one.text}</code></li>)}
         {placed.map((id, i) => <li key={id} data-slip={hint === i || undefined}><button type="button" disabled={won} style={row(byId.get(id)!)} aria-label={`Take out line ${i + 1}: ${byId.get(id)!.text}`} onClick={() => take(id)}><code>{byId.get(id)!.text}</code></button></li>)}

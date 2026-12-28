@@ -6,7 +6,7 @@ import { ActionLink, Button } from "../design/components";
 import { Rich } from "../design/course";
 import { ArrowRight } from "../design/icons/glyphs";
 import type { Navigate } from "../lib/navigation";
-import { shownValue } from "../workbench/work";
+import { Shown } from "../workbench/Shown";
 import { Marks } from "./Marks";
 import ProgramView from "./ProgramView";
 import { Sheet } from "./Sheet";
@@ -29,7 +29,7 @@ export function FriendNotes({ problem, onNavigate }: { problem: CodingProblem; o
   useEffect(() => { document.title = `Interviewer’s notes: ${problem.title} — Brainbuilder`; }, [problem]);
   return <Sheet back={{ href: friendHref, label: "Back to the list" }} steps={2} current={1} label="Part" onNavigate={onNavigate}>
     <div className="iv-ask iv-script"><div><h1 tabIndex={-1}>{problem.title}</h1><p>Give them about 40 minutes. They can write in <RouteLink to="/workspace" onNavigate={onNavigate}>an empty workspace</RouteLink>, or on paper.</p></div>
-      <section className="ck-task"><h2>1. Read this out</h2><p className="iv-aloud">“{problem.ask}”</p><p className="iv-eg">Then give them an example. Given <code>{one.input.map(shownValue).join(" and ")}</code>, the answer’s <code>{shownValue(one.output)}</code>.</p></section>
+      <section className="ck-task"><h2>1. Read this out</h2><p className="iv-aloud">“{problem.ask}”</p><p className="iv-eg">Then give them an example. Given <Shown values={one.input} />, the answer’s <Shown values={[one.output]} />.</p></section>
       <section className="ck-task"><h2>2. If they ask, tell them</h2><p>Don’t offer these. If they start writing without asking anything, that’s worth remembering.</p><dl className="iv-notes">{talk.asks.map(([ask, told]) => <div key={ask}><dt><Rich>{ask}</Rich></dt><dd><Rich>{told}</Rich></dd></div>)}<div><dt>Anything else</dt><dd><Rich>{problem.constraints.join(". ")}</Rich>.</dd></div></dl></section>
       <section className="ck-task"><h2>3. Before they write anything</h2><p>Ask “what’s the simplest way that would work?” They should say something like this.</p><p className="iv-slow"><Rich>{talk.slow.way}</Rich> That’s {talk.slow.time}.</p><p>Then ask “could you do better?” This is what you’re listening for: <Rich>{talk.clue}</Rich></p></section>
       <section className="ck-task"><h2>4. If they’re stuck</h2><p>Wait. A minute of quiet is fine. Then give them the smallest nudge you can.</p>{nudges > 0 && <ol className="wb-steps">{talk.plan.slice(0, nudges).map((step) => <li key={step}>{step}</li>)}</ol>}{nudges < talk.plan.length && <div className="ck-keys"><Button variant="secondary" onClick={() => setNudges(nudges + 1)}>{nudges ? "The next nudge" : "Show me a nudge"}</Button></div>}</section>

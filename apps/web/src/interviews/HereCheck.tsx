@@ -5,7 +5,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "../design/components";
 import { Rich } from "../design/course";
 import { Check } from "../design/icons/glyphs";
-import { answerFor, shownValue } from "../workbench/work";
+import { Shown } from "../workbench/Shown";
+import { answerFor } from "../workbench/work";
 
 /** Checks an answer on this device, with cases that aren't on the page and one that's too big for a slow way. */
 export function useHereCheck(problem: CodingProblem) {
@@ -32,7 +33,7 @@ export function HereVerdict({ result, children }: { result: CheckResult; childre
   return <div className="practice-verdict" data-won={passed || undefined}>
     {passed ? <><p><strong>Right.</strong> All {cases.length} cases{big ? `, and it was quick enough on ${big.says}` : ""}.</p>{children}</>
       : missed?.trouble && missed.trouble.kind !== "running" ? <p><strong>{missed.trouble.kind === "long" ? "It never finishes." : "It can’t run yet."}</strong> {missed.trouble.line ? `Line ${missed.trouble.line}. ` : ""}<Rich flat>{missed.trouble.says}</Rich></p>
-      : missed ? <><p><strong>{right} of {cases.length} right.</strong> It missed “{missed.label}”.</p><dl className="iv-missed"><div><dt>Given</dt><dd><code>{missed.args.map(shownValue).join(" and ")}</code></dd></div><div><dt>It gave back</dt><dd>{missed.trouble ? <Rich flat>{missed.trouble.says}</Rich> : <code>{shownValue(missed.result)}</code>}</dd></div><div><dt>It should be</dt><dd><code>{shownValue(missed.expected)}</code></dd></div></dl></>
+      : missed ? <><p><strong>{right} of {cases.length} right.</strong> It missed “{missed.label}”.</p><dl className="iv-missed"><div><dt>Given</dt><dd><Shown values={missed.args} /></dd></div><div><dt>It gave back</dt><dd>{missed.trouble ? <Rich flat>{missed.trouble.says}</Rich> : <Shown values={[missed.result]} />}</dd></div><div><dt>It should be</dt><dd><Shown values={[missed.expected]} /></dd></div></dl></>
       : big?.slow ? <><p><strong>Right, but slow.</strong> It got all {cases.length} small ones. On {big.says} it did {big.stopped ? `more than ${big.times}` : big.times} times the work a quick answer does.</p><p>Look for what it’s doing again and again.</p></>
       : <p><strong>Nearly.</strong> It got the small ones, and went wrong on {big?.says}.{big?.trouble && <> <Rich flat>{big.trouble.says}</Rich></>}</p>}
   </div>;
