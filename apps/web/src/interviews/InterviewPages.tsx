@@ -10,19 +10,21 @@ import { FriendNotes, FriendPage } from "./FriendPage";
 import { LinesPage } from "./LinesPage";
 import { MockPage } from "./MockPage";
 import { PlanPage } from "./PlanPage";
+import { RecapPage } from "./RecapPage";
 import { RoundPage } from "./RoundPage";
 import { SpotPage } from "./SpotPage";
 import { TestPage, TestProblemPage } from "./TestPage";
 import { getInterviews, learnedIn } from "./store";
 
 /** Practice that takes the whole screen. */
-export default function InterviewPages({ page, problemId, onNavigate }: { page: "spot" | "round" | "lines" | "plan" | "test" | "mock" | "friend" | "about-you"; problemId?: string; onNavigate: Navigate }) {
+export default function InterviewPages({ page, problemId, onNavigate }: { page: "spot" | "round" | "lines" | "plan" | "test" | "mock" | "friend" | "about-you" | "recap"; problemId?: string; onNavigate: Navigate }) {
   const asked = problemId && (page === "test" || patternOfProblem(problemId)) ? findCodingProblem(problemId) : undefined;
   // One place for each round, so going back finds the same one.
   const { open } = getInterviews(), picked = page === "round" && !problemId ? (open && patternOfProblem(open.problem) ? open.problem : nextRound(getInterviews(), learnedIn(getCourses()), Date.now())) : undefined;
   useEffect(() => { if (picked) onNavigate(`/interviews/round/${picked}`); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   if (page === "spot") return <SpotPage onNavigate={onNavigate} />;
   if (page === "about-you") return <AboutYouPage onNavigate={onNavigate} />;
+  if (page === "recap") return <RecapPage onNavigate={onNavigate} />;
   if (page === "mock") return <MockPage onNavigate={onNavigate} />;
   if (page === "test" && !problemId) return <TestPage onNavigate={onNavigate} />;
   if (page === "friend" && !problemId) return <FriendPage onNavigate={onNavigate} />;

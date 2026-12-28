@@ -153,6 +153,10 @@
 .iv-notes { display: grid; gap: 14px; margin: 18px 0 0; }
 .iv-notes dt { font-weight: 700; }
 .iv-notes dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.iv-recap { display: grid; gap: 16px; margin-top: 18px; }
+.iv-recap h3 { font: 700 20px/1.35 var(--bb-font-body); }
+.iv-recap .iv-notes { margin-top: 12px; }
+.iv-recap .iv-aside-link { margin-top: 10px; }
 .iv-aloud { font: 600 21px/1.45 var(--bb-font-body); }
 .iv-script .iv-first p { margin-block: 10px 18px; }
 @media (max-width: 699.98px) {

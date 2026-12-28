@@ -205,7 +205,7 @@ def runningOrder(calls):
     return one`,
   }),
   make({
-    id: "join-two-queues", title: "Two queues become one", category: "Linked Lists", difficulty: "Hard", fn: "joinQueues", takes: ["first", "second"],
+    id: "join-two-queues", title: "Two queues become one", category: "Linked Lists", difficulty: "Medium", fn: "joinQueues", takes: ["first", "second"],
     ask: "Two queues are each in order of ticket number, and there’s only one desk open now. Join them into one queue that’s in order, without printing anybody a new ticket.",
     exactly: `${boxes} You’re given two chains of ticket numbers, each in order with the smallest first. Join them into one chain that’s in order, and return its first box. Use the boxes you were given: only change where they point. One extra box to help you get started is fine, as long as it isn’t in the answer. If a number’s in both, keep both, with the one from the first chain in front. If one chain’s empty, the answer’s the other one.`,
     limits: ["0 ≤ boxes in each chain ≤ 1,000", "Every value is between −1,000 and 1,000", "Each chain’s in order already"],
@@ -292,7 +292,7 @@ def runningOrder(calls):
     return start`,
   }),
   make({
-    id: "light-right-heavy", title: "Too light, spot on, too heavy", category: "Linked Lists", difficulty: "Very hard", fn: "groupLoaves", takes: ["first", "target"],
+    id: "light-right-heavy", title: "Too light, spot on, too heavy", category: "Linked Lists", difficulty: "Medium", fn: "groupLoaves", takes: ["first", "target"],
     ask: "Loaves come off a belt in a chain, each with its weight. Put the light ones first, then any that are spot on, then the heavy ones. Apart from that, keep them in the order they came.",
     exactly: `${boxes} Given a chain of weights and a target, move the links so that every weight below the target comes first, then every weight that’s equal to it, then every weight above it. Inside each of the three groups, the boxes stay in the order they started in. So don’t put them in order of weight. Return the new first box. Any of the groups can be empty. Don’t make a new box for a loaf, though a few extra to help you are fine if they’re not in the answer.`,
     limits: ["0 ≤ boxes ≤ 1,000", "Every weight, and the target, is between −1,000 and 1,000"],
@@ -349,9 +349,9 @@ def runningOrder(calls):
     return light["next"]`,
   }),
   make({
-    id: "same-from-either-end", title: "The same from either end", category: "Linked Lists", difficulty: "Very hard", fn: "sameBothWays", takes: ["first"],
+    id: "same-from-either-end", title: "The same from either end", category: "Linked Lists", difficulty: "Hard", fn: "sameBothWays", takes: ["first"],
     ask: "Would a chain read the same if you started at the other end? Find out without copying it anywhere.",
-    exactly: `${boxes} Return true if the values are the same from last to first as they are from first to last, and false if they aren’t. An empty chain reads the same both ways, and so does a single box. Use the same small amount of room however long the chain is, so no second list, and no function that calls itself once for each box. You can change links while you’re working, but put them all back before you finish.`,
+    exactly: `${boxes} Return true if the values are the same from last to first as they are from first to last, and false if they aren’t. An empty chain reads the same both ways, and so does a single box. Use the same small amount of room however long the chain is, so no second list, and no function that calls itself once for each box. You can change links while you’re working, but put them all back before you finish. The check only sees true or false, so make sure of that yourself.`,
     limits: ["0 ≤ boxes ≤ 1,000", "Every value is between −1,000 and 1,000"],
     examples: [["An odd number of boxes", [chain([4, 7, 1, 7, 4])], true, "From the front it’s 4, 7, 1, 7, 4, and from the back it’s 4, 7, 1, 7, 4. The 1’s in the middle and has nobody to match."], ["Spoiled near the end", [chain([4, 7, 7, 5])], false, "The middle two match, but the first is a 4 and the last is a 5, so it’s different backwards."]], approach: "links",
     cases: [["No boxes", [null], true], ["Only one box", [chain([3])], true], ["Two the same", [chain([6, 6])], true], ["Two that aren’t", [chain([6, 2])], false], ["An even number", [chain([1, 2, 2, 1])], true], ["Only wrong next to the middle", [chain([1, 2, 3, 4, 1])], false], ["The same numbers in the wrong places", [chain([1, 2, 1, 2])], false], ["Below 0", [chain([-1, 1])], false]],
@@ -736,7 +736,7 @@ def orderPlates(plates):
     limits: ["0 ≤ rows ≤ 200", "1 ≤ squares in a row ≤ 200", "Every square is 0 or 1"],
     examples: [["Across the bottom", [[[0, 1, 0, 0, 1], [1, 0, 0, 0, 0], [0, 0, 0, 0, 0]]], 8, "The last four squares of the bottom two rows are all clear. That’s 2 rows of 4, which is 8."], ["Tall and thin", [[[0, 1, 1], [0, 1, 0], [0, 1, 1], [0, 0, 1]]], 4, "The first column’s clear from top to bottom, so that’s 4. The two at the bottom only make 2."]], approach: "stack",
     cases: [["No rows", [[]], 0], ["One clear square", [[[0]]], 1], ["Trees everywhere", [[[1, 1], [1, 1]]], 0], ["Clear all over", [[[0, 0, 0], [0, 0, 0]]], 6], ["One row", [[[0, 0, 1, 0, 0, 0]]], 3], ["One tree in the middle", [[[0, 0, 0], [0, 1, 0], [0, 0, 0]]], 3], ["It doesn’t reach the bottom", [[[0, 0, 0], [0, 0, 0], [1, 0, 1]]], 6], ["Steps going down", [[[0, 1, 1, 1], [0, 0, 1, 1], [0, 0, 0, 1], [0, 0, 0, 0]]], 6]],
-    big: { says: "120 rows of 50", args: () => { const trees = numbers(6000, 0, 400); return [Array.from({ length: 120 }, (_, row) => trees.slice(row * 50, row * 50 + 50).map((one) => (one === 0 ? 1 : 0)))]; } },
+    big: { says: "20 rows of 200", args: () => { const trees = numbers(4000, 0, 400); return [Array.from({ length: 20 }, (_, row) => trees.slice(row * 200, row * 200 + 200).map((one) => (one === 0 ? 1 : 0)))]; } },
     summary: "Row by row, it’s a line of columns with different heights. And you know how to do that one.",
     practises: ["Turn a problem on a grid into one you can already do on a list", "Carry what you know from one row down to the next"],
     hints: ["The best rectangle has a bottom row. Suppose somebody told you which row that was. What would you need to know about each column?", "How many clear squares there are going up from that row before you hit a tree. That gives you a row of columns with different heights. What’s the biggest rectangle that fits under them?", "Keep one height for each column. For each new row, a clear square adds 1 and a tree sets it back to 0. Then find the biggest rectangle in those heights with a pile of columns that are waiting for a shorter one."],

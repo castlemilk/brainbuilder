@@ -610,7 +610,7 @@ def canComeOutAhead(rates):
     return added`,
   }),
   make({
-    id: "nobody-wants-to-swap", title: "Nobody wants to swap", category: "Graphs", difficulty: "Medium", fn: "matchPuppies", takes: ["families", "puppies"],
+    id: "nobody-wants-to-swap", title: "Nobody wants to swap", category: "Greedy", difficulty: "Medium", fn: "matchPuppies", takes: ["families", "puppies"],
     ask: "Families and puppies each have their own order of favourites. Give every family a puppy so that no family and puppy would both sooner have each other.",
     exactly: "There are as many families as puppies, and both are numbered from 0. You’re given each family’s list of puppies, favourite first, and each puppy’s list of families, favourite first. Everybody’s on every list once. A match is no good if there’s a family and a puppy, not together, who both like each other better than what they’ve got. There’s often more than one good match, so return the one the families like best: every family gets the best puppy it has in any good match. There’s always exactly one like that. Return a list with the puppy each family gets, in order of family.",
     limits: ["0 ≤ families.length ≤ 200", "puppies.length is the same as families.length"],
@@ -884,7 +884,7 @@ def fewestMoves(floor, start, goal):
     exactly: "Given a long text and a message, return the place where the message first starts in the text, counting from 0. The letters of the message have to be next to each other and in order. Capitals and small letters are different. If the message isn’t in there, return −1. If the message is empty, return 0. Take each letter of the text once, from left to right, and never go back to one you’ve had. You can look at the message as often as you like.",
     limits: ["0 ≤ text.length ≤ 100,000", "0 ≤ message.length ≤ 100,000", "Only letters from a to z and A to Z"],
     examples: [["A false start", ["abababac", "ababac"], 2, "From place 0 you get “ababa” and then a b where you wanted a c. But the last “aba” of that is also how the message starts, and it goes on to finish from place 2."], ["Never the whole of it", ["aabaab", "aac"], -1, "“aa” turns up twice, but there’s a b after it both times. There isn’t a c anywhere in the text."]],
-    cases: [["No message", ["abc", ""], 0], ["No text", ["", "a"], -1], ["Exactly the same", ["hello", "hello"], 0], ["The message is longer", ["ab", "abc"], -1], ["At the very end", ["aaaaab", "aaab"], 2], ["There twice", ["catcat", "cat"], 0], ["Capitals matter", ["Cat", "cat"], -1], ["Most of it can be used again", ["aabaabaaa", "aabaaa"], 3], ["You have to fall back twice", ["aaabaaaab", "aaaab"], 4]],
+    cases: [["No message", ["abc", ""], 0], ["No text", ["", "a"], -1], ["Exactly the same", ["hello", "hello"], 0], ["The message is longer", ["ab", "abc"], -1], ["At the very end", ["aaaaab", "aaab"], 2], ["There twice", ["catcat", "cat"], 0], ["Capitals matter", ["Cat", "cat"], -1], ["Most of it can be used again", ["aabaabaaa", "aabaaa"], 3], ["You have to fall back twice", ["aaabaaaab", "aaaab"], 4], ["Dropping once isn’t enough", ["abaabab", "abab"], 3]],
     big: { says: "a text of 2,400, nearly all the same letter", args: () => [`${"a".repeat(2400)}b`, `${"a".repeat(700)}b`] },
     summary: "When a match breaks, the message itself tells you how much of it you can keep.",
     practises: ["Work out what a failed match has already told you", "Match something against itself before you match it against anything else"],

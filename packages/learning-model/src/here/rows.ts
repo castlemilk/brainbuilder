@@ -48,7 +48,7 @@ export const rowProblems = [
     hints: ["If you’d already picked one number, what would the other two have to add up to?", "Put the list in order. Then finding two that make a total is one walk, in from both ends.", "Step past a number that’s the same as the one you’ve just used, in all three places."],
     why: "Trying every three is about n³ tries. Hold one number still instead, and the question becomes “which two of the rest add up to minus this one?”. In a sorted list that takes one walk in from both ends: too small, move the left up, too big, move the right down. Sorting also puts equal numbers side by side, so the repeats are easy to step over: skip the held number if it’s the same as the last one, and after finding a pair, skip on past any more of the same. Once the held number is above 0 you can stop, because everything after it is above 0 too.",
     steps: ["In order, the first example is −4, −1, −1, 0, 1, 2.", "Hold −4 and you need 4. The best the rest can do is 1 + 2, so nothing.", "Hold −1 and you need 1. −1 + 2 works, then 0 + 1 works.", "The next one’s −1 again, so skip it. From 0 on, nothing’s left below 0 to cancel with."],
-    time: "O(n²)", room: "O(1) besides the answer", lessons: ["two-pointers"],
+    time: "O(n²)", room: "O(n) for the sorted copy, besides the answer", lessons: ["two-pointers"],
     javascript: `function threeThatCancel(values) {
   const list = [...values].sort((a, b) => a - b), out = [];
   for (let i = 0; i < list.length - 2 && list[i] <= 0; i++) {

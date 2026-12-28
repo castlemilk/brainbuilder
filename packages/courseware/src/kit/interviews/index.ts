@@ -23,6 +23,7 @@ export * from "./talks";
 export * from "./practice";
 export * from "./timed";
 export * from "./about-you";
+export * from "./recap";
 export { groundwork } from "./lessons-basics";
 
 const lessons: readonly KitLesson[] = [...startLessons, hashLesson, pointersLesson, windowLesson, totalsLesson, stackLesson, searchLesson, intervalsLesson, linksLesson, treesLesson, heapLesson, graphsLesson, tryingLesson, buildLesson, greedyLesson, ...talkLessons, ...basicsLessons];

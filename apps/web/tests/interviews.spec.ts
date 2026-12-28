@@ -4,12 +4,14 @@ import { clearAnswers } from "../../../packages/learning-model/src/answers";
 import { rowProblems } from "../../../packages/learning-model/src/here/rows";
 import { codingInterviews, emptyInterviews, nextUnseen, pattern, talks } from "@brainbuilder/courseware/kit";
 import { jumble } from "@brainbuilder/courseware/practice";
+import { expectItToLookRight } from "./looks";
 import { expectNoHorizontalOverflow } from "./quality";
 
 /** A picture of what somebody sees, kept with the results so that it can be looked at without running anything. */
 async function picture(page: Page, info: TestInfo, name: string, whole = false) {
   await page.evaluate(() => document.fonts.ready);
   await expectNoHorizontalOverflow(page, `${info.project.name} ${name}`);
+  await expectItToLookRight(page, `${info.project.name} ${name}`);
   await page.screenshot({ path: info.outputPath(`${name}.png`), fullPage: whole });
 }
 test.beforeEach(async ({ page }) => { await page.emulateMedia({ reducedMotion: "reduce" }); });
@@ -103,5 +105,6 @@ test("the real thing: a timed test, questions about you, a whole interview and a
   await expect(page.getByRole("button", { name: "I know what it’s asking" })).toBeVisible(); await page.goto("/interviews/mock"); await page.getByRole("button", { name: "I’ve run out of time" }).click(); await page.getByRole("button", { name: "I’ve asked two" }).click();
   for (const group of await page.locator(".iv-marks fieldset").all()) await group.getByRole("radio").nth(2).check({ force: true });
   await picture(page, info, "marks", true); await page.getByRole("button", { name: "See what to work on" }).click(); await picture(page, info, "mock-end", true);
+  await page.goto("/interviews/recap"); await expect(page.getByRole("heading", { level: 1, name: "The night before" })).toBeVisible(); await picture(page, info, "recap", true);
   await page.goto("/interviews/friend"); await picture(page, info, "friend", true); await page.goto("/interviews/friend/best-days"); await expect(page.getByRole("heading", { name: "1. Read this out" })).toBeVisible(); await picture(page, info, "friend-notes", true);
 });
