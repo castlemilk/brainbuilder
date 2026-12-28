@@ -10,7 +10,8 @@ import { AnswerTab, TaskTab } from "../practice/ProblemTabs";
 import { saveDraft } from "../practice/storage";
 import { countToday } from "../workshop/store";
 import { Workbench } from "../workbench/Workbench";
-import { problemWork, shownValue } from "../workbench/work";
+import { Shown } from "../workbench/Shown";
+import { problemWork } from "../workbench/work";
 import { HereCheck } from "./HereCheck";
 import ProgramView from "./ProgramView";
 import { Sheet } from "./Sheet";
@@ -59,7 +60,7 @@ export function RoundPage({ problem, onNavigate }: { problem: CodingProblem; onN
 function Ask({ problem, talk, onNext }: { problem: CodingProblem; talk: Talk; onNext: () => void }) {
   const [asked, setAsked] = useState<number[]>([]), one = problem.examples[0];
   return <div className="iv-ask"><h1 tabIndex={-1}>{problem.ask}</h1>
-    <p className="iv-eg">Given <code>{one.input.map(shownValue).join(" and ")}</code>, the answer’s <code>{shownValue(one.output)}</code>.</p>
+    <p className="iv-eg">Given <Shown values={one.input} />, the answer’s <Shown values={[one.output]} />.</p>
     <section className="ck-task"><h3>Say it back out loud, then ask</h3><p>What would you want to know before you start? Think of your own first.</p>
       <ul className="iv-asks">{talk.asks.map(([ask, told], i) => <li key={ask}><button type="button" aria-expanded={asked.includes(i)} onClick={() => setAsked((all) => (all.includes(i) ? all : [...all, i]))}><Rich flat>{ask}</Rich></button>{asked.includes(i) && <p role="status"><Rich>{told}</Rich></p>}</li>)}</ul></section>
     <div className="ck-keys"><Button onClick={onNext}>I know what it’s asking<ArrowRight size={20} aria-hidden="true" /></Button></div></div>;

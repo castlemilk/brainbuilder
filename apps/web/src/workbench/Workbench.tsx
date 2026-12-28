@@ -12,6 +12,7 @@ import { PlayerBar, stepKeys } from "../stepper/PlayerBar";
 import { Stage } from "../stepper/Stage";
 import { usePlayer } from "../stepper/usePlayer";
 import { useRuns, type Verdict } from "./useRuns";
+import { Shown } from "./Shown";
 import { namesIn, readValue, shownValue, type Example, type Work } from "./work";
 import "./workbench.css";
 
@@ -61,7 +62,7 @@ export function Workbench({ work, back, note, actions, tabs, check, pane: opens 
       <section className="wb-show" aria-label="Watch it run">
         <div className="wb-cases" role="group" aria-label="What to run it on">{verdicts.map((one) => <button key={one.example.id} type="button" aria-pressed={one.example === watching} data-right={one.right} onClick={() => setPicked(one.example.id)}>{one.right !== undefined && (one.right ? <Check size={17} strokeWidth={3.5} aria-label="Right:" /> : <X size={17} strokeWidth={3.5} aria-label="Not yet:" />)}{one.example.label}</button>)}
           {!own && <button type="button" onClick={() => { setOwn({ id: "own", label: "Your own", args: watching.args }); setPicked("own"); }}><Pencil size={18} />Try your own</button>}</div>
-        {watching === own ? <Own key={work.id} names={names} example={own} onChange={(args) => setOwn({ ...own, args })} /> : <p className="wb-given">{names.map((name, i) => <span key={name}><strong>{name}</strong> <code>{shownValue(watching.args[i])}</code></span>)}</p>}
+        {watching === own ? <Own key={work.id} names={names} example={own} onChange={(args) => setOwn({ ...own, args })} /> : <p className="wb-given">{names.map((name, i) => <span key={name}><strong>{name}</strong> <Shown values={[watching.args[i]]} /></span>)}</p>}
         <div className="wb-drawn" data-old={old || waiting || undefined}>
           <Stage picture={picture} run={drawn}><p className="wb-empty">{trouble ? "Nothing ran, so there’s nothing to draw yet." : "Nothing here to draw."}</p></Stage>
           <div className="wb-said"><p aria-live={player.playing ? "off" : "polite"}>{untouched && player.at === 0 ? "This is what you’ve been given. Write something, and watch it run here." : step ? <Rich>{step.says}</Rich> : "Press Run it to see what it does."}</p><dl className="ex-work"><div><dt>{step?.looks === 1 ? "look" : "looks"}</dt><dd>{step?.looks ?? 0}</dd></div><div><dt>{step?.moves === 1 ? "move" : "moves"}</dt><dd>{step?.moves ?? 0}</dd></div></dl></div>
@@ -79,7 +80,7 @@ export function Workbench({ work, back, note, actions, tabs, check, pane: opens 
 const draftOf = (work: Work, language: Language) => { const kept = readDraft(work.id, language, work.start[language]); return work.empty && /(throw new Error\("Implement|raise NotImplementedError\()/.test(kept) ? work.start[language] : kept; };
 function Answer({ verdict: { example, right, result, trouble } }: { verdict: Verdict }) {
   if (trouble) return null;
-  return <dl className="wb-answer" data-right={right}><div><dt>It gave back</dt><dd><code>{shownValue(result)}</code></dd></div>{example.expected && !right && <div><dt>It should be</dt><dd><code>{shownValue(example.expected.value)}</code></dd></div>}</dl>;
+  return <dl className="wb-answer" data-right={right}><div><dt>It gave back</dt><dd><Shown values={[result]} /></dd></div>{example.expected && !right && <div><dt>It should be</dt><dd><Shown values={[example.expected.value]} /></dd></div>}</dl>;
 }
 function Tabs({ tabs, at, onPick }: { tabs: readonly SideTab[]; at: number; onPick: (tab: number) => void }) {
   const keys = useRef<(HTMLButtonElement | null)[]>([]);

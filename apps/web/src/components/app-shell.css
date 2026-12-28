@@ -16,7 +16,9 @@
     display: none;
   }
 }
+/* Words kept for screen readers are placed from here. Placed from the page they made it longer than the screen, with nothing in the rest. */
 .app-shell > main {
+  position: relative;
   min-width: 0;
   min-height: 0;
   display: flex;

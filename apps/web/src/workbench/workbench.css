@@ -31,6 +31,11 @@
 .wb-example { display: grid; gap: 4px; padding: 13px 15px; border-radius: 17px; background: var(--bb-canvas); }
 .wb-example code { background: none; padding: 0; }
 .wb-example p { color: var(--bb-muted); font-size: 16px; }
+.wb-tree { display: block; max-width: 100%; padding: 6px 0; overflow-x: auto; border-radius: 12px; }
+.wb-tree svg { display: block; max-width: none; }
+.wb-tree line { stroke: var(--bb-muted); stroke-width: 2.5; }
+.wb-tree rect { fill: var(--bb-bench-flow); }
+.wb-tree text { fill: var(--bb-bench-on-flow); font: 700 15px/1 var(--bb-font-body); text-anchor: middle; }
 .wb-list { display: grid; gap: 7px; padding-left: 20px !important; list-style: disc !important; }
 .wb-steps { display: grid; gap: 10px; counter-reset: step; }
 .wb-steps > li { position: relative; padding-left: 40px; counter-increment: step; }
@@ -104,7 +109,9 @@
   .wb-tools { width: 100%; justify-content: space-between; }
   .wb-grid { grid-template-columns: minmax(0, 1fr); }
   .wb[data-pane="side"] :is(.wb-code, .wb-show), .wb[data-pane="code"] :is(.wb-side, .wb-show), .wb[data-pane="show"] :is(.wb-side, .wb-code) { display: none; }
-  .wb-name p { display: none; }
+  /* There isn’t room for a note, but nobody wants to lose sight of a clock. */
+  .wb-name p:not(.iv-clock) { display: none; }
+  .wb-name .iv-clock { min-height: 0; margin-top: 3px; }
   .wb-drawn { display: grid; }
   .wb-said { order: -1; margin-bottom: 0; border-radius: 22px 22px 0 0; box-shadow: none; }
   .wb-said p { min-height: 2.9em; }
