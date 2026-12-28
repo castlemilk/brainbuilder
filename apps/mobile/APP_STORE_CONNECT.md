@@ -14,6 +14,24 @@
 
 Run **Brainbuilder release** on the checked `main` revision with target `testflight`. The Cuttlefish Mac must be registered for this repository with `brainbuilder-signing`. It needs the pinned Node version, Xcode, CocoaPods, an active App Store profile, its signing identity, the three App Store Connect environment variables below, and `BRAINBUILDER_EXPORT_OPTIONS` pointing to a manual export plist outside the checkout. Use an explicit certificate fingerprint, profile UUID and `manageAppVersionAndBuildNumber=false`. This workflow reuses the profile, verifies the exported app and uploads to TestFlight. Confirm Apple processing and internal group membership before announcing a build.
 
+## Build 5, without the signing Mac
+
+**Brainbuilder 1.0 (5) to TestFlight** (`.github/workflows/testflight-build-5.yml`) releases this one build from a Mac that GitHub hosts. It refuses any other version or build, and AGENTS.md allows it for this one only.
+
+It starts by hand, on `main`. A Cuttlefish job first checks that main's checks passed and that the `testflight` environment has a required reviewer and allows only `main`. Then the app is built with no signing, by a job that never sees the key. The last job waits for the reviewer. Apple signs the app with a certificate that Apple keeps, the script checks it, and it goes to TestFlight.
+
+The `testflight` environment needs three secrets, from a team key with the Admin role:
+
+| Secret | What goes in it |
+| --- | --- |
+| `APP_STORE_CONNECT_API_KEY_ID` | The key's ID |
+| `APP_STORE_CONNECT_API_ISSUER_ID` | The issuer ID above the list of team keys |
+| `APP_STORE_CONNECT_API_PRIVATE_KEY` | The whole text of the `.p8` file, first and last lines included |
+
+Put them in the environment and not in the repository's own secrets, or they aren't held back for the reviewer. Leave “Prevent self-review” off when one person both starts and approves it.
+
+Afterwards, revoke the key, delete the three secrets, and take out the workflow, `apps/mobile/scripts/hosted-release-*` and the exception in AGENTS.md.
+
 ## Previous TestFlight release
 
 Version **1.0 (3)** has been archived and exported locally with the current learning material: ten intuition topics and thirty progressive game boards, the algorithm and data structure course, dynamic programming, coding practice and walkthrough transcripts. Inspection of the signed archive's embedded Hermes JavaScript bundle found all ten intuition topic titles, all thirty puzzle identifiers and the public HTTPS endpoint; it found zero identifiers from the hidden private grading tests. This content inspection covers the embedded bundle only.

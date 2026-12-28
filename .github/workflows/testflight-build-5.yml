@@ -1,0 +1,92 @@
+name: Brainbuilder 1.0 (5) to TestFlight
+
+# One release, on a Mac that GitHub hosts, because the signing Mac isn't available. AGENTS.md allows it for this version
+# and build only. Take this file, its two scripts and that exception out once build 5 is on TestFlight.
+#
+# It only starts by hand, on main. Nothing reaches Apple until a reviewer of the "testflight" environment says yes, and the
+# job that builds the app never sees the key.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  # The same as the usual TestFlight job, so the two can't run side by side.
+  group: brainbuilder-release-testflight
+  cancel-in-progress: false
+
+jobs:
+  ready:
+    name: Check it's safe to start
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'castlemilk/brainbuilder' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, cuttlefish, isolated, linux]
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const { ready } = require('./apps/mobile/scripts/hosted-release-ready.cjs')
+            const problems = await ready({ github, repo: context.repo, sha: context.sha })
+            for (const problem of problems) core.error(problem)
+            if (problems.length) core.setFailed('Not ready. Nothing was built and nothing was sent.')
+
+  build:
+    name: Build it, unsigned
+    needs: ready
+    runs-on: macos-26
+    timeout-minutes: 60
+    outputs:
+      sha256: ${{ steps.build.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Build the archive with no signing
+        id: build
+        run: bash apps/mobile/scripts/hosted-release-build.sh
+      # What's kept is the unsigned app, made from public code. It holds no key, and it's gone after three days.
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: brainbuilder-unsigned
+          path: ${{ runner.temp }}/release/unsigned.tar.gz
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+
+  ship:
+    name: Sign it and send it to TestFlight
+    needs: build
+    # Waits here for a reviewer. The secrets can't be read before that.
+    environment: testflight
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: brainbuilder-unsigned
+          path: ${{ runner.temp }}/unsigned
+      - name: Sign, check and upload
+        env:
+          UNSIGNED: ${{ runner.temp }}/unsigned/unsigned.tar.gz
+          UNSIGNED_SHA256: ${{ needs.build.outputs.sha256 }}
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+          APP_STORE_CONNECT_API_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_API_PRIVATE_KEY }}
+        run: bash apps/mobile/scripts/hosted-release-ship.sh
+      - name: Make sure the key is gone
+        if: always()
+        run: rm -rf "$RUNNER_TEMP"/signing.*
