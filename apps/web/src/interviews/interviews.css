@@ -153,6 +153,7 @@
 .iv-notes { display: grid; gap: 14px; margin: 18px 0 0; }
 .iv-notes dt { font-weight: 700; }
 .iv-notes dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+:is(.iv-way > div, .iv-sheet section) > h2 + p { margin-top: 6px; }
 .iv-recap { display: grid; gap: 16px; margin-top: 18px; }
 .iv-recap h3 { font: 700 20px/1.35 var(--bb-font-body); }
 .iv-recap .iv-notes { margin-top: 12px; }
