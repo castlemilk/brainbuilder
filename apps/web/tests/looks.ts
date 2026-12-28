@@ -15,6 +15,8 @@ export async function expectItToLookRight(page: Page, label: string) {
     const light = ([r, g, b]: Color) => [r, g, b].map((one) => one / 255).map((one) => (one <= 0.04045 ? one / 12.92 : ((one + 0.055) / 1.055) ** 2.4)).reduce((sum, one, i) => sum + one * [0.2126, 0.7152, 0.0722][i], 0);
     const short = (text: string) => `“${text.replace(/\s+/g, " ").trim().slice(0, 50)}”`;
     const drawn = (element: Element) => { const box = element.getBoundingClientRect(); return box.width > 1 && box.height > 1 && element.checkVisibility({ opacityProperty: true, visibilityProperty: true }); };
+    /** The part of each box that shows. Lines of code further down than the editor scrolls aren't on top of anything. */
+    const showing = (element: Element, boxes: DOMRect[]) => { let left = boxes; for (let at: Element | null = element; at && at !== document.body; at = at.parentElement) { const { overflowX, overflowY } = getComputedStyle(at); if (overflowX === "visible" && overflowY === "visible") continue; const edge = at.getBoundingClientRect(); left = left.map((one) => { const x = Math.max(one.left, edge.left), y = Math.max(one.top, edge.top); return new DOMRect(x, y, Math.min(one.right, edge.right) - x, Math.min(one.bottom, edge.bottom) - y); }).filter((one) => one.width > 1 && one.height > 1); } return left; };
     /** What's behind some words, or nothing if a picture is. */
     const behind = (element: Element) => { const layers: Color[] = []; for (let at: Element | null = element; at; at = at.parentElement) { const style = getComputedStyle(at); if (style.backgroundImage !== "none") return undefined; const color = read(style.backgroundColor); if (color[3] > 0) layers.push(color); if (color[3] === 1) break; } return layers.reverse().reduce((under, top) => over(top, under), [255, 255, 255, 1] as Color); };
     const placed: { text: string; owner: Element; boxes: DOMRect[] }[] = [], walk = document.createTreeWalker(document.querySelector("main") ?? document.body, NodeFilter.SHOW_TEXT);
@@ -24,7 +26,7 @@ export async function expectItToLookRight(page: Page, label: string) {
       const range = document.createRange(); range.selectNodeContents(walk.currentNode);
       const boxes = [...range.getClientRects()].filter((box) => box.width > 1 && box.height > 1); if (!boxes.length) continue;
       const style = getComputedStyle(owner), size = parseFloat(style.fontSize), back = behind(owner);
-      placed.push({ text, owner, boxes });
+      placed.push({ text, owner, boxes: showing(owner, boxes) });
       if (size < 13) said.push(`small, ${size}px: ${short(text)}`);
       if (back && !owner.closest(":disabled, [aria-disabled='true']")) { const front = over(read(style.color), back), [a, b] = [light(front), light(back)].sort((x, y) => y - x), ratio = (a + 0.05) / (b + 0.05), big = size >= 24 || (size >= 18.6 && Number(style.fontWeight) >= 700); if (ratio < (big ? 3 : 4.5)) said.push(`faint, ${ratio.toFixed(1)} to 1: ${short(text)} in .${owner.className}, ${style.color} on ${back.slice(0, 3)}`); }
       if (text.trim().length < 4 && new Set(boxes.map((box) => Math.round(box.top))).size > 1) said.push(`broken over two lines: ${short(text)}`);

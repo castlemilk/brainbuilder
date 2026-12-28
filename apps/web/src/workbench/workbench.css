@@ -87,6 +87,8 @@
 .wb-printed pre { max-height: 180px; margin-top: 6px; overflow: auto; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; }
 .wb-small { color: var(--bb-muted); font-size: 16px; }
 @media (max-width: 1179.98px) {
+  .wb-code .practice-edit-tools { padding-block: 4px; }
+  .wb-code .practice-edit-tools button { min-height: 44px; }
   .wb { grid-template-rows: auto auto minmax(0, 1fr); }
   .wb-panes { display: flex; gap: 4px; padding: 5px; border-radius: 18px; background: var(--bb-selection); }
   .wb-panes button { flex: 1; min-height: 44px; border: 0; border-radius: 14px; background: none; color: var(--bb-ink); font: 600 16px/1 var(--bb-font-body); cursor: pointer; }
