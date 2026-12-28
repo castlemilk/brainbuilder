@@ -5,7 +5,6 @@ import { closeLink, type Navigate } from "../lib/navigation";
 import "../design/course/course.css";
 import "../practice/practice.css";
 import "../workbench/workbench.css";
-import "./interviews.css";
 
 /** A page with one thing on it, and a way out. */
 export function Sheet({ back, steps, current, label, aside, onNavigate, children, ref }: { back: { href: string; label: string }; steps: number; current: number; label: string; aside?: ReactNode; onNavigate: Navigate; children: ReactNode; ref?: Ref<HTMLElement> }) {

@@ -6,7 +6,6 @@ import { LanguagePicker } from "../design/icons";
 import { useCodeLanguage } from "../stepper/language";
 import { useWholeProblem } from "../workbench/whole";
 import { answerFor } from "../workbench/work";
-import "./interviews.css";
 
 /** The answer a problem's own page would show, in the language somebody writes. */
 export default function ProgramView({ block }: { block: Extract<Block, { kind: "program" }> }) {

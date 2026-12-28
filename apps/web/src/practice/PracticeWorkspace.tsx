@@ -8,7 +8,6 @@ import { useWholeProblem } from "../workbench/whole";
 import { problemWork } from "../workbench/work";
 import { FullCheck } from "./FullCheck";
 import { HereCheck } from "../interviews/HereCheck";
-import "../interviews/interviews.css";
 import { AnswerTab, HintsTab, LearnTab, TaskTab } from "./ProblemTabs";
 import { initialLibrary, ProblemLibrary } from "./ProblemLibrary";
 import { VideoWalkthrough } from "./VideoWalkthrough";

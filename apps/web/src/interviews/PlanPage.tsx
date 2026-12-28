@@ -9,7 +9,6 @@ import { Workbench } from "../workbench/Workbench";
 import { plannedWork } from "../workbench/work";
 import { HereCheck } from "./HereCheck";
 import { changeInterviews, interviewsHref } from "./store";
-import "./interviews.css";
 
 /** The plan's written in the code, a step to a comment. The code's theirs to write. */
 export function PlanPage({ problem, onNavigate }: { problem: CodingProblem; onNavigate: Navigate }) {

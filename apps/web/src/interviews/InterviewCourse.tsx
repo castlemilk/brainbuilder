@@ -10,7 +10,6 @@ import { TopicIcon, type TopicId } from "../design/icons";
 import { ArrowRight, Check } from "../design/icons/glyphs";
 import type { Navigate } from "../lib/navigation";
 import { readPracticeProgress } from "../practice/storage";
-import "./interviews.css";
 import { hrefOf, interviewsHref, closing, lessonDone, opening, useInterviews } from "./store";
 
 const lessonOf = (id: string) => course.lessons.find((one) => one.id === id)!, problemOf = (id: string) => findCodingProblem(id)!;

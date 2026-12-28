@@ -41,6 +41,8 @@ export async function expectItToLookRight(page: Page, label: string) {
       const wide = Math.min(one.box.right, other.box.right) - Math.max(one.box.left, other.box.left), high = Math.min(one.box.bottom, other.box.bottom) - Math.max(one.box.top, other.box.top);
       if (wide > 3 && high > Math.min(one.box.height, other.box.height) * 0.45) said.push(`on top of each other: ${short(one.text)} and ${short(other.text)}`);
     }
+    // On a phone the page scrolls inside the app. If the screen scrolls as well, there's something left hanging below the end of it.
+    if (innerWidth < 1024 && document.querySelector(".app-shell") && document.documentElement.scrollHeight > innerHeight + 1) said.push(`goes on for ${document.documentElement.scrollHeight - innerHeight}px after the end`);
     // A mouse can hit something smaller than a thumb can.
     if (innerWidth < 700) for (const element of document.querySelectorAll("main :is(button, a, summary, input, select, textarea)")) {
       if (!drawn(element) || element.closest(".sr-only") || element.classList.contains("ck-term")) continue;
