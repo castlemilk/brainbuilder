@@ -3,6 +3,7 @@ import XCTest
 /// Opens the app the way somebody would, keeps a picture of each page, and stops if a page never comes.
 final class Look: XCTestCase {
   let app = XCUIApplication(bundleIdentifier: "com.brainbuilder.app")
+  let prefix = ProcessInfo.processInfo.environment["PREFIX"] ?? ""
   let folder = ProcessInfo.processInfo.environment["PICTURES"] ?? "/tmp/brainbuilder-pictures"
 
   override func setUp() { continueAfterFailure = false }
@@ -10,7 +11,7 @@ final class Look: XCTestCase {
   func picture(_ name: String) {
     Thread.sleep(forTimeInterval: 0.8)
     let shot = XCUIScreen.main.screenshot()
-    try? shot.pngRepresentation.write(to: URL(fileURLWithPath: "\(folder)/\(name).png"))
+    try? shot.pngRepresentation.write(to: URL(fileURLWithPath: "\(folder)/\(prefix)\(name).png"))
     print("LOOK: \(name)")
   }
   func find(_ kinds: [XCUIElement.ElementType], _ words: String, starts: Bool = false) -> XCUIElement {
@@ -22,7 +23,7 @@ final class Look: XCTestCase {
     let end = Date().addingTimeInterval(seconds)
     while Date() < end { if find(kinds, words).exists { return }; Thread.sleep(forTimeInterval: 0.4) }
     picture("missing-\(name.filter(\.isLetter).suffix(18))")
-    print("LOOK: page says \(app.debugDescription.prefix(6000).replacingOccurrences(of: "\n", with: " | "))")
+    print("LOOK: page says \(app.debugDescription.prefix(30000).replacingOccurrences(of: "\n", with: " | "))")
     XCTFail("Never saw “\(words)”")
   }
   /// Scrolls down until it's well inside the screen, then taps it.
@@ -35,7 +36,7 @@ final class Look: XCTestCase {
       Thread.sleep(forTimeInterval: 0.3)
     }
     picture("untapped-\(name.filter(\.isLetter).suffix(18))")
-    print("LOOK: page says \(app.debugDescription.prefix(6000).replacingOccurrences(of: "\n", with: " | "))")
+    print("LOOK: page says \(app.debugDescription.prefix(30000).replacingOccurrences(of: "\n", with: " | "))")
     XCTFail("Couldn’t reach “\(words)”")
   }
   func down(_ name: String, _ times: Int) { for i in 1...times { app.swipeUp(velocity: 900); picture("\(name)-\(i)") } }
@@ -44,12 +45,26 @@ final class Look: XCTestCase {
     XCTAssertTrue(app.wait(for: .runningForeground, timeout: 60), "It never came to the front")
     wait("Explore", 90)
   }
-  func course() { open(); tap("Explore", [.button, .other, .any]); wait("Coding interviews"); tap("Coding interviews"); wait("The way there") }
+  /// The tabs sit at the very bottom, so nothing has to scroll to reach one.
+  func explore() {
+    let tab = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Explore")).firstMatch
+    XCTAssertTrue(tab.waitForExistence(timeout: 30)); print("LOOK: tab is \(tab.elementType.rawValue) at \(tab.frame)")
+    tab.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+  }
+  func course() { open(); explore(); wait("Coding interviews"); tap("Coding interviews"); wait("The way there") }
 
   func test1_FirstScreen() { open(); picture("01-first-screen"); XCTAssertEqual(app.state, .runningForeground) }
   func test2_Course() {
-    open(); tap("Explore", [.button, .other, .any]); wait("Coding interviews"); picture("02-explore")
+    open(); explore(); wait("Coding interviews"); picture("02-explore")
     tap("Coding interviews"); wait("The way there"); picture("03-course"); down("03-course", 6)
+  }
+  func test8b_Approach() {
+    course(); tap("Hash map or set", [.button, .disclosureTriangle, .other, .staticText]); picture("17-approach"); down("17-approach", 1)
+    tap("Lines: put the lines in order"); wait("Lines to place", 40, [.other, .staticText, .any]); picture("18-lines"); down("18-lines", 1)
+  }
+  func test8c_WindowLesson() {
+    course(); tap("Sliding window", [.button, .disclosureTriangle, .other, .staticText]); tap("Stretch and squeeze"); wait("How you’d know"); picture("19-window")
+    for i in 1...3 { let on = find([.button], "Keep going"); if !on.exists { break }; tap("Keep going", [.button]); picture("19-window-part-\(i)"); down("19-window-part-\(i)", 2) }
   }
   func test9_TimedTest() {
     course(); tap("A timed test"); wait("Pick a test"); picture("04-tests")
