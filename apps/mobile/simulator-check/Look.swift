@@ -61,11 +61,12 @@ final class Look: XCTestCase {
   }
   func test8d_Tabs() {
     open()
-    for one in ["For you", "Shelf", "Bench"] { app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", one)).firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); Thread.sleep(forTimeInterval: 4); picture("20-\(one.replacingOccurrences(of: " ", with: "-"))") }
+    for one in ["For you", "Shelf", "Bench"] { app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", one)).firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); Thread.sleep(forTimeInterval: 5); picture("20-\(one.replacingOccurrences(of: " ", with: "-"))")
+      if one == "For you" { print("LOOK: feed \(app.debugDescription.prefix(9000).replacingOccurrences(of: "\n", with: " | "))"); Thread.sleep(forTimeInterval: 15); picture("20-For-you-later"); app.swipeUp(); Thread.sleep(forTimeInterval: 3); picture("20-For-you-next") } }
   }
   func test8b_Approach() {
     course(); tap("Tree recursion", [.button, .disclosureTriangle, .other, .staticText]); picture("17-approach"); down("17-approach", 1)
-    tap("Lines: put the lines in order"); wait("Lines to place", 40, [.other, .staticText, .any]); picture("18-lines"); down("18-lines", 1)
+    tap("put the lines in order, Row by row"); wait("Lines to place", 40, [.other, .staticText, .any]); picture("18-lines"); down("18-lines", 1)
   }
   func test8c_WindowLesson() {
     course(); tap("Sliding window", [.button, .disclosureTriangle, .other, .staticText]); tap("Stretch and squeeze"); wait("How you’d know"); picture("19-window")
@@ -74,7 +75,7 @@ final class Look: XCTestCase {
   func test9_TimedTest() {
     course(); tap("A timed test"); wait("Pick a test"); picture("04-tests")
     tap("Start A first call", [.button]); wait("Read them all"); picture("05-test-board")
-    app.webViews.links.element(boundBy: 1).tap(); wait("Back to the questions", 40, [.link, .button]); picture("06-test-question")
+    app.webViews.links.element(boundBy: 1).tap(); wait("Exactly what to return", 60, [.staticText, .other]); picture("06-test-question"); app.swipeUp(); picture("06-test-question-1")
     let code = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Code")).firstMatch; if code.exists { print("LOOK: code is \(code.elementType.rawValue)"); code.tap(); picture("07-test-code") }
   }
   func test4_NightBefore() { course(); tap("The night before"); wait("Whatever they ask"); picture("08-night-before"); down("08-night-before", 3) }

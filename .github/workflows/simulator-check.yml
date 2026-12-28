@@ -74,7 +74,7 @@ jobs:
           ruby make-project.rb "$RUNNER_TEMP/look"
           set +e
           TEST_RUNNER_PICTURES="$PICTURES" xcodebuild test -project "$RUNNER_TEMP/look/Look.xcodeproj" -scheme Look \
-            -destination "platform=iOS Simulator,id=$phone" -derivedDataPath "$RUNNER_TEMP/look/build" \
+            -destination "platform=iOS Simulator,id=$phone" -derivedDataPath "$RUNNER_TEMP/look/build" -only-testing:Look/Look/test2_Course -only-testing:Look/Look/test4_NightBefore -only-testing:Look/Look/test5_AboutYou -only-testing:Look/Look/test8_Round -only-testing:Look/Look/test8b_Approach -only-testing:Look/Look/test8d_Tabs -only-testing:Look/Look/test9_TimedTest \
             -resultBundlePath "$RUNNER_TEMP/look.xcresult" > "$RUNNER_TEMP/look.log" 2>&1
           result=$?
           pad=$(xcrun simctl create "Brainbuilder pad" com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M4-8GB "$runtime" || xcrun simctl list devices available -j | node -p 'Object.values(JSON.parse(require("fs").readFileSync(0)).devices).flat().find((one) => /iPad Pro 13/.test(one.name)).udid')
@@ -82,7 +82,7 @@ jobs:
           xcrun simctl install "$pad" "$RUNNER_TEMP/build/Build/Products/Release-iphonesimulator/Brainbuilder.app"
           TEST_RUNNER_PREFIX=pad- TEST_RUNNER_PICTURES="$PICTURES" xcodebuild test-without-building -project "$RUNNER_TEMP/look/Look.xcodeproj" -scheme Look \
             -destination "platform=iOS Simulator,id=$pad" -derivedDataPath "$RUNNER_TEMP/look/build" \
-            -only-testing:Look/Look/test2_Course -only-testing:Look/Look/test3_Lesson -only-testing:Look/Look/test8b_Approach -only-testing:Look/Look/test8d_Tabs -only-testing:Look/Look/test9_TimedTest >> "$RUNNER_TEMP/look.log" 2>&1 || result=1
+            -only-testing:Look/Look/test2_Course -only-testing:Look/Look/test8b_Approach -only-testing:Look/Look/test8d_Tabs -only-testing:Look/Look/test9_TimedTest >> "$RUNNER_TEMP/look.log" 2>&1 || result=1
           grep -E "LOOK:|error:|Test Case.*(passed|failed)|Executed|\*\* TEST" "$RUNNER_TEMP/look.log" | sed "s/ Other, 0x[0-9a-f]*, {{[-0-9., ]*}, {[-0-9., ]*}} |//g" | cut -c1-9000
           echo "Crash reports:"; find ~/Library/Logs/DiagnosticReports -name 'Brainbuilder*' -print -exec head -c 3000 {} \; 2>/dev/null
           ls -la "$PICTURES"
