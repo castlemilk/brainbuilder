@@ -38,7 +38,7 @@ export const talks: Readonly<Record<string, Talk>> = {
   },
   "consecutive-span": {
     asks: [["Can there be repeats?", "Yes. They don’t make it any longer."], ["Do they have to be next to each other in the list?", "No, they can be anywhere."], ["Can I sort them?", "You could, but see if you can do better."]],
-    slow: { way: "Sort them, then walk along counting. Or from every number, look through the list for the next.", time: "O(n log n)" }, clue: "“Is the next number there?”, asked again and again, is a set. The trick’s knowing where to start.",
+    slow: { way: "Sort them, then walk along counting.", time: "O(n log n)" }, clue: "“Is the next number there?”, asked again and again, is a set. The trick’s knowing where to start.",
     plan: ["Put all the numbers in a set", "Look at each number. If the one below it’s there too, skip it", "Otherwise it’s a start, so count up for as long as the next one’s there", "Keep the longest"],
     time: "O(n)", room: "O(n)", size: "n is how many numbers there are.",
     say: "I put everything in a set so I can ask for any number in one step. A run starts at a number whose neighbour below is missing, so I only count up from those. There’s a loop inside a loop, but each number’s in just one run, so altogether it’s 2n steps. That’s O(n) time and O(n) room.",
@@ -78,9 +78,9 @@ export const talks: Readonly<Record<string, Talk>> = {
   },
   "three-that-cancel": {
     asks: [["Do you want the numbers or their places?", "The numbers."], ["Can the same three come up twice?", "No, list each three once."], ["Does the order matter?", "Smallest first, inside each and overall."]],
-    slow: { way: "Try every three.", time: "O(n²)" }, clue: "Three that make a total: hold one still, and it’s a pair that makes a total in a sorted list.",
+    slow: { way: "Try every three.", time: "O(n³)" }, clue: "Three that make a total: hold one still, and it’s a pair that makes a total in a sorted list.",
     plan: ["Put the list in order", "Hold each number in turn. Skip it if it’s the same as the last one", "Close in from both ends on two that make minus that number", "When you find three, keep them, then step past any repeats"],
-    time: "O(n²)", room: "O(1)", size: "n is how many numbers there are. The room is O(1) besides the answer and the sorted copy.",
+    time: "O(n²)", room: "O(n)", size: "n is how many numbers there are. The room’s for the sorted copy.",
     say: "I sort the list first. Then I hold one number still, and look for two others that make minus that number by closing in from both ends. Too small, move the left. Too big, move the right. Sorting puts repeats side by side, so I skip any number that’s the same as the one before. Holding each one costs a walk, so it’s O(n²) time, which is more than the sort.",
     next: { ask: "What if I only want to know how many are below 0 altogether?", ours: "Same walk. When three make less than 0, everything between left and right works with those two as well, so add right take away left and move the left on." },
   },
@@ -118,7 +118,7 @@ export const talks: Readonly<Record<string, Talk>> = {
   },
   "smallest-cover": {
     asks: [["If I want two of a letter, do I need two?", "Yes."], ["What if two are the same length?", "Give the one that starts first."], ["What if there isn’t one?", "Hand back empty text."]],
-    slow: { way: "Try every piece and check if it’s got everything.", time: "O(n²)" }, clue: "“The shortest piece that has enough.” Grow until nothing’s missing, then squeeze.",
+    slow: { way: "Start at every place and take in a letter at a time, keeping count, until it’s got everything.", time: "O(n²)" }, clue: "“The shortest piece that has enough.” Grow until nothing’s missing, then squeeze.",
     plan: ["Count how many of each letter you need, and how many are missing altogether", "Take in letters on the right. If it’s one you still needed, one fewer is missing", "While nothing’s missing, note the piece if it’s shorter", "Then let go of the leftmost. If you needed it, one’s missing again"],
     time: "O(n)", room: "O(n)", size: "n is the text and the wanted letters together. The room’s for the counts, which is at most one for each different letter.",
     say: "It’s the shortest stretch that’s enough, where enough means nothing’s missing. I keep how many of each letter I still need, and one number for how many are missing altogether. I grow until that’s 0, then note the piece and let go from the left until something’s missing again. Each letter goes in once and out once, so it’s linear in the text.",

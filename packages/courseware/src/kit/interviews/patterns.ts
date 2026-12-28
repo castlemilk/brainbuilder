@@ -41,10 +41,10 @@ export const patternOfProblem = (problem: string) => patterns.find((one) => one.
  * In O(V + E), V is how many places there are and E is how many links. In O(n × m) there are two things to grow, and in
  * O(n × 3ᴸ), L is how long the path is.
  */
-export const costs = ["O(1)", "O(log n)", "O(k)", "O(h)", "O(n)", "O(V + E)", "O(n log k)", "O(n log w)", "O(n log n)", "O(n × m)", "O(n²)", "O(n × 3ᴸ)", "O(2ⁿ)", "O(n × 2ⁿ)", "O(n × n!)"] as const;
+export const costs = ["O(1)", "O(log n)", "O(k)", "O(h)", "O(n)", "O(V + E)", "O(n log k)", "O(n log w)", "O(n log n)", "O(n × m)", "O(n²)", "O(n³)", "O(n × 3ᴸ)", "O(2ⁿ)", "O(n × 2ⁿ)", "O(n × n!)"] as const;
 export type Cost = (typeof costs)[number];
 /** Offered only when they're the answer, because their letter would need explaining. */
-const special: readonly Cost[] = ["O(k)", "O(h)", "O(V + E)", "O(n log k)", "O(n log w)", "O(n × m)", "O(n × 3ᴸ)", "O(n × 2ⁿ)", "O(n × n!)"];
+const special: readonly Cost[] = ["O(k)", "O(h)", "O(V + E)", "O(n log k)", "O(n log w)", "O(n × m)", "O(n³)", "O(n × 3ᴸ)", "O(n × 2ⁿ)", "O(n × n!)"];
 /** Four costs to choose from, the right one and the nearest to it. */
 export function costsNear(right: Cost, among: readonly Cost[] = costs): Cost[] {
   const all = among.filter((cost) => cost === right || !special.includes(cost)), at = all.indexOf(right), from = Math.max(0, Math.min(at - 2, all.length - 4));

@@ -50,8 +50,8 @@ export function tabFor(url: string): TabId | undefined {
 /** A lesson, a machine or a game has the whole screen, with its own way out. A browser test holds this to what the pages do. */
 export function takesTheScreen(url: string) {
   const { path, asks } = split(url);
-  return /^\/build\/[^/]+$/.test(path) || /^\/courses\/[^/]+\/lessons\/[^/]+$/.test(path) || !!findCodingProblem(path.replace(/^\/practice\//, "")) || /^\/practice\/[^/]+\/(lines|plan)$/.test(path) || /^\/interviews\/(spot|about-you|mock|(round|test|friend)(\/[^/]+)?)$/.test(path) || path === "/workspace" || path === "/learn/scroll"
+  return /^\/build\/[^/]+$/.test(path) || /^\/courses\/[^/]+\/lessons\/[^/]+$/.test(path) || !!findCodingProblem(path.replace(/^\/practice\//, "")) || /^\/practice\/[^/]+\/(lines|plan)$/.test(path) || /^\/interviews\/(spot|about-you|recap|mock|(round|test|friend)(\/[^/]+)?)$/.test(path) || path === "/workspace" || path === "/learn/scroll"
     || (path === "/learn" && asks.get("start") === "1" && !asks.has("game")) || (path === "/play" && (asks.get("game") === "fort" || isBenchGame(asks.get("game") ?? undefined)));
 }
 /** A test's questions, an interview's problem and a friend's notes are opened from a page that has the whole screen too. Closing one goes back to it. */
-const hasPagesOfItsOwn = (url: string) => /^\/interviews\/(about-you|mock|test|friend(\/[^/]+)?)$/.test(split(url).path);
+const hasPagesOfItsOwn = (url: string) => /^\/interviews\/(about-you|recap|mock|test|friend(\/[^/]+)?)$/.test(split(url).path);

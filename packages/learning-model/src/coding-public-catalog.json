@@ -1177,10 +1177,10 @@
     ],
     "hints": [
       "Rearranging a word leaves its letter counts unchanged.",
-      "A 26-integer frequency vector uniquely identifies its anagram group.",
-      "Use a map from the serialized vector to a group index; append in input order."
+      "Put a word’s letters in order, or count each of the 26. Either way, every shuffle of it comes out the same.",
+      "Keep a map from that to a group, and add each word to its group as it arrives."
     ],
-    "explanation": "The equivalence relation ignores letter order but preserves every letter’s count. A fixed-size frequency vector captures exactly that relation: two words share a key if and only if they are anagrams. Serializing the counts with separators avoids ambiguous concatenations. The map stores the index of an already-created group, letting a normal output array preserve first-group appearance across languages. Appending as words arrive also preserves within-group order, including duplicate words and empty strings.",
+    "explanation": "Shuffling a word doesn’t change its letters. So make a label from the letters that comes out the same however they’re shuffled: put them in order, or count how many there are of each. Words with the same letters get the same label. Keep a map from each label to its group, and add each word to its group as it arrives. Groups stay in the order they first turned up, and so do the words inside them. Putting a word’s letters in order is less to write. Counting them is quicker for long words.",
     "walkthrough": [
       "For [\"eat\",\"tan\",\"tea\",\"nat\",\"ate\"], create the eat group first and the tan group second.",
       "tea has the same frequency signature as eat, so append it to group 0. nat joins group 1.",

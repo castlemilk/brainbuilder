@@ -75,7 +75,7 @@ it("goes through a whole round, keeps the place, and says when it comes back", a
   fireEvent.click(await screen.findByRole("button", { name: /Now explain it/ }));
   pick(talk.time); pick(talk.room); pick("I’ve said it"); pick(/Finish the round/);
   expect(screen.getByRole("heading", { level: 1, name: "You did that on your own." })).toBeInTheDocument();
-  expect(screen.getByText(/It’ll come back in 3 days/)).toBeInTheDocument();
+  expect(screen.getByText(/It’ll come back in 3 days/)).toBeInTheDocument(); expect(screen.getByText("See how we wrote it")).toBeInTheDocument();
   await waitFor(() => expect(getInterviews().rounds["best-days"]).toMatchObject({ how: "alone", runs: 1 }));
   expect(getInterviews().open).toBeUndefined();
 });
@@ -125,6 +125,10 @@ it("keeps somebody's stories, and offers the ones that would fit a question", as
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("hardest thing"); pick("One you’re proud of"); expect(screen.getByText("I moved the seats by hand")).toBeInTheDocument();
   pick("I’ve said it"); pick(/That’s enough for now/); expect(Object.keys(getInterviews().told!)).toEqual(["tell-me", "why-us", "hardest"]);
   view.unmount(); open("/courses/coding-interviews"); expect(await screen.findByText("1 of 5 stories, 3 said out loud")).toBeInTheDocument();
+});
+it("puts every approach on one page for the night before", async () => {
+  open("/interviews/recap"); await screen.findByRole("heading", { level: 1, name: "The night before" });
+  for (const one of patterns) { expect(screen.getByRole("heading", { level: 3, name: one.name })).toBeInTheDocument(); expect(screen.getByRole("link", { name: `The lesson on ${one.name.toLowerCase()}` })).toHaveAttribute("href", `/courses/coding-interviews/lessons/${one.lesson}`); }
 });
 it("gives a friend everything they need to be the interviewer", async () => {
   const view = open("/interviews/friend"); await screen.findByRole("heading", { level: 1, name: "You’re the interviewer" }); pick("Easy");

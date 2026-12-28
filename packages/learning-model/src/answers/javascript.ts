@@ -785,12 +785,14 @@ function find(parent, one) {
 }
 
 function countComponents(n, edges) {
-  const parent = Array.from({ length: n }, (_, i) => i);
+  const parent = Array.from({ length: n }, (_, i) => i), size = new Array(n).fill(1);
   let count = n;
   for (const [from, to] of edges) {
     const a = find(parent, from), b = find(parent, to);
     if (a === b) continue;
-    parent[b] = a;
+    const [big, small] = size[a] < size[b] ? [b, a] : [a, b];
+    parent[small] = big;
+    size[big] += size[small];
     count--;
   }
   return count;
@@ -806,11 +808,13 @@ function find(parent, one) {
 }
 
 function firstRedundantEdge(n, edges) {
-  const parent = Array.from({ length: n }, (_, i) => i);
+  const parent = Array.from({ length: n }, (_, i) => i), size = new Array(n).fill(1);
   for (const edge of edges) {
     const a = find(parent, edge[0]), b = find(parent, edge[1]);
     if (a === b) return edge;
-    parent[b] = a;
+    const [big, small] = size[a] < size[b] ? [b, a] : [a, b];
+    parent[small] = big;
+    size[big] += size[small];
   }
   return [];
 }

@@ -14,7 +14,7 @@ import { choosing } from "./lessons-trying";
 import { gapSteps, turnSteps } from "./lessons-links";
 import { wayUp } from "./lessons-trees";
 import { runningTotals, stretchSteps } from "./lessons-totals";
-import { codingInterviews, costs, patternOfProblem, patterns, talks, unseen } from ".";
+import { codingInterviews, costs, patternIds, patternOfProblem, patterns, recaps, talks, unseen } from ".";
 
 await loadEveryProblem();
 
@@ -54,6 +54,9 @@ describe("questions with nothing to say what they're about", () => {
   });
 });
 
+it("says the night before what each lesson says, for every approach", () => {
+  for (const id of patternIds) { const { hear, cost, careful } = recaps[id]; expect(cost, id).toMatch(/O\(|boxes/); for (const line of [hear, careful]) expect(line.length, `${id}: ${line}`).toBeLessThanOrEqual(130); }
+});
 it("the basics go somewhere, each once", () => {
   expect(new Set(groundwork.map((one) => one.lesson)).size).toBe(groundwork.length);
   for (const one of groundwork) expect(one.course === "here" ? codingInterviews.lessons.some(({ id }) => id === one.lesson) : algorithmLesson(one.lesson), one.lesson).toBeTruthy();

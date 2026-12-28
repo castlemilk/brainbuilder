@@ -12,6 +12,7 @@ import { countToday } from "../workshop/store";
 import { Workbench } from "../workbench/Workbench";
 import { problemWork, shownValue } from "../workbench/work";
 import { HereCheck } from "./HereCheck";
+import ProgramView from "./ProgramView";
 import { Sheet } from "./Sheet";
 import { changeInterviews, getInterviews, interviewsHref } from "./store";
 
@@ -104,5 +105,6 @@ const went: Record<How, { title: string; says: string }> = {
 function End({ problem, how, minutes, days, fits, onNavigate }: { problem: CodingProblem; how: How; minutes: number; days: number; fits: PatternId; onNavigate: Navigate }) {
   return <section className="iv-end"><h1 tabIndex={-1}>{went[how].title}</h1><p>{went[how].says}</p>
     <ul><li><Check size={20} strokeWidth={3} aria-hidden="true" /><span><strong>{problem.title}</strong> was {pattern(fits).name.toLowerCase()}.</span></li><li><Clock3 size={20} aria-hidden="true" /><span>It took {saidMinutes(minutes)}.{minutes > 45 ? " A real one’s usually about 40." : ""}</span></li><li><ArrowRight size={20} aria-hidden="true" /><span>It’ll come back {days <= 1 ? "tomorrow" : `in ${days} days`}, with the page empty.</span></li></ul>
+    <details className="iv-first"><summary>See how we wrote it</summary><ProgramView block={{ kind: "program", id: "ours", title: "In code", text: "Yours can look quite different and still be right. What would you take from this one?", problem: problem.id }} /></details>
     <div className="ck-keys"><ActionLink href={interviewsHref} onNavigate={onNavigate}>See what’s next<ArrowRight size={20} aria-hidden="true" /></ActionLink><ActionLink variant="secondary" href="/interviews/round" onNavigate={onNavigate}>Another round</ActionLink></div></section>;
 }

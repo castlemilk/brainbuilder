@@ -58,6 +58,7 @@ export function InterviewCourse({ onNavigate }: { onNavigate: Navigate }) {
         <RouteLink to="/interviews/test" onNavigate={onNavigate}><TopicIcon id="growth" size={60} /><span><strong>A timed test</strong><span>Two or three questions you’ve never seen, and a clock.</span>{tests > 0 && <small>{tests} done</small>}</span></RouteLink>
         <RouteLink to="/interviews/mock" onNavigate={onNavigate}><TopicIcon id="there-and-back" size={60} /><span><strong>A whole interview</strong><span>All 45 minutes on your own, and a mark for each part.</span>{mocks > 0 && <small>{mocks} done</small>}</span></RouteLink>
         <RouteLink to="/interviews/friend" onNavigate={onNavigate}><TopicIcon id="two-fingers" size={60} /><span><strong>Be the interviewer</strong><span>Everything a friend needs to interview you, or you them.</span></span></RouteLink>
+        <RouteLink to="/interviews/recap" onNavigate={onNavigate}><TopicIcon id="remember" size={60} /><span><strong>The night before</strong><span>Every approach on one page: what to listen for, what it costs, and the slip to watch for.</span></span></RouteLink>
       </div></section>
     <section className="ck-opening"><p><Rich>{course.opening}</Rich></p><div><h2>By the end you can</h2><ul>{course.can.map((can) => <li key={can}><Check size={20} strokeWidth={3} aria-hidden="true" />{can}</li>)}</ul></div></section>
     <details className="ck-fold"><summary>Words in this course</summary><WordList terms={course.terms} /></details>

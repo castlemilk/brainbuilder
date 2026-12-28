@@ -31,6 +31,7 @@ it("closes a question in a test, or the problem in an interview, at the page it 
     expect(at(move(back, { do: "close" })).url).toBe("/courses/coding-interviews");
   }
   expect(at(move(from("/interviews/friend", "/interviews/friend/best-days", "/workspace"), { do: "close" })).url).toBe("/interviews/friend/best-days");
+  expect(at(move(from("/interviews/recap", "/courses/coding-interviews/lessons/seen-it-before"), { do: "close" })).url).toBe("/interviews/recap");
   expect(at(move(from("/interviews/about-you", "/courses/coding-interviews/lessons/tell-it-as-a-story"), { do: "close" })).url).toBe("/interviews/about-you");
 });
 
