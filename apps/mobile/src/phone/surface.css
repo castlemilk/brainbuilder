@@ -9,7 +9,7 @@ html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent
 .phone-surface main h1[tabindex="-1"]:focus-visible { outline: none; text-decoration: none; }
 /* A tablet's as wide as a desk, but there's no list of places down the side here, so the page has all of it and still scrolls under the clock. */
 @media (min-width: 1024px) {
-  .phone-surface > .app-shell { grid-template-columns: minmax(0, 1fr); gap: 0; height: calc(var(--dvh, 1dvh) * 100); min-height: 0; padding: max(var(--top-space), env(safe-area-inset-top)) 0 0; overflow: hidden; }
+  .phone-surface > .app-shell { grid-template-columns: minmax(0, 1fr); gap: 0; height: calc(var(--dvh, 1dvh) * 100); min-height: 0; padding: max(var(--top-space), env(safe-area-inset-top) + 14px) 0 0; overflow: hidden; }
   .phone-surface > .app-shell > main { padding: 0 var(--page-gutter) 32px; overflow-y: auto; }
   .phone-surface > .app-shell:has(> main > .feed) { padding: 0; }
   .phone-surface > .app-shell > main:has(> .feed) { height: auto; padding: 0; overflow: hidden; }

@@ -48,6 +48,8 @@ import { isBenchGame } from "./games/bench/ids";
 import { TopicPage } from "./components/TopicPage";
 import { FeedPage } from "./components/FeedPage";
 import { PlayPage } from "./components/PlayPage";
+// After every page above, so its spacing wins over the lesson kit's. Brought in by a page, the phone app put it before the kit and lost it.
+import "./interviews/interviews.css";
 
 const ScrollingLearningPage = lazy(() => import("./scroll-learning/ScrollingLearningPage"));
 const QuickGame = lazy(() => import("./games/QuickGame"));
@@ -231,7 +233,7 @@ export function AppContent({ bare = false }: { bare?: boolean }) {
 
   if (route.name === "scrolling") {
     return (
-      <Suspense fallback={<main role="status">Opening scrolling lessons…</main>}>
+      <Suspense fallback={<main className="page-opening" role="status">Opening scrolling lessons…</main>}>
         <ScrollingLearningPage onExit={() => navigate("/explore")} onOpenCourse={() => navigate(`/courses/${course.id}`)} />
       </Suspense>
     );
@@ -241,12 +243,12 @@ export function AppContent({ bare = false }: { bare?: boolean }) {
   if (route.name === "build") return <BuildPage machineId={route.machineId} onNavigate={navigate} />;
 
   if (route.name === "interviews" || (route.name === "practice" && route.way))
-    return <Suspense fallback={<main id="main-content" className="ck-lesson" role="status">Setting out the bench…</main>}><InterviewPages key={`${route.name === "interviews" ? route.page : route.way}/${route.problemId}`} page={route.name === "interviews" ? route.page : route.way!} problemId={route.problemId} onNavigate={navigate} /></Suspense>;
+    return <Suspense fallback={<main id="main-content" className="page-opening" role="status">Setting out the bench…</main>}><InterviewPages key={`${route.name === "interviews" ? route.page : route.way}/${route.problemId}`} page={route.name === "interviews" ? route.page : route.way!} problemId={route.problemId} onNavigate={navigate} /></Suspense>;
 
   // Writing code needs the whole width, so it's a page of its own.
   if (route.name === "workspace" || (route.name === "practice" && route.problemId && findCodingProblem(route.problemId)))
     return (
-      <Suspense fallback={<main id="main-content" className="wb" role="status">Setting out the bench…</main>}>
+      <Suspense fallback={<main id="main-content" className="page-opening" role="status">Setting out the bench…</main>}>
         {route.name === "workspace" ? <WorkspacePage from={route.from} act={route.act} onNavigate={navigate} /> : <PracticeWorkspace problemId={route.problemId} onNavigate={navigate} />}
       </Suspense>
     );

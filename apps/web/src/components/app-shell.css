@@ -190,3 +190,5 @@
     outline-offset: -3px;
   }
 }
+/* A page that's still on its way. The words sit in the middle, clear of the clock. */
+.page-opening { display: grid; place-items: center; min-height: 100dvh; padding: 24px; background: var(--bb-canvas); color: var(--bb-muted); font: 500 17px/1.5 var(--bb-font-body); text-align: center; }
